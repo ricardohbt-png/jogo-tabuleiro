@@ -30278,14 +30278,50 @@ function _desenharSpellDirection2D(ctx, state){
   ctx.restore();
 }
 
+// Avisos de condição repetidos: janela completa só na 1ª vez de cada tipo; depois, um aviso curto
+// (a regra de quais tipos entram e a decisão são puras, em GS.chaveAvisoCondicao/decidirAviso).
+// Preferência pessoal (⚙️): 'primeira' (padrão) | 'sempre' | 'curto'.
+const _AVISOS_COND_KEY = 'lfh_avisos_condicoes';
+const _AVISOS_COND_VISTAS_KEY = 'lfh_condicoes_vistas';
+function _avisosCondLerModo(v){ return v === 'sempre' || v === 'curto' ? v : 'primeira'; }
+let _avisosCondModo = (() => {
+  try { return _avisosCondLerModo(localStorage.getItem(_AVISOS_COND_KEY)); }
+  catch(e){ return 'primeira'; }
+})();
+function _setAvisosCondModo(modo){
+  _avisosCondModo = _avisosCondLerModo(modo);
+  try { localStorage.setItem(_AVISOS_COND_KEY, _avisosCondModo); } catch(e){}
+  const sel = document.getElementById('cfg-avisos-cond-sel');
+  if(sel) sel.value = _avisosCondModo;
+}
+function _avisosCondVistas(){
+  try {
+    const lista = JSON.parse(localStorage.getItem(_AVISOS_COND_VISTAS_KEY) || '[]');
+    return new Set(Array.isArray(lista) ? lista : []);
+  } catch(e){ return new Set(); }
+}
+function _avisosCondMarcar(chave){
+  const vistas = _avisosCondVistas();
+  vistas.add(chave);
+  try { localStorage.setItem(_AVISOS_COND_VISTAS_KEY, JSON.stringify([...vistas])); } catch(e){}
+}
 function _advanceTrapQueue(){
   _trapShowTimer = null;
   const msg = _trapQueue.shift();
   if(!msg) return;
+  const chave = GS.chaveAvisoCondicao(msg);
+  if(GS.decidirAviso(chave, _avisosCondModo, _avisosCondVistas()) === 'toast'){
+    const r = _showTrapResult(msg, {semAbrir: true});
+    if(r && r.titulo) toast(r.resumo ? `${r.titulo} — ${r.resumo}` : r.titulo);
+    // Espaça os avisos curtos: o toast é um só e o seguinte apagaria este antes de dar para ler.
+    if(_trapQueue.length) _trapShowTimer = setTimeout(_advanceTrapQueue, 1800);
+    return;
+  }
+  if(chave) _avisosCondMarcar(chave);
   _showTrapResult(msg);
 }
 
-function _showTrapResult(msg){
+function _showTrapResult(msg, opts = {}){
   // Arte do popup por ID do tipo de armadilha (msg.tipo_id). ANTES era chaveado
   // pelo NOME em português — e o nome chega traduzido por conexão desde a etapa
   // 2, então em inglês o mapa não casava e o popup ficava sem imagem, em
@@ -30644,6 +30680,8 @@ function _showTrapResult(msg){
     statusEl.textContent = t('ui.armadilha.atingido');
   }
 
+  // `semAbrir`: só prepara o texto (aviso curto das condições já explicadas), sem abrir a janela.
+  if(opts.semAbrir) return {titulo: $('trap-title').textContent, resumo: statusEl.textContent};
   $('trap-overlay').classList.add('open');
   _trapPopupOpen = true;
 }
@@ -39117,6 +39155,11 @@ function _audioPanelEnsure(){
     +       '<option value="combate" data-i18n="ui.menu.bussola.combate">Só em combate</option>'
     +       '<option value="sempre" data-i18n="ui.menu.bussola.sempre">Sempre</option>'
     +       '<option value="nunca" data-i18n="ui.menu.bussola.nunca">Nunca</option></select></label>'
+    +     '<label class="cfg-access-check"><span data-i18n="ui.menu.avisos_cond">Avisos de condições</span> <select id="cfg-avisos-cond-sel">'
+    +       '<option value="primeira" data-i18n="ui.menu.avisos_cond.primeira">Janela só na 1ª vez</option>'
+    +       '<option value="sempre" data-i18n="ui.menu.avisos_cond.sempre">Sempre janela</option>'
+    +       '<option value="curto" data-i18n="ui.menu.avisos_cond.curto">Só aviso curto</option></select></label>'
+    +     '<small data-i18n="ui.menu.avisos_cond_dica" style="display:block;margin:2px 0 6px;opacity:.7;font-size:.7rem;">Silêncio, Agarrado, Derrubado, prisões, Presença Aterradora e Sangramento: a janela completa explica a condição na 1ª vez; depois vira um aviso curto. Armadilhas, dano e morte sempre abrem a janela.</small>'
     +     '<small data-i18n="ui.menu.bussola_dica" style="display:block;margin:2px 0 6px;opacity:.7;font-size:.7rem;">Quando perguntar para onde o herói olha. Lições de treinamento sempre perguntam quando precisam.</small>'
     +     '<small data-i18n="ui.menu.intencao_dica" style="display:block;margin:2px 0 6px;opacity:.7;font-size:.7rem;">Mostra setas de quem cada monstro atacaria agora. Tecla T alterna.</small>'
     +     '<button id="cfg-visao-host-btn" style="width:100%;padding:8px;background:rgba(30,48,62,.7);border:1px solid #6da7bd88;border-radius:6px;color:#d7f0f8;font-family:inherit;font-size:.8rem;cursor:pointer;"></button>'
@@ -39217,6 +39260,8 @@ function _audioPanelEnsure(){
   };
   wrap.querySelector('#cfg-intencao-sel').value = _intencaoModo;
   wrap.querySelector('#cfg-intencao-sel').onchange = (e) => { _setIntencaoModo(e.target.value); };
+  wrap.querySelector('#cfg-avisos-cond-sel').value = _avisosCondModo;
+  wrap.querySelector('#cfg-avisos-cond-sel').onchange = (e) => { _setAvisosCondModo(e.target.value); };
   wrap.querySelector('#cfg-bussola-sel').value = _bussolaModo;
   wrap.querySelector('#cfg-bussola-sel').onchange = (e) => { _setBussolaModo(e.target.value); };
   const _enviarRitmo = () => {

@@ -2815,6 +2815,29 @@ const GS = (() => {
       efeito: 'ui.status.lentidao_ef', remover: _fimDaDuracao,
       detecta: a => a.lento ? { valor: '', rodadas: _numCond(a.lento_rodadas) } : null },
   ];
+  // ── Avisos de condição: janela completa só na 1ª vez (puro) ───────────────
+  // Os avisos de condição repetem a mesma janela a cada ocorrência. Aqui se decide, por TIPO de
+  // aviso, se vale a janela completa ou só um aviso curto. `chaveAvisoCondicao` devolve a chave do
+  // tipo ou null: null = SEMPRE janela (armadilhas, dano, morte, sobrevivência, petrificação,
+  // maldição, atordoamento... — o que muda uma decisão ou pode matar não é abreviado).
+  const _PRISOES_AVISO = ['teia', 'cola', 'piche'];
+  function chaveAvisoCondicao(msg) {
+    if (!msg) return null;
+    if (msg._condition) {
+      return msg.condition_id === 'sangramento' || msg.condition_id === 'hemorragia' ? 'condicao:' + msg.condition_id : null;
+    }
+    if (msg.tipo === 'silencio' || msg.tipo === 'agarrado' || msg.tipo === 'derrubado' || msg.tipo === 'presenca_aterradora') return msg.tipo;
+    if (msg.tipo === 'prisao' && _PRISOES_AVISO.includes(msg.prisao_id)) return 'prisao:' + msg.prisao_id;
+    return null;
+  }
+  // modo: 'primeira' (padrão) | 'sempre' | 'curto'. `vistas` = Set das chaves já explicadas.
+  // Devolve 'janela' ou 'toast'.
+  function decidirAviso(chave, modo, vistas) {
+    if (!chave || modo === 'sempre') return 'janela';
+    if (modo === 'curto') return 'toast';
+    return vistas && vistas.has(chave) ? 'toast' : 'janela';
+  }
+
   // Condições ativas do ator, na ordem do registro:
   // [{id, icone, nome, valor, rodadas, efeito, remover, semDuracao}] (chaves de idioma).
   // `soResumo` mantém só as que entram no resumo antes do turno.
@@ -4828,6 +4851,8 @@ const GS = (() => {
     fichasDosServos,
     ataquesDoServo,
     condicoesDe,
+    chaveAvisoCondicao,
+    decidirAviso,
     filaAposEsperar,
     sceneChoice,
     sceneTest,

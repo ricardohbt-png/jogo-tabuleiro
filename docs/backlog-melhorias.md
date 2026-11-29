@@ -11,7 +11,7 @@ completa (d20 + bônus = total contra CA) aparece ao passar o mouse ou clicar. O
 `_modificadores_ataque_heroi` (usado na prévia e no ataque): falta enviar a lista separada em `previsao_ataque` e
 no `attack_feedback`, e desenhá-la no cliente.
 
-**1b. Resumo de condições.** *(Etapa A feita em 2026-11-29: registro único `GS.condicoesDe` e tooltip padronizado com o que faz, duração e como remover. Faltam: janela só na 1ª vez, fonte vinda do servidor, ícones na iniciativa e migrar o painel de status completo e os banners para o registro.)* Fileira de ícones perto do retrato do herói, com tooltip padronizado (nome, efeito,
+**1b. Resumo de condições.** *(Etapa A feita em 2026-11-29: registro único `GS.condicoesDe` e tooltip padronizado com o que faz, duração e como remover. Janela só na 1ª vez feita (avisos de condição, com opção no ⚙️). Faltam: fonte vinda do servidor, ícones na iniciativa e migrar o painel de status completo e os banners para o registro.)* Fileira de ícones perto do retrato do herói, com tooltip padronizado (nome, efeito,
 duração restante, como remover), em vez de depender das janelas de aviso que fecham.
 
 ## 2. Atalhos e fluxo
