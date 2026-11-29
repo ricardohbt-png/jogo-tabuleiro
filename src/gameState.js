@@ -2770,24 +2770,36 @@ const GS = (() => {
   const _TIP = 'ui.condicao.tip.';
   const _fimDaDuracao = (a, r) => (r.rodadas ? _TIP + 'remover_fim' : null);
   const _soHeroi = chave => a => (a.class_id ? _TIP + chave : null);
+  // `painel(ator, r)` (opcional) diz como a linha aparece no PAINEL DE STATUS completo: chaves e
+  // parâmetros do nome e do efeito (mais um prefixo de ícone), reproduzindo o texto que o painel já
+  // tinha. Sem `painel`, a linha usa ícone + `nome` e o `efeito` do tooltip. `rodadasArea` é a
+  // duração da ÁREA (silêncio), que o painel mostra mas o tooltip não (o efeito acaba ao sair).
   const CONDICOES = [
     { id: 'sangramento', icone: '🩸', nome: 'ui.condicao.sangramento', resumo: true,
       efeito: _TIP + 'sangramento.efeito', remover: _soHeroi('sangramento.remover'), semDuracao: _TIP + 'sangramento.sem_duracao',
+      painel: (a, r) => { const n = Math.max(0, Math.min(3, Number(a.sangramento_nivel) || 0));
+        return { prefixo: '🩸 ', nome: ['ui.status.sangramento', { n }], efeito: ['ui.status.sangramento_ef', { n, r: Number(a.sangramento_rodadas) || 0 }] }; },
       detecta: a => { const n = _numCond(a.sangramento_nivel); return n ? { valor: `N${n}`, rodadas: _numCond(a.sangramento_rodadas) } : null; } },
     { id: 'ferida_aberta', icone: '🩹', nome: 'ui.condicao.ferida_aberta_titulo', resumo: true,
       efeito: 'ui.status.ferida_aberta_ef', remover: () => _TIP + 'ferida_aberta.remover', semDuracao: _TIP + 'ferida_aberta.sem_duracao',
+      painel: () => ({ prefixo: '🩹 ', nome: ['ui.status.ferida_aberta'], efeito: ['ui.status.ferida_aberta_ef'] }),
       detecta: a => a.ferida_aberta ? { valor: '', rodadas: 0 } : null },
     { id: 'hemorragia', icone: '🩸', nome: 'ui.condicao.hemorragia', resumo: true,
       efeito: 'ui.condicao.hemorragia_desc', remover: _soHeroi('hemorragia.remover'), semDuracao: _TIP + 'hemorragia.sem_duracao',
+      painel: () => ({ prefixo: '⚠️ ', nome: ['ui.status.hemorragia'], efeito: ['ui.status.hemorragia_ef'] }),
       detecta: a => a.hemorragia ? { valor: '', rodadas: 0 } : null },
     { id: 'em_chamas', icone: '🔥', nome: 'ui.hud.resumo_chamas', resumo: true,
       efeito: _TIP + 'em_chamas.efeito',
       // chamas_agua_apaga só é false no Fogo Grego (o servidor grava true nas demais fontes)
       remover: a => _TIP + (a.chamas_agua_apaga === false ? 'em_chamas.remover_acao' : (a.class_id ? 'em_chamas.remover' : 'em_chamas.remover_agua')),
+      painel: (a, r) => ({ nome: ['ui.status.em_chamas'], efeito: ['ui.status.em_chamas_ef', { n: r.rodadas }] }),
       detecta: a => { const n = _numCond(a.em_chamas_rodadas); return n ? { valor: '', rodadas: n } : null; } },
     { id: 'acido_residual', icone: '🧪', nome: 'ui.hud.resumo_acido', resumo: true,
       efeito: _TIP + 'acido_residual.efeito', remover: () => _TIP + 'acido_residual.remover', semDuracao: _TIP + 'acido_residual.sem_duracao',
+      painel: (a) => ({ nome: ['ui.status.acido_residual'], efeito: ['ui.status.acido_dano_proximo_turno', { n: a.acido_residual }] }),
       detecta: a => { const n = _numCond(a.acido_residual); return n ? { valor: String(n), rodadas: 0 } : null; } },
+    // Veneno e petrificação têm linhas próprias e mais ricas no painel (um veneno por linha, marcas):
+    // o painel as consome do registro sem desenhá-las.
     { id: 'veneno', icone: '☠️', nome: 'ui.hud.resumo_veneno', resumo: true,
       efeito: _TIP + 'veneno.efeito',
       remover: a => _TIP + (a.class_id ? 'veneno.remover' : 'remover_fim'),
@@ -2798,27 +2810,33 @@ const GS = (() => {
       } },
     { id: 'sono', icone: '💤', nome: 'ui.hud.resumo_sono', resumo: true,
       efeito: _TIP + 'sono.efeito', remover: () => _TIP + 'sono.remover',
-      detecta: a => { const n = _numCond(a.dormindo_rodadas); return n ? { valor: '', rodadas: n } : null; } },
+      painel: (a) => ({ nome: ['ui.status.sono'], efeito: ['ui.status.perde_o_turno_acorda_ao_sofrer_dano'], rodadas: a.dormindo_rodadas }),
+      detecta: a => { const n = _numCond(a.dormindo_rodadas); return (n || a.dormindo) ? { valor: '', rodadas: n } : null; } },
     { id: 'paralisia', icone: '🧊', nome: 'ui.hud.resumo_paralisia', resumo: true,
       efeito: 'ui.status.paralisado_ef', remover: () => _TIP + 'paralisia.remover',
-      detecta: a => { const n = _numCond(a.paralisado_rodadas); return n ? { valor: '', rodadas: n } : null; } },
+      painel: (a) => ({ nome: ['ui.status.paralisado'], efeito: ['ui.status.paralisado_ef'], rodadas: a.paralisado_rodadas }),
+      detecta: a => { const n = _numCond(a.paralisado_rodadas); return (n || a.paralisado) ? { valor: '', rodadas: n } : null; } },
     { id: 'cegueira', icone: '🙈', nome: 'ui.hud.resumo_cegueira', resumo: true,
       efeito: _TIP + 'cegueira.efeito', remover: _fimDaDuracao,
-      detecta: a => { const n = _numCond(a.cego_rodadas); return n ? { valor: '', rodadas: n } : null; } },
+      painel: (a) => ({ nome: ['ui.status.cego'], efeito: ['ui.status.cego_ef'], rodadas: a.cego_rodadas }),
+      detecta: a => { const n = _numCond(a.cego_rodadas); return (n || a.cego) ? { valor: '', rodadas: n } : null; } },
     { id: 'petrificacao', icone: '🪨', nome: 'ui.condicao.petrificacao', resumo: true,
       efeito: _TIP + 'petrificacao.efeito', remover: () => 'ui.condicao.petrificacao_purificacao', semDuracao: _TIP + 'petrificacao.sem_duracao',
       detecta: a => { const n = _numCond(a.petrificacao_marcas); return n ? { valor: String(n), rodadas: 0 } : null; } },
     { id: 'medo', icone: '😨', nome: 'ui.status.card.medo', resumo: false,
       efeito: 'ui.status.medo_ef', remover: _fimDaDuracao,
-      detecta: a => a.com_medo ? { valor: '', rodadas: _numCond(a.medo_rodadas) } : null },
+      painel: (a) => ({ nome: ['ui.status.medo'], efeito: ['ui.status.medo_ef'], rodadas: a.medo_rodadas }),
+      detecta: a => (a.com_medo || _numCond(a.medo_rodadas)) ? { valor: '', rodadas: _numCond(a.medo_rodadas) } : null },
     { id: 'lento', icone: '🐌', nome: 'ui.status.card.lento', resumo: false,
       efeito: 'ui.status.lentidao_ef', remover: _fimDaDuracao,
-      detecta: a => a.lento ? { valor: '', rodadas: _numCond(a.lento_rodadas) } : null },
+      painel: (a) => ({ nome: ['ui.status.lentidao'], efeito: ['ui.status.lentidao_ef'], rodadas: a.lento_rodadas }),
+      detecta: a => (a.lento || _numCond(a.lento_rodadas)) ? { valor: '', rodadas: _numCond(a.lento_rodadas) } : null },
     // Condições que dependem do estado do jogo ou de campos do herói (só heróis têm class_id).
     // Silêncio: o servidor (_em_silencio) olha a zona `silencio` ativa, quadrada (lado padrão 4,
     // canto central cx,cy) que contém a casa do herói, salvo imunidade até a rodada atual.
     { id: 'silencio', icone: '🔇', nome: _TIP + 'silencio.nome', resumo: true,
       efeito: _TIP + 'silencio.efeito', remover: () => 'ui.silencio.sair', semDuracao: 'ui.silencio.duracao',
+      painel: (a, r) => ({ nome: ['ui.status.silencio'], efeito: ['ui.status.nao_pode_lancar_magias_bonus_musicais_sao'], rodadas: r.rodadasArea }),
       detecta: (a, estado) => {
         if (!a.class_id || !estado || !Array.isArray(a.pos)) return null;
         const rodada = Number(estado.round != null ? estado.round : estado.round_num) || 0;
@@ -2828,7 +2846,8 @@ const GS = (() => {
           const h = Math.floor((Number(z.lado) || 4) / 2);
           return a.pos[0] >= z.cx - h + 1 && a.pos[0] <= z.cx + h && a.pos[1] >= z.cy - h + 1 && a.pos[1] <= z.cy + h;
         };
-        return (estado.zonas_especiais || []).some(dentro) ? { valor: '', rodadas: 0 } : null;
+        const zonas = (estado.zonas_especiais || []).filter(dentro);
+        return zonas.length ? { valor: '', rodadas: 0, rodadasArea: Math.max(...zonas.map(z => Number(z.duracao) || 0)) } : null;
       } },
     // Agarrado: `preso` + `preso_por` (o servidor solta quem estiver preso quando o captor morre).
     // A fonte é o nome do monstro que segura, quando ele está na lista do estado.
@@ -2849,6 +2868,7 @@ const GS = (() => {
     // Perde o turno (teia, rede, atordoamento): o servidor consome a marca ao encerrar o turno perdido.
     { id: 'imobilizado', icone: '🕸️', nome: _TIP + 'imobilizado.nome', resumo: true,
       efeito: _TIP + 'imobilizado.efeito', remover: () => _TIP + 'imobilizado.remover',
+      painel: (a, r) => ({ nome: ['ui.status.imobilizado'], efeito: ['ui.status.perde_o_turno_e_nao_pode_agir'], rodadas: a.perde_turno_rodadas || 1 }),
       detecta: a => a.perde_turno ? { valor: '', rodadas: _numCond(a.perde_turno_rodadas) || 1 } : null },
   ];
   // ── Avisos de condição: janela completa só na 1ª vez (puro) ───────────────
@@ -2886,7 +2906,8 @@ const GS = (() => {
       const r = c.detecta(ator, estado);
       if (r) out.push({ id: c.id, icone: c.icone, nome: c.nome, valor: r.valor, rodadas: r.rodadas,
         efeito: c.efeito, remover: c.remover ? c.remover(ator, r) : null, semDuracao: c.semDuracao || null,
-        fonte: r.fonte || null });
+        fonte: r.fonte || null, rodadasArea: r.rodadasArea == null ? null : r.rodadasArea,
+        painel: c.painel ? c.painel(ator, r) : null });
     }
     return out;
   }

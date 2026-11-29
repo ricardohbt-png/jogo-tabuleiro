@@ -32346,6 +32346,21 @@ function _modificadoresTemporariosStatus(p){
   // reusa ui.selecao.skill.* de propósito: são superfícies diferentes, e acoplar
   // as duas faria uma mudança na tela de seleção mexer no HUD em silêncio.
   const S = (slug, params) => t('ui.status.' + slug, params);
+  // Condições do registro (GS.condicoesDe, o MESMO que alimenta o card e o resumo): cada uma é
+  // desenhada na posição de sempre por addCond; o que o painel não desenha explicitamente é
+  // acrescentado no fim, então uma condição nova do registro aparece aqui sem mexer nesta função.
+  // O texto de cada linha vem de `painel` (as chaves que o painel já usava) ou, sem ele, do
+  // ícone, nome e efeito do tooltip.
+  const conds = new Map(GS.condicoesDe(p, false, state).map(c => [c.id, c]));
+  const addCond = id => {
+    const c = conds.get(id);
+    if(!c) return;
+    conds.delete(id);
+    const pn = c.painel;
+    const nome = pn ? `${pn.prefixo || ''}${t(pn.nome[0], pn.nome[1])}` : `${c.icone} ${t(c.nome)}`;
+    const efeito = pn ? t(pn.efeito[0], pn.efeito[1]) : t(c.efeito) + (c.fonte ? ` — ${c.fonte}` : '');
+    addRestante(nome, efeito, pn ? (pn.rodadas !== undefined ? pn.rodadas : c.rodadas) : c.rodadas);
+  };
   if(fome > 80 && sede > 80) add(S('saciado'), S('saciado_ef'));
   else {
     const exaustao = (fome < 20 ? 1 : 0) + (sede < 20 ? 1 : 0);
@@ -32379,11 +32394,7 @@ function _modificadoresTemporariosStatus(p){
     add(S('defesa_impecavel'), S('defesa_impecavel_ef'), p.defesa_impecavel_ate);
   if(Number(p.resistencia_saves_ate || 0) >= r && Number(p.resistencia_saves_ate || 0) > 0)
     add(S('resistencia_absoluta'), S('resistencia_absoluta_ef', {n: p.resistencia_saves_val || 0}), p.resistencia_saves_ate);
-  if(p.em_chamas_rodadas) addRestante(S('em_chamas'), S('em_chamas_ef', {n: p.em_chamas_rodadas}), p.em_chamas_rodadas);
-  const sangNivel = Math.max(0, Math.min(3, Number(p.sangramento_nivel) || 0));
-  if(sangNivel) addRestante(`🩸 ${S('sangramento', {n: sangNivel})}`, S('sangramento_ef', {n: sangNivel, r: Number(p.sangramento_rodadas) || 0}), p.sangramento_rodadas);
-  if(p.ferida_aberta) add(`🩹 ${S('ferida_aberta')}`, S('ferida_aberta_ef'));
-  if(p.hemorragia) add(`⚠️ ${S('hemorragia')}`, S('hemorragia_ef'));
+  addCond('em_chamas'); addCond('sangramento'); addCond('ferida_aberta'); addCond('hemorragia');
   const attrNome = {
     str_: _rotulo('str_', 'ui.atributo.sigla', 'FOR'), forca: _rotulo('str_', 'ui.atributo.sigla', 'FOR'),
     dex: _rotulo('dex', 'ui.atributo.sigla', 'DES'), destreza: _rotulo('dex', 'ui.atributo.sigla', 'DES'),
@@ -32402,6 +32413,7 @@ function _modificadoresTemporariosStatus(p){
     if(op === 'cegar') return t('ui.status.cegueira_e_penalidade_em_ataques');
     return t('ui.status.efeito_de_veneno_ativo');
   };
+  conds.delete('veneno');   // o painel desenha um veneno por linha, com nome e detalhe de cada um
   const venenos = Array.isArray(p.efeitos_veneno) ? p.efeitos_veneno : [];
   if(venenos.length){
     venenos.forEach((e, i) => addRestante(`☠️ ${poisonName(e)}`, poisonDetail(e), e.duracao ?? e.rodadas));
@@ -32422,16 +32434,14 @@ function _modificadoresTemporariosStatus(p){
 
   // Condições que antes só eram usadas pelo motor e não tinham representação
   // no painel de status.
-  if(p.dormindo) addRestante(t('ui.status.sono'), t('ui.status.perde_o_turno_acorda_ao_sofrer_dano'), p.dormindo_rodadas);
+  addCond('sono');
   if(p.comandado) addRestante(t('ui.status.comando'), t('ui.status.o_controlador_dirige_o_proximo_turno'), p.comandado_rodadas || 1);
   if(p.dominado) addRestante(t('ui.status.dominacao'), t('ui.status.age_sob_controle_de_outra_criatura'), p.dominado_rodadas);
-  if(p.perde_turno) addRestante(t('ui.status.imobilizado'), t('ui.status.perde_o_turno_e_nao_pode_agir'), p.perde_turno_rodadas || 1);
-  if(p.preso) addRestante(t('ui.status.preso'), t('ui.status.movimento_impedido'), p.preso_rodadas);
-  if(p.paralisado) addRestante(S('paralisado'), S('paralisado_ef'), p.paralisado_rodadas);
-  if(p.cego) addRestante(S('cego'), S('cego_ef'), p.cego_rodadas);
-  if(p.com_medo || p.medo_rodadas) addRestante(S('medo'), S('medo_ef'), p.medo_rodadas);
-  if(p.lento || p.lento_rodadas) addRestante(S('lentidao'), S('lentidao_ef'), p.lento_rodadas);
-  if(Number(p.acido_residual || 0) > 0) add(t('ui.status.acido_residual'), t('ui.status.acido_dano_proximo_turno', {n: p.acido_residual}));
+  addCond('imobilizado');
+  // Agarrado (preso por um monstro) tem linha própria, com a fonte; preso por outra causa segue genérico.
+  if(conds.has('agarrado')) addCond('agarrado');
+  else if(p.preso) addRestante(t('ui.status.preso'), t('ui.status.movimento_impedido'), p.preso_rodadas);
+  addCond('paralisia'); addCond('cegueira'); addCond('medo'); addCond('lento'); addCond('acido_residual');
 
   // Magias de duração e reservas de regeneração.
   const magicName = id => GRIMORIO_CLIENT[id]?.nome || id;
@@ -32547,6 +32557,7 @@ function _modificadoresTemporariosStatus(p){
 
   // Marcas e imunidades também têm efeito mecânico e devem sobreviver à troca
   // de tela/rodada no mesmo painel.
+  conds.delete('petrificacao');   // a linha de petrificação do painel mostra marcas, olhar e estado total
   const marcasPet = Number(p.petrificacao_marcas || 0);
   const resistPet = Number(p.resistencia_petrificacao_marcas || 0);
   if(marcasPet > 0 || p.olhar_petrificante_ativo || p.petrificado){
@@ -32573,11 +32584,12 @@ function _modificadoresTemporariosStatus(p){
     }
     return Math.max(Math.abs(pos[0] - Number(z.cx)), Math.abs(pos[1] - Number(z.cy))) <= Number(z.raio || 0);
   };
+  addCond('silencio');
   (state.zonas_especiais || []).filter(z => z?.ativa && zonaContem(z)).forEach(z => {
-    if(z.tipo === 'silencio') addRestante(t('ui.status.silencio'), t('ui.status.nao_pode_lancar_magias_bonus_musicais_sao'), z.duracao);
     if(z.tipo === 'escuridao' && !_temVisaoNoEscuroCliente(state, p))
       addRestante(t('ui.status.escuridao'), t('ui.status.visao_limitada_e_ataques_a_distancia_preju'), z.duracao);
   });
+  for(const id of [...conds.keys()]) addCond(id);   // condições do registro que ainda não têm linha própria
   return out;
 }
 function fecharMenuStatus(){ document.getElementById('menu-status-overlay')?.classList.remove('open'); }

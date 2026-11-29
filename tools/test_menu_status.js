@@ -84,9 +84,15 @@ console.log('\n[3] Na cidade (sem gameState) também não quebra');
 // Executa o coletor real: bebidas precisam aparecer com suas durações por dose.
 {
   const t = (k, p) => k + (p ? ':' + p.n : '');
+  // As condições do painel vêm de GS.condicoesDe (gameState.js): o teste usa o módulo real.
+  global.WebSocket = class { constructor() { this.readyState = 1; } send() {} close() {} };
+  global.window = global.window || {};
+  global.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+  global.location = { search: '', protocol: 'http:', host: 'x' };
+  const GSreal = eval(require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'gameState.js'), 'utf8') + '; GS');
   const fn = new Function('GS', 't', '_rotulo', 'GRIMORIO_CLIENT',
     extrair('_modificadoresTemporariosStatus') + '\nreturn _modificadoresTemporariosStatus;')(
-      {gameState:{round:1}, getWarriorSelected:()=>[]}, t, (id, pre, fallback)=>fallback, {});
+      {gameState:{round:1}, getWarriorSelected:()=>[], condicoesDe: GSreal.condicoesDe}, t, (id, pre, fallback)=>fallback, {});
   const base = {fome:50, sede:50};
   for(const [id, field] of [['hidromel','hidromel_penalty_rodadas'], ['rum','rum_penalty_rodadas'], ['absinto','absinto_penalty_rodadas']]){
     const rows = fn({...base, [field]:[10,7]});

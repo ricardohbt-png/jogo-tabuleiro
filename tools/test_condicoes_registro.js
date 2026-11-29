@@ -62,6 +62,13 @@ check('derrubado e cola só em herói; cola leva a duração', tem(heroi({ derru
 check('imobilizado: perde o turno, no mínimo 1 rodada', GS.condicoesDe({ perde_turno: true }).find(c => c.id === 'imobilizado').rodadas === 1 && GS.condicoesDe({ perde_turno: true, perde_turno_rodadas: 2 })[0].rodadas === 2);
 check('as novas entram no resumo antes do turno', ids(GS.condicoesDe(heroi({ preso: true, preso_por: 'm7', derrubado_sem_movimento: true }), true, est([zona()]))) === 'silencio,agarrado,derrubado');
 
+console.log('\n[1d] Detecção por flag (estado real do servidor: o flag pode existir sem as rodadas)');
+check('sono, paralisia e cegueira só com o flag aparecem, sem duração', ['dormindo:sono', 'paralisado:paralisia', 'cego:cegueira'].every(par => {
+  const [flag, id] = par.split(':'); const c = GS.condicoesDe({ [flag]: true }).find(x => x.id === id); return !!c && c.rodadas === 0; }));
+check('medo e lentidão só com as rodadas (sem o flag) também aparecem', tem({ medo_rodadas: 2 }, undefined, 'medo') && tem({ lento_rodadas: 1 }, undefined, 'lento'));
+check('flag desligado e sem rodadas: nada', GS.condicoesDe({ dormindo: false, paralisado: false, cego: false, com_medo: false, lento: false }).length === 0);
+check('cada condição com painel devolve as chaves da linha do painel', GS.condicoesDe({ em_chamas_rodadas: 2 })[0].painel.efeito[0] === 'ui.status.em_chamas_ef');
+
 console.log('\n[2] Resumo antes do turno: só as condições marcadas');
 const tudo = { class_id: 'mage', pos: [5, 5], preso: true, preso_por: 'm7', derrubado_sem_movimento: true, cola_sem_movimento: true, mov_reduzido_rodadas: 2, perde_turno: true, sangramento_nivel: 1, ferida_aberta: true, hemorragia: true, em_chamas_rodadas: 1, acido_residual: 1,
   efeitos_veneno: [{ duracao: 1 }], dormindo_rodadas: 1, paralisado_rodadas: 1, cego_rodadas: 1, petrificacao_marcas: 1,
