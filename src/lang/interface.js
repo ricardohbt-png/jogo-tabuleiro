@@ -2540,6 +2540,118 @@ window.LANG_INTERFACE = {
     "en": "Bleeding level {n}: {dano} HP of recurring damage per round.",
     "pt": "Sangramento nível {n}: {dano} PV de dano recorrente por rodada."
   },
+  "ui.condicao.tip.rotulo_efeito": {
+    "en": "What it does",
+    "pt": "O que faz"
+  },
+  "ui.condicao.tip.rotulo_duracao": {
+    "en": "Duration",
+    "pt": "Duração"
+  },
+  "ui.condicao.tip.rotulo_remover": {
+    "en": "How to remove",
+    "pt": "Como remover"
+  },
+  "ui.condicao.tip.duracao_n": {
+    "en": "{n} round(s)",
+    "pt": "{n} rodada(s)"
+  },
+  "ui.condicao.tip.duracao_indef": {
+    "en": "Until removed",
+    "pt": "Até ser removida"
+  },
+  "ui.condicao.tip.remover_fim": {
+    "en": "Ends when the duration runs out.",
+    "pt": "Termina ao fim da duração."
+  },
+  "ui.condicao.tip.sangramento.efeito": {
+    "en": "Loses HP every round; the level (up to 3) sets the damage.",
+    "pt": "Perde PV a cada rodada; o nível (até 3) define o dano."
+  },
+  "ui.condicao.tip.sangramento.remover": {
+    "en": "Spend your main action on Stop Bleeding (clears the level and Haemorrhage; Open Wound remains).",
+    "pt": "Gaste a ação principal em Estancar Sangramento (zera o nível e a Hemorragia; a Ferida Aberta continua)."
+  },
+  "ui.condicao.tip.sangramento.sem_duracao": {
+    "en": "Until stopped",
+    "pt": "Até ser estancado"
+  },
+  "ui.condicao.tip.ferida_aberta.remover": {
+    "en": "Healing, a healing potion or regeneration that can close wounds.",
+    "pt": "Cura, poção de cura ou regeneração capaz de fechar ferimentos."
+  },
+  "ui.condicao.tip.ferida_aberta.sem_duracao": {
+    "en": "Until healed",
+    "pt": "Até ser curada"
+  },
+  "ui.condicao.tip.hemorragia.remover": {
+    "en": "Stopping the Bleeding also ends the Haemorrhage.",
+    "pt": "Estancar o Sangramento também encerra a Hemorragia."
+  },
+  "ui.condicao.tip.hemorragia.sem_duracao": {
+    "en": "While Bleeding remains",
+    "pt": "Enquanto houver Sangramento"
+  },
+  "ui.condicao.tip.em_chamas.efeito": {
+    "en": "Takes 1 fire damage per round.",
+    "pt": "Sofre 1 de dano de fogo por rodada."
+  },
+  "ui.condicao.tip.em_chamas.remover": {
+    "en": "Enter water or spend your main action to put it out.",
+    "pt": "Entrar na água ou gastar a ação principal para se apagar."
+  },
+  "ui.condicao.tip.em_chamas.remover_acao": {
+    "en": "Only spending your main action puts it out (Greek Fire ignores water).",
+    "pt": "Só gastar a ação principal apaga (Fogo Grego ignora a água)."
+  },
+  "ui.condicao.tip.em_chamas.remover_agua": {
+    "en": "Entering water puts the flames out.",
+    "pt": "Entrar na água apaga as chamas."
+  },
+  "ui.condicao.tip.acido_residual.efeito": {
+    "en": "Takes the leftover acid damage at the start of the next turn.",
+    "pt": "Sofre o dano de ácido que sobrou no início do próximo turno."
+  },
+  "ui.condicao.tip.acido_residual.remover": {
+    "en": "Goes away by itself after dealing the damage.",
+    "pt": "Some sozinho depois de causar o dano."
+  },
+  "ui.condicao.tip.acido_residual.sem_duracao": {
+    "en": "Until the start of the next turn",
+    "pt": "Até o início do próximo turno"
+  },
+  "ui.condicao.tip.veneno.efeito": {
+    "en": "Suffers the poison while it lasts: damage or a penalty, depending on the poison.",
+    "pt": "Sofre o efeito do veneno enquanto durar: dano ou penalidade, conforme o veneno."
+  },
+  "ui.condicao.tip.veneno.remover": {
+    "en": "Antidote or Purification (Cleric); otherwise it ends when the duration runs out.",
+    "pt": "Antídoto ou Purificação (Clérigo); senão, termina ao fim da duração."
+  },
+  "ui.condicao.tip.sono.efeito": {
+    "en": "The first attack against the target is a critical hit and wakes it.",
+    "pt": "O primeiro ataque contra o alvo é crítico e o acorda."
+  },
+  "ui.condicao.tip.sono.remover": {
+    "en": "Wakes when it takes damage or when the duration runs out.",
+    "pt": "Acorda ao sofrer dano ou ao fim da duração."
+  },
+  "ui.condicao.tip.paralisia.remover": {
+    "en": "A new saving throw every turn; ends on a success or at the round limit.",
+    "pt": "Novo teste de resistência a cada turno; termina ao passar ou ao atingir o limite de rodadas."
+  },
+  "ui.condicao.tip.cegueira.efeito": {
+    "en": "Sees less and suffers a penalty on ranged attacks.",
+    "pt": "Enxerga menos e sofre penalidade em ataques à distância."
+  },
+  "ui.condicao.tip.petrificacao.efeito": {
+    "en": "1 mark: −1 Movement. 2 marks: −6 Dexterity (and derived stats such as AC and Reflex). 3 marks: fully petrified.",
+    "pt": "1 marca: −1 em Movimento. 2 marcas: −6 em Destreza (e derivados, como CA e Reflexos). 3 marcas: totalmente petrificado."
+  },
+  "ui.condicao.tip.petrificacao.sem_duracao": {
+    "en": "Until purified",
+    "pt": "Até ser purificada"
+  },
   "ui.conexao.codigo_copiado": {
     "en": "Code copied!",
     "pt": "Código copiado!"

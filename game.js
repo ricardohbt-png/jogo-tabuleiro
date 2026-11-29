@@ -28714,8 +28714,51 @@ function _atorDaVezParaCard(state){
 // cada uma vira um ícone com a duração (rodadas) ou o nível, em vez de só no log.
 // A lista e as regras de detecção moram em GS.condicoesDe (registro único); aqui só se traduz o nome.
 function _condicoesDoCard(a){
-  return GS.condicoesDe(a).map(c => ({icone: c.icone, nome: t(c.nome), valor: c.valor, rodadas: c.rodadas}));
+  return GS.condicoesDe(a).map(c => ({id: c.id, icone: c.icone, nome: t(c.nome), valor: c.valor, rodadas: c.rodadas,
+    efeito: c.efeito, remover: c.remover, semDuracao: c.semDuracao}));
 }
+// Tooltip padrão de uma condição: o que faz, quanto dura e como acabar. As regras (e as chaves de
+// texto) vêm do registro GS.condicoesDe; aqui só se monta o quadro. Aparece na hora, sem o atraso
+// de 2 s dos itens: é consulta rápida no meio do combate.
+function _condTooltipHTML(c){
+  const linha = (rotulo, texto) => `<div class="cond-tip-linha"><b>${_esc(t(rotulo))}</b><span>${_esc(texto)}</span></div>`;
+  const duracao = c.rodadas ? t('ui.condicao.tip.duracao_n', {n: c.rodadas}) : t(c.semDuracao || 'ui.condicao.tip.duracao_indef');
+  return `<div class="cond-tip-titulo">${c.icone} ${_esc(c.nome)}${c.valor ? ' ' + _esc(c.valor) : ''}</div>`
+    + linha('ui.condicao.tip.rotulo_efeito', t(c.efeito))
+    + linha('ui.condicao.tip.rotulo_duracao', duracao)
+    + (c.remover ? linha('ui.condicao.tip.rotulo_remover', t(c.remover)) : '');
+}
+let _condTipEl = null;
+function _condTipEsconder(){ if(_condTipEl) _condTipEl.hidden = true; }
+function _condTipMostrar(chip){
+  let c;
+  try { c = JSON.parse(decodeURIComponent(chip.dataset.cond)); } catch(e){ return; }
+  if(!_condTipEl){
+    _condTipEl = document.createElement('div');
+    _condTipEl.id = 'cond-tooltip';
+    _condTipEl.className = 'cond-tooltip';
+    _condTipEl.setAttribute('role', 'tooltip');
+    document.body.appendChild(_condTipEl);
+  }
+  _condTipEl.innerHTML = _condTooltipHTML(c);
+  _condTipEl.hidden = false;
+  const ancora = chip.getBoundingClientRect(), caixa = _condTipEl.getBoundingClientRect(), m = 8;
+  // Em cima do ícone (o card fica no canto inferior); se não couber, embaixo.
+  let y = ancora.top - caixa.height - 6;
+  if(y < m) y = ancora.bottom + 6;
+  const x = Math.max(m, Math.min(ancora.left, window.innerWidth - caixa.width - m));
+  _condTipEl.style.left = x + 'px';
+  _condTipEl.style.top = Math.max(m, Math.min(y, window.innerHeight - caixa.height - m)) + 'px';
+}
+// Delegado no documento: o HUD é redesenhado por innerHTML e apagaria ouvintes presos aos ícones.
+document.addEventListener('mouseover', ev => { const chip = ev.target.closest && ev.target.closest('.turn-status-chip[data-cond]'); if(chip) _condTipMostrar(chip); });
+document.addEventListener('mouseout', ev => {
+  const chip = ev.target.closest && ev.target.closest('.turn-status-chip[data-cond]');
+  if(chip && !chip.contains(ev.relatedTarget)) _condTipEsconder();
+});
+document.addEventListener('focusin', ev => { const chip = ev.target.closest && ev.target.closest('.turn-status-chip[data-cond]'); if(chip) _condTipMostrar(chip); });
+document.addEventListener('focusout', ev => { if(ev.target.closest && ev.target.closest('.turn-status-chip[data-cond]')) _condTipEsconder(); });
+document.addEventListener('keydown', ev => { if(ev.key === 'Escape') _condTipEsconder(); });
 function _statusCardHTML(a){
   const lista = _condicoesDoCard(a);
   if(!lista.length) return '';
@@ -28723,7 +28766,8 @@ function _statusCardHTML(a){
     const dur = c.rodadas ? `${c.rodadas}r` : '';
     const rotulo = [c.valor, dur].filter(Boolean).join(' · ');
     const titulo = `${c.nome}${c.valor ? ' ' + c.valor : ''}${c.rodadas ? ` · ${t('ui.status.card.rodadas', {n:c.rodadas})}` : ''}`;
-    return `<span class="turn-status-chip" title="${_esc(titulo)}" aria-label="${_esc(titulo)}"><span class="turn-status-icon">${c.icone}</span>${rotulo ? `<b>${_esc(rotulo)}</b>` : ''}</span>`;
+    // O quadro de detalhes (_condTooltipHTML) substitui o balão nativo; aria-label e foco por teclado ficam.
+    return `<span class="turn-status-chip" tabindex="0" data-cond="${encodeURIComponent(JSON.stringify(c))}" aria-label="${_esc(titulo)}"><span class="turn-status-icon">${c.icone}</span>${rotulo ? `<b>${_esc(rotulo)}</b>` : ''}</span>`;
   }).join('');
   return `<div class="turn-status" role="list" aria-label="${_esc(t('ui.status.card.titulo'))}">${chips}</div>`;
 }

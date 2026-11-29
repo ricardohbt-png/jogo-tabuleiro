@@ -32,6 +32,17 @@ c = GS.condicoesDe({ com_medo: true, medo_rodadas: 2, lento: true, lento_rodadas
 check('medo e lentidão levam a duração', ids(c) === 'medo,lento' && c[0].rodadas === 2 && c[1].rodadas === 1);
 check('veneno com duração inválida não quebra', GS.condicoesDe({ efeitos_veneno: [null, {}] })[0].rodadas === 0);
 
+console.log('\n[1b] Como remover depende de quem é o ator');
+const rem = (ator, id) => (GS.condicoesDe(ator).find(c => c.id === id) || {}).remover;
+check('chamas de herói: água ou ação', rem({ class_id: 'mage', em_chamas_rodadas: 2 }, 'em_chamas') === 'ui.condicao.tip.em_chamas.remover');
+check('Fogo Grego: só a ação (a água não apaga)', rem({ class_id: 'mage', em_chamas_rodadas: 2, chamas_agua_apaga: false }, 'em_chamas') === 'ui.condicao.tip.em_chamas.remover_acao');
+check('chamas de monstro: só a água é citada (monstro não gasta "ação principal")', rem({ em_chamas_rodadas: 2 }, 'em_chamas') === 'ui.condicao.tip.em_chamas.remover_agua');
+check('Estancar Sangramento só para herói', rem({ class_id: 'rogue', sangramento_nivel: 1 }, 'sangramento') === 'ui.condicao.tip.sangramento.remover' && rem({ sangramento_nivel: 1 }, 'sangramento') === null);
+check('medo/lentidão/cegueira: "termina ao fim" só quando há duração',
+  rem({ com_medo: true, medo_rodadas: 2 }, 'medo') === 'ui.condicao.tip.remover_fim' && rem({ com_medo: true }, 'medo') === null);
+check('sem duração conhecida, a condição diz até quando vale',
+  GS.condicoesDe({ ferida_aberta: true })[0].semDuracao === 'ui.condicao.tip.ferida_aberta.sem_duracao');
+
 console.log('\n[2] Resumo antes do turno: só as condições marcadas');
 const tudo = { sangramento_nivel: 1, ferida_aberta: true, hemorragia: true, em_chamas_rodadas: 1, acido_residual: 1,
   efeitos_veneno: [{ duracao: 1 }], dormindo_rodadas: 1, paralisado_rodadas: 1, cego_rodadas: 1, petrificacao_marcas: 1,
@@ -43,10 +54,22 @@ console.log('\n[3] Cada condição tem ícone e nome nos dois idiomas');
 const LANG_FILES = ['strings', 'catalogo', 'composto', 'interface', 'erros', 'narracao', 'tutorial'];
 for (const f of LANG_FILES) eval(fs.readFileSync(path.join(raiz, 'src', 'lang', f + '.js'), 'utf8'));
 const DICT = global.window.LANG_STRINGS;
+const tem = k => { const e = DICT[k]; return !!(e && e.pt && e.en); };
+const params = txt => (String(txt).match(/\{[a-z_]+\}/g) || []).sort().join();
 for (const cond of GS.condicoesDe(tudo)) {
-  const entrada = DICT[cond.nome];
-  check(`${cond.id}: ícone e chave "${cond.nome}" com pt e en`, !!cond.icone && !!(entrada && entrada.pt && entrada.en));
+  check(`${cond.id}: ícone e chave "${cond.nome}" com pt e en`, !!cond.icone && tem(cond.nome));
+  check(`${cond.id}: "o que faz" tem texto pt e en`, tem(cond.efeito));
 }
+// toda variação de "como remover" e de "sem duração" (herói, monstro, fogo grego) tem texto nos dois idiomas
+const variantes = [{}, { class_id: 'mage' }, { class_id: 'mage', chamas_agua_apaga: false }, { chamas_agua_apaga: false }];
+const chaves = new Set();
+for (const v of variantes) for (const cond of GS.condicoesDe(Object.assign({}, tudo, v, { medo_rodadas: 0 }))) {
+  if (cond.remover) chaves.add(cond.remover);
+  if (cond.semDuracao) chaves.add(cond.semDuracao);
+}
+for (const k of ['ui.condicao.tip.rotulo_efeito', 'ui.condicao.tip.rotulo_duracao', 'ui.condicao.tip.rotulo_remover',
+  'ui.condicao.tip.duracao_n', 'ui.condicao.tip.duracao_indef']) chaves.add(k);
+for (const k of chaves) check(`chave "${k}" com pt e en e mesmos {parâmetros}`, tem(k) && params(DICT[k].pt) === params(DICT[k].en));
 
 console.log('\n[4] game.js usa o registro (comportamento, sem procurar texto)');
 const game = U.ler('game.js');
@@ -59,6 +82,26 @@ check('card traduz o nome e mantém ícone, valor e duração',
 const resumo = fn._turnBriefConditionLabels({ em_chamas_rodadas: 2, com_medo: true });
 check('resumo usa só as condições do resumo, com ícone + nome', resumo.length === 1 && resumo[0] === '🔥 T:ui.hud.resumo_chamas');
 check('os dois desenhos consultam o registro', log.length === 2 && log[0][1] === undefined && log[1][1] === true);
+
+console.log('\n[5] Quadro padrão da condição e chip do card');
+const textos = { 'ui.condicao.tip.rotulo_efeito': 'O QUE FAZ', 'ui.condicao.tip.rotulo_duracao': 'DURAÇÃO', 'ui.condicao.tip.rotulo_remover': 'REMOVER' };
+const tr = (k, p) => (textos[k] || DICT[k]?.pt || k).replace(/\{(\w+)\}/g, (_, n) => (p && p[n]) ?? '');
+const api5 = U.executar(game, ['_esc', '_condTooltipHTML', '_statusCardHTML', '_condicoesDoCard'], { t: tr, GS }).api;
+const ator = { class_id: 'mage', em_chamas_rodadas: 2, ferida_aberta: true, sangramento_nivel: 2 };
+const lista5 = api5._condicoesDoCard(ator);
+const html = api5._condTooltipHTML(lista5.find(x => x.id === 'em_chamas'));
+check('quadro: título com ícone e nome', html.includes('🔥') && html.includes('Em chamas'));
+check('quadro: as três linhas (o que faz, duração, como remover)', ['O QUE FAZ', 'DURAÇÃO', 'REMOVER'].every(r => html.includes(r)));
+check('quadro: duração em rodadas quando conhecida', html.includes('2 rodada(s)'));
+check('quadro: sem rodadas usa o texto próprio da condição', api5._condTooltipHTML(lista5.find(x => x.id === 'ferida_aberta')).includes('Até ser curada'));
+check('quadro: condição sem "como remover" não mostra a linha',
+  !api5._condTooltipHTML({ icone: '🐌', nome: 'Lento', valor: '', rodadas: 0, efeito: 'ui.status.lentidao_ef', remover: null, semDuracao: null }).includes('REMOVER'));
+check('quadro escapa HTML do texto', api5._condTooltipHTML({ icone: 'x', nome: '<b>x</b>', valor: '', rodadas: 1, efeito: 'ui.status.lentidao_ef', remover: null }).includes('&lt;b&gt;'));
+const chips = api5._statusCardHTML(ator);
+check('card: um chip focável por condição, sem balão nativo (title)', (chips.match(/class="turn-status-chip"/g) || []).length === 3 && (chips.match(/tabindex="0"/g) || []).length === 3 && !/ title=/.test(chips));
+const dados = [...chips.matchAll(/data-cond="([^"]+)"/g)].map(m => JSON.parse(decodeURIComponent(m[1])));
+check('card: os dados do quadro viajam no chip e voltam idênticos', dados.length === 3 && dados[0].id && dados[0].efeito && dados.every(d => d.nome && 'rodadas' in d));
+check('card sem condições não desenha nada', api5._statusCardHTML({}) === '');
 
 console.log(`\n${PASS} ok, ${FAIL} falhas`);
 process.exit(FAIL ? 1 : 0);

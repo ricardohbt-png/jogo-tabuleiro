@@ -2759,42 +2759,64 @@ const GS = (() => {
   // REGISTRO ÚNICO das condições negativas que o jogo mostra como ícone (card da vez e resumo
   // antes do turno). Cada entrada diz como detectar a condição num ator (herói ou monstro) e
   // devolve {valor, rodadas}: `valor` é o texto curto ao lado do ícone (nível, contagem) e
-  // `rodadas` a duração (0 = sem duração conhecida). `nome` é a CHAVE de idioma, nunca o texto:
-  // este módulo não conhece o I18N, quem desenha traduz com t(nome). `resumo:false` deixa a
-  // condição fora do resumo antes do turno (medo e lentidão só aparecem no card, como sempre).
-  // Condição nova = uma entrada aqui; os dois desenhos passam a mostrá-la.
+  // `rodadas` a duração (0 = sem duração conhecida). `nome`, `efeito`, `remover` e `semDuracao`
+  // são CHAVES de idioma, nunca texto: este módulo não conhece o I18N, quem desenha traduz.
+  // `efeito` = o que a condição faz; `remover(ator, r)` = chave de como acabar (null = não mostrar:
+  // ação de herói não vale para monstro); `semDuracao` = o que dizer quando não há rodadas.
+  // `resumo:false` deixa a condição fora do resumo antes do turno (medo e lentidão só aparecem
+  // no card, como sempre). Condição nova = uma entrada aqui; todos os desenhos passam a mostrá-la.
+  // Só escreva em `efeito`/`remover` regra que o servidor realmente aplica.
   const _numCond = v => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.ceil(n) : 0; };
+  const _TIP = 'ui.condicao.tip.';
+  const _fimDaDuracao = (a, r) => (r.rodadas ? _TIP + 'remover_fim' : null);
+  const _soHeroi = chave => a => (a.class_id ? _TIP + chave : null);
   const CONDICOES = [
     { id: 'sangramento', icone: '🩸', nome: 'ui.condicao.sangramento', resumo: true,
+      efeito: _TIP + 'sangramento.efeito', remover: _soHeroi('sangramento.remover'), semDuracao: _TIP + 'sangramento.sem_duracao',
       detecta: a => { const n = _numCond(a.sangramento_nivel); return n ? { valor: `N${n}`, rodadas: _numCond(a.sangramento_rodadas) } : null; } },
     { id: 'ferida_aberta', icone: '🩹', nome: 'ui.condicao.ferida_aberta_titulo', resumo: true,
+      efeito: 'ui.status.ferida_aberta_ef', remover: () => _TIP + 'ferida_aberta.remover', semDuracao: _TIP + 'ferida_aberta.sem_duracao',
       detecta: a => a.ferida_aberta ? { valor: '', rodadas: 0 } : null },
     { id: 'hemorragia', icone: '🩸', nome: 'ui.condicao.hemorragia', resumo: true,
+      efeito: 'ui.condicao.hemorragia_desc', remover: _soHeroi('hemorragia.remover'), semDuracao: _TIP + 'hemorragia.sem_duracao',
       detecta: a => a.hemorragia ? { valor: '', rodadas: 0 } : null },
     { id: 'em_chamas', icone: '🔥', nome: 'ui.hud.resumo_chamas', resumo: true,
+      efeito: _TIP + 'em_chamas.efeito',
+      // chamas_agua_apaga só é false no Fogo Grego (o servidor grava true nas demais fontes)
+      remover: a => _TIP + (a.chamas_agua_apaga === false ? 'em_chamas.remover_acao' : (a.class_id ? 'em_chamas.remover' : 'em_chamas.remover_agua')),
       detecta: a => { const n = _numCond(a.em_chamas_rodadas); return n ? { valor: '', rodadas: n } : null; } },
     { id: 'acido_residual', icone: '🧪', nome: 'ui.hud.resumo_acido', resumo: true,
+      efeito: _TIP + 'acido_residual.efeito', remover: () => _TIP + 'acido_residual.remover', semDuracao: _TIP + 'acido_residual.sem_duracao',
       detecta: a => { const n = _numCond(a.acido_residual); return n ? { valor: String(n), rodadas: 0 } : null; } },
     { id: 'veneno', icone: '☠️', nome: 'ui.hud.resumo_veneno', resumo: true,
+      efeito: _TIP + 'veneno.efeito',
+      remover: a => _TIP + (a.class_id ? 'veneno.remover' : 'remover_fim'),
       detecta: a => {
         if (!Array.isArray(a.efeitos_veneno) || !a.efeitos_veneno.length) return null;
         const maior = Math.max(0, ...a.efeitos_veneno.map(e => _numCond(e && e.duracao)));
         return { valor: a.efeitos_veneno.length > 1 ? `×${a.efeitos_veneno.length}` : '', rodadas: maior };
       } },
     { id: 'sono', icone: '💤', nome: 'ui.hud.resumo_sono', resumo: true,
+      efeito: _TIP + 'sono.efeito', remover: () => _TIP + 'sono.remover',
       detecta: a => { const n = _numCond(a.dormindo_rodadas); return n ? { valor: '', rodadas: n } : null; } },
     { id: 'paralisia', icone: '🧊', nome: 'ui.hud.resumo_paralisia', resumo: true,
+      efeito: 'ui.status.paralisado_ef', remover: () => _TIP + 'paralisia.remover',
       detecta: a => { const n = _numCond(a.paralisado_rodadas); return n ? { valor: '', rodadas: n } : null; } },
     { id: 'cegueira', icone: '🙈', nome: 'ui.hud.resumo_cegueira', resumo: true,
+      efeito: _TIP + 'cegueira.efeito', remover: _fimDaDuracao,
       detecta: a => { const n = _numCond(a.cego_rodadas); return n ? { valor: '', rodadas: n } : null; } },
     { id: 'petrificacao', icone: '🪨', nome: 'ui.condicao.petrificacao', resumo: true,
+      efeito: _TIP + 'petrificacao.efeito', remover: () => 'ui.condicao.petrificacao_purificacao', semDuracao: _TIP + 'petrificacao.sem_duracao',
       detecta: a => { const n = _numCond(a.petrificacao_marcas); return n ? { valor: String(n), rodadas: 0 } : null; } },
     { id: 'medo', icone: '😨', nome: 'ui.status.card.medo', resumo: false,
+      efeito: 'ui.status.medo_ef', remover: _fimDaDuracao,
       detecta: a => a.com_medo ? { valor: '', rodadas: _numCond(a.medo_rodadas) } : null },
     { id: 'lento', icone: '🐌', nome: 'ui.status.card.lento', resumo: false,
+      efeito: 'ui.status.lentidao_ef', remover: _fimDaDuracao,
       detecta: a => a.lento ? { valor: '', rodadas: _numCond(a.lento_rodadas) } : null },
   ];
-  // Condições ativas do ator, na ordem do registro: [{id, icone, nome, valor, rodadas}].
+  // Condições ativas do ator, na ordem do registro:
+  // [{id, icone, nome, valor, rodadas, efeito, remover, semDuracao}] (chaves de idioma).
   // `soResumo` mantém só as que entram no resumo antes do turno.
   function condicoesDe(ator, soResumo) {
     const out = [];
@@ -2802,7 +2824,8 @@ const GS = (() => {
     for (const c of CONDICOES) {
       if (soResumo && !c.resumo) continue;
       const r = c.detecta(ator);
-      if (r) out.push({ id: c.id, icone: c.icone, nome: c.nome, valor: r.valor, rodadas: r.rodadas });
+      if (r) out.push({ id: c.id, icone: c.icone, nome: c.nome, valor: r.valor, rodadas: r.rodadas,
+        efeito: c.efeito, remover: c.remover ? c.remover(ator, r) : null, semDuracao: c.semDuracao || null });
     }
     return out;
   }
