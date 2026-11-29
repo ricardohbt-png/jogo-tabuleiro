@@ -26543,15 +26543,14 @@ function _mpAtivavel(a, monster = null){
   return a.source === 'heroi' || a.source === 'guilda';
 }
 
+// Condições do monstro para a ficha do Mestre: o que o registro (GS.condicoesDe) reconhece vira chip
+// com o tooltip padrão; o que o registro não cobre (movimento reduzido, oculto) segue como texto.
 function _mpCondicoes(m){
-  const c = [];
-  if(m.com_medo || m.medo_rodadas > 0) c.push('😰 amedrontado');
-  if(m.perde_turno)                    c.push('💫 atordoado');
-  if((m.efeitos_veneno || []).length)  c.push('🧪 envenenado');
-  if(m.mov_reduzido_rodadas > 0)       c.push(t('ui.mestre.movimento_reduzido'));
-  if(m.oculto_sombras)                 c.push('🌫️ oculto');
-  if(m.em_chamas_rodadas > 0)          c.push('🔥 em chamas');
-  return c;
+  const chips = _condsTraduzidas(GS.condicoesDe(m, false, GS.gameState));
+  const extras = [];
+  if(m.mov_reduzido_rodadas > 0) extras.push(t('ui.mestre.movimento_reduzido'));
+  if(m.oculto_sombras)           extras.push('🌫️ ' + t('ui.mestre.oculto'));
+  return {chips, extras};
 }
 
 // Efeitos temporários do monstro para a ficha aberta com C no modo de teste.
@@ -26742,7 +26741,9 @@ function _mpAbaAtivo(state){
   }
 
   const cond = _mpCondicoes(m);
-  if(cond.length) h += `<div class="mp-cond">${cond.map(c=>`<span>${c}</span>`).join('')}</div>`;
+  if(cond.chips.length || cond.extras.length){
+    h += `<div class="mp-cond">${cond.chips.map(c => `<span tabindex="0" data-cond="${encodeURIComponent(JSON.stringify(c))}">${c.icone} ${_esc(c.nome)}${c.rodadas ? ' · ' + c.rodadas : ''}</span>`).join('')}${cond.extras.map(c => `<span>${_esc(c)}</span>`).join('')}</div>`;
+  }
 
   h += `<div class="mp-attrs">${t('ui.atributo.sigla.str_')} ${m.str_ ?? '—'} · ${t('ui.atributo.sigla.dex')} ${m.dex ?? '—'} · ${t('ui.atributo.sigla.con_')} ${m.con_ ?? '—'} · ${t('ui.atributo.sigla.int_')} ${m.int_ ?? '—'}
         &nbsp;|&nbsp; ${t('ui.save.abrev.fort')} ${m.fort ?? '—'} · ${t('ui.save.abrev.ref')} ${m.ref_ ?? '—'} · ${t('ui.save.abrev.von')} ${m.will ?? '—'}</div>`;

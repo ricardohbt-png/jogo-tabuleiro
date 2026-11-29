@@ -8455,6 +8455,10 @@ window.LANG_INTERFACE = {
     "en": "👣 MOVEMENT",
     "pt": "👣 MOVIMENTO"
   },
+  "ui.mestre.oculto": {
+    "en": "hidden",
+    "pt": "oculto"
+  },
   "ui.mestre.movimento_reduzido": {
     "en": "🐌 reduced movement",
     "pt": "🐌 movimento reduzido"
