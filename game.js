@@ -7308,8 +7308,8 @@ function _initiativeActorKey(actor){
   return actor?.kind && actor?.id != null ? `${actor.kind}:${String(actor.id)}` : '';
 }
 // Rótulos das condições do resumo: a lista e as regras moram em GS.condicoesDe (registro único).
-function _turnBriefConditionLabels(player){
-  return GS.condicoesDe(player, true).map(c => `${c.icone} ${t(c.nome)}`);
+function _turnBriefConditionLabels(player, estado){
+  return GS.condicoesDe(player, true, estado).map(c => `${c.icone} ${t(c.nome)}`);
 }
 function _turnBriefCollect(msg, me, brief){
   const eventKey = `p:${me.id}`;
@@ -7317,7 +7317,7 @@ function _turnBriefCollect(msg, me, brief){
     if(String(event?.entity_key || '') === eventKey) brief.damage += Math.max(0, Number(event.amount) || 0);
   for(const event of msg?.positive_effect_events || [])
     if(String(event?.entity_key || '') === eventKey) brief.healing += Math.max(0, Number(event.amount) || 0);
-  const active = new Set(_turnBriefConditionLabels(me));
+  const active = new Set(_turnBriefConditionLabels(me, msg));
   if(brief.snapshot){
     for(const label of active) if(!brief.seenConditions.has(label))
       brief.conditionChanges.push({label, gained:true});
@@ -7374,7 +7374,7 @@ function updateTurnBrief(msg, collect = true){
     changes.push(`${change.gained ? '+' : '−'} ${change.label}`);
   if(!changes.length) changes.push(t('ui.hud.resumo_sem_mudancas'));
   const now = [];
-  const activeConditions = _turnBriefConditionLabels(me);
+  const activeConditions = _turnBriefConditionLabels(me, msg);
   if(me.moeda_sorte_ativa) activeConditions.push(`🪙 ${t('ui.hud.moeda_da_sorte_ativa')}`);
   if(activeConditions.length) now.push(`${t('ui.hud.resumo_condicoes')}: ${activeConditions.join(', ')}`);
 
@@ -28714,8 +28714,8 @@ function _atorDaVezParaCard(state){
 // cada uma vira um ícone com a duração (rodadas) ou o nível, em vez de só no log.
 // A lista e as regras de detecção moram em GS.condicoesDe (registro único); aqui só se traduz o nome.
 function _condicoesDoCard(a){
-  return GS.condicoesDe(a).map(c => ({id: c.id, icone: c.icone, nome: t(c.nome), valor: c.valor, rodadas: c.rodadas,
-    efeito: c.efeito, remover: c.remover, semDuracao: c.semDuracao}));
+  return GS.condicoesDe(a, false, GS.gameState).map(c => ({id: c.id, icone: c.icone, nome: t(c.nome), valor: c.valor, rodadas: c.rodadas,
+    efeito: c.efeito, remover: c.remover, semDuracao: c.semDuracao, fonte: c.fonte}));
 }
 // Tooltip padrão de uma condição: o que faz, quanto dura e como acabar. As regras (e as chaves de
 // texto) vêm do registro GS.condicoesDe; aqui só se monta o quadro. Aparece na hora, sem o atraso
@@ -28725,6 +28725,7 @@ function _condTooltipHTML(c){
   const duracao = c.rodadas ? t('ui.condicao.tip.duracao_n', {n: c.rodadas}) : t(c.semDuracao || 'ui.condicao.tip.duracao_indef');
   return `<div class="cond-tip-titulo">${c.icone} ${_esc(c.nome)}${c.valor ? ' ' + _esc(c.valor) : ''}</div>`
     + linha('ui.condicao.tip.rotulo_efeito', t(c.efeito))
+    + (c.fonte ? linha('ui.condicao.tip.rotulo_fonte', c.fonte) : '')
     + linha('ui.condicao.tip.rotulo_duracao', duracao)
     + (c.remover ? linha('ui.condicao.tip.rotulo_remover', t(c.remover)) : '');
 }

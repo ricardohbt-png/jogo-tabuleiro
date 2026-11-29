@@ -2814,6 +2814,42 @@ const GS = (() => {
     { id: 'lento', icone: '🐌', nome: 'ui.status.card.lento', resumo: false,
       efeito: 'ui.status.lentidao_ef', remover: _fimDaDuracao,
       detecta: a => a.lento ? { valor: '', rodadas: _numCond(a.lento_rodadas) } : null },
+    // Condições que dependem do estado do jogo ou de campos do herói (só heróis têm class_id).
+    // Silêncio: o servidor (_em_silencio) olha a zona `silencio` ativa, quadrada (lado padrão 4,
+    // canto central cx,cy) que contém a casa do herói, salvo imunidade até a rodada atual.
+    { id: 'silencio', icone: '🔇', nome: _TIP + 'silencio.nome', resumo: true,
+      efeito: _TIP + 'silencio.efeito', remover: () => 'ui.silencio.sair', semDuracao: 'ui.silencio.duracao',
+      detecta: (a, estado) => {
+        if (!a.class_id || !estado || !Array.isArray(a.pos)) return null;
+        const rodada = Number(estado.round != null ? estado.round : estado.round_num) || 0;
+        if (Number(a.imune_silencio_ate || 0) >= rodada && a.imune_silencio_ate != null) return null;
+        const dentro = z => {
+          if (!z || !z.ativa || z.tipo !== 'silencio') return false;
+          const h = Math.floor((Number(z.lado) || 4) / 2);
+          return a.pos[0] >= z.cx - h + 1 && a.pos[0] <= z.cx + h && a.pos[1] >= z.cy - h + 1 && a.pos[1] <= z.cy + h;
+        };
+        return (estado.zonas_especiais || []).some(dentro) ? { valor: '', rodadas: 0 } : null;
+      } },
+    // Agarrado: `preso` + `preso_por` (o servidor solta quem estiver preso quando o captor morre).
+    // A fonte é o nome do monstro que segura, quando ele está na lista do estado.
+    { id: 'agarrado', icone: '🐊', nome: _TIP + 'agarrado.nome', resumo: true,
+      efeito: _TIP + 'agarrado.efeito', remover: () => _TIP + 'agarrado.remover', semDuracao: 'ui.agarrado.duracao',
+      detecta: (a, estado) => {
+        if (!a.class_id || !a.preso || a.preso_por == null || a.engolido || a.bau_engolido) return null;
+        const captor = estado && (estado.monsters || []).find(m => String(m.id) === String(a.preso_por));
+        return { valor: '', rodadas: 0, fonte: captor ? (captor.name || captor.nome || null) : null };
+      } },
+    // Derrubado: o aviso diz "sem movimento no próximo turno" enquanto o campo existir.
+    { id: 'derrubado', icone: '💥', nome: _TIP + 'derrubado.nome', resumo: true,
+      efeito: _TIP + 'derrubado.efeito', remover: () => _TIP + 'derrubado.remover', semDuracao: 'ui.derrubado.duracao_proximo',
+      detecta: a => (a.class_id && a.derrubado_sem_movimento) ? { valor: '', rodadas: 0 } : null },
+    { id: 'cola', icone: '🍯', nome: _TIP + 'cola.nome', resumo: true,
+      efeito: _TIP + 'cola.efeito', remover: _fimDaDuracao,
+      detecta: a => (a.class_id && a.cola_sem_movimento) ? { valor: '', rodadas: _numCond(a.mov_reduzido_rodadas) } : null },
+    // Perde o turno (teia, rede, atordoamento): o servidor consome a marca ao encerrar o turno perdido.
+    { id: 'imobilizado', icone: '🕸️', nome: _TIP + 'imobilizado.nome', resumo: true,
+      efeito: _TIP + 'imobilizado.efeito', remover: () => _TIP + 'imobilizado.remover',
+      detecta: a => a.perde_turno ? { valor: '', rodadas: _numCond(a.perde_turno_rodadas) || 1 } : null },
   ];
   // ── Avisos de condição: janela completa só na 1ª vez (puro) ───────────────
   // Os avisos de condição repetem a mesma janela a cada ocorrência. Aqui se decide, por TIPO de
@@ -2839,16 +2875,18 @@ const GS = (() => {
   }
 
   // Condições ativas do ator, na ordem do registro:
-  // [{id, icone, nome, valor, rodadas, efeito, remover, semDuracao}] (chaves de idioma).
-  // `soResumo` mantém só as que entram no resumo antes do turno.
-  function condicoesDe(ator, soResumo) {
+  // [{id, icone, nome, valor, rodadas, efeito, remover, semDuracao, fonte}] (chaves de idioma; `fonte` é
+  // o NOME de quem causou, quando se sabe). `soResumo` mantém só as que entram no resumo antes do turno.
+  // `estado` (o game_state) é opcional: só as condições que dependem dele (silêncio, fonte do agarrão) o usam.
+  function condicoesDe(ator, soResumo, estado) {
     const out = [];
     if (!ator) return out;
     for (const c of CONDICOES) {
       if (soResumo && !c.resumo) continue;
-      const r = c.detecta(ator);
+      const r = c.detecta(ator, estado);
       if (r) out.push({ id: c.id, icone: c.icone, nome: c.nome, valor: r.valor, rodadas: r.rodadas,
-        efeito: c.efeito, remover: c.remover ? c.remover(ator, r) : null, semDuracao: c.semDuracao || null });
+        efeito: c.efeito, remover: c.remover ? c.remover(ator, r) : null, semDuracao: c.semDuracao || null,
+        fonte: r.fonte || null });
     }
     return out;
   }

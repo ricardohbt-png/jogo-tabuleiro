@@ -43,33 +43,53 @@ check('medo/lentidão/cegueira: "termina ao fim" só quando há duração',
 check('sem duração conhecida, a condição diz até quando vale',
   GS.condicoesDe({ ferida_aberta: true })[0].semDuracao === 'ui.condicao.tip.ferida_aberta.sem_duracao');
 
+console.log('\n[1c] Condições que dependem do estado do jogo (silêncio, agarrado) e campos do herói');
+const heroi = (extra = {}) => Object.assign({ class_id: 'mage', pos: [5, 5] }, extra);
+const zona = (extra = {}) => Object.assign({ tipo: 'silencio', ativa: true, cx: 5, cy: 5, lado: 4 }, extra);
+const est = (zonas, extra = {}) => Object.assign({ round: 3, zonas_especiais: zonas, monsters: [{ id: 'm7', name: 'Crocodilo' }] }, extra);
+const tem = (a, e, id) => GS.condicoesDe(a, false, e).some(c => c.id === id);
+check('silêncio: herói dentro da zona quadrada (lado 4 cobre cx-1..cx+2)', tem(heroi(), est([zona()]), 'silencio') && tem(heroi({ pos: [7, 7] }), est([zona()]), 'silencio'));
+check('silêncio: fora da zona, zona inativa ou de outro tipo não conta', !tem(heroi({ pos: [8, 5] }), est([zona()]), 'silencio') && !tem(heroi(), est([zona({ ativa: false })]), 'silencio') && !tem(heroi(), est([zona({ tipo: 'escuridao' })]), 'silencio'));
+check('silêncio: imunidade até a rodada atual protege; expirada não', !tem(heroi({ imune_silencio_ate: 3 }), est([zona()]), 'silencio') && tem(heroi({ imune_silencio_ate: 2 }), est([zona()]), 'silencio'));
+check('silêncio: zona sem "lado" usa o padrão do servidor (4, cobre até cx+2)', tem(heroi({ pos: [7, 7] }), est([{ tipo: 'silencio', ativa: true, cx: 5, cy: 5 }]), 'silencio') && !tem(heroi({ pos: [8, 7] }), est([{ tipo: 'silencio', ativa: true, cx: 5, cy: 5 }]), 'silencio'));
+check('silêncio: sem estado, ou num monstro, não aparece', !tem(heroi(), undefined, 'silencio') && !tem({ pos: [5, 5] }, est([zona()]), 'silencio'));
+let ag = GS.condicoesDe(heroi({ preso: true, preso_por: 'm7' }), false, est([])).find(c => c.id === 'agarrado');
+check('agarrado: aparece com a fonte (nome do monstro que agarra)', !!ag && ag.fonte === 'Crocodilo');
+check('agarrado: sem o monstro na lista, aparece sem fonte', GS.condicoesDe(heroi({ preso: true, preso_por: 'zz' }), false, est([])).find(c => c.id === 'agarrado').fonte === null);
+check('agarrado: preso sem captor, engolido ou monstro não contam', !tem(heroi({ preso: true }), est([]), 'agarrado') && !tem(heroi({ preso: true, preso_por: 'm7', engolido: true }), est([]), 'agarrado') && !tem({ preso: true, preso_por: 'm7' }, est([]), 'agarrado'));
+check('derrubado e cola só em herói; cola leva a duração', tem(heroi({ derrubado_sem_movimento: true }), undefined, 'derrubado') && !tem({ derrubado_sem_movimento: true }, undefined, 'derrubado')
+  && GS.condicoesDe(heroi({ cola_sem_movimento: true, mov_reduzido_rodadas: 2 })).find(c => c.id === 'cola').rodadas === 2);
+check('imobilizado: perde o turno, no mínimo 1 rodada', GS.condicoesDe({ perde_turno: true }).find(c => c.id === 'imobilizado').rodadas === 1 && GS.condicoesDe({ perde_turno: true, perde_turno_rodadas: 2 })[0].rodadas === 2);
+check('as novas entram no resumo antes do turno', ids(GS.condicoesDe(heroi({ preso: true, preso_por: 'm7', derrubado_sem_movimento: true }), true, est([zona()]))) === 'silencio,agarrado,derrubado');
+
 console.log('\n[2] Resumo antes do turno: só as condições marcadas');
-const tudo = { sangramento_nivel: 1, ferida_aberta: true, hemorragia: true, em_chamas_rodadas: 1, acido_residual: 1,
+const tudo = { class_id: 'mage', pos: [5, 5], preso: true, preso_por: 'm7', derrubado_sem_movimento: true, cola_sem_movimento: true, mov_reduzido_rodadas: 2, perde_turno: true, sangramento_nivel: 1, ferida_aberta: true, hemorragia: true, em_chamas_rodadas: 1, acido_residual: 1,
   efeitos_veneno: [{ duracao: 1 }], dormindo_rodadas: 1, paralisado_rodadas: 1, cego_rodadas: 1, petrificacao_marcas: 1,
   com_medo: true, lento: true };
-check('o card mostra as 12', GS.condicoesDe(tudo).length === 12);
-check('o resumo deixa medo e lentidão de fora', ids(GS.condicoesDe(tudo, true)) === ids(GS.condicoesDe(tudo)).replace(',medo,lento', ''));
+const estadoTudo = { round: 3, zonas_especiais: [{ tipo: 'silencio', ativa: true, cx: 5, cy: 5, lado: 4 }], monsters: [{ id: 'm7', name: 'Crocodilo' }] };
+check('o card mostra as 17 (12 antigas + silêncio, agarrado, derrubado, cola, imobilizado)', GS.condicoesDe(tudo, false, estadoTudo).length === 17);
+check('o resumo deixa medo e lentidão de fora', ids(GS.condicoesDe(tudo, true, estadoTudo)) === ids(GS.condicoesDe(tudo, false, estadoTudo)).replace(',medo,lento', ''));
 
 console.log('\n[3] Cada condição tem ícone e nome nos dois idiomas');
 const LANG_FILES = ['strings', 'catalogo', 'composto', 'interface', 'erros', 'narracao', 'tutorial'];
 for (const f of LANG_FILES) eval(fs.readFileSync(path.join(raiz, 'src', 'lang', f + '.js'), 'utf8'));
 const DICT = global.window.LANG_STRINGS;
-const tem = k => { const e = DICT[k]; return !!(e && e.pt && e.en); };
+const temTexto = k => { const e = DICT[k]; return !!(e && e.pt && e.en); };
 const params = txt => (String(txt).match(/\{[a-z_]+\}/g) || []).sort().join();
-for (const cond of GS.condicoesDe(tudo)) {
-  check(`${cond.id}: ícone e chave "${cond.nome}" com pt e en`, !!cond.icone && tem(cond.nome));
-  check(`${cond.id}: "o que faz" tem texto pt e en`, tem(cond.efeito));
+for (const cond of GS.condicoesDe(tudo, false, estadoTudo)) {
+  check(`${cond.id}: ícone e chave "${cond.nome}" com pt e en`, !!cond.icone && temTexto(cond.nome));
+  check(`${cond.id}: "o que faz" tem texto pt e en`, temTexto(cond.efeito));
 }
 // toda variação de "como remover" e de "sem duração" (herói, monstro, fogo grego) tem texto nos dois idiomas
 const variantes = [{}, { class_id: 'mage' }, { class_id: 'mage', chamas_agua_apaga: false }, { chamas_agua_apaga: false }];
 const chaves = new Set();
-for (const v of variantes) for (const cond of GS.condicoesDe(Object.assign({}, tudo, v, { medo_rodadas: 0 }))) {
+for (const v of variantes) for (const cond of GS.condicoesDe(Object.assign({}, tudo, v, { medo_rodadas: 0 }), false, estadoTudo)) {
   if (cond.remover) chaves.add(cond.remover);
   if (cond.semDuracao) chaves.add(cond.semDuracao);
 }
 for (const k of ['ui.condicao.tip.rotulo_efeito', 'ui.condicao.tip.rotulo_duracao', 'ui.condicao.tip.rotulo_remover',
   'ui.condicao.tip.duracao_n', 'ui.condicao.tip.duracao_indef']) chaves.add(k);
-for (const k of chaves) check(`chave "${k}" com pt e en e mesmos {parâmetros}`, tem(k) && params(DICT[k].pt) === params(DICT[k].en));
+for (const k of chaves) check(`chave "${k}" com pt e en e mesmos {parâmetros}`, temTexto(k) && params(DICT[k].pt) === params(DICT[k].en));
 
 console.log('\n[4] game.js usa o registro (comportamento, sem procurar texto)');
 const game = U.ler('game.js');
@@ -81,7 +101,7 @@ check('card traduz o nome e mantém ícone, valor e duração',
   card.length === 2 && card[0].nome === 'T:ui.hud.resumo_chamas' && card[0].rodadas === 2 && card[0].icone === '🔥');
 const resumo = fn._turnBriefConditionLabels({ em_chamas_rodadas: 2, com_medo: true });
 check('resumo usa só as condições do resumo, com ícone + nome', resumo.length === 1 && resumo[0] === '🔥 T:ui.hud.resumo_chamas');
-check('os dois desenhos consultam o registro', log.length === 2 && log[0][1] === undefined && log[1][1] === true);
+check('os dois desenhos consultam o registro (card completo, resumo só com as do resumo)', log.length === 2 && !log[0][1] && log[1][1] === true);
 
 console.log('\n[5] Quadro padrão da condição e chip do card');
 const textos = { 'ui.condicao.tip.rotulo_efeito': 'O QUE FAZ', 'ui.condicao.tip.rotulo_duracao': 'DURAÇÃO', 'ui.condicao.tip.rotulo_remover': 'REMOVER' };
@@ -101,6 +121,8 @@ const chips = api5._statusCardHTML(ator);
 check('card: um chip focável por condição, sem balão nativo (title)', (chips.match(/class="turn-status-chip"/g) || []).length === 3 && (chips.match(/tabindex="0"/g) || []).length === 3 && !/ title=/.test(chips));
 const dados = [...chips.matchAll(/data-cond="([^"]+)"/g)].map(m => JSON.parse(decodeURIComponent(m[1])));
 check('card: os dados do quadro viajam no chip e voltam idênticos', dados.length === 3 && dados[0].id && dados[0].efeito && dados.every(d => d.nome && 'rodadas' in d));
+const comFonte = api5._condTooltipHTML({ icone: '🐊', nome: 'Agarrado', valor: '', rodadas: 0, efeito: 'ui.condicao.tip.agarrado.efeito', remover: null, semDuracao: 'ui.agarrado.duracao', fonte: 'Crocodilo' });
+check('quadro: a linha "Fonte" aparece quando se sabe quem causou, e só então', comFonte.includes('Fonte') && comFonte.includes('Crocodilo') && !api5._condTooltipHTML({ icone: 'x', nome: 'y', valor: '', rodadas: 1, efeito: 'ui.status.lentidao_ef', remover: null }).includes('Fonte'));
 check('card sem condições não desenha nada', api5._statusCardHTML({}) === '');
 
 console.log(`\n${PASS} ok, ${FAIL} falhas`);

@@ -2540,6 +2540,20 @@ window.LANG_INTERFACE = {
     "en": "Bleeding level {n}: {dano} HP of recurring damage per round.",
     "pt": "Sangramento nível {n}: {dano} PV de dano recorrente por rodada."
   },
+  "ui.condicao.tip.rotulo_fonte": {"en":"Source","pt":"Fonte"},
+  "ui.condicao.tip.silencio.nome": {"en":"Silence","pt":"Silêncio"},
+  "ui.condicao.tip.silencio.efeito": {"en":"You cannot cast spells and Heroic Song bonuses are suppressed.","pt":"Não pode lançar magias e os bônus da Canção Heroica ficam suspensos."},
+  "ui.condicao.tip.agarrado.nome": {"en":"Grappled","pt":"Agarrado"},
+  "ui.condicao.tip.agarrado.efeito": {"en":"You cannot move and suffer −2 to attack rolls.","pt":"Não pode se mover e sofre −2 nas rolagens de ataque."},
+  "ui.condicao.tip.agarrado.remover": {"en":"At the start of each turn you automatically try to escape (saving throw); it ends when you escape or the monster is defeated.","pt":"No início de cada turno você tenta escapar sozinho (teste de resistência); termina ao escapar ou se o monstro for derrotado."},
+  "ui.condicao.tip.derrubado.nome": {"en":"Knocked down","pt":"Derrubado"},
+  "ui.condicao.tip.derrubado.efeito": {"en":"No movement; you can still attack and take other actions.","pt":"Sem movimento; ainda pode atacar e usar outras ações."},
+  "ui.condicao.tip.derrubado.remover": {"en":"Ends by itself: movement returns after the affected turn.","pt":"Termina sozinho: o movimento volta depois do turno afetado."},
+  "ui.condicao.tip.cola.nome": {"en":"Stuck in glue","pt":"Preso na cola"},
+  "ui.condicao.tip.cola.efeito": {"en":"Sticks your feet to the floor and prevents movement.","pt":"Prende os pés ao chão e impede o deslocamento."},
+  "ui.condicao.tip.imobilizado.nome": {"en":"Immobilized","pt":"Imobilizado"},
+  "ui.condicao.tip.imobilizado.efeito": {"en":"Loses the turn and cannot act.","pt":"Perde o turno e não pode agir."},
+  "ui.condicao.tip.imobilizado.remover": {"en":"Ends when the lost turn is over.","pt":"Termina quando o turno perdido acaba."},
   "ui.condicao.tip.rotulo_efeito": {
     "en": "What it does",
     "pt": "O que faz"
