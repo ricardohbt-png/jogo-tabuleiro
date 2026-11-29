@@ -7205,6 +7205,37 @@ function _nomesAntesDeVoltar(state){
     .map(b => b.querySelector('.initiative-actor-name')?.textContent || '')
     .filter(Boolean);
 }
+// Ícones de condição sobre o retrato: no máximo 3 chips visíveis, CONTANDO o "+N" (a coluna é estreita:
+// 3 chips de 14 px cabem na altura do retrato). Até 3 condições: 3 ícones; mais que isso: 2 ícones e
+// "+N". O tooltip é o mesmo do card da vez.
+const _INICIATIVA_CONDS_MAX = 3;
+function _chipCondIniciativa(c){
+  const chip = document.createElement('span');
+  chip.className = 'initiative-cond';
+  chip.tabIndex = 0;
+  chip.dataset.cond = encodeURIComponent(JSON.stringify(c));
+  chip.textContent = c.icone;
+  chip.setAttribute('aria-label', `${c.nome}${c.valor ? ' ' + c.valor : ''}${c.rodadas ? ` · ${t('ui.status.card.rodadas', {n: c.rodadas})}` : ''}`);
+  return chip;
+}
+function _condsIniciativaEl(conds){
+  const lista = _condsTraduzidas(conds);
+  const box = document.createElement('span');
+  box.className = 'initiative-conds';
+  const cabem = lista.length <= _INICIATIVA_CONDS_MAX ? lista.length : _INICIATIVA_CONDS_MAX - 1;
+  lista.slice(0, cabem).forEach(c => box.appendChild(_chipCondIniciativa(c)));
+  if(lista.length > cabem){
+    const resto = lista.slice(cabem);
+    const mais = document.createElement('span');
+    mais.className = 'initiative-cond initiative-cond-more';
+    mais.tabIndex = 0;
+    mais.textContent = `+${resto.length}`;
+    mais.dataset.condLista = encodeURIComponent(JSON.stringify(resto.map(c => ({icone: c.icone, nome: c.nome, valor: c.valor, rodadas: c.rodadas}))));
+    mais.setAttribute('aria-label', `${t('ui.condicao.tip.mais', {n: resto.length})}: ${resto.map(c => c.nome).join(', ')}`);
+    box.appendChild(mais);
+  }
+  return box;
+}
 function updateInitiativeTrack(state){
   const track = $('initiative-track'), list = $('initiative-track-actors');
   if(!track || !list) return;
@@ -7241,7 +7272,11 @@ function updateInitiativeTrack(state){
       monster,
       portrait,
       name: String(actor.name || actor.class_id || actor.type || actor.id),
-      icon: actor.emoji || (monster ? '👹' : '🛡️')
+      icon: actor.emoji || (monster ? '👹' : '🛡️'),
+      // As condições vêm do registro (o mesmo do card e do painel); quem já passou pelos filtros de
+      // visão acima é quem o jogador pode ver, então os ícones não revelam nada a mais.
+      conds: GS.condicoesDe(actor, false, state).map(c => ({id: c.id, icone: c.icone, nome: c.nome, valor: c.valor,
+        rodadas: c.rodadas, efeito: c.efeito, remover: c.remover, semDuracao: c.semDuracao, fonte: c.fonte}))
     });
   }
   track.hidden = !entries.length;
@@ -7260,7 +7295,7 @@ function updateInitiativeTrack(state){
   track.setAttribute('aria-label', title);
   const focusedKey = list.contains(document.activeElement) ? document.activeElement.dataset.actorKey : null;
   let focusTarget = null;
-  list.replaceChildren(...entries.map(({key, id, monster, portrait, name, icon}, index) => {
+  list.replaceChildren(...entries.map(({key, id, monster, portrait, name, icon, conds}, index) => {
     // Na prévia do Esperar ninguém está "agora": quem esperou aparece no fim, tracejado.
     const esperando = previa && key === currentKey;
     const active = !previa && key === currentKey;
@@ -7296,6 +7331,7 @@ function updateInitiativeTrack(state){
     label.textContent = name;
     button.append(frame, position, label);
     item.appendChild(button);
+    if(conds && conds.length) item.appendChild(_condsIniciativaEl(conds));
     return item;
   }));
   list.scrollTop = 0;
@@ -28713,9 +28749,14 @@ function _atorDaVezParaCard(state){
 // Condições negativas de um ator (herói ou monstro) para o card da vez:
 // cada uma vira um ícone com a duração (rodadas) ou o nível, em vez de só no log.
 // A lista e as regras de detecção moram em GS.condicoesDe (registro único); aqui só se traduz o nome.
-function _condicoesDoCard(a){
-  return GS.condicoesDe(a, false, GS.gameState).map(c => ({id: c.id, icone: c.icone, nome: t(c.nome), valor: c.valor, rodadas: c.rodadas,
+// Forma única das condições que viram ícone (card da vez e coluna de iniciativa): o registro entrega
+// CHAVES de idioma; aqui só se traduz o nome.
+function _condsTraduzidas(lista){
+  return lista.map(c => ({id: c.id, icone: c.icone, nome: t(c.nome), valor: c.valor, rodadas: c.rodadas,
     efeito: c.efeito, remover: c.remover, semDuracao: c.semDuracao, fonte: c.fonte}));
+}
+function _condicoesDoCard(a){
+  return _condsTraduzidas(GS.condicoesDe(a, false, GS.gameState));
 }
 // Tooltip padrão de uma condição: o que faz, quanto dura e como acabar. As regras (e as chaves de
 // texto) vêm do registro GS.condicoesDe; aqui só se monta o quadro. Aparece na hora, sem o atraso
@@ -28729,11 +28770,21 @@ function _condTooltipHTML(c){
     + linha('ui.condicao.tip.rotulo_duracao', duracao)
     + (c.remover ? linha('ui.condicao.tip.rotulo_remover', t(c.remover)) : '');
 }
+// Quadro do "+N" da coluna de iniciativa: as condições que não couberam nos ícones.
+function _condTooltipListaHTML(lista){
+  const itens = lista.map(c => `<div class="cond-tip-linha"><span>${c.icone} ${_esc(c.nome)}${c.valor ? ' ' + _esc(c.valor) : ''}${c.rodadas ? ` · ${_esc(t('ui.status.card.rodadas', {n: c.rodadas}))}` : ''}</span></div>`).join('');
+  return `<div class="cond-tip-titulo">${_esc(t('ui.condicao.tip.mais', {n: lista.length}))}</div>${itens}`;
+}
+const _CHIP_COND = '[data-cond], [data-cond-lista]';
 let _condTipEl = null;
 function _condTipEsconder(){ if(_condTipEl) _condTipEl.hidden = true; }
 function _condTipMostrar(chip){
-  let c;
-  try { c = JSON.parse(decodeURIComponent(chip.dataset.cond)); } catch(e){ return; }
+  let html;
+  try {
+    html = chip.dataset.condLista
+      ? _condTooltipListaHTML(JSON.parse(decodeURIComponent(chip.dataset.condLista)))
+      : _condTooltipHTML(JSON.parse(decodeURIComponent(chip.dataset.cond)));
+  } catch(e){ return; }
   if(!_condTipEl){
     _condTipEl = document.createElement('div');
     _condTipEl.id = 'cond-tooltip';
@@ -28741,24 +28792,33 @@ function _condTipMostrar(chip){
     _condTipEl.setAttribute('role', 'tooltip');
     document.body.appendChild(_condTipEl);
   }
-  _condTipEl.innerHTML = _condTooltipHTML(c);
+  _condTipEl.innerHTML = html;
   _condTipEl.hidden = false;
   const ancora = chip.getBoundingClientRect(), caixa = _condTipEl.getBoundingClientRect(), m = 8;
-  // Em cima do ícone (o card fica no canto inferior); se não couber, embaixo.
-  let y = ancora.top - caixa.height - 6;
-  if(y < m) y = ancora.bottom + 6;
-  const x = Math.max(m, Math.min(ancora.left, window.innerWidth - caixa.width - m));
+  let x, y;
+  if(chip.closest && chip.closest('.initiative-actor')){
+    // Coluna de iniciativa (borda esquerda): ao lado do ícone, sem cobrir o retrato nem a fila.
+    x = ancora.right + 10;
+    if(x + caixa.width > window.innerWidth - m) x = ancora.left - caixa.width - 10;
+    y = ancora.top;
+  } else {
+    // Card da vez (canto inferior): em cima do ícone; se não couber, embaixo.
+    y = ancora.top - caixa.height - 6;
+    if(y < m) y = ancora.bottom + 6;
+    x = ancora.left;
+  }
+  x = Math.max(m, Math.min(x, window.innerWidth - caixa.width - m));
   _condTipEl.style.left = x + 'px';
   _condTipEl.style.top = Math.max(m, Math.min(y, window.innerHeight - caixa.height - m)) + 'px';
 }
 // Delegado no documento: o HUD é redesenhado por innerHTML e apagaria ouvintes presos aos ícones.
-document.addEventListener('mouseover', ev => { const chip = ev.target.closest && ev.target.closest('.turn-status-chip[data-cond]'); if(chip) _condTipMostrar(chip); });
+document.addEventListener('mouseover', ev => { const chip = ev.target.closest && ev.target.closest(_CHIP_COND); if(chip) _condTipMostrar(chip); });
 document.addEventListener('mouseout', ev => {
-  const chip = ev.target.closest && ev.target.closest('.turn-status-chip[data-cond]');
+  const chip = ev.target.closest && ev.target.closest(_CHIP_COND);
   if(chip && !chip.contains(ev.relatedTarget)) _condTipEsconder();
 });
-document.addEventListener('focusin', ev => { const chip = ev.target.closest && ev.target.closest('.turn-status-chip[data-cond]'); if(chip) _condTipMostrar(chip); });
-document.addEventListener('focusout', ev => { if(ev.target.closest && ev.target.closest('.turn-status-chip[data-cond]')) _condTipEsconder(); });
+document.addEventListener('focusin', ev => { const chip = ev.target.closest && ev.target.closest(_CHIP_COND); if(chip) _condTipMostrar(chip); });
+document.addEventListener('focusout', ev => { if(ev.target.closest && ev.target.closest(_CHIP_COND)) _condTipEsconder(); });
 document.addEventListener('keydown', ev => { if(ev.key === 'Escape') _condTipEsconder(); });
 function _statusCardHTML(a){
   const lista = _condicoesDoCard(a);

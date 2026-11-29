@@ -852,6 +852,12 @@ input:focus { outline: none; border-color: var(--gold); }
   font-weight: 700;
 }
 .initiative-actor-name { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+/* Condições sobre o retrato (até 3 + "+N"): coluna fina na borda direita, sem mudar o tamanho da fila */
+.initiative-conds { position: absolute; top: 3px; right: 3px; z-index: 2; display: flex; flex-direction: column; gap: 1px; }
+.initiative-cond { display: grid; place-items: center; min-width: 14px; height: 14px; padding: 0 2px; border-radius: 7px;
+  background: rgba(20, 10, 8, .88); border: 1px solid #d66a5a99; font-size: .6rem; line-height: 1; cursor: help; }
+.initiative-cond-more { font: 700 .55rem var(--font-title); color: #ffe7ae; }
+.initiative-cond:focus-visible { outline: 2px solid #ffe7ae; outline-offset: 1px; }
 .initiative-actor.is-current {
   position: sticky;
   top: 0;

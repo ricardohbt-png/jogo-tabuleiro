@@ -102,7 +102,7 @@ console.log('\n[4] game.js usa o registro (comportamento, sem procurar texto)');
 const game = U.ler('game.js');
 const log = [];
 const ctx = { t: k => 'T:' + k, GS: { condicoesDe: (a, so) => { log.push([a, so]); return GS.condicoesDe(a, so); } } };
-const fn = U.executar(game, ['_condicoesDoCard', '_turnBriefConditionLabels'], ctx).api;
+const fn = U.executar(game, ['_condicoesDoCard', '_condsTraduzidas', '_turnBriefConditionLabels'], ctx).api;
 const card = fn._condicoesDoCard({ em_chamas_rodadas: 2, com_medo: true });
 check('card traduz o nome e mantém ícone, valor e duração',
   card.length === 2 && card[0].nome === 'T:ui.hud.resumo_chamas' && card[0].rodadas === 2 && card[0].icone === '🔥');
@@ -113,7 +113,7 @@ check('os dois desenhos consultam o registro (card completo, resumo só com as d
 console.log('\n[5] Quadro padrão da condição e chip do card');
 const textos = { 'ui.condicao.tip.rotulo_efeito': 'O QUE FAZ', 'ui.condicao.tip.rotulo_duracao': 'DURAÇÃO', 'ui.condicao.tip.rotulo_remover': 'REMOVER' };
 const tr = (k, p) => (textos[k] || DICT[k]?.pt || k).replace(/\{(\w+)\}/g, (_, n) => (p && p[n]) ?? '');
-const api5 = U.executar(game, ['_esc', '_condTooltipHTML', '_statusCardHTML', '_condicoesDoCard'], { t: tr, GS }).api;
+const api5 = U.executar(game, ['_esc', '_condTooltipHTML', '_statusCardHTML', '_condicoesDoCard', '_condsTraduzidas'], { t: tr, GS }).api;
 const ator = { class_id: 'mage', em_chamas_rodadas: 2, ferida_aberta: true, sangramento_nivel: 2 };
 const lista5 = api5._condicoesDoCard(ator);
 const html = api5._condTooltipHTML(lista5.find(x => x.id === 'em_chamas'));

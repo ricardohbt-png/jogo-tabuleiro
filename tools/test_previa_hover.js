@@ -63,7 +63,7 @@ console.log('test_previa_hover: ' + n + ' verificações OK');
   global.location = { search: '', protocol: 'http:', host: 'x' }; global.setTimeout = () => 0; global.clearTimeout = () => {};
   const GS = eval(require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'gameState.js'), 'utf8') + '; GS');
   // Executa a função REAL do game.js (sem procurar a forma do texto).
-  const condicoes = require('./js_teste_util').executar(game, ['_condicoesDoCard'], { t, GS }).api._condicoesDoCard;
+  const condicoes = require('./js_teste_util').executar(game, ['_condicoesDoCard', '_condsTraduzidas'], { t, GS }).api._condicoesDoCard;
   ok(condicoes(null).length === 0 && condicoes({}).length === 0, 'sem condições deve devolver lista vazia');
   let c = condicoes({sangramento_nivel: 2, sangramento_rodadas: 3, em_chamas_rodadas: 2, efeitos_veneno: [{duracao: 4}, {duracao: 1}]});
   ok(c.length === 3, 'esperava 3 condições, veio ' + c.length);

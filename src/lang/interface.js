@@ -2554,6 +2554,7 @@ window.LANG_INTERFACE = {
   "ui.condicao.tip.imobilizado.nome": {"en":"Immobilized","pt":"Imobilizado"},
   "ui.condicao.tip.imobilizado.efeito": {"en":"Loses the turn and cannot act.","pt":"Perde o turno e não pode agir."},
   "ui.condicao.tip.imobilizado.remover": {"en":"Ends when the lost turn is over.","pt":"Termina quando o turno perdido acaba."},
+  "ui.condicao.tip.mais": {"en":"{n} more condition(s)","pt":"Mais {n} condição(ões)"},
   "ui.condicao.tip.rotulo_efeito": {
     "en": "What it does",
     "pt": "O que faz"
