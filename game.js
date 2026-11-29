@@ -7304,21 +7304,12 @@ function updateInitiativeTrack(state){
 
 // Acumula as mudanças separadamente para cada herói controlado pela conexão.
 const _turnBriefByHero = new Map();
-const _turnBriefConditions = [
-  ['sangramento_nivel', 'ui.condicao.sangramento', '🩸'], ['ferida_aberta', 'ui.condicao.ferida_aberta_titulo', '🩹'],
-  ['hemorragia', 'ui.condicao.hemorragia', '🩸'], ['em_chamas_rodadas', 'ui.hud.resumo_chamas', '🔥'],
-  ['acido_residual', 'ui.hud.resumo_acido', '🧪'], ['efeitos_veneno', 'ui.hud.resumo_veneno', '☠️'],
-  ['dormindo_rodadas', 'ui.hud.resumo_sono', '💤'], ['paralisado_rodadas', 'ui.hud.resumo_paralisia', '🧊'],
-  ['cego_rodadas', 'ui.hud.resumo_cegueira', '🙈'], ['petrificacao_marcas', 'ui.condicao.petrificacao', '🪨']
-];
 function _initiativeActorKey(actor){
   return actor?.kind && actor?.id != null ? `${actor.kind}:${String(actor.id)}` : '';
 }
-function _turnBriefConditionValue(player, key){
-  const value = player?.[key];
-  if(Array.isArray(value)) return value.length > 0;
-  if(typeof value === 'number') return value > 0;
-  return !!value;
+// Rótulos das condições do resumo: a lista e as regras moram em GS.condicoesDe (registro único).
+function _turnBriefConditionLabels(player){
+  return GS.condicoesDe(player, true).map(c => `${c.icone} ${t(c.nome)}`);
 }
 function _turnBriefCollect(msg, me, brief){
   const eventKey = `p:${me.id}`;
@@ -7326,9 +7317,7 @@ function _turnBriefCollect(msg, me, brief){
     if(String(event?.entity_key || '') === eventKey) brief.damage += Math.max(0, Number(event.amount) || 0);
   for(const event of msg?.positive_effect_events || [])
     if(String(event?.entity_key || '') === eventKey) brief.healing += Math.max(0, Number(event.amount) || 0);
-  const active = new Set();
-  for(const [key, labelKey, icon] of _turnBriefConditions)
-    if(_turnBriefConditionValue(me, key)) active.add(`${icon} ${t(labelKey)}`);
+  const active = new Set(_turnBriefConditionLabels(me));
   if(brief.snapshot){
     for(const label of active) if(!brief.seenConditions.has(label))
       brief.conditionChanges.push({label, gained:true});
@@ -7385,8 +7374,7 @@ function updateTurnBrief(msg, collect = true){
     changes.push(`${change.gained ? '+' : '−'} ${change.label}`);
   if(!changes.length) changes.push(t('ui.hud.resumo_sem_mudancas'));
   const now = [];
-  const activeConditions = _turnBriefConditions.filter(([key]) => _turnBriefConditionValue(me, key))
-    .map(([,labelKey,icon]) => `${icon} ${t(labelKey)}`);
+  const activeConditions = _turnBriefConditionLabels(me);
   if(me.moeda_sorte_ativa) activeConditions.push(`🪙 ${t('ui.hud.moeda_da_sorte_ativa')}`);
   if(activeConditions.length) now.push(`${t('ui.hud.resumo_condicoes')}: ${activeConditions.join(', ')}`);
 
@@ -28724,30 +28712,9 @@ function _atorDaVezParaCard(state){
 
 // Condições negativas de um ator (herói ou monstro) para o card da vez:
 // cada uma vira um ícone com a duração (rodadas) ou o nível, em vez de só no log.
+// A lista e as regras de detecção moram em GS.condicoesDe (registro único); aqui só se traduz o nome.
 function _condicoesDoCard(a){
-  const out = [];
-  const add = (icone, nome, valor, rodadas) => out.push({icone, nome, valor, rodadas});
-  const num = v => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.ceil(n) : 0; };
-  if(!a) return out;
-  if(num(a.sangramento_nivel)){
-    const r = num(a.sangramento_rodadas);
-    add('🩸', t('ui.condicao.sangramento'), `N${num(a.sangramento_nivel)}`, r);
-  }
-  if(a.ferida_aberta) add('🩹', t('ui.condicao.ferida_aberta_titulo'), '', 0);
-  if(a.hemorragia) add('🩸', t('ui.condicao.hemorragia'), '', 0);
-  if(num(a.em_chamas_rodadas)) add('🔥', t('ui.hud.resumo_chamas'), '', num(a.em_chamas_rodadas));
-  if(num(a.acido_residual)) add('🧪', t('ui.hud.resumo_acido'), String(num(a.acido_residual)), 0);
-  if(Array.isArray(a.efeitos_veneno) && a.efeitos_veneno.length){
-    const maior = Math.max(0, ...a.efeitos_veneno.map(e => num(e?.duracao)));
-    add('☠️', t('ui.hud.resumo_veneno'), a.efeitos_veneno.length > 1 ? `×${a.efeitos_veneno.length}` : '', maior);
-  }
-  if(num(a.dormindo_rodadas)) add('💤', t('ui.hud.resumo_sono'), '', num(a.dormindo_rodadas));
-  if(num(a.paralisado_rodadas)) add('🧊', t('ui.hud.resumo_paralisia'), '', num(a.paralisado_rodadas));
-  if(num(a.cego_rodadas)) add('🙈', t('ui.hud.resumo_cegueira'), '', num(a.cego_rodadas));
-  if(num(a.petrificacao_marcas)) add('🪨', t('ui.condicao.petrificacao'), `${num(a.petrificacao_marcas)}`, 0);
-  if(a.com_medo) add('😨', t('ui.status.card.medo'), '', num(a.medo_rodadas));
-  if(a.lento) add('🐌', t('ui.status.card.lento'), '', num(a.lento_rodadas));
-  return out;
+  return GS.condicoesDe(a).map(c => ({icone: c.icone, nome: t(c.nome), valor: c.valor, rodadas: c.rodadas}));
 }
 function _statusCardHTML(a){
   const lista = _condicoesDoCard(a);

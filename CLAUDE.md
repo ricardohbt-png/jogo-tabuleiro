@@ -1,5 +1,9 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Registro único de condições (2026-11-29)
+
+`GS.condicoesDe(ator, soResumo)` (`src/gameState.js`, puro) é a fonte das condições negativas que viram ícone: `CONDICOES` lista, em ordem, sangramento, ferida aberta, hemorragia, chamas, ácido, veneno, sono, paralisia, cegueira, petrificação, medo e lentidão. Cada entrada traz `id`, `icone`, `nome` (CHAVE de idioma, nunca texto: o módulo não conhece o I18N), `resumo` (entra ou não no resumo antes do turno; medo e lentidão ficam de fora, como antes) e `detecta(ator)` → `{valor, rodadas}`. O `game.js` só traduz e desenha: `_condicoesDoCard` (card da vez) e `_turnBriefConditionLabels` (resumo, usado em `_turnBriefCollect` e em `updateTurnBrief`). **Condição nova = uma entrada em `CONDICOES`** e as chaves pt/en; o teste cobra o idioma. Equivalência com o código anterior provada em 20.120 casos (card e resumo idênticos). **Ainda fora do registro:** o painel de status completo (`_modificadoresTemporariosStatus`), os banners de `renderMyPanel`, `_mpCondicoes` (monstro) e os avisos `trap_result` do servidor. Teste: `node tools/test_condicoes_registro.js` (e `test_previa_hover.js` [4]).
+
 ### Fichas dos servos e Animar Mortos na barra (2026-11-27)
 
 **Animar Mortos na barra:** a habilidade de classe do Pedro não mora em `#skills-list`, que é de onde `_habilidadesEspelhadas` copia o menu ⚔️ Habilidades da barra. Por isso o menu a acrescenta direto: 💀 Animar Mortos e, com `mago_reviver_4`, ☠️ Senhor da Morte, esmaecidos fora da vez ou com a ação principal gasta. O clique chama `usarAnimarMortos(versao)`, como a ficha.

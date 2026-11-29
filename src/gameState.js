@@ -2755,6 +2755,58 @@ const GS = (() => {
   function desfazerMovimento() { return send({ type: 'desfazer_movimento' }); }
   function esperarVez()        { return send({ type: 'esperar_vez' }); }
 
+  // ── Condições de um ator (puro) ───────────────────────────────────────────
+  // REGISTRO ÚNICO das condições negativas que o jogo mostra como ícone (card da vez e resumo
+  // antes do turno). Cada entrada diz como detectar a condição num ator (herói ou monstro) e
+  // devolve {valor, rodadas}: `valor` é o texto curto ao lado do ícone (nível, contagem) e
+  // `rodadas` a duração (0 = sem duração conhecida). `nome` é a CHAVE de idioma, nunca o texto:
+  // este módulo não conhece o I18N, quem desenha traduz com t(nome). `resumo:false` deixa a
+  // condição fora do resumo antes do turno (medo e lentidão só aparecem no card, como sempre).
+  // Condição nova = uma entrada aqui; os dois desenhos passam a mostrá-la.
+  const _numCond = v => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.ceil(n) : 0; };
+  const CONDICOES = [
+    { id: 'sangramento', icone: '🩸', nome: 'ui.condicao.sangramento', resumo: true,
+      detecta: a => { const n = _numCond(a.sangramento_nivel); return n ? { valor: `N${n}`, rodadas: _numCond(a.sangramento_rodadas) } : null; } },
+    { id: 'ferida_aberta', icone: '🩹', nome: 'ui.condicao.ferida_aberta_titulo', resumo: true,
+      detecta: a => a.ferida_aberta ? { valor: '', rodadas: 0 } : null },
+    { id: 'hemorragia', icone: '🩸', nome: 'ui.condicao.hemorragia', resumo: true,
+      detecta: a => a.hemorragia ? { valor: '', rodadas: 0 } : null },
+    { id: 'em_chamas', icone: '🔥', nome: 'ui.hud.resumo_chamas', resumo: true,
+      detecta: a => { const n = _numCond(a.em_chamas_rodadas); return n ? { valor: '', rodadas: n } : null; } },
+    { id: 'acido_residual', icone: '🧪', nome: 'ui.hud.resumo_acido', resumo: true,
+      detecta: a => { const n = _numCond(a.acido_residual); return n ? { valor: String(n), rodadas: 0 } : null; } },
+    { id: 'veneno', icone: '☠️', nome: 'ui.hud.resumo_veneno', resumo: true,
+      detecta: a => {
+        if (!Array.isArray(a.efeitos_veneno) || !a.efeitos_veneno.length) return null;
+        const maior = Math.max(0, ...a.efeitos_veneno.map(e => _numCond(e && e.duracao)));
+        return { valor: a.efeitos_veneno.length > 1 ? `×${a.efeitos_veneno.length}` : '', rodadas: maior };
+      } },
+    { id: 'sono', icone: '💤', nome: 'ui.hud.resumo_sono', resumo: true,
+      detecta: a => { const n = _numCond(a.dormindo_rodadas); return n ? { valor: '', rodadas: n } : null; } },
+    { id: 'paralisia', icone: '🧊', nome: 'ui.hud.resumo_paralisia', resumo: true,
+      detecta: a => { const n = _numCond(a.paralisado_rodadas); return n ? { valor: '', rodadas: n } : null; } },
+    { id: 'cegueira', icone: '🙈', nome: 'ui.hud.resumo_cegueira', resumo: true,
+      detecta: a => { const n = _numCond(a.cego_rodadas); return n ? { valor: '', rodadas: n } : null; } },
+    { id: 'petrificacao', icone: '🪨', nome: 'ui.condicao.petrificacao', resumo: true,
+      detecta: a => { const n = _numCond(a.petrificacao_marcas); return n ? { valor: String(n), rodadas: 0 } : null; } },
+    { id: 'medo', icone: '😨', nome: 'ui.status.card.medo', resumo: false,
+      detecta: a => a.com_medo ? { valor: '', rodadas: _numCond(a.medo_rodadas) } : null },
+    { id: 'lento', icone: '🐌', nome: 'ui.status.card.lento', resumo: false,
+      detecta: a => a.lento ? { valor: '', rodadas: _numCond(a.lento_rodadas) } : null },
+  ];
+  // Condições ativas do ator, na ordem do registro: [{id, icone, nome, valor, rodadas}].
+  // `soResumo` mantém só as que entram no resumo antes do turno.
+  function condicoesDe(ator, soResumo) {
+    const out = [];
+    if (!ator) return out;
+    for (const c of CONDICOES) {
+      if (soResumo && !c.resumo) continue;
+      const r = c.detecta(ator);
+      if (r) out.push({ id: c.id, icone: c.icone, nome: c.nome, valor: r.valor, rodadas: r.rodadas });
+    }
+    return out;
+  }
+
   // ── Fichas dos servos (puro) ─────────────────────────────────────────────────
   // Quem aparece na fileira junto ao painel do herói `owner`: os servos na ordem em
   // que agem (servos_ordem, a mesma do servidor ao abrir a vez deles) e, depois, os
@@ -4752,6 +4804,7 @@ const GS = (() => {
     esperarVez,
     fichasDosServos,
     ataquesDoServo,
+    condicoesDe,
     filaAposEsperar,
     sceneChoice,
     sceneTest,
