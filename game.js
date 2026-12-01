@@ -2934,6 +2934,7 @@ function _storyComplete(msg){
   _storyVideoParar();
   _cidadeTourTentarMostrar();
   _refugioTourRender();
+  _resumoAposHistoria();
 }
 
 function renderStory() {
@@ -2978,6 +2979,7 @@ function renderStory() {
         ov.style.display = 'none';
         _cidadeTourTentarMostrar();
         _refugioTourRender();
+        _resumoAposHistoria();
       }
     };
     ov.querySelector('#story-mute').onclick = () => {
@@ -34724,6 +34726,64 @@ function closeTargetModal(){
   $('target-modal').classList.remove('open');
 }
 
+// ── Resumo da missão ─────────────────────────────────────────────────────────
+// O servidor manda o resumo ao encerrar a missão (mission_summary) ou junto do
+// fim de jogo (game_over.resumo). Se ainda há slides de encerramento para ver,
+// o quadro espera eles fecharem (_resumoAposHistoria).
+let _resumoPendente = null;
+const _RESUMO_ICONE = {xp:'✨', ouro:'🪙', itens:'🎒', dano:'⚔️', maior_golpe:'💥', abates:'💀', cura:'✚'};
+function _mostrarResumoMissao(resumo){
+  if(!resumo || !Array.isArray(resumo.herois) || !resumo.herois.length) return;
+  if(GS.pendingStory && GS.pendingStory()){ _resumoPendente = resumo; return; }
+  _resumoPendente = null;
+  document.getElementById('resumo-missao')?.remove();
+  const linhas = GS.linhasResumoMissao(resumo);
+  const fmt = n => (n > 0 ? '+' : '') + n;
+  const html = linhas.map(l => {
+    const retrato = HERO_PORTRAIT_PATHS[l.classId]
+      ? `<img class="resumo-retrato" src="${_esc(_imgURL(HERO_PORTRAIT_PATHS[l.classId], 128))}" alt="">`
+      : '<span class="resumo-retrato"></span>';
+    // Líder da categoria: "Maior golpe". Marca pessoal: "Marca pessoal: dano",
+    // para não parecer que liderou o que outro herói liderou.
+    const rotulo = l.tituloTipo === 'pessoal'
+      ? t('ui.resumo.pessoal', {marca: t('ui.resumo.marca.' + l.titulo)})
+      : t('ui.resumo.titulo_heroi.' + l.titulo);
+    const titulo = l.titulo
+      ? `<span class="resumo-titulo${l.tituloTipo === 'pessoal' ? ' is-pessoal' : ''}">${_esc(rotulo)}</span>`
+      : `<span class="resumo-titulo resumo-sem">${_esc(t('ui.resumo.sem_destaque'))}</span>`;
+    const nums = l.numeros.map(n => {
+      const v = (n.id === 'xp' || n.id === 'ouro') ? fmt(n.valor) : String(n.valor);
+      return `<span class="resumo-num${n.id === l.titulo ? ' is-destaque' : ''}" title="${_esc(t('ui.resumo.stat.' + n.id))}">`
+        + `${_RESUMO_ICONE[n.id] || ''} <b>${_esc(v)}</b> ${_esc(t('ui.resumo.stat.' + n.id))}</span>`;
+    }).join('');
+    return `<div class="resumo-heroi">${retrato}<div class="resumo-corpo">`
+      + `<div class="resumo-nome"><strong>${_esc(l.nome)}</strong>${titulo}</div>`
+      + `<div class="resumo-nums">${nums}</div></div></div>`;
+  }).join('');
+  const vitoria = resumo.resultado !== 'derrota';
+  const ov = document.createElement('div');
+  ov.id = 'resumo-missao';
+  ov.className = vitoria ? 'is-vitoria' : 'is-derrota';
+  ov.innerHTML = `<div class="resumo-caixa" role="dialog" aria-modal="true">`
+    + `<h2>${_esc(t('ui.resumo.titulo'))}</h2>`
+    + `<div class="resumo-resultado">${_esc(t(vitoria ? 'ui.resumo.vitoria' : 'ui.resumo.derrota'))}</div>`
+    + `<div class="resumo-lista">${html}</div>`
+    + `<button type="button" class="resumo-fechar" data-gamepad-action="activate">${_esc(t('ui.resumo.fechar'))}</button></div>`;
+  ov.querySelector('.resumo-fechar').onclick = () => ov.remove();
+  document.body.appendChild(ov);
+}
+// Chamada quando os slides de história fecham: mostra o resumo que esperava.
+function _resumoAposHistoria(){
+  if(_resumoPendente) _mostrarResumoMissao(_resumoPendente);
+}
+GS.on('missionSummary', msg => _mostrarResumoMissao(msg));
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && document.getElementById('resumo-missao')){
+    document.getElementById('resumo-missao').remove();
+    e.preventDefault(); e.stopPropagation();
+  }
+}, true);
+
 function handleGameOver(msg){
   _ambienciaParar();
   setTimeout(()=>{
@@ -34743,6 +34803,7 @@ function handleGameOver(msg){
       $('end-msg').textContent=t('ui.fim.derrota_msg');
     }
     renderStory();   // Fase 4b: tela final da campanha (sobre o game over)
+    if(msg.resumo) _mostrarResumoMissao(msg.resumo);   // espera a história, se houver
   }, 2000);
 }
 

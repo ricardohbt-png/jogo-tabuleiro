@@ -11361,6 +11361,98 @@ window.LANG_INTERFACE = {
     "en": "before the target's resistances and weaknesses",
     "pt": "antes das resistências e fraquezas do alvo"
   },
+  "ui.resumo.titulo": {
+    "en": "Mission summary",
+    "pt": "Resumo da missão"
+  },
+  "ui.resumo.vitoria": {
+    "en": "Mission complete",
+    "pt": "Missão cumprida"
+  },
+  "ui.resumo.derrota": {
+    "en": "The party has fallen",
+    "pt": "O grupo caiu"
+  },
+  "ui.resumo.fechar": {
+    "en": "Close",
+    "pt": "Fechar"
+  },
+  "ui.resumo.sem_destaque": {
+    "en": "no highlight",
+    "pt": "sem destaque"
+  },
+  "ui.resumo.stat.xp": {
+    "en": "XP",
+    "pt": "XP"
+  },
+  "ui.resumo.stat.ouro": {
+    "en": "gold",
+    "pt": "ouro"
+  },
+  "ui.resumo.stat.itens": {
+    "en": "items",
+    "pt": "itens"
+  },
+  "ui.resumo.stat.dano": {
+    "en": "damage",
+    "pt": "de dano"
+  },
+  "ui.resumo.stat.maior_golpe": {
+    "en": "biggest hit",
+    "pt": "no maior golpe"
+  },
+  "ui.resumo.stat.abates": {
+    "en": "kills",
+    "pt": "abates"
+  },
+  "ui.resumo.stat.cura": {
+    "en": "HP healed",
+    "pt": "PV curados"
+  },
+  "ui.resumo.pessoal": {
+    "en": "Personal best: {marca}",
+    "pt": "Marca pessoal: {marca}"
+  },
+  "ui.resumo.marca.maior_golpe": {
+    "en": "biggest hit",
+    "pt": "maior golpe"
+  },
+  "ui.resumo.marca.dano": {
+    "en": "damage",
+    "pt": "dano"
+  },
+  "ui.resumo.marca.abates": {
+    "en": "kills",
+    "pt": "abates"
+  },
+  "ui.resumo.marca.cura": {
+    "en": "healing",
+    "pt": "cura"
+  },
+  "ui.resumo.marca.itens": {
+    "en": "items",
+    "pt": "itens"
+  },
+  "ui.resumo.titulo_heroi.maior_golpe": {
+    "en": "Biggest hit",
+    "pt": "Maior golpe"
+  },
+  "ui.resumo.titulo_heroi.dano": {
+    "en": "Most damage",
+    "pt": "Mais dano"
+  },
+  "ui.resumo.titulo_heroi.abates": {
+    "en": "Most kills",
+    "pt": "Mais abates"
+  },
+  "ui.resumo.titulo_heroi.cura": {
+    "en": "Top healer",
+    "pt": "Quem mais curou"
+  },
+  "ui.resumo.titulo_heroi.itens": {
+    "en": "Most items",
+    "pt": "Mais itens"
+  },
   "ui.conta.ca": {
     "en": "AC",
     "pt": "CA"

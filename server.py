@@ -1081,6 +1081,12 @@ OBJ_BONUS_OURO = 25 # ouro concedido por objetivo secundÃ¡rio cumprido (Fase 3
 
 def mod(score): return (score - 10) // 2
 
+
+def _xp_acumulado(p):
+    """XP total desde o nível 1 (o campo xp zera a cada nível: N→N+1 custa N × XP_POR_NIVEL)."""
+    nivel = max(1, int(p.get("level", 1) or 1))
+    return XP_POR_NIVEL * nivel * (nivel - 1) // 2 + int(p.get("xp", 0) or 0)
+
 def monster_default_perception(monster):
     """Percepção base para fichas legadas sem campo explícito."""
     base = int(monster.get("movement", 6)) if monster.get("movement_exception") else 6
@@ -3927,6 +3933,7 @@ FOTO_SALA_CATEGORIAS = {
     "expected_party": "foto",
     # exploração
     "explored": "foto", "magic_reveal": "foto", "salas_visitadas": "foto",
+    "mission_stats": "foto_pid",
     # criaturas
     "monsters": "foto", "corpses": "foto", "hero_corpses": "foto",
     "prisoners": "foto",
@@ -15495,6 +15502,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
         self._faixa_paga = False
         self.mission_complete_pending = False
         self.salas_visitadas = set()   # room_ids visitados (objetivo salas_obrigatorias)
+        self.mission_stats = {}         # resumo da missão: contadores por herói (pid)
         # Fase 4a â€” campanha.
         self.campaign = None         # dict carregado (modo "campaign")
         self.campaign_phase = 0      # Ã­ndice da fase atual em campaign["dungeons"]
@@ -22601,6 +22609,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
                              classes=", ".join(missing))})
                 return
 
+        if nova and not self._emendando:
+            self._stats_iniciar_missao()   # resumo da missão: a rota emendada conta como uma
         if nova:
             self.hero_corpses = {}   # lápides não persistem entre masmorras distintas
             self.corpses = {}        # cadÃ¡veres nÃ£o persistem entre masmorras distintas
@@ -24569,6 +24579,120 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
         if alvos is None:
             alvos = self._alvos_hostis_para_monstros()
         return not self._alvos_visiveis_para_monstro(m, alvos)
+
+
+    # ── Resumo da missão ─────────────────────────────────────────────────────
+    # Números de cada herói desde a entrada na missão (uma rota emendada conta
+    # como uma missão só): dano, maior golpe, abates e cura medidos pela vida de
+    # monstros e heróis antes e depois de cada AÇÃO do herói (a mesma janela do
+    # alerta de perseguição, então dano no turno dos monstros e dos servos não
+    # entra); itens pelo funil de aquisição; XP e ouro pela diferença.
+    MISSAO_TITULOS = ("maior_golpe", "dano", "abates", "cura", "itens")
+    MISSAO_CONTADORES = ("dano", "maior_golpe", "abates", "cura", "itens")
+
+    def _stats_novos(self, p):
+        st = {k: 0 for k in self.MISSAO_CONTADORES}
+        st["xp0"] = _xp_acumulado(p)
+        st["ouro0"] = int(p.get("gold", 0) or 0)
+        return st
+
+    def _stats_iniciar_missao(self):
+        self.mission_stats = {pid: self._stats_novos(p) for pid, p in self.players.items()
+                              if p.get("class_id") and not p.get("test_hero")}
+
+    def _stats_de(self, pid):
+        """Contadores do herói; quem chegou no meio da missão começa do zero agora."""
+        p = self.players.get(pid)
+        if not p or not p.get("class_id") or p.get("test_hero"):
+            return None
+        st = self.mission_stats.get(pid)
+        if st is None:
+            st = self.mission_stats[pid] = self._stats_novos(p)
+        return st
+
+    def _stats_foto(self):
+        """Vida antes de uma ação do herói: monstros vivos e heróis (com o PV máximo,
+        para não contar como cura a subida de nível ou um item de vida máxima)."""
+        return ({mid: m.get("hp", 0) for mid, m in self.monsters.items() if m.get("hp", 0) > 0},
+                {hid: (q.get("hp", 0), q.get("max_hp", 0)) for hid, q in self.players.items()
+                 if q.get("alive")})
+
+    def _stats_contar(self, pid, foto):
+        if self.phase != "playing" or not foto:
+            return
+        st = self._stats_de(pid)
+        if st is None:
+            return
+        monstros, herois = foto
+        for mid, hp in monstros.items():
+            m = self.monsters.get(mid)
+            depois = max(0, (m or {}).get("hp", 0) or 0)
+            perda = hp - depois
+            if perda > 0:
+                st["dano"] += perda
+                st["maior_golpe"] = max(st["maior_golpe"], perda)
+            if depois <= 0:
+                st["abates"] += 1
+        for hid, (hp, mx) in herois.items():
+            q = self.players.get(hid)
+            if q and q.get("max_hp", 0) == mx and q.get("hp", 0) > hp:
+                st["cura"] += q["hp"] - hp
+
+    def _stats_item_recolhido(self, p):
+        if self.phase == "playing" and not p.get("fora_masmorra"):
+            st = self._stats_de(p.get("id"))
+            if st is not None:
+                st["itens"] += 1
+
+    @classmethod
+    def _destaques_missao(cls, herois):
+        """Um título por herói, {pid: (categoria, tipo)}. Cada categoria, na ordem
+        de MISSAO_TITULOS, vai para quem a liderou (empate: quem vem antes na
+        lista; `max` devolve o primeiro), se ele ainda não tem título: tipo
+        "lider". Quem sobrar leva a melhor marca em relação ao grupo (tipo
+        "pessoal", com rótulo próprio no cliente para não parecer que liderou),
+        preferindo uma categoria que ninguém liderou."""
+        titulos = {}
+        for cat in cls.MISSAO_TITULOS:
+            lider = max(herois, key=lambda h: h[cat], default=None)
+            if lider and lider[cat] > 0 and lider["pid"] not in titulos:
+                titulos[lider["pid"]] = (cat, "lider")
+        lideradas = {cat for cat, _ in titulos.values()}
+        for h in herois:
+            if h["pid"] in titulos:
+                continue
+            def chave(cat):
+                topo = max(x[cat] for x in herois)
+                return (h[cat] > 0, cat not in lideradas, h[cat] / topo if topo > 0 else 0,
+                        -cls.MISSAO_TITULOS.index(cat))
+            pessoal = max(cls.MISSAO_TITULOS, key=chave)
+            if h[pessoal] > 0:
+                titulos[h["pid"]] = (pessoal, "pessoal")
+        return titulos
+
+    def _resumo_missao(self, resultado):
+        """Payload do resumo e limpa os contadores (a próxima missão começa do zero)."""
+        herois = []
+        for pid, st in self.mission_stats.items():
+            p = self.players.get(pid)
+            if not p or not p.get("class_id"):
+                continue
+            h = {"pid": pid, "nome": p.get("name", ""), "class_id": p.get("class_id"),
+                 "slot": p.get("slot", 0),
+                 "xp": max(0, _xp_acumulado(p) - st.get("xp0", 0)),
+                 "ouro": int(p.get("gold", 0) or 0) - st.get("ouro0", 0)}
+            for k in self.MISSAO_CONTADORES:
+                h[k] = int(st.get(k, 0) or 0)
+            herois.append(h)
+        herois.sort(key=lambda h: (h["slot"], str(h["pid"])))
+        titulos = self._destaques_missao(herois)
+        for h in herois:
+            titulo, tipo = titulos.get(h["pid"], (None, None))
+            h["titulo"] = titulo
+            h["titulo_tipo"] = tipo
+            h.pop("slot", None)
+        self.mission_stats = {}
+        return {"resultado": resultado, "herois": herois}
 
     def _hp_monstros(self):
         """{id: hp} dos monstros vivos — a foto de antes de uma ação do herói,
@@ -35003,6 +35127,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
         return True
 
     def _route_acquired_item(self, p, item):
+        resultado = self._route_acquired_item_impl(p, item)
+        if resultado in ("bag", "equipped"):
+            self._stats_item_recolhido(p)
+        return resultado
+
+    def _route_acquired_item_impl(self, p, item):
         """Consumíveis elegíveis priorizam cintos equipados; demais itens seguem
         bolsa-primeiro com resgate-equipar. Retorna 'bag' | 'equipped' | 'full':
           1) bolsa tem espaço            → bolsa (NÃO auto-equipa, mesmo com slot livre);
@@ -61951,6 +62081,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             self._checkpoint_savegame()
 
     async def handle_encerrar_missao(self, pid):
+        """Encerra a missão e, se o grupo voltou à cidade, mostra o resumo.
+        Emenda de etapa (segue na masmorra) e fim de emboscada não mostram."""
+        era_viagem = (isinstance(self.pending_world_travel, dict)
+                      and self.pending_world_travel.get("phase") == "cleared")
+        await self._handle_encerrar_missao_impl(pid)
+        if self.phase == "city" and not era_viagem and self.mission_stats:
+            await self.broadcast({"type": "mission_summary", **self._resumo_missao("vitoria")})
+
+    async def _handle_encerrar_missao_impl(self, pid):
         """Encerramento manual da fase apos o objetivo principal cumprido.
         Faz a transicao que antes era automatica em _check_objectives."""
         if pid not in self.players:
@@ -62519,7 +62658,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
 
         text = gm("victory") if victory else gm("defeat")
         await self.gm_say(text)
-        await self.broadcast({"type": "game_over", "victory": victory, "story": story})
+        resumo = (self._resumo_missao("vitoria" if victory else "derrota")
+                  if self.mission_stats else None)
+        await self.broadcast({"type": "game_over", "victory": victory, "story": story,
+                              "resumo": resumo})
 
     # â”€â”€ state serialisation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
@@ -63968,9 +64110,11 @@ async def handler(ws):
             # Todo dano que o herói causar nesta ação dá aos monstros feridos a
             # origem do ataque (ver _alertar_monstros_feridos).
             _hp_watch = None
+            _stats_watch = None
             if (room and room.phase == "playing" and pid in room.players
                     and t not in _MENSAGENS_SEM_ALERTA_DE_DANO):
                 _hp_watch = room._hp_monstros()
+                _stats_watch = room._stats_foto()
 
             try:
                 # Monstro escondido nas sombras não é alvo direto de nenhuma
@@ -65084,6 +65228,8 @@ async def handler(ws):
 
                 if _hp_watch is not None and room:
                     await room._alertar_monstros_feridos(pid, _hp_watch)
+                if _stats_watch is not None and room:
+                    room._stats_contar(pid, _stats_watch)
 
                 if _ability_watch and room:
                     _after = room.players.get(pid)

@@ -1,5 +1,15 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Resumo da missão (2026-11-30)
+
+Ao encerrar a missão (vitória, volta à cidade) e no fim de jogo (vitória final ou derrota), cada jogador vê um quadro com, por herói: XP e ouro ganhos, itens recolhidos, dano, maior golpe, abates, PV curados e um título.
+- **Servidor:** `mission_stats` (por pid, categoria `foto_pid`, vai na foto) começa em `enter_dungeon` numa masmorra nova que não é emenda (a rota emendada conta como uma missão). Dano, maior golpe, abates e cura são medidos no `handler`, na MESMA janela do alerta de perseguição (`room._stats_foto()` antes da ação do herói, `room._stats_contar(pid, foto)` depois): dano no turno dos monstros e dos servos não entra; subir o PV máximo não conta como cura. Itens contam pelo funil `_route_acquired_item` (bolsa ou equipado, só na masmorra, fora `fora_masmorra`). XP pela diferença de `_xp_acumulado` (atravessa a subida de nível), ouro pela diferença.
+- **Títulos** (`_destaques_missao`, ordem `MISSAO_TITULOS`): cada categoria vai para quem a liderou e ainda não tem título (`titulo_tipo: "lider"`); quem sobra leva a melhor marca relativa ao grupo, preferindo categoria que ninguém liderou (`"pessoal"`, rótulo "Marca pessoal: ..."). Herói sem número fica sem título.
+- **Envio:** `handle_encerrar_missao` (wrapper sobre `_handle_encerrar_missao_impl`) manda `mission_summary` só se voltou à cidade e não era fim de emboscada; `end_game` põe `resumo` no `game_over`. `_resumo_missao` limpa os contadores.
+- **Cliente:** `GS.linhasResumoMissao` (puro) e `_mostrarResumoMissao` (`#resumo-missao`); com slides de história pendentes o quadro espera e abre por `_resumoAposHistoria` (fim da história). Fecha pelo botão ou Esc. Categoria nova = entrada em `MISSAO_TITULOS`/`MISSAO_CONTADORES` + chaves `ui.resumo.*`.
+
+Testes: `tools/test_resumo_missao.py` e `tools/test_resumo_missao_cliente.js`.
+
 ### A conta do dado (2026-11-30)
 
 O ataque básico do herói (mão principal) mostra de onde vem o acerto e contra qual CA.

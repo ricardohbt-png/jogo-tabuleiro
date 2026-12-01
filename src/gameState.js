@@ -1781,6 +1781,23 @@ const GS = (() => {
     };
   }
 
+  // Resumo da missão (mission_summary / game_over.resumo): uma linha por herói,
+  // com o título de destaque e só os números que não são zero, na ordem fixa
+  // abaixo. O XP sempre aparece. Puro: o desenho fica no game.js.
+  const RESUMO_NUMEROS = ['xp', 'ouro', 'itens', 'dano', 'maior_golpe', 'abates', 'cura'];
+  function linhasResumoMissao(resumo) {
+    const herois = (resumo && Array.isArray(resumo.herois)) ? resumo.herois : [];
+    return herois.map(h => ({
+      pid: h.pid, nome: String(h.nome || ''), classId: h.class_id || null,
+      titulo: h.titulo || null,
+      tituloTipo: h.titulo ? (h.titulo_tipo === 'pessoal' ? 'pessoal' : 'lider') : null,
+      tituloValor: h.titulo ? (Number(h[h.titulo]) || 0) : 0,
+      numeros: RESUMO_NUMEROS
+        .filter(k => k === 'xp' || Number(h[k]))
+        .map(k => ({ id: k, valor: Number(h[k]) || 0 })),
+    }));
+  }
+
   // Faixa de dano de um ACERTO comum (mínimo e máximo), antes de resistências.
   // Mesma base de danoMedioPrevisao: dado × multiplicador + fixo + d4 do furtivo; piso de 1.
   function faixaDanoPrevisao(prev) {
@@ -2371,6 +2388,10 @@ const GS = (() => {
           if (_intencoesValem(r, gameState)) _intencoes = r;
           _emit('intencoesMonstros', r);
         }
+        break;
+
+      case 'mission_summary':
+        _emit('missionSummary', msg);
         break;
 
       case 'game_over':
@@ -5148,6 +5169,7 @@ const GS = (() => {
     danoMedioPrevisao,
     faixaDanoPrevisao,
     contaAtaque,
+    linhasResumoMissao,
     getWarriorFuriaAttacks,
     setWarriorFuriaAttacks,
     clearWarriorSelected,
