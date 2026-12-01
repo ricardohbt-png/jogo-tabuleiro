@@ -1,5 +1,9 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Bônus de equipamento ao continuar o jogo (2026-12-01)
+
+Efeitos de item que mexem em campo salvo (acerto em `atk_bonus`, CA, PV máximo, velocidade, fome/sede, bolsa) sempre sobreviveram ao "Continuar"; os que somam num acumulador próprio (`gear_damage_bonus`, `vision_bonus`, `initiative_bonus`, `gear_save_bonus`, `gear_magic_save_bonus`, `gear_spell_dc/area/range_bonus`, `gear_reflex_save_bonus`) e as resistências de item (`resistances`) ficavam fora de `_DURABLE_FIELDS` e voltavam zerados com o item ainda equipado (Anel da Supremacia: o +1 de acerto ficava, o +1 de dano sumia). `restore_character` chama `_recalcular_bonus_do_equipamento`, que zera esses campos e reaplica cada peça equipada pelo próprio `GameRoom._apply_single_effect`/`_apply_resistance`; isso também conserta fichas já salvas. **Efeito novo de item que escreva num acumulador próprio entra em `_EFEITOS_ACUMULADOS_EQUIP`** (o teste lê o código de `_apply_single_effect` e cobra). Teste: `python -X utf8 tools/test_bonus_equipamento_salvo.py`.
+
 ### Resumo da missão (2026-11-30)
 
 Ao encerrar a missão (vitória, volta à cidade) e no fim de jogo (vitória final ou derrota), cada jogador vê um quadro com, por herói: XP e ouro ganhos, itens recolhidos, dano, maior golpe, abates, PV curados e um título.

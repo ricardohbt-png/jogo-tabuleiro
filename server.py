@@ -3787,6 +3787,54 @@ def _restaurar_servos(player):
         servos.append(a)
     player["animados"] = servos
 
+# Efeitos de equipamento que somam num acumulador próprio, fora de
+# _DURABLE_FIELDS. Os outros (acerto, CA, PV máximo, velocidade, fome/sede,
+# espaços de bolsa) mexem em campos que já são salvos. Sem recalcular estes
+# ao restaurar, continuar o jogo trazia o item equipado e o bônus zerado
+# (Anel da Supremacia: o acerto ficava, o dano sumia). Efeito novo de item que
+# escreva num acumulador próprio entra aqui; o teste confere pelo código de
+# GameRoom._apply_single_effect.
+_EFEITOS_ACUMULADOS_EQUIP = {
+    "damage_bonus": "gear_damage_bonus",
+    "melee_damage_bonus": "gear_melee_damage_bonus",
+    "initiative": "initiative_bonus",
+    "vision": "vision_bonus",
+    "percepcao": "gear_perception_bonus",
+    "perception": "gear_perception_bonus",
+    "save_bonus": "gear_save_bonus",
+    "magic_save_bonus": "gear_magic_save_bonus",
+    "spell_dc": "gear_spell_dc_bonus",
+    "spell_area": "gear_spell_area_bonus",
+    "spell_range": "gear_spell_range_bonus",
+}
+
+
+def _recalcular_bonus_do_equipamento(player):
+    """Refaz os acumuladores de bônus e as resistências a partir do equipamento.
+
+    Só o equipamento escreve nesses campos do herói, então zerar e reaplicar
+    cada peça equipada dá o valor certo, mesmo numa ficha salva antes desta
+    correção. A soma em si é a do equipar (GameRoom._apply_single_effect /
+    _apply_resistance), que não usa a sala."""
+    for campo in set(_EFEITOS_ACUMULADOS_EQUIP.values()) | {"gear_reflex_save_bonus"}:
+        player[campo] = 0
+    player["resistances"] = []
+    for item in (player.get("gear") or {}).values():
+        if not isinstance(item, dict):
+            continue
+        efeitos = [(item.get("effect"), item.get("value", 0))]
+        for b in item.get("bonuses", []) or []:
+            if not isinstance(b, dict):
+                continue
+            if b.get("effect") == "resist":
+                GameRoom._apply_resistance(None, player, b, True)
+            else:
+                efeitos.append((b.get("effect"), b.get("value", 0)))
+        for efeito, valor in efeitos:
+            if efeito in _EFEITOS_ACUMULADOS_EQUIP:
+                GameRoom._apply_single_effect(None, player, efeito, int(valor or 0), True)
+        player["gear_reflex_save_bonus"] += int(item.get("reflex_save_bonus", 0) or 0)
+
 def restore_character(player, snap):
     """Sobrepõe a ficha durável num make_player fresco (deep copy). Mantém
     id/nome/class_id/slot do shell; ignora chaves fora da whitelist."""
@@ -3823,6 +3871,7 @@ def restore_character(player, snap):
     # atual, em vez de reutilizar um valor previamente embutido na classe.
     if player.get("gear"):
         _recalculate_ac(player)
+    _recalcular_bonus_do_equipamento(player)
 
 # ── Foto da masmorra (Etapa 2 do salvamento) ─────────────────────────────────
 # Spec: docs/superpowers/specs/2026-10-01-salvar-aventura-design.md, seção 5.
