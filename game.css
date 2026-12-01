@@ -2486,3 +2486,32 @@ body.preview-mode #map-panel { width:100%; }
 .servo-barra .tam-tab { flex: 1 1 auto; }
 /* A camada do painel ignora cliques (pointer-events: none); a lista precisa ligá-los. */
 #servos-hab-pop { position: absolute; z-index: 61; pointer-events: auto; }
+
+/* Resumo da missão: quadro no fim da missão (vitória ou derrota). */
+#resumo-missao {
+  position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center;
+  background: rgba(6, 4, 10, .72); padding: 16px;
+}
+#resumo-missao .resumo-caixa {
+  width: min(620px, 100%); max-height: calc(100vh - 32px); overflow-y: auto;
+  background: linear-gradient(160deg, #1d1712, #120e0b); border: 1px solid #c8a95188;
+  border-radius: var(--radius, 8px); padding: 18px 20px; color: #f1e6cf;
+  box-shadow: 0 10px 40px #000a;
+}
+#resumo-missao h2 { margin: 0; font-family: 'Cinzel', serif; color: var(--gold, #c8a951); text-align: center; }
+#resumo-missao .resumo-resultado { text-align: center; margin: 2px 0 12px; color: #c8b89a; font-size: .9rem; }
+#resumo-missao.is-derrota h2 { color: #e07a6a; }
+#resumo-missao .resumo-lista { display: flex; flex-direction: column; gap: 8px; }
+#resumo-missao .resumo-heroi { display: flex; gap: 10px; align-items: center; padding: 8px;
+  border: 1px solid #ffffff14; border-radius: 6px; background: #ffffff08; }
+#resumo-missao .resumo-retrato { width: 54px; height: 54px; flex: 0 0 54px; border-radius: 6px;
+  object-fit: cover; object-position: top; background: #0006; }
+#resumo-missao .resumo-corpo { flex: 1; min-width: 0; }
+#resumo-missao .resumo-nome { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+#resumo-missao .resumo-nome strong { font-family: 'Cinzel', serif; font-size: 1rem; }
+#resumo-missao .resumo-titulo { color: var(--gold, #c8a951); font-size: .72rem; letter-spacing: 1px; text-transform: uppercase; }
+#resumo-missao .resumo-sem { color: #8a7f6c; }
+#resumo-missao .resumo-titulo.is-pessoal { color: #d9c7a0; }
+#resumo-missao .resumo-nums { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font-size: .8rem; color: #d9ccb2; }
+#resumo-missao .resumo-num.is-destaque { color: #ffe08a; }
+#resumo-missao .resumo-fechar { display: block; margin: 14px auto 0; }

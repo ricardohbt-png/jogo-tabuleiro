@@ -47,4 +47,4 @@ duração restante, como remover), em vez de depender das janelas de aviso que f
 
 ## 6. Sessões e ritmo (HeroQuest)
 - Missões curtas independentes (15–30 min).
-- Resumo no fim da missão (XP, itens, maior dano, destaque).
+- ~~Resumo no fim da missão (XP, itens, maior dano, destaque).~~ *(feito em 2026-11-30: quadro na vitória e na derrota, um título por herói)*
