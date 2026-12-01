@@ -29078,6 +29078,29 @@ function _barraMestreAtalho(n, menu, modelo, m){
   return true;
 }
 let _barraMestreUltimo = null;   // {m, modelo} da última barra desenhada (para os atalhos)
+// Aba IA: duas opções, com o texto certo para antes e depois de o Mestre agir.
+function _barraMestrePopIa(pop, m, mm){
+  const o = GS.opcoesIa(m, mm);
+  const linha = (chaveTitulo, chaveSub, habilitado, motivoChave, acao) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tam-linha' + (habilitado ? '' : ' is-off');
+    b.dataset.gamepadAction = 'activate';
+    b.innerHTML = `<i class="tam-n">🤖</i><span class="tam-nome">${_esc(t(chaveTitulo))}</span>`
+      + `<small>${_esc(!habilitado && motivoChave ? t(motivoChave) : t(chaveSub))}</small>`;
+    b.onclick = () => {
+      if(!habilitado){ toast(t(motivoChave || 'ui.menuacoes.indisponivel'), 'var(--orange)'); return; }
+      _barraFechar();
+      acao();
+    };
+    return b;
+  };
+  pop.replaceChildren(
+    linha('ui.mestre.ia.joga_este', 'ui.mestre.ia.joga_este_dica', o.jogaEste.habilitado, o.jogaEste.motivo,
+      () => GS.mestreIaJoga(m.id)),
+    linha('ui.mestre.ia.depois_auto', o.depoisAuto.tambemJogaAgora ? 'ui.mestre.ia.depois_auto_agora' : 'ui.mestre.ia.depois_auto_depois',
+      o.depoisAuto.habilitado, null, () => GS.mestreIaJoga(m.id, {auto: true})));
+}
 function _barraMestreLinha(e, m, ordem){
   const b = document.createElement('button');
   b.type = 'button';
@@ -29121,6 +29144,7 @@ function _renderBarraMestre(estado, m){
   bar.dataset.modo = 'mestre'; delete bar.dataset.pronta;
   const aba = (id, icone, chave) => `<div class="tam-slot"><button type="button" class="tam-tab" data-menu="${id}" data-gamepad-action="activate" aria-expanded="${_barraMenuAberto === id}">${icone} <span>${_esc(t(chave))}</span></button><div class="tam-pop tam-pop-mestre" data-menu="${id}" ${_barraMenuAberto === id ? '' : 'hidden'}></div></div>`;
   bar.innerHTML = aba('acoes', '⚔️', 'ui.mestre.barra.acoes') + aba('itens', '🎒', 'ui.mestre.barra.itens')
+    + aba('ia', '🤖', 'ui.mestre.barra.ia')
     + `<button type="button" class="tam-tab tam-end" data-gamepad-action="activate">⏭ <span>${_esc(t('ui.mestre.barra.encerrar'))}</span></button>`;
   bar.querySelectorAll('.tam-tab[data-menu]').forEach(b => b.onclick = () => {
     const qual = b.dataset.menu;
@@ -29130,7 +29154,9 @@ function _renderBarraMestre(estado, m){
     _renderBarraMestre(GS.gameState, m);
   });
   bar.querySelectorAll('.tam-pop').forEach(pop => {
-    if(!pop.hidden) _barraMestrePop(pop, modelo[pop.dataset.menu], m);
+    if(pop.hidden) return;
+    if(pop.dataset.menu === 'ia') _barraMestrePopIa(pop, m, mm);
+    else _barraMestrePop(pop, modelo[pop.dataset.menu], m);
   });
   bar.querySelector('.tam-end').onclick = () => { _barraFechar(); GS.mestreEncerrarMonstro(m.id); };
 }

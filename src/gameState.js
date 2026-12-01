@@ -3499,6 +3499,18 @@ const GS = (() => {
     return m && m.hp > 0 ? m : null;
   }
 
+  // Opções da aba IA da barra do Mestre. m: monstro; mm: master_manual (ou null).
+  //  jogaEste: "A IA joga este turno" (só antes de o Mestre agir no monstro);
+  //  depoisAuto: "Deixar com a IA daqui para frente" (vale a qualquer momento da janela;
+  //  tambemJogaAgora diz se a IA já joga este turno ou só a partir do próximo).
+  function opcoesIa(m, mm) {
+    const daJanela = !!(mm && m && mm.mid === m.id);
+    return {
+      jogaEste: { habilitado: daJanela && !mm.tocou, motivo: daJanela && mm.tocou ? 'ui.mestre.ia.ja_agiu' : null },
+      depoisAuto: { habilitado: daJanela, tambemJogaAgora: daJanela && !mm.tocou },
+    };
+  }
+
   // Fila de iniciativa da MESA DO EDITOR ("Testar como Mestre"): o servidor mantém uma fila própria em
   // test_combat (heróis-teste e monstros, kind 'hero'|'monster'); a coluna de iniciativa lê o mesmo
   // formato da partida real ({kind:'player'|'monster', id}). null quando não há combate de teste ativo.
@@ -5210,6 +5222,7 @@ const GS = (() => {
     masterManualMid,
     masterManual,
     monstroDaBarraMestre,
+    opcoesIa,
     masterManualMovePaths,
     masterAttackCharges,
     masterPodeAtacar,

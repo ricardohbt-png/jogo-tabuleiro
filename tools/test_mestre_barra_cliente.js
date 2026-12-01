@@ -96,5 +96,39 @@ console.log('[4] atalhos 1–9');
   check('entrada indisponível não é atingida pelo atalho', api._barraMestreAtalho(3, 'acoes', gasto, m) === false || !R.chamadas.some(c => c.nome === '_mestreAtivarHabilidade'));
 }
 
+// ── [5] aba IA ──────────────────────────────────────────────────────────────
+console.log('[5] aba IA');
+{
+  const m = goblin();
+  const sem = GS.opcoesIa(m, null);
+  check('sem janela: as duas opções desabilitadas', !sem.jogaEste.habilitado && !sem.depoisAuto.habilitado);
+  const livre = GS.opcoesIa(m, mmBase());
+  check('janela sem toque: joga este turno habilitado; depois-auto também joga agora', livre.jogaEste.habilitado && livre.depoisAuto.habilitado && livre.depoisAuto.tambemJogaAgora);
+  const tocado = GS.opcoesIa(m, mmBase({ tocou: true }));
+  check('janela com toque: joga este turno desabilitado com o motivo', !tocado.jogaEste.habilitado && tocado.jogaEste.motivo === 'ui.mestre.ia.ja_agiu');
+  check('janela com toque: depois-auto vale, mas só a partir do próximo turno', tocado.depoisAuto.habilitado && !tocado.depoisAuto.tambemJogaAgora);
+  const outro = GS.opcoesIa(goblin({ id: 'g2' }), mmBase());
+  check('monstro diferente do da janela: tudo desabilitado', !outro.jogaEste.habilitado && !outro.depoisAuto.habilitado);
+}
+{
+  const enviados = [];
+  const GS2 = Object.assign({}, GS, { mestreIaJoga: (id, o) => enviados.push([id, o && o.auto]) });
+  const fakeDoc = { createElement: () => { const e = { className: '', dataset: {}, set innerHTML(v) { e._html = v; }, get innerHTML() { return e._html; } }; return e; } };
+  const R2 = U.executar(SRC, ['_barraMestrePopIa'], { GS: GS2, _esc: s => s, t: k => k, toast: () => {}, document: fakeDoc, _barraFechar: () => {} });
+  const pop = { filhos: null, replaceChildren(...f) { this.filhos = f; } };
+  const m = goblin();
+  R2.api._barraMestrePopIa(pop, m, mmBase());
+  pop.filhos[0].onclick();
+  pop.filhos[1].onclick();
+  check('"A IA joga este turno" envia sem auto', enviados[0] && enviados[0][0] === 'g1' && !enviados[0][1]);
+  check('"Deixar com a IA daqui para frente" envia auto:true', enviados[1] && enviados[1][1] === true);
+  check('sem toque a segunda mostra "joga este turno e os próximos"', /depois_auto_agora/.test(pop.filhos[1].innerHTML));
+  R2.api._barraMestrePopIa(pop, m, mmBase({ tocou: true }));
+  check('com toque a segunda mostra "a partir do próximo"', /depois_auto_depois/.test(pop.filhos[1].innerHTML));
+  check('com toque a primeira mostra o motivo e fica desabilitada', /ja_agiu/.test(pop.filhos[0].innerHTML) && /is-off/.test(pop.filhos[0].className));
+  enviados.length = 0; pop.filhos[0].onclick();
+  check('clicar na primeira desabilitada não envia nada', enviados.length === 0);
+}
+
 console.log(`\n${FAIL ? '❌ FALHOU' : '✅ OK'} (${PASS} ok, ${FAIL} falha)`);
 process.exit(FAIL ? 1 : 0);
