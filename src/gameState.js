@@ -3311,6 +3311,7 @@ const GS = (() => {
   }
   // Janela Manual: encerra a vez do monstro.
   function mestreEncerrarMonstro(monsterId) { send({ type: 'mestre_encerrar_monstro', monster_id: monsterId }); }
+  function mestreIaJoga(monsterId, opts) { send({ type: 'mestre_ia_joga', monster_id: monsterId, auto: !!(opts && opts.auto) }); }
   function mestreSelecionarTeste(monsterId) { send({ type: 'mestre_selecionar_teste', monster_id: monsterId }); }
   // Mesa livre do editor: posiciona um herói temporário, controlado pelo Mestre.
   function mestrePedirOpcoesHeroiTeste(classId) {
@@ -3379,6 +3380,147 @@ const GS = (() => {
     const mm = masterManual();
     if (!mm) return false;
     return mm.acao == null || mm.acao === 'ataque';
+  }
+
+  // ── Ações do monstro na janela do Mestre (barra de ações) ──────────────────
+  // Decide, SEM tocar em DOM, o que o Mestre pode usar agora: ataques, habilidades e itens, com custo,
+  // recarga, cargas e o motivo de não poder. É o espelho do cliente de `_habilidade_ativavel_manual`
+  // (servidor, a autoridade): só decide o que fica clicável. As tabelas abaixo são as mesmas de
+  // `_MP_*` em game.js (a aba Ativo antiga) — `tools/test_acoes_monstro_cliente.js` prova que
+  // decidem igual; regra nova de ação do Mestre entra nas DUAS pontas (aqui e no servidor).
+  const _AM_HAB_EXTRAIDAS = ['mestre_dos_mortos', 'sopro_dragao', 'amaldicoar_monstro',
+    'golpe_brutal', 'desaparecer_nas_sombras', 'soltar_presa',
+    'golpe_devastador_troll', 'pressao_constante_troll',
+    'investida_brutal_troll', 'arremesso', 'dominar_morto_vivo', 'kobold_disparo_duplo'];
+  const _AM_HAB_GIGANTE_TESTE = ['mira_certeira', 'investida_heroica', 'furia_berserker', 'arremesso_colossal'];
+  const _AM_ESMAGAR_PRESO = ['atq_mandibula', 'esmagar'];
+  const _AM_SACUDIDA_PRESA_TESTE = ['sacudida_brutal'];
+  const _AM_TIRANO_TYPES_TESTE = ['tiranossauro_rex', 'tirano_da_mata', 'tirano_ancestral'];
+  const _AM_NAO_IMPLEMENTADAS = ['encantar_vampirico', 'encantar_area_vampirico', 'encantar_supremo_vampirico'];
+
+  function _amCusto(a) {
+    if (a && a.source === 'heroi' && a.source_id === 'golpe_devastador') return 'bonus';
+    if (a && a.id === 'investida_brutal_troll') return 'livre';
+    const at = a && a.action_type;
+    if (at === 'acao_bonus') return 'bonus';
+    if (at === 'acao_livre') return 'livre';
+    return 'principal';
+  }
+  function _amAtivavel(a, monster, testMode) {
+    if (!a) return false;
+    if (_AM_NAO_IMPLEMENTADAS.includes(a.id)) return false;
+    if ((monster?.type === 'gigante_guerra' || monster?.type === 'ciclope')
+        && testMode && _AM_HAB_GIGANTE_TESTE.includes(a.id)) return true;
+    if (testMode && _AM_TIRANO_TYPES_TESTE.includes(monster?.type)
+        && _AM_SACUDIDA_PRESA_TESTE.includes(a.id)) return true;
+    if (_AM_HAB_EXTRAIDAS.includes(a.id) || _AM_ESMAGAR_PRESO.includes(a.id)) return true;
+    if (a.action_type === 'passiva') return false;
+    if (a.action_type === 'magia') return true;
+    if (a.save != null && a.dc != null) return true;
+    return a.source === 'heroi' || a.source === 'guilda';
+  }
+  function _amRecarga(monstro, id, estado) {
+    if (!monstro || !id) return 0;
+    const direto = Number(monstro.ability_cooldowns?.[id] || monstro.monster_ability_cooldowns?.[id] || 0);
+    if (direto > 0) return direto;
+    const prontoEm = Number(monstro.spell_cooldowns?.[id] || 0);
+    return prontoEm > 0 ? Math.max(0, prontoEm - Number(estado?.round || 0)) : 0;
+  }
+  // Estável: quem pode vem antes de quem não pode, sem reordenar o resto.
+  function _amOrdenar(lista) {
+    return lista.map((x, i) => [x, i]).sort((a, b) => (Number(b[0].pode) - Number(a[0].pode)) || (a[1] - b[1])).map(p => p[0]);
+  }
+  // m: monstro de state.monsters; mm: GS.masterManual() ou null; estado: game_state (lê test_mode e round).
+  function acoesDoMonstro(m, mm, estado) {
+    const testMode = !!estado?.test_mode;
+    const manual = !!(mm && mm.mid === m.id);
+    const principalGasta = !!(mm && mm.acao), bonusGasto = !!(mm && mm.bonus);
+    const out = { ataques: [], habilidades: [], itens: [], indisponiveis: [] };
+
+    const ataques = (m.attacks && m.attacks.length) ? m.attacks
+      : (m.atk_bonus != null ? [{ name: null, atk_bonus: m.atk_bonus, damage: m.damage, num_attacks: 1 }] : []);
+    ataques.forEach((a, i) => {
+      const total = Number(a.num_attacks || 1);
+      const cargas = manual ? ((mm.attack_charges || {})[String(i)] || 0) : total;
+      out.ataques.push({
+        id: 'ataque:' + i, indice: i, tipo: 'ataque', nome: a.name || '', nomeChave: a.name ? null : 'ui.mestre.ataque',
+        custo: 'principal', cargas, totalCargas: Math.max(cargas, total), recarga: 0, ativavel: true,
+        pode: manual && cargas > 0 && (mm.acao == null || mm.acao === 'ataque'), motivo: null, motivoParams: null,
+        descricao: '', alcance: a.range ?? null, areaRaio: null, emoji: a.range ? '🎯' : '⚔️', atkBonus: a.atk_bonus ?? null,
+      });
+    });
+
+    (m.special_abilities || []).forEach(a => {
+      if (!(_AM_ESMAGAR_PRESO.includes(a.id) || (a.action_type && a.action_type !== 'passiva'))) return;
+      const naoImpl = _AM_NAO_IMPLEMENTADAS.includes(a.id);
+      const ativavel = _amAtivavel(a, m, testMode);
+      const custo = _amCusto(a);
+      const bloqueado = custo === 'principal' ? principalGasta : custo === 'bonus' ? bonusGasto : false;
+      const recarga = _amRecarga(m, a.id, estado);
+      const pode = manual && ativavel && !bloqueado && recarga <= 0;
+      const motivo = naoImpl ? 'ui.mestre.nao_implementada' : !ativavel ? 'ui.mestre.ia_apenas'
+        : recarga > 0 ? 'ui.mestre.recarga_n_rodadas' : bloqueado ? 'ui.mestre.acao_gasta' : null;
+      const e = {
+        id: a.id, tipo: 'habilidade', nome: a.name || a.id, nomeChave: null, custo, cargas: null, totalCargas: null,
+        recarga, ativavel, pode, motivo, motivoParams: motivo === 'ui.mestre.recarga_n_rodadas' ? { n: recarga } : null,
+        descricao: a.descricao || a.desc || '', alcance: a.range ?? null, areaRaio: a.area_raio ?? null, emoji: '✦',
+      };
+      (naoImpl || !ativavel ? out.indisponiveis : out.habilidades).push(e);
+    });
+
+    (m.equipment_consumables || []).forEach(it => {
+      const principal = it.effect === 'throwable' || it.effect === 'scroll';
+      const inutil = ['food', 'ration', 'wine', 'ale'].includes(it.effect);
+      const venenoLivre = it.effect === 'coat_poison' && (m.special_abilities || []).some(a => a.id === 'envenenar_arma');
+      const bloqueado = principal ? principalGasta : (bonusGasto && !venenoLivre);
+      const e = {
+        id: it.id, tipo: 'item', nome: it.name || it.id, nomeChave: null,
+        custo: principal ? 'principal' : venenoLivre ? 'livre' : 'bonus', cargas: null, totalCargas: null, recarga: 0,
+        ativavel: !inutil, pode: manual && !inutil && !bloqueado,
+        motivo: inutil ? 'ui.mestre.sem_efeito_em_monstros' : (bloqueado ? 'ui.mestre.acao_gasta' : null), motivoParams: null,
+        descricao: it.descricao || it.desc || '', alcance: null, areaRaio: null, emoji: it.emoji || '🎒',
+      };
+      (inutil ? out.indisponiveis : out.itens).push(e);
+    });
+
+    out.ataques = _amOrdenar(out.ataques);
+    out.habilidades = _amOrdenar(out.habilidades);
+    out.itens = _amOrdenar(out.itens);
+    return out;
+  }
+
+  // Monstro que a barra do Mestre mostra: o da janela Manual do Mestre (master_manual). Comando e
+  // Dominar Mente chegam em outras chaves (command_control/mind_control) e não entram aqui.
+  function monstroDaBarraMestre(state) {
+    if (!state || !isMaster()) return null;
+    const mm = state.master_manual;
+    if (!mm || !mm.mid) return null;
+    const m = (state.monsters || []).find(x => x.id === mm.mid);
+    return m && m.hp > 0 ? m : null;
+  }
+
+  // Opções da aba IA da barra do Mestre. m: monstro; mm: master_manual (ou null).
+  //  jogaEste: "A IA joga este turno" (só antes de o Mestre agir no monstro);
+  //  depoisAuto: "Deixar com a IA daqui para frente" (vale a qualquer momento da janela;
+  //  tambemJogaAgora diz se a IA já joga este turno ou só a partir do próximo).
+  function opcoesIa(m, mm) {
+    const daJanela = !!(mm && m && mm.mid === m.id);
+    return {
+      jogaEste: { habilitado: daJanela && !mm.tocou, motivo: daJanela && mm.tocou ? 'ui.mestre.ia.ja_agiu' : null },
+      depoisAuto: { habilitado: daJanela, tambemJogaAgora: daJanela && !mm.tocou },
+    };
+  }
+
+  // Fila de iniciativa da MESA DO EDITOR ("Testar como Mestre"): o servidor mantém uma fila própria em
+  // test_combat (heróis-teste e monstros, kind 'hero'|'monster'); a coluna de iniciativa lê o mesmo
+  // formato da partida real ({kind:'player'|'monster', id}). null quando não há combate de teste ativo.
+  function filaIniciativaMesa(state) {
+    const tc = state && state.test_mode ? state.test_combat : null;
+    if (!tc || !tc.active || !Array.isArray(tc.queue)) return null;
+    const idx = Number(tc.index);
+    if (!Number.isInteger(idx) || idx < 0 || idx >= tc.queue.length) return null;
+    const conv = e => ({ kind: e.kind === 'hero' ? 'player' : e.kind, id: e.id });
+    return { order: tc.queue.map(conv), current: conv(tc.queue[idx]) };
   }
 
   // ── Tutorial ── Lição pendente do MEU herói, ou null. Leitura pura: o bloco
@@ -5064,6 +5206,7 @@ const GS = (() => {
     mestreUsarItem,
     mestreAtacarMonstro,
     mestreEncerrarMonstro,
+    mestreIaJoga,
     mestreSelecionarTeste,
     mestrePedirOpcoesHeroiTeste,
     mestreAdicionarHeroiTeste,
@@ -5078,9 +5221,13 @@ const GS = (() => {
     canControlMonster,
     masterManualMid,
     masterManual,
+    monstroDaBarraMestre,
+    opcoesIa,
     masterManualMovePaths,
     masterAttackCharges,
     masterPodeAtacar,
+    acoesDoMonstro,
+    filaIniciativaMesa,
     licaoAtual, repetirTutorial, podeRepetirTutorial, avancarPasso,
 
     // ── Prévia do editor (index.html?preview=1) ──

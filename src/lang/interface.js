@@ -12317,6 +12317,26 @@ window.LANG_INTERFACE = {
   "ui.mira.atinge_aliados": {"en":"⚠ Hits allies: {nomes}","pt":"⚠ Atinge aliados: {nomes}"},
   "ui.mira.beneficia_aliados": {"en":"✨ Helps {n} ally(ies)","pt":"✨ Beneficia {n} aliado(s)"},
   "ui.mira.dano_com_save": {"en":"{dano}, {save} halves","pt":"{dano}, {save} reduz à metade"},
-  "ui.mira.confirma_aliado": {"en":"⚠ This will hit {nomes}. Click the same spot again to confirm.","pt":"⚠ Isso vai atingir {nomes}. Clique de novo no mesmo lugar para confirmar."}
+  "ui.mira.confirma_aliado": {"en":"⚠ This will hit {nomes}. Click the same spot again to confirm.","pt":"⚠ Isso vai atingir {nomes}. Clique de novo no mesmo lugar para confirmar."},
+  "ui.mestre.barra.acoes": {"en":"Actions","pt":"Ações"},
+  "ui.mestre.barra.itens": {"en":"Items","pt":"Itens"},
+  "ui.mestre.barra.encerrar": {"en":"End","pt":"Encerrar"},
+  "ui.mestre.barra.indisponiveis": {"en":"Unavailable ({n})","pt":"Indisponíveis ({n})"},
+  "ui.mestre.barra.nada": {"en":"Nothing available now","pt":"Nada disponível agora"},
+  "ui.mestre.barra.relogio": {"en":"Time left before the AI plays for you","pt":"Tempo restante antes de a IA jogar por você"},
+  "ui.mestre.barra.ver_ficha": {"en":"Open monster sheet","pt":"Ver ficha do monstro"},
+  "ui.mestre.barra.custo_principal": {"en":"action","pt":"ação"},
+  "ui.mestre.barra.custo_bonus": {"en":"bonus","pt":"bônus"},
+  "ui.mestre.barra.custo_livre": {"en":"free","pt":"livre"},
+  "ui.mestre.barra.modo_manual": {"en":"Manual","pt":"Manual"},
+  "ui.mestre.barra.modo_auto": {"en":"AI","pt":"IA"},
+  "ui.mestre.barra.modo_semi": {"en":"Semi","pt":"Semi"},
+  "ui.mestre.barra.ia": {"en":"AI","pt":"IA"},
+  "ui.mestre.ia.joga_este": {"en":"The AI plays this turn","pt":"A IA joga este turno"},
+  "ui.mestre.ia.joga_este_dica": {"en":"The AI decides and plays now; you do not have to touch the monster.","pt":"A IA decide e joga agora; você não precisa mexer no monstro."},
+  "ui.mestre.ia.depois_auto": {"en":"Leave it to the AI from now on","pt":"Deixar com a IA daqui para frente"},
+  "ui.mestre.ia.depois_auto_agora": {"en":"The AI plays this turn and the next ones","pt":"A IA joga este turno e os próximos"},
+  "ui.mestre.ia.depois_auto_depois": {"en":"You finish this turn; the AI plays from the next one","pt":"Você termina este turno; a IA joga a partir do próximo"},
+  "ui.mestre.ia.ja_agiu": {"en":"You already acted with this monster this turn","pt":"Você já agiu com este monstro neste turno"}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);
