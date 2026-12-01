@@ -18662,41 +18662,65 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
         bonus_mira_falcao = (2 if int(p.get("mira_falcao_rodadas", 0) or 0) > 0
                              and w_range is not None
                              and projetil and projetil.get("kind") == "arrow" else 0)
-        eff_atk = (main_attack_base + p.get("skill_bonus_acerto", 0) + acerto_extra
-                   + surv_mod + preso_pen
-                   + cancao_acerto + gl_atk + self._pen(p, "ataque")
-                   + self._mod_magia(p, "ataque")                        # Abençoar
-                   + bonus_mira_falcao
-                   + int((p.get("weapon") or {}).get("atk_bonus", 0) or 0)  # arma custom
-                   + self._ciclope_cercado_bonus(target)
-                   + self._lenda_atk_bonus(p, target)                    # Lenda (bardo estudou a espécie)
-                   - self._corrosao_arma_pen(p)                          # arma de madeira corroída
-                   + maldicao_atk
-                   + self._aura_profana_pen(p)                           # Aura Profana de aliado adjacente
-                   - (4 if target.get("oculto_sombras") else 0)          # alvo oculto nas sombras (corpo a corpo)
-                   - (1 if p.get("desafinado_ate", -1) >= self.round_num else 0))  # Gaita: Desafinado (Fase 5)
-        if p.get("ciclope_ataque_penalty_ate", 0) >= self.round_num:
-            eff_atk -= 1
+        # A conta do dado: cada parcela do acerto e da CA leva um nome (o cliente
+        # traduz por `ui.conta.<id>`) e o valor efetivo é a SOMA das parcelas.
+        # Parcela zero não entra. Modificador novo de ataque: uma linha aqui.
+        def _parte(lista, chave, valor):
+            if valor:
+                lista.append({"id": chave, "valor": valor})
+        partes_acerto = []
+        _parte(partes_acerto, "base", main_attack_base)
+        _parte(partes_acerto, "habilidade", p.get("skill_bonus_acerto", 0))
+        _parte(partes_acerto, "extra", acerto_extra)                       # Mira Certeira, munição mágica
+        _parte(partes_acerto, "fome_sede", surv_mod)
+        _parte(partes_acerto, "preso", preso_pen)
+        _parte(partes_acerto, "cancao", cancao_acerto)
+        _parte(partes_acerto, "guerreiro_luz", gl_atk)
+        _parte(partes_acerto, "condicoes", self._pen(p, "ataque"))
+        _parte(partes_acerto, "magia", self._mod_magia(p, "ataque"))        # Abençoar
+        _parte(partes_acerto, "mira_falcao", bonus_mira_falcao)
+        _parte(partes_acerto, "arma", int((p.get("weapon") or {}).get("atk_bonus", 0) or 0))  # material/magia
+        _parte(partes_acerto, "cercado", self._ciclope_cercado_bonus(target))
+        _parte(partes_acerto, "lenda", self._lenda_atk_bonus(p, target))    # Lenda (bardo estudou a espécie)
+        _parte(partes_acerto, "corrosao", -self._corrosao_arma_pen(p))      # arma corroída
+        _parte(partes_acerto, "maldicao", maldicao_atk)
+        _parte(partes_acerto, "aura_profana", self._aura_profana_pen(p))    # Aura Profana de aliado adjacente
+        _parte(partes_acerto, "oculto", -(4 if target.get("oculto_sombras") else 0))   # alvo oculto nas sombras
+        _parte(partes_acerto, "desafinado",
+               -(1 if p.get("desafinado_ate", -1) >= self.round_num else 0))           # Gaita: Desafinado
+        _parte(partes_acerto, "presenca_aterradora",
+               -(1 if p.get("ciclope_ataque_penalty_ate", 0) >= self.round_num else 0))
         furtivo_planejado = (p.get("class_id") == "rogue"
                              and self._verificar_ataque_furtivo(p, target))
         penalidade_furtivo = self._penalidade_furtivo_duas_cabecas(target) if furtivo_planejado else 0
-        eff_atk += penalidade_furtivo
+        _parte(partes_acerto, "duas_cabecas", penalidade_furtivo)
         # Posição do atacante: costas/flanco/altura somam ao acerto (spec 2026-11-25).
+        # A soma tem teto (BONUS_POSICIONAL_MAX); o que passar dele vira parcela negativa.
         posicional = self._bonus_posicional(p, target)
-        eff_atk += posicional["total"]
+        _parte(partes_acerto, "costas", posicional["costas"])
+        _parte(partes_acerto, "flanco", posicional["flanco"])
+        _parte(partes_acerto, "altura", posicional["altura"])
+        _parte(partes_acerto, "teto_posicao", posicional["total"] - posicional["costas"]
+               - posicional["flanco"] - posicional["altura"])
+        eff_atk = sum(item["valor"] for item in partes_acerto)
         # Amaldiçoar reduz a CA do alvo (mod_magia ca negativo) → mais fácil de acertar.
         # Camuflagem Natural (cobra venenosa): +2 CA contra o PRIMEIRO ataque.
         # Fúria Cega (orc): -1 CA enquanto enfurecido.
-        eff_target_ac = (target["ac"] + self._ciclope_furia_ca(target) + self._mod_magia(target, "ca")
-                         + self._camuflagem_bonus(target, consumir=not previa)
-                         + self._cacador_trevas_ca_bonus(target)        # Caçador das Trevas: +2 CA em área escura
-                         - self._pressao_ca_pen(target)                 # Pressão Constante: -2 CA
-                         - self._furia_cega_ca_pen(target)
-                         - self._lento_previsivel_ca_pen(target)
-                         + self._ca_veneno_atributo(target))       # Ogro: -2 CA após errar
-        eff_target_ac = self._ponto_vulneravel_ac(target, target_tile, eff_target_ac, attacker_id=attacker_id)
+        partes_ca = []
+        _parte(partes_ca, "furia_ciclope", self._ciclope_furia_ca(target))
+        _parte(partes_ca, "magia", self._mod_magia(target, "ca"))
+        _parte(partes_ca, "camuflagem", self._camuflagem_bonus(target, consumir=not previa))
+        _parte(partes_ca, "cacador_trevas", self._cacador_trevas_ca_bonus(target))  # +2 CA em área escura
+        _parte(partes_ca, "pressao", -self._pressao_ca_pen(target))                # Pressão Constante: -2 CA
+        _parte(partes_ca, "furia_cega", -self._furia_cega_ca_pen(target))
+        _parte(partes_ca, "lento", -self._lento_previsivel_ca_pen(target))
+        _parte(partes_ca, "veneno", self._ca_veneno_atributo(target))              # Ogro: -2 CA após errar
+        ca_parcial = target["ac"] + sum(item["valor"] for item in partes_ca)
+        eff_target_ac = self._ponto_vulneravel_ac(target, target_tile, ca_parcial, attacker_id=attacker_id)
+        _parte(partes_ca, "ponto_vulneravel", eff_target_ac - ca_parcial)
         # Meia cobertura: objeto de visão "baixo" entre o herói e o alvo (+2 CA).
         cobertura = self._cobertura_baixa_bonus(p, target, target_tile)
+        _parte(partes_ca, "cobertura", cobertura)
         eff_target_ac += cobertura
         # Vantagem (Invisibilidade ou Visão no Escuro na escuridão) vs Desvantagem
         # (atacar às cegas na escuridão). Vantagem+desvantagem se anulam.
@@ -18715,9 +18739,27 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
                 "main_attack_base": main_attack_base,
                 "eff_atk": eff_atk, "eff_target_ac": eff_target_ac, "cobertura": cobertura,
                 "posicional": posicional,
+                "partes_acerto": partes_acerto, "ca_base": target["ac"], "partes_ca": partes_ca,
                 "furtivo_planejado": furtivo_planejado, "penalidade_furtivo": penalidade_furtivo,
                 "esc": esc, "mira_ranged": mira_ranged, "investida": investida,
                 "vantagem": vantagem, "desvantagem": desvantagem}
+
+    @staticmethod
+    def _conta_ataque(mods, eff_atk, eff_target_ac):
+        """Campos da 'conta do dado' para o cliente: as parcelas do acerto, a CA
+        efetiva e as parcelas da CA. Se algo mudou o acerto ou a CA depois de
+        _modificadores_ataque_heroi sem registrar parcela, a diferença vira
+        'outros', para a conta mostrada sempre fechar com o número do dado."""
+        partes = [dict(item) for item in (mods.get("partes_acerto") or [])]
+        resto = eff_atk - sum(item["valor"] for item in partes)
+        if resto:
+            partes.append({"id": "outros", "valor": resto})
+        ca_base = mods.get("ca_base", eff_target_ac)
+        partes_ca = [dict(item) for item in (mods.get("partes_ca") or [])]
+        resto_ca = eff_target_ac - ca_base - sum(item["valor"] for item in partes_ca)
+        if resto_ca:
+            partes_ca.append({"id": "outros", "valor": resto_ca})
+        return {"partes": partes, "ca": eff_target_ac, "ca_base": ca_base, "partes_ca": partes_ca}
 
     async def handle_prever_ataque(self, pid, data):
         """Prévia do ataque básico para o tooltip: chance de acerto e dano, com os
@@ -18799,6 +18841,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             "dano_dado": die_str, "dano_fixo": fixo,
             "golpe_mult": ((2 if tem_espec(p, "guerreiro_golpe_3") else 1.5) if golpe else 1),
             "furtivo_d4": furtivo,
+            **self._conta_ataque(mods, mods["eff_atk"], mods["eff_target_ac"]),
             "chave": str(data.get("chave") or "")[:120],
         })
 
@@ -27861,7 +27904,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             vantagem = _mods["vantagem"]; desvantagem = _mods["desvantagem"]
             if isinstance(gilo_flash_effect, dict) and gilo_flash_effect.get("disadvantage"):
                 # A Flash acertada impõe -2 e desvantagem somente neste ataque.
-                eff_atk -= int(gilo_flash_effect.get("attack_penalty", 2) or 2)
+                _pen_flash = int(gilo_flash_effect.get("attack_penalty", 2) or 2)
+                eff_atk -= _pen_flash
+                _mods["partes_acerto"].append({"id": "flash", "valor": -_pen_flash})
                 if vantagem:
                     vantagem = False
                     desvantagem = False
@@ -28014,17 +28059,21 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             # A UI recebe os dois d20 quando há vantagem/desvantagem para poder
             # destacar visualmente o resultado escolhido. Em rolagem normal,
             # envia apenas o dado final, sempre com a fórmula completa.
+            # A conta do dado (de onde vem o modificador e contra qual CA) só vai
+            # quando o dado mostra exatamente esse modificador: a Sorte rerrola
+            # com +2 e rotula o próprio dado.
+            _conta = self._conta_ataque(_mods, eff_atk, eff_target_ac) if total == roll + eff_atk else {}
             if _desc is not None:
                 await self.broadcast({"type": "dice_roll", "die": "d20", "value": _desc,
                                        "label": T("dado.descartado", label=T("dado.ataque_mao_principal")),
                                        "discarded": True, "modifier": eff_atk})
                 await self.broadcast({"type": "dice_roll", "die": "d20", "value": roll,
                                        "label": T("dado.ataque_mao_principal"), "hit": hit, "crit": crit,
-                                       "kept": True, "modifier": eff_atk, "total": total})
+                                       "kept": True, "modifier": eff_atk, "total": total, **_conta})
             else:
                 await self.broadcast({"type": "dice_roll", "die": "d20", "value": roll,
                                        "label": T("dado.ataque_mao_principal"), "hit": hit, "crit": crit,
-                                       "modifier": eff_atk, "total": total})
+                                       "modifier": eff_atk, "total": total, **_conta})
             if hit:
                 # O efeito especial do Bordão depende do 20 natural, não do
                 # multiplicador final de crítico (que pode ser alterado por

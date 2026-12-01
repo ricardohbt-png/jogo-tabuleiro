@@ -5,7 +5,9 @@ Ordem = impacto ÷ esforço. Nada aqui foi implementado ainda.
 
 ## 1. Entendimento: conta do dado e resumo de condições — APROVADO PELO AUTOR
 
-**1a. Conta do dado.** A porcentagem de acerto continua em destaque na prévia, com uma linha menor listando os
+**1a. Conta do dado.** *(Feita em 2026-11-30 para o ataque básico do herói, mão principal: prévia e dado mostram
+"d20 +7 contra CA 15" e as parcelas. Por decisão do autor, as parcelas ficam numa linha pequena no próprio dado,
+não só ao passar o mouse. Faltam mão secundária, arremessos, magias e ataques de monstro.)* A porcentagem de acerto continua em destaque na prévia, com uma linha menor listando os
 bônus ("flanco +1, altura +1, Canção +1"). No resultado, "Acertou/Errou" e o dado ficam como hoje; a conta
 completa (d20 + bônus = total contra CA) aparece ao passar o mouse ou clicar. O servidor já calcula os bônus em
 `_modificadores_ataque_heroi` (usado na prévia e no ataque): falta enviar a lista separada em `previsao_ataque` e
