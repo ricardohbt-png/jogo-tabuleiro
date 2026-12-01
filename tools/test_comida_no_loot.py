@@ -64,8 +64,9 @@ class GrupoTests(unittest.TestCase):
         contagem = Counter(S._sortear_comida_monstro()["id"] for _ in range(4000))
         self.assertTrue(set(contagem) <= COMIDAS, set(contagem) - COMIDAS)
         self.assertGreater(contagem["pao"], contagem["garrafa_agua"])
-        self.assertGreater(contagem["garrafa_agua"], contagem["suco_fruta"])
-        self.assertGreater(contagem["suco_fruta"], contagem.get("racao_viagem", 0))
+        # mais barato sai mais: pão 1, garrafa 2, ração de viagem 3, suco 5
+        self.assertGreater(contagem["garrafa_agua"], contagem["racao_viagem"])
+        self.assertGreater(contagem["racao_viagem"], contagem["suco_fruta"])
         for _ in range(50):
             self.assertNotIn("price", S._sortear_comida_monstro())
 
