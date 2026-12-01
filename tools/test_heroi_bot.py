@@ -343,6 +343,144 @@ async def main():
         await r.handle_teste_encerrar_vez(T.MASTER)
     check("sem herói marcado o herói de teste espera o Mestre como sempre", r._teste_combate_ator()["kind"] == "hero" and not r.bot.get("acoes"))
 
+    print("[12] rodar tudo, parar e relatório")
+    async def mesa_tudo(hp_heroi=600, hp_monstro=400, mpos=(6, 3), manual=True):
+        r = T.sala([{"type": "goblin", "pos": list(mpos)}])
+        h = await T.heroi(r, "warrior", 3, 3); h["hp"] = h["max_hp"] = hp_heroi
+        await r.handle_teste_bot_ligar(T.MASTER, h["id"], True)
+        T.acerta_sempre(r)
+        gob = T.monstro(r); gob["hp"] = gob["max_hp"] = hp_monstro
+        gob["control_mode"] = "manual" if manual else "auto"
+        r._msgs = []
+        orig = r.send_to
+        async def grava(pid, msg, *a, **k):
+            if isinstance(msg, dict): r._msgs.append(msg)
+            return await orig(pid, msg, *a, **k)
+        r.send_to = grava
+        return r, h, gob
+    async def rodar(r, limite=30):
+        await r.handle_teste_bot_rodar(T.MASTER)
+        tarefa = getattr(r, "_bot_tarefa", None)
+        if tarefa is not None:
+            await asyncio.wait_for(tarefa, limite)
+        return r.bot.get("relatorio")
+    ZERADAS = ("atacou", "curou", "moveu", "recuou", "abriu", "invalida", "erro")
+
+    r, h, gob = await mesa_tudo(hp_monstro=8)
+    rel = await rodar(r)
+    check("herói forte contra goblin fraco: venceu", rel is not None and rel["resultado"] == "venceu")
+    check("o relatório tem rodadas, ações e o PV final", rel["rodadas"] >= 1 and rel["acoes"]["atacou"] >= 1 and rel["pv_final"] == h["hp"])
+    check("o relatório lista toda ação, mesmo a que não houve", all(k in rel["acoes"] for k in ZERADAS))
+    check("o relatório conta o monstro derrotado", rel["mortes"] == 1 and rel["travou_em"] is None)
+    check("terminou: sem rodando, velocidade normal", not r.bot["rodando"] and r.bot["velocidade"] == "normal")
+    check("o payload leva o relatório", r._game_state_payload()["bot"]["relatorio"]["resultado"] == "venceu")
+    check("o relatório foi enviado uma vez", sum(1 for m in r._msgs if m.get("type") == "bot_relatorio") == 1)
+
+    r, h, gob = await mesa_tudo(hp_heroi=1, hp_monstro=2000, mpos=(4, 3))
+    gob["atk_bonus"] = 40
+    r._rolar_ataque = lambda *a, **k: (True, 15, 15, False, None)
+    rel = await rodar(r)
+    check("herói fraco contra monstro forte: morreu", rel["resultado"] == "morreu" and rel["pv_final"] <= 0)
+
+    r, h, gob = await mesa_tudo(mpos=(10, 3), manual=False)
+    for y in range(1, 13): r.tiles[y][6] = S.WALL
+    r.tiles[3][6] = S.DOOR
+    r.rooms = [{"id": 0, "x": 1, "y": 1, "w": 5, "h": 12, "role": "entrance", "cleared": True, "locked": False, "doors": [[6, 3]]},
+               {"id": 1, "x": 7, "y": 1, "w": 5, "h": 12, "role": "normal", "cleared": True, "locked": True, "doors": [[6, 3]]}]
+    r.door_rooms = {(6, 3): [0, 1]}
+    r.door_conditions[(6, 3)] = {"type": "item", "item_id": "chave_que_ninguem_tem"}
+    rel = await rodar(r)
+    check("porta trancada sem saída: travou", rel["resultado"] == "travou")
+    check("travou diz onde e por quê", rel["travou_em"] is not None and rel["travou_em"]["causa"] == "porta_trancada" and rel["travou_em"]["onde"] == [6, 3])
+
+    r, h, gob = await mesa_tudo(hp_monstro=100000, mpos=(4, 3))
+    r.bot["teto"] = 3
+    rel = await rodar(r, limite=20)
+    check("teto de rodadas: resultado teto, sem laço infinito", rel["resultado"] == "teto" and 3 <= rel["rodadas"] <= 3 + 6)
+
+    r, h, gob = await mesa_tudo(hp_monstro=100000, mpos=(4, 3))
+    r.bot["teto"] = 500
+    chamadas = {"n": 0}
+    orig_av = r._teste_combate_avancar
+    async def avancar_e_para():
+        chamadas["n"] += 1
+        if chamadas["n"] == 2:
+            await r.handle_teste_bot_parar(T.MASTER)
+        return await orig_av()
+    r._teste_combate_avancar = avancar_e_para
+    rel = await rodar(r, limite=20)
+    check("parar no meio: resultado parado, logo em seguida", rel["resultado"] == "parado" and chamadas["n"] <= 4)
+    check("parado também devolve a velocidade normal", not r.bot["rodando"] and r.bot["velocidade"] == "normal")
+
+    r, h, gob = await mesa_tudo(hp_monstro=100000)
+    modos = []
+    orig_ia = r._teste_combate_jogar_ia
+    async def espia_ia(m):
+        modos.append(m.get("control_mode"))
+        return await orig_ia(m)
+    r._teste_combate_jogar_ia = espia_ia
+    r.bot["teto"] = 2
+    await rodar(r)
+    check("monstro Manual joga pela IA durante o rodar tudo", modos and all(m == "auto" for m in modos))
+    check("e volta a Manual quando acaba", gob["control_mode"] == "manual")
+
+    r = T.sala([{"type": "goblin", "pos": [8, 8]}])
+    await T.heroi(r, "warrior", 3, 3)
+    r._chaves = []
+    orig_send = r.send_to
+    async def grava_erro(pid, msg, *a, **k):
+        if isinstance(msg, dict) and msg.get("type") == "error": r._chaves.append(getattr(msg.get("msg"), "key", None))
+        return await orig_send(pid, msg, *a, **k)
+    r.send_to = grava_erro
+    await r.handle_teste_bot_rodar(T.MASTER)
+    check("sem herói automático: recusa com o erro certo", r._chaves == ["erro.bot_sem_heroi_automatico"])
+    check("a recusa não deixa nada rodando", not r.bot["rodando"] and getattr(r, "_bot_tarefa", None) is None)
+    await r.handle_teste_bot_rodar("intruso")
+    check("quem não é o Mestre é ignorado em silêncio", r._chaves == ["erro.bot_sem_heroi_automatico"])
+
+    r, h, gob = await mesa_tudo(hp_monstro=100000, mpos=(4, 3))
+    r.bot["teto"] = 2
+    await r.handle_teste_bot_rodar(T.MASTER)
+    segunda = r._bot_tarefa
+    await r.handle_teste_bot_rodar(T.MASTER)
+    check("rodar de novo durante o rodar tudo não cria outra tarefa", r._bot_tarefa is segunda)
+    await asyncio.wait_for(segunda, 20)
+
+    print("[13] perseguir o inimigo que sumiu de vista")
+    r = T.sala([{"type": "goblin", "pos": [11, 11]}])
+    h = await T.heroi(r, "warrior", 2, 2); h["hp"] = h["max_hp"] = 400
+    await T.iniciar(r)
+    r.test_combat.update({"active": True, "queue": [{"kind": "hero", "id": h["id"], "seq": 0, "initiative": 10, "dex": 10, "int": 10}], "index": 0})
+    gob = T.monstro(r)
+    await r.handle_teste_bot_ligar(T.MASTER, h["id"], True)
+    r._heroi_enxerga_monstro = lambda hero, m: True
+    saida = []
+    await r._bot_uma_acao(h, saida)
+    check("vendo o inimigo, o bot guarda onde ele estava", tuple(gob["pos"]) in {tuple(p) for p in r.bot.get("rastro", [])})
+    r._heroi_enxerga_monstro = lambda hero, m: False
+    gob["pos"] = [1, 12]            # o inimigo fugiu para longe do rastro
+    h["moves_left"] = 6
+    antes = r._bot_dist(h["pos"], r.bot["rastro"][0])
+    res = await r._bot_explorar(h)
+    check("sem ver ninguém, o bot vai até onde o viu pela última vez", res == "moveu" and r._bot_dist(h["pos"], r.bot["rastro"][0]) < antes)
+    for _ in range(12):
+        h["moves_left"] = 6
+        await r._bot_explorar(h)
+    check("chegou ao rastro e nada: o rastro é descartado", not r.bot.get("rastro"))
+
+    print("[14] alvo na diagonal: o bot se posiciona em vez de ficar parado")
+    r = T.sala([{"type": "goblin", "pos": [5, 3]}])
+    h = await T.heroi(r, "warrior", 4, 2); h["hp"] = h["max_hp"] = 400
+    await T.iniciar(r)
+    r.test_combat.update({"active": True, "queue": [{"kind": "hero", "id": h["id"], "seq": 0, "initiative": 10, "dex": 10, "int": 10}], "index": 0})
+    gob = T.monstro(r)
+    await r.handle_teste_bot_ligar(T.MASTER, h["id"], True)
+    h["moves_left"] = 6; h["action_done"] = False
+    sem_alcance = not r._alvo_no_alcance_arma(h, gob)
+    res = await r._bot_agir(h)
+    check("a espada não alcança na diagonal (premissa do cenário)", sem_alcance)
+    check("o bot anda para uma casa de onde alcança", res == "moveu" and r._alvo_no_alcance_arma(h, gob))
+
     print(f"\n{'✅ OK' if not FAIL else '❌ FALHOU'} ({PASS} ok, {FAIL} falha)")
     sys.exit(1 if FAIL else 0)
 

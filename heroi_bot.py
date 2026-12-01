@@ -274,7 +274,16 @@ class HeroiBot:
         for (bx, by) in corpo:
             for x in range(bx - raio, bx + raio + 1):
                 for y in range(by - raio, by + raio + 1):
-                    if self._bot_casa_livre(hero, x, y) and self._tem_linha_de_visao([x, y], [bx, by]):
+                    if (x, y) in destinos or not self._bot_casa_livre(hero, x, y) or not self._tem_linha_de_visao([x, y], [bx, by]):
+                        continue
+                    # só vale a casa de onde a arma alcança de fato (a espada não pega na diagonal)
+                    original = hero["pos"]
+                    hero["pos"] = [x, y]
+                    try:
+                        alcanca = self._alvo_no_alcance_arma(hero, alvo)
+                    finally:
+                        hero["pos"] = original
+                    if alcanca:
                         destinos.add((x, y))
         caminho = self._bot_caminho(hero, destinos)
         if not caminho:
@@ -305,6 +314,15 @@ class HeroiBot:
         srv = sys.modules[type(self).__module__]       # WALL/DOOR são do server.py
         WALL, DOOR = srv.WALL, srv.DOOR
         mapa = self.map_w, self.map_h
+        # Inimigo que sumiu de vista: um herói vai até onde o viu pela última vez. Chegou perto e
+        # nada à vista, o rastro esfria e sai da lista.
+        b["rastro"] = [p for p in b.get("rastro", []) if self._bot_dist(hero["pos"], p) > 1]
+        rastro = {p for p in b["rastro"] if self._bot_casa_livre(hero, p[0], p[1])}
+        if rastro:
+            caminho = self._bot_caminho(hero, rastro)
+            if caminho and await self._bot_passo(hero, caminho[0], "perseguir"):
+                b["ultima_falha"] = None
+                return "moveu"
         portas = {(x, y) for y in range(mapa[1]) for x in range(mapa[0])
                   if self.tiles[y][x] == DOOR and (x, y) in self.explored
                   and self._is_closed_door(x, y) and (x, y) not in b["bloqueios"]}
@@ -381,7 +399,9 @@ class HeroiBot:
 
     async def _bot_uma_acao(self, hero, saida):
         """Uma decisão: com inimigo à vista age contra ele; sem inimigo, explora. Resultado em `saida`."""
-        if self._bot_perceber(hero)["inimigos"]:
+        inimigos = self._bot_perceber(hero)["inimigos"]
+        if inimigos:
+            self.bot["rastro"] = [tuple(m["pos"]) for m in inimigos]   # onde os viu, para ir atrás se fugirem
             saida.append(await self._bot_agir(hero))
         else:
             saida.append(await self._bot_explorar(hero))
@@ -414,3 +434,99 @@ class HeroiBot:
                         await asyncio.sleep(pausa)
         finally:
             b["jogando"] = False
+
+    # ── Rodar tudo: a masmorra inteira, sem pausa, até o fim ─────────────────
+    async def handle_teste_bot_rodar(self, pid):
+        """Mestre pede "rodar tudo". Roda numa tarefa própria, para que `parar` (e o resto do
+        protocolo) continue sendo atendido enquanto a masmorra corre."""
+        b = getattr(self, "bot", None)
+        if (not getattr(self, "test_mode", False) or pid != self.master_pid
+                or not isinstance(b, dict) or b.get("rodando")):
+            return
+        hero = self.players.get(b.get("hero_id"))
+        if not hero or not hero.get("test_hero") or not hero.get("alive"):
+            await self.send_to(pid, {"type": "error", "msg": sys.modules[type(self).__module__].T("erro.bot_sem_heroi_automatico")})
+            return
+        b["rodando"] = True
+        b["parar"] = False
+        self._bot_tarefa = asyncio.ensure_future(self._bot_rodar_tudo())
+
+    async def handle_teste_bot_parar(self, pid):
+        b = getattr(self, "bot", None)
+        if getattr(self, "test_mode", False) and pid == self.master_pid and isinstance(b, dict) and b.get("rodando"):
+            b["parar"] = True
+
+    def _bot_fim_do_tudo(self, hero, inicio):
+        """None enquanto segue; senão o resultado: venceu | morreu | parado | travou | teto."""
+        b = self.bot
+        test = getattr(self, "test_combat", {})
+        if not hero.get("alive") or test.get("ended_reason") == "herois_eliminados":
+            return "morreu"
+        if test.get("ended_reason") == "monstros_eliminados" or getattr(self, "mission_complete_pending", False):
+            return "venceu"
+        if b.get("parar") or not test.get("active"):
+            return "parado"
+        if self._bot_travado() is not None:
+            return "travou"
+        if self.round_num - inicio + 1 >= b.get("teto", BOT_TETO_RODADAS):
+            return "teto"
+        return None
+
+    def _bot_relatorio(self, resultado, hero, inicio, monstros_iniciais):
+        vivos = {m["id"] for m in self.monsters.values() if self._teste_combate_monstro_vivo(m)}
+        objetivos = []
+        try:
+            objs = self.objectives or {}
+            alvos = [("principal", objs.get("primary"))] + [(f"secundario_{i + 1}", s) for i, s in enumerate(objs.get("secondary") or [])]
+            objetivos = [{"id": i, "feito": self._objetivo_status(o) == "done"} for i, o in alvos if o]
+        except Exception:
+            objetivos = []
+        acoes = {k: 0 for k in ("atacou", "curou", "moveu", "recuou", "abriu", "invalida", "erro")}
+        acoes.update(self.bot.get("acoes") or {})
+        return {"resultado": resultado, "rodadas": max(1, self.round_num - inicio + 1),
+                "objetivos": objetivos, "pv_final": int(hero.get("hp", 0) or 0),
+                "mortes": len(monstros_iniciais - vivos),
+                "travou_em": self._bot_travado() if resultado == "travou" else None,
+                "acoes": acoes}
+
+    async def _bot_rodar_tudo(self):
+        """Joga a mesa inteira sem pausa: monstros Manuais passam à IA (e voltam a Manual no fim),
+        a fila anda sozinha até vencer, morrer, travar, bater o teto ou o Mestre parar. Sempre
+        termina com UM relatório (enviado ao Mestre e guardado em `bot["relatorio"]`)."""
+        b = self.bot
+        hero = self.players.get(b.get("hero_id"))
+        manuais = [m["id"] for m in self.monsters.values() if m.get("control_mode") == "manual"]
+        resultado, inicio, monstros_iniciais = "parado", self.round_num, set()
+        try:
+            b.update({"velocidade": "tudo", "relatorio": None, "acoes": {}, "bloqueios": {}, "invalidas": set()})
+            for k in ("assin", "progresso_desde", "ultima_falha"):
+                b.pop(k, None)
+            for m in self.monsters.values():
+                if self._teste_combate_monstro_vivo(m):
+                    m["control_mode"] = "auto"
+            monstros_iniciais = {m["id"] for m in self.monsters.values() if self._teste_combate_monstro_vivo(m)}
+            if not self.test_combat.get("active"):
+                await self.handle_teste_iniciar_combate(self.master_pid)
+            inicio = self.round_num
+            while True:
+                fim = self._bot_fim_do_tudo(hero, inicio)
+                if fim:
+                    resultado = fim
+                    break
+                await asyncio.sleep(0)       # deixa o `parar` do Mestre entrar
+                ator = self._teste_combate_ator()
+                if ator and ator.get("kind") == "hero" and ator.get("id") != hero["id"]:
+                    await self._teste_combate_fechar_vez_atual()   # outro herói de teste: sem Mestre para jogá-lo
+                await self._teste_combate_avancar()
+        except Exception as e:                # nunca derruba a sala: vira "parado" com erro contado
+            self._bot_contar("erro")
+            print(f"[bot] rodar tudo: {type(e).__name__}: {e}", file=sys.stderr)
+            resultado = "parado"
+        finally:
+            for mid in manuais:
+                if mid in self.monsters:
+                    self.monsters[mid]["control_mode"] = "manual"
+            rel = self._bot_relatorio(resultado, hero, inicio, monstros_iniciais)
+            b.update({"velocidade": "normal", "rodando": False, "parar": False, "relatorio": rel})
+            await self._isolar(self.send_to(self.master_pid, {"type": "bot_relatorio", "relatorio": rel}), "bot: relatório")
+            await self._isolar(self.push_state(), "bot: estado final")

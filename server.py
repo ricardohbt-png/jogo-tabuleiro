@@ -31035,8 +31035,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     async def handle_teste_encerrar_vez(self, pid):
         if not self._teste_combate_autorizado(pid):
             return
-        if isinstance(getattr(self, "bot", None), dict) and self.bot.get("jogando"):
-            return   # o herói automático está jogando: a vez dele só fecha quando ele terminar
+        if isinstance(getattr(self, "bot", None), dict) and (self.bot.get("jogando") or self.bot.get("rodando")):
+            return   # o herói automático está jogando (ou rodando tudo): a vez só fecha quando ele terminar
         await self._teste_combate_fechar_vez_atual()
         await self._teste_combate_avancar()
 
@@ -64828,6 +64828,10 @@ async def handler(ws):
 
                 elif t == "teste_bot_ligar":
                     if room: await room.handle_teste_bot_ligar(pid, msg.get("hero_id"), msg.get("ligado"))
+                elif t == "teste_bot_rodar":
+                    if room: await room.handle_teste_bot_rodar(pid)
+                elif t == "teste_bot_parar":
+                    if room: await room.handle_teste_bot_parar(pid)
                 elif t == "teste_iniciar_combate":
                     if room: await room.handle_teste_iniciar_combate(pid)
                 elif t == "teste_encerrar_vez":
