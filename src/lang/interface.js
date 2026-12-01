@@ -11361,6 +11361,158 @@ window.LANG_INTERFACE = {
     "en": "before the target's resistances and weaknesses",
     "pt": "antes das resistências e fraquezas do alvo"
   },
+  "ui.conta.ca": {
+    "en": "AC",
+    "pt": "CA"
+  },
+  "ui.conta.contra_ca": {
+    "en": "vs AC {ca}",
+    "pt": "contra CA {ca}"
+  },
+  "ui.conta.previa": {
+    "en": "🎲 d20 {mod} vs AC {ca}",
+    "pt": "🎲 d20 {mod} contra CA {ca}"
+  },
+  "ui.conta.base": {
+    "en": "base",
+    "pt": "base"
+  },
+  "ui.conta.habilidade": {
+    "en": "ability",
+    "pt": "habilidade"
+  },
+  "ui.conta.extra": {
+    "en": "aim/ammo",
+    "pt": "mira/munição"
+  },
+  "ui.conta.fome_sede": {
+    "en": "hunger/thirst",
+    "pt": "fome/sede"
+  },
+  "ui.conta.preso": {
+    "en": "grappled",
+    "pt": "preso"
+  },
+  "ui.conta.cancao": {
+    "en": "Song",
+    "pt": "Canção"
+  },
+  "ui.conta.guerreiro_luz": {
+    "en": "Warrior of Light",
+    "pt": "Guerreiro da Luz"
+  },
+  "ui.conta.condicoes": {
+    "en": "conditions",
+    "pt": "condições"
+  },
+  "ui.conta.magia": {
+    "en": "magic",
+    "pt": "magia"
+  },
+  "ui.conta.mira_falcao": {
+    "en": "Falcon's Aim",
+    "pt": "Mira do Falcão"
+  },
+  "ui.conta.arma": {
+    "en": "weapon",
+    "pt": "arma"
+  },
+  "ui.conta.cercado": {
+    "en": "surrounded",
+    "pt": "cercado"
+  },
+  "ui.conta.lenda": {
+    "en": "legend",
+    "pt": "lenda"
+  },
+  "ui.conta.corrosao": {
+    "en": "corrosion",
+    "pt": "corrosão"
+  },
+  "ui.conta.maldicao": {
+    "en": "curse",
+    "pt": "maldição"
+  },
+  "ui.conta.aura_profana": {
+    "en": "Unholy Aura",
+    "pt": "Aura Profana"
+  },
+  "ui.conta.oculto": {
+    "en": "hidden target",
+    "pt": "alvo oculto"
+  },
+  "ui.conta.desafinado": {
+    "en": "out of tune",
+    "pt": "desafinado"
+  },
+  "ui.conta.presenca_aterradora": {
+    "en": "Frightful Presence",
+    "pt": "Presença Aterradora"
+  },
+  "ui.conta.duas_cabecas": {
+    "en": "two heads",
+    "pt": "duas cabeças"
+  },
+  "ui.conta.costas": {
+    "en": "back",
+    "pt": "costas"
+  },
+  "ui.conta.flanco": {
+    "en": "flank",
+    "pt": "flanco"
+  },
+  "ui.conta.altura": {
+    "en": "height",
+    "pt": "altura"
+  },
+  "ui.conta.teto_posicao": {
+    "en": "position cap",
+    "pt": "teto da posição"
+  },
+  "ui.conta.flash": {
+    "en": "Flash Bomb",
+    "pt": "Bomba de Flash"
+  },
+  "ui.conta.outros": {
+    "en": "other",
+    "pt": "outros"
+  },
+  "ui.conta.furia_ciclope": {
+    "en": "fury",
+    "pt": "fúria"
+  },
+  "ui.conta.camuflagem": {
+    "en": "camouflage",
+    "pt": "camuflagem"
+  },
+  "ui.conta.cacador_trevas": {
+    "en": "darkness",
+    "pt": "escuridão"
+  },
+  "ui.conta.pressao": {
+    "en": "Relentless Pressure",
+    "pt": "Pressão Constante"
+  },
+  "ui.conta.furia_cega": {
+    "en": "Blind Fury",
+    "pt": "Fúria Cega"
+  },
+  "ui.conta.lento": {
+    "en": "slow",
+    "pt": "lento"
+  },
+  "ui.conta.veneno": {
+    "en": "poison",
+    "pt": "veneno"
+  },
+  "ui.conta.ponto_vulneravel": {
+    "en": "weak spot",
+    "pt": "ponto vulnerável"
+  },
+  "ui.conta.cobertura": {
+    "en": "cover",
+    "pt": "cobertura"
+  },
   "ui.bau.recolher_loot": {
     "en": "Pick up the loot",
     "pt": "Recolher o loot"

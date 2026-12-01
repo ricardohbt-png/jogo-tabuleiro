@@ -18899,7 +18899,8 @@ function _diceFormula(msg, dieType){
   const total = Number(msg?.total);
   if(!Number.isFinite(value) || !Number.isFinite(modifier) || !Number.isFinite(total)) return '';
   const sign = modifier >= 0 ? '+' : '−';
-  return `${msg?.expression || msg?.die || dieType} ${value} ${sign} ${Math.abs(modifier)} = ${total}`;
+  const contra = msg?.ca != null ? ` ${t('ui.conta.contra_ca', {ca: Number(msg.ca)})}` : '';
+  return `${msg?.expression || msg?.die || dieType} ${value} ${sign} ${Math.abs(modifier)} = ${total}${contra}`;
 }
 
 function _diceRollMeta(msg, dieType, label, flags){
@@ -18908,7 +18909,9 @@ function _diceRollMeta(msg, dieType, label, flags){
     : flags.kept ? t('ui.hud.escolhido')
     : flags.offhand ? t('ui.hud.mao_secundaria') : '';
   const context = [label, status].filter(Boolean).join(' • ');
-  return { formula, status, context,
+  // A conta do dado: de onde vem o modificador (linha pequena sob a fórmula).
+  const conta = GS.contaAtaque(msg);
+  return { formula, status, context, conta: conta ? conta.acerto : '',
     modifier: Number.isFinite(Number(msg?.modifier)) ? Number(msg.modifier) : null,
     total: Number.isFinite(Number(msg?.total)) ? Number(msg.total) : null };
 }
@@ -19202,18 +19205,37 @@ function _drawDie2D(ctx, d){
     const context = d.meta?.context || d.label;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
+    // Com a conta do dado, a linha das parcelas fica logo acima do dado e a
+    // fórmula e o rótulo sobem uma linha (embaixo, o dado perto da borda a cortava).
+    const sobe = d.meta?.conta ? 14 : 0;
     ctx.font = `bold ${VC.dice.formulaFontSize || 14}px 'Cinzel', serif`;
     ctx.fillStyle = 'rgba(0,0,0,0.85)';
-    ctx.fillText(formula, d.x + 1, d.y - d.R - 7 + 1);
+    ctx.fillText(formula, d.x + 1, d.y - d.R - 7 - sobe + 1);
     ctx.fillStyle = color;
-    ctx.fillText(formula, d.x, d.y - d.R - 7);
+    ctx.fillText(formula, d.x, d.y - d.R - 7 - sobe);
     if(context){
       ctx.font = `bold ${VC.dice.statusFontSize || 10}px 'Cinzel', serif`;
       ctx.fillStyle = d.flags?.discarded ? '#ff9b91' : d.flags?.kept ? '#8dffb1' : '#f0d58b';
-      ctx.fillText(context, d.x, d.y - d.R - 21);
+      ctx.fillText(context, d.x, d.y - d.R - 21 - sobe);
     }
+    if(d.meta?.conta) _desenharContaDado(ctx, d.meta.conta, d.x, d.y - d.R - 6);
     ctx.restore();
   }
+}
+
+// A conta do dado: linha pequena com as parcelas do modificador do ataque
+// ("base +4 · costas +2 · Canção +1"). Mesma tinta escura por trás das outras
+// linhas do dado, para ler sobre qualquer piso. Usada pelo dado 2D e pelo 3D.
+function _desenharContaDado(ctx, texto, x, y){
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'bottom';
+  ctx.font = `bold ${VC.dice.statusFontSize || 10}px 'Cinzel', serif`;
+  ctx.fillStyle = 'rgba(0,0,0,0.85)';
+  ctx.fillText(texto, x + 1, y + 1);
+  ctx.fillStyle = '#e6dcc3';
+  ctx.fillText(texto, x, y);
+  ctx.restore();
 }
 
 function _startDiceLoop2D(){
@@ -19455,6 +19477,7 @@ function _drawDiceLabels(){
       ctx.fillStyle = obj.discarded ? '#ff9b91' : obj.kept ? '#8dffb1' : '#f0d58b';
       ctx.fillText(context, sx, sy + 14);
     }
+    if(obj.meta?.conta) _desenharContaDado(ctx, obj.meta.conta, sx, sy + (context ? 28 : 14));
   }
   ctx.restore();
 }
@@ -20107,7 +20130,21 @@ function _htmlPrevisaoAtaque(prev){
     + `<span style="color:${cor}">🎯 ${pct}%</span> <span style="color:#e8dcc2">·</span> `
     + `<span style="color:#ffd9a0">⚔ ${faixa.min === faixa.max ? faixa.min : faixa.min + '–' + faixa.max}</span></div>`;
   return resumo + `<span style="color:${cor};font-size:10px">${t('ui.previsao.chance', {pct})}</span>${tagsHTML}`
+       + _htmlContaPrevisao(prev)
        + `<br><span style="color:#c8b89a" title="${t('ui.previsao.dica')}">⚔ ${t('ui.previsao.dano', {media: GS.danoMedioPrevisao(prev), expr})}</span>`;
+}
+// A conta do dado na prévia: "🎲 d20 +7 contra CA 15" e, menor, de onde vêm os
+// +7 e a CA. Vazio quando o servidor não mandou as parcelas.
+function _htmlContaPrevisao(prev){
+  const conta = GS.contaAtaque(prev);
+  if(!conta) return '';
+  const mod = (prev.partes || []).reduce((s, p) => s + (Number(p.valor) || 0), 0);
+  const modTxt = (mod >= 0 ? '+' : '−') + Math.abs(mod);
+  const linhaCa = (prev.partes_ca || []).some(p => Number(p.valor))
+    ? `<br><span style="color:#a99c80">${_esc(conta.ca)}</span>` : '';
+  return `<div class="previsao-conta" style="margin-top:3px;font-size:10px;line-height:1.35">`
+    + `<span style="color:#e6dcc3">${_esc(t('ui.conta.previa', {mod: modTxt, ca: conta.caValor}))}</span>`
+    + `<br><span style="color:#a99c80">${_esc(conta.acerto)}</span>${linhaCa}</div>`;
 }
 function _linhaPrevisaoAtaque(monster, tx, ty, myP){
   if(!myP || !monster || !GS.gameState || GS.gameState.phase !== 'playing' || GS.isMaster?.()){

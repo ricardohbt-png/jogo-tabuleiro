@@ -1755,6 +1755,32 @@ const GS = (() => {
     return Math.max(1, Math.round(dado + (Number(prev.dano_fixo) || 0) + furtivo));
   }
 
+  // A conta do dado: o servidor manda o acerto e a CA do ataque separados em
+  // parcelas nomeadas (`partes`, `ca_base`, `partes_ca`, `ca`), na prévia
+  // (previsao_ataque) e no dado do ataque (dice_roll). Aqui só se monta o texto:
+  //   acerto → "base +4 · costas +2 · Canção +1"
+  //   ca     → "CA 15 (13 · cobertura +2)"   ou "CA 13" sem parcelas
+  // Devolve null quando a mensagem não traz a conta (ataques que ainda não a enviam).
+  function _parcelaTexto(item) {
+    const v = Number(item && item.valor) || 0;
+    const nome = _t('ui.conta.' + item.id, String(item.id));
+    return `${nome} ${v >= 0 ? '+' : '−'}${Math.abs(v)}`;
+  }
+  function contaAtaque(msg) {
+    if (!msg || !Array.isArray(msg.partes) || msg.ca == null) return null;
+    const ca = Number(msg.ca);
+    const partesCa = Array.isArray(msg.partes_ca) ? msg.partes_ca.filter(p => Number(p.valor)) : [];
+    const rotuloCa = _t('ui.conta.ca', 'CA');
+    const caTexto = partesCa.length
+      ? `${rotuloCa} ${ca} (${Number(msg.ca_base)} · ${partesCa.map(_parcelaTexto).join(' · ')})`
+      : `${rotuloCa} ${ca}`;
+    return {
+      acerto: msg.partes.filter(p => Number(p.valor)).map(_parcelaTexto).join(' · '),
+      ca: caTexto,
+      caValor: ca,
+    };
+  }
+
   // Faixa de dano de um ACERTO comum (mínimo e máximo), antes de resistências.
   // Mesma base de danoMedioPrevisao: dado × multiplicador + fixo + d4 do furtivo; piso de 1.
   function faixaDanoPrevisao(prev) {
@@ -5121,6 +5147,7 @@ const GS = (() => {
     intencoes,
     danoMedioPrevisao,
     faixaDanoPrevisao,
+    contaAtaque,
     getWarriorFuriaAttacks,
     setWarriorFuriaAttacks,
     clearWarriorSelected,
