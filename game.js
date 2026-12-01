@@ -7205,6 +7205,37 @@ function _nomesAntesDeVoltar(state){
     .map(b => b.querySelector('.initiative-actor-name')?.textContent || '')
     .filter(Boolean);
 }
+// Ícones de condição sobre o retrato: no máximo 3 chips visíveis, CONTANDO o "+N" (a coluna é estreita:
+// 3 chips de 14 px cabem na altura do retrato). Até 3 condições: 3 ícones; mais que isso: 2 ícones e
+// "+N". O tooltip é o mesmo do card da vez.
+const _INICIATIVA_CONDS_MAX = 3;
+function _chipCondIniciativa(c){
+  const chip = document.createElement('span');
+  chip.className = 'initiative-cond';
+  chip.tabIndex = 0;
+  chip.dataset.cond = encodeURIComponent(JSON.stringify(c));
+  chip.textContent = c.icone;
+  chip.setAttribute('aria-label', `${c.nome}${c.valor ? ' ' + c.valor : ''}${c.rodadas ? ` · ${t('ui.status.card.rodadas', {n: c.rodadas})}` : ''}`);
+  return chip;
+}
+function _condsIniciativaEl(conds){
+  const lista = _condsTraduzidas(conds);
+  const box = document.createElement('span');
+  box.className = 'initiative-conds';
+  const cabem = lista.length <= _INICIATIVA_CONDS_MAX ? lista.length : _INICIATIVA_CONDS_MAX - 1;
+  lista.slice(0, cabem).forEach(c => box.appendChild(_chipCondIniciativa(c)));
+  if(lista.length > cabem){
+    const resto = lista.slice(cabem);
+    const mais = document.createElement('span');
+    mais.className = 'initiative-cond initiative-cond-more';
+    mais.tabIndex = 0;
+    mais.textContent = `+${resto.length}`;
+    mais.dataset.condLista = encodeURIComponent(JSON.stringify(resto.map(c => ({icone: c.icone, nome: c.nome, valor: c.valor, rodadas: c.rodadas}))));
+    mais.setAttribute('aria-label', `${t('ui.condicao.tip.mais', {n: resto.length})}: ${resto.map(c => c.nome).join(', ')}`);
+    box.appendChild(mais);
+  }
+  return box;
+}
 function updateInitiativeTrack(state){
   const track = $('initiative-track'), list = $('initiative-track-actors');
   if(!track || !list) return;
@@ -7241,7 +7272,11 @@ function updateInitiativeTrack(state){
       monster,
       portrait,
       name: String(actor.name || actor.class_id || actor.type || actor.id),
-      icon: actor.emoji || (monster ? '👹' : '🛡️')
+      icon: actor.emoji || (monster ? '👹' : '🛡️'),
+      // As condições vêm do registro (o mesmo do card e do painel); quem já passou pelos filtros de
+      // visão acima é quem o jogador pode ver, então os ícones não revelam nada a mais.
+      conds: GS.condicoesDe(actor, false, state).map(c => ({id: c.id, icone: c.icone, nome: c.nome, valor: c.valor,
+        rodadas: c.rodadas, efeito: c.efeito, remover: c.remover, semDuracao: c.semDuracao, fonte: c.fonte}))
     });
   }
   track.hidden = !entries.length;
@@ -7260,7 +7295,7 @@ function updateInitiativeTrack(state){
   track.setAttribute('aria-label', title);
   const focusedKey = list.contains(document.activeElement) ? document.activeElement.dataset.actorKey : null;
   let focusTarget = null;
-  list.replaceChildren(...entries.map(({key, id, monster, portrait, name, icon}, index) => {
+  list.replaceChildren(...entries.map(({key, id, monster, portrait, name, icon, conds}, index) => {
     // Na prévia do Esperar ninguém está "agora": quem esperou aparece no fim, tracejado.
     const esperando = previa && key === currentKey;
     const active = !previa && key === currentKey;
@@ -7296,6 +7331,7 @@ function updateInitiativeTrack(state){
     label.textContent = name;
     button.append(frame, position, label);
     item.appendChild(button);
+    if(conds && conds.length) item.appendChild(_condsIniciativaEl(conds));
     return item;
   }));
   list.scrollTop = 0;
@@ -7304,21 +7340,12 @@ function updateInitiativeTrack(state){
 
 // Acumula as mudanças separadamente para cada herói controlado pela conexão.
 const _turnBriefByHero = new Map();
-const _turnBriefConditions = [
-  ['sangramento_nivel', 'ui.condicao.sangramento', '🩸'], ['ferida_aberta', 'ui.condicao.ferida_aberta_titulo', '🩹'],
-  ['hemorragia', 'ui.condicao.hemorragia', '🩸'], ['em_chamas_rodadas', 'ui.hud.resumo_chamas', '🔥'],
-  ['acido_residual', 'ui.hud.resumo_acido', '🧪'], ['efeitos_veneno', 'ui.hud.resumo_veneno', '☠️'],
-  ['dormindo_rodadas', 'ui.hud.resumo_sono', '💤'], ['paralisado_rodadas', 'ui.hud.resumo_paralisia', '🧊'],
-  ['cego_rodadas', 'ui.hud.resumo_cegueira', '🙈'], ['petrificacao_marcas', 'ui.condicao.petrificacao', '🪨']
-];
 function _initiativeActorKey(actor){
   return actor?.kind && actor?.id != null ? `${actor.kind}:${String(actor.id)}` : '';
 }
-function _turnBriefConditionValue(player, key){
-  const value = player?.[key];
-  if(Array.isArray(value)) return value.length > 0;
-  if(typeof value === 'number') return value > 0;
-  return !!value;
+// Rótulos das condições do resumo: a lista e as regras moram em GS.condicoesDe (registro único).
+function _turnBriefConditionLabels(player, estado){
+  return GS.condicoesDe(player, true, estado).map(c => `${c.icone} ${t(c.nome)}`);
 }
 function _turnBriefCollect(msg, me, brief){
   const eventKey = `p:${me.id}`;
@@ -7326,9 +7353,7 @@ function _turnBriefCollect(msg, me, brief){
     if(String(event?.entity_key || '') === eventKey) brief.damage += Math.max(0, Number(event.amount) || 0);
   for(const event of msg?.positive_effect_events || [])
     if(String(event?.entity_key || '') === eventKey) brief.healing += Math.max(0, Number(event.amount) || 0);
-  const active = new Set();
-  for(const [key, labelKey, icon] of _turnBriefConditions)
-    if(_turnBriefConditionValue(me, key)) active.add(`${icon} ${t(labelKey)}`);
+  const active = new Set(_turnBriefConditionLabels(me, msg));
   if(brief.snapshot){
     for(const label of active) if(!brief.seenConditions.has(label))
       brief.conditionChanges.push({label, gained:true});
@@ -7385,8 +7410,7 @@ function updateTurnBrief(msg, collect = true){
     changes.push(`${change.gained ? '+' : '−'} ${change.label}`);
   if(!changes.length) changes.push(t('ui.hud.resumo_sem_mudancas'));
   const now = [];
-  const activeConditions = _turnBriefConditions.filter(([key]) => _turnBriefConditionValue(me, key))
-    .map(([,labelKey,icon]) => `${icon} ${t(labelKey)}`);
+  const activeConditions = _turnBriefConditionLabels(me, msg);
   if(me.moeda_sorte_ativa) activeConditions.push(`🪙 ${t('ui.hud.moeda_da_sorte_ativa')}`);
   if(activeConditions.length) now.push(`${t('ui.hud.resumo_condicoes')}: ${activeConditions.join(', ')}`);
 
@@ -25996,7 +26020,7 @@ let _masterHistorySeq = 0;
 // gameState para jogadores/test-heroes; misturar o monstro nele faria a
 // reconciliação autoritativa tratar o monstro como um jogador.
 let _masterMonsterMovePreview = null;
-function _esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function _esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').split('"').join('&quot;').split("'").join('&#39;'); }
 
 function _masterActionResultLabel(msg){
   if(msg.natural_critical || msg.crit) return t('ui.hud.critico_2');
@@ -26519,15 +26543,14 @@ function _mpAtivavel(a, monster = null){
   return a.source === 'heroi' || a.source === 'guilda';
 }
 
+// Condições do monstro para a ficha do Mestre: o que o registro (GS.condicoesDe) reconhece vira chip
+// com o tooltip padrão; o que o registro não cobre (movimento reduzido, oculto) segue como texto.
 function _mpCondicoes(m){
-  const c = [];
-  if(m.com_medo || m.medo_rodadas > 0) c.push('😰 amedrontado');
-  if(m.perde_turno)                    c.push('💫 atordoado');
-  if((m.efeitos_veneno || []).length)  c.push('🧪 envenenado');
-  if(m.mov_reduzido_rodadas > 0)       c.push(t('ui.mestre.movimento_reduzido'));
-  if(m.oculto_sombras)                 c.push('🌫️ oculto');
-  if(m.em_chamas_rodadas > 0)          c.push('🔥 em chamas');
-  return c;
+  const chips = _condsTraduzidas(GS.condicoesDe(m, false, GS.gameState));
+  const extras = [];
+  if(m.mov_reduzido_rodadas > 0) extras.push(t('ui.mestre.movimento_reduzido'));
+  if(m.oculto_sombras)           extras.push('🌫️ ' + t('ui.mestre.oculto'));
+  return {chips, extras};
 }
 
 // Efeitos temporários do monstro para a ficha aberta com C no modo de teste.
@@ -26718,7 +26741,9 @@ function _mpAbaAtivo(state){
   }
 
   const cond = _mpCondicoes(m);
-  if(cond.length) h += `<div class="mp-cond">${cond.map(c=>`<span>${c}</span>`).join('')}</div>`;
+  if(cond.chips.length || cond.extras.length){
+    h += `<div class="mp-cond">${cond.chips.map(c => `<span tabindex="0" data-cond="${encodeURIComponent(JSON.stringify(c))}">${c.icone} ${_esc(c.nome)}${c.rodadas ? ' · ' + c.rodadas : ''}</span>`).join('')}${cond.extras.map(c => `<span>${_esc(c)}</span>`).join('')}</div>`;
+  }
 
   h += `<div class="mp-attrs">${t('ui.atributo.sigla.str_')} ${m.str_ ?? '—'} · ${t('ui.atributo.sigla.dex')} ${m.dex ?? '—'} · ${t('ui.atributo.sigla.con_')} ${m.con_ ?? '—'} · ${t('ui.atributo.sigla.int_')} ${m.int_ ?? '—'}
         &nbsp;|&nbsp; ${t('ui.save.abrev.fort')} ${m.fort ?? '—'} · ${t('ui.save.abrev.ref')} ${m.ref_ ?? '—'} · ${t('ui.save.abrev.von')} ${m.will ?? '—'}</div>`;
@@ -28724,31 +28749,78 @@ function _atorDaVezParaCard(state){
 
 // Condições negativas de um ator (herói ou monstro) para o card da vez:
 // cada uma vira um ícone com a duração (rodadas) ou o nível, em vez de só no log.
-function _condicoesDoCard(a){
-  const out = [];
-  const add = (icone, nome, valor, rodadas) => out.push({icone, nome, valor, rodadas});
-  const num = v => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.ceil(n) : 0; };
-  if(!a) return out;
-  if(num(a.sangramento_nivel)){
-    const r = num(a.sangramento_rodadas);
-    add('🩸', t('ui.condicao.sangramento'), `N${num(a.sangramento_nivel)}`, r);
-  }
-  if(a.ferida_aberta) add('🩹', t('ui.condicao.ferida_aberta_titulo'), '', 0);
-  if(a.hemorragia) add('🩸', t('ui.condicao.hemorragia'), '', 0);
-  if(num(a.em_chamas_rodadas)) add('🔥', t('ui.hud.resumo_chamas'), '', num(a.em_chamas_rodadas));
-  if(num(a.acido_residual)) add('🧪', t('ui.hud.resumo_acido'), String(num(a.acido_residual)), 0);
-  if(Array.isArray(a.efeitos_veneno) && a.efeitos_veneno.length){
-    const maior = Math.max(0, ...a.efeitos_veneno.map(e => num(e?.duracao)));
-    add('☠️', t('ui.hud.resumo_veneno'), a.efeitos_veneno.length > 1 ? `×${a.efeitos_veneno.length}` : '', maior);
-  }
-  if(num(a.dormindo_rodadas)) add('💤', t('ui.hud.resumo_sono'), '', num(a.dormindo_rodadas));
-  if(num(a.paralisado_rodadas)) add('🧊', t('ui.hud.resumo_paralisia'), '', num(a.paralisado_rodadas));
-  if(num(a.cego_rodadas)) add('🙈', t('ui.hud.resumo_cegueira'), '', num(a.cego_rodadas));
-  if(num(a.petrificacao_marcas)) add('🪨', t('ui.condicao.petrificacao'), `${num(a.petrificacao_marcas)}`, 0);
-  if(a.com_medo) add('😨', t('ui.status.card.medo'), '', num(a.medo_rodadas));
-  if(a.lento) add('🐌', t('ui.status.card.lento'), '', num(a.lento_rodadas));
-  return out;
+// A lista e as regras de detecção moram em GS.condicoesDe (registro único); aqui só se traduz o nome.
+// Forma única das condições que viram ícone (card da vez e coluna de iniciativa): o registro entrega
+// CHAVES de idioma; aqui só se traduz o nome.
+function _condsTraduzidas(lista){
+  return lista.map(c => ({id: c.id, icone: c.icone, nome: t(c.nome), valor: c.valor, rodadas: c.rodadas,
+    efeito: c.efeito, remover: c.remover, semDuracao: c.semDuracao, fonte: c.fonte}));
 }
+function _condicoesDoCard(a){
+  return _condsTraduzidas(GS.condicoesDe(a, false, GS.gameState));
+}
+// Tooltip padrão de uma condição: o que faz, quanto dura e como acabar. As regras (e as chaves de
+// texto) vêm do registro GS.condicoesDe; aqui só se monta o quadro. Aparece na hora, sem o atraso
+// de 2 s dos itens: é consulta rápida no meio do combate.
+function _condTooltipHTML(c){
+  const linha = (rotulo, texto) => `<div class="cond-tip-linha"><b>${_esc(t(rotulo))}</b><span>${_esc(texto)}</span></div>`;
+  const duracao = c.rodadas ? t('ui.condicao.tip.duracao_n', {n: c.rodadas}) : t(c.semDuracao || 'ui.condicao.tip.duracao_indef');
+  return `<div class="cond-tip-titulo">${c.icone} ${_esc(c.nome)}${c.valor ? ' ' + _esc(c.valor) : ''}</div>`
+    + linha('ui.condicao.tip.rotulo_efeito', t(c.efeito))
+    + (c.fonte ? linha('ui.condicao.tip.rotulo_fonte', c.fonte) : '')
+    + linha('ui.condicao.tip.rotulo_duracao', duracao)
+    + (c.remover ? linha('ui.condicao.tip.rotulo_remover', t(c.remover)) : '');
+}
+// Quadro do "+N" da coluna de iniciativa: as condições que não couberam nos ícones.
+function _condTooltipListaHTML(lista){
+  const itens = lista.map(c => `<div class="cond-tip-linha"><span>${c.icone} ${_esc(c.nome)}${c.valor ? ' ' + _esc(c.valor) : ''}${c.rodadas ? ` · ${_esc(t('ui.status.card.rodadas', {n: c.rodadas}))}` : ''}</span></div>`).join('');
+  return `<div class="cond-tip-titulo">${_esc(t('ui.condicao.tip.mais', {n: lista.length}))}</div>${itens}`;
+}
+const _CHIP_COND = '[data-cond], [data-cond-lista]';
+let _condTipEl = null;
+function _condTipEsconder(){ if(_condTipEl) _condTipEl.hidden = true; }
+function _condTipMostrar(chip){
+  let html;
+  try {
+    html = chip.dataset.condLista
+      ? _condTooltipListaHTML(JSON.parse(decodeURIComponent(chip.dataset.condLista)))
+      : _condTooltipHTML(JSON.parse(decodeURIComponent(chip.dataset.cond)));
+  } catch(e){ return; }
+  if(!_condTipEl){
+    _condTipEl = document.createElement('div');
+    _condTipEl.id = 'cond-tooltip';
+    _condTipEl.className = 'cond-tooltip';
+    _condTipEl.setAttribute('role', 'tooltip');
+    document.body.appendChild(_condTipEl);
+  }
+  _condTipEl.innerHTML = html;
+  _condTipEl.hidden = false;
+  const ancora = chip.getBoundingClientRect(), caixa = _condTipEl.getBoundingClientRect(), m = 8;
+  let x, y;
+  if(chip.closest && chip.closest('.initiative-actor')){
+    // Coluna de iniciativa (borda esquerda): ao lado do ícone, sem cobrir o retrato nem a fila.
+    x = ancora.right + 10;
+    if(x + caixa.width > window.innerWidth - m) x = ancora.left - caixa.width - 10;
+    y = ancora.top;
+  } else {
+    // Card da vez (canto inferior): em cima do ícone; se não couber, embaixo.
+    y = ancora.top - caixa.height - 6;
+    if(y < m) y = ancora.bottom + 6;
+    x = ancora.left;
+  }
+  x = Math.max(m, Math.min(x, window.innerWidth - caixa.width - m));
+  _condTipEl.style.left = x + 'px';
+  _condTipEl.style.top = Math.max(m, Math.min(y, window.innerHeight - caixa.height - m)) + 'px';
+}
+// Delegado no documento: o HUD é redesenhado por innerHTML e apagaria ouvintes presos aos ícones.
+document.addEventListener('mouseover', ev => { const chip = ev.target.closest && ev.target.closest(_CHIP_COND); if(chip) _condTipMostrar(chip); });
+document.addEventListener('mouseout', ev => {
+  const chip = ev.target.closest && ev.target.closest(_CHIP_COND);
+  if(chip && !chip.contains(ev.relatedTarget)) _condTipEsconder();
+});
+document.addEventListener('focusin', ev => { const chip = ev.target.closest && ev.target.closest(_CHIP_COND); if(chip) _condTipMostrar(chip); });
+document.addEventListener('focusout', ev => { if(ev.target.closest && ev.target.closest(_CHIP_COND)) _condTipEsconder(); });
+document.addEventListener('keydown', ev => { if(ev.key === 'Escape') _condTipEsconder(); });
 function _statusCardHTML(a){
   const lista = _condicoesDoCard(a);
   if(!lista.length) return '';
@@ -28756,7 +28828,8 @@ function _statusCardHTML(a){
     const dur = c.rodadas ? `${c.rodadas}r` : '';
     const rotulo = [c.valor, dur].filter(Boolean).join(' · ');
     const titulo = `${c.nome}${c.valor ? ' ' + c.valor : ''}${c.rodadas ? ` · ${t('ui.status.card.rodadas', {n:c.rodadas})}` : ''}`;
-    return `<span class="turn-status-chip" title="${_esc(titulo)}" aria-label="${_esc(titulo)}"><span class="turn-status-icon">${c.icone}</span>${rotulo ? `<b>${_esc(rotulo)}</b>` : ''}</span>`;
+    // O quadro de detalhes (_condTooltipHTML) substitui o balão nativo; aria-label e foco por teclado ficam.
+    return `<span class="turn-status-chip" tabindex="0" data-cond="${encodeURIComponent(JSON.stringify(c))}" aria-label="${_esc(titulo)}"><span class="turn-status-icon">${c.icone}</span>${rotulo ? `<b>${_esc(rotulo)}</b>` : ''}</span>`;
   }).join('');
   return `<div class="turn-status" role="list" aria-label="${_esc(t('ui.status.card.titulo'))}">${chips}</div>`;
 }
@@ -30267,14 +30340,50 @@ function _desenharSpellDirection2D(ctx, state){
   ctx.restore();
 }
 
+// Avisos de condição repetidos: janela completa só na 1ª vez de cada tipo; depois, um aviso curto
+// (a regra de quais tipos entram e a decisão são puras, em GS.chaveAvisoCondicao/decidirAviso).
+// Preferência pessoal (⚙️): 'primeira' (padrão) | 'sempre' | 'curto'.
+const _AVISOS_COND_KEY = 'lfh_avisos_condicoes';
+const _AVISOS_COND_VISTAS_KEY = 'lfh_condicoes_vistas';
+function _avisosCondLerModo(v){ return v === 'sempre' || v === 'curto' ? v : 'primeira'; }
+let _avisosCondModo = (() => {
+  try { return _avisosCondLerModo(localStorage.getItem(_AVISOS_COND_KEY)); }
+  catch(e){ return 'primeira'; }
+})();
+function _setAvisosCondModo(modo){
+  _avisosCondModo = _avisosCondLerModo(modo);
+  try { localStorage.setItem(_AVISOS_COND_KEY, _avisosCondModo); } catch(e){}
+  const sel = document.getElementById('cfg-avisos-cond-sel');
+  if(sel) sel.value = _avisosCondModo;
+}
+function _avisosCondVistas(){
+  try {
+    const lista = JSON.parse(localStorage.getItem(_AVISOS_COND_VISTAS_KEY) || '[]');
+    return new Set(Array.isArray(lista) ? lista : []);
+  } catch(e){ return new Set(); }
+}
+function _avisosCondMarcar(chave){
+  const vistas = _avisosCondVistas();
+  vistas.add(chave);
+  try { localStorage.setItem(_AVISOS_COND_VISTAS_KEY, JSON.stringify([...vistas])); } catch(e){}
+}
 function _advanceTrapQueue(){
   _trapShowTimer = null;
   const msg = _trapQueue.shift();
   if(!msg) return;
+  const chave = GS.chaveAvisoCondicao(msg);
+  if(GS.decidirAviso(chave, _avisosCondModo, _avisosCondVistas()) === 'toast'){
+    const r = _showTrapResult(msg, {semAbrir: true});
+    if(r && r.titulo) toast(r.resumo ? `${r.titulo} — ${r.resumo}` : r.titulo);
+    // Espaça os avisos curtos: o toast é um só e o seguinte apagaria este antes de dar para ler.
+    if(_trapQueue.length) _trapShowTimer = setTimeout(_advanceTrapQueue, 1800);
+    return;
+  }
+  if(chave) _avisosCondMarcar(chave);
   _showTrapResult(msg);
 }
 
-function _showTrapResult(msg){
+function _showTrapResult(msg, opts = {}){
   // Arte do popup por ID do tipo de armadilha (msg.tipo_id). ANTES era chaveado
   // pelo NOME em português — e o nome chega traduzido por conexão desde a etapa
   // 2, então em inglês o mapa não casava e o popup ficava sem imagem, em
@@ -30633,6 +30742,8 @@ function _showTrapResult(msg){
     statusEl.textContent = t('ui.armadilha.atingido');
   }
 
+  // `semAbrir`: só prepara o texto (aviso curto das condições já explicadas), sem abrir a janela.
+  if(opts.semAbrir) return {titulo: $('trap-title').textContent, resumo: statusEl.textContent};
   $('trap-overlay').classList.add('open');
   _trapPopupOpen = true;
 }
@@ -32296,6 +32407,21 @@ function _modificadoresTemporariosStatus(p){
   // reusa ui.selecao.skill.* de propósito: são superfícies diferentes, e acoplar
   // as duas faria uma mudança na tela de seleção mexer no HUD em silêncio.
   const S = (slug, params) => t('ui.status.' + slug, params);
+  // Condições do registro (GS.condicoesDe, o MESMO que alimenta o card e o resumo): cada uma é
+  // desenhada na posição de sempre por addCond; o que o painel não desenha explicitamente é
+  // acrescentado no fim, então uma condição nova do registro aparece aqui sem mexer nesta função.
+  // O texto de cada linha vem de `painel` (as chaves que o painel já usava) ou, sem ele, do
+  // ícone, nome e efeito do tooltip.
+  const conds = new Map(GS.condicoesDe(p, false, state).map(c => [c.id, c]));
+  const addCond = id => {
+    const c = conds.get(id);
+    if(!c) return;
+    conds.delete(id);
+    const pn = c.painel;
+    const nome = pn ? `${pn.prefixo || ''}${t(pn.nome[0], pn.nome[1])}` : `${c.icone} ${t(c.nome)}`;
+    const efeito = pn ? t(pn.efeito[0], pn.efeito[1]) : t(c.efeito) + (c.fonte ? ` — ${c.fonte}` : '');
+    addRestante(nome, efeito, pn ? (pn.rodadas !== undefined ? pn.rodadas : c.rodadas) : c.rodadas);
+  };
   if(fome > 80 && sede > 80) add(S('saciado'), S('saciado_ef'));
   else {
     const exaustao = (fome < 20 ? 1 : 0) + (sede < 20 ? 1 : 0);
@@ -32329,11 +32455,7 @@ function _modificadoresTemporariosStatus(p){
     add(S('defesa_impecavel'), S('defesa_impecavel_ef'), p.defesa_impecavel_ate);
   if(Number(p.resistencia_saves_ate || 0) >= r && Number(p.resistencia_saves_ate || 0) > 0)
     add(S('resistencia_absoluta'), S('resistencia_absoluta_ef', {n: p.resistencia_saves_val || 0}), p.resistencia_saves_ate);
-  if(p.em_chamas_rodadas) addRestante(S('em_chamas'), S('em_chamas_ef', {n: p.em_chamas_rodadas}), p.em_chamas_rodadas);
-  const sangNivel = Math.max(0, Math.min(3, Number(p.sangramento_nivel) || 0));
-  if(sangNivel) addRestante(`🩸 ${S('sangramento', {n: sangNivel})}`, S('sangramento_ef', {n: sangNivel, r: Number(p.sangramento_rodadas) || 0}), p.sangramento_rodadas);
-  if(p.ferida_aberta) add(`🩹 ${S('ferida_aberta')}`, S('ferida_aberta_ef'));
-  if(p.hemorragia) add(`⚠️ ${S('hemorragia')}`, S('hemorragia_ef'));
+  addCond('em_chamas'); addCond('sangramento'); addCond('ferida_aberta'); addCond('hemorragia');
   const attrNome = {
     str_: _rotulo('str_', 'ui.atributo.sigla', 'FOR'), forca: _rotulo('str_', 'ui.atributo.sigla', 'FOR'),
     dex: _rotulo('dex', 'ui.atributo.sigla', 'DES'), destreza: _rotulo('dex', 'ui.atributo.sigla', 'DES'),
@@ -32352,6 +32474,7 @@ function _modificadoresTemporariosStatus(p){
     if(op === 'cegar') return t('ui.status.cegueira_e_penalidade_em_ataques');
     return t('ui.status.efeito_de_veneno_ativo');
   };
+  conds.delete('veneno');   // o painel desenha um veneno por linha, com nome e detalhe de cada um
   const venenos = Array.isArray(p.efeitos_veneno) ? p.efeitos_veneno : [];
   if(venenos.length){
     venenos.forEach((e, i) => addRestante(`☠️ ${poisonName(e)}`, poisonDetail(e), e.duracao ?? e.rodadas));
@@ -32372,16 +32495,14 @@ function _modificadoresTemporariosStatus(p){
 
   // Condições que antes só eram usadas pelo motor e não tinham representação
   // no painel de status.
-  if(p.dormindo) addRestante(t('ui.status.sono'), t('ui.status.perde_o_turno_acorda_ao_sofrer_dano'), p.dormindo_rodadas);
+  addCond('sono');
   if(p.comandado) addRestante(t('ui.status.comando'), t('ui.status.o_controlador_dirige_o_proximo_turno'), p.comandado_rodadas || 1);
   if(p.dominado) addRestante(t('ui.status.dominacao'), t('ui.status.age_sob_controle_de_outra_criatura'), p.dominado_rodadas);
-  if(p.perde_turno) addRestante(t('ui.status.imobilizado'), t('ui.status.perde_o_turno_e_nao_pode_agir'), p.perde_turno_rodadas || 1);
-  if(p.preso) addRestante(t('ui.status.preso'), t('ui.status.movimento_impedido'), p.preso_rodadas);
-  if(p.paralisado) addRestante(S('paralisado'), S('paralisado_ef'), p.paralisado_rodadas);
-  if(p.cego) addRestante(S('cego'), S('cego_ef'), p.cego_rodadas);
-  if(p.com_medo || p.medo_rodadas) addRestante(S('medo'), S('medo_ef'), p.medo_rodadas);
-  if(p.lento || p.lento_rodadas) addRestante(S('lentidao'), S('lentidao_ef'), p.lento_rodadas);
-  if(Number(p.acido_residual || 0) > 0) add(t('ui.status.acido_residual'), t('ui.status.acido_dano_proximo_turno', {n: p.acido_residual}));
+  addCond('imobilizado');
+  // Agarrado (preso por um monstro) tem linha própria, com a fonte; preso por outra causa segue genérico.
+  if(conds.has('agarrado')) addCond('agarrado');
+  else if(p.preso) addRestante(t('ui.status.preso'), t('ui.status.movimento_impedido'), p.preso_rodadas);
+  addCond('paralisia'); addCond('cegueira'); addCond('medo'); addCond('lento'); addCond('acido_residual');
 
   // Magias de duração e reservas de regeneração.
   const magicName = id => GRIMORIO_CLIENT[id]?.nome || id;
@@ -32497,6 +32618,7 @@ function _modificadoresTemporariosStatus(p){
 
   // Marcas e imunidades também têm efeito mecânico e devem sobreviver à troca
   // de tela/rodada no mesmo painel.
+  conds.delete('petrificacao');   // a linha de petrificação do painel mostra marcas, olhar e estado total
   const marcasPet = Number(p.petrificacao_marcas || 0);
   const resistPet = Number(p.resistencia_petrificacao_marcas || 0);
   if(marcasPet > 0 || p.olhar_petrificante_ativo || p.petrificado){
@@ -32523,11 +32645,12 @@ function _modificadoresTemporariosStatus(p){
     }
     return Math.max(Math.abs(pos[0] - Number(z.cx)), Math.abs(pos[1] - Number(z.cy))) <= Number(z.raio || 0);
   };
+  addCond('silencio');
   (state.zonas_especiais || []).filter(z => z?.ativa && zonaContem(z)).forEach(z => {
-    if(z.tipo === 'silencio') addRestante(t('ui.status.silencio'), t('ui.status.nao_pode_lancar_magias_bonus_musicais_sao'), z.duracao);
     if(z.tipo === 'escuridao' && !_temVisaoNoEscuroCliente(state, p))
       addRestante(t('ui.status.escuridao'), t('ui.status.visao_limitada_e_ataques_a_distancia_preju'), z.duracao);
   });
+  for(const id of [...conds.keys()]) addCond(id);   // condições do registro que ainda não têm linha própria
   return out;
 }
 function fecharMenuStatus(){ document.getElementById('menu-status-overlay')?.classList.remove('open'); }
@@ -39106,6 +39229,11 @@ function _audioPanelEnsure(){
     +       '<option value="combate" data-i18n="ui.menu.bussola.combate">Só em combate</option>'
     +       '<option value="sempre" data-i18n="ui.menu.bussola.sempre">Sempre</option>'
     +       '<option value="nunca" data-i18n="ui.menu.bussola.nunca">Nunca</option></select></label>'
+    +     '<label class="cfg-access-check"><span data-i18n="ui.menu.avisos_cond">Avisos de condições</span> <select id="cfg-avisos-cond-sel">'
+    +       '<option value="primeira" data-i18n="ui.menu.avisos_cond.primeira">Janela só na 1ª vez</option>'
+    +       '<option value="sempre" data-i18n="ui.menu.avisos_cond.sempre">Sempre janela</option>'
+    +       '<option value="curto" data-i18n="ui.menu.avisos_cond.curto">Só aviso curto</option></select></label>'
+    +     '<small data-i18n="ui.menu.avisos_cond_dica" style="display:block;margin:2px 0 6px;opacity:.7;font-size:.7rem;">Silêncio, Agarrado, Derrubado, prisões, Presença Aterradora e Sangramento: a janela completa explica a condição na 1ª vez; depois vira um aviso curto. Armadilhas, dano e morte sempre abrem a janela.</small>'
     +     '<small data-i18n="ui.menu.bussola_dica" style="display:block;margin:2px 0 6px;opacity:.7;font-size:.7rem;">Quando perguntar para onde o herói olha. Lições de treinamento sempre perguntam quando precisam.</small>'
     +     '<small data-i18n="ui.menu.intencao_dica" style="display:block;margin:2px 0 6px;opacity:.7;font-size:.7rem;">Mostra setas de quem cada monstro atacaria agora. Tecla T alterna.</small>'
     +     '<button id="cfg-visao-host-btn" style="width:100%;padding:8px;background:rgba(30,48,62,.7);border:1px solid #6da7bd88;border-radius:6px;color:#d7f0f8;font-family:inherit;font-size:.8rem;cursor:pointer;"></button>'
@@ -39206,6 +39334,8 @@ function _audioPanelEnsure(){
   };
   wrap.querySelector('#cfg-intencao-sel').value = _intencaoModo;
   wrap.querySelector('#cfg-intencao-sel').onchange = (e) => { _setIntencaoModo(e.target.value); };
+  wrap.querySelector('#cfg-avisos-cond-sel').value = _avisosCondModo;
+  wrap.querySelector('#cfg-avisos-cond-sel').onchange = (e) => { _setAvisosCondModo(e.target.value); };
   wrap.querySelector('#cfg-bussola-sel').value = _bussolaModo;
   wrap.querySelector('#cfg-bussola-sel').onchange = (e) => { _setBussolaModo(e.target.value); };
   const _enviarRitmo = () => {

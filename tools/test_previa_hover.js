@@ -53,12 +53,17 @@ console.log('test_previa_hover: ' + n + ' verificações OK');
 
 // [4] ícones de status no card (extrai a lógica pura do game.js e roda em node)
 {
-  const src = game.match(/function _condicoesDoCard\(a\)\{[\s\S]*?\n\}\nfunction _statusCardHTML/)[0].replace(/function _statusCardHTML$/, '');
   const t = k => ({'ui.condicao.sangramento':'Sangramento','ui.condicao.ferida_aberta_titulo':'Ferida aberta','ui.condicao.hemorragia':'Hemorragia',
     'ui.hud.resumo_chamas':'Em chamas','ui.hud.resumo_acido':'Ácido','ui.hud.resumo_veneno':'Veneno','ui.hud.resumo_sono':'Dormindo',
     'ui.hud.resumo_paralisia':'Paralisia','ui.hud.resumo_cegueira':'Cegueira','ui.condicao.petrificacao':'Petrificação',
     'ui.status.card.medo':'Amedrontado','ui.status.card.lento':'Lento'}[k] || k);
-  const condicoes = new Function('t', src + '; return _condicoesDoCard;')(t);
+  // A lista de condições mora em GS.condicoesDe (gameState.js): o teste usa o módulo real.
+  global.WebSocket = class { constructor() { this.readyState = 1; } send() {} close() {} };
+  global.window = {}; global.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+  global.location = { search: '', protocol: 'http:', host: 'x' }; global.setTimeout = () => 0; global.clearTimeout = () => {};
+  const GS = eval(require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'gameState.js'), 'utf8') + '; GS');
+  // Executa a função REAL do game.js (sem procurar a forma do texto).
+  const condicoes = require('./js_teste_util').executar(game, ['_condicoesDoCard', '_condsTraduzidas'], { t, GS }).api._condicoesDoCard;
   ok(condicoes(null).length === 0 && condicoes({}).length === 0, 'sem condições deve devolver lista vazia');
   let c = condicoes({sangramento_nivel: 2, sangramento_rodadas: 3, em_chamas_rodadas: 2, efeitos_veneno: [{duracao: 4}, {duracao: 1}]});
   ok(c.length === 3, 'esperava 3 condições, veio ' + c.length);
