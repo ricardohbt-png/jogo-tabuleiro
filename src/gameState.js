@@ -3323,6 +3323,9 @@ const GS = (() => {
   // Simulador descartável do editor. Estas mensagens são recusadas pelo
   // servidor fora de uma sala test_mode comandada pelo próprio Mestre.
   function testeIniciarCombate() { send({ type: 'teste_iniciar_combate' }); }
+  function testeBotLigar(heroId, ligado) { send({ type: 'teste_bot_ligar', hero_id: heroId, ligado: !!ligado }); }
+  // Bloco do herói-bot da mesa do editor ({hero_id, velocidade, rodando, relatorio}); vazio fora dela.
+  function bot() { return (gameState && gameState.bot) || { hero_id: null, velocidade: 'normal', rodando: false, relatorio: null }; }
   function testeEncerrarVez() { send({ type: 'teste_encerrar_vez' }); }
   function testeEncerrarCombate() { send({ type: 'teste_encerrar_combate' }); }
   function testeAcaoHeroi(heroId, action, data = {}) {
@@ -5211,6 +5214,8 @@ const GS = (() => {
     mestrePedirOpcoesHeroiTeste,
     mestreAdicionarHeroiTeste,
     testeIniciarCombate,
+    testeBotLigar,
+    bot,
     testeEncerrarVez,
     testeEncerrarCombate,
     testeAcaoHeroi,

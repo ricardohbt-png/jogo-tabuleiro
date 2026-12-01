@@ -33,6 +33,7 @@ import urllib.parse
 from copy import deepcopy
 from tutorial_training import TutorialTraining, _licao_fora_da_trilha, LICAO_FORA_DA_TRILHA_PREFIXOS
 from terrain_reactions import TerrainReactions
+from heroi_bot import HeroiBot
 from monster_intent import MonsterIntent, INTENT_CAMPOS_ALVO, INTENT_CAMPOS_MONSTRO
 import aiohttp
 from aiohttp import web
@@ -4093,6 +4094,7 @@ FOTO_SALA_CATEGORIAS = {
     "MASTER_MANUAL_LIMIT_S": "constante",
     # sala de teste do editor
     "test_combat": "teste", "test_mode": "teste", "_test_action_actor": "teste",
+    "bot": "teste",
 }
 
 FOTO_CATEGORIAS_VALIDAS = frozenset({
@@ -15459,7 +15461,7 @@ def _refens_da_definicao(defn):
     return [_novo_refem(pr, i) for i, pr in enumerate(brutos)]
 
 
-class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
+class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _tutorial_api(self):
         return sys.modules[__name__]
 
@@ -15595,6 +15597,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
         # Ã‰ recalculada no inÃ­cio de cada rodada, pois DES/INT podem mudar.
         self.initiative_order = []
         self._intent_cache = {}     # pid -> (assinatura, itens); ver MonsterIntent
+        self.bot = None             # herói-bot da mesa do editor; ver HeroiBot (só na sala de teste)
         self._intent_ultimo = {}    # pid -> time.monotonic() do último pedido
         self._diferidos_enviados = {}   # ws -> {chave: (idioma, assinatura)}; ver ESTADO_DIFERIVEL
         self.initiative_index = 0
@@ -63593,6 +63596,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             "test_mode": bool(getattr(self, "test_mode", False)),
             "test_combat": (deepcopy(getattr(self, "test_combat", {"active": False, "round": 0, "queue": [], "index": 0, "ended_reason": None}))
                             if getattr(self, "test_mode", False) else None),
+            "bot": self._bot_estado_payload(),
             "master_pid": self.master_pid,
             "host": self.host_pid,
             "turn_timer_enabled": self.turn_timer_enabled,
@@ -64059,6 +64063,7 @@ def _criar_sala_teste_masmorra(defn):
         m["alertado"] = True
     room.test_criada_em = time.monotonic()
     room.test_joined = False
+    room._bot_iniciar_estado()
     token = "T" + "".join(random.choices(string.ascii_uppercase + string.digits, k=10))
     rooms[code] = room; TEST_DUNGEON_TOKENS[token] = code
     return room, None, token
@@ -64814,6 +64819,8 @@ async def handler(ws):
                         pid, msg.get("class_id"), msg.get("tx"), msg.get("ty"),
                         msg.get("config"))
 
+                elif t == "teste_bot_ligar":
+                    if room: await room.handle_teste_bot_ligar(pid, msg.get("hero_id"), msg.get("ligado"))
                 elif t == "teste_iniciar_combate":
                     if room: await room.handle_teste_iniciar_combate(pid)
                 elif t == "teste_encerrar_vez":
