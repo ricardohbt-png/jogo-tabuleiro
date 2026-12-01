@@ -12317,6 +12317,19 @@ window.LANG_INTERFACE = {
   "ui.mira.atinge_aliados": {"en":"⚠ Hits allies: {nomes}","pt":"⚠ Atinge aliados: {nomes}"},
   "ui.mira.beneficia_aliados": {"en":"✨ Helps {n} ally(ies)","pt":"✨ Beneficia {n} aliado(s)"},
   "ui.mira.dano_com_save": {"en":"{dano}, {save} halves","pt":"{dano}, {save} reduz à metade"},
-  "ui.mira.confirma_aliado": {"en":"⚠ This will hit {nomes}. Click the same spot again to confirm.","pt":"⚠ Isso vai atingir {nomes}. Clique de novo no mesmo lugar para confirmar."}
+  "ui.mira.confirma_aliado": {"en":"⚠ This will hit {nomes}. Click the same spot again to confirm.","pt":"⚠ Isso vai atingir {nomes}. Clique de novo no mesmo lugar para confirmar."},
+  "ui.mestre.barra.acoes": {"en":"Actions","pt":"Ações"},
+  "ui.mestre.barra.itens": {"en":"Items","pt":"Itens"},
+  "ui.mestre.barra.encerrar": {"en":"End","pt":"Encerrar"},
+  "ui.mestre.barra.indisponiveis": {"en":"Unavailable ({n})","pt":"Indisponíveis ({n})"},
+  "ui.mestre.barra.nada": {"en":"Nothing available now","pt":"Nada disponível agora"},
+  "ui.mestre.barra.relogio": {"en":"Time left before the AI plays for you","pt":"Tempo restante antes de a IA jogar por você"},
+  "ui.mestre.barra.ver_ficha": {"en":"Open monster sheet","pt":"Ver ficha do monstro"},
+  "ui.mestre.barra.custo_principal": {"en":"action","pt":"ação"},
+  "ui.mestre.barra.custo_bonus": {"en":"bonus","pt":"bônus"},
+  "ui.mestre.barra.custo_livre": {"en":"free","pt":"livre"},
+  "ui.mestre.barra.modo_manual": {"en":"Manual","pt":"Manual"},
+  "ui.mestre.barra.modo_auto": {"en":"AI","pt":"IA"},
+  "ui.mestre.barra.modo_semi": {"en":"Semi","pt":"Semi"}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);

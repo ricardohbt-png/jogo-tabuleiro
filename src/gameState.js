@@ -3488,6 +3488,16 @@ const GS = (() => {
     return out;
   }
 
+  // Monstro que a barra do Mestre mostra: o da janela Manual do Mestre (master_manual). Comando e
+  // Dominar Mente chegam em outras chaves (command_control/mind_control) e não entram aqui.
+  function monstroDaBarraMestre(state) {
+    if (!state || !isMaster()) return null;
+    const mm = state.master_manual;
+    if (!mm || !mm.mid) return null;
+    const m = (state.monsters || []).find(x => x.id === mm.mid);
+    return m && m.hp > 0 ? m : null;
+  }
+
   // Fila de iniciativa da MESA DO EDITOR ("Testar como Mestre"): o servidor mantém uma fila própria em
   // test_combat (heróis-teste e monstros, kind 'hero'|'monster'); a coluna de iniciativa lê o mesmo
   // formato da partida real ({kind:'player'|'monster', id}). null quando não há combate de teste ativo.
@@ -5197,6 +5207,7 @@ const GS = (() => {
     canControlMonster,
     masterManualMid,
     masterManual,
+    monstroDaBarraMestre,
     masterManualMovePaths,
     masterAttackCharges,
     masterPodeAtacar,

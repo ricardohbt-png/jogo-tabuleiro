@@ -2515,3 +2515,17 @@ body.preview-mode #map-panel { width:100%; }
 #resumo-missao .resumo-nums { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font-size: .8rem; color: #d9ccb2; }
 #resumo-missao .resumo-num.is-destaque { color: #ffe08a; }
 #resumo-missao .resumo-fechar { display: block; margin: 14px auto 0; }
+
+/* Barra e cartão do Mestre (monstro da janela Manual) */
+.tam-pop-mestre { flex-direction: column; align-items: stretch; min-width: 240px; max-height: 50vh; overflow-y: auto; }
+.tam-linha { display: grid; grid-template-columns: 18px 1fr; gap: 0 6px; align-items: baseline; text-align: left; padding: 5px 8px;
+  border: 1px solid #ead4a544; border-radius: 6px; background: #1c2735cc; color: #fff5e4; cursor: pointer; font: 700 .74rem var(--font-title); }
+.tam-linha:hover:not(.is-off), .tam-linha:focus-visible { border-color: #ffd98a; }
+.tam-linha small { grid-column: 2; font: 400 .66rem var(--font-body, inherit); color: #e4d2ae; }
+.tam-linha.is-off { opacity: .55; }
+.tam-n { font-style: normal; color: var(--gold); }
+.tam-indisp > summary { cursor: pointer; font: 700 .64rem var(--font-title); color: #e4d2ae; padding: 4px 2px; }
+.turn-mon-recursos { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; font-size: .7rem; }
+.turn-mon-modo { padding: 0 6px; border: 1px solid #ead4a577; border-radius: 8px; font-size: .62rem; }
+.turn-mon-relogio { color: #ffb09a; }
+#turn-hero-hud.is-master .turn-hero-portrait { cursor: pointer; }
