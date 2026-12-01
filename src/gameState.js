@@ -2327,6 +2327,10 @@ const GS = (() => {
         _emit('gmNarration', msg.text);
         break;
 
+      case 'bot_relatorio':
+        _emit('botRelatorio', msg.relatorio);   // relatório do "rodar tudo" da mesa do editor
+        break;
+
       case 'esconderijo_achado':
         _emit('esconderijoAchado', msg);   // {decor_id, pos, heroi_id, texto}
         break;
@@ -3326,6 +3330,30 @@ const GS = (() => {
   function testeBotLigar(heroId, ligado) { send({ type: 'teste_bot_ligar', hero_id: heroId, ligado: !!ligado }); }
   // Bloco do herói-bot da mesa do editor ({hero_id, velocidade, rodando, relatorio}); vazio fora dela.
   function bot() { return (gameState && gameState.bot) || { hero_id: null, velocidade: 'normal', rodando: false, relatorio: null }; }
+  function testeBotRodar() { send({ type: 'teste_bot_rodar' }); }
+  function testeBotParar() { send({ type: 'teste_bot_parar' }); }
+  // Linhas do relatório do "rodar tudo" ({chave, params}, sem texto fixo; o game.js traduz). Puro.
+  const BOT_ACOES = ['atacou', 'curou', 'moveu', 'recuou', 'abriu', 'invalida', 'erro'];
+  function linhasRelatorioBot(rel) {
+    if (!rel || typeof rel !== 'object' || !rel.resultado) return [];
+    const out = [{ chave: 'ui.bot.resultado.' + rel.resultado, params: {} }];
+    out.push({ chave: 'ui.bot.linha.rodadas', params: { n: Number(rel.rodadas) || 0 } });
+    out.push({ chave: 'ui.bot.linha.pv_final', params: { n: Number(rel.pv_final) || 0 } });
+    out.push({ chave: 'ui.bot.linha.mortes', params: { n: Number(rel.mortes) || 0 } });
+    for (const o of (Array.isArray(rel.objetivos) ? rel.objetivos : [])) {
+      const m = /^secundario_(\d+)$/.exec(String(o.id));
+      out.push({ chave: 'ui.bot.linha.objetivo_' + (m ? 'secundario' : 'principal') + (o.feito ? '_feito' : '_pendente'),
+                 params: m ? { n: Number(m[1]) } : {} });
+    }
+    if (rel.travou_em) {
+      const [x, y] = Array.isArray(rel.travou_em.onde) ? rel.travou_em.onde : [];
+      out.push({ chave: 'ui.bot.linha.travou_em', params: { x, y } });
+      if (rel.travou_em.causa) out.push({ chave: 'ui.bot.causa.' + rel.travou_em.causa, params: {} });
+    }
+    const acoes = rel.acoes || {};
+    for (const k of BOT_ACOES) if (Number(acoes[k]) > 0) out.push({ chave: 'ui.bot.acao.' + k, params: { n: Number(acoes[k]) } });
+    return out;
+  }
   function testeEncerrarVez() { send({ type: 'teste_encerrar_vez' }); }
   function testeEncerrarCombate() { send({ type: 'teste_encerrar_combate' }); }
   function testeAcaoHeroi(heroId, action, data = {}) {
@@ -5215,6 +5243,9 @@ const GS = (() => {
     mestreAdicionarHeroiTeste,
     testeIniciarCombate,
     testeBotLigar,
+    testeBotRodar,
+    testeBotParar,
+    linhasRelatorioBot,
     bot,
     testeEncerrarVez,
     testeEncerrarCombate,

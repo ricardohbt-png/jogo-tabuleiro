@@ -2529,3 +2529,20 @@ body.preview-mode #map-panel { width:100%; }
 .turn-mon-modo { padding: 0 6px; border: 1px solid #ead4a577; border-radius: 8px; font-size: .62rem; }
 .turn-mon-relogio { color: #ffb09a; }
 #turn-hero-hud.is-master .turn-hero-portrait { cursor: pointer; }
+
+/* Relatório do herói automático (mesa do editor). */
+#bot-relatorio {
+  position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center;
+  background: rgba(6, 4, 10, .72); padding: 16px;
+}
+#bot-relatorio .bot-caixa {
+  width: min(420px, 100%); max-height: calc(100vh - 32px); overflow-y: auto;
+  background: linear-gradient(160deg, #1d1712, #120e0b); border: 1px solid #c8a95188;
+  border-radius: var(--radius, 8px); padding: 18px 20px; color: #f1e6cf; box-shadow: 0 10px 40px #000a;
+}
+#bot-relatorio h2 { margin: 0; font-family: 'Cinzel', serif; color: var(--gold, #c8a951); text-align: center; font-size: 1.05rem; }
+#bot-relatorio .bot-resultado { text-align: center; margin: 4px 0 10px; font-size: 1rem; color: #9fd68a; }
+#bot-relatorio.is-morreu .bot-resultado, #bot-relatorio.is-travou .bot-resultado { color: #e07a6a; }
+#bot-relatorio.is-teto .bot-resultado, #bot-relatorio.is-parado .bot-resultado { color: #e0b25a; }
+#bot-relatorio .bot-linhas { margin: 0 0 4px; padding-left: 18px; font-size: .85rem; line-height: 1.55; }
+#bot-relatorio .bot-fechar { display: block; margin: 12px auto 0; }
