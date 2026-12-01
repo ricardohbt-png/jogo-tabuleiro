@@ -3488,6 +3488,18 @@ const GS = (() => {
     return out;
   }
 
+  // Fila de iniciativa da MESA DO EDITOR ("Testar como Mestre"): o servidor mantém uma fila própria em
+  // test_combat (heróis-teste e monstros, kind 'hero'|'monster'); a coluna de iniciativa lê o mesmo
+  // formato da partida real ({kind:'player'|'monster', id}). null quando não há combate de teste ativo.
+  function filaIniciativaMesa(state) {
+    const tc = state && state.test_mode ? state.test_combat : null;
+    if (!tc || !tc.active || !Array.isArray(tc.queue)) return null;
+    const idx = Number(tc.index);
+    if (!Number.isInteger(idx) || idx < 0 || idx >= tc.queue.length) return null;
+    const conv = e => ({ kind: e.kind === 'hero' ? 'player' : e.kind, id: e.id });
+    return { order: tc.queue.map(conv), current: conv(tc.queue[idx]) };
+  }
+
   // ── Tutorial ── Lição pendente do MEU herói, ou null. Leitura pura: o bloco
   // vem chaveado por classe porque game_state é um broadcast único.
   function repetirTutorial() { send({ type: 'repetir_tutorial' }); }
@@ -5189,6 +5201,7 @@ const GS = (() => {
     masterAttackCharges,
     masterPodeAtacar,
     acoesDoMonstro,
+    filaIniciativaMesa,
     licaoAtual, repetirTutorial, podeRepetirTutorial, avancarPasso,
 
     // ── Prévia do editor (index.html?preview=1) ──

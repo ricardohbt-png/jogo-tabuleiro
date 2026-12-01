@@ -7234,10 +7234,12 @@ function _condsIniciativaEl(conds){
 function updateInitiativeTrack(state){
   const track = $('initiative-track'), list = $('initiative-track-actors');
   if(!track || !list) return;
-  const order = state.initiative_order || [];
-  const currentKey = _initiativeActorKey(state.current_actor);
+  // Mesa do editor: a fila de teste (test_combat) alimenta a mesma coluna; sem combate de teste ativo ela some.
+  const filaMesa = state.test_mode ? GS.filaIniciativaMesa(state) : null;
+  const order = filaMesa ? filaMesa.order : (state.initiative_order || []);
+  const currentKey = _initiativeActorKey(filaMesa ? filaMesa.current : state.current_actor);
   const currentIndex = order.findIndex(entry => _initiativeActorKey(entry) === currentKey);
-  if(state.phase !== 'playing' || state.test_mode || currentIndex < 0){
+  if(state.phase !== 'playing' || (state.test_mode && !filaMesa) || currentIndex < 0){
     track.hidden = true;
     list.replaceChildren();
     _initiativeTrackKey = '';
@@ -7258,7 +7260,7 @@ function updateInitiativeTrack(state){
     if(monster){
       if(!actor.initiative_engaged || _monstroOcultadoParaJogador(actor)
         || (!master && !vision.has(actor.pos?.join(',')))) continue;
-    } else if(entry.kind !== 'player' || actor.alive === false || actor.connected === false
+    } else if(entry.kind !== 'player' || actor.alive === false || (actor.connected === false && !actor.test_hero)
       || actor.fora_masmorra || actor.fosso_oculto) continue;
     const portrait = _retratoDoAtor(actor, monster);
     entries.push({

@@ -153,5 +153,20 @@ console.log('\n[5] ataque legado e monstro sem nada');
   check('monstro sem nada: listas vazias', !v.ataques.length && !v.habilidades.length && !v.itens.length && !v.indisponiveis.length);
 }
 
+console.log('\n[6] fila de iniciativa da mesa do editor');
+{
+  const fila = [{ kind: 'hero', id: 'h1' }, { kind: 'monster', id: 'm1' }, { kind: 'monster', id: 'm2' }];
+  const est = { test_mode: true, test_combat: { active: true, round: 1, queue: fila, index: 1 } };
+  const antes = JSON.stringify(est);
+  const r = GS.filaIniciativaMesa(est);
+  check('fila ativa: 3 entradas, hero vira player', r && r.order.length === 3 && r.order[0].kind === 'player' && r.order[1].kind === 'monster');
+  check('current é a entrada do índice', r.current.kind === 'monster' && r.current.id === 'm1');
+  check('não altera o estado', JSON.stringify(est) === antes);
+  check('fora do test_mode: null', GS.filaIniciativaMesa({ ...est, test_mode: false }) === null);
+  check('fila inativa: null', GS.filaIniciativaMesa({ ...est, test_combat: { ...est.test_combat, active: false } }) === null);
+  check('índice fora da fila: null', GS.filaIniciativaMesa({ ...est, test_combat: { ...est.test_combat, index: 9 } }) === null);
+  check('sem test_combat: null', GS.filaIniciativaMesa({ test_mode: true }) === null);
+}
+
 console.log(`\n${FAIL ? '❌ ' + FAIL + ' falha(s)' : '✅ OK'} (${PASS} ok)`);
 process.exit(FAIL ? 1 : 0);
