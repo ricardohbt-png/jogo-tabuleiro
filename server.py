@@ -31048,6 +31048,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self.master_manual_mid = None
         self.test_combat = {"active": False, "round": 0, "queue": [],
                             "index": 0, "ended_reason": None}
+        if isinstance(getattr(self, "bot", None), dict) and self.bot.get("rodando"):
+            self.bot["parar"] = True    # o rodar tudo para em vez de dirigir uma fila que o Mestre encerrou
         await self.push_state()
 
     async def handle_teste_acao_heroi(self, pid, hero_id, action, data):

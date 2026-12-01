@@ -26985,7 +26985,7 @@ function _mpSecaoBot(state){
   if(!herois.length)
     return h + `<div style="font-size:.6rem;color:var(--text2);margin:3px 0 8px">${t('ui.bot.sem_heroi')}</div>`;
   h += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">` + herois.map(p =>
-    `<button class="mestre-bot-btn mp-linha ${bot.hero_id === p.id ? 'atk armado' : 'hab'}" data-hero-id="${_esc(p.id)}" title="${_esc(t('ui.bot.automatico_dica'))}">
+    `<button class="mestre-bot-btn mp-linha ${bot.hero_id === p.id ? 'atk armado' : 'hab'}" data-hero-id="${_esc(p.id)}" ${bot.rodando ? 'disabled' : ''} title="${_esc(t('ui.bot.automatico_dica'))}">
        <span class="txt">🤖 ${_esc(p.name || p.class_id)}</span>
      </button>`).join('') + `</div>`;
   if(bot.rodando)

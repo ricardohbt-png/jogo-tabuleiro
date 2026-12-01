@@ -95,6 +95,9 @@ function resto() {
   check('com herói marcado aparece "Rodar tudo"', /mestre-bot-rodar/.test(h) && !/mestre-bot-parar/.test(h));
   h = painel({ hero_id: 'test_hero_warrior', velocidade: 'tudo', rodando: true, relatorio: null });
   check('rodando aparece "Parar" e some "Rodar tudo"', /mestre-bot-parar/.test(h) && !/mestre-bot-rodar/.test(h));
+  check('rodando, o interruptor fica desabilitado (trocar o herói no meio estragaria a corrida)', /mestre-bot-btn[^>]*disabled/.test(h));
+  h = painel({ hero_id: 'test_hero_warrior', velocidade: 'normal', rodando: false, relatorio: null });
+  check('parado, o interruptor está habilitado', !/mestre-bot-btn[^>]*disabled/.test(h));
   h = painel({ hero_id: null, velocidade: 'normal', rodando: false, relatorio: null }, []);
   check('sem herói de teste a seção explica o que fazer', /ui\.bot\.sem_heroi/.test(h) && !/mestre-bot-btn/.test(h));
   check('herói que não é de teste não ganha interruptor', !/mestre-bot-btn/.test(painel({ hero_id: null }, [{ id: 'real', class_id: 'mage', alive: true }])));

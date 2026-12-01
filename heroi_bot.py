@@ -59,7 +59,7 @@ class HeroiBot:
         """Mestre marca/desmarca o herói de teste automático (um por sala)."""
         if (not getattr(self, "test_mode", False) or pid != self.master_pid
                 or not isinstance(getattr(self, "bot", None), dict)
-                or not isinstance(hero_id, str)):
+                or not isinstance(hero_id, str) or self.bot.get("rodando")):
             return
         hero = self.players.get(hero_id)
         if not hero or not hero.get("test_hero"):
@@ -318,7 +318,8 @@ class HeroiBot:
         # nada à vista, o rastro esfria e sai da lista.
         b["rastro"] = [p for p in b.get("rastro", []) if self._bot_dist(hero["pos"], p) > 1]
         rastro = {p for p in b["rastro"] if self._bot_casa_livre(hero, p[0], p[1])}
-        if rastro:
+        sem_mov = int(hero.get("moves_left", 0) or 0) <= 0
+        if rastro and not sem_mov:
             caminho = self._bot_caminho(hero, rastro)
             if caminho and await self._bot_passo(hero, caminho[0], "perseguir"):
                 b["ultima_falha"] = None
@@ -351,6 +352,8 @@ class HeroiBot:
                 return await self._bot_abrir(hero, caminho[0])
             if not caminho:
                 continue
+            if sem_mov:
+                return "nada"          # sem movimento sobrando: nada de tentar andar (o servidor recusaria)
             if await self._bot_passo(hero, caminho[0], "explorar"):
                 b["ultima_falha"] = None
                 return "moveu"
@@ -459,6 +462,8 @@ class HeroiBot:
     def _bot_fim_do_tudo(self, hero, inicio):
         """None enquanto segue; senão o resultado: venceu | morreu | parado | travou | teto."""
         b = self.bot
+        if not hero:
+            return "parado"
         test = getattr(self, "test_combat", {})
         if not hero.get("alive") or test.get("ended_reason") == "herois_eliminados":
             return "morreu"
@@ -473,6 +478,7 @@ class HeroiBot:
         return None
 
     def _bot_relatorio(self, resultado, hero, inicio, monstros_iniciais):
+        hero = hero or {}
         vivos = {m["id"] for m in self.monsters.values() if self._teste_combate_monstro_vivo(m)}
         objetivos = []
         try:
@@ -495,7 +501,7 @@ class HeroiBot:
         termina com UM relatório (enviado ao Mestre e guardado em `bot["relatorio"]`)."""
         b = self.bot
         hero = self.players.get(b.get("hero_id"))
-        manuais = [m["id"] for m in self.monsters.values() if m.get("control_mode") == "manual"]
+        modos = {m["id"]: m.get("control_mode") for m in self.monsters.values() if m.get("control_mode") not in (None, "auto")}
         resultado, inicio, monstros_iniciais = "parado", self.round_num, set()
         try:
             b.update({"velocidade": "tudo", "relatorio": None, "acoes": {}, "bloqueios": {}, "invalidas": set()})
@@ -508,6 +514,8 @@ class HeroiBot:
             if not self.test_combat.get("active"):
                 await self.handle_teste_iniciar_combate(self.master_pid)
             inicio = self.round_num
+            if hero and self.test_combat.get("active"):
+                await self._teste_combate_fechar_vez_atual()   # a vez que já estava aberta fecha antes de a fila andar
             while True:
                 fim = self._bot_fim_do_tudo(hero, inicio)
                 if fim:
@@ -523,10 +531,17 @@ class HeroiBot:
             print(f"[bot] rodar tudo: {type(e).__name__}: {e}", file=sys.stderr)
             resultado = "parado"
         finally:
-            for mid in manuais:
+            # Solta a trava ANTES de qualquer coisa que possa falhar: a sala nunca fica presa em "rodando".
+            b.update({"velocidade": "normal", "rodando": False, "parar": False})
+            for mid, modo in modos.items():
                 if mid in self.monsters:
-                    self.monsters[mid]["control_mode"] = "manual"
-            rel = self._bot_relatorio(resultado, hero, inicio, monstros_iniciais)
-            b.update({"velocidade": "normal", "rodando": False, "parar": False, "relatorio": rel})
+                    self.monsters[mid]["control_mode"] = modo
+            try:
+                rel = self._bot_relatorio(resultado, hero, inicio, monstros_iniciais)
+            except Exception as e:
+                print(f"[bot] relatório: {type(e).__name__}: {e}", file=sys.stderr)
+                rel = {"resultado": resultado, "rodadas": 0, "objetivos": [], "pv_final": 0, "mortes": 0,
+                       "travou_em": None, "acoes": dict(b.get("acoes") or {})}
+            b["relatorio"] = rel
             await self._isolar(self.send_to(self.master_pid, {"type": "bot_relatorio", "relatorio": rel}), "bot: relatório")
             await self._isolar(self.push_state(), "bot: estado final")

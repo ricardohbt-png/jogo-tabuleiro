@@ -481,6 +481,90 @@ async def main():
     check("a espada não alcança na diagonal (premissa do cenário)", sem_alcance)
     check("o bot anda para uma casa de onde alcança", res == "moveu" and r._alvo_no_alcance_arma(h, gob))
 
+    print("[15] achados da revisão final")
+    # 1. o rodar tudo devolve cada monstro ao modo que ele tinha (semi inclusive)
+    r, h, gob = await mesa_tudo(hp_monstro=100000)
+    gob["control_mode"] = "semi"
+    r.bot["teto"] = 2
+    await rodar(r)
+    check("monstro em Semi volta a Semi depois do rodar tudo", gob["control_mode"] == "semi")
+
+    # 2. trocar ou desmarcar o 🤖 no meio do rodar tudo é ignorado
+    r, h, gob = await mesa_tudo(hp_monstro=100000, mpos=(4, 3))
+    r.bot["teto"] = 2
+    await r.handle_teste_bot_rodar(T.MASTER)
+    await r.handle_teste_bot_ligar(T.MASTER, h["id"], False)
+    check("desmarcar durante o rodar tudo não vale", r.bot["hero_id"] == h["id"])
+    await asyncio.wait_for(r._bot_tarefa, 20)
+    await r.handle_teste_bot_ligar(T.MASTER, h["id"], False)
+    check("terminado o rodar tudo o interruptor volta a valer", r.bot["hero_id"] is None)
+
+    # 3. qualquer falha no fim ainda solta o rodar tudo
+    r, h, gob = await mesa_tudo(hp_monstro=100000)
+    await r.handle_teste_bot_rodar(T.MASTER)
+    r.bot["hero_id"] = None            # o herói some antes de a tarefa começar
+    await asyncio.wait_for(r._bot_tarefa, 20)
+    check("herói que sumiu: não fica rodando para sempre e há relatório", not r.bot["rodando"] and r.bot["relatorio"] is not None)
+    r, h, gob = await mesa_tudo(hp_monstro=100000)
+    r.bot["teto"] = 2
+    def quebra(*a, **k): raise RuntimeError("falha de teste no relatório")
+    r._bot_relatorio = quebra
+    await r.handle_teste_bot_rodar(T.MASTER)
+    await asyncio.wait_for(r._bot_tarefa, 20)
+    check("relatório que falha: o rodar tudo mesmo assim termina e solta a trava", not r.bot["rodando"] and r.bot["velocidade"] == "normal")
+    await r.handle_teste_bot_rodar(T.MASTER)
+    check("e dá para rodar de novo", r.bot["rodando"] or getattr(r, "_bot_tarefa", None) is not None)
+    r.bot["parar"] = True
+    await asyncio.wait_for(r._bot_tarefa, 20)
+
+    # 4. sem movimento sobrando o bot não tenta andar (nada de recusa a cada vez)
+    r = T.sala([{"type": "goblin", "pos": [11, 11]}])
+    h = await T.heroi(r, "warrior", 2, 2); h["hp"] = h["max_hp"] = 400
+    await T.iniciar(r)
+    r.test_combat.update({"active": True, "queue": [{"kind": "hero", "id": h["id"], "seq": 0, "initiative": 10, "dex": 10, "int": 10}], "index": 0})
+    await r.handle_teste_bot_ligar(T.MASTER, h["id"], True)
+    r._heroi_enxerga_monstro = lambda hero, m: False
+    r.bot["rastro"] = [(9, 9)]
+    pontes = {"n": 0}
+    orig_ponte = r.handle_teste_acao_heroi
+    async def conta_ponte(*a, **k):
+        pontes["n"] += 1
+        return await orig_ponte(*a, **k)
+    r.handle_teste_acao_heroi = conta_ponte
+    h["moves_left"] = 0
+    res = await r._bot_explorar(h)
+    check("sem movimento: o bot não manda andar nem gera recusa", res == "nada" and pontes["n"] == 0 and not r._errs)
+
+    # 6. o rodar tudo fecha a vez que já estava aberta antes de avançar
+    r, h, gob = await mesa_tudo(hp_monstro=100000)
+    r.bot["teto"] = 2
+    ordem = []
+    of, oa = r._teste_combate_fechar_vez_atual, r._teste_combate_avancar
+    async def f(*a, **k): ordem.append("fechar"); return await of(*a, **k)
+    async def av(*a, **k): ordem.append("avancar"); return await oa(*a, **k)
+    r._teste_combate_fechar_vez_atual, r._teste_combate_avancar = f, av
+    await T.iniciar(r)                  # a vez do primeiro ator fica aberta (monstro Manual ou herói)
+    ordem.clear()
+    await rodar(r)
+    check("rodar tudo com vez aberta: fecha antes de avançar", ordem and ordem[0] == "fechar")
+
+    # 8. encerrar a simulação no meio sinaliza a tarefa; um Iniciar logo depois não cria uma 2ª condução
+    r, h, gob = await mesa_tudo(hp_monstro=100000, mpos=(4, 3))
+    r.bot["teto"] = 500
+    chamadas = {"n": 0, "depois": 0}
+    oav = r._teste_combate_avancar
+    async def av2():
+        chamadas["n"] += 1
+        if chamadas["n"] == 2:
+            await r.handle_teste_encerrar_combate(T.MASTER)
+            await r.handle_teste_iniciar_combate(T.MASTER)
+        elif chamadas["n"] > 2:
+            chamadas["depois"] += 1
+        return await oav()
+    r._teste_combate_avancar = av2
+    rel = await rodar(r, limite=20)
+    check("encerrar e iniciar no meio: o rodar tudo para em vez de dirigir a fila nova", rel["resultado"] == "parado" and chamadas["n"] <= 4)
+
     print(f"\n{'✅ OK' if not FAIL else '❌ FALHOU'} ({PASS} ok, {FAIL} falha)")
     sys.exit(1 if FAIL else 0)
 
