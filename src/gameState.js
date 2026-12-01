@@ -3311,6 +3311,7 @@ const GS = (() => {
   }
   // Janela Manual: encerra a vez do monstro.
   function mestreEncerrarMonstro(monsterId) { send({ type: 'mestre_encerrar_monstro', monster_id: monsterId }); }
+  function mestreIaJoga(monsterId, opts) { send({ type: 'mestre_ia_joga', monster_id: monsterId, auto: !!(opts && opts.auto) }); }
   function mestreSelecionarTeste(monsterId) { send({ type: 'mestre_selecionar_teste', monster_id: monsterId }); }
   // Mesa livre do editor: posiciona um herói temporário, controlado pelo Mestre.
   function mestrePedirOpcoesHeroiTeste(classId) {
@@ -5193,6 +5194,7 @@ const GS = (() => {
     mestreUsarItem,
     mestreAtacarMonstro,
     mestreEncerrarMonstro,
+    mestreIaJoga,
     mestreSelecionarTeste,
     mestrePedirOpcoesHeroiTeste,
     mestreAdicionarHeroiTeste,

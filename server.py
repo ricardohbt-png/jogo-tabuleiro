@@ -31732,20 +31732,53 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
                 await asyncio.sleep(restante)
         except asyncio.CancelledError:
             return
+        await self._ia_joga_janela(mid, "timeout Manual")
+
+    async def _ia_joga_janela(self, mid, motivo):
+        """A IA joga o turno do monstro da janela Manual do Mestre e a janela fecha.
+        Comum ao relógio anti-AFK e ao botão "A IA joga este turno". Devolve False,
+        sem efeito, se a janela já não é a deste monstro (outro caminho a fechou).
+        `master_manual_mid` é zerado ANTES de qualquer await: dois pedidos no mesmo
+        instante (relógio e botão) não jogam a IA duas vezes. Só joga se o Mestre
+        ainda não agiu no monstro — senão ele ganhava um turno duplo."""
         if self.master_manual_mid != mid:
-            return
+            return False
         self.master_manual_mid = None   # fecha a janela ANTES de resolver
         try:
             m = self.monsters.get(mid)
             if m and m["hp"] > 0 and not m.get("_master_touched"):
                 alive_players = [p for p in self.players.values() if self._ativo(p)]
                 if alive_players:
-                    await self._isolar(self.gm_phase(m), f"IA do timeout Manual (monstro {mid})")
+                    await self._isolar(self.gm_phase(m), f"IA do {motivo} (monstro {mid})")
         finally:
             # A janela e bloqueante: sem este set() o _master_manual_window
             # espera para sempre e a partida congela para todos.
             if self.master_manual_event and not self.master_manual_event.is_set():
                 self.master_manual_event.set()
+        return True
+
+    async def handle_mestre_ia_joga(self, pid, monster_id, auto=False):
+        """Mestre entrega o turno do monstro da janela à IA. Com auto=True o monstro
+        também passa ao modo Auto (a IA joga os turnos seguintes). Só vale para a
+        janela do Mestre (Comando e Dominar Mente seguem pelos seus caminhos) e,
+        para jogar ESTE turno, antes de o Mestre agir no monstro."""
+        if not isinstance(monster_id, str) or self._smoke_hold:
+            return
+        if self._manual_control_kind(pid, monster_id) != "master":
+            return
+        m = self.monsters.get(monster_id)
+        if not m or m.get("hp", 0) <= 0:
+            return
+        if auto:
+            m["control_mode"] = "auto"
+            m.pop("master_target_id", None)
+        if m.get("_master_touched"):
+            if auto:
+                await self.push_state()          # o turno atual segue com o Mestre
+            else:
+                await self.send_to(pid, {"type": "error", "msg": T("erro.ia_so_antes_de_agir")})
+            return
+        await self._ia_joga_janela(monster_id, "botão do Mestre")
 
     async def handle_mover_animado_caminho(self, pid, animado_id, path):
         """Caminho inteiro do servo numa mensagem (como o move_path do herói):
@@ -52867,6 +52900,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             "restante": max(0, round(self.master_manual_deadline - time.monotonic())),
             "attack_charges": {str(k): v for k, v in (m.get("master_attack_charges") or {}).items()},
             "move_paths": move_paths,
+            "tocou": bool(m.get("_master_touched")),
         }
 
     def _command_control_payload(self):
@@ -64703,6 +64737,8 @@ async def handler(ws):
 
                 elif t == "mestre_encerrar_monstro":
                     if room: await room.handle_mestre_encerrar_monstro(pid, msg.get("monster_id"))
+                elif t == "mestre_ia_joga":
+                    if room: await room.handle_mestre_ia_joga(pid, msg.get("monster_id"), auto=msg.get("auto") is True)
                 elif t == "mestre_selecionar_teste":
                     if room: await room.handle_mestre_selecionar_teste(pid, msg.get("monster_id"))
 
