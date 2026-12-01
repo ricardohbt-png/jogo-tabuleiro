@@ -10,6 +10,8 @@ Spec: docs/superpowers/specs/2026-12-01-heroi-bot-mesa-design.md
 
 from collections import deque
 
+import sys
+
 # Constantes ajustáveis.
 BOT_PAUSA_S = 0.6                 # pausa entre ações na velocidade normal
 BOT_SEM_PROGRESSO_RODADAS = 8     # rodadas sem progresso até "travou"
@@ -173,7 +175,7 @@ class HeroiBot:
         """Um passo até a casa vizinha `destino`."""
         antes = list(hero["pos"])
         dx, dy = destino[0] - antes[0], destino[1] - antes[1]
-        return await self._bot_acao(hero, "move", {"dx": dx, "dy": dy}, chave,
+        return await self._bot_acao(hero, "move", {"dx": dx, "dy": dy}, f"{chave}:{destino[0]},{destino[1]}",
                                     lambda: list(hero["pos"]) != antes)
 
     async def _bot_agir(self, hero):
@@ -275,3 +277,96 @@ class HeroiBot:
         if not caminho:
             return "nada"
         return "moveu" if await self._bot_passo(hero, caminho[0], "aproximar") else "invalida"
+
+    # ── Exploração, portas e travamento ──────────────────────────────────────
+    def _bot_sala_de(self, pos):
+        """Id da sala que contém `pos` (ou None)."""
+        for r in self.rooms:
+            if r["x"] <= pos[0] < r["x"] + r["w"] and r["y"] <= pos[1] < r["y"] + r["h"]:
+                return r["id"]
+        return None
+
+    def _bot_falhou(self, causa):
+        self.bot["ultima_falha"] = causa
+        return "nada"
+
+    async def _bot_explorar(self, hero):
+        """Sem inimigo à vista: vai à porta fechada mais próxima e a abre; senão à borda da área
+        explorada; senão a uma sala ainda não visitada. Devolve "moveu"|"abriu"|"nada"."""
+        b = self.bot
+        b.setdefault("salas_visitadas", set())
+        b.setdefault("bloqueios", {})
+        sala = self._bot_sala_de(hero["pos"])
+        if sala is not None:
+            b["salas_visitadas"].add(sala)
+        srv = sys.modules[type(self).__module__]       # WALL/DOOR são do server.py
+        WALL, DOOR = srv.WALL, srv.DOOR
+        mapa = self.map_w, self.map_h
+        portas = {(x, y) for y in range(mapa[1]) for x in range(mapa[0])
+                  if self.tiles[y][x] == DOOR and (x, y) in self.explored
+                  and self._is_closed_door(x, y) and (x, y) not in b["bloqueios"]}
+        fronteira = set()
+        for (x, y) in self.explored:
+            if self.tiles[y][x] == WALL or not self._bot_casa_livre(hero, x, y):
+                continue
+            if any(0 <= x + dx < mapa[0] and 0 <= y + dy < mapa[1] and (x + dx, y + dy) not in self.explored
+                   and self.tiles[y + dy][x + dx] != WALL for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                fronteira.add((x, y))
+        salas = set()
+        for r in self.rooms:
+            if r["id"] in b["salas_visitadas"]:
+                continue
+            for x in range(r["x"], r["x"] + r["w"]):
+                for y in range(r["y"], r["y"] + r["h"]):
+                    if self._bot_casa_livre(hero, x, y):
+                        salas.add((x, y))
+        for destinos, porta in ((portas, True), (fronteira, False), (salas, False)):
+            if not destinos:
+                continue
+            caminho = self._bot_caminho(hero, destinos)
+            if caminho is None:
+                continue
+            if porta and len(caminho) == 1:
+                return await self._bot_abrir(hero, caminho[0])
+            if not caminho:
+                continue
+            if await self._bot_passo(hero, caminho[0], "explorar"):
+                b["ultima_falha"] = None
+                return "moveu"
+            return "nada"
+        return self._bot_falhou("sem_caminho" if (portas or fronteira or salas) else "sem_alvo")
+
+    async def _bot_abrir(self, hero, porta):
+        """Abre a porta adjacente. Recusa do servidor (condição, chave) vira bloqueio e não se repete."""
+        erros = await self._bot_capturando(self.handle_open_door(hero["id"], porta[0], porta[1]))
+        if erros or self._is_closed_door(porta[0], porta[1]):
+            self.bot["bloqueios"][porta] = "porta_trancada"
+            return self._bot_falhou("porta_trancada")
+        self.bot["ultima_falha"] = None
+        return "abriu"
+
+    def _bot_assinatura(self, hero):
+        """O que conta como progresso: mapa descoberto, vida dos inimigos, portas abertas, salas visitadas."""
+        return (len(self.explored), len(self.opened_doors),
+                sum(max(0, int(m.get("hp", 0))) for m in self.monsters.values()),
+                len(self.bot.get("salas_visitadas", ())), bool(getattr(self, "mission_complete_pending", False)))
+
+    def _bot_registrar_progresso(self, hero):
+        """Chamado uma vez por vez do bot: guarda a rodada em que a assinatura mudou pela última vez."""
+        assin = self._bot_assinatura(hero)
+        if self.bot.get("assin") != assin:
+            self.bot["assin"] = assin
+            self.bot["progresso_desde"] = self.round_num
+
+    def _bot_travado(self):
+        """None, ou {"onde": [x, y], "causa": ...} quando não há progresso há BOT_SEM_PROGRESSO_RODADAS."""
+        desde = self.bot.get("progresso_desde")
+        if desde is None or self.round_num - desde < BOT_SEM_PROGRESSO_RODADAS:
+            return None
+        bloqueios = self.bot.get("bloqueios") or {}
+        if bloqueios:
+            onde, causa = next(iter(bloqueios.items()))
+            return {"onde": list(onde), "causa": causa}
+        causa = self.bot.get("ultima_falha") or "sem_alvo"
+        hero = self.players.get(self.bot.get("hero_id"))
+        return {"onde": list(hero["pos"]) if hero else None, "causa": causa}

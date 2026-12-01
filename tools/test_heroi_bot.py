@@ -6,6 +6,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import server as S
 import test_simulador_turno as T
+from heroi_bot import BOT_SEM_PROGRESSO_RODADAS
+S.BOT_SEM_PROGRESSO_RODADAS = BOT_SEM_PROGRESSO_RODADAS
 
 PASS = 0; FAIL = 0
 def check(name, cond):
@@ -175,6 +177,77 @@ async def main():
     r, h, gob = await cena("bard", (4, 3)); T.acerta_sempre(r)
     res = await r._bot_agir(h)
     check("Bardo liga a Canção Heroica e ataca", res == "atacou" and h.get("cancao_ativa") is True)
+
+    print("[9] exploração")
+    async def duas_salas(condicao=False, porta=True):
+        r = T.sala([{"type": "goblin", "pos": [10, 3]}])
+        h = await T.heroi(r, "warrior", 3, 3); h["hp"] = h["max_hp"] = 400
+        for y in range(1, 13): r.tiles[y][6] = S.WALL
+        if porta: r.tiles[3][6] = S.DOOR
+        r.rooms = [{"id": 0, "x": 1, "y": 1, "w": 5, "h": 12, "role": "entrance", "cleared": True, "locked": False, "doors": [[6, 3]] if porta else []},
+                   {"id": 1, "x": 7, "y": 1, "w": 5, "h": 12, "role": "normal", "cleared": True, "locked": porta, "doors": [[6, 3]] if porta else []}]
+        r.door_rooms = {(6, 3): [0, 1]} if porta else {}
+        if condicao: r.door_conditions[(6, 3)] = {"type": "item", "item_id": "chave_que_ninguem_tem"}
+        await T.iniciar(r)
+        # o monstro (trancado na outra sala) mantém o combate vivo; a fila fica só com o herói
+        r.test_combat.update({"active": True, "queue": [{"kind": "hero", "id": h["id"], "seq": 0, "initiative": 10, "dex": 10, "int": 10}], "index": 0})
+        return r, h
+    async def explorar(r, h, n=14):
+        rs = []
+        for _ in range(n):
+            h["moves_left"] = 6
+            rs.append(await r._bot_explorar(h))
+        return rs
+
+    r, h = await duas_salas()
+    check("a porta começa fechada", r._is_closed_door(6, 3))
+    rs = await explorar(r, h, 3)
+    check("caminha até a porta e a abre", "abriu" in rs and not r._is_closed_door(6, 3))
+    rs += await explorar(r, h, 10)
+    check("entra na sala e segue explorando", h["pos"][0] >= 7 and 1 in r.bot["salas_visitadas"])
+
+    r, h = await duas_salas(condicao=True)
+    tentativas = {"n": 0}
+    orig_open = r.handle_open_door
+    async def conta_porta(pid, x, y):
+        tentativas["n"] += 1
+        return await orig_open(pid, x, y)
+    r.handle_open_door = conta_porta
+    rs = await explorar(r, h, 12)
+    check("porta trancada por condição: tenta uma vez só", tentativas["n"] == 1)
+    check("registra o bloqueio com a causa", r.bot["bloqueios"].get((6, 3)) == "porta_trancada")
+    check("sem alternativa devolve nada", rs[-1] == "nada" and r._is_closed_door(6, 3))
+
+    r, h = await duas_salas(porta=False)
+    rs = await explorar(r, h, 6)
+    check("sem caminho nenhum: nada, com a causa sem_caminho", rs[-1] == "nada" and r.bot.get("ultima_falha") == "sem_caminho")
+
+    # fronteira: só a metade explorada; o bot vai até a borda e não pisa fora
+    r, h = await duas_salas(porta=False)
+    for y in range(1, 13): r.tiles[y][6] = S.FLOOR
+    r.explored = {(x, y) for x in range(0, 7) for y in range(0, 14)}
+    pisou_fora = False; n0 = len(r.explored)
+    for _ in range(10):
+        h["moves_left"] = 6
+        explorada_antes = set(r.explored)
+        await r._bot_explorar(h)
+        if tuple(h["pos"]) not in explorada_antes: pisou_fora = True
+    check("explorar descobre mapa novo (a área explorada cresce)", len(r.explored) > n0)
+    check("cada passo cai numa casa que já era explorada", not pisou_fora)
+
+    print("[10] detecção de travamento")
+    r, h = await duas_salas(condicao=True)
+    await explorar(r, h, 12)
+    r.round_num = 1; r._bot_registrar_progresso(h)
+    check("sem passar do limite: não está travado", r._bot_travado() is None)
+    r.round_num = 1 + S.BOT_SEM_PROGRESSO_RODADAS - 1; r._bot_registrar_progresso(h)
+    check("um a menos do limite: ainda não", r._bot_travado() is None)
+    r.round_num = 1 + S.BOT_SEM_PROGRESSO_RODADAS; r._bot_registrar_progresso(h)
+    t = r._bot_travado()
+    check("no limite: travou, com a causa e o lugar", t is not None and t["causa"] == "porta_trancada" and t["onde"] == [6, 3])
+    r.opened_doors.add((9, 9))   # algo mudou no mundo
+    r._bot_registrar_progresso(h)
+    check("progresso reinicia o contador", r._bot_travado() is None)
 
     print(f"\n{'✅ OK' if not FAIL else '❌ FALHOU'} ({PASS} ok, {FAIL} falha)")
     sys.exit(1 if FAIL else 0)
