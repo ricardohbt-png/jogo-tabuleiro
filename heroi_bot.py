@@ -14,7 +14,21 @@ from collections import deque
 BOT_PAUSA_S = 0.6                 # pausa entre ações na velocidade normal
 BOT_SEM_PROGRESSO_RODADAS = 8     # rodadas sem progresso até "travou"
 BOT_TETO_RODADAS = 60             # teto do "rodar tudo"
+BOT_ALCANCE_MAGIA = 4             # distância máxima em que ele tenta lançar magia
 BOT_PV_BAIXO = 0.4                # fração de PV abaixo da qual ele cura/recua
+
+# Habilidade preferida por classe, na ordem. tipo "buff": armada no próprio ataque (guerreiro);
+# "ativar": liga um efeito antes de atacar (flag = campo que prova que ligou); "magia": lança em
+# vez do ataque simples (alvo "monstro" ou "casa"). A que o servidor recusar é pulada.
+BOT_HABILIDADE_PREFERIDA = {
+    "warrior": [{"tipo": "buff", "id": "golpe_devastador"}, {"tipo": "buff", "id": "mira_certeira"}],
+    "mage": [{"tipo": "magia", "id": "raio_congelante", "alvo": "monstro"},
+             {"tipo": "magia", "id": "bola_fogo", "alvo": "casa"}],
+    "cleric": [],
+    "rogue": [],
+    "paladin": [{"tipo": "ativar", "id": "golpe_sagrado", "flag": "golpe_sagrado_ativo", "bonus": True}],
+    "bard": [{"tipo": "ativar", "id": "cancao_heroica", "flag": "cancao_ativa", "bonus": False}],
+}
 
 
 class HeroiBot:
@@ -115,3 +129,149 @@ class HeroiBot:
                         return caminho[::-1]
                     fila.append(q)
         return None
+
+    # ── Combate ──────────────────────────────────────────────────────────────
+    async def _bot_capturando(self, coro):
+        """Roda a ação e devolve os erros que o servidor mandou durante ela (recusas)."""
+        erros = []
+        original = self.__dict__.get("send_to")
+        base = self.send_to
+        async def captura(pid, msg, *a, **k):
+            if isinstance(msg, dict) and msg.get("type") == "error":
+                erros.append(msg)
+            return await base(pid, msg, *a, **k)
+        self.send_to = captura
+        try:
+            await coro
+        finally:
+            if original is None:
+                self.__dict__.pop("send_to", None)
+            else:
+                self.send_to = original
+        return erros
+
+    async def _bot_acao(self, hero, acao, payload, chave, deu_certo):
+        """Tenta UMA ação pela ponte `handle_teste_acao_heroi`. Devolve True se valeu: sem recusa do
+        servidor E com o efeito esperado (`deu_certo()`). Recusa ou efeito nenhum viram jogada inválida
+        e a mesma jogada não é repetida na mesma rodada."""
+        memo = self.bot.setdefault("invalidas", set())
+        k = (self.round_num, hero["id"], chave)
+        if k in memo:
+            return False
+        erros = await self._bot_capturando(
+            self.handle_teste_acao_heroi(self.master_pid, hero["id"], acao, payload))
+        if erros or not deu_certo():
+            memo.add(k)
+            return False
+        return True
+
+    @staticmethod
+    def _bot_dist(a, b):
+        return max(abs(a[0] - b[0]), abs(a[1] - b[1]))
+
+    async def _bot_passo(self, hero, destino, chave):
+        """Um passo até a casa vizinha `destino`."""
+        antes = list(hero["pos"])
+        dx, dy = destino[0] - antes[0], destino[1] - antes[1]
+        return await self._bot_acao(hero, "move", {"dx": dx, "dy": dy}, chave,
+                                    lambda: list(hero["pos"]) != antes)
+
+    async def _bot_agir(self, hero):
+        """Faz UMA ação do herói automático. Devolve "atacou"|"curou"|"moveu"|"recuou"|"invalida"|"nada"."""
+        p = self._bot_perceber(hero)
+        if not p["inimigos"]:
+            return "nada"
+        alvo = p["inimigos"][0]
+        if p["pv_frac"] <= BOT_PV_BAIXO:
+            r = await self._bot_socorro(hero, p)
+            if r:
+                return r
+        if p["acao"] and self._bot_dist(hero["pos"], alvo["pos"]) <= BOT_ALCANCE_MAGIA                 and await self._bot_conjurar(hero, alvo):
+            return "atacou"
+        if self._alvo_no_alcance_arma(hero, alvo):
+            return await self._bot_atacar(hero, alvo, p) if p["acao"] else "nada"
+        if p["moves"] > 0:
+            return await self._bot_aproximar(hero, alvo)
+        return "nada"
+
+    async def _bot_socorro(self, hero, p):
+        """PV baixo: cura (Clérigo), poção, ou recua. None se nada disso é possível."""
+        if hero.get("class_id") == "cleric" and p["acao"]:
+            antes = hero["hp"]
+            if await self._bot_acao(hero, "hero_skill", {"skill_id": "cura", "target_id": hero["id"], "num_dados": 1},
+                                    "cura_si", lambda: hero["action_done"] or hero["hp"] > antes):
+                return "curou"
+        if p["bonus"]:
+            for it in list(hero.get("bag") or []):
+                if it and it.get("effect") == "heal":
+                    antes = hero["hp"]
+                    memo = self.bot.setdefault("invalidas", set())
+                    k = (self.round_num, hero["id"], "pocao:" + str(it.get("id")))
+                    if k in memo:
+                        continue
+                    erros = await self._bot_capturando(self.handle_use_item(hero["id"], it["id"]))
+                    if not erros and hero["hp"] > antes:
+                        return "curou"
+                    memo.add(k)
+        if p["moves"] > 0:
+            atual = min(self._bot_dist(hero["pos"], m["pos"]) for m in p["inimigos"])
+            melhor, melhor_d = None, atual
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    q = (hero["pos"][0] + dx, hero["pos"][1] + dy)
+                    if (dx, dy) == (0, 0) or not self._bot_casa_livre(hero, q[0], q[1]):
+                        continue
+                    d = min(self._bot_dist(q, m["pos"]) for m in p["inimigos"])
+                    if d > melhor_d:
+                        melhor, melhor_d = q, d
+            if melhor and await self._bot_passo(hero, melhor, "recuar"):
+                return "recuou"
+        return None
+
+    async def _bot_conjurar(self, hero, alvo):
+        """Lança a primeira magia preferida que o herói conhece e o servidor aceita. True se valeu."""
+        for hab in BOT_HABILIDADE_PREFERIDA.get(hero.get("class_id"), []):
+            hid = hab["id"]
+            if hab["tipo"] != "magia" or hid not in (hero.get("magias_conhecidas") or []):
+                continue
+            payload = {"magia_id": hid}
+            if hab["alvo"] == "monstro":
+                payload["target_id"] = alvo["id"]
+            else:
+                payload["tx"], payload["ty"] = alvo["pos"]
+            if await self._bot_acao(hero, "magia", payload, "magia:" + hid, lambda: bool(hero["action_done"])):
+                return True
+        return False
+
+    async def _bot_atacar(self, hero, alvo, p):
+        """Ataque com a habilidade preferida da classe (se houver e valer) e o ataque simples."""
+        cls = hero.get("class_id")
+        buffs = []
+        skills_ids = {s.get("id") for s in hero.get("skills", [])}
+        for hab in BOT_HABILIDADE_PREFERIDA.get(cls, []):
+            tipo, hid = hab["tipo"], hab["id"]
+            if tipo == "buff" and hid in skills_ids and not buffs:
+                buffs.append(hid)
+            elif tipo == "ativar" and not hero.get(hab["flag"]) and (p["bonus"] or not hab.get("bonus")):
+                await self._bot_acao(hero, "hero_skill", {"skill_id": hid}, "ativar:" + hid,
+                                     lambda f=hab["flag"]: bool(hero.get(f)))
+        if await self._bot_acao(hero, "attack", {"target_id": alvo["id"], "buffs": buffs},
+                                "ataque", lambda: bool(hero["action_done"])):
+            return "atacou"
+        return "invalida"
+
+    async def _bot_aproximar(self, hero, alvo):
+        """Um passo rumo a uma casa de onde o alvo está ao alcance da arma."""
+        wr = (hero.get("weapon") or {}).get("range")
+        destinos = set()
+        corpo = [tuple(t) for t in self._monster_tiles(alvo)]
+        raio = int(wr) if wr else 1
+        for (bx, by) in corpo:
+            for x in range(bx - raio, bx + raio + 1):
+                for y in range(by - raio, by + raio + 1):
+                    if self._bot_casa_livre(hero, x, y) and self._tem_linha_de_visao([x, y], [bx, by]):
+                        destinos.add((x, y))
+        caminho = self._bot_caminho(hero, destinos)
+        if not caminho:
+            return "nada"
+        return "moveu" if await self._bot_passo(hero, caminho[0], "aproximar") else "invalida"

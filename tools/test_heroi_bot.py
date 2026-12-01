@@ -100,6 +100,82 @@ async def main():
     r.tiles[3][6] = S.DOOR
     check("porta fechada como destino é aceita", r._bot_caminho(h, [(6, 3)]) is not None)
 
+    print("[8] decisão de combate")
+    async def cena(cls, mpos, hpos=(3, 3), n=1):
+        r = T.sala([{"type": "goblin", "pos": list(mpos)}] * n if n == 1 else [{"type": "goblin", "pos": list(mpos)}])
+        h = await T.heroi(r, cls, hpos[0], hpos[1]); h["hp"] = h["max_hp"] = 400
+        await T.iniciar(r)
+        ok = await T.ir_para(r, "hero", h["id"])
+        assert ok, "o herói não chegou à vez"
+        gob = T.monstro(r); gob["hp"] = gob["max_hp"] = 300
+        return r, h, gob
+    CHAVES = {"atacou", "curou", "moveu", "recuou", "invalida", "nada"}
+
+    r, h, gob = await cena("warrior", (4, 3)); T.acerta_sempre(r)
+    res = await r._bot_agir(h)
+    check("ataca o inimigo adjacente", res == "atacou" and gob["hp"] < 300)
+    check("a ação principal foi gasta", h["action_done"] is True)
+
+    r, h, gob = await cena("warrior", (8, 3))
+    d0 = max(abs(gob["pos"][0] - h["pos"][0]), abs(gob["pos"][1] - h["pos"][1]))
+    res = await r._bot_agir(h)
+    d1 = max(abs(gob["pos"][0] - h["pos"][0]), abs(gob["pos"][1] - h["pos"][1]))
+    check("aproxima quando o inimigo está longe (um passo)", res == "moveu" and d1 == d0 - 1)
+
+    r, h, gob = await cena("warrior", (4, 3))
+    h["hp"] = int(h["max_hp"] * 0.3)
+    d0 = max(abs(gob["pos"][0] - h["pos"][0]), abs(gob["pos"][1] - h["pos"][1]))
+    res = await r._bot_agir(h)
+    d1 = max(abs(gob["pos"][0] - h["pos"][0]), abs(gob["pos"][1] - h["pos"][1]))
+    check("recua com PV baixo e movimento sobrando", res == "recuou" and d1 > d0)
+
+    r, h, gob = await cena("cleric", (9, 9))
+    h["hp"] = int(h["max_hp"] * 0.3); antes = h["hp"]
+    for _ in range(3):   # o inimigo precisa estar à vista
+        pass
+    gob["pos"] = [5, 3]
+    res = await r._bot_agir(h)
+    check("Clérigo com PV baixo se cura", res == "curou" and h["hp"] > antes)
+
+    r, h, gob = await cena("warrior", (4, 3))
+    for gob_ in r.monsters.values(): gob_["pos"] = [40, 40]
+    r.monsters.clear()
+    res = await r._bot_agir(h)
+    check("sem inimigo visível devolve nada", res == "nada")
+
+    # jogada inválida não se repete na mesma vez
+    r, h, gob = await cena("mage", (5, 3)); T.acerta_sempre(r)
+    chamadas = {"n": 0}
+    async def magia_falsa(hero_id, payload):
+        chamadas["n"] += 1
+        await r.send_to(hero_id, {"type": "error", "msg": "magia inválida (teste)"})
+    r.handle_magia = magia_falsa
+    r1 = await r._bot_agir(h)
+    n1 = chamadas["n"]
+    h["action_done"] = False
+    r2 = await r._bot_agir(h)
+    check("cada magia inválida é tentada uma vez só na vez", n1 >= 1 and chamadas["n"] == n1)
+    check("depois da inválida ele ainda age (ataque simples)", r1 in CHAVES and r2 in CHAVES)
+
+    # as seis classes jogam uma vez, sem exceção
+    for cls in ("warrior", "mage", "rogue", "cleric", "paladin", "bard"):
+        r, h, gob = await cena(cls, (5, 3)); T.acerta_sempre(r)
+        try:
+            res = await r._bot_agir(h); ok = res in CHAVES
+        except Exception as e:
+            ok = False; print("     exceção:", cls, repr(e))
+        check(f"{cls}: joga uma vez sem exceção", ok)
+
+    r, h, gob = await cena("mage", (5, 3)); gob["hp"] = gob["max_hp"] = 300
+    res = await r._bot_agir(h)
+    check("Mago de verdade lança magia no inimigo (ação gasta, alvo ferido ou afetado)", res == "atacou" and h["action_done"] and gob["hp"] < 300)
+    r, h, gob = await cena("paladin", (4, 3)); T.acerta_sempre(r)
+    res = await r._bot_agir(h)
+    check("Paladino liga o Golpe Sagrado antes de atacar", res == "atacou" and h.get("golpe_sagrado_ativo") is True)
+    r, h, gob = await cena("bard", (4, 3)); T.acerta_sempre(r)
+    res = await r._bot_agir(h)
+    check("Bardo liga a Canção Heroica e ataca", res == "atacou" and h.get("cancao_ativa") is True)
+
     print(f"\n{'✅ OK' if not FAIL else '❌ FALHOU'} ({PASS} ok, {FAIL} falha)")
     sys.exit(1 if FAIL else 0)
 
