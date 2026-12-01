@@ -1,5 +1,5 @@
 """Banquete de Viagem à venda nas tavernas: vai para a mochila (não é comido no balcão),
-custa 100, restaura 40/40 ao ser usado e não tem o limite de 1×/visita do Banquete de balcão.
+custa 100, restaura 40/40 ao ser usado e é consumido depois, enquanto o Banquete de balcão é comido na hora.
 Roda da raiz: python -X utf8 tools/test_banquete_viagem_na_taverna.py"""
 import json
 import sys
@@ -49,7 +49,6 @@ class TavernaTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(p["gold"], 400, "custa 100 moedas")
         self.assertEqual([i["id"] for i in p["bag"]].count("banquete_viagem"), 1)
         self.assertEqual({k: p[k] for k in antes}, antes, "não é consumido no balcão")
-        self.assertNotIn("banquete_viagem", p.get("taverna_refeicoes", []))
 
     async def test_usar_da_mochila_restaura_40_e_40(self):
         r, p = sala()
@@ -79,13 +78,9 @@ class TavernaTests(unittest.IsolatedAsyncioTestCase):
         r, p = sala()
         await r.handle_shop_buy("p1", "taverna", "banquete")
         self.assertFalse([i for i in p["bag"] if i["id"] == "banquete"])
-        self.assertIn("banquete", p.get("taverna_refeicoes", []))
+        # sem limite por visita: pedir de novo é aceito
         await r.handle_shop_buy("p1", "taverna", "banquete")
-        self.assertTrue([m for m in r.msgs if m.get("type") == "error"], "1×/visita")
-
-    def test_cliente_nao_trata_como_refeicao_de_balcao(self):
-        js = (RAIZ / "game.js").read_text(encoding="utf-8")
-        self.assertIn("item.effect==='meal_survival' && item.item_slot!=='bag'", js)
+        self.assertEqual([m for m in r.msgs if m.get("type") == "error"], [])
 
 
 if __name__ == "__main__":

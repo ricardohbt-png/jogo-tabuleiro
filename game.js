@@ -3493,16 +3493,11 @@ function _renderShopItems(){
     const nomeItem=item.refeicao_grupo ? t(`cat.item.${item.id}.nome`) : item.name;
     // Restrição de classe: allowed_classes ausente = todas as classes.
     const classRestrita = item.allowed_classes && myClass && !item.allowed_classes.includes(myClass);
-    // Refeição de balcão (1×/visita): bloqueia se o herói já a pediu nesta visita.
-    const jaUsada = item.refeicao_grupo
-      ? heroisGrupo.some(p=>(p.taverna_refeicoes||[]).includes(item.id))
-      : item.effect==='meal_survival' && item.item_slot!=='bag'
-        && myP && (myP.taverna_refeicoes||[]).includes(item.id);
     const jaConhecida = item.effect==='learn_spell'
       && myP && (myP.magias_conhecidas||[]).includes(item.magia_id);
     const canBuy=item.cura_grupo
       ? planoCura.faltando>0 && planoCura.moedas>0 && !!myP?.alive
-      : gold>=precoCompra && !classRestrita && !jaUsada && !jaConhecida;
+      : gold>=precoCompra && !classRestrita && !jaConhecida;
     const desc=_itemDesc(item) + (item.cura_grupo
       ? `<br><b>${planoCura.faltando
           ? t('ui.templo.cura_grupo_status',{pv:planoCura.faltando,custo:planoCura.custo})
@@ -3515,19 +3510,18 @@ function _renderShopItems(){
     </div>`:'';
     const kindTag=item.kind==='shield'?`<span style="color:var(--blue);font-size:.68rem;"> [${t('ui.loja.escudo')}]</span>`:'';
     const restritaTag=classRestrita?`<span style="color:var(--danger,#ff4136);font-size:.68rem;"> 🚫 ${t('ui.loja.classe_restrita')}</span>`:'';
-    const usadaTag=jaUsada?`<span style="color:var(--muted,#888);font-size:.68rem;"> ✔ ${t('ui.loja.ja_usada')}</span>`:'';
     const conhecidaTag=jaConhecida?`<span style="color:var(--muted,#888);font-size:.68rem;"> ✔ ${t('ui.loja.ja_conhecida')}</span>`:'';
-    return `<div class="shop-item" data-shop-item-id="${item.id}" data-poison-base-price="${item.price}"${(classRestrita||jaUsada||jaConhecida)?' style="opacity:.5;"':''}>
+    return `<div class="shop-item" data-shop-item-id="${item.id}" data-poison-base-price="${item.price}"${(classRestrita||jaConhecida)?' style="opacity:.5;"':''}>
       <span class="shop-item-emoji">${itemIconHTML(item)}</span>
       <div class="shop-item-info">
-        <div class="shop-item-name"><span class="poison-preview-name" data-base-name="${nomeItem}">${nomeItem}</span>${kindTag}${restritaTag}${usadaTag}${conhecidaTag}</div>
+        <div class="shop-item-name"><span class="poison-preview-name" data-base-name="${nomeItem}">${nomeItem}</span>${kindTag}${restritaTag}${conhecidaTag}</div>
         <div class="shop-item-desc">${desc}</div>
         ${poisonControls}
       </div>
       <span class="shop-item-price poison-preview-price">💰 ${precoCompra}</span>
       <button class="btn-buy" ${canBuy?'':'disabled'}
-        title="${classRestrita?t('ui.loja.title_classe_restrita'):jaUsada?t('ui.loja.title_ja_usada'):jaConhecida?t('ui.loja.title_ja_conhecida'):''}"
-        onclick="${item.effect==='coat_poison'?`buyPoisonItem('${item.id}')`:item.cura_grupo?`curarGrupoNoTemplo()`:`buyItem('${shopKey}','${item.id}')`}">${classRestrita?'🚫 '+t('ui.loja.restrito'):jaUsada?'✔ '+t('ui.loja.usada'):jaConhecida?'✔ '+t('ui.loja.conhecida'):t('ui.loja.comprar')}</button>
+        title="${classRestrita?t('ui.loja.title_classe_restrita'):jaConhecida?t('ui.loja.title_ja_conhecida'):''}"
+        onclick="${item.effect==='coat_poison'?`buyPoisonItem('${item.id}')`:item.cura_grupo?`curarGrupoNoTemplo()`:`buyItem('${shopKey}','${item.id}')`}">${classRestrita?'🚫 '+t('ui.loja.restrito'):jaConhecida?'✔ '+t('ui.loja.conhecida'):t('ui.loja.comprar')}</button>
     </div>`;
   }).join('');
   // Tooltip de pergaminho (hover) — a loja usa innerHTML, então anexa por índice.
@@ -3744,7 +3738,6 @@ function _itemDesc(item){
     if(item.fome) partes.push(t('ui.item.desc.mais_fome', {n: item.fome}));
     if(item.sede) partes.push(t('ui.item.desc.mais_sede', {n: item.sede}));
     let txt=partes.join(' / ');
-    if(item.effect==='meal_survival' && item.item_slot!=='bag' && !item.tutorial_banquete) txt+=' • '+t('ui.item.desc.uma_por_visita');
     return txt;
   }
   if(item.effect==='ale')

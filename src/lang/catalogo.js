@@ -2803,8 +2803,8 @@ window.LANG_CATALOGO = {
     "pt": "Banquete"
   },
   "cat.item.banquete_comemoracao.desc": {
-    "en": "+40 hunger and +40 thirst for each hero • 5 coins per hero • once per city visit for the group",
-    "pt": "+40 de fome e +40 de sede para cada herói • 5 moedas por herói • uma vez por visita para o grupo"
+    "en": "+40 hunger and +40 thirst for each hero • 5 coins per hero",
+    "pt": "+40 de fome e +40 de sede para cada herói • 5 moedas por herói"
   },
   "cat.item.banquete_comemoracao.nome": {
     "en": "Celebration Banquet",
@@ -4195,8 +4195,8 @@ window.LANG_CATALOGO = {
     "pt": "Granada Superior"
   },
   "cat.item.grande_celebracao.desc": {
-    "en": "+75 hunger and +75 thirst for each hero • 12 coins per hero • once per city visit for the group",
-    "pt": "+75 de fome e +75 de sede para cada herói • 12 moedas por herói • uma vez por visita para o grupo"
+    "en": "+75 hunger and +75 thirst for each hero • 12 coins per hero",
+    "pt": "+75 de fome e +75 de sede para cada herói • 12 moedas por herói"
   },
   "cat.item.grande_celebracao.nome": {
     "en": "Grand Celebration",
