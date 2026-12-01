@@ -249,6 +249,100 @@ async def main():
     r._bot_registrar_progresso(h)
     check("progresso reinicia o contador", r._bot_travado() is None)
 
+    print("[11] o bot na fila (velocidade normal)")
+    async def fila_com_bot(mpos=(4, 3), extra_heroi=None):
+        r = T.sala([{"type": "goblin", "pos": list(mpos)}])
+        h = await T.heroi(r, "warrior", 3, 3); h["hp"] = h["max_hp"] = 600
+        outro = None
+        if extra_heroi:
+            outro = await T.heroi(r, extra_heroi, 2, 4); outro["hp"] = outro["max_hp"] = 600
+        await r.handle_teste_bot_ligar(T.MASTER, h["id"], True)
+        r.bot["pausa"] = 0
+        T.acerta_sempre(r)
+        gob = T.monstro(r); gob["hp"] = gob["max_hp"] = 400
+        return r, h, gob, outro
+
+    r, h, gob, _ = await fila_com_bot()
+    await T.iniciar(r)
+    for _ in range(4):
+        a = r._teste_combate_ator()
+        if a["kind"] == "monster" and r.master_manual_mid == a["id"] and r.bot.get("acoes", {}).get("atacou"):
+            break
+        await r.handle_teste_encerrar_vez(T.MASTER)
+    check("a vez do herói automático acabou sozinha e a fila chegou ao monstro do Mestre",
+          r._teste_combate_ator()["kind"] == "monster" and r.master_manual_mid == r._teste_combate_ator()["id"])
+    check("o bot atacou o goblin", gob["hp"] < 400 and r.bot["acoes"].get("atacou", 0) >= 1)
+    check("o bot não deixou a trava de vez ligada", not r.bot.get("jogando"))
+
+    r, h, gob, _ = await fila_com_bot(mpos=(8, 3))
+    empurroes = {"n": 0}
+    orig_push = r.push_state
+    async def conta_push(*a, **k):
+        empurroes["n"] += 1
+        return await orig_push(*a, **k)
+    r.push_state = conta_push
+    await T.iniciar(r)
+    for _ in range(4):
+        if r.bot.get("acoes"): break
+        await r.handle_teste_encerrar_vez(T.MASTER)
+    acoes = sum(r.bot.get("acoes", {}).values())
+    check("o estado é enviado entre as ações do bot", acoes >= 2 and empurroes["n"] >= acoes)
+
+    r, h, gob, _ = await fila_com_bot()
+    async def explode(hero): raise RuntimeError("falha de teste na decisão")
+    r._bot_agir = explode
+    await T.iniciar(r)
+    for _ in range(4):
+        if r.bot.get("acoes", {}).get("erro"): break
+        await r.handle_teste_encerrar_vez(T.MASTER)
+    check("exceção na decisão: o erro entra no relatório", r.bot["acoes"].get("erro", 0) >= 1)
+    check("exceção na decisão: a fila continua (chegou ao monstro)", r._teste_combate_ator()["kind"] == "monster")
+
+    r, h, gob, _ = await fila_com_bot()
+    async def mata_o_bot(hero):
+        hero["alive"] = False; hero["hp"] = 0
+        return "atacou"
+    r._bot_agir = mata_o_bot
+    await T.iniciar(r)
+    for _ in range(4):
+        if not r.test_combat.get("active"): break
+        await r.handle_teste_encerrar_vez(T.MASTER)
+    check("o herói automático morre na própria vez: a fila fecha", r.test_combat.get("ended_reason") == "herois_eliminados")
+
+    r, h, gob, outro = await fila_com_bot(extra_heroi="mage")
+    await T.iniciar(r)
+    esperou_manual = False
+    for _ in range(8):
+        a = r._teste_combate_ator()
+        if a["kind"] == "hero" and a["id"] == outro["id"]:
+            esperou_manual = True; break
+        await r.handle_teste_encerrar_vez(T.MASTER)
+    check("o herói manual ao lado do automático continua esperando o Mestre", esperou_manual and r._teste_combate_ator()["id"] == outro["id"])
+
+    r, h, gob, _ = await fila_com_bot()
+    async def devagar(hero):
+        await asyncio.sleep(0.2)
+        return "nada"
+    r._bot_agir = devagar
+    await T.iniciar(r)    # se o bot joga na hora de iniciar, a vez dele já passou
+    r.test_combat.update({"active": True, "queue": [{"kind": "hero", "id": h["id"], "seq": 0, "initiative": 10, "dex": 10, "int": 10},
+                                                    {"kind": "monster", "id": gob["id"], "seq": 1, "initiative": 5, "dex": 10, "int": 10}], "index": 0})
+    tarefa = asyncio.create_task(r._bot_jogar_vez(h))
+    await asyncio.sleep(0.05)
+    idx0 = r.test_combat["index"]
+    await r.handle_teste_encerrar_vez(T.MASTER)
+    check("o Mestre encerrar a vez durante a jogada do bot é ignorado", r.test_combat["index"] == idx0 and r.bot.get("jogando"))
+    await tarefa
+    check("terminada a jogada a trava solta", not r.bot.get("jogando"))
+
+    r, h, gob, _ = await fila_com_bot()
+    r.bot["hero_id"] = None
+    await T.iniciar(r)
+    for _ in range(3):
+        if r._teste_combate_ator()["kind"] == "hero": break
+        await r.handle_teste_encerrar_vez(T.MASTER)
+    check("sem herói marcado o herói de teste espera o Mestre como sempre", r._teste_combate_ator()["kind"] == "hero" and not r.bot.get("acoes"))
+
     print(f"\n{'✅ OK' if not FAIL else '❌ FALHOU'} ({PASS} ok, {FAIL} falha)")
     sys.exit(1 if FAIL else 0)
 

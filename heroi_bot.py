@@ -8,6 +8,7 @@ que um herói perceberia. Vale só na sala descartável do editor.
 Spec: docs/superpowers/specs/2026-12-01-heroi-bot-mesa-design.md
 """
 
+import asyncio
 from collections import deque
 
 import sys
@@ -16,6 +17,7 @@ import sys
 BOT_PAUSA_S = 0.6                 # pausa entre ações na velocidade normal
 BOT_SEM_PROGRESSO_RODADAS = 8     # rodadas sem progresso até "travou"
 BOT_TETO_RODADAS = 60             # teto do "rodar tudo"
+BOT_ACOES_POR_VEZ = 30            # teto de ações numa vez (rede de segurança contra laço)
 BOT_ALCANCE_MAGIA = 4             # distância máxima em que ele tenta lançar magia
 BOT_PV_BAIXO = 0.4                # fração de PV abaixo da qual ele cura/recua
 
@@ -36,7 +38,8 @@ BOT_HABILIDADE_PREFERIDA = {
 class HeroiBot:
     def _bot_iniciar_estado(self):
         """Estado efêmero do bot (só existe na sala de teste)."""
-        self.bot = {"hero_id": None, "velocidade": "normal", "rodando": False, "relatorio": None}
+        self.bot = {"hero_id": None, "velocidade": "normal", "rodando": False, "relatorio": None,
+                    "acoes": {}, "jogando": False}
 
     def _bot_estado_payload(self):
         """Bloco `bot` do game_state (None fora da sala de teste)."""
@@ -370,3 +373,44 @@ class HeroiBot:
         causa = self.bot.get("ultima_falha") or "sem_alvo"
         hero = self.players.get(self.bot.get("hero_id"))
         return {"onde": list(hero["pos"]) if hero else None, "causa": causa}
+
+    # ── A vez do herói automático ────────────────────────────────────────────
+    def _bot_contar(self, chave):
+        a = self.bot.setdefault("acoes", {})
+        a[chave] = a.get(chave, 0) + 1
+
+    async def _bot_uma_acao(self, hero, saida):
+        """Uma decisão: com inimigo à vista age contra ele; sem inimigo, explora. Resultado em `saida`."""
+        if self._bot_perceber(hero)["inimigos"]:
+            saida.append(await self._bot_agir(hero))
+        else:
+            saida.append(await self._bot_explorar(hero))
+
+    async def _bot_jogar_vez(self, hero):
+        """Joga a vez inteira do herói automático e devolve ao chamador, que fecha a vez. Cada decisão
+        passa por `_isolar`: exceção encerra a vez dele e entra na contagem de erros, nunca derruba a
+        fila. Velocidade normal: estado enviado e pausa entre ações."""
+        b = self.bot
+        b["jogando"] = True
+        try:
+            self._bot_registrar_progresso(hero)
+            for _ in range(BOT_ACOES_POR_VEZ):
+                if not hero.get("alive") or not getattr(self, "test_mode", False):
+                    break
+                saida = []
+                if not await self._isolar(self._bot_uma_acao(hero, saida), f"bot: decisão de {hero['id']}"):
+                    self._bot_contar("erro")
+                    break
+                res = saida[0] if saida else "nada"
+                if res in ("nada", "invalida"):
+                    if res == "invalida":
+                        self._bot_contar("invalida")
+                    break
+                self._bot_contar(res)
+                if b.get("velocidade") == "normal":
+                    await self.push_state()
+                    pausa = b.get("pausa", BOT_PAUSA_S)
+                    if pausa:
+                        await asyncio.sleep(pausa)
+        finally:
+            b["jogando"] = False

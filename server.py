@@ -30915,6 +30915,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             p.pop("_water_min_step_used", None)
             self.master_manual_mid = None
             await self._start_initiative_player_turn(p)
+            if p.get("alive") and self._bot_ativo(p):
+                # Herói automático: joga a vez inteira e fecha; a fila anda sem esperar o Mestre.
+                await self._bot_jogar_vez(p)
+                await self._teste_combate_fechar_vez_atual()
+                return False
             return bool(p.get("alive"))
         m = self.monsters.get(actor["id"])
         if not self._teste_combate_monstro_vivo(m):
@@ -31030,6 +31035,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     async def handle_teste_encerrar_vez(self, pid):
         if not self._teste_combate_autorizado(pid):
             return
+        if isinstance(getattr(self, "bot", None), dict) and self.bot.get("jogando"):
+            return   # o herói automático está jogando: a vez dele só fecha quando ele terminar
         await self._teste_combate_fechar_vez_atual()
         await self._teste_combate_avancar()
 
