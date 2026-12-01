@@ -8,6 +8,8 @@ que um herói perceberia. Vale só na sala descartável do editor.
 Spec: docs/superpowers/specs/2026-12-01-heroi-bot-mesa-design.md
 """
 
+from collections import deque
+
 # Constantes ajustáveis.
 BOT_PAUSA_S = 0.6                 # pausa entre ações na velocidade normal
 BOT_SEM_PROGRESSO_RODADAS = 8     # rodadas sem progresso até "travou"
@@ -50,3 +52,66 @@ class HeroiBot:
         else:
             return
         await self.push_state()
+
+    # ── Percepção e caminho ──────────────────────────────────────────────────
+    def _bot_perceber(self, hero):
+        """O que o herói automático sabe agora: inimigos que ele enxerga (mesma regra do
+        'avistar' dos heróis; oculto nas sombras só se a lâmpada o revela), do mais perto ao
+        mais longe, e os recursos do turno."""
+        hx, hy = hero["pos"]
+        visiveis = []
+        for m in self.monsters.values():
+            if m.get("hp", 0) <= 0 or not m.get("pos"):
+                continue
+            if m.get("invisivel_sombras") and not self._lampada_vigilia_arcana_revela_monstro(m):
+                continue
+            if not self._heroi_enxerga_monstro(hero, m):
+                continue
+            visiveis.append((max(abs(m["pos"][0] - hx), abs(m["pos"][1] - hy)), m["id"], m))
+        visiveis.sort(key=lambda t: (t[0], t[1]))
+        max_hp = max(1, int(hero.get("max_hp", 1) or 1))
+        return {
+            "inimigos": [m for _, _, m in visiveis],
+            "pv_frac": max(0.0, int(hero.get("hp", 0) or 0)) / max_hp,
+            "acao": not hero.get("action_done"),
+            "bonus": not hero.get("bonus_action_used"),
+            "moves": int(hero.get("moves_left", 0) or 0),
+        }
+
+    def _bot_casa_livre(self, hero, x, y, porta_ok=False):
+        """Casa por onde o herói automático pode andar: dentro do mapa, já explorada, sem parede/objeto/
+        escombro/abismo, sem criatura. Porta fechada só vale como DESTINO (porta_ok)."""
+        if not (0 <= x < self.map_w and 0 <= y < self.map_h) or (x, y) not in self.explored:
+            return False
+        if porta_ok and self._is_closed_door(x, y):
+            return not self._entity_blocks(x, y, exclude_pid=hero["id"], actor=hero)
+        if self._blocks_tile(x, y) or self._casa_abismo(x, y):
+            return False
+        return not self._entity_blocks(x, y, exclude_pid=hero["id"], actor=hero)
+
+    def _bot_caminho(self, hero, destinos):
+        """Menor caminho (BFS, 8 direções) do herói até a casa mais próxima de `destinos`. Devolve
+        a lista de casas a percorrer (sem a de partida; [] se já está num destino) ou None."""
+        alvo = {tuple(d) for d in destinos}
+        inicio = tuple(hero["pos"])
+        if inicio in alvo:
+            return []
+        anterior = {inicio: None}
+        fila = deque([inicio])
+        while fila:
+            x, y = fila.popleft()
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    q = (x + dx, y + dy)
+                    if (dx == 0 and dy == 0) or q in anterior:
+                        continue
+                    if not self._bot_casa_livre(hero, q[0], q[1], porta_ok=q in alvo):
+                        continue
+                    anterior[q] = (x, y)
+                    if q in alvo:
+                        caminho = [q]
+                        while anterior[caminho[-1]] != inicio:
+                            caminho.append(anterior[caminho[-1]])
+                        return caminho[::-1]
+                    fila.append(q)
+        return None

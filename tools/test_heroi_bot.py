@@ -52,6 +52,54 @@ async def main():
     check("sala normal: sem bloco bot e sem automático", "bot" not in n._game_state_payload() or n._game_state_payload()["bot"] is None)
     check("_bot_ativo falso em sala normal", not n._bot_ativo({"id": "x"}))
 
+    print("[6] percepção do bot")
+    r = T.sala([{"type": "goblin", "pos": [5, 3]}, {"type": "goblin", "pos": [9, 3]}, {"type": "goblin", "pos": [5, 11]}])
+    h = await T.heroi(r, "warrior", 3, 3)
+    ms = list(r.monsters.values())
+    # parede entre o herói e o 3º goblin
+    for y in range(1, 13): r.tiles[y][4] = S.WALL if y in (10, 11, 12) else r.tiles[y][4]
+    for x in range(1, 13): r.tiles[8][x] = S.WALL
+    p = r._bot_perceber(h)
+    ids = [m["id"] for m in p["inimigos"]]
+    check("vê o goblin da mesma sala", ms[0]["id"] in ids)
+    check("não vê o que está atrás de parede", ms[2]["id"] not in ids)
+    check("ordenado por distância", ids == sorted(ids, key=lambda i: max(abs(r.monsters[i]["pos"][0]-3), abs(r.monsters[i]["pos"][1]-3))))
+    check("recursos no resumo", p["pv_frac"] == 1.0 and p["acao"] is True and p["bonus"] is True and isinstance(p["moves"], int))
+    ms[0]["invisivel_sombras"] = True
+    check("monstro oculto nas sombras não é percebido", ms[0]["id"] not in [m["id"] for m in r._bot_perceber(h)["inimigos"]])
+    ms[0]["invisivel_sombras"] = False
+    ms[0]["hp"] = 0
+    check("monstro morto não é percebido", ms[0]["id"] not in [m["id"] for m in r._bot_perceber(h)["inimigos"]])
+    h["hp"] = h["max_hp"] // 2; h["action_done"] = True
+    p = r._bot_perceber(h)
+    check("PV e ação gasta refletidos", abs(p["pv_frac"] - 0.5) < 0.05 and p["acao"] is False)
+
+    print("[7] caminho do bot")
+    r = T.sala([{"type": "goblin", "pos": [9, 3]}])
+    h = await T.heroi(r, "warrior", 3, 3)
+    c = r._bot_caminho(h, [(8, 3)])
+    check("caminho reto até a casa adjacente", c is not None and c[-1] == (8, 3) and len(c) == 5)
+    for y in range(1, 6): r.tiles[y][5] = S.WALL   # parede vertical de 1 a 5
+    c = r._bot_caminho(h, [(8, 3)])
+    check("contorna a parede", c is not None and c[-1] == (8, 3) and all(not r._blocks_tile(*q) for q in c))
+    check("já estando no destino: caminho vazio", r._bot_caminho(h, [(3, 3)]) == [])
+    for y in range(1, 13): r.tiles[y][5] = S.WALL
+    check("fechado por parede: None", r._bot_caminho(h, [(8, 3)]) is None)
+    for y in range(1, 13): r.tiles[y][5] = S.FLOOR
+    r.explored = {(x, y) for x in range(1, 6) for y in range(1, 13)}
+    check("destino em casa não explorada: None", r._bot_caminho(h, [(8, 3)]) is None)
+    r.explored = {(x, y) for x in range(0, 14) for y in range(0, 14)}
+    r.explored.discard((5, 3)); r.explored.discard((5, 2)); r.explored.discard((5, 4))
+    c = r._bot_caminho(h, [(8, 3)])
+    check("não atravessa casa não explorada", c is not None and all(q in r.explored for q in c))
+    r.explored = {(x, y) for x in range(0, 14) for y in range(0, 14)}
+    mon = next(iter(r.monsters.values())); mon["pos"] = [5, 3]
+    c = r._bot_caminho(h, [(8, 3)])
+    check("não passa por cima de monstro", c is not None and (5, 3) not in c)
+    mon["pos"] = [9, 3]
+    r.tiles[3][6] = S.DOOR
+    check("porta fechada como destino é aceita", r._bot_caminho(h, [(6, 3)]) is not None)
+
     print(f"\n{'✅ OK' if not FAIL else '❌ FALHOU'} ({PASS} ok, {FAIL} falha)")
     sys.exit(1 if FAIL else 0)
 
