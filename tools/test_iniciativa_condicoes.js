@@ -96,7 +96,7 @@ check('a condição que acaba some', !conds(itens()[0]));
 console.log('\n[4] Quadro do "+N" e idioma');
 const lista = U.executar(game, ['_esc', '_condTooltipListaHTML'], { t }).api;
 const html = lista._condTooltipListaHTML([{ icone: '🔥', nome: 'Em chamas', valor: '', rodadas: 2 }, { icone: '<b>', nome: '<i>x</i>', valor: '', rodadas: 0 }]);
-check('quadro lista cada condição com ícone, nome e duração', html.includes('🔥') && html.includes('Em chamas') && html.includes('ui.status.card.rodadas{"n":2}'));
+check('quadro lista cada condição com ícone, nome e duração', html.includes('🔥') && html.includes('Em chamas') && html.includes('ui.status.card.rodadas') && html.includes('2'));
 check('condição sem duração não mostra rodadas', html.split('ui.status.card.rodadas').length === 2);
 check('quadro escapa HTML', html.includes('&lt;i&gt;x&lt;/i&gt;') && !html.includes('<i>x</i>'));
 for (const f of ['strings', 'catalogo', 'composto', 'interface', 'erros', 'narracao', 'tutorial']) eval(fs.readFileSync(path.join(raiz, 'src', 'lang', f + '.js'), 'utf8'));

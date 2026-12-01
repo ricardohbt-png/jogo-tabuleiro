@@ -26020,7 +26020,7 @@ let _masterHistorySeq = 0;
 // gameState para jogadores/test-heroes; misturar o monstro nele faria a
 // reconciliação autoritativa tratar o monstro como um jogador.
 let _masterMonsterMovePreview = null;
-function _esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function _esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').split('"').join('&quot;').split("'").join('&#39;'); }
 
 function _masterActionResultLabel(msg){
   if(msg.natural_critical || msg.crit) return t('ui.hud.critico_2');
