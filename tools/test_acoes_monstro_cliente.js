@@ -1,0 +1,157 @@
+// Mestre: lista de ações do monstro (GS.acoesDoMonstro, função pura) e fila de iniciativa da mesa do editor.
+// Prova de equivalência contra a regra antiga de game.js (_mpAtivavel/_mpCustoDe/_mpRecargaRestante).
+// Roda da raiz: node tools/test_acoes_monstro_cliente.js
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+const U = require('./js_teste_util');
+let PASS = 0, FAIL = 0;
+const check = (n, c) => { if (c) { PASS++; console.log('  ✅ ' + n); } else { FAIL++; console.log('  ❌ ' + n); } };
+
+global.WebSocket = class { constructor() { this.readyState = 1; } send() {} close() {} };
+global.window = {};
+global.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+global.location = { search: '', protocol: 'http:', host: 'x' };
+global.setTimeout = () => 0; global.clearTimeout = () => {};
+const GS = eval(fs.readFileSync(path.join(__dirname, '..', 'src', 'gameState.js'), 'utf8') + '; GS');
+
+// ── Regra antiga, executada do próprio game.js ──────────────────────────────
+const SRC = U.ler('game.js');
+const TABELAS = ['_MP_HAB_EXTRAIDAS', '_MP_HAB_SEM_MIRA', '_MP_HAB_GIGANTE_TESTE', '_MP_ESMAGAR_PRESO',
+  '_MP_SACUDIDA_PRESA_TESTE', '_MP_TIRANO_TYPES_TESTE', '_MP_NAO_IMPLEMENTADAS'];
+const ctxAntigo = { GS: { gameState: { test_mode: false } } };
+for (const n of TABELAS) ctxAntigo[n] = U.constante(SRC, n);
+const antigo = U.executar(SRC, ['_mpAtivavel', '_mpCustoDe', '_mpRecargaRestante'], ctxAntigo).api;
+const modoTeste = v => { ctxAntigo.GS.gameState.test_mode = v; };
+
+// ── Corpus: bestiário real + casos sintéticos ───────────────────────────────
+const bestiario = JSON.parse(execFileSync('python', ['-X', 'utf8', path.join(__dirname, 'dump_monstros_json.py')],
+  { encoding: 'utf8', cwd: path.join(__dirname, '..'), maxBuffer: 64 * 1024 * 1024 }));
+const sinteticas = [
+  { id: 's_magia', action_type: 'magia' }, { id: 's_bonus', action_type: 'acao_bonus', source: 'heroi' },
+  { id: 's_livre', action_type: 'acao_livre' }, { id: 's_passiva', action_type: 'passiva' },
+  { id: 's_save', action_type: 'acao', save: 'reflexos', dc: 12 }, { id: 's_heroi', action_type: 'acao', source: 'heroi' },
+  { id: 's_guilda', action_type: 'acao', source: 'guilda' }, { id: 's_nada', action_type: 'acao' },
+  { id: 'golpe_devastador', action_type: 'acao', source: 'heroi', source_id: 'golpe_devastador' },
+  ...TABELAS.filter(n => Array.isArray(ctxAntigo[n])).flatMap(n => ctxAntigo[n].map(id => ({ id, action_type: 'passiva' }))),
+  ...[...ctxAntigo._MP_HAB_GIGANTE_TESTE, ...ctxAntigo._MP_SACUDIDA_PRESA_TESTE].map(id => ({ id, action_type: 'acao' })),
+];
+const tiposComRegra = ['gigante_guerra', 'ciclope', 'tiranossauro_rex', 'tirano_da_mata', 'tirano_ancestral', 'goblin'];
+const corpus = [];
+for (const b of bestiario) for (const a of b.special_abilities) corpus.push([b.type, a]);
+for (const t of tiposComRegra) for (const a of sinteticas) corpus.push([t, a]);
+
+console.log('\n[1] equivalência com a regra antiga de game.js');
+{
+  let difAtiv = 0, difCusto = 0, total = 0;
+  for (const teste of [false, true]) {
+    modoTeste(teste);
+    for (const [tipo, a] of corpus) {
+      const m = { id: 'm1', type: tipo, special_abilities: [a] };
+      const mm = { mid: 'm1', acao: null, bonus: false, attack_charges: {} };
+      const novo = GS.acoesDoMonstro(m, mm, { test_mode: teste, round: 1 });
+      const todas = [...novo.habilidades, ...novo.indisponiveis].filter(x => x.tipo === 'habilidade');
+      const entrada = todas.find(x => x.id === a.id);
+      const listada = (['atq_mandibula', 'esmagar'].includes(a.id) || (a.action_type && a.action_type !== 'passiva'));
+      if (!listada) { if (entrada) difAtiv++; continue; }
+      total++;
+      if (!entrada || entrada.ativavel !== !!antigo._mpAtivavel(a, m)) difAtiv++;
+      if (!entrada || entrada.custo !== antigo._mpCustoDe(a)) difCusto++;
+    }
+  }
+  check(`ativável novo == _mpAtivavel (${total} casos, 0 divergências)`, total > 300 && difAtiv === 0);
+  check('custo novo == _mpCustoDe', difCusto === 0);
+  modoTeste(false);
+
+  const casosRec = [
+    [{ ability_cooldowns: { x: 3 } }, 'x', 1, 3],
+    [{ monster_ability_cooldowns: { x: 2 } }, 'x', 1, 2],
+    [{ spell_cooldowns: { x: 6 } }, 'x', 4, 2],
+    [{ spell_cooldowns: { x: 2 } }, 'x', 4, 0],
+    [{}, 'x', 1, 0],
+  ];
+  let difRec = 0;
+  for (const [campos, id, rodada, esperado] of casosRec) {
+    const m = { id: 'm1', type: 'goblin', special_abilities: [{ id, action_type: 'acao', source: 'heroi' }], ...campos };
+    const mm = { mid: 'm1', acao: null, bonus: false, attack_charges: {} };
+    const h = GS.acoesDoMonstro(m, mm, { round: rodada }).habilidades.find(x => x.id === id);
+    if (antigo._mpRecargaRestante(m, id, { round: rodada }) !== esperado || !h || h.recarga !== esperado) difRec++;
+  }
+  check('recarga novo == _mpRecargaRestante (ability, monster_ability, spell_cooldowns)', difRec === 0);
+}
+
+console.log('\n[2] tabelas do módulo == tabelas de game.js (não divergem)');
+{
+  // O módulo carrega as tabelas por conta própria; o teste as lê da função pura variando o id.
+  const m = { id: 'm1', type: 'goblin' };
+  const mm = { mid: 'm1', acao: null, bonus: false, attack_charges: {} };
+  let ok = true;
+  for (const id of [...ctxAntigo._MP_HAB_EXTRAIDAS, ...ctxAntigo._MP_ESMAGAR_PRESO, ...ctxAntigo._MP_NAO_IMPLEMENTADAS]) {
+    m.special_abilities = [{ id, action_type: 'acao' }];
+    const r = GS.acoesDoMonstro(m, mm, { round: 1 });
+    const nova = [...r.habilidades, ...r.indisponiveis].find(x => x.id === id);
+    if (!nova || nova.ativavel !== !!antigo._mpAtivavel(m.special_abilities[0], m)) ok = false;
+  }
+  check('toda habilidade das tabelas antigas tem o mesmo ativável', ok);
+}
+
+console.log('\n[3] distribuição e ordem');
+{
+  const mm = { mid: 'm1', moves_left: 4, moves_max: 6, acao: null, bonus: false, attack_charges: { 0: 0, 1: 2 } };
+  const m = { id: 'm1', type: 'goblin', attacks: [{ name: 'Sem carga', num_attacks: 1, atk_bonus: 3 }, { name: 'Com carga', num_attacks: 2, atk_bonus: 4, range: 4 }],
+    special_abilities: [
+      { id: 'em_recarga', name: 'Rec', action_type: 'acao', source: 'heroi', descricao: 'd1' },
+      { id: 'livre_ok', name: 'Livre', action_type: 'acao_livre', source: 'heroi' },
+      { id: 'passiva_x', name: 'P', action_type: 'passiva' },
+      { id: 'encantar_vampirico', name: 'Enc', action_type: 'acao' },
+      { id: 'so_ia', name: 'SoIA', action_type: 'acao' },
+    ],
+    ability_cooldowns: { em_recarga: 2 },
+    equipment_consumables: [{ id: 'b', name: 'Bolsa', effect: 'throwable' }, { id: 'c', name: 'Pao', effect: 'food' }, { id: 'd', name: 'Cura', effect: 'heal' }] };
+  const r = GS.acoesDoMonstro(m, mm, { round: 1 });
+  check('ataques: o com carga vem antes do sem carga', r.ataques.map(a => a.nome).join() === 'Com carga,Sem carga');
+  check('ataque com carga: cargas=2, pode, alcance 4', r.ataques[0].cargas === 2 && r.ataques[0].pode && r.ataques[0].alcance === 4);
+  check('ataque sem carga: pode=false', r.ataques[1].cargas === 0 && !r.ataques[1].pode);
+  check('habilidades: a usável antes da em recarga', r.habilidades.map(a => a.id).join() === 'livre_ok,em_recarga');
+  check('habilidade em recarga: motivo e parâmetros', r.habilidades[1].motivo === 'ui.mestre.recarga_n_rodadas' && r.habilidades[1].motivoParams.n === 2);
+  check('passiva não é listada em lugar nenhum', ![...r.habilidades, ...r.indisponiveis].some(a => a.id === 'passiva_x'));
+  check('indisponíveis: não implementada e só IA, com motivo',
+    r.indisponiveis.find(a => a.id === 'encantar_vampirico')?.motivo === 'ui.mestre.nao_implementada'
+    && r.indisponiveis.find(a => a.id === 'so_ia')?.motivo === 'ui.mestre.ia_apenas');
+  check('itens: arremessável usável; comida em indisponíveis',
+    r.itens.map(a => a.id).join() === 'b,d' && r.indisponiveis.find(a => a.id === 'c')?.motivo === 'ui.mestre.sem_efeito_em_monstros');
+  check('custo do arremessável é principal; da poção, bônus', r.itens[0].custo === 'principal' && r.itens[1].custo === 'bonus');
+}
+
+console.log('\n[4] ações gastas e fora da janela');
+{
+  const m = { id: 'm1', type: 'goblin', attacks: [{ name: 'A', num_attacks: 1 }],
+    special_abilities: [{ id: 'hp', name: 'HP', action_type: 'acao', source: 'heroi' }, { id: 'hb', name: 'HB', action_type: 'acao_bonus', source: 'heroi' }],
+    equipment_consumables: [{ id: 'g', name: 'Granada', effect: 'throwable' }, { id: 'p', name: 'Pocao', effect: 'heal' }] };
+  const base = { mid: 'm1', acao: 'habilidade', bonus: false, attack_charges: { 0: 1 } };
+  const r = GS.acoesDoMonstro(m, base, { round: 1 });
+  const por = id => [...r.habilidades, ...r.itens].find(a => a.id === id);
+  check('ação principal gasta bloqueia habilidade principal e item principal',
+    !por('hp').pode && por('hp').motivo === 'ui.mestre.acao_gasta' && !por('g').pode);
+  check('ação principal gasta não bloqueia bônus', por('hb').pode && por('p').pode);
+  check('principal comprometida com ataque ainda deixa atacar', GS.acoesDoMonstro(m, { ...base, acao: 'ataque' }, { round: 1 }).ataques[0].pode);
+  check('principal gasta em habilidade bloqueia o ataque', !r.ataques[0].pode);
+  const fora = GS.acoesDoMonstro(m, null, { round: 1 });
+  check('fora da janela manual: nada com pode',
+    [...fora.ataques, ...fora.habilidades, ...fora.itens].every(a => !a.pode));
+  const outro = GS.acoesDoMonstro(m, { ...base, mid: 'outro' }, { round: 1 });
+  check('janela de outro monstro: nada com pode', [...outro.ataques, ...outro.habilidades, ...outro.itens].every(a => !a.pode));
+}
+
+console.log('\n[5] ataque legado e monstro sem nada');
+{
+  const mm = { mid: 'm1', acao: null, bonus: false, attack_charges: {} };
+  const l = GS.acoesDoMonstro({ id: 'm1', type: 'x', atk_bonus: 5, damage: '1d6' }, mm, { round: 1 });
+  check('sem attacks e com atk_bonus: um ataque com nome por chave', l.ataques.length === 1 && l.ataques[0].nomeChave === 'ui.mestre.ataque');
+  const v = GS.acoesDoMonstro({ id: 'm1', type: 'x' }, mm, { round: 1 });
+  check('monstro sem nada: listas vazias', !v.ataques.length && !v.habilidades.length && !v.itens.length && !v.indisponiveis.length);
+}
+
+console.log(`\n${FAIL ? '❌ ' + FAIL + ' falha(s)' : '✅ OK'} (${PASS} ok)`);
+process.exit(FAIL ? 1 : 0);
