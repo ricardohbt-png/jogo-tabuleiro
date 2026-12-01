@@ -1029,10 +1029,6 @@ window.LANG_ERROS = {
     "en": "You have no spent 1st-circle spell slot to restore.",
     "pt": "Você não tem um espaço gasto de magia de 1º círculo para recuperar."
   },
-  "erro.item_ja_pedido_nesta_visita": {
-    "en": "You already ordered {item} on this visit to the city.",
-    "pt": "Você já pediu {item} nesta visita à cidade."
-  },
   "erro.item_nao_arremessavel": {
     "en": "Item can't be thrown.",
     "pt": "Item não arremessável."

@@ -5811,10 +5811,6 @@ window.LANG_INTERFACE = {
     "en": "Spell slots: {n}",
     "pt": "Slots de magia: {n}"
   },
-  "ui.item.desc.uma_por_visita": {
-    "en": "1× per visit",
-    "pt": "1× por visita"
-  },
   "ui.item.desc.unidades": {
     "en": "{n} units",
     "pt": "{n} unidades"
@@ -6515,10 +6511,6 @@ window.LANG_INTERFACE = {
     "en": "already learned",
     "pt": "já conhecida"
   },
-  "ui.loja.ja_usada": {
-    "en": "already used this visit",
-    "pt": "já usada nesta visita"
-  },
   "ui.loja.log_inventario_cheio": {
     "en": "❌ {nome}: inventory full",
     "pt": "❌ {nome}: inventário cheio"
@@ -6655,10 +6647,6 @@ window.LANG_INTERFACE = {
     "en": "This spell is already in your spellbook",
     "pt": "Esta magia já está no seu grimório"
   },
-  "ui.loja.title_ja_usada": {
-    "en": "Already used on this visit to town",
-    "pt": "Já usada nesta visita à cidade"
-  },
   "ui.loja.titulo.ferreiro": {
     "en": "🔨 Blacksmith",
     "pt": "🔨 Ferreiro"
@@ -6678,10 +6666,6 @@ window.LANG_INTERFACE = {
   "ui.loja.titulo_padrao": {
     "en": "Shop",
     "pt": "Loja"
-  },
-  "ui.loja.usada": {
-    "en": "Used",
-    "pt": "Usada"
   },
   "ui.loja.voltar_mapa": {
     "en": "← Back to the Map",

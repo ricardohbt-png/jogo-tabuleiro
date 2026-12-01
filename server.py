@@ -12441,10 +12441,10 @@ SHOP_TAVERN = [
     {"id": "banquete",         "name": "Banquete",         "emoji": "🍗", "price": 10, "effect": "meal_survival", "fome": 50, "sede": 50},
     {"id": "banquete_comemoracao", "name": "Banquete de Comemoração", "emoji": "🎉", "price": 5,
      "preco_fixo": True, "refeicao_grupo": True, "effect": "meal_survival", "fome": 40, "sede": 40,
-     "descricao": "+40 de fome e +40 de sede para cada herói • 5 moedas por herói • uma vez por visita para o grupo"},
+     "descricao": "+40 de fome e +40 de sede para cada herói • 5 moedas por herói"},
     {"id": "grande_celebracao", "name": "Grande Celebração", "emoji": "🥂", "price": 12,
      "preco_fixo": True, "refeicao_grupo": True, "effect": "meal_survival", "fome": 75, "sede": 75,
-     "descricao": "+75 de fome e +75 de sede para cada herói • 12 moedas por herói • uma vez por visita para o grupo"},
+     "descricao": "+75 de fome e +75 de sede para cada herói • 12 moedas por herói"},
     # â”€â”€ ProvisÃµes: vÃ£o para a mochila (1 slot cada), consumidas depois via "usar item" â”€â”€
     {"id": "pao",            "name": "Pão",              "emoji": "🥖", "price": 1,  "item_slot": "bag", "effect": "food", "fome": 10, "sede": 0},
     {"id": "garrafa_agua",   "name": "Garrafa de Água",  "emoji": "💧", "price": 2,  "item_slot": "bag", "effect": "food", "fome": 0,  "sede": 10},
@@ -12471,11 +12471,11 @@ SHOP_TAVERN = [
     {"id": "absinto", "name": "Absinto", "emoji": "🍸", "icon": "assets/itens/absinto.png", "price": 45,
      "item_slot": "bag", "effect": "absinto", "value": 15, "max_uses": 5, "uses_left": 5,
      "descricao": "Garrafa com 5 doses. Cada uso restaura 15 de fome e 15 de sede e aplica −1 no ataque e −1 na CA por 10 rodadas. Com 3–4 doses ativas, reduz o movimento em 1; com 5 ou mais, em 2. As penalidades acumulam; cada dose expira 10 rodadas após seu próprio uso."},
-    {"id": "racao_viagem",   "name": "Ração de Viagem",  "emoji": "🥩", "price": 20, "item_slot": "bag", "effect": "food", "fome": 20, "sede": 0},
+    {"id": "racao_viagem",   "name": "Ração de Viagem",  "emoji": "🥩", "price": 3, "item_slot": "bag", "effect": "food", "fome": 20, "sede": 0},
     {"id": "racao_completa", "name": "Ração Completa",   "emoji": "🥩", "icon": "assets/itens/racao.png", "price": 60, "item_slot": "bag", "effect": "food", "fome": 25, "sede": 25},
-    {"id": "cantil_agua",    "name": "Cantil de Água",   "emoji": "🧴", "price": 25, "item_slot": "bag", "effect": "food", "fome": 0,  "sede": 20},
+    {"id": "cantil_agua",    "name": "Cantil de Água",   "emoji": "🧴", "price": 4, "item_slot": "bag", "effect": "food", "fome": 0,  "sede": 20},
     # Refeição portátil (a mesma dos baús do Campo de Treinamento): vai para a mochila e é
-    # consumida depois; não tem o limite de 1×/visita do Banquete de balcão.
+    # consumida depois (o Banquete de balcão é comido na hora).
     {"id": "banquete_viagem", "name": "Banquete de Viagem", "emoji": "🍗", "price": 100, "item_slot": "bag",
      "effect": "meal_survival", "fome": 40, "sede": 40, "icon": "assets/itens/banquete.png"},
     {"id": "carne_bovina", "name": "Carne Bovina", "emoji": "🍖", "icon": "assets/itens/carne_bovina.png",
@@ -13886,7 +13886,6 @@ def make_player(pid, name, cls_id, slot):
         "bonus_action_used": False,   # reseta a cada turno â€” mÃ¡x. 1 aÃ§Ã£o bÃ´nus por turno
         "fome": 100,                  # 0â€“100 (escala unificada servidor/cliente)
         "sede": 100,                  # 0â€“100
-        "taverna_refeicoes": [],      # refeiÃ§Ãµes de balcÃ£o jÃ¡ usadas nesta visita Ã  cidade
         "moved_this_turn": False,     # custo de sobrevivencia na primeira casa do turno
         "fome_max_base": 100, "sede_max_base": 100,
         "fome_max_modificadores": [], "sede_max_modificadores": [],
@@ -20827,10 +20826,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
         herois_grupo = [m for m in self.players.values()
                         if m.get("class_id") and not m.get("is_master") and not m.get("test_hero")]
         if refeicao_grupo:
-            if any(item_id in m.get("taverna_refeicoes", []) for m in herois_grupo):
-                await self.send_to(pid, {"type": "error",
-                    "msg": T("erro.item_ja_pedido_nesta_visita", item=nome_de("item", item_id))})
-                return
+            # Comida na cidade não tem limite de uso: pede quantas vezes quiser.
             price = int(item["price"]) * len(herois_grupo)
         elif shop == "templo" and item.get("cura_grupo"):
             plano_cura = self._plano_cura_grupo_templo(pid)
@@ -21028,20 +21024,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             if refeicao_grupo:
                 for heroi in herois_grupo:
                     _restaurar_sobrevivencia(heroi, item.get("fome", 0), item.get("sede", 0))
-                    heroi.setdefault("taverna_refeicoes", []).append(item_id)
                 log = (f"🍺 **{p['name']}** pediu **{item['name']}** para o grupo: "
                        f"+{item.get('fome', 0)} fome e +{item.get('sede', 0)} sede para cada herói!")
             elif effect == "meal_survival" and item.get("item_slot") != "bag":
-                # RefeiÃ§Ã£o de balcÃ£o: consumida na hora, 1Ã— por visita Ã  cidade.
-                if item_id in p.get("taverna_refeicoes", []):
-                    self._estornar_debito_ouro(debitos_ouro)
-                    await self.send_to(pid, {"type": "error",
-                        "msg": T("erro.item_ja_pedido_nesta_visita", item=nome_de("item", item_id))})
-                    return
+                # Refeição de balcão: consumida na hora, sem limite de pedidos.
                 fome = item.get("fome", 0)
                 sede = item.get("sede", 0)
                 _restaurar_sobrevivencia(p, fome, sede)
-                p.setdefault("taverna_refeicoes", []).append(item_id)
                 log = f"🍺 **{p['name']}** se serve de **{item['name']}**: +{fome} fome e +{sede} sede!"
             else:
                 # ProvisÃµes (item_slot bag): vÃ£o para a mochila para consumo posterior.
@@ -33616,7 +33605,6 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             pp["moves_left"]        = pp["spd"]
             pp["action_done"]       = False
             pp["bonus_action_used"] = False
-            pp["taverna_refeicoes"] = []   # refeiÃ§Ãµes de balcÃ£o renovam a cada visita Ã  cidade
             pp["technique_cooldowns"] = {}   # descanso na cidade â†’ recarga total das tÃ©cnicas
             pp["em_chamas_rodadas"] = 0    # chamas nÃ£o persistem fora da masmorra
             pp["chamas_agua_apaga"] = True
