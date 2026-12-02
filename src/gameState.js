@@ -3583,6 +3583,29 @@ const GS = (() => {
     };
   }
 
+  // Controle de altura do monstro voador na barra do Mestre (espelho de handle_alterar_altura com
+  // monster_id). null quando o monstro não voa ou não é o da janela Manual. Puro.
+  function opcoesAlturaMonstro(m, mm) {
+    if (!m || !m.voo || !mm || mm.mid !== m.id) return null;
+    const lim = v => Math.max(0, Math.min(10, Math.trunc(Number(v) || 0)));
+    const altura = lim(m.altura);
+    const max = m.altura_max == null ? 10 : lim(m.altura_max);
+    const custo = Math.max(1, Math.min(10, Math.trunc(Number(m.custo_mov_altura) || 1)));
+    const fixa = m.pode_alterar_altura === false;
+    const preso = !!(m.perde_turno || m.preso);
+    const semMov = Math.max(0, Number(mm.moves_left) || 0) < custo;
+    const motivo = (noLimite, chaveLimite) => fixa ? 'ui.mestre.a_altura_desta_criatura_e_fixa'
+      : preso ? 'ui.mestre.altura_imobilizado' : noLimite ? chaveLimite : semMov ? 'ui.mestre.altura_sem_movimento' : null;
+    const motivoSubir = motivo(altura >= max, 'ui.mestre.altura_no_teto');
+    const motivoDescer = motivo(altura <= 0, 'ui.mestre.altura_no_chao');
+    const faixa = faixaAlturaQueda(altura);
+    return {
+      altura, max, custo, fixa,
+      podeSubir: motivoSubir == null, podeDescer: motivoDescer == null, motivoSubir, motivoDescer,
+      risco: faixa ? { faixa, expressao: expressaoDanoQueda(altura, m) } : null,
+    };
+  }
+
   // Fila de iniciativa da MESA DO EDITOR ("Testar como Mestre"): o servidor mantém uma fila própria em
   // test_combat (heróis-teste e monstros, kind 'hero'|'monster'); a coluna de iniciativa lê o mesmo
   // formato da partida real ({kind:'player'|'monster', id}). null quando não há combate de teste ativo.
@@ -5304,6 +5327,7 @@ const GS = (() => {
     masterAttackCharges,
     masterPodeAtacar,
     acoesDoMonstro,
+    opcoesAlturaMonstro,
     filaIniciativaMesa,
     licaoAtual, repetirTutorial, podeRepetirTutorial, avancarPasso,
 

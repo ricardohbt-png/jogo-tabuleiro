@@ -158,5 +158,78 @@ console.log('[6] aba Magias');
   check('monstro sem magias: a barra não mostra a aba', !/data-menu="magias"/.test(desenha(goblin())));
 }
 
+// ── [7] altura do monstro voador ────────────────────────────────────────────
+console.log('[7] altura do monstro voador');
+{
+  const harpia = (extra = {}) => goblin(Object.assign({ type: 'harpia', voo: true, altura: 3, altura_max: 10, custo_mov_altura: 1 }, extra));
+  const mm = mmBase();
+  check('monstro sem voo: sem controle de altura', GS.opcoesAlturaMonstro(goblin(), mm) === null);
+  check('fora da janela do monstro: sem controle', GS.opcoesAlturaMonstro(harpia(), mmBase({ mid: 'outro' })) === null);
+  let o = GS.opcoesAlturaMonstro(harpia(), mm);
+  check('voando no meio: sobe e desce, com altura, limite e custo', o && o.podeSubir && o.podeDescer && o.altura === 3 && o.max === 10 && o.custo === 1);
+  check('risco de queda da altura atual', o.risco && o.risco.faixa === 'baixo' && o.risco.expressao === '2d6');
+  o = GS.opcoesAlturaMonstro(harpia({ altura: 0 }), mm);
+  check('no chão não desce', o.podeSubir && !o.podeDescer && o.motivoDescer === 'ui.mestre.altura_no_chao' && o.risco === null);
+  o = GS.opcoesAlturaMonstro(harpia({ altura: 6, altura_max: 6 }), mm);
+  check('no limite não sobe', !o.podeSubir && o.podeDescer && o.motivoSubir === 'ui.mestre.altura_no_teto');
+  o = GS.opcoesAlturaMonstro(harpia({ custo_mov_altura: 2 }), mmBase({ moves_left: 1 }));
+  check('sem movimento para o custo: nem sobe nem desce', !o.podeSubir && !o.podeDescer && o.motivoSubir === 'ui.mestre.altura_sem_movimento');
+  o = GS.opcoesAlturaMonstro(harpia({ pode_alterar_altura: false }), mm);
+  check('altura fixa: travado, com o motivo', o.fixa && !o.podeSubir && !o.podeDescer && o.motivoSubir === 'ui.mestre.a_altura_desta_criatura_e_fixa');
+  o = GS.opcoesAlturaMonstro(harpia({ perde_turno: true }), mm);
+  check('imobilizado: travado', !o.podeSubir && o.motivoSubir === 'ui.mestre.altura_imobilizado');
+
+  const enviados = [], avisos = [];
+  const GS3 = Object.assign({}, GS, { alterarAltura: (d, id) => enviados.push([d, id]) });
+  const botoes = [];
+  const fazBar = () => ({ dataset: {}, hidden: true, innerHTML: '',
+    querySelectorAll: sel => sel === '.tam-altura-btn' ? botoes : [], querySelector: () => ({}) });
+  const desenha = (m, mmx) => {
+    const bar = fazBar();
+    botoes.length = 0;
+    const R4 = U.executar(SRC, ['_renderBarraMestre', '_barraMestreModelo', '_barraMestreAltura'], Object.assign({}, ctx, {
+      GS: Object.assign({}, GS3, { gameState: estadoDe(m, mmx), monstroDaBarraMestre: () => m }),
+      toast: (msg) => avisos.push(msg), _barraLigarTip: () => {},
+      document: { getElementById: id => id === 'turn-actions-bar' ? bar : null }, _barraMenuAberto: null }));
+    R4.api._renderBarraMestre(estadoDe(m, mmx), m);
+    const html = bar.innerHTML;
+    for (const d of (html.match(/data-altura="(-?1)"/g) || [])) botoes.push({ dataset: { altura: d.match(/-?1/)[0] } });
+    R4.api._renderBarraMestre(estadoDe(m, mmx), m);
+    return { html, R4 };
+  };
+  let { html } = desenha(harpia(), mm);
+  check('monstro voador: a barra tem o controle de altura com a altura atual', /tam-altura/.test(html) && /3\/10|>3</.test(html));
+  check('o controle traz subir e descer', /data-altura="1"/.test(html) && /data-altura="-1"/.test(html));
+  check('monstro sem voo: sem controle de altura', !/tam-altura/.test(desenha(goblin(), mm).html));
+  desenha(harpia(), mm);
+  enviados.length = 0;
+  botoes.find(b => b.dataset.altura === '1').onclick();
+  check('clicar em subir manda alterar_altura +1 deste monstro', enviados.length === 1 && enviados[0][0] === 1 && enviados[0][1] === 'g1');
+  desenha(harpia({ altura: 0 }), mm);
+  enviados.length = 0; avisos.length = 0;
+  botoes.find(b => b.dataset.altura === '-1').onclick();
+  check('descer no chão não envia e avisa o motivo', enviados.length === 0 && avisos.some(a => /altura_no_chao/.test(a)));
+
+  const R5 = U.executar(SRC, ['_barraMestreTecla', '_barraMestreAltura'], Object.assign({}, ctx, {
+    GS: Object.assign({}, GS3, { gameState: estadoDe(harpia(), mm), monstroDaBarraMestre: () => harpia() }),
+    toast: () => {}, _barraMenuAberto: null, _barraMestreUltimo: null }));
+  enviados.length = 0;
+  let prevenido = 0;
+  R5.api._barraMestreTecla({ key: 'PageUp', target: {}, preventDefault: () => prevenido++ });
+  R5.api._barraMestreTecla({ key: 'PageDown', target: {}, preventDefault: () => prevenido++ });
+  check('PageUp sobe e PageDown desce o monstro da vez', enviados.length === 2 && enviados[0][0] === 1 && enviados[1][0] === -1 && prevenido === 2);
+  enviados.length = 0;
+  R5.api._barraMestreTecla({ key: 'PageUp', target: { tagName: 'INPUT' }, preventDefault: () => {} });
+  check('digitando num campo, PageUp não mexe na altura', enviados.length === 0);
+
+  const R6 = U.executar(SRC, ['_handleAltitudeWheel', '_barraMestreAltura'], Object.assign({}, ctx, {
+    GS: Object.assign({}, GS3, { isMyTurn: true, gameState: estadoDe(harpia(), mm), monstroDaBarraMestre: () => harpia() }),
+    toast: () => {}, mode3D: true, _mouseRightHeld: true, _localFlightPlayer: () => null,
+    _mouseAltitudeWheelAt: 0, performance: { now: () => 1000 } }));
+  enviados.length = 0;
+  R6.api._handleAltitudeWheel({ deltaY: -100, buttons: 2, preventDefault() {}, stopImmediatePropagation() {} });
+  check('botão direito + rodinha para cima sobe o monstro voador da vez', enviados.length === 1 && enviados[0][0] === 1 && enviados[0][1] === 'g1');
+}
+
 console.log(`\n${FAIL ? '❌ FALHOU' : '✅ OK'} (${PASS} ok, ${FAIL} falha)`);
 process.exit(FAIL ? 1 : 0);
