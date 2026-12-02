@@ -25247,6 +25247,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
     def _pode_esperar(self, p):
         """Só no começo da vez (nada gasto), uma vez por rodada e se alguém ainda age depois."""
+        if p and p.get("test_hero"):
+            return False   # a fila da mesa não é initiative_order: Esperar fica de fora na mesa
         if not p or not p.get("alive") or not self._is_turn(p["id"]) or self.last_stand_pid == p["id"]:
             return False
         if p.get("esperou_rodada") == self.round_num or p.get("licantropia_transformado"):
@@ -25262,6 +25264,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     async def handle_esperar_vez(self, pid):
         p = self.players.get(pid)
         if not p:
+            return
+        if p.get("test_hero"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.esperar_indisponivel_na_mesa")})
             return
         if not self._pode_esperar(p):
             await self.send_to(pid, {"type": "error", "msg": T("erro.nao_pode_esperar")})
@@ -31021,6 +31026,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                            len(self.players))
         hero["pos"] = [tx, ty]
         hero["test_hero"] = True
+        # Herói por procuração do Mestre (como no Solo com grupo): a barra normal do jogador
+        # passa a valer na mesa. Só aqui, atrás da guarda de test_mode acima.
+        hero["controlador"] = self.master_pid
         self._aplicar_nivel_teste(hero, config["level"])
         self._equipar_kit_heroi_teste(hero, config)
         hero["guild_owned"]["especializacoes"] = list(config["guild_evolutions"])
@@ -31067,6 +31075,24 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         return bool(getattr(self, "test_mode", False)
                     and getattr(self, "test_combat", {}).get("active")
                     and pid == self.master_pid and pid in self.connections)
+
+    def _teste_heroi_da_vez(self):
+        """O herói de teste (vivo) que é o ator atual da fila da mesa; None fora dela."""
+        if not getattr(self, "test_mode", False):
+            return None
+        actor = self._teste_combate_ator()
+        if not actor or actor.get("kind") != "hero":
+            return None
+        p = self.players.get(actor.get("id"))
+        return p if (p and p.get("test_hero") and p.get("alive")) else None
+
+    def _vez_payload(self):
+        """`current_turn` do game_state: na mesa, o herói da vez da fila de teste (None na vez de
+        monstro); fora dela, a iniciativa de sempre."""
+        if getattr(self, "test_mode", False):
+            h = self._teste_heroi_da_vez()
+            return h["id"] if h else None
+        return self.current_pid()
 
     def _teste_combate_ator(self):
         test = getattr(self, "test_combat", {})
@@ -63979,7 +64005,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             "route_exit_progress": self._route_exit_payload(),
             "prisoners": self.prisoners,
             "resgate": self._resgate_contagem() if self._resgate_faixas() else None,
-            "current_turn": self.current_pid(),
+            "current_turn": self._vez_payload(),
             "current_actor": actor,
             "initiative_order": self.initiative_order,
             "dungeon_intro": self.dungeon_intro_active,

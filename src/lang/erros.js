@@ -2291,6 +2291,7 @@ window.LANG_ERROS = {
   },
   "erro.alvo_fora_do_alcance_de_arremesso": {"en":"{alvo} is out of throwing range ({alcance} squares).","pt":"{alvo} está fora do alcance de arremesso ({alcance} casas)."},
   "erro.nada_a_desfazer": {"en": "There is nothing to undo: something has changed since you moved.", "pt": "Não há o que desfazer: algo mudou desde que você andou."},
+  "erro.esperar_indisponivel_na_mesa": {"en": "Waiting is not available on the editor test table.", "pt": "Esperar não está disponível na mesa de teste do editor."},
   "erro.nao_pode_esperar": {"en": "You can only wait at the start of your turn, once per round, and only if someone still acts after you.", "pt": "Você só pode esperar no começo da sua vez, uma vez por rodada, e só se alguém ainda agir depois de você."},
   "erro.ia_so_antes_de_agir": {"en": "The AI can only play the turn before you act.", "pt": "A IA só pode jogar o turno antes de você agir."}
 };
