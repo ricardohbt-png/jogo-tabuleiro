@@ -26976,6 +26976,12 @@ function _mpWireMonstros(host, state){
 }
 
 // Aba Mestre: reforços da reserva (implantar em casa livre) + falas de NPC manuais.
+// Para valores que entram DENTRO de um atributo entre aspas: escapa o `"` com replace por expressão
+// regular (o que o CodeQL reconhece como saneamento de atributo; o split/join do _esc ele não vê).
+function _escAttr(s){
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 // Herói automático (bot) da mesa do editor: um interruptor por herói de teste e, com um marcado,
 // "Rodar tudo" / "Parar". O estado vem de GS.bot(); o servidor é quem decide tudo.
 function _mpSecaoBot(state){
@@ -26985,7 +26991,7 @@ function _mpSecaoBot(state){
   if(!herois.length)
     return h + `<div style="font-size:.6rem;color:var(--text2);margin:3px 0 8px">${t('ui.bot.sem_heroi')}</div>`;
   h += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">` + herois.map(p =>
-    `<button class="mestre-bot-btn mp-linha ${bot.hero_id === p.id ? 'atk armado' : 'hab'}" data-hero-id="${_esc(p.id)}" ${bot.rodando ? 'disabled' : ''} title="${_esc(t('ui.bot.automatico_dica'))}">
+    `<button class="mestre-bot-btn mp-linha ${bot.hero_id === p.id ? 'atk armado' : 'hab'}" data-hero-id="${_escAttr(p.id)}" ${bot.rodando ? 'disabled' : ''} data-i18n-title="ui.bot.automatico_dica">
        <span class="txt">🤖 ${_esc(p.name || p.class_id)}</span>
      </button>`).join('') + `</div>`;
   if(bot.rodando)

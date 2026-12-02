@@ -85,7 +85,7 @@ function resto() {
   console.log('[4] painel do Mestre');
   const heroi = { id: 'test_hero_warrior', name: 'Guerreiro', class_id: 'warrior', test_hero: true, alive: true };
   const painel = (bot, players) => {
-    const R = U.executar(SRC, ['_mpSecaoBot'], { _esc: s => s, t: k => k, GS: { bot: () => bot }, window: {} });
+    const R = U.executar(SRC, ['_esc', '_escAttr', '_mpSecaoBot'], { t: k => k, GS: { bot: () => bot }, window: {} });
     return R.api._mpSecaoBot({ test_mode: true, players: players || [heroi] });
   };
   let h = painel({ hero_id: null, velocidade: 'normal', rodando: false, relatorio: null });
@@ -101,6 +101,11 @@ function resto() {
   h = painel({ hero_id: null, velocidade: 'normal', rodando: false, relatorio: null }, []);
   check('sem herói de teste a seção explica o que fazer', /ui\.bot\.sem_heroi/.test(h) && !/mestre-bot-btn/.test(h));
   check('herói que não é de teste não ganha interruptor', !/mestre-bot-btn/.test(painel({ hero_id: null }, [{ id: 'real', class_id: 'mage', alive: true }])));
+
+  h = painel({ hero_id: null }, [{ id: 'x" onmouseover="alert(1)', name: '<b>x</b>', class_id: 'mage', test_hero: true, alive: true }]);
+  check('id com aspas não escapa do atributo (sem XSS)', !/onmouseover="/.test(h) && /data-hero-id="x&quot; onmouseover=&quot;alert\(1\)"/.test(h));
+  check('o nome do herói é escapado', !/<b>x<\/b>/.test(h));
+  check('a dica do botão é só a chave de idioma, sem texto montado', /data-i18n-title="ui\.bot\.automatico_dica"/.test(painel({ hero_id: null })) && !/title="[^"]*"/.test(painel({ hero_id: null }).replace(/data-i18n-title="[^"]*"/g, '')));
 
   // ── [5] ligação dos botões e relatório ────────────────────────────────────
   console.log('[5] ligação e relatório');
