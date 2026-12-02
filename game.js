@@ -29135,7 +29135,10 @@ function _renderServosFichas(state){
 // ── Barra e cartão do Mestre (monstro da janela Manual) ─────────────────────
 // O que entra em cada menu vem de GS.acoesDoMonstro (regra pura); aqui só se agrupa e se desenha.
 function _barraMestreModelo(estado, m, mm){
-  const a = GS.acoesDoMonstro(m, mm, estado);
+  const a = GS.acoesDoMonstro(m, mm, estado, {
+    grimorio: typeof GRIMORIO_CLIENT !== 'undefined' ? GRIMORIO_CLIENT : null,
+    implementadas: typeof GRIMORIO_IMPLEMENTADAS_CLIENT !== 'undefined' ? GRIMORIO_IMPLEMENTADAS_CLIENT : null,
+  });
   const dividir = lista => ({
     pode: lista.filter(e => e.pode),
     ind: lista.filter(e => !e.pode),
@@ -29143,7 +29146,8 @@ function _barraMestreModelo(estado, m, mm){
   const acoes = dividir([...a.ataques, ...a.habilidades]);
   const itens = dividir(a.itens);
   for(const e of a.indisponiveis) (e.tipo === 'item' ? itens : acoes).ind.push(e);
-  return {acoes, itens};
+  const magias = dividir(a.magias || []);
+  return {acoes, itens, magias};
 }
 function _barraMestreNome(e){ return e.nomeChave ? t(e.nomeChave) : (e.nome || e.id); }
 function _barraMestreMotivo(e){ return e.motivo ? t(e.motivo, e.motivoParams || {}) : ''; }
@@ -29156,6 +29160,7 @@ function _barraMestreAcionar(e, m){
       range:atk.range ?? 1, icon:'⚔️', label:_barraMestreNome(e)});
     toast(t('ui.mestre.golpe_armado_clique_numa_casa_vermelha'), 'var(--gold)');
   } else if(e.tipo === 'habilidade') _mestreAtivarHabilidade(m, e.id);
+  else if(e.tipo === 'magia') _mestreAtivarMagia(m, e.id);
   else if(e.tipo === 'item') _mestreUsarItemFicha(m, e.id);
 }
 // Atalho 1–9: a n-ésima entrada HABILITADA do menu aberto (por posição, não por nome).
@@ -29232,7 +29237,16 @@ function _renderBarraMestre(estado, m){
   bar.hidden = false;
   bar.dataset.modo = 'mestre'; delete bar.dataset.pronta;
   const aba = (id, icone, chave) => `<div class="tam-slot"><button type="button" class="tam-tab" data-menu="${id}" data-gamepad-action="activate" aria-expanded="${_barraMenuAberto === id}">${icone} <span>${_esc(t(chave))}</span></button><div class="tam-pop tam-pop-mestre" data-menu="${id}" ${_barraMenuAberto === id ? '' : 'hidden'}></div></div>`;
-  bar.innerHTML = aba('acoes', '⚔️', 'ui.mestre.barra.acoes') + aba('itens', '🎒', 'ui.mestre.barra.itens')
+  const temMagias = modelo.magias && (modelo.magias.pode.length + modelo.magias.ind.length) > 0;
+  const alt = GS.opcoesAlturaMonstro(m, mm);
+  const controleAltura = alt ? `<div class="tam-altura${alt.risco ? ' risco-' + alt.risco.faixa : ''}" role="group" aria-label="${_esc(t('ui.mestre.barra.altura'))}">`
+    + `<span class="tam-altura-valor">🪽 <span>${_esc(t('ui.mestre.barra.altura'))}</span> <b>${alt.altura}</b>/${alt.max}</span>`
+    + `<button type="button" class="tam-altura-btn${alt.podeDescer ? '' : ' is-off'}" data-altura="-1" data-gamepad-action="activate" aria-label="${_esc(t('ui.mestre.descer'))}">▼</button>`
+    + `<button type="button" class="tam-altura-btn${alt.podeSubir ? '' : ' is-off'}" data-altura="1" data-gamepad-action="activate" aria-label="${_esc(t('ui.mestre.subir'))}">▲</button></div>` : '';
+  bar.innerHTML = aba('acoes', '⚔️', 'ui.mestre.barra.acoes')
+    + (temMagias ? aba('magias', '✨', 'ui.mestre.barra.magias') : '')
+    + aba('itens', '🎒', 'ui.mestre.barra.itens')
+    + controleAltura
     + aba('ia', '🤖', 'ui.mestre.barra.ia')
     + `<button type="button" class="tam-tab tam-end" data-gamepad-action="activate">⏭ <span>${_esc(t('ui.mestre.barra.encerrar'))}</span></button>`;
   bar.querySelectorAll('.tam-tab[data-menu]').forEach(b => b.onclick = () => {
@@ -29248,6 +29262,31 @@ function _renderBarraMestre(estado, m){
     else _barraMestrePop(pop, modelo[pop.dataset.menu], m);
   });
   bar.querySelector('.tam-end').onclick = () => { _barraFechar(); GS.mestreEncerrarMonstro(m.id); };
+  if(alt){
+    const dica = (delta) => {
+      const motivo = delta > 0 ? alt.motivoSubir : alt.motivoDescer;
+      const custo = t('ui.mestre.custa_movimento_ponto', {n: alt.custo});
+      const risco = alt.risco ? `<div>${_esc(t('ui.voo.risco_queda', {faixa: t('ui.voo.faixa_' + alt.risco.faixa), expressao: alt.risco.expressao}))}</div>` : '';
+      return `${_esc(custo)}${risco}${motivo ? `<div class="tam-motivo">${_esc(t(motivo))}</div>` : ''}<div>${_esc(t('ui.mestre.barra.altura_teclas'))}</div>`;
+    };
+    bar.querySelectorAll('.tam-altura-btn').forEach(b => {
+      const delta = Number(b.dataset.altura);
+      if(typeof _barraLigarTip === 'function') _barraLigarTip(b, _esc(t(delta > 0 ? 'ui.mestre.subir' : 'ui.mestre.descer')), dica(delta));
+      b.onclick = () => _barraMestreAltura(delta);
+    });
+  }
+}
+// Sobe (+1) ou desce (-1) o monstro voador da janela Manual: botões da barra, PageUp/PageDown e
+// botão direito + rodinha. Recusa com o motivo, sem enviar. Devolve true se havia monstro voador.
+function _barraMestreAltura(delta){
+  const st = GS.gameState;
+  const m = st && GS.monstroDaBarraMestre(st);
+  const alt = m && GS.opcoesAlturaMonstro(m, st.master_manual);
+  if(!alt) return false;
+  const pode = delta > 0 ? alt.podeSubir : alt.podeDescer;
+  if(!pode){ toast(t((delta > 0 ? alt.motivoSubir : alt.motivoDescer) || 'ui.menuacoes.indisponivel'), 'var(--orange)'); return true; }
+  GS.alterarAltura(delta, m.id);
+  return true;
 }
 function _renderCartaoMestre(hud, m, mm, estado){
   hud.hidden = false;
@@ -29276,13 +29315,18 @@ function _renderCartaoMestre(hud, m, mm, estado){
   const ret = hud.querySelector('.turn-hero-portrait');
   if(ret){ ret.onclick = () => abrirFichaMonstro(m); ret.onkeydown = e => { if(e.key === 'Enter') abrirFichaMonstro(m); }; }
 }
-document.addEventListener('keydown', e => {
-  if(!/^[1-9]$/.test(e.key) || !_barraMenuAberto || !_barraMestreUltimo) return;
+function _barraMestreTecla(e){
   if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '')) return;
+  if(e.key === 'PageUp' || e.key === 'PageDown'){
+    if(_barraMestreAltura(e.key === 'PageUp' ? 1 : -1)) e.preventDefault();
+    return;
+  }
+  if(!/^[1-9]$/.test(e.key) || !_barraMenuAberto || !_barraMestreUltimo) return;
   if(_barraMestreAtalho(Number(e.key), _barraMenuAberto, _barraMestreUltimo.modelo, _barraMestreUltimo.m)){
     e.preventDefault(); _barraFechar();
   }
-});
+}
+document.addEventListener('keydown', _barraMestreTecla);
 
 function renderTurnHeroHud(state){
   _renderServosFichas(state);
@@ -40003,7 +40047,10 @@ function _handleAltitudeWheel(event){
   const rightHeld = _mouseRightHeld || ((Number(event.buttons) || 0) & 2) === 2;
   if(!rightHeld) return;
   const player = _localFlightPlayer();
-  if(!player || !GS.isMyTurn){
+  const heroi = !!(player && GS.isMyTurn);
+  // Sem herói voador na vez: o Mestre com um monstro voador na janela Manual usa o mesmo gesto.
+  const monstro = !heroi && GS.isMyTurn && GS.gameState && GS.monstroDaBarraMestre(GS.gameState);
+  if(!heroi && !(monstro && monstro.voo)){
     return;
   }
   event.preventDefault();
@@ -40017,7 +40064,8 @@ function _handleAltitudeWheel(event){
   const now = performance.now();
   if(now < _mouseAltitudeWheelAt) return;
   _mouseAltitudeWheelAt = now + 125;
-  GS.alterarAltura(deltaY < 0 ? 1 : -1);
+  if(heroi) GS.alterarAltura(deltaY < 0 ? 1 : -1);
+  else _barraMestreAltura(deltaY < 0 ? 1 : -1);
 }
 
 // Coordenador único dos loops visuais de combate/magia. Em 3D os callbacks
