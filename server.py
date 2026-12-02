@@ -25665,9 +25665,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                           + (1 if self._tem_maldicao(p, "corpo_exausto") else 0)
                           + (1 if self._tem_maldicao(p, "passos_pesados") else 0)
                           + terreno_sede)
-            p["sede"] = max(0, p["sede"] - 1 - extra_sede)
-            if extra_fome:
-                p["fome"] = max(0, p["fome"] - extra_fome)
+            _mf, _ms = self._corpo_pesado(p, extra_fome, 1 + extra_sede)
+            p["sede"] = max(0, p["sede"] - _ms)
+            if _mf:
+                p["fome"] = max(0, p["fome"] - _mf)
             self._verificar_estado_sobrevivencia(p)
         self._reveal_around(nx, ny, radius=self._get_raio_visao(p))   # raio base + bÃ´nus de VisÃ£o (Guerreiro da Luz)
 
@@ -27852,7 +27853,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if isinstance(p.get("weapon"), dict):
             p["weapon"]["repeating_crossbow_ready_round"] = pronta_em
         p["action_done"] = True
-        p["fome"] = max(0, p.get("fome", 0) - 1)
+        p["fome"] = max(0, p.get("fome", 0) - self._corpo_pesado(p, 1))
         self._consumir_recursos(p, "apenas_acao")
         await self.push_state()
 
@@ -28045,7 +28046,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     await self._execute_one_monster_attack(p, ataque, {"kind":"monster", "obj":alvo})
             # A forma usa os ataques da criatura, mas continua respeitando a
             # economia de ação do herói e o custo normal de um ataque.
-            p["fome"] = max(0, p.get("fome", 0) - 1)
+            p["fome"] = max(0, p.get("fome", 0) - self._corpo_pesado(p, 1))
             p["action_done"] = True
             await self.push_state()
             return
@@ -28263,8 +28264,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     await self.send_to(pid, {"type": "error",
                         "msg": T("erro.sem_folego_atacar_sob_cancao", fome=custo_extra_fome, sede=custo_extra_sede)})
                     return
-                p["fome"] = max(0, p["fome"] - custo_extra_fome)
-                p["sede"] = max(0, p["sede"] - custo_extra_sede)
+                _cf, _cs = self._corpo_pesado(p, custo_extra_fome, custo_extra_sede)
+                p["fome"] = max(0, p["fome"] - _cf)
+                p["sede"] = max(0, p["sede"] - _cs)
                 p["cancao_atacou_apos"] = True
                 await self.gm_say(T("narracao.ataca_sustentando_a_cancao", heroi=p['name'], custo_extra_fome=custo_extra_fome, custo_extra_sede=custo_extra_sede))
 
@@ -28306,8 +28308,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                   else s.get("sede_cost", 0)) for s in sel)
                 # SEM teto: o jogador pode sempre gastar â€” pode esgotar fome/sede
                 # atÃ© 0 (risco de exaustÃ£o). Nada bloqueia o uso por falta de recurso.
-                p["fome"] = max(0, p["fome"] - total_fome)
-                p["sede"] = max(0, p["sede"] - total_sede)
+                _tf, _ts = self._corpo_pesado(p, total_fome, total_sede)
+                p["fome"] = max(0, p["fome"] - _tf)
+                p["sede"] = max(0, p["sede"] - _ts)
                 self._verificar_estado_sobrevivencia(p)
                 # As habilidades do guerreiro nao tem handler proprio: sao armadas
                 # no cliente e aplicadas aqui, via buffs. Este e o unico ponto onde
@@ -28708,7 +28711,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     else:
                         _melee_poison_vid = _weapon_poison_vid
                 if dano_interno:
-                    p["fome"] = max(0, p.get("fome", 0) - 1)
+                    p["fome"] = max(0, p.get("fome", 0) - self._corpo_pesado(p, 1))
                     await self.push_state()
                     return
                 # O acerto é registrado ANTES da morte: um golpe que mata de
@@ -28767,7 +28770,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
         # â”€â”€ Custo de sobrevivÃªncia do ATAQUE BÃSICO: -1 fome por aÃ§Ã£o de ataque â”€
         # (somado aos custos das habilidades armadas, jÃ¡ cobrados acima).
-        p["fome"] = max(0, p["fome"] - 1)
+        p["fome"] = max(0, p["fome"] - self._corpo_pesado(p, 1))
         await self._reacao_ataque_coordenado(p, target)
 
         # â”€â”€ Ataque de mÃ£o secundÃ¡ria (dual-wield) â€” CUSTA AÃ‡ÃƒO BÃ”NUS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -32815,8 +32818,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.recursos_insuficientes_precisa_fome_sede", fome=custo["fome"], sede=custo["sede"])}); return
 
-        p["fome"] = max(0, p["fome"] - custo["fome"])
-        p["sede"] = max(0, p["sede"] - custo["sede"])
+        _cf, _cs = self._corpo_pesado(p, custo["fome"], custo["sede"])
+        p["fome"] = max(0, p["fome"] - _cf)
+        p["sede"] = max(0, p["sede"] - _cs)
 
         p["cancao_ativa"]       = True
         p["cancao_atributos"]   = atrib_validos
@@ -32904,6 +32908,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if p.get("encore_menor_ate", -1) >= self.round_num:
             return max(0, fome - 1), max(0, sede - 1)
         return fome, sede
+
+    def _corpo_pesado(self, p, fome, sede=None):
+        """Maldição do Corpo Pesado: dobra o custo de fome/sede de uma ação. Com `sede`
+        devolve o par (fome, sede); sem ele devolve só a fome. Usado nas cobranças que
+        descontam direto da ficha (ataque, habilidades de classe, movimento...)."""
+        dobra = 2 if p.get("maldicao_corpo_pesado_rodadas", 0) > 0 else 1
+        if sede is None:
+            return fome * dobra
+        return fome * dobra, sede * dobra
 
     def _pagar_fome_sede(self, p, fome, sede, contexto=None):
         """Debito central de fome/sede com desconto de Encore. Piso 0.
@@ -33016,8 +33029,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if alvo.get("provocado_turnos", 0) > 0:
             await self.send_to(pid, {"type": "error", "msg": T("erro.este_inimigo_ja_esta_provocado")}); return
 
-        p["fome"] = max(0, p["fome"] - fome_cost)
-        p["sede"] = max(0, p["sede"] - sede_cost)
+        _pf, _ps = self._corpo_pesado(p, fome_cost, sede_cost)
+        p["fome"] = max(0, p["fome"] - _pf)
+        p["sede"] = max(0, p["sede"] - _ps)
         p["bonus_action_used"] = True
 
         alvo["provocado"]              = True
@@ -33623,8 +33637,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if p["fome"] < fome_cost or p["sede"] < sede_cost:
             await self.send_to(pid, {"type": "error", "msg": T("erro.recursos_insuficientes_fome_sede", fome=fome_cost, sede=sede_cost)}); return
 
-        p["fome"] = max(0, p["fome"] - fome_cost)
-        p["sede"] = max(0, p["sede"] - sede_cost)
+        _pf, _ps = self._corpo_pesado(p, fome_cost, sede_cost)
+        p["fome"] = max(0, p["fome"] - _pf)
+        p["sede"] = max(0, p["sede"] - _ps)
         p["golpe_sagrado_ativo"] = True
         p["golpe_sagrado_nivel"] = nivel
         p["golpe_sagrado_tipo_extra"] = tipo_extra
@@ -33674,8 +33689,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not self._no_raio(p, alvo, self._defensor_raio(p)):
             await self.send_to(pid, {"type": "error", "msg": T("erro.aliado_fora_do_raio_de_quadrados", raio=self._defensor_raio(p))}); return
 
-        p["fome"] = max(0, p["fome"] - fome_cost)
-        p["sede"] = max(0, p["sede"] - sede_cost)
+        _pf, _ps = self._corpo_pesado(p, fome_cost, sede_cost)
+        p["fome"] = max(0, p["fome"] - _pf)
+        p["sede"] = max(0, p["sede"] - _ps)
         p["protetor_ativo"] = True
         p["protetor_alvo"] = alvo.get("id", alvo_id)
         p["bonus_action_used"] = True
@@ -33727,8 +33743,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if p["fome"] < fome_cost or p["sede"] < sede_cost:
             await self.send_to(pid, {"type": "error", "msg": T("erro.recursos_insuficientes_fome_sede", fome=fome_cost, sede=sede_cost)}); return
 
-        p["fome"] = max(0, p["fome"] - fome_cost)
-        p["sede"] = max(0, p["sede"] - sede_cost)
+        _pf, _ps = self._corpo_pesado(p, fome_cost, sede_cost)
+        p["fome"] = max(0, p["fome"] - _pf)
+        p["sede"] = max(0, p["sede"] - _ps)
         p["regeneracao_ativa"] = True
         await self.gm_say(T("narracao.ativa_regeneracao_divina_1_hp_por_turno", heroi=p['name'], fome_cost=fome_cost, sede_cost=sede_cost))
         await self._licao_evento(p, "usar_habilidade", alvo="regeneracao_divina")
@@ -33763,8 +33780,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if p["fome"] < custo_fome or p["sede"] < custo_sede:
             await self.send_to(pid, {"type": "error", "msg": T("erro.recursos_insuficientes_fome_sede", fome=custo_fome, sede=custo_sede)}); return
 
-        p["fome"] = max(0, p["fome"] - custo_fome)
-        p["sede"] = max(0, p["sede"] - custo_sede)
+        _pf, _ps = self._corpo_pesado(p, custo_fome, custo_sede)
+        p["fome"] = max(0, p["fome"] - _pf)
+        p["sede"] = max(0, p["sede"] - _ps)
         p["guerreiro_luz_ativo"] = True
         p["guerreiro_luz_bonus"] = bonus_validos
         p["guerreiro_luz_custo"] = {"fome": custo_fome, "sede": custo_sede}
@@ -48244,7 +48262,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         d20 = random.randint(1, 20)
         bonus = mod(p.get("dex", 10))
         total = d20 + bonus + self._desarme_bonus(p)
-        p["fome"] -= 1; p["sede"] -= 1
+        _df, _ds = self._corpo_pesado(p, 1, 1)
+        p["fome"] -= _df; p["sede"] -= _ds
         p["action_done"] = True
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20, "label": T("dado.desarmar_de", nome=p['name'])})
         await self.gm_say(T("narracao.tenta_desarmar_d20_des_vs_dif", heroi=p['name'], tipo_get_nome_arm_tipo=nome_criatura(tipo), d20=d20, bonus=bonus, total=total, dif=dif))
@@ -48529,8 +48548,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         total = d20 + bonus_dex + self._esconder_bonus(p)
 
         # Custo Ã© pago independentemente do resultado (gasto o fÃ´lego ao tentar).
-        p["fome"] = max(0, p["fome"] - custo_fome)
-        p["sede"] = max(0, p["sede"] - custo_sede)
+        _pf, _ps = self._corpo_pesado(p, custo_fome, custo_sede)
+        p["fome"] = max(0, p["fome"] - _pf)
+        p["sede"] = max(0, p["sede"] - _ps)
         p["bonus_action_used"] = True
 
         sucesso = total >= dificuldade

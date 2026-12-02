@@ -21,6 +21,10 @@ Na mesa "Testar como Mestre" o Mestre escolhe herói a herói quem joga pela IA 
 - **Cliente:** `_mpSecaoBot`/`_mpWireBot` (🤖 por herói, grupo, Rodar/Parar, Parar a mesa), `GS.testeBotGrupo`, `GS.testeMesaParar`, `GS.linhasRelatorioBot` (puro).
 - **Testes:** `python -X utf8 tools/test_mesa_herois.py`, `node tools/test_mesa_herois_cliente.js`, `python -X utf8 tools/test_heroi_bot.py` e `node tools/test_heroi_bot_cliente.js`. Spec e plano: `docs/superpowers/{specs,plans}/2026-12-02-mesa-herois-jogaveis*`.
 
+### Corpo Pesado dobra TODO custo de ação (2026-12-02)
+
+A maldição só dobrava o custo que passava por `_custo_fome_sede_efetivo` (magias, curas, técnicas); o ataque básico, as habilidades armadas do Guerreiro, o ataque sob Canção, Provocação, Golpe Sagrado, Protetor, Regeneração Divina, Guerreiro da Luz, Canção (ativação), Desarmar, Esconder nas Sombras e a 1ª casa andada no turno descontavam direto de `p["fome"]`/`p["sede"]` e escapavam. `_corpo_pesado(p, fome[, sede])` agora dobra nesses pontos. **Cobrança nova de ação do herói: use `_pagar_fome_sede` ou `_corpo_pesado`.** Manutenções por turno (Canção, Réquiem, servos) seguem sem dobrar. Teste: `python -X utf8 tools/test_maldicao_corpo_pesado.py` [4].
+
 ### Habilidades do herói que o Mestre joga na mesa (2026-12-02)
 
 O menu ⚔️ Habilidades da barra copia os botões de `#skills-list`, que o `renderMyPanel` monta. Para o Mestre ele saía cedo (`canControlMonster`), então o herói de teste jogado por procuração (`test_hero`, `controlador = Mestre`) ficava com a lista vazia. `_heroiDeProcuracaoEmFoco(state)` (mesa do editor, Mestre com herói de teste em foco) faz o `renderMyPanel` seguir e montar a lista, mantendo o painel do Mestre e os painéis do herói escondidos. Teste: `node tools/test_habilidades_heroi_mesa_cliente.js`.
