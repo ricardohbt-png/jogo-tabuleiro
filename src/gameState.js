@@ -3599,6 +3599,42 @@ const GS = (() => {
     };
   }
 
+  // Resumo dos espaços de magia de um monstro conjurador (cartão e ficha do Mestre), como o cartão do
+  // Mago/Clérigo mostra os slots. Espelha _debitar_magia_monstro / _monster_spell_slot_available:
+  //  - reserva (spell_slots_per_combat): um conjunto de espaços do combate, dividido por todas as magias;
+  //    o Chapéu do Arquimago dá um espaço extra que volta 20 rodadas depois de usado;
+  //  - por magia: usos por combate (spell_uses) ou recarga (spell_cooldowns); pergaminho não gasta nada.
+  // null = monstro sem magia e sem reserva. Puro: recebe a rodada de quem chama.
+  function espacosMagiaMonstro(m, rodada) {
+    if (!m) return null;
+    const cfgs = Array.isArray(m.monster_spells) ? m.monster_spells.filter(c => c && c.id) : [];
+    const temReserva = m.spell_slots_per_combat != null;
+    if (!cfgs.length && !temReserva) return null;
+    const agora = Number(rodada) || 0;
+    let pool = null;
+    if (temReserva) {
+      const total = Math.max(0, Math.trunc(Number(m.spell_slots_per_combat)) || 0);
+      const bruto = m.spell_slots_remaining == null ? total : Math.trunc(Number(m.spell_slots_remaining)) || 0;
+      pool = { total, restantes: Math.max(0, Math.min(total, bruto)) };
+    }
+    let chapeu = null;
+    if (Array.isArray(m.equipped_items) && m.equipped_items.includes('chapeu_arquimago')) {
+      const prontoEm = Number(m.kobold_mago_slot_arquimago_pronto_em) || 0;
+      chapeu = { pronto: agora >= prontoEm, voltaEm: Math.max(0, prontoEm - agora) };
+    }
+    const magias = cfgs.map(cfg => {
+      if (cfg.source === 'scroll') return { id: cfg.id, modo: 'pergaminho', usos: null, usosMax: null, recarga: 0 };
+      if (cfg.limit_mode === 'cooldown') {
+        const ate = Number((m.spell_cooldowns || {})[cfg.id]) || 0;
+        return { id: cfg.id, modo: 'recarga', usos: null, usosMax: null, recarga: Math.max(0, ate - agora) };
+      }
+      const usosMax = Math.max(1, Number(cfg.uses_per_combat) || 1);
+      const restante = (m.spell_uses || {})[cfg.id];
+      return { id: cfg.id, modo: 'usos', usos: restante == null ? usosMax : Math.max(0, Number(restante) || 0), usosMax, recarga: 0 };
+    });
+    return { pool, chapeu, magias };
+  }
+
   // Controle de altura do monstro voador na barra do Mestre (espelho de handle_alterar_altura com
   // monster_id). null quando o monstro não voa ou não é o da janela Manual. Puro.
   function opcoesAlturaMonstro(m, mm) {
@@ -5346,6 +5382,7 @@ const GS = (() => {
     masterPodeAtacar,
     acoesDoMonstro,
     opcoesAlturaMonstro,
+    espacosMagiaMonstro,
     filaIniciativaMesa,
     licaoAtual, repetirTutorial, podeRepetirTutorial, avancarPasso,
 

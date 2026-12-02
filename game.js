@@ -28013,6 +28013,37 @@ function _fmtFichaMonstroLista(lista){
   }).join(', ');
 }
 
+// Espaços de magia do monstro conjurador (cartão e ficha do Mestre), no mesmo papel dos slots do cartão do
+// Mago/Clérigo. A regra está em GS.espacosMagiaMonstro; aqui só se desenha.
+function _nomeMagiaMonstro(id){ return (GRIMORIO_CLIENT[id] && GRIMORIO_CLIENT[id].nome) || id; }
+function _textoChapeuArquimagoMonstro(chapeu){
+  return `🎩 ${t(chapeu.pronto ? 'ui.mestre.espacos.chapeu_pronto' : 'ui.mestre.espacos.chapeu_volta', {n: chapeu.voltaEm})}`;
+}
+function _chipsEspacosMagiaMonstro(r){
+  if(r.pool){
+    const chips = [`<span class="turn-mon-slot${r.pool.restantes ? '' : ' is-vazio'}"><b>${r.pool.restantes}/${r.pool.total}</b></span>`];
+    if(r.chapeu) chips.push(`<span class="turn-mon-slot${r.chapeu.pronto ? '' : ' is-vazio'}">${_esc(_textoChapeuArquimagoMonstro(r.chapeu))}</span>`);
+    return chips.join('');
+  }
+  return r.magias.map(mg => {
+    const nome = _esc(_nomeMagiaMonstro(mg.id));
+    if(mg.modo === 'pergaminho') return `<span class="turn-mon-slot">${nome} <b>📜</b></span>`;
+    if(mg.modo === 'recarga') return `<span class="turn-mon-slot${mg.recarga ? ' is-vazio' : ''}">${nome} <b>${mg.recarga ? '⏳ ' + mg.recarga : _esc(t('ui.mestre.espacos.pronta'))}</b></span>`;
+    return `<span class="turn-mon-slot${mg.usos ? '' : ' is-vazio'}">${nome} <b>${mg.usos}/${mg.usosMax}</b></span>`;
+  }).join('');
+}
+function _espacosMagiaMonstroCartao(m, estado){
+  const r = GS.espacosMagiaMonstro(m, estado && estado.round);
+  const chips = r ? _chipsEspacosMagiaMonstro(r) : '';
+  return chips ? `<div class="turn-hero-slots turn-mon-slots"><strong>${_esc(t('ui.magia.slots_titulo'))}</strong>${chips}</div>` : '';
+}
+// Detalhe vivo de uma magia na ficha: usos que restam ou recarga que falta.
+function _detalheVivoMagiaMonstro(mg){
+  if(!mg || mg.modo === 'pergaminho') return '';
+  if(mg.modo === 'recarga') return mg.recarga ? t('ui.mestre.recarga_n_rodadas', {n: mg.recarga}) : t('ui.mestre.espacos.pronta');
+  return t('ui.mestre.espacos.restam_usos', {n: mg.usos, max: mg.usosMax});
+}
+
 function fecharFichaMonstro(){
   document.getElementById('ficha-monstro-overlay')?.remove();
 }
@@ -28027,6 +28058,7 @@ function abrirFichaMonstro(m){
   const ataques = (m.attacks && m.attacks.length) ? m.attacks
     : (m.atk_bonus != null ? [{name:t('ui.ficha.ataque'), atk_bonus:m.atk_bonus, damage:m.damage}] : []);
   const habilidades = m.special_abilities || [];
+  const espacos = GS.espacosMagiaMonstro(m, GS.gameState && GS.gameState.round);
   const magias = (m.monster_spells || []).map(cfg => {
     const magia = GRIMORIO_CLIENT[cfg.id] || {nome:cfg.id};
     const detalhes = [];
@@ -28035,6 +28067,8 @@ function abrirFichaMonstro(m){
       detalhes.push(t('ui.mestre.recarga_rodadas_curta', {n: cfg.cooldown_turns}));
     else if(cfg.uses_per_combat != null)
       detalhes.push(t('ui.mestre.usos_por_combate', {n: cfg.uses_per_combat}));
+    const vivo = _detalheVivoMagiaMonstro(espacos && espacos.magias.find(x => x.id === cfg.id));
+    if(vivo) detalhes.push(vivo);
     return `${magia.icone || '✦'} ${magia.nome || cfg.id}${detalhes.length ? ` — ${detalhes.join(' · ')}` : ''}`;
   });
   const imageName = _monsterImageName(m);
@@ -28056,7 +28090,7 @@ function abrirFichaMonstro(m){
       <section><h3>${t('ui.mestre.ataques')}</h3>${ataques.length ? ataques.map(a => `<div class="fm-linha"><b>${_esc(a.name||t('ui.mestre.ataque'))}</b><span>${a.atk_bonus>=0?'+':''}${a.atk_bonus ?? '—'} · ${_esc(a.damage||'—')} · ${a.range ? t('ui.mestre.alcance_n', {n:a.range}) : a.reach ? t('ui.mestre.corpo_a_corpo') + ' · ' + t('ui.mestre.alcance_n', {n:a.reach}) : t('ui.mestre.corpo_a_corpo')} · ${a.num_attacks||1}×</span></div>`).join('') : `<p>${t('ui.mestre.sem_ataque')}</p>`}</section>
       <section><h3>${t('ui.mestre.habilidades')}</h3>${habilidades.length ? habilidades.map(a => `<div class="fm-linha"><b>${_esc(a.name||a.id)}</b><span>${_esc(a.descricao||a.description||a.desc||a.action_type||'')}</span></div>`).join('') : `<p>${t('ui.mestre.sem_habilidade')}</p>`}</section>
       <section><h3>${t('ui.status.modificadores_temp')}</h3><div class="fm-status-effects">${_modificadoresTemporariosMarkup(efeitosTemporarios)}</div></section>
-      <section><h3>${t('ui.mestre.magias')}</h3><p>${magias.length ? _esc(magias.join(' · ')) : t('ui.mestre.sem_magia')}</p></section>
+      <section><h3>${t('ui.mestre.magias')}</h3>${espacos && espacos.pool ? `<p class="fm-espacos"><b>${t('ui.magia.slots_titulo')}</b> ${_esc(t('ui.mestre.espacos.reserva', {n: espacos.pool.restantes, total: espacos.pool.total}))}${espacos.chapeu ? ' · ' + _esc(_textoChapeuArquimagoMonstro(espacos.chapeu)) : ''}</p>` : ''}<p>${magias.length ? _esc(magias.join(' · ')) : t('ui.mestre.sem_magia')}</p></section>
       <section><h3>${t('ui.mestre.defesas')}</h3><div class="fm-linha"><b>${t('ui.mestre.imunidades')}</b><span>${_esc(_fmtFichaMonstroLista(m.immunities))}</span></div><div class="fm-linha"><b>${t('ui.mestre.resistencias')}</b><span>${_esc(_fmtFichaMonstroLista(m.resistances))}</span></div><div class="fm-linha"><b>${t('ui.mestre.fraquezas')}</b><span>${_esc(_fmtFichaMonstroLista(m.weaknesses))}</span></div></section>
       <section><h3>${t('ui.mestre.caracteristicas')}</h3><p>${t('ui.mestre.caract_linha', {ia:_esc(m.ai_type||m.ai_profile||t('ui.mestre.ia_padrao')), tam:_esc((m.size||[1,1]).join('×')), xp:m.xp ?? '—', ouro:m.gold ?? '—'})}${m.armor_description ? `<br><b data-i18n="ui.ficha.protecao">Proteção:</b> ${_esc(m.armor_description)}` : ''}</p></section>
     </div>
@@ -29311,7 +29345,7 @@ function _renderCartaoMestre(hud, m, mm, estado){
       <div class="turn-mon-stats"><span>🛡️ ${_esc(t('ui.hud.sigla_ca'))} <b>${m.ac ?? '—'}</b></span>
         <span class="turn-mon-modo">${_esc(t('ui.mestre.barra.modo_' + (m.control_mode || 'manual')))}</span>
         ${Number(mm.restante) > 0 ? `<span class="turn-mon-relogio" title="${_esc(t('ui.mestre.barra.relogio'))}">⏱ ${Math.round(mm.restante)}s</span>` : ''}</div>
-    </div></div>${_statusCardHTML(m)}${recursos}`;
+    </div></div>${_statusCardHTML(m)}${recursos}${_espacosMagiaMonstroCartao(m, estado)}`;
   const ret = hud.querySelector('.turn-hero-portrait');
   if(ret){ ret.onclick = () => abrirFichaMonstro(m); ret.onkeydown = e => { if(e.key === 'Enter') abrirFichaMonstro(m); }; }
 }
