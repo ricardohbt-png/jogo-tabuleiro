@@ -149,6 +149,80 @@ async def main():
     check("a vez sai do herói morto", r.test_combat.get("active") and a and a["id"] != h["id"])
     check("o payload não aponta o morto como vez", r._game_state_payload()["current_turn"] != h["id"])
 
+    print("[11] a mesa anda sozinha quando ninguém precisa do Mestre")
+    async def mesa_auto(monstros=(("goblin", (9, 9), "auto"),)):
+        r = T.sala([{"type": t, "pos": list(p)} for t, p, _ in monstros])
+        h1 = await T.heroi(r, "warrior", 3, 3); h1["hp"] = h1["max_hp"] = 900
+        h2 = await T.heroi(r, "mage", 2, 5); h2["hp"] = h2["max_hp"] = 900
+        for m, (_, _, modo) in zip(r.monsters.values(), monstros):
+            m["hp"] = m["max_hp"] = 9000
+            m["control_mode"] = modo
+        r.bot["pausa"] = 0
+        await r.handle_teste_bot_grupo(T.MASTER, True)
+        return r, h1, h2
+    async def ate(cond, limite=8.0):
+        t0 = asyncio.get_running_loop().time()
+        while not cond():
+            if asyncio.get_running_loop().time() - t0 > limite:
+                return False
+            await asyncio.sleep(0.01)
+        return True
+
+    r, h1, h2 = await mesa_auto()
+    encerrou = {"n": 0}
+    orig_enc = r.handle_teste_encerrar_vez
+    async def conta_enc(*a, **k):
+        encerrou["n"] += 1; return await orig_enc(*a, **k)
+    r.handle_teste_encerrar_vez = conta_enc
+    await T.iniciar(r)
+    check("grupo em IA e monstros Auto: a mesa anda várias rodadas sem clique",
+          await ate(lambda: r.test_combat.get("round", 0) >= 4) and encerrou["n"] == 0)
+    check("enquanto anda, o payload diz test_combat.auto", r._game_state_payload()["test_combat"].get("auto") is True)
+    t0 = asyncio.get_running_loop().time()
+    await r.handle_teste_mesa_parar(T.MASTER)
+    check("parar responde logo (não espera o tempo-limite)", asyncio.get_running_loop().time() - t0 < 2.0)
+    rodada = r.test_combat["round"]
+    await asyncio.sleep(0.2)
+    check("parar interrompe e a rodada não anda mais", r.test_combat["round"] == rodada
+          and (r._mesa_tarefa is None or r._mesa_tarefa.done()) and not r.test_combat.get("auto"))
+
+    r, h1, h2 = await mesa_auto((("goblin", (9, 9), "auto"), ("goblin", (10, 9), "auto")))
+    manual = list(r.monsters.values())[1]
+    await T.iniciar(r)
+    check("com todos automáticos a mesa está andando", await ate(lambda: r.test_combat.get("auto")))
+    manual["control_mode"] = "manual"          # o Mestre assume um monstro no meio da corrida
+    check("para ao chegar a um monstro Manual", await ate(lambda: r.master_manual_mid == manual["id"]
+          and (r._mesa_tarefa is None or r._mesa_tarefa.done())))
+    check("e deixa de dizer auto", not r.test_combat.get("auto"))
+
+    r, h1, h2 = await mesa_auto()
+    await T.iniciar(r)
+    await ate(lambda: r.test_combat.get("auto"))
+    await r.handle_teste_mesa_parar(T.MASTER)
+    r.test_combat["auto"] = True          # a trava, sem disputar com a tarefa
+    antes = (r.test_combat["index"], r.test_combat["round"])
+    await r.handle_teste_encerrar_vez(T.MASTER)
+    check("Encerrar vez durante a corrida é ignorado", (r.test_combat["index"], r.test_combat["round"]) == antes)
+    r.test_combat["auto"] = False
+    await r._teste_combate_avancar()      # a mesa volta a andar sozinha
+    await ate(lambda: r.test_combat.get("auto"))
+    await r.handle_teste_encerrar_combate(T.MASTER)
+    check("encerrar a simulação para a tarefa", (r._mesa_tarefa is None or r._mesa_tarefa.done())
+          and not r.test_combat.get("active"))
+
+    r, h1, h2 = await mesa_auto()
+    await T.iniciar(r)
+    await ate(lambda: r.test_combat.get("auto"))
+    primeira = r._mesa_tarefa
+    await r._teste_combate_avancar()
+    check("só uma tarefa por vez", r._mesa_tarefa is primeira)
+    r.bot["teto"] = 2
+    await r.handle_teste_bot_rodar(T.MASTER)
+    check("rodar tudo com a mesa andando: a mesa para antes (uma só condução)", primeira.done())
+    await asyncio.wait_for(r._bot_tarefa, 20)
+    check("e o rodar tudo termina com relatório", r.bot["relatorio"] is not None)
+    check("o rodar tudo não deixa a mesa andando por trás", r._mesa_tarefa is None or r._mesa_tarefa.done())
+
     print(f"\n{'✅ OK' if not FAIL else '❌ FALHOU'} ({PASS} ok, {FAIL} falha)")
     sys.exit(1 if FAIL else 0)
 

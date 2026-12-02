@@ -4111,6 +4111,7 @@ FOTO_SALA_CATEGORIAS = {
     # sala de teste do editor
     "test_combat": "teste", "test_mode": "teste", "_test_action_actor": "teste",
     "bot": "teste", "_fim_vez_mesa": "teste", "_ultimo_esforco_tarefa": "teste",
+    "_mesa_tarefa": "teste", "_mesa_parar": "teste",
 }
 
 FOTO_CATEGORIAS_VALIDAS = frozenset({
@@ -15806,6 +15807,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self.bot = None             # herói-bot da mesa do editor; ver HeroiBot (só na sala de teste)
         self._fim_vez_mesa = False         # mesa: um fim de vez de herói de teste está em curso
         self._ultimo_esforco_tarefa = None # mesa: tarefa que completa a morte após o Último Esforço
+        self._mesa_tarefa = None           # mesa: tarefa que anda a fila sozinha (ver _mesa_continuar)
+        self._mesa_parar = False
         self._intent_ultimo = {}    # pid -> time.monotonic() do último pedido
         self._diferidos_enviados = {}   # ws -> {chave: (idioma, assinatura)}; ver ESTADO_DIFERIVEL
         self.initiative_index = 0
@@ -31269,15 +31272,20 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             test["index"] += 1
         return test["index"] >= len(queue)
 
-    async def _teste_combate_avancar(self):
+    async def _teste_combate_avancar(self, _limite=None):
+        """Anda a fila da mesa. Devolve por que parou: "precisa" (um ator espera o Mestre),
+        "fim" (o combate acabou) ou "esgotou" (só atores automáticos jogaram). Sem `_limite`,
+        "esgotou" agenda a mesa automática (`_mesa_continuar`), que segue um ator por vez com
+        pausa, em vez de parar num ator que já jogou."""
         test = self.test_combat
         if self._teste_combate_verificar_fim():
             await self.push_state()
-            return
+            return "fim"
         self.master_manual_mid = None
+        status = "esgotou"
         # Um ator cujo turno foi consumido no prólogo é pulado; o laço é
         # limitado para uma fila em que todos perdem o turno não girar sem fim.
-        for _ in range(2 * len(test.get("queue") or []) + 2):
+        for _ in range(_limite or (2 * len(test.get("queue") or []) + 2)):
             if self._teste_combate_proximo():
                 # `round_num` é usado por recargas e só é espelhado nesta sala de
                 # teste descartável; partidas normais nunca entram neste ramo.
@@ -31287,7 +31295,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 test["index"] = 0
                 if self._teste_combate_verificar_fim():
                     await self.push_state()
-                    return
+                    return "fim"
                 while test.get("queue") and not self._teste_combate_ator_vivo(self._teste_combate_ator()):
                     test["index"] += 1
                     if test["index"] >= len(test["queue"]):
@@ -31295,11 +31303,68 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         self.master_manual_mid = None
                         break
                 if not test.get("active"):
+                    status = "fim"
                     break
             if self._teste_combate_verificar_fim():
+                status = "fim"
                 break
             if await self._teste_combate_preparar_ator():
+                status = "precisa"
                 break
+        await self.push_state()
+        if status == "esgotou" and _limite is None:
+            self._mesa_agendar()
+        return status
+
+    # ── Mesa automática: a fila anda sozinha enquanto ninguém precisa do Mestre ──
+    def _mesa_agendar(self):
+        """Agenda a continuação automática da fila (uma só por vez; nunca com o rodar tudo,
+        que já conduz a fila)."""
+        if (not getattr(self, "test_mode", False) or not self.test_combat.get("active")
+                or (isinstance(getattr(self, "bot", None), dict) and self.bot.get("rodando"))):
+            return
+        t = self._mesa_tarefa
+        if t is not None and not t.done():
+            return
+        self._mesa_parar = False
+        self._mesa_tarefa = asyncio.ensure_future(self._mesa_continuar())
+
+    async def _mesa_continuar(self):
+        """Um ator automático por vez, com pausa e estado enviado entre eles, até alguém precisar
+        do Mestre, o combate acabar, o Mestre parar ou o rodar tudo assumir."""
+        test = self.test_combat
+        test["auto"] = True
+        try:
+            while (not self._mesa_parar and test is self.test_combat and test.get("active")
+                   and not (isinstance(getattr(self, "bot", None), dict) and self.bot.get("rodando"))):
+                await self.push_state()
+                pausa = self.bot.get("pausa", 0.6) if isinstance(getattr(self, "bot", None), dict) else 0.6
+                await asyncio.sleep(pausa or 0)
+                if self._mesa_parar or test is not self.test_combat:
+                    break
+                if await self._teste_combate_avancar(_limite=1) != "esgotou":
+                    break
+        except Exception as e:
+            print(f"[mesa] automática: {type(e).__name__}: {e}", file=sys.stderr)
+        finally:
+            test["auto"] = False
+            await self._isolar(self.push_state(), "mesa: estado final da automática")
+
+    async def _mesa_parar_tarefa(self):
+        """Para a mesa automática e espera o passo em curso terminar (nada fica pela metade)."""
+        t = self._mesa_tarefa
+        if t is None or t.done() or t is asyncio.current_task():
+            return
+        self._mesa_parar = True
+        try:
+            await asyncio.wait_for(asyncio.shield(t), 10)
+        except Exception:
+            t.cancel()
+
+    async def handle_teste_mesa_parar(self, pid):
+        if not getattr(self, "test_mode", False) or pid != self.master_pid:
+            return
+        await self._mesa_parar_tarefa()
         await self.push_state()
 
     async def _teste_combate_fechar_vez_atual(self):
@@ -31322,6 +31387,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if (pid != self.master_pid or pid not in self.connections
                 or not getattr(self, "test_mode", False) or self.phase != "playing"):
             return
+        await self._mesa_parar_tarefa()
         if getattr(self, "test_combat", {}).get("active"):
             return
         queue = self._teste_combate_fila(1)
@@ -31341,6 +31407,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         if isinstance(getattr(self, "bot", None), dict) and (self.bot.get("jogando") or self.bot.get("rodando")):
             return   # o herói automático está jogando (ou rodando tudo): a vez só fecha quando ele terminar
+        if self.test_combat.get("auto"):
+            return   # a mesa está andando sozinha: o "⏸ Parar" é quem interrompe
         heroi = self._teste_heroi_da_vez()
         if heroi:
             # Mesmo fim de vez do jogo real (servos, Dor Constante...); ele anda a fila da mesa.
@@ -31354,6 +31422,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if (pid != self.master_pid or pid not in self.connections
                 or not getattr(self, "test_mode", False)):
             return
+        await self._mesa_parar_tarefa()
         self.master_manual_mid = None
         self.test_combat = {"active": False, "round": 0, "queue": [],
                             "index": 0, "ended_reason": None}
@@ -65220,6 +65289,8 @@ async def handler(ws):
                     if room: await room.handle_teste_bot_parar(pid)
                 elif t == "teste_bot_grupo":
                     if room: await room.handle_teste_bot_grupo(pid, msg.get("ligado"))
+                elif t == "teste_mesa_parar":
+                    if room: await room.handle_teste_mesa_parar(pid)
                 elif t == "teste_iniciar_combate":
                     if room: await room.handle_teste_iniciar_combate(pid)
                 elif t == "teste_encerrar_vez":

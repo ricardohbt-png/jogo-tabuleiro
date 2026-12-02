@@ -520,6 +520,7 @@ class HeroiBot:
         if not any(p.get("test_hero") and p.get("alive") for p in self.players.values()):
             await self.send_to(pid, {"type": "error", "msg": sys.modules[type(self).__module__].T("erro.rodar_tudo_sem_heroi")})
             return
+        await self._mesa_parar_tarefa()   # uma só condução da fila: a mesa automática para antes
         b["rodando"] = True
         b["parar"] = False
         self._bot_tarefa = asyncio.ensure_future(self._bot_rodar_tudo())
