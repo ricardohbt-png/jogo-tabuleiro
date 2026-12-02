@@ -161,6 +161,10 @@ window.LANG_ERROS = {
     "en": "Three spinning attacks require Berserker Fury III.",
     "pt": "Três ataques giratórios exigem Fúria Berserker III."
   },
+  "erro.bot_sem_heroi_automatico": {
+    "pt": "Marque um herói de teste como automático (🤖) antes de rodar tudo.",
+    "en": "Mark a test hero as automatic (🤖) before running everything."
+  },
   "erro.adicione_heroi_e_monstro_teste": {
     "en": "Add at least one test hero and one monster to start the combat.",
     "pt": "Adicione ao menos um herói de teste e um monstro para iniciar o combate."
