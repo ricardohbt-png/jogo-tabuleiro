@@ -3609,11 +3609,11 @@ const GS = (() => {
     if (m.equipped_weapon && !equip.some(i => i.id === m.equipped_weapon.id)) equip.unshift(m.equipped_weapon);
     const bolsa = Array.isArray(m.equipment_consumables) ? m.equipment_consumables.filter(Boolean) : [];
     const municao = [];
-    const empilhar = (nome, emoji, total, especial, tipo) => {
+    const empilhar = (nome, emoji, total, especial, tipo, nomeChave) => {
       let resta = Math.max(0, Math.trunc(Number(total)) || 0);
       while (resta > 0) {
         const n = Math.min(MUNICAO_PILHA_MAX_MONSTRO, resta);
-        municao.push({ tipo, nome, emoji, count: n, max: MUNICAO_PILHA_MAX_MONSTRO, especial });
+        municao.push({ tipo, nome, nomeChave, emoji, count: n, max: MUNICAO_PILHA_MAX_MONSTRO, especial });
         resta -= n;
       }
     };
@@ -3621,12 +3621,15 @@ const GS = (() => {
       empilhar(m.municao_arqueiro.name || m.municao_arqueiro.id, m.municao_arqueiro.emoji || '🏹', m.flechas,
         m.municao_arqueiro.id !== 'flechas', m.municao_arqueiro.ammo_type || m.municao_arqueiro.id);
     } else if (Number(m.flechas) > 0) {
-      empilhar('flechas', '🏹', m.flechas, false, 'flechas');
+      empilhar('flechas', '🏹', m.flechas, false, 'flechas', 'ui.mestre.inv.mun.flechas');
     }
+    // Gilo guarda a munição em contadores próprios (30 incendiários e 10 alquímicos no começo).
+    empilhar('Virotes Incendiários', '🔥', m.gilo_virotes_incendiarios, true, 'virote_incendiario', 'ui.mestre.inv.mun.incendiarios');
+    empilhar('Virotes Alquímicos', '🧪', m.gilo_virotes_alquimicos, true, 'virote_alquimico', 'ui.mestre.inv.mun.alquimicos');
     const virotes = Math.max(0, Math.trunc(Number(m.virotes)) || 0);
     if (virotes > 0) {
       const esp = Math.min(virotes, Math.max(0, Math.trunc(Number(m.virotes_especiais_count)) || 0));
-      empilhar('virotes', '🏹', virotes - esp, false, 'virotes');
+      empilhar('virotes', '🏹', virotes - esp, false, 'virotes', 'ui.mestre.inv.mun.virotes');
       if (esp > 0) empilhar(String(m.virotes_especiais_tipo || 'virotes'), '✨', esp, true, m.virotes_especiais_tipo || 'virotes');
     }
     const slots = ['weapon', 'off_hand', 'armor', 'head', 'boots'].map(id => ({ id, item: null }));

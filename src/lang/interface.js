@@ -8260,6 +8260,22 @@ window.LANG_INTERFACE = {
     "en": "EQUIPPED ({eq}) · PASSIVES ({pas})",
     "pt": "EQUIPADO ({eq}) · PASSIVAS ({pas})"
   },
+  "ui.mestre.inv.mun.flechas": {
+    "en": "Arrows",
+    "pt": "Flechas"
+  },
+  "ui.mestre.inv.mun.virotes": {
+    "en": "Bolts",
+    "pt": "Virotes"
+  },
+  "ui.mestre.inv.mun.incendiarios": {
+    "en": "Incendiary Bolts",
+    "pt": "Virotes Incendiários"
+  },
+  "ui.mestre.inv.mun.alquimicos": {
+    "en": "Alchemical Bolts",
+    "pt": "Virotes Alquímicos"
+  },
   "ui.mestre.inv.titulo": {
     "en": "Inventory",
     "pt": "Inventário"

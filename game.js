@@ -29251,9 +29251,9 @@ function _inventarioMonstroHTML(m, usaveis){
     const num = e && e.pode && e._n && e._n <= 9 ? `<i class="inv-mon-n">${e._n}</i>` : '';
     return _invMonCelula(t('ui.mestre.inv.bolsa'), it, 'bolsa' + (usaveis ? (e && e.pode ? ' usavel' : ' off') : ''), clic).replace('</div>', num + '</div>');
   }).join('');
-  const mun = inv.municao.map(p => `<div class="inv-mon-cel cheio municao${p.especial ? ' especial' : ''}" title="${_esc(p.nome)}">`
+  const mun = inv.municao.map(p => { const nm = p.nomeChave ? t(p.nomeChave) : p.nome; return `<div class="inv-mon-cel cheio municao${p.especial ? ' especial' : ''}" title="${_esc(nm)}">`
     + `<span class="inv-mon-rot">${t('ui.mestre.inv.municao')}</span><span class="inv-mon-ico">${p.emoji}</span>`
-    + `<span class="inv-mon-nome">${_esc(p.nome)}</span><b class="inv-mon-qtd">${p.count}/${p.max}</b></div>`).join('');
+    + `<span class="inv-mon-nome">${_esc(nm)}</span><b class="inv-mon-qtd">${p.count}/${p.max}</b></div>`; }).join('');
   return `<div class="inv-mon">`
     + `<div class="inv-mon-grupo">${slots}</div>`
     + (bolsa ? `<div class="inv-mon-sub">${t('ui.mestre.inv.bolsa')}</div><div class="inv-mon-grupo">${bolsa}</div>` : '')
