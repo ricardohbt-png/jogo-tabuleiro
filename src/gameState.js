@@ -583,7 +583,7 @@ const GS = (() => {
     arco_composto_curto: { id:'arco_composto_curto', nome:'Arco Composto Curto', emoji:'🏹', icon:'assets/itens/arco_composto_curto.png', tipo:'armaDistancia', loja:'ferreiro', preco:35, dano:'1d8', atributo:'destreza', bonusDano:'destreza', alcance:6, range:6, range_all_directions:true, linhaVisao:true, slotSecundario:'flechas', duasMaos:true, allowed_classes:['bard','rogue','paladin','warrior'], permitidoPara:['victorCoiceBravo','richardCavaleiro','luccas'] },
     machado:         { id:'machado',         nome:'Machado',              tipo:'arma', loja:'ferreiro', preco:35, dano:'1d10', atributo:'forca', escudo:true,  arremesso:false, duasMaos:false, permitidoPara:['victorCoiceBravo','richardCavaleiro'] },
     besta_leve:      { id:'besta_leve',      nome:'Besta Leve',           tipo:'armaDistancia', loja:'ferreiro', preco:40, dano:'1d8', atributo:'destreza', bonusDano:'destreza', alcance:8, linhaVisao:true, slotSecundario:'livre',   duasMaos:true,  permitidoPara:['victorCoiceBravo','richardCavaleiro','luccas','henrique'] },
-    besta_pesada:    { id:'besta_pesada',    nome:'Besta Pesada',         emoji:'🏹', icon:'assets/itens/besta_pesada.png', tipo:'armaDistancia', loja:'ferreiro', preco:100, dano:'1d10', atributo:'destreza', bonusDano:'destreza', alcance:12, range:12, linhaVisao:true, slotSecundario:'livre', duasMaos:true, two_handed:true, allowed_classes:['warrior','paladin','cleric','rogue'], permitidoPara:['todos'] },
+    besta_pesada:    { id:'besta_pesada',    nome:'Besta Pesada',         emoji:'🏹', icon:'assets/itens/besta_pesada.png', tipo:'armaDistancia', loja:'ferreiro', preco:100, dano:'1d10', atributo:'destreza', bonusDano:'destreza', alcance:12, range:12, linhaVisao:true, slotSecundario:'livre', duasMaos:true, two_handed:true, allowed_classes:['warrior','paladin','cleric','rogue'], permitidoPara:['victorCoiceBravo','richardCavaleiro','lewis','luccas'] },
     besta_repetidora_patrulha: { id:'besta_repetidora_patrulha', nome:'Besta Repetidora de Patrulha', emoji:'🏹', icon:'assets/itens/besta_repetidora_media.png', tipo:'armaDistancia', loja:'ferreiro', preco:70, dano:'1d6', atributo:'destreza', bonusDano:'destreza', alcance:6, range:6, linhaVisao:true, slotSecundario:'livre', duasMaos:true, two_handed:true, allowed_classes:['warrior','paladin','bard','rogue'], repeating_crossbow:true, repeating_crossbow_cooldown:10, permitidoPara:['todos'] },
     besta_repetidora_guerra: { id:'besta_repetidora_guerra', nome:'Besta Repetidora de Guerra', emoji:'🏹', icon:'assets/itens/besta_repetidora_poderosa.png', tipo:'armaDistancia', loja:'ferreiro', preco:120, dano:'1d8', atributo:'destreza', bonusDano:'destreza', alcance:8, range:8, linhaVisao:true, slotSecundario:'livre', duasMaos:true, two_handed:true, allowed_classes:['warrior','paladin','bard','rogue'], repeating_crossbow:true, repeating_crossbow_cooldown:10, permitidoPara:['todos'] },
     lanca_longa:     { id:'lanca_longa',     nome:'Lança Longa',          tipo:'arma', loja:'ferreiro', preco:40, dano:'1d8', atributo:'forca', escudo:false, arremesso:false, duasMaos:true,  alcanceEspecial:{ descricao:'2 casas adjacentes + 1 diagonal adjacente' }, permitidoPara:['victorCoiceBravo','richardCavaleiro'] },
@@ -622,8 +622,12 @@ const GS = (() => {
     virotes_explosivos:    { id:'virotes_explosivos',    nome:'Virotes Explosivos (5)',      tipo:'municao', loja:'ferreiro', preco:60, quantidade:5, icon:'assets/itens magicos/municao_explosiva.png', danoExtra:'1d6', danoArea:'1d6', areaRaio:1, saveTipo:'reflexos', saveCD:12, paraArmas:['besta_mao','besta_duelista','besta_leve','besta_pesada','besta_repetidora_patrulha','besta_repetidora_guerra'], permitidoPara:['todos'] },
     flechas_magicas:       { id:'flechas_magicas',       nome:'Flechas Mágicas (10)',         tipo:'municao', loja:'ferreiro', preco:50, quantidade:10, icon:'assets/itens magicos/flechas_magicas.png', atk_bonus:1, danoExtra:1, damage_bonus:1, magical:true, paraArmas:['arco_curto','arco_longo','arco_composto_curto','arco_composto_longo','arco_bruto_combatente'], permitidoPara:['victorCoiceBravo','richardCavaleiro','luccas'] },
     flechas_magicas_mais_2:{ id:'flechas_magicas_mais_2',nome:'Flechas Mágicas +2 (10)',      tipo:'municao', loja:'ferreiro', preco:120,quantidade:10, icon:'assets/itens magicos/flechas_magicas.png', atk_bonus:2, danoExtra:2, damage_bonus:2, magical:true, paraArmas:['arco_curto','arco_longo','arco_composto_curto','arco_composto_longo','arco_bruto_combatente'], permitidoPara:['victorCoiceBravo','richardCavaleiro','luccas'] },
+    flechas_cristal_actus: { id:'flechas_cristal_actus', nome:'Flechas de Cristal Actus (10)', tipo:'municao', loja:'ferreiro', preco:60, quantidade:10, icon:'assets/itens/flechas_cristal_actus.png', crit_min_nat_roll:19, paraArmas:['arco_curto','arco_longo','arco_composto_curto','arco_composto_longo','arco_bruto_combatente'], permitidoPara:['victorCoiceBravo','richardCavaleiro','luccas'] },
+    flechas_cristal_fragmentacao: { id:'flechas_cristal_fragmentacao', nome:'Flechas de Cristal de Fragmentação (10)', tipo:'municao', loja:'ferreiro', preco:100, quantidade:10, icon:'assets/itens/flechas_cristal_fragmentacao.png', crit_damage_multiplier:3, paraArmas:['arco_curto','arco_longo','arco_composto_curto','arco_composto_longo','arco_bruto_combatente'], permitidoPara:['victorCoiceBravo','richardCavaleiro','luccas'] },
     virotes_magicos:       { id:'virotes_magicos',       nome:'Virotes Mágicos (10)',         tipo:'municao', loja:'ferreiro', preco:50, quantidade:10, icon:'assets/itens magicos/virotes_magicos.png', atk_bonus:1, danoExtra:1, damage_bonus:1, magical:true, paraArmas:['besta_mao','besta_duelista','besta_leve','besta_pesada','besta_repetidora_patrulha','besta_repetidora_guerra'], permitidoPara:['todos'] },
     virotes_magicos_mais_2:{ id:'virotes_magicos_mais_2',nome:'Virotes Mágicos +2 (10)',      tipo:'municao', loja:'ferreiro', preco:120,quantidade:10, icon:'assets/itens magicos/virotes_magicos.png', atk_bonus:2, danoExtra:2, damage_bonus:2, magical:true, paraArmas:['besta_mao','besta_duelista','besta_leve','besta_pesada','besta_repetidora_patrulha','besta_repetidora_guerra'], permitidoPara:['todos'] },
+    virotes_cristal_actus: { id:'virotes_cristal_actus', nome:'Virotes de Cristal Actus (10)', tipo:'municao', loja:'ferreiro', preco:60, quantidade:10, icon:'assets/itens/virotes_cristal_actus.png', crit_min_nat_roll:19, paraArmas:['besta_mao','besta_duelista','besta_leve','besta_pesada','besta_repetidora_patrulha','besta_repetidora_guerra'], permitidoPara:['todos'] },
+    virotes_cristal_fragmentacao: { id:'virotes_cristal_fragmentacao', nome:'Virotes de Cristal de Fragmentação (10)', tipo:'municao', loja:'ferreiro', preco:100, quantidade:10, icon:'assets/itens/virotes_cristal_fragmentacao.png', crit_damage_multiplier:3, paraArmas:['besta_mao','besta_duelista','besta_leve','besta_pesada','besta_repetidora_patrulha','besta_repetidora_guerra'], permitidoPara:['todos'] },
 
     // ── TAVERNA — Itens de sobrevivência ──
     carta:             { id:'carta',             nome:'Carta',               tipo:'carta',      loja:'masmorra', preco:0, item_slot:'bag', effect:'letter', value:0, texto:'Esta carta não contém nenhuma mensagem.', descricao:'Ao ler, abre a mensagem escrita sem consumir a carta.', permitidoPara:['todos'] },
@@ -3174,10 +3178,10 @@ const GS = (() => {
   function juntarMunicao(origem, destino) { send({ type: 'juntar_municao', origem, destino }); }
   // Espelho de `_ammo_stack_key` do servidor: mesmo item, tipo, propriedades do
   // disparo e a mesma combinação de venenos. Mudou lá, mude aqui.
-  const _CAMPOS_PILHA_MUNICAO = ['ammo_type', 'atk_bonus', 'damage_bonus', 'magical', 'silver',
+  const _CAMPOS_PILHA_MUNICAO = ['ammo_type', 'atk_bonus', 'damage_bonus', 'magical', 'silver', 'crit_min_nat_roll', 'crit_damage_multiplier',
     'extra_damage', 'extra_damage_types', 'damage_type', 'ammo_bonus', 'special_effect'];
-  const _TIPOS_FLECHA = new Set(['flechas', 'flechas_prata', 'flechas_incendiarias', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2']);
-  const _TIPOS_VIROTE = new Set(['virotes', 'virotes_prata', 'virotes_incendiarios', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2']);
+  const _TIPOS_FLECHA = new Set(['flechas', 'flechas_prata', 'flechas_incendiarias', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2', 'flechas_cristal_actus', 'flechas_cristal_fragmentacao']);
+  const _TIPOS_VIROTE = new Set(['virotes', 'virotes_prata', 'virotes_incendiarios', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2', 'virotes_cristal_actus', 'virotes_cristal_fragmentacao']);
   function _ehMunicao(it) { return !!it && (it.effect === 'ammo' || it.item_slot === 'ammo'); }
   function mesmaPilhaMunicao(a, b) {
     if (!_ehMunicao(a) || !_ehMunicao(b) || a.id !== b.id) return false;
@@ -3187,8 +3191,8 @@ const GS = (() => {
       && JSON.stringify(a[c]) === JSON.stringify(b[c]));
   }
   function maxAmmoStackFor(player, item) {
-    if (['flechas','flechas_prata','flechas_incendiarias','flechas_explosivas','flechas_magicas','flechas_magicas_mais_2',
-         'virotes','virotes_prata','virotes_incendiarios','virotes_explosivos','virotes_magicos','virotes_magicos_mais_2'].includes(item?.ammo_type)) return 20;
+    if (['flechas','flechas_prata','flechas_incendiarias','flechas_explosivas','flechas_magicas','flechas_magicas_mais_2','flechas_cristal_actus','flechas_cristal_fragmentacao',
+         'virotes','virotes_prata','virotes_incendiarios','virotes_explosivos','virotes_magicos','virotes_magicos_mais_2','virotes_cristal_actus','virotes_cristal_fragmentacao'].includes(item?.ammo_type)) return 20;
     return 10;
   }
   function moveQuiverAmmo(direction, gearSlot, slotIndex, bagIndex, token) {
@@ -4391,17 +4395,17 @@ const GS = (() => {
     const maxFrasco = Number(opts.maxPorFrasco) || 10;
     const limiteDistintos = opts.doisVenenos ? 2 : 1;
     const MUNICAO = {
-      arco_curto: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2'],
-      arco_composto_curto: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2'],
-      longbow: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2'],
-      arco_composto_longo: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2'],
-      arco_bruto_combatente: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2'],
-      besta: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2'],
-      besta_pesada: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2'],
-      besta_repetidora_patrulha: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2'],
-      besta_repetidora_guerra: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2'],
-      hand_crossbow: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2'],
-      besta_duelista: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2'],
+      arco_curto: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2', 'flechas_cristal_actus', 'flechas_cristal_fragmentacao'],
+      arco_composto_curto: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2', 'flechas_cristal_actus', 'flechas_cristal_fragmentacao'],
+      longbow: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2', 'flechas_cristal_actus', 'flechas_cristal_fragmentacao'],
+      arco_composto_longo: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2', 'flechas_cristal_actus', 'flechas_cristal_fragmentacao'],
+      arco_bruto_combatente: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2', 'flechas_cristal_actus', 'flechas_cristal_fragmentacao'],
+      besta: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2', 'virotes_cristal_actus', 'virotes_cristal_fragmentacao'],
+      besta_pesada: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2', 'virotes_cristal_actus', 'virotes_cristal_fragmentacao'],
+      besta_repetidora_patrulha: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2', 'virotes_cristal_actus', 'virotes_cristal_fragmentacao'],
+      besta_repetidora_guerra: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2', 'virotes_cristal_actus', 'virotes_cristal_fragmentacao'],
+      hand_crossbow: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2', 'virotes_cristal_actus', 'virotes_cristal_fragmentacao'],
+      besta_duelista: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2', 'virotes_cristal_actus', 'virotes_cristal_fragmentacao'],
     };
     const gear = (me && me.gear) || {};
     // O item inicial da mão principal pode vir reduzido em gear.weapon (sem dado de dano): completa

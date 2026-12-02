@@ -72,6 +72,8 @@ const InventoryModal = (() => {
     { id: 'flechas_explosivas', key: 'ui.inv.auto_arrow.explosive' },
     { id: 'flechas_magicas', key: 'ui.inv.auto_arrow.magic' },
     { id: 'flechas_magicas_mais_2', key: 'ui.inv.auto_arrow.magic_2' },
+    { id: 'flechas_cristal_actus', key: 'ui.inv.auto_arrow.actus' },
+    { id: 'flechas_cristal_fragmentacao', key: 'ui.inv.auto_arrow.fragmentation' },
   ];
   // `t` e `_rotulo` são globais de game.js, carregado ANTES deste arquivo.
   const _slotLabel = key => _rotulo(key, 'ui.inv.slot', key);

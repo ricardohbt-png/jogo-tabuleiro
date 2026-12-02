@@ -1193,6 +1193,22 @@ def chance_acerto_d20(atk_bonus, target_ac, vantagem=False, desvantagem=False):
         q = q * q
     return int(round(q * 100))
 
+
+def _crit_min_nat_roll_ataque(weapon, ammo=None):
+    """Melhor (menor) limite natural de crítico entre arma e munição."""
+    limites = []
+    for origem in (weapon, ammo):
+        if not isinstance(origem, dict):
+            continue
+        try:
+            limite = int(origem.get("crit_min_nat_roll"))
+        except (TypeError, ValueError):
+            continue
+        if 2 <= limite <= 20:
+            limites.append(limite)
+    return min(limites) if limites else None
+
+
 # â”€â”€â”€ SOBREVIVÃŠNCIA â€” fome/sede unificado â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 # O SERVIDOR Ã© a fonte autoritativa, escala 0â€“100 (player["fome"], player["sede"],
 # mÃ¡ximo SOBREVIVENCIA_MAX=100). Cliente e servidor usam a MESMA escala (0â€“100),
@@ -1740,17 +1756,17 @@ WEAPONS = {
 
 # Armas de projÃ©til â†’ tipos de muniÃ§Ã£o aceitos (bÃ¡sica e especial)
 RANGED_AMMO = {
-    "arco_curto":    ["flechas", "flechas_incendiarias", "flechas_prata", "flechas_explosivas", "flechas_magicas", "flechas_magicas_mais_2"],
-    "arco_composto_curto": ["flechas", "flechas_incendiarias", "flechas_prata", "flechas_explosivas", "flechas_magicas", "flechas_magicas_mais_2"],
-    "longbow":       ["flechas", "flechas_incendiarias", "flechas_prata", "flechas_explosivas", "flechas_magicas", "flechas_magicas_mais_2"],
-    "arco_composto_longo": ["flechas", "flechas_incendiarias", "flechas_prata", "flechas_explosivas", "flechas_magicas", "flechas_magicas_mais_2"],
-    "arco_bruto_combatente": ["flechas", "flechas_incendiarias", "flechas_prata", "flechas_explosivas", "flechas_magicas", "flechas_magicas_mais_2"],
-    "besta":         ["virotes", "virotes_incendiarios", "virotes_prata", "virotes_explosivos", "virotes_magicos", "virotes_magicos_mais_2"],
-    "besta_pesada":  ["virotes", "virotes_incendiarios", "virotes_prata", "virotes_explosivos", "virotes_magicos", "virotes_magicos_mais_2"],
-    "besta_repetidora_patrulha": ["virotes", "virotes_incendiarios", "virotes_prata", "virotes_explosivos", "virotes_magicos", "virotes_magicos_mais_2"],
-    "besta_repetidora_guerra": ["virotes", "virotes_incendiarios", "virotes_prata", "virotes_explosivos", "virotes_magicos", "virotes_magicos_mais_2"],
-    "hand_crossbow": ["virotes", "virotes_incendiarios", "virotes_prata", "virotes_explosivos", "virotes_magicos", "virotes_magicos_mais_2"],
-    "besta_duelista": ["virotes", "virotes_incendiarios", "virotes_prata", "virotes_explosivos", "virotes_magicos", "virotes_magicos_mais_2"],
+    "arco_curto":    ["flechas", "flechas_incendiarias", "flechas_prata", "flechas_explosivas", "flechas_magicas", "flechas_magicas_mais_2", "flechas_cristal_actus", "flechas_cristal_fragmentacao"],
+    "arco_composto_curto": ["flechas", "flechas_incendiarias", "flechas_prata", "flechas_explosivas", "flechas_magicas", "flechas_magicas_mais_2", "flechas_cristal_actus", "flechas_cristal_fragmentacao"],
+    "longbow":       ["flechas", "flechas_incendiarias", "flechas_prata", "flechas_explosivas", "flechas_magicas", "flechas_magicas_mais_2", "flechas_cristal_actus", "flechas_cristal_fragmentacao"],
+    "arco_composto_longo": ["flechas", "flechas_incendiarias", "flechas_prata", "flechas_explosivas", "flechas_magicas", "flechas_magicas_mais_2", "flechas_cristal_actus", "flechas_cristal_fragmentacao"],
+    "arco_bruto_combatente": ["flechas", "flechas_incendiarias", "flechas_prata", "flechas_explosivas", "flechas_magicas", "flechas_magicas_mais_2", "flechas_cristal_actus", "flechas_cristal_fragmentacao"],
+    "besta":         ["virotes", "virotes_incendiarios", "virotes_prata", "virotes_explosivos", "virotes_magicos", "virotes_magicos_mais_2", "virotes_cristal_actus", "virotes_cristal_fragmentacao"],
+    "besta_pesada":  ["virotes", "virotes_incendiarios", "virotes_prata", "virotes_explosivos", "virotes_magicos", "virotes_magicos_mais_2", "virotes_cristal_actus", "virotes_cristal_fragmentacao"],
+    "besta_repetidora_patrulha": ["virotes", "virotes_incendiarios", "virotes_prata", "virotes_explosivos", "virotes_magicos", "virotes_magicos_mais_2", "virotes_cristal_actus", "virotes_cristal_fragmentacao"],
+    "besta_repetidora_guerra": ["virotes", "virotes_incendiarios", "virotes_prata", "virotes_explosivos", "virotes_magicos", "virotes_magicos_mais_2", "virotes_cristal_actus", "virotes_cristal_fragmentacao"],
+    "hand_crossbow": ["virotes", "virotes_incendiarios", "virotes_prata", "virotes_explosivos", "virotes_magicos", "virotes_magicos_mais_2", "virotes_cristal_actus", "virotes_cristal_fragmentacao"],
+    "besta_duelista": ["virotes", "virotes_incendiarios", "virotes_prata", "virotes_explosivos", "virotes_magicos", "virotes_magicos_mais_2", "virotes_cristal_actus", "virotes_cristal_fragmentacao"],
 }
 HAND_CROSSBOW_IDS = frozenset(("hand_crossbow", "besta_duelista"))
 # Regras por tipo de arma valem também para as variantes de material (Aço Damasco,
@@ -1758,7 +1774,7 @@ HAND_CROSSBOW_IDS = frozenset(("hand_crossbow", "besta_duelista"))
 # literal deixava a variante sem a regra da base (diagonal, munição da bolsa, veneno...).
 _BESTAS_BASE_IDS = frozenset(("besta", "besta_pesada", "besta_repetidora_patrulha", "besta_repetidora_guerra", "hand_crossbow", "besta_duelista"))
 _ARCOS_DIAGONAL_REDUZIDA_IDS = frozenset(("arco_curto", "longbow", "arco_composto_curto", "arco_composto_longo", "arco_bruto_combatente"))
-_MATERIAL_SUFIXOS_ARMA = ("_aco_damasco", "_obsidiana_ferro", "_liga_titanio", "_freixo_negro", "_cedro_rubro", "_cerne_tita", "_prata")
+_MATERIAL_SUFIXOS_ARMA = ("_aco_damasco", "_obsidiana_ferro", "_liga_titanio", "_freixo_negro", "_cedro_rubro", "_cerne_tita", "_prata", "_cristal_actus", "_basalto_oxis")
 _ARMA_BASE_ESPECIAL = {"machadinha_ana_prata": "machadinha_arremesso_ana"}
 
 
@@ -8437,6 +8453,7 @@ _MATERIAL_WEAPON_VARIANTS = [
     ("bastsword", "bastsword_aco_damasco", "Espada Bastarda de Aço Damasco", "assets/itens/espada_bastarda_aco_damasco.png", "metal"),
     ("espada2m", "espada2m_aco_damasco", "Espada de 2 Mãos de Aço Damasco", "assets/itens/espada_2m_aco_damasco.png", "metal"),
     ("machado_basico", "machado_basico_aco_damasco", "Machado de Aço Damasco", "assets/itens/machado_ferro_aco_damasco.png", "metal"),
+    ("machadinha_arremesso_ana", "machadinha_arremesso_ana_aco_damasco", "Machadinha de Arremesso Anã de Aço Damasco", "assets/itens/machadinha_arremesso_ana_aco_damasco.png", "metal"),
     ("machado_duplo", "machado_duplo_aco_damasco", "Machado Duplo de Aço Damasco", "assets/itens/machado_duplo_aco_damasco.png", "metal"),
     ("machado_orc", "machado_orc_aco_damasco", "Machado de Guerra Órquico de Aço Damasco", "assets/itens/machado_orc_aco_damasco.png", "metal"),
     ("maca", "maca_aco_damasco", "Maça de Aço Damasco", "assets/itens/maca_aco_damasco.png", "metal"),
@@ -8518,6 +8535,7 @@ _MATERIAL_WEAPON_DAMAGE_VARIANTS = [
     ("bastsword", "bastsword_obsidiana_ferro", "Espada Bastarda de Obsidiana de Ferro", "assets/itens/espada_bastarda_obsidiana_ferro.png", "metal"),
     ("espada2m", "espada2m_obsidiana_ferro", "Espada de 2 Mãos de Obsidiana de Ferro", "assets/itens/espada_2m_obsidiana_ferro.png", "metal"),
     ("machado_basico", "machado_basico_obsidiana_ferro", "Machado de Obsidiana de Ferro", "assets/itens/machado_obsidiana_ferro.png", "metal"),
+    ("machadinha_arremesso_ana", "machadinha_arremesso_ana_obsidiana_ferro", "Machadinha de Arremesso Anã de Obsidiana de Ferro", "assets/itens/machadinha_arremesso_ana_obsidiana_ferro.png", "metal"),
     ("machado_duplo", "machado_duplo_obsidiana_ferro", "Machado Duplo de Obsidiana de Ferro", "assets/itens/machado_duplo_obsidiana_ferro.png", "metal"),
     ("machado_orc", "machado_orc_obsidiana_ferro", "Machado de Guerra Órquico de Obsidiana de Ferro", "assets/itens/machado_orc_obsidiana_ferro.png", "metal"),
     ("maca", "maca_obsidiana_ferro", "Maça de Obsidiana de Ferro", "assets/itens/maca_obsidiana_ferro.png", "metal"),
@@ -8595,6 +8613,7 @@ _MATERIAL_WEAPON_CORROSION_VARIANTS = [
     ("bastsword", "bastsword_liga_titanio", "Espada Bastarda de Liga de Titânio", "assets/itens/espada_bastarda_liga_titanio.png", "metal"),
     ("espada2m", "espada2m_liga_titanio", "Espada de 2 Mãos de Liga de Titânio", "assets/itens/espada_2m_liga_titanio.png", "metal"),
     ("machado_basico", "machado_basico_liga_titanio", "Machado de Liga de Titânio", "assets/itens/machado_liga_titanio.png", "metal"),
+    ("machadinha_arremesso_ana", "machadinha_arremesso_ana_liga_titanio", "Machadinha de Arremesso Anã de Liga de Titânio", "assets/itens/machadinha_arremesso_ana_liga_titanio.png", "metal"),
     ("machado_duplo", "machado_duplo_liga_titanio", "Machado Duplo de Liga de Titânio", "assets/itens/machado_duplo_liga_titanio.png", "metal"),
     ("machado_orc", "machado_orc_liga_titanio", "Machado de Guerra Órquico de Liga de Titânio", "assets/itens/machado_orc_liga_titanio.png", "metal"),
     ("maca", "maca_liga_titanio", "Maça de Liga de Titânio", "assets/itens/maca_liga_titanio.png", "metal"),
@@ -8766,6 +8785,96 @@ for _wid, (_price, _free, _total) in _SERRILHADA_PERFIS.items():
         if _chest.get("id") == _wid:
             _chest.update(deepcopy(_w))
 
+# Materiais de precisão crítica para armas de mão. O Cristal Actus equipa as
+# armas cortantes/perfurantes; o Basalto Óxis equipa as contundentes. Ambos
+# estreitam a margem de ameaça natural em 1 ponto, preservando dano, alcance,
+# poderes, classes e demais propriedades da arma-base.
+_CRITICAL_MATERIAL_WEAPON_VARIANTS = [
+    ("dagger", "dagger_cristal_actus", "assets/itens/dagger_cristal_actus.png", "cristal_actus"),
+    ("chicote", "chicote_cristal_actus", "assets/itens/chicote_cristal_actus.png", "cristal_actus"),
+    ("lanca_curta", "lanca_curta_cristal_actus", "assets/itens/lanca_curta_cristal_actus.png", "cristal_actus"),
+    ("shortsword", "shortsword_cristal_actus", "assets/itens/shortsword_cristal_actus.png", "cristal_actus"),
+    ("sword", "sword_cristal_actus", "assets/itens/sword_cristal_actus.png", "cristal_actus"),
+    ("rapieira_do_dueto", "rapieira_do_dueto_cristal_actus", "assets/itens/rapieira_do_dueto_cristal_actus.png", "cristal_actus"),
+    ("machado_basico", "machado_basico_cristal_actus", "assets/itens/machado_basico_cristal_actus.png", "cristal_actus"),
+    ("machadinha_arremesso_ana", "machadinha_arremesso_ana_cristal_actus", "assets/itens/machadinha_arremesso_ana_cristal_actus.png", "cristal_actus"),
+    ("lanca", "lanca_cristal_actus", "assets/itens/lanca_cristal_actus.png", "cristal_actus"),
+    ("lanca_enorme", "lanca_enorme_cristal_actus", "assets/itens/lanca_enorme_cristal_actus.png", "cristal_actus"),
+    ("longsword", "longsword_cristal_actus", "assets/itens/longsword_cristal_actus.png", "cristal_actus"),
+    ("gancho_corrente", "gancho_corrente_cristal_actus", "assets/itens/gancho_corrente_cristal_actus.png", "cristal_actus"),
+    ("gancho_escorpiao_superior", "gancho_escorpiao_superior_cristal_actus", "assets/itens/gancho_escorpiao_superior_cristal_actus.png", "cristal_actus"),
+    ("machado_duplo", "machado_duplo_cristal_actus", "assets/itens/machado_duplo_cristal_actus.png", "cristal_actus"),
+    ("bastsword", "bastsword_cristal_actus", "assets/itens/bastsword_cristal_actus.png", "cristal_actus"),
+    ("machado_orc", "machado_orc_cristal_actus", "assets/itens/machado_orc_cristal_actus.png", "cristal_actus"),
+    ("alabarda", "alabarda_cristal_actus", "assets/itens/alabarda_cristal_actus.png", "cristal_actus"),
+    ("espada2m", "espada2m_cristal_actus", "assets/itens/espada2m_cristal_actus.png", "cristal_actus"),
+    ("bordao", "bordao_basalto_oxis", "assets/itens/bordao_basalto_oxis.png", "basalto_oxis"),
+    ("cajado_madeira", "cajado_madeira_basalto_oxis", "assets/itens/cajado_madeira_basalto_oxis.png", "basalto_oxis"),
+    ("staff", "staff_basalto_oxis", "assets/itens/staff_basalto_oxis.png", "basalto_oxis"),
+    ("maca", "maca_basalto_oxis", "assets/itens/maca_basalto_oxis.png", "basalto_oxis"),
+    ("warhammer", "warhammer_basalto_oxis", "assets/itens/warhammer_basalto_oxis.png", "basalto_oxis"),
+    ("mangual", "mangual_basalto_oxis", "assets/itens/mangual_basalto_oxis.png", "basalto_oxis"),
+    ("marreta", "marreta_basalto_oxis", "assets/itens/marreta_basalto_oxis.png", "basalto_oxis"),
+]
+
+for _base_id, _variant_id, _variant_icon, _material in _CRITICAL_MATERIAL_WEAPON_VARIANTS:
+    _base_shop = _SHOP_WEAPONS_BY_ID[_base_id]
+    _base_combat = WEAPONS[_base_id]
+    _variant_name = f"{_base_shop['name']} de {'Cristal Actus' if _material == 'cristal_actus' else 'Basalto Óxis'}"
+    _base_crit_min = int(_base_combat.get("crit_min_nat_roll", 20) or 20)
+    _crit_min = max(2, _base_crit_min - 1)
+    _new_crit = f"Crítico natural com {_crit_min}–20."
+    _description = _base_shop.get("descricao") or _descricao_arma_catalogo(_base_shop)
+
+    if _base_combat.get("crit_min_nat_roll") is not None:
+        _old_crit = f"Crítico natural com {_base_crit_min}–20."
+        if _old_crit in _description:
+            _description = _description.replace(_old_crit, _new_crit)
+        else:
+            _description += f" {_new_crit}"
+    elif _base_combat.get("crit_nat20_multiplier"):
+        _multiplier = float(_base_combat["crit_nat20_multiplier"])
+        _old_crit = f"20 natural: dano multiplicado por {_multiplier:g}."
+        _new_crit = f"Crítico natural com {_crit_min}–20: dano multiplicado por {_multiplier:g}."
+        if _old_crit in _description:
+            _description = _description.replace(_old_crit, _new_crit)
+        else:
+            _description += f" {_new_crit}"
+    elif "Crítico apenas no 20 natural." in _description:
+        _description = _description.replace(
+            "Crítico apenas no 20 natural.", f"{_new_crit}")
+    else:
+        _description += f" {_new_crit}"
+
+    _material_text = (
+        "Cristal Actus: bordas de cristal quase transparente integradas ao metal; "
+        "amplia a margem de ameaça de crítico em 1 ponto."
+        if _material == "cristal_actus" else
+        "Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+    )
+    _variant = deepcopy(_base_shop)
+    _variant.update({
+        "id": _variant_id, "name": _variant_name, "icon": _variant_icon,
+        "price": int(_base_shop.get("price", 0) or 0) + 300,
+        "crit_min_nat_roll": _crit_min, "material": _material,
+        "descricao": f"{_description} {_material_text}",
+    })
+    SHOP_WEAPONS.append(_variant)
+
+    _combat_variant = deepcopy(_base_combat)
+    _combat_variant.update({
+        "id": _variant_id, "name": _variant_name, "icon": _variant_icon,
+        "crit_min_nat_roll": _crit_min, "material": _material,
+        "descricao": _variant["descricao"],
+    })
+    WEAPONS[_variant_id] = _combat_variant
+
+    # Conserva a exposição à corrosão da arma-base sem inventar uma regra nova.
+    if _base_id in CORROSAO_ARMA_METAL:
+        CORROSAO_ARMA_METAL.add(_variant_id)
+    if _base_id in CORROSAO_ARMA_MADEIRA:
+        CORROSAO_ARMA_MADEIRA.add(_variant_id)
+
 SHOP_ARMORS = [
     # â”€â”€ ProteÃ§Ãµes / Escudos (slot acessÃ³rio â€” somam com armadura) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     {"id": "escudo_p",     "name": "Escudo Pequeno",     "emoji": "🛡️", "icon": "assets/itens/escudo_p.png", "ac_bonus": 1, "damage_reduction": 1, "price": 20, "kind": "shield", "corrosion_materials": ["organic"],
@@ -8836,10 +8945,20 @@ SHOP_ARMORS = [
     # hÃ­bridos sofrem tanto corrosÃ£o orgÃ¢nica quanto corrosÃ£o de metal.
     {"id": "cloak",        "name": "Manto",              "emoji": "🧣",  "ac_bonus": 1, "price": 15, "kind": "armor",
      "armor_category": "leve", "corrosion_materials": ["organic"]},
+    {"id": "manto_coracao_rubro", "name": "Manto do Coração Rubro", "emoji": "🧣",
+     "icon": "assets/itens/manto_coracao_rubro.png", "ac_bonus": 1, "price": 140,
+     "kind": "armor", "armor_category": "leve", "corrosion_materials": ["organic"],
+     "bonuses": [{"effect": "maxhp", "value": 2}],
+     "descricao": "Manto leve: +1 de Classe de Armadura e +2 de vida máxima enquanto equipado. Pode ser corroído pelo Devorador Orgânico."},
     {"id": "manto_linho_engomado", "name": "Manto de Linho Engomado", "emoji": "🧣",
      "icon": "assets/itens/manto_linho_engomado.png", "ac_bonus": 2, "price": 40,
      "kind": "armor", "armor_category": "leve", "corrosion_materials": ["organic"],
      "descricao": "Manto mundano de linho espesso e engomado, com capuz e bordados reforçados. Concede +2 CA total. Pode ser corroído pelo Devorador Orgânico."},
+    {"id": "manto_segunda_vida", "name": "Manto da Segunda Vida", "emoji": "🧣",
+     "icon": "assets/itens/manto_segunda_vida.png", "ac_bonus": 2, "price": 400,
+     "kind": "armor", "armor_category": "leve", "corrosion_materials": ["organic"],
+     "bonuses": [{"effect": "maxhp", "value": 5}],
+     "descricao": "Manto leve de linho: +2 de Classe de Armadura e +5 de vida máxima enquanto equipado. Pode ser corroído pelo Devorador Orgânico."},
     {"id": "manto_seda_aracne", "name": "Manto de Seda de Aracne", "emoji": "🧣",
      "icon": "assets/itens/manto_seda_aracne.png", "ac_bonus": 1, "price": 250,
      "kind": "armor", "armor_category": "leve", "corrosion_materials": ["organic"],
@@ -8862,6 +8981,24 @@ SHOP_ARMORS = [
     {"id": "leather",      "name": "Armadura de Couro",  "emoji": "🥋",  "ac_bonus": 2, "price": 30, "kind": "armor",
      "armor_category": "leve", "corrosion_materials": ["organic"],
      "allowed_classes": ["cleric", "bard", "rogue", "paladin", "warrior"]},
+    {"id": "couro_do_vigor", "name": "Couro do Vigor", "emoji": "🥋",
+     "icon": "assets/itens/couro_do_vigor.png", "ac_bonus": 2, "price": 155, "kind": "armor",
+     "armor_category": "leve", "corrosion_materials": ["organic"], "magical": True,
+     "allowed_classes": ["cleric", "bard", "rogue", "paladin", "warrior"],
+     "bonuses": [{"effect": "maxhp", "value": 2}],
+     "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +2 de vida máxima enquanto equipada. Pode ser corroída pelo Devorador Orgânico."},
+    {"id": "couro_do_andarilho", "name": "Couro do Andarilho", "emoji": "🥋",
+     "icon": "assets/itens/couro_do_andarilho.png", "ac_bonus": 2, "price": 180, "kind": "armor",
+     "armor_category": "leve", "corrosion_materials": ["organic"], "magical": True,
+     "allowed_classes": ["cleric", "bard", "rogue", "paladin", "warrior"],
+     "bonuses": [{"effect": "fome_max", "value": 5}, {"effect": "sede_max", "value": 5}],
+     "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +5 aos máximos de fome e sede enquanto equipada. Pode ser corroída pelo Devorador Orgânico."},
+    {"id": "couro_da_fera", "name": "Couro da Fera", "emoji": "🥋",
+     "icon": "assets/itens/couro_da_fera.png", "ac_bonus": 2, "price": 220, "kind": "armor",
+     "armor_category": "leve", "corrosion_materials": ["organic"], "magical": True,
+     "allowed_classes": ["cleric", "bard", "rogue", "paladin", "warrior"],
+     "bonuses": [{"effect": "melee_damage_bonus", "value": 1}],
+     "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +1 de dano em ataques corpo a corpo enquanto equipada. Pode ser corroída pelo Devorador Orgânico."},
     {"id": "leather_plate", "name": "Armadura de Couro e Placas", "emoji": "🥋", "ac_bonus": 3, "price": 60, "kind": "armor",
      "armor_category": "leve", "corrosion_materials": ["organic", "metal"],
      "allowed_classes": ["warrior", "rogue", "bard", "paladin"]},
@@ -8895,9 +9032,51 @@ SHOP_ARMORS = [
     {"id": "chainmail",    "name": "Cota de Malha",      "emoji": "🪖",  "ac_bonus": 4, "price": 100, "kind": "armor",
      "armor_category": "media", "corrosion_materials": ["metal"],
      "allowed_classes": ["cleric", "bard", "paladin", "warrior"]},
+    {"id": "cota_coracao_ferro", "name": "Cota do Coração de Ferro", "emoji": "🪖",
+     "icon": "assets/itens/cota_coracao_ferro.png", "ac_bonus": 4, "price": 850,
+     "kind": "armor", "armor_category": "media", "corrosion_materials": ["metal"],
+     "allowed_classes": ["cleric", "bard", "paladin", "warrior"], "magical": True,
+     "bonuses": [{"effect": "maxhp", "value": 4}, {"effect": "save_bonus", "value": 1}],
+     "descricao": "Cota de malha mágica: mantém +4 CA e concede +4 de vida máxima e +1 em todos os testes de resistência enquanto equipada."},
+    {"id": "cota_malha_mais_1", "name": "Cota de Malha +1", "emoji": "🪖",
+     "icon": "assets/itens/cota_malha_mais_1.png", "ac_bonus": 5, "price": 650,
+     "kind": "armor", "armor_category": "media", "corrosion_materials": ["metal"],
+     "corrosao_resistente": 1, "corrosao_niveis_penalidade": 2,
+     "allowed_classes": ["cleric", "bard", "paladin", "warrior"], "magical": True,
+     "bonuses": [{"effect": "save_bonus", "value": 1}],
+     "descricao": "Cota de Malha +1: concede +1 CA sobre a cota comum (+5 CA total), +1 em todos os testes de resistência e tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes reduzem a CA e o próximo nível destrói a peça."},
+    {"id": "cota_passo_ferro", "name": "Cota do Passo de Ferro", "emoji": "🪖",
+     "icon": "assets/itens/cota_passo_ferro.png", "ac_bonus": 4, "price": 550,
+     "kind": "armor", "armor_category": "media", "corrosion_materials": ["metal"],
+     "allowed_classes": ["cleric", "bard", "paladin", "warrior"], "magical": True,
+     "bonuses": [{"effect": "spd", "value": 1}],
+     "descricao": "Cota de malha mágica: concede +4 CA e +1 quadrado de movimento enquanto equipada."},
+    {"id": "cota_ourico", "name": "Cota do Ouriço", "emoji": "🪖",
+     "icon": "assets/itens/cota_ourico.png", "ac_bonus": 4, "price": 850,
+     "kind": "armor", "armor_category": "media", "corrosion_materials": ["metal"],
+     "allowed_classes": ["cleric", "bard", "paladin", "warrior"], "magical": True,
+     "descricao": "Cota de malha mágica coberta de espinhos. Uma vez por rodada, o primeiro atacante que acertar o usuário com um ataque corpo a corpo sofre automaticamente 1d4 de dano perfurante."},
     {"id": "bronze_armor", "name": "Armadura de Bronze", "emoji": "🪖",  "ac_bonus": 5, "price": 200, "kind": "armor",
      "armor_category": "media", "corrosion_materials": ["metal"],
      "allowed_classes": ["paladin", "warrior"]},
+    {"id": "armadura_bronze_brasa", "name": "Armadura de Bronze da Brasa", "emoji": "🪖",
+     "icon": "assets/itens/armadura_bronze_brasa.png", "ac_bonus": 5, "price": 750,
+     "kind": "armor", "armor_category": "media", "corrosion_materials": ["metal"],
+     "allowed_classes": ["paladin", "warrior"], "magical": True,
+     "bonuses": [{"effect": "resist", "type": "fire", "value": 3}],
+     "descricao": "Armadura de bronze mágica: concede +5 CA e reduz em 3 cada instância de dano de fogo recebido enquanto equipada."},
+    {"id": "armadura_bronze_bastiao_dourado", "name": "Armadura de Bronze do Bastião Dourado", "emoji": "🪖",
+     "icon": "assets/itens/armadura_bronze_bastiao_dourado.png", "ac_bonus": 5, "price": 1200,
+     "kind": "armor", "armor_category": "media", "corrosion_materials": ["metal"],
+     "allowed_classes": ["paladin", "warrior"], "magical": True,
+     "bonuses": [{"effect": "resist", "type": "physical", "value": 2}],
+     "descricao": "Armadura de bronze mágica: concede +5 CA e reduz em 2 cada instância de dano físico recebido enquanto equipada."},
+    {"id": "armadura_bronze_olho_aguia", "name": "Armadura de Bronze do Olho de Águia", "emoji": "🪖",
+     "icon": "assets/itens/armadura_bronze_olho_aguia.png", "ac_bonus": 5, "price": 900,
+     "kind": "armor", "armor_category": "media", "corrosion_materials": ["metal"],
+     "allowed_classes": ["paladin", "warrior"], "magical": True,
+     "bonuses": [{"effect": "dex", "value": 1}, {"effect": "percepcao", "value": 1}, {"effect": "vision", "value": 1}],
+     "descricao": "Armadura de bronze mágica: concede +5 CA, +1 em Destreza, +1 em Percepção e +1 de visão enquanto equipada."},
     {"id": "leather_mail", "name": "Armadura de Couro Revestido com Malha", "emoji": "🪖", "ac_bonus": 6, "price": 300, "kind": "armor",
      "armor_category": "media", "corrosion_materials": ["organic", "metal"],
      "allowed_classes": ["cleric", "bard", "paladin", "warrior"]},
@@ -9109,7 +9288,8 @@ SHOP_MERCHANT = [
     {"id": "anel_peregrino_vigilante", "name": "Anel do Peregrino Vigilante", "emoji": "💍", "icon": "assets/itens/anel_peregrino_vigilante.png", "price": 800, "item_slot": "ring", "effect": "vision", "value": 2,
      "bonuses": [{"effect": "save_bonus", "value": 1}, {"effect": "fome_max", "value": 5}, {"effect": "sede_max", "value": 5}], "magical": True,
      "descricao": "+2 de visão, +1 em todos os testes de resistência e +5 aos máximos de fome e sede enquanto estiver equipado."},
-    {"id": "ring_vita",     "name": "Anel da Vitalidade","emoji": "💍",  "price": 100, "item_slot": "ring",  "effect": "maxhp",     "value": 5},
+    {"id": "ring_vita",     "name": "Anel da Vitalidade","emoji": "💍", "icon": "assets/itens/anel_vitalidade_coracao.png", "price": 350, "item_slot": "ring",  "effect": "maxhp",     "value": 5, "descricao": "+5 de vida máxima enquanto equipado."},
+    {"id": "anel_vitalidade_menor", "name": "Anel da Vitalidade Menor", "emoji": "💍", "icon": "assets/itens/anel_vitalidade_menor.png", "price": 125, "item_slot": "ring", "effect": "maxhp", "value": 2, "descricao": "+2 de vida máxima enquanto equipado."},
     {"id": "anel_touro_ferro", "name": "Anel do Touro de Ferro", "emoji": "💍", "icon": "assets/itens/anel_touro_ferro.png", "price": 1000, "item_slot": "ring", "effect": "str_", "value": 4,
      "descricao": "+4 de Força enquanto estiver equipado."},
     {"id": "anel_olho_esfinge", "name": "Anel do Olho da Esfinge", "emoji": "💍", "icon": "assets/itens/anel_olho_esfinge.png", "price": 1000, "item_slot": "ring", "effect": "int_", "value": 4,
@@ -9157,8 +9337,9 @@ SHOP_MERCHANT = [
      "descricao": "Enquanto equipado, evita uma morte: ao chegar a 0 PV, o herói fica com 1 PV e este amuleto é consumido. Duas cópias equipadas concedem duas proteções, uma por vez."},
     {"id": "tiara_expansao_arcana", "name": "Tiara da Expansão Arcana", "emoji": "👑", "icon": "assets/itens/circlet.png", "price": 800, "item_slot": "head", "effect": "spell_area", "value": 1,
      "descricao": "+1 quadrado de raio nas magias de área enquanto equipada. Acumula com o Cajado Arcano."},
-    {"id": "boina_batedor", "name": "Boina do Batedor", "emoji": "🧢", "icon": "assets/itens/chapeu1.png", "price": 60, "item_slot": "head", "effect": "vision", "value": 1,
-     "descricao": "+1 de visão enquanto equipada."},
+    {"id": "boina_batedor", "name": "Boina do Batedor", "emoji": "🧢", "icon": "assets/itens/chapeu1.png", "price": 70, "item_slot": "head", "effect": "vision", "value": 1,
+     "bonuses": [{"effect": "percepcao", "value": 1}],
+     "descricao": "+1 de visão e +1 de Percepção enquanto equipada."},
     {"id": "boina_alerta", "name": "Boina do Alerta", "emoji": "🧢", "icon": "assets/itens/chapeu1.png", "price": 150, "item_slot": "head", "effect": "vision", "value": 1,
      "bonuses": [{"effect": "save_bonus", "value": 1}],
      "descricao": "+1 de visão e +1 em todos os testes de resistência enquanto equipada."},
@@ -9197,7 +9378,8 @@ SHOP_MERCHANT = [
      "item_type": "boots", "kind": "boots", "item_slot": "boots", "effect": "spd", "value": 1},
     {"id": "botas_passo_felino", "name": "Botas do Passo Felino", "emoji": "👢", "icon": "assets/itens/boots.png", "price": 500, "item_slot": "boots", "effect": "dex", "value": 2,
      "descricao": "+2 de Destreza enquanto equipada."},
-    {"id": "amulet",        "name": "Amuleto da Sorte",  "emoji": "📿",  "price": 100, "item_slot": "item",  "effect": "maxhp",     "value": 5},
+    {"id": "amulet",        "name": "Amuleto da Sorte",  "emoji": "📿", "icon": "assets/itens/amuleto_sorte_coracao.png", "price": 350, "item_slot": "item",  "effect": "maxhp",     "value": 5, "descricao": "+5 de vida máxima enquanto equipado."},
+    {"id": "amuleto_sorte_menor", "name": "Amuleto da Sorte Menor", "emoji": "📿", "icon": "assets/itens/amuleto_sorte_menor.png", "price": 125, "item_slot": "item", "effect": "maxhp", "value": 2, "descricao": "+2 de vida máxima enquanto equipado."},
     {"id": "talisma_despertar_forca", "name": "Talismã do Despertar: Força", "emoji": "📿", "icon": "assets/itens/medalhao3.png", "price": 250, "item_slot": "item", "effect": "str_", "value": 1,
      "descricao": "+1 de Força enquanto equipado."},
     {"id": "talisma_despertar_destreza", "name": "Talismã do Despertar: Destreza", "emoji": "📿", "icon": "assets/itens/medalhao3.png", "price": 250, "item_slot": "item", "effect": "dex", "value": 1,
@@ -9367,6 +9549,26 @@ SHOP_AMMO = [
      "item_slot": "ammo", "effect": "ammo", "ammo_type": "virotes_magicos_mais_2", "ammo_count": 10,
      "atk_bonus": 2, "damage_bonus": 2, "magical": True,
      "descricao": "Pacote com 10 virotes mágicos. Cada disparo concede +2 no acerto e no dano."},
+    {"id": "flechas_cristal_actus", "name": "Flechas de Cristal Actus (×10)", "emoji": "🏹",
+     "icon": "assets/itens/flechas_cristal_actus.png", "price": 60,
+     "item_slot": "ammo", "effect": "ammo", "ammo_type": "flechas_cristal_actus", "ammo_count": 10,
+     "crit_min_nat_roll": 19,
+     "descricao": "Pacote com 10 flechas. Cada disparo que acerta com resultado natural 19 ou 20 é crítico. Se a arma já tiver margem crítica mais ampla, prevalece a da arma; as faixas não se somam. Uma flecha é consumida a cada disparo, mesmo que erre."},
+    {"id": "virotes_cristal_actus", "name": "Virotes de Cristal Actus (×10)", "emoji": "🏹",
+     "icon": "assets/itens/virotes_cristal_actus.png", "price": 60,
+     "item_slot": "ammo", "effect": "ammo", "ammo_type": "virotes_cristal_actus", "ammo_count": 10,
+     "crit_min_nat_roll": 19,
+     "descricao": "Pacote com 10 virotes. Cada disparo que acerta com resultado natural 19 ou 20 é crítico. Se a arma já tiver margem crítica mais ampla, prevalece a da arma; as faixas não se somam. Um virote é consumido a cada disparo, mesmo que erre."},
+    {"id": "flechas_cristal_fragmentacao", "name": "Flechas de Cristal de Fragmentação (×10)", "emoji": "🏹",
+     "icon": "assets/itens/flechas_cristal_fragmentacao.png", "price": 100,
+     "item_slot": "ammo", "effect": "ammo", "ammo_type": "flechas_cristal_fragmentacao", "ammo_count": 10,
+     "crit_damage_multiplier": 3,
+     "descricao": "Pacote com 10 flechas. Não amplia a margem crítica. Em um acerto crítico, usa multiplicador ×3 no dado da arma + modificador do atributo, substituindo o multiplicador crítico normal da arma, sem acumular. Bônus fixos e danos adicionais são somados normalmente, sem multiplicação. Uma flecha é consumida a cada disparo, mesmo que erre."},
+    {"id": "virotes_cristal_fragmentacao", "name": "Virotes de Cristal de Fragmentação (×10)", "emoji": "🏹",
+     "icon": "assets/itens/virotes_cristal_fragmentacao.png", "price": 100,
+     "item_slot": "ammo", "effect": "ammo", "ammo_type": "virotes_cristal_fragmentacao", "ammo_count": 10,
+     "crit_damage_multiplier": 3,
+     "descricao": "Pacote com 10 virotes. Não amplia a margem crítica. Em um acerto crítico, usa multiplicador ×3 no dado da arma + modificador do atributo, substituindo o multiplicador crítico normal da arma, sem acumular. Bônus fixos e danos adicionais são somados normalmente, sem multiplicação. Um virote é consumido a cada disparo, mesmo que erre."},
     {"id": "virote_incendiario", "name": "Virotes Incendiários (×5)", "emoji": "🔥", "price": 20,
      "item_slot": "ammo", "effect": "ammo", "ammo_type": "virotes_incendiarios", "ammo_count": 5,
      "extra_damage": "1d4", "extra_damage_types": ["fire"]},
@@ -9488,8 +9690,8 @@ _ACIDO_AC_MIN = 5    # piso da CA corroÃ­da por Ã¡cido (nÃ£o vira acerto a
 VENENO_CARGAS  = 3    # nÂº de golpes certeiros que uma untada de veneno envenena
 MAX_AMMO_STACK = 10   # limite das pilhas equipadas e de recipientes que não são a bolsa
 MAX_BAG_AMMO_STACK = 20  # limite por pilha de munição na bolsa
-QUIVER_ARROW_TYPES = {"flechas", "flechas_prata", "flechas_incendiarias", "flechas_explosivas", "flechas_magicas", "flechas_magicas_mais_2"}
-QUIVER_BOLT_TYPES = {"virotes", "virotes_prata", "virotes_incendiarios", "virotes_explosivos", "virotes_magicos", "virotes_magicos_mais_2"}
+QUIVER_ARROW_TYPES = {"flechas", "flechas_prata", "flechas_incendiarias", "flechas_explosivas", "flechas_magicas", "flechas_magicas_mais_2", "flechas_cristal_actus", "flechas_cristal_fragmentacao"}
+QUIVER_BOLT_TYPES = {"virotes", "virotes_prata", "virotes_incendiarios", "virotes_explosivos", "virotes_magicos", "virotes_magicos_mais_2", "virotes_cristal_actus", "virotes_cristal_fragmentacao"}
 
 
 def _quivers_equipped(p):
@@ -9582,7 +9784,7 @@ VENENOS = {
         "save": "fortitude", "dificuldade": 14, "anula": True, "save_aplicacao": True,
     },
 }
-AUTO_EQUIP_ARROW_TYPES = ("flechas", "flechas_incendiarias", "flechas_prata", "flechas_explosivas", "flechas_magicas", "flechas_magicas_mais_2")
+AUTO_EQUIP_ARROW_TYPES = ("flechas", "flechas_incendiarias", "flechas_prata", "flechas_explosivas", "flechas_magicas", "flechas_magicas_mais_2", "flechas_cristal_actus", "flechas_cristal_fragmentacao")
 
 _VENENO_MELHORIAS_CD = {"aprimorado": (2, 1.25), "avancado": (4, 1.5), "mortal": (6, 2)}
 _VENENO_MELHORIAS_POTENCIA = {"fortalecido": (1.5, 1.5), "concentrado": (2, 2)}
@@ -9655,7 +9857,7 @@ def _veneno_id_valido(veneno_id):
 
 
 _AMMO_STACK_FIELDS = (
-    "ammo_type", "atk_bonus", "damage_bonus", "magical", "silver", "extra_damage",
+    "ammo_type", "atk_bonus", "damage_bonus", "magical", "silver", "crit_min_nat_roll", "crit_damage_multiplier", "extra_damage",
     "extra_damage_types", "damage_type", "ammo_bonus", "special_effect",
 )
 
@@ -11948,6 +12150,7 @@ DECOR_MODEL3D = {
     "escadaria_luxuosa": "assets/objetos/escadaria_luxuosa.glb",
     "estatua_divindade": "assets/objetos/estatua_divindade.glb",
     "monte_feno": "assets/objetos/monte_feno.glb",
+    "chao_palha": "assets/objetos/chao_palha.glb",
     "espantalho": "assets/objetos/espantalho.glb",
     "carroca_feno": "assets/objetos/carroca_feno.glb",
     "cocho": "assets/objetos/cocho.glb",
@@ -12182,6 +12385,9 @@ DECOR_TYPES = {
     # por não ser alto, fornece oclusão visual média no sistema de decorações.
     "monte_feno": _decor("Monte de feno", "🌾", [1, 1], gira=True,
                           loot_capaz=False),
+    # Palha seca espalhada pelo piso: atravessável, sem altura, cobertura ou oclusão.
+    "chao_palha": _decor("Chão de Palha", "🌾", [1, 1], gira=False, pisavel=True,
+                          loot_capaz=False, image="chao_palha.png"),
     "espantalho": _decor("Espantalho", "🧑‍🌾", [1, 1], gira=True, alto=True,
                            loot_capaz=False, image="espantalho.png"),
     # Carroça de feno: variante própria; acende sem propagar e deixa fuligem
@@ -18694,6 +18900,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
                 + self._mod_magia(p, "dano") + self._tecnica_bonus_dano(p)
                 + bonus_extra + weapon.get("dmg_bonus", 0)
                 + int(p.get("gear_damage_bonus", 0) or 0)
+                + (0 if self._ataque_giratorio_arma_distancia(weapon) or weapon.get("chain_hook_range") else int(p.get("gear_melee_damage_bonus", 0) or 0))
                 + p.get("skill_bonus_dano", 0) - self._corrosao_arma_pen(p)
                 + self._pen(p, "dano")                      # veneno (era inerte)
                 + self._maldicao_mod(p, "dano_fisico"))     # Lâmina Enferrujada
@@ -18865,6 +19072,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
                     ammo_preview = min(choices, key=lambda item: order.index(item["ammo_type"]))
         ammo_atk_bonus = int((ammo_preview or {}).get("atk_bonus", 0) or 0)
         ammo_damage_bonus = int((ammo_preview or {}).get("damage_bonus", 0) or 0)
+        crit_min_nat = _crit_min_nat_roll_ataque(weapon, ammo_preview)
+        ammo_crit_multiplier = int((ammo_preview or {}).get("crit_damage_multiplier", 0) or 0)
         mods = self._modificadores_ataque_heroi(p, target, target_tile, w_range,
                                                 previa=True, acerto_extra=acerto_extra + ammo_atk_bonus)
         vant, desv = mods["vantagem"], mods["desvantagem"]
@@ -18884,7 +19093,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             base = 2 if (p.get("skill_dobrar_dano") or "golpe_devastador" in armadas) else 1
             die_str = str(base)
             fixo = (mod(p.get("str_", 12)) + mods["surv_mod"] + mods["cancao_dano"] + mods["gl_dano"]
-                    + self._mod_magia(p, "dano") + self._tecnica_bonus_dano(p))
+                    + self._mod_magia(p, "dano") + self._tecnica_bonus_dano(p)
+                    + int(p.get("gear_melee_damage_bonus", 0) or 0))
             golpe = False
         furtivo = ((self._dados_furtivo(p.get("level", 1))
                     + int((weapon or {}).get("sneak_attack_extra_d4", 0) or 0))
@@ -18893,6 +19103,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             "type": "previsao_ataque", "target_id": target["id"],
             "target_pos": list(target_tile),
             "chance": chance,
+            "crit_min_nat_roll": crit_min_nat or 20,
+            "crit_damage_multiplier": ammo_crit_multiplier or None,
             "vantagem": vant, "desvantagem": desv,
             "dano_dado": die_str, "dano_fixo": fixo,
             "golpe_mult": ((2 if tem_espec(p, "guerreiro_golpe_3") else 1.5) if golpe else 1),
@@ -18952,7 +19164,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
 
     def _resolver_dano_ataque_basico(self, p, target, crit, roll, forca_critico=False,
                                        surv_mod=0, cancao_dano=0, gl_dano=0, bonus_extra=0,
-                                       target_pos=None, weapon_override=None, attacker_id=None):
+                                       target_pos=None, weapon_override=None, attacker_id=None,
+                                       crit_multiplier_override=None):
         """Rola e computa o dano físico de um ataque básico (arma ou desarmado)
         que JÁ acertou — reaproveitado pelo hit normal de handle_attack e pelo
         reroll da Sorte. `forca_critico` é quem decide se um natural 20 triplica
@@ -18976,16 +19189,21 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             stat_bonus = self._bonus_atributo_dano_arma(p, weapon)
             dmg = raw_dmg + stat_bonus
             if crit:
-                crit_min_nat = weapon.get("crit_min_nat_roll")
-                within_crit_range = (roll == 20 or (crit_min_nat is not None
-                                     and roll >= int(crit_min_nat)))
-                crit_multiplier = weapon.get("crit_nat20_multiplier", 0) if within_crit_range else 0
-                if crit_multiplier:
-                    # Dano permanece inteiro; multiplicadores fracionarios
-                    # arredondam para baixo para evitar pontos de vida decimais.
-                    dmg = int(dmg * float(crit_multiplier))
+                if crit_multiplier_override is not None:
+                    # A munição pode definir o multiplicador do crítico do disparo,
+                    # sem alterar a margem crítica da arma nem os bônus fixos.
+                    dmg = int(dmg * float(crit_multiplier_override))
                 else:
-                    dmg *= (3 if (forca_critico and roll == 20) else 2)
+                    crit_min_nat = weapon.get("crit_min_nat_roll")
+                    within_crit_range = (roll == 20 or (crit_min_nat is not None
+                                         and roll >= int(crit_min_nat)))
+                    crit_multiplier = weapon.get("crit_nat20_multiplier", 0) if within_crit_range else 0
+                    if crit_multiplier:
+                        # Dano permanece inteiro; multiplicadores fracionarios
+                        # arredondam para baixo para evitar pontos de vida decimais.
+                        dmg = int(dmg * float(crit_multiplier))
+                    else:
+                        dmg *= (3 if (forca_critico and roll == 20) else 2)
             dmg = max(1, dmg + self._bonus_fixo_dano_arma(p, weapon, surv_mod, cancao_dano,
                                                              gl_dano, bonus_extra))
             dmg = self._apply_damage_types(dmg, [DMG_PHYSICAL], target, weapon, p.get("pos"), target_pos, attacker_id)
@@ -19000,7 +19218,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             if crit:
                 dmg *= 3 if (forca_critico and roll == 20) else 2
             dmg = max(1, dmg + surv_mod + cancao_dano + gl_dano + self._mod_magia(p, "dano")
-                      + self._tecnica_bonus_dano(p))
+                      + self._tecnica_bonus_dano(p) + int(p.get("gear_melee_damage_bonus", 0) or 0))
             dmg = self._apply_damage_types(dmg, [DMG_PHYSICAL], target, None, p.get("pos"), target_pos, attacker_id)
             weapon_name = "soco"
             sb = f"+{str_bonus}" if str_bonus >= 0 else str(str_bonus)
@@ -19208,12 +19426,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             pos = hero.get("pos", [-1, -1])
             if len(pos) != 2 or min(pos) < 0:
                 continue
-            for item_id in ("bomba_fumaca", "bomba_flash"):
+            for item_id in ("bomba_fumaca", "bomba_flash", "cola_alquimica", "cola_alquimica_superior"):
                 reach = ARREMESSAVEIS[item_id]["alcance"] + self._bonus_alcance_arremesso(hero)
                 if (max(abs(pos[0] - center[0]), abs(pos[1] - center[1])) > reach
                         or not self._tem_linha_de_visao(pos, center)):
                     continue
-                if (item_id == "bomba_flash"
+                if (item_id != "bomba_fumaca"
                         and not self._alcance_com_altura(hero, center, reach, destino=attacker)):
                     continue
                 item, source = self._smoke_reaction_item(hero, item_id)
@@ -19350,6 +19568,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             return
         if result.get("item_id") == "bomba_flash":
             return await self._play_flash_reaction(hero, result["attacker"])
+        if result.get("item_id") in ("cola_alquimica", "cola_alquimica_superior"):
+            return await self._play_flash_reaction(hero, result["attacker"], result["item_id"])
         defn = ARREMESSAVEIS["bomba_fumaca"]
         target = {"id": None, "name": "", "pos": pos}
         feedback_id = await self._emitir_feedback_ataque(
@@ -19367,11 +19587,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
         # Let the existing puff visibly begin before the enemy's next scene.
         await asyncio.sleep(.18)
 
-    async def _play_flash_reaction(self, hero, attacker):
-        defn = ARREMESSAVEIS["bomba_flash"]
+    async def _play_flash_reaction(self, hero, attacker, item_id="bomba_flash"):
+        defn = ARREMESSAVEIS[item_id]
         feedback_id = await self._emitir_feedback_ataque(
             "start", hero, attacker, defn["name"], "normal",
-            projectile={"kind": "item", "item_id": "bomba_flash",
+            projectile={"kind": "item", "item_id": item_id,
                         "item_emoji": defn["emoji"]})
         distance = max(abs(hero["pos"][0] - attacker["pos"][0]),
                        abs(hero["pos"][1] - attacker["pos"][1]))
@@ -19396,8 +19616,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             "result", hero, attacker, defn["name"], "normal", attack_id=feedback_id,
             roll=roll, total=roll + attack_bonus, hit=hit, crit=roll == 20,
             natural=roll, natural_critical=roll == 20, natural_fumble=roll == 1)
-        await self.gm_say(T("narracao.bomba_flash_acerta" if hit else "narracao.bomba_flash_erra",
-                            heroi=hero["name"], monstro=nome_criatura(attacker)))
+        if item_id == "bomba_flash":
+            await self.gm_say(T("narracao.bomba_flash_acerta" if hit else "narracao.bomba_flash_erra",
+                                heroi=hero["name"], monstro=nome_criatura(attacker)))
+        else:
+            if hit and attacker.get("hp", 0) > 0:
+                await self._aplicar_controle_arremesso(attacker, defn["controle"], attacker_id=hero["id"])
+            await self.push_state()
+            await asyncio.sleep(.18)
+            return {"disadvantage": False, "attack_penalty": 0}
         await asyncio.sleep(.18)
         return {"disadvantage": hit, "attack_penalty": 2 if hit else 0}
 
@@ -19547,7 +19774,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
     async def _run_smoke_capable_command(self, coroutine, label, allow_veredito=False):
         # Commands without possible reactions retain their synchronous behavior.
         smoke_possible = any(self._ativo(p) and any(self._smoke_reaction_item(p, iid)[0]
-                              for iid in ("bomba_fumaca", "bomba_flash"))
+                              for iid in ("bomba_fumaca", "bomba_flash", "cola_alquimica", "cola_alquimica_superior"))
                              for p in self.players.values())
         veredito_possible = bool(allow_veredito and any(
             self._ativo(p) and p.get("class_id") == "paladin"
@@ -19871,6 +20098,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
                 return
             hit, roll, total, crit, _desc = self._rolar_ataque(
                 perdido["eff_atk"], perdido["eff_target_ac"], perdido["vantagem"], perdido["desvantagem"])
+            crit_min_nat = int(perdido.get("crit_min_nat_roll", 0) or 0)
+            if hit and 2 <= crit_min_nat <= 20 and roll >= crit_min_nat:
+                crit = True
             await self.broadcast({"type": "dice_roll", "die": "d20", "value": roll,
                                    "label": T("dado.sorte_nova_rolagem"), "hit": hit, "crit": crit})
             if hit:
@@ -19887,7 +20117,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
                     p, alvo, crit, roll, surv_mod=perdido.get("surv_mod", 0),
                     cancao_dano=perdido.get("cancao_dano", 0), gl_dano=perdido.get("gl_dano", 0),
                     bonus_extra=int(perdido.get("ammo_damage_bonus", 0) or 0),
-                    weapon_override=damage_weapon)
+                    weapon_override=damage_weapon,
+                    crit_multiplier_override=(int(perdido.get("ammo_crit_damage_multiplier", 0) or 0) or None))
                 alvo["hp"] -= dmg
                 await self._aplicar_dano_critico_elemental_arma(
                     p, alvo, p.get("weapon"), crit, impact_pos=alvo.get("pos"))
@@ -24400,7 +24631,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
     def _get_percepcao_heroi(self, p):
         """Percepção individual da ficha: 10 + metade do raio de visão."""
         penalidade = int((p.get("penalidades") or {}).get("percepcao", 0) or 0)
-        bonus_equipamento = 0
+        # `gear_perception_bonus`: bônus direto aplicado ao equipar (efeitos "percepcao"/"perception").
+        bonus_equipamento = int(p.get("gear_perception_bonus", 0) or 0)
+        # `perception_bonus` (Óculos do Terceiro Olho etc.): lido do equipamento atual.
         for item in (p.get("gear") or {}).values():
             if not isinstance(item, dict):
                 continue
@@ -27177,6 +27410,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
         quiver_source, projectile = candidates[0]
         ammo_atk_bonus = int(projectile.get("atk_bonus", 0) or 0)
         ammo_bonus = int(projectile.get("damage_bonus", 0) or 0)
+        ammo_crit_multiplier = int(projectile.get("crit_damage_multiplier", 0) or 0)
         ammo_silver = bool(projectile.get("silver"))
         ammo_magical = bool(projectile.get("magical"))
         ammo_extra = projectile.get("extra_damage")
@@ -27217,6 +27451,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             offhand_atk, eff_target_ac, vantagem, desvantagem, atacante=p)
         if p.pop("_moeda_sorte_rolada", False):
             await self.gm_say(T("narracao.moeda_sorte_rolou_ataque", heroi=p["name"]))
+        crit_min_nat = _crit_min_nat_roll_ataque(off, projectile)
+        if hit and crit_min_nat is not None and roll >= crit_min_nat:
+            crit = True
         if not hit and target.get("type") == "ciclope" and roll >= 19:
             crit = True
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": roll,
@@ -27252,7 +27489,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             surv_mod=mods["surv_mod"], cancao_dano=mods["cancao_dano"],
             gl_dano=mods["gl_dano"],
             bonus_extra=ammo_bonus + int(off.get("damage_bonus", 0) or 0), target_pos=tile,
-            weapon_override=damage_weapon, attacker_id=pid)
+            weapon_override=damage_weapon, attacker_id=pid,
+            crit_multiplier_override=ammo_crit_multiplier or None)
         if die:
             await self.broadcast({"type": "dice_roll", "die": _tipo_dado(die),
                                   "value": raw, "label": T("dado.dano_2a_mao"),
@@ -27343,6 +27581,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
         source, projectile = ammo_source
         ammo_atk_bonus = int(projectile.get("atk_bonus", 0) or 0)
         ammo_bonus = int(projectile.get("damage_bonus", 0) or 0)
+        ammo_crit_multiplier = int(projectile.get("crit_damage_multiplier", 0) or 0)
         ammo_silver = bool(projectile.get("silver"))
         ammo_magical = bool(projectile.get("magical"))
         ammo_extra = projectile.get("extra_damage")
@@ -27397,6 +27636,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             attack_bonus, eff_target_ac, vantagem, desvantagem, atacante=p)
         if p.pop("_moeda_sorte_rolada", False):
             await self.gm_say(T("narracao.moeda_sorte_rolou_ataque", heroi=p["name"]))
+        crit_min_nat = _crit_min_nat_roll_ataque(weapon, projectile)
+        if hit and crit_min_nat is not None and roll >= crit_min_nat:
+            crit = True
         if not hit and target.get("type") == "ciclope" and roll >= 19:
             crit = True
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": roll,
@@ -27431,7 +27673,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             surv_mod=mods["surv_mod"], cancao_dano=mods["cancao_dano"],
             gl_dano=mods["gl_dano"],
             bonus_extra=ammo_bonus + int(weapon.get("damage_bonus", 0) or 0),
-            target_pos=tile, weapon_override=damage_weapon, attacker_id=pid)
+            target_pos=tile, weapon_override=damage_weapon, attacker_id=pid,
+            crit_multiplier_override=ammo_crit_multiplier or None)
         if die:
             await self.broadcast({"type": "dice_roll", "die": _tipo_dado(die),
                                   "value": raw, "label": T("dado.dano"),
@@ -28126,7 +28369,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
                 crit = True
             # Espadas têm faixa ampliada: 19 ou 20 natural também é crítico.
             # A comparação usa o resultado natural do d20, sem contar bônus.
-            crit_min_nat = (weapon_here or {}).get("crit_min_nat_roll")
+            crit_min_nat = _crit_min_nat_roll_ataque(
+                weapon_here, _ammo_source[1] if _ammo_source else None)
             if hit and crit_min_nat is not None and roll >= int(crit_min_nat):
                 crit = True
             if hit and target.get("type") == "ciclope" and roll >= 19:
@@ -28155,12 +28399,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
                     "ammo_damage_bonus": int((_ammo_source[1] if _ammo_source else {}).get("damage_bonus", 0) or 0),
                     "ammo_magical": bool((_ammo_source[1] if _ammo_source else {}).get("magical")),
                     "ammo_silver": bool((_ammo_source[1] if _ammo_source else {}).get("silver")),
+                    "crit_min_nat_roll": int(crit_min_nat or 0),
+                    "ammo_crit_damage_multiplier": int((_ammo_source[1] if _ammo_source else {}).get("crit_damage_multiplier", 0) or 0),
                 }
 
             # â”€â”€ Consumo de muniÃ§Ã£o (projÃ©til gasto ao atirar, hit ou miss) â”€â”€
             _ammo_extra_dmg   = None   # dano extra do projÃ©til especial (incendiÃ¡rio)
             _ammo_extra_types = []
             _ammo_damage_bonus = 0      # bÃ´nus fixo do projÃ©til (ex.: prata)
+            _ammo_crit_damage_multiplier = 0
             _ammo_magical = False
             _ammo_silver = False
             _ammo_explosive = False
@@ -28170,6 +28417,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
                 _ammo_extra_dmg   = _ammo_item.get("extra_damage")
                 _ammo_extra_types = _ammo_item.get("extra_damage_types", [])
                 _ammo_damage_bonus = int(_ammo_item.get("damage_bonus", 0) or 0)
+                _ammo_crit_damage_multiplier = int(_ammo_item.get("crit_damage_multiplier", 0) or 0)
                 _ammo_magical = bool(_ammo_item.get("magical"))
                 _ammo_silver = bool(_ammo_item.get("silver"))
                 _ammo_explosive = _ammo_item.get("special_effect") == "explosive_ammo"
@@ -28299,7 +28547,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
                     + int((p.get("weapon") or {}).get("damage_bonus", 0) or 0),
                     target_pos=target_tile,
                     weapon_override=damage_weapon,
-                    attacker_id=pid)
+                    attacker_id=pid,
+                    crit_multiplier_override=_ammo_crit_damage_multiplier or None)
                 if die_str:
                     die_type = _tipo_dado(die_str)
                     await self.broadcast({"type": "dice_roll", "die": die_type,
@@ -28539,7 +28788,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
                     oraw = roll_dice(off["die"])
                     oraw = self._golpe_raw(p, oraw)   # Golpe tambÃ©m vale na mÃ£o secundÃ¡ria
                     odmg = max(1, (oraw + off_stat_mod - off_wear) * (2 if ocrit else 1)
-                               + surv_mod + int(off.get("damage_bonus", 0) or 0))
+                               + surv_mod + int(off.get("damage_bonus", 0) or 0)
+                               + int(p.get("gear_melee_damage_bonus", 0) or 0))
                     if _weapon_nat1_wear(off) or off.get("magical") or off.get("silver"):
                         odmg = self._apply_damage_types(odmg, [DMG_PHYSICAL], tgt, off, attacker_pos=p["pos"])
                     odie_type = _tipo_dado(off["die"])
@@ -34578,6 +34828,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
             p["atk_bonus"] += v; p["base_atk_bonus"] += v
         elif e == "damage_bonus":
             p["gear_damage_bonus"] = p.get("gear_damage_bonus", 0) + v
+        elif e == "melee_damage_bonus":
+            p["gear_melee_damage_bonus"] = int(p.get("gear_melee_damage_bonus", 0) or 0) + v
         elif e in ("def_", "ac_bonus"):
             p["ac"] += v
             p["ac_base"] = p.get("ac_base", 10) + v
@@ -34596,6 +34848,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
         elif e == "vision":
             # Quadrados extras de visão (raio de revelação da névoa).
             p["vision_bonus"] = p.get("vision_bonus", 0) + v
+        elif e in ("percepcao", "perception"):
+            # Bônus direto, separado da Percepção derivada do raio de visão.
+            p["gear_perception_bonus"] = int(p.get("gear_perception_bonus", 0) or 0) + v
         elif e == "save_bonus":
             # Bônus passivo em todos os testes de resistência enquanto equipado.
             p["gear_save_bonus"] = p.get("gear_save_bonus", 0) + v
@@ -44235,10 +44490,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
                                 d["burn_stage"] = 2
                                 d["image"] = "carroca_feno_chamas_total.png"
                                 d["model3d"] = "assets/objetos/carroca_feno_chamas_total.glb"
+                if z.get("chao_palha") and not z.get("propagacao_feita") and self.round_num >= int(z.get("propaga_em", 0) or 0):
+                    z["propagacao_feita"] = True
+                    await self._rx_chao_palha_propagar(z)
                 if self.round_num >= int(z.get("expira_em", 0) or 0):
                     z["ativa"] = False
                     if z.get("carroca_feno"):
                         await self._rx_carroca_feno_acabou(z)
+                    elif z.get("chao_palha"):
+                        await self._rx_chao_palha_acabou(z)
                     elif z.get("feno"):
                         await self._rx_feno_acabou(z)
                     else:
@@ -54494,6 +54754,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
                     critical=crit, impact_pos=target.get("pos"))
                 target["hp"] = max(0, target["hp"] - dmg_alvo)
                 dano_sofrido = dmg_alvo
+                await self._retaliacao_cota_ourico(target, m, atk_def)
                 await self.gm_say(
                     T("narracao.em_d20_vs_ca_de_dano_hp", monstro=nome_criatura(m), atk_name=atk_name, tgt_name=nome_criatura(target), roll=roll, m_atk=m_atk, total=total, effective_ac=effective_ac, crit_str=crit_str, dmg_alvo=dmg_alvo, target_hp=target['hp'], target_max_hp=target['max_hp']))
                 if transfer:
@@ -60771,6 +61032,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
                         dmg_alvo = await self._aplicar_vinculo_maldito_da_dor(
                             target, dmg_alvo, DMG_PHYSICAL, m.get("id"), is_attack=True)
                         target["hp"] = max(0, target["hp"] - dmg_alvo)
+                        await self._retaliacao_cota_ourico(target, m, m)
                         await self.gm_say(
                             T("narracao.ataca_d20_vs_ca_de_dano_hp", monstro=nome_criatura(m), tgt_name=nome_criatura(target), roll=roll, m_atk=m_atk, total=total, effective_ac=effective_ac, crit_str=crit_str, dmg_alvo=dmg_alvo, target_hp=target['hp'], target_max_hp=target['max_hp']))
                         if transfer:
@@ -63091,6 +63353,34 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions):
         hp_after = int(atacante.get("hp", atacante.get("vida_atual", 0)) or 0)
         await self.gm_say(T("narracao.sofre_de_dano", alvo_nome=nome_criatura(atacante),
                             dano=max(0, hp_before - hp_after), elemento="eletricidade"))
+
+    async def _retaliacao_cota_ourico(self, p, atacante, atk_def):
+        """O primeiro acerto corpo a corpo da rodada ativa os espinhos da cota."""
+        if not isinstance(p, dict) or not isinstance(atacante, dict):
+            return False
+        armadura = (p.get("gear") or {}).get("armor") or {}
+        if (armadura.get("id") != "cota_ourico" or atk_def.get("range")
+                or not p.get("alive")
+                or int(atacante.get("hp", atacante.get("vida_atual", 0)) or 0) <= 0):
+            return False
+        rodada = int(self.round_num or 0)
+        if p.get("_cota_ourico_retal_round") == rodada:
+            return False
+        p["_cota_ourico_retal_round"] = rodada
+        bruto = roll_dice("1d4")
+        await self.broadcast({
+            "type": "dice_roll", "die": "d4", "value": bruto,
+            "label": T("dado.cota_ourico"), "damage_type": DMG_PHYSICAL,
+            "retaliacao_tipo": "cota_ourico",
+            "retaliacao_pos": list(atacante.get("pos") or []),
+        })
+        hp_antes = int(atacante.get("hp", atacante.get("vida_atual", 0)) or 0)
+        await self._aplicar_dano_alvo(atacante, bruto, DMG_PHYSICAL, p.get("id"))
+        hp_depois = int(atacante.get("hp", atacante.get("vida_atual", 0)) or 0)
+        await self.gm_say(T("narracao.cota_ourico_retalha",
+                            atacante=nome_criatura(atacante),
+                            dano=max(0, hp_antes - hp_depois)))
+        return True
 
     async def handle_use_thundering_shield(self, pid, data=None):
         """Ativa o Manto de Raios do escudo equipado por 5 rodadas."""
@@ -66896,6 +67186,11 @@ def _weapon_attribute_modifier(p, weapon, *, thrown=False):
     weapon = {**WEAPONS.get((weapon or {}).get("id"), {}), **(weapon or {})}
     if thrown:
         return mod(p.get("str_" if _weapon_uses_brutal_throw(weapon) else "dex", 10))
+    # Armas corpo a corpo também podem declarar um atributo próprio. Ex.: os
+    # chicotes e a Rapieira do Dueto usam Destreza; `finesse` continua sendo a
+    # exceção que escolhe o maior modificador entre Força e Destreza.
+    if str(weapon.get("stat", "")).lower() in ("dex", "dexterity", "destreza"):
+        return mod(p.get("dex", 10))
     if _projetil_de(weapon) or weapon.get("chain_hook_range"):
         return mod(p.get("dex", 10))
     if _weapon_uses_finesse(weapon):

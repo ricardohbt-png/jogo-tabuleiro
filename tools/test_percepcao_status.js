@@ -16,6 +16,9 @@ ok(d.equip === 0 && d.base === 12, 'sem item o bônus é 0');
 d = det({percepcao: 14, vision_radius: 5, penalidades: {percepcao: -2},
   gear: {head: {id: 'y', effect: 'vision', bonuses: [{effect: 'perception_bonus', value: 4}]}}});
 ok(d.equip === 4 && d.pen === -2 && d.base === 12, 'bônus na lista bonuses e penalidade, veio ' + JSON.stringify(d));
+d = det({percepcao: 14, vision_radius: 6, gear: {head: {id: 'boina_batedor', effect: 'vision', value: 1,
+  bonuses: [{effect: 'percepcao', value: 1}]}}});
+ok(d.equip === 1 && d.base === 13, 'boina: +1 Percepção aparece como bônus de equipamento, veio ' + JSON.stringify(d));
 d = det({vision_radius: 6, gear: {}});
 ok(d.valor === 13 && d.equip === 0, 'sem valor do servidor: 10 + metade da visão, veio ' + JSON.stringify(d));
 
