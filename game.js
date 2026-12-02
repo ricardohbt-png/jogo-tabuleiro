@@ -26990,33 +26990,53 @@ function _escAttr(s){
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
-// Herói automático (bot) da mesa do editor: um interruptor por herói de teste e, com um marcado,
-// "Rodar tudo" / "Parar". O estado vem de GS.bot(); o servidor é quem decide tudo.
+// IA dos heróis da mesa do editor: um interruptor 🤖 por herói de teste (vários ao mesmo tempo),
+// "Grupo todo em IA" / "Grupo todo manual", "Rodar tudo" / "Parar" e o "Parar" da mesa quando ela
+// anda sozinha. O estado vem de GS.bot() e de state.test_combat; o servidor decide tudo.
 function _mpSecaoBot(state){
   const bot = GS.bot();
+  const marcados = Array.isArray(bot.herois) ? bot.herois : [];
   const herois = (state.players || []).filter(p => p.test_hero);
   let h = `<div class="mp-sec">${t('ui.bot.secao')}</div>`;
   if(!herois.length)
     return h + `<div style="font-size:.6rem;color:var(--text2);margin:3px 0 8px">${t('ui.bot.sem_heroi')}</div>`;
+  const dis = bot.rodando ? 'disabled' : '';
   h += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">` + herois.map(p =>
-    `<button class="mestre-bot-btn mp-linha ${bot.hero_id === p.id ? 'atk armado' : 'hab'}" data-hero-id="${_escAttr(p.id)}" ${bot.rodando ? 'disabled' : ''} data-i18n-title="ui.bot.automatico_dica">
+    `<button class="mestre-bot-btn mp-linha ${marcados.includes(p.id) ? 'atk armado' : 'hab'}" data-hero-id="${_escAttr(p.id)}" ${dis} data-i18n-title="ui.bot.automatico_dica">
        <span class="txt">🤖 ${_esc(p.name || p.class_id)}</span>
      </button>`).join('') + `</div>`;
+  h += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px">
+      <button class="mestre-bot-grupo mp-linha hab" data-ligado="1" ${dis}><span class="txt">${t('ui.bot.grupo_ia')}</span></button>
+      <button class="mestre-bot-grupo mp-linha hab" data-ligado="0" ${dis}><span class="txt">${t('ui.bot.grupo_manual')}</span></button>
+    </div>`;
   if(bot.rodando)
     h += `<div style="font-size:.62rem;color:var(--orange);margin:5px 0 3px">${t('ui.bot.rodando')}</div>
       <button class="mestre-bot-parar mp-linha atk"><span class="txt">${t('ui.bot.parar')}</span></button>`;
-  else if(bot.hero_id)
-    h += `<button class="mestre-bot-rodar mp-linha hab" style="margin-top:5px"><span class="txt">${t('ui.bot.rodar_tudo')}</span></button>`;
+  else {
+    if(state.test_combat && state.test_combat.auto)
+      h += `<div style="font-size:.62rem;color:var(--orange);margin:5px 0 3px">${t('ui.mesa.andando')}</div>
+        <button class="mestre-mesa-parar mp-linha atk"><span class="txt">${t('ui.mesa.parar')}</span></button>`;
+    if(herois.some(p => p.alive !== false))
+      h += `<button class="mestre-bot-rodar mp-linha hab" style="margin-top:5px"><span class="txt">${t('ui.bot.rodar_tudo')}</span></button>`;
+  }
   return h;
 }
 function _mpWireBot(host){
   host.querySelectorAll('.mestre-bot-btn').forEach(btn => {
-    btn.onclick = () => GS.testeBotLigar(btn.dataset.heroId, GS.bot().hero_id !== btn.dataset.heroId);
+    btn.onclick = () => {
+      const marcados = GS.bot().herois || [];
+      GS.testeBotLigar(btn.dataset.heroId, !marcados.includes(btn.dataset.heroId));
+    };
+  });
+  host.querySelectorAll('.mestre-bot-grupo').forEach(btn => {
+    btn.onclick = () => GS.testeBotGrupo(btn.dataset.ligado === '1');
   });
   const rodar = host.querySelector('.mestre-bot-rodar');
   if(rodar) rodar.onclick = () => GS.testeBotRodar();
   const parar = host.querySelector('.mestre-bot-parar');
   if(parar) parar.onclick = () => GS.testeBotParar();
+  const mesa = host.querySelector('.mestre-mesa-parar');
+  if(mesa) mesa.onclick = () => GS.testeMesaParar();
 }
 // Relatório do "rodar tudo": quadro com o resultado e os números. Fecha pelo botão ou por Esc.
 function _mostrarRelatorioBot(rel){
@@ -29272,7 +29292,8 @@ function renderTurnHeroHud(state){
   if(mMestre){ _renderCartaoMestre(hud, mMestre, state.master_manual, state); _renderBarraMestre(state, mMestre); return; }
   hud.classList.remove('is-master');
   const pid = state.last_stand_pid || state.current_turn;
-  const hero = state.phase === 'playing' && !state.test_mode && !state.animados_turn
+  // Na mesa do editor vale também: o herói de teste manual é "meu" (procuração do Mestre).
+  const hero = state.phase === 'playing' && !state.animados_turn
     && pid != null && GS.ehMeuHeroi(pid)
     && (state.players || []).find(p => p.id === pid && !p.fora_masmorra && p.connected !== false);
   hud.classList.remove('is-other', 'is-monster');

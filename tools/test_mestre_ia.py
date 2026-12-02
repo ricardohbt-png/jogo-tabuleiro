@@ -132,7 +132,14 @@ async def main():
         h = await T.heroi(r, "warrior", 2, 2); h["hp"] = h["max_hp"] = 900
         for i, m in enumerate(r.monsters.values()):
             if i in auto: m["control_mode"] = "auto"
+        r.bot["pausa"] = 0
         return r, h
+
+    async def assenta(r):
+        """Ator automático joga pela mesa automática (fora da mensagem do Mestre): espera ela."""
+        t = r._mesa_tarefa
+        if t is not None and not t.done():
+            await asyncio.wait_for(asyncio.shield(t), 20)
 
     async def ate_monstro(r, i=0):
         mid = list(r.monsters)[i]
@@ -158,19 +165,19 @@ async def main():
     check("monstro que não é o da vez: nada acontece", r.calls["n"] == n0)
 
     print("[12] mesa: monstro em auto joga sozinho e a fila para no próximo herói")
-    r, h = await mesa(["goblin"], auto=(0,)); await T.iniciar(r)
+    r, h = await mesa(["goblin"], auto=(0,)); await T.iniciar(r); await assenta(r)
     for _ in range(6):
         if r._teste_combate_ator()["kind"] == "hero": break
-        await r.handle_teste_encerrar_vez(T.MASTER)
+        await r.handle_teste_encerrar_vez(T.MASTER); await assenta(r)
     check("a vez parou no herói", r._teste_combate_ator()["kind"] == "hero")
     check("a IA jogou o goblin", r.calls["n"] >= 1)
     check("nenhuma janela Manual aberta", r.master_manual_mid is None)
 
     print("[13] mesa: todos em auto + herói: fecha a rodada e para no herói, sem laço infinito")
-    r, h = await mesa(["goblin", "goblin", "goblin"], auto=(0, 1, 2)); await T.iniciar(r)
+    r, h = await mesa(["goblin", "goblin", "goblin"], auto=(0, 1, 2)); await T.iniciar(r); await assenta(r)
     r0 = r.round_num
     for _ in range(3):
-        await asyncio.wait_for(r.handle_teste_encerrar_vez(T.MASTER), 20)
+        await asyncio.wait_for(r.handle_teste_encerrar_vez(T.MASTER), 20); await assenta(r)
     check("a fila está no herói", r._teste_combate_ator()["kind"] == "hero")
     check("as rodadas andaram", r.round_num > r0)
 

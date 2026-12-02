@@ -161,9 +161,13 @@ window.LANG_ERROS = {
     "en": "Three spinning attacks require Berserker Fury III.",
     "pt": "Três ataques giratórios exigem Fúria Berserker III."
   },
-  "erro.bot_sem_heroi_automatico": {
-    "pt": "Marque um herói de teste como automático (🤖) antes de rodar tudo.",
-    "en": "Mark a test hero as automatic (🤖) before running everything."
+  "erro.rodar_tudo_sem_heroi": {
+    "pt": "Adicione um herói de teste antes de rodar tudo.",
+    "en": "Add a test hero before running everything."
+  },
+  "erro.ia_desliga_na_proxima_vez": {
+    "pt": "A IA está jogando a vez deste herói; ele volta ao seu controle na próxima vez.",
+    "en": "The AI is playing this hero's turn; they return to your control on their next turn."
   },
   "erro.adicione_heroi_e_monstro_teste": {
     "en": "Add at least one test hero and one monster to start the combat.",
@@ -2291,6 +2295,7 @@ window.LANG_ERROS = {
   },
   "erro.alvo_fora_do_alcance_de_arremesso": {"en":"{alvo} is out of throwing range ({alcance} squares).","pt":"{alvo} está fora do alcance de arremesso ({alcance} casas)."},
   "erro.nada_a_desfazer": {"en": "There is nothing to undo: something has changed since you moved.", "pt": "Não há o que desfazer: algo mudou desde que você andou."},
+  "erro.esperar_indisponivel_na_mesa": {"en": "Waiting is not available on the editor test table.", "pt": "Esperar não está disponível na mesa de teste do editor."},
   "erro.nao_pode_esperar": {"en": "You can only wait at the start of your turn, once per round, and only if someone still acts after you.", "pt": "Você só pode esperar no começo da sua vez, uma vez por rodada, e só se alguém ainda agir depois de você."},
   "erro.ia_so_antes_de_agir": {"en": "The AI can only play the turn before you act.", "pt": "A IA só pode jogar o turno antes de você agir."}
 };
