@@ -29227,7 +29227,7 @@ function _renderCartaoMestre(hud, m, mm, estado){
   const nome = _esc(m.name || m.type);
   const caminho = _retratoDoAtor(m, m);
   // Sem arte (monstro de teste, criatura do editor sem retrato): a imagem quebrada vira o emoji, como nos outros cartões.
-  const retrato = caminho ? `<img src="${_esc(_assetURL(caminho))}" alt="" data-fallback="${_escAttr(m.emoji || '👹')}" onerror="this.replaceWith(this.dataset.fallback)">` : _esc(m.emoji || '👹');
+  const retrato = caminho ? `<img src="${_escAttr(_assetURL(caminho))}" alt="" data-fallback="${_escAttr(m.emoji || '👹')}" onerror="this.replaceWith(this.dataset.fallback)">` : _esc(m.emoji || '👹');
   const hp = Math.max(0, Number(m.hp) || 0), max = Math.max(1, Number(m.max_hp) || hp || 1);
   const livre = v => `<span class="round-resource-state ${v ? 'is-ready' : 'is-used'}">${_esc(t(v ? 'ui.recursos.disponivel' : 'ui.recursos.usada'))}</span>`;
   const recursos = `<div class="turn-mon-recursos">
