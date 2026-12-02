@@ -18069,6 +18069,52 @@ window.EDITOR_CATALOG = {
       "descricao": "Pacote com 10 virotes mágicos. Cada disparo concede +2 no acerto e no dano."
     },
     {
+      "id": "flechas_cristal_actus",
+      "name": "Flechas de Cristal Actus (×10)",
+      "emoji": "🏹",
+      "icon": "assets/itens/flechas_cristal_actus.png",
+      "crit_min_nat_roll": 19,
+      "item_slot": "ammo",
+      "effect": "ammo",
+      "ammo_type": "flechas_cristal_actus",
+      "ammo_count": 10,
+      "descricao": "Pacote com 10 flechas. Cada disparo que acerta com resultado natural 19 ou 20 é crítico. Se a arma já tiver margem crítica mais ampla, prevalece a da arma; as faixas não se somam. Uma flecha é consumida a cada disparo, mesmo que erre."
+    },
+    {
+      "id": "virotes_cristal_actus",
+      "name": "Virotes de Cristal Actus (×10)",
+      "emoji": "🏹",
+      "icon": "assets/itens/virotes_cristal_actus.png",
+      "crit_min_nat_roll": 19,
+      "item_slot": "ammo",
+      "effect": "ammo",
+      "ammo_type": "virotes_cristal_actus",
+      "ammo_count": 10,
+      "descricao": "Pacote com 10 virotes. Cada disparo que acerta com resultado natural 19 ou 20 é crítico. Se a arma já tiver margem crítica mais ampla, prevalece a da arma; as faixas não se somam. Um virote é consumido a cada disparo, mesmo que erre."
+    },
+    {
+      "id": "flechas_cristal_fragmentacao",
+      "name": "Flechas de Cristal de Fragmentação (×10)",
+      "emoji": "🏹",
+      "icon": "assets/itens/flechas_cristal_fragmentacao.png",
+      "item_slot": "ammo",
+      "effect": "ammo",
+      "ammo_type": "flechas_cristal_fragmentacao",
+      "ammo_count": 10,
+      "descricao": "Pacote com 10 flechas. Não amplia a margem crítica. Em um acerto crítico, usa multiplicador ×3 no dado da arma + modificador do atributo, substituindo o multiplicador crítico normal da arma, sem acumular. Bônus fixos e danos adicionais são somados normalmente, sem multiplicação. Uma flecha é consumida a cada disparo, mesmo que erre."
+    },
+    {
+      "id": "virotes_cristal_fragmentacao",
+      "name": "Virotes de Cristal de Fragmentação (×10)",
+      "emoji": "🏹",
+      "icon": "assets/itens/virotes_cristal_fragmentacao.png",
+      "item_slot": "ammo",
+      "effect": "ammo",
+      "ammo_type": "virotes_cristal_fragmentacao",
+      "ammo_count": 10,
+      "descricao": "Pacote com 10 virotes. Não amplia a margem crítica. Em um acerto crítico, usa multiplicador ×3 no dado da arma + modificador do atributo, substituindo o multiplicador crítico normal da arma, sem acumular. Bônus fixos e danos adicionais são somados normalmente, sem multiplicação. Um virote é consumido a cada disparo, mesmo que erre."
+    },
+    {
       "id": "virote_incendiario",
       "name": "Virotes Incendiários (×5)",
       "emoji": "🔥",

@@ -20924,6 +20924,50 @@ window.EDITOR_DUNGEONS = [
           ]
         },
         {
+          "id": "treino_furtivo_costas",
+          "pos": [
+            9,
+            7
+          ],
+          "falante": {
+            "nome": "Mestre de Armas",
+            "emoji": "🎓",
+            "retrato": "assets/portraits/mestre_de_armas.png"
+          },
+          "texto": "Nem sempre é preciso se esconder: o Ataque Furtivo também acontece quando você golpeia pelas costas. Os bonecos olham para o sul. Sem se esconder, vá para a casa atrás de um deles e ataque.",
+          "trigger": {
+            "tipo": "sala"
+          },
+          "classe": "rogue",
+          "sala_exclusiva": true,
+          "tarefa": {
+            "tipo": "usar_habilidade",
+            "vezes": 1,
+            "texto_curto": "Acerte um Ataque Furtivo pelas costas, sem se esconder",
+            "alvo": "ataque_furtivo",
+            "requer_setor": "costas",
+            "requer_visivel": true
+          },
+          "ordem": 9,
+          "guia": [
+            {
+              "id": "olhar",
+              "texto": "ui.tutorial.guia.treino_furtivo_costas.olhar.texto",
+              "porque": "ui.tutorial.guia.treino_furtivo_costas.olhar.porque",
+              "ui": "monstro:boneco_treino"
+            },
+            {
+              "id": "costas",
+              "texto": "ui.tutorial.guia.treino_furtivo_costas.costas.texto",
+              "porque": "ui.tutorial.guia.treino_furtivo_costas.costas.porque",
+              "ui": "casa:[11,6]",
+              "dica": [
+                "ui.tutorial.guia.treino_furtivo_costas.costas.dica.1"
+              ]
+            }
+          ]
+        },
+        {
           "id": "treino_veneno",
           "pos": [
             9,
@@ -20940,7 +20984,7 @@ window.EDITOR_DUNGEONS = [
           },
           "classe": "rogue",
           "sala_exclusiva": true,
-          "ordem": 9,
+          "ordem": 10,
           "tarefa": {
             "tipo": "usar_habilidade",
             "vezes": 1,
@@ -20973,7 +21017,7 @@ window.EDITOR_DUNGEONS = [
           },
           "classe": "rogue",
           "sala_exclusiva": true,
-          "ordem": 10,
+          "ordem": 11,
           "tarefa": {
             "tipo": "atacar",
             "vezes": 1,
@@ -21007,7 +21051,7 @@ window.EDITOR_DUNGEONS = [
           },
           "classe": "rogue",
           "sala_exclusiva": true,
-          "ordem": 11,
+          "ordem": 12,
           "tarefa": {
             "tipo": "usar_habilidade",
             "vezes": 1,
@@ -22299,7 +22343,7 @@ window.EDITOR_DUNGEONS = [
             "tipo": "sala"
           },
           "classe": "rogue",
-          "ordem": 12,
+          "ordem": 13,
           "tarefa": {
             "tipo": "mover_ate",
             "alvo": [
@@ -211690,10 +211734,7 @@ window.EDITOR_DUNGEONS = [
             1
           ],
           "loot": null,
-          "key_objective": false,
-          "disable_trap_ids": [
-            "trap_0"
-          ]
+          "key_objective": false
         },
         {
           "id": "trono_barril_esconderijo",
@@ -214631,4 +214672,4 @@ window.EDITOR_DUNGEONS = [
     }
   }
 ];
-// GERADO ao salvar no editor (e por tools/export_catalog.py).
+// GERADO por tools/export_catalog.py — não editar à mão.
