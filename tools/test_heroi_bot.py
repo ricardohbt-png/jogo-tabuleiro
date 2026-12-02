@@ -15,6 +15,13 @@ def check(name, cond):
     if cond: PASS += 1; print(f"  ✅ {name}")
     else:    FAIL += 1; print(f"  ❌ {name}")
 
+async def assenta(r, limite=15.0):
+    """Espera a mesa automática terminar (ela joga os atores automáticos com pausa, fora da mensagem)."""
+    t = getattr(r, "_mesa_tarefa", None)
+    if t is not None and not t.done():
+        await asyncio.wait_for(asyncio.shield(t), limite)
+
+
 async def main():
     print("[1] marcar o herói automático")
     r = T.sala([{"type": "goblin", "pos": [8, 8]}])
@@ -105,7 +112,7 @@ async def main():
     async def cena(cls, mpos, hpos=(3, 3), n=1):
         r = T.sala([{"type": "goblin", "pos": list(mpos)}] * n if n == 1 else [{"type": "goblin", "pos": list(mpos)}])
         h = await T.heroi(r, cls, hpos[0], hpos[1]); h["hp"] = h["max_hp"] = 400
-        await T.iniciar(r)
+        await T.iniciar(r); await assenta(r)
         ok = await T.ir_para(r, "hero", h["id"])
         assert ok, "o herói não chegou à vez"
         gob = T.monstro(r); gob["hp"] = gob["max_hp"] = 300
@@ -187,7 +194,7 @@ async def main():
                    {"id": 1, "x": 7, "y": 1, "w": 5, "h": 12, "role": "normal", "cleared": True, "locked": porta, "doors": [[6, 3]] if porta else []}]
         r.door_rooms = {(6, 3): [0, 1]} if porta else {}
         if condicao: r.door_conditions[(6, 3)] = {"type": "item", "item_id": "chave_que_ninguem_tem"}
-        await T.iniciar(r)
+        await T.iniciar(r); await assenta(r)
         # o monstro (trancado na outra sala) mantém o combate vivo; a fila fica só com o herói
         r.test_combat.update({"active": True, "queue": [{"kind": "hero", "id": h["id"], "seq": 0, "initiative": 10, "dex": 10, "int": 10}], "index": 0})
         return r, h
@@ -262,12 +269,12 @@ async def main():
         return r, h, gob, outro
 
     r, h, gob, _ = await fila_com_bot()
-    await T.iniciar(r)
+    await T.iniciar(r); await assenta(r)
     for _ in range(4):
         a = r._teste_combate_ator()
         if a["kind"] == "monster" and r.master_manual_mid == a["id"] and r.bot.get("acoes", {}).get("atacou"):
             break
-        await r.handle_teste_encerrar_vez(T.MASTER)
+        await r.handle_teste_encerrar_vez(T.MASTER); await assenta(r)
     check("a vez do herói automático acabou sozinha e a fila chegou ao monstro do Mestre",
           r._teste_combate_ator()["kind"] == "monster" and r.master_manual_mid == r._teste_combate_ator()["id"])
     check("o bot atacou o goblin", gob["hp"] < 400 and r.bot["acoes"].get("atacou", 0) >= 1)
@@ -280,20 +287,20 @@ async def main():
         empurroes["n"] += 1
         return await orig_push(*a, **k)
     r.push_state = conta_push
-    await T.iniciar(r)
+    await T.iniciar(r); await assenta(r)
     for _ in range(4):
         if r.bot.get("acoes"): break
-        await r.handle_teste_encerrar_vez(T.MASTER)
+        await r.handle_teste_encerrar_vez(T.MASTER); await assenta(r)
     acoes = sum(r.bot.get("acoes", {}).values())
     check("o estado é enviado entre as ações do bot", acoes >= 2 and empurroes["n"] >= acoes)
 
     r, h, gob, _ = await fila_com_bot()
     async def explode(hero): raise RuntimeError("falha de teste na decisão")
     r._bot_agir = explode
-    await T.iniciar(r)
+    await T.iniciar(r); await assenta(r)
     for _ in range(4):
         if r.bot.get("acoes", {}).get("erro"): break
-        await r.handle_teste_encerrar_vez(T.MASTER)
+        await r.handle_teste_encerrar_vez(T.MASTER); await assenta(r)
     check("exceção na decisão: o erro entra no relatório", r.bot["acoes"].get("erro", 0) >= 1)
     check("exceção na decisão: a fila continua (chegou ao monstro)", r._teste_combate_ator()["kind"] == "monster")
 
@@ -302,20 +309,20 @@ async def main():
         hero["alive"] = False; hero["hp"] = 0
         return "atacou"
     r._bot_agir = mata_o_bot
-    await T.iniciar(r)
+    await T.iniciar(r); await assenta(r)
     for _ in range(4):
         if not r.test_combat.get("active"): break
-        await r.handle_teste_encerrar_vez(T.MASTER)
+        await r.handle_teste_encerrar_vez(T.MASTER); await assenta(r)
     check("o herói automático morre na própria vez: a fila fecha", r.test_combat.get("ended_reason") == "herois_eliminados")
 
     r, h, gob, outro = await fila_com_bot(extra_heroi="mage")
-    await T.iniciar(r)
+    await T.iniciar(r); await assenta(r)
     esperou_manual = False
     for _ in range(8):
         a = r._teste_combate_ator()
         if a["kind"] == "hero" and a["id"] == outro["id"]:
             esperou_manual = True; break
-        await r.handle_teste_encerrar_vez(T.MASTER)
+        await r.handle_teste_encerrar_vez(T.MASTER); await assenta(r)
     check("o herói manual ao lado do automático continua esperando o Mestre", esperou_manual and r._teste_combate_ator()["id"] == outro["id"])
 
     r, h, gob, _ = await fila_com_bot()
@@ -323,23 +330,23 @@ async def main():
         await asyncio.sleep(0.2)
         return "nada"
     r._bot_agir = devagar
-    await T.iniciar(r)    # se o bot joga na hora de iniciar, a vez dele já passou
+    await T.iniciar(r); await assenta(r)    # se o bot joga na hora de iniciar, a vez dele já passou
     r.test_combat.update({"active": True, "queue": [{"kind": "hero", "id": h["id"], "seq": 0, "initiative": 10, "dex": 10, "int": 10},
                                                     {"kind": "monster", "id": gob["id"], "seq": 1, "initiative": 5, "dex": 10, "int": 10}], "index": 0})
     tarefa = asyncio.create_task(r._bot_jogar_vez(h))
     await asyncio.sleep(0.05)
     idx0 = r.test_combat["index"]
-    await r.handle_teste_encerrar_vez(T.MASTER)
+    await r.handle_teste_encerrar_vez(T.MASTER); await assenta(r)
     check("o Mestre encerrar a vez durante a jogada do bot é ignorado", r.test_combat["index"] == idx0 and r.bot.get("jogando"))
     await tarefa
     check("terminada a jogada a trava solta", not r.bot.get("jogando"))
 
     r, h, gob, _ = await fila_com_bot()
     await r.handle_teste_bot_ligar(T.MASTER, h["id"], False)
-    await T.iniciar(r)
+    await T.iniciar(r); await assenta(r)
     for _ in range(3):
         if r._teste_combate_ator()["kind"] == "hero": break
-        await r.handle_teste_encerrar_vez(T.MASTER)
+        await r.handle_teste_encerrar_vez(T.MASTER); await assenta(r)
     check("sem herói marcado o herói de teste espera o Mestre como sempre", r._teste_combate_ator()["kind"] == "hero" and not r.bot.get("acoes"))
 
     print("[12] rodar tudo, parar e relatório")
@@ -447,7 +454,7 @@ async def main():
     print("[13] perseguir o inimigo que sumiu de vista")
     r = T.sala([{"type": "goblin", "pos": [11, 11]}])
     h = await T.heroi(r, "warrior", 2, 2); h["hp"] = h["max_hp"] = 400
-    await T.iniciar(r)
+    await T.iniciar(r); await assenta(r)
     r.test_combat.update({"active": True, "queue": [{"kind": "hero", "id": h["id"], "seq": 0, "initiative": 10, "dex": 10, "int": 10}], "index": 0})
     gob = T.monstro(r)
     r._bot_definir(h, True)   # direto: mede a decisão, sem a tomada de vez
@@ -469,7 +476,7 @@ async def main():
     print("[14] alvo na diagonal: o bot se posiciona em vez de ficar parado")
     r = T.sala([{"type": "goblin", "pos": [5, 3]}])
     h = await T.heroi(r, "warrior", 4, 2); h["hp"] = h["max_hp"] = 400
-    await T.iniciar(r)
+    await T.iniciar(r); await assenta(r)
     r.test_combat.update({"active": True, "queue": [{"kind": "hero", "id": h["id"], "seq": 0, "initiative": 10, "dex": 10, "int": 10}], "index": 0})
     gob = T.monstro(r)
     r._bot_definir(h, True)   # direto: mede a decisão, sem a tomada de vez
@@ -518,7 +525,7 @@ async def main():
     # 4. sem movimento sobrando o bot não tenta andar (nada de recusa a cada vez)
     r = T.sala([{"type": "goblin", "pos": [11, 11]}])
     h = await T.heroi(r, "warrior", 2, 2); h["hp"] = h["max_hp"] = 400
-    await T.iniciar(r)
+    await T.iniciar(r); await assenta(r)
     r.test_combat.update({"active": True, "queue": [{"kind": "hero", "id": h["id"], "seq": 0, "initiative": 10, "dex": 10, "int": 10}], "index": 0})
     await r.handle_teste_bot_ligar(T.MASTER, h["id"], True)
     r._heroi_enxerga_monstro = lambda hero, m: False
@@ -592,10 +599,10 @@ async def main():
     async def espia(hero):
         jogaram.add(hero["id"]); return await orig(hero)
     r._bot_jogar_vez = espia
-    await T.iniciar(r)
+    await T.iniciar(r); await assenta(r)
     for _ in range(4):
         if jogaram == {h1["id"], h2["id"]}: break
-        await r.handle_teste_encerrar_vez(T.MASTER)
+        await r.handle_teste_encerrar_vez(T.MASTER); await assenta(r)
     check("dois heróis em IA jogam cada um a sua vez", jogaram == {h1["id"], h2["id"]})
 
     r, h1, h2, g = await mesa2()
@@ -603,14 +610,14 @@ async def main():
     h1["maldicoes"] = ["dor_constante"]
     await r.handle_teste_bot_ligar(T.MASTER, h1["id"], True)
     hp0 = h1["hp"]
-    await T.iniciar(r)
+    await T.iniciar(r); await assenta(r)
     for _ in range(4):
         if h1["hp"] < hp0: break
-        await r.handle_teste_encerrar_vez(T.MASTER)
+        await r.handle_teste_encerrar_vez(T.MASTER); await assenta(r)
     check("o bot fecha a vez pelo fim de vez real (a Dor Constante é cobrada)", h1["hp"] < hp0)
 
     r, h1, h2, g = await mesa2()
-    await T.iniciar(r)
+    await T.iniciar(r); await assenta(r)
     await T.ir_para(r, "hero", h1["id"])
     h1["action_done"] = False
     await r.handle_teste_bot_ligar(T.MASTER, h1["id"], True)
@@ -634,10 +641,10 @@ async def main():
             desligou["durante"] = h1["id"] in r.bot["herois"]
         return await orig_uma(hero, saida)
     r._bot_uma_acao = desliga_no_meio
-    await T.iniciar(r)
+    await T.iniciar(r); await assenta(r)
     for _ in range(4):
         if desligou: break
-        await r.handle_teste_encerrar_vez(T.MASTER)
+        await r.handle_teste_encerrar_vez(T.MASTER); await assenta(r)
     check("desligar durante a vez do bot é recusado nessa vez", desligou.get("durante") is True and "erro.ia_desliga_na_proxima_vez" in chaves_bot)
     check("e vale a partir da próxima vez dele", h1["id"] not in r.bot["herois"] and h1.get("controlador") == T.MASTER)
 
@@ -647,10 +654,10 @@ async def main():
         "movimento": 6, "moves_left": 6, "tipo": "skeleton", "nome": "Esqueleto",
         "porte": "medio", "acted": False, "dex": 10})
     await r.handle_teste_bot_ligar(T.MASTER, h2["id"], True)
-    await T.iniciar(r)
+    await T.iniciar(r); await assenta(r)
     for _ in range(4):
         if h2["animados"][0].get("acted"): break
-        await r.handle_teste_encerrar_vez(T.MASTER)
+        await r.handle_teste_encerrar_vez(T.MASTER); await assenta(r)
     check("herói em IA com servos: o bot comanda os servos", h2["animados"][0].get("acted") is True)
     check("e a janela fecha (a fila não para nela)", r.animados_phase_pid is None)
 

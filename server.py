@@ -23819,7 +23819,21 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.push_state()
         self._iniciar_timer_ultimo_esforco(pid)
         if getattr(self, "test_mode", False) and p.get("test_hero"):
-            # Mesa do editor: quem joga os mini-turnos é a MESMA conexão (o Mestre) cuja
+            if hasattr(self, "_bot_ativo") and self._bot_ativo(p):
+                # Herói em IA: joga os mini-turnos aqui mesmo, dentro de quem está conduzindo a
+                # fila (como o jogo real espera aqui), sem tarefa paralela à fila da mesa.
+                for _ in range(4):
+                    if self.last_stand_pid != pid or not p.get("alive"):
+                        break
+                    await self._bot_jogar_vez(p)
+                    if self.last_stand_pid == pid:
+                        await self._fechar_mini_turno_ultimo_esforco(pid)
+                if self.last_stand_pid == pid:
+                    await self._fechar_mini_turno_ultimo_esforco(pid, forcar_fim=True)
+                p["ultimo_esforco_ativo"] = False
+                p.pop("ultimo_esforco_turnos_restantes", None)
+                return True
+            # Herói manual: quem joga os mini-turnos é a MESMA conexão (o Mestre) cuja
             # mensagem causou a queda; esperar aqui travaria a sala. A espera vai para uma
             # tarefa à parte, que completa a morte quando os mini-turnos acabam.
             self._ultimo_esforco_tarefa = asyncio.ensure_future(self._ultimo_esforco_mesa(p))
@@ -31131,6 +31145,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         index = int(test.get("index", 0) or 0)
         if not test.get("active") or not (0 <= index < len(queue)):
             return None
+        if test.get("fechada"):
+            # Mesa automática entre passos: o ator do índice já jogou (ou ainda não abriu).
+            # Ninguém é "da vez": nem o painel, nem _is_turn, nem a ponte de ações.
+            return None
         return queue[index]
 
     def _monster_regenerando_a_zero(self, m):
@@ -31285,8 +31303,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         status = "esgotou"
         # Um ator cujo turno foi consumido no prólogo é pulado; o laço é
         # limitado para uma fila em que todos perdem o turno não girar sem fim.
+        rodando = isinstance(getattr(self, "bot", None), dict) and self.bot.get("rodando")
         for _ in range(_limite or (2 * len(test.get("queue") or []) + 2)):
-            if self._teste_combate_proximo():
+            if test.pop("abrir_atual", False):
+                pass   # o ator do índice ficou esperando a mesa automática: abre ele, sem pular
+            elif self._teste_combate_proximo():
                 # `round_num` é usado por recargas e só é espelhado nesta sala de
                 # teste descartável; partidas normais nunca entram neste ramo.
                 await self._virada_de_rodada()
@@ -31296,7 +31317,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 if self._teste_combate_verificar_fim():
                     await self.push_state()
                     return "fim"
-                while test.get("queue") and not self._teste_combate_ator_vivo(self._teste_combate_ator()):
+                while test.get("queue") and test["index"] < len(test["queue"]) and not self._teste_combate_ator_vivo(test["queue"][test["index"]]):
                     test["index"] += 1
                     if test["index"] >= len(test["queue"]):
                         test["active"] = False
@@ -31308,15 +31329,38 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if self._teste_combate_verificar_fim():
                 status = "fim"
                 break
+            if _limite is None and not rodando and self._teste_ator_automatico():
+                # Ator automático: quem o joga é a mesa automática (com pausa e "Parar"),
+                # nunca a mensagem do Mestre, que ficaria presa durante a vez inteira.
+                test["abrir_atual"] = True
+                test["fechada"] = True
+                break
+            test["fechada"] = False
             if await self._teste_combate_preparar_ator():
                 status = "precisa"
                 break
+            test["fechada"] = True
         await self.push_state()
         if status == "esgotou" and _limite is None:
             self._mesa_agendar()
         return status
 
     # ── Mesa automática: a fila anda sozinha enquanto ninguém precisa do Mestre ──
+    def _teste_ator_automatico(self):
+        """O ator do índice joga sozinho (herói em IA vivo ou monstro Auto vivo)?"""
+        test = self.test_combat
+        queue = test.get("queue") or []
+        i = int(test.get("index", 0) or 0)
+        if not test.get("active") or not (0 <= i < len(queue)):
+            return False
+        a = queue[i]
+        if a.get("kind") == "hero":
+            p = self.players.get(a.get("id"))
+            return bool(p and p.get("test_hero") and p.get("alive")
+                        and hasattr(self, "_bot_ativo") and self._bot_ativo(p))
+        m = self.monsters.get(a.get("id"))
+        return bool(self._teste_combate_monstro_vivo(m) and m.get("control_mode") == "auto")
+
     def _mesa_agendar(self):
         """Agenda a continuação automática da fila (uma só por vez; nunca com o rodar tudo,
         que já conduz a fila)."""
@@ -31397,6 +31441,14 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self.test_combat = {"active": True, "round": 1, "queue": queue,
                             "index": 0, "ended_reason": None}
         self.round_num = 1
+        rodando = isinstance(getattr(self, "bot", None), dict) and self.bot.get("rodando")
+        if not rodando and self._teste_ator_automatico():
+            # O primeiro ator joga sozinho: a mesa automática o abre (sem prender esta mensagem).
+            self.test_combat["abrir_atual"] = True
+            self.test_combat["fechada"] = True
+            await self.push_state()
+            self._mesa_agendar()
+            return
         if not await self._teste_combate_preparar_ator():
             await self._teste_combate_avancar()
             return

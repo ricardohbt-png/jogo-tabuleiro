@@ -485,6 +485,7 @@ class HeroiBot:
         passa por `_isolar`: exceção encerra a vez dele e entra na contagem de erros, nunca derruba a
         fila. Velocidade normal: estado enviado e pausa entre ações."""
         b = self.bot
+        antes = bool(b.get("jogando"))
         b["jogando"] = True
         try:
             self._bot_registrar_progresso(hero)
@@ -507,7 +508,7 @@ class HeroiBot:
                     if pausa:
                         await asyncio.sleep(pausa)
         finally:
-            b["jogando"] = False
+            b["jogando"] = antes   # aninhado (Último Esforço no meio de outro ator): devolve o de fora
 
     # ── Rodar tudo: a masmorra inteira, sem pausa, até o fim ─────────────────
     async def handle_teste_bot_rodar(self, pid):

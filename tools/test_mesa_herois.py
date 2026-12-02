@@ -223,6 +223,92 @@ async def main():
     check("e o rodar tudo termina com relatório", r.bot["relatorio"] is not None)
     check("o rodar tudo não deixa a mesa andando por trás", r._mesa_tarefa is None or r._mesa_tarefa.done())
 
+    print("[12] na pausa da mesa, a vez que acabou não reabre (revisão 1)")
+    r, h1, h2 = await mesa_auto()
+    r.bot["pausa"] = 0.3
+    jogou = {}
+    orig_jogar = r._bot_jogar_vez
+    async def conta_jogar(hero):
+        jogou[hero["id"]] = jogou.get(hero["id"], 0) + 1
+        return await orig_jogar(hero)
+    r._bot_jogar_vez = conta_jogar
+    passos = {"n": 0, "ator": None}
+    orig_av = r._teste_combate_avancar
+    async def conta_av(*a, **k):
+        st = await orig_av(*a, **k)
+        if k.get("_limite") == 1:
+            q = r.test_combat.get("queue") or []; i = r.test_combat.get("index", 0)
+            passos["ator"] = q[i] if 0 <= i < len(q) else None
+            passos["n"] += 1
+        return st
+    r._teste_combate_avancar = conta_av
+    await T.iniciar(r)
+    ok = await ate(lambda: passos["ator"] and passos["ator"]["kind"] == "hero")
+    hid = passos["ator"]["id"] if ok else None
+    check("um passo da mesa jogou um herói em IA", ok)
+    n_antes = jogou.get(hid, 0)
+    check("na pausa, a vez já fechada não é do herói (sem herói da vez, sem _is_turn)",
+          r._teste_heroi_da_vez() is None and not r._is_turn(hid) and r._game_state_payload()["current_turn"] is None)
+    await r.handle_teste_bot_ligar(T.MASTER, hid, False)
+    await r.handle_teste_bot_ligar(T.MASTER, hid, True)
+    check("desligar e religar a IA na pausa não dá uma segunda vez ao herói", jogou.get(hid, 0) == n_antes)
+    await r.handle_teste_bot_grupo(T.MASTER, False)
+    await r.handle_teste_bot_grupo(T.MASTER, True)
+    check("o mesmo com Grupo todo manual / em IA", jogou.get(hid, 0) == n_antes)
+    await r.handle_teste_encerrar_combate(T.MASTER)
+
+    print("[13] com todos em IA, a fila não roda dentro da mensagem do Mestre (revisão 3)")
+    r, h1, h2 = await mesa_auto()
+    r.bot["pausa"] = 0.3
+    t0 = asyncio.get_running_loop().time()
+    await T.iniciar(r)
+    dt = asyncio.get_running_loop().time() - t0
+    check("iniciar o combate volta logo (sem jogar a primeira leva inteira)", dt < 0.25)
+    check("e a mesa automática assume (o Parar aparece desde já)",
+          r._mesa_tarefa is not None and not r._mesa_tarefa.done() and r.test_combat.get("round") == 1)
+    await asyncio.sleep(0)
+    check("o payload já diz que a mesa anda sozinha", r._game_state_payload()["test_combat"].get("auto") is True)
+    await r.handle_teste_mesa_parar(T.MASTER)
+    rodada = (r.test_combat["round"], r.test_combat["index"])
+    await r.handle_teste_encerrar_vez(T.MASTER)
+    check("depois de parar, Encerrar vez retoma a mesa", await ate(lambda: r.test_combat.get("auto")
+          or (r.test_combat["round"], r.test_combat["index"]) != rodada))
+    await r.handle_teste_encerrar_combate(T.MASTER)
+
+    r = T.sala([{"type": "goblin", "pos": [6, 3]}])
+    h1 = await T.heroi(r, "warrior", 3, 3); h1["hp"] = h1["max_hp"] = 900
+    h2 = await T.heroi(r, "mage", 2, 5); h2["hp"] = h2["max_hp"] = 900
+    gob = T.monstro(r); gob["hp"] = gob["max_hp"] = 9000
+    await T.iniciar(r)
+    await T.ir_para(r, "hero", h1["id"])
+    await r.handle_teste_bot_ligar(T.MASTER, h2["id"], True)
+    r.bot["pausa"] = 0.3
+    t0 = asyncio.get_running_loop().time()
+    await r.handle_end_turn(h1["id"])
+    dt = asyncio.get_running_loop().time() - t0
+    check("encerrar a vez do herói manual antes de um herói em IA volta logo e a mesa automática assume",
+          dt < 0.25 and r._mesa_tarefa is not None and not r._mesa_tarefa.done())
+    await r.handle_teste_encerrar_combate(T.MASTER)
+
+    print("[14] Último Esforço na mesa (revisão 2)")
+    r, h, gob = await mesa()
+    h["guild_owned"]["tecnicas"] = ["tecnica_ultimo_esforco"]; h["guild_equip"]["tecnica"] = "tecnica_ultimo_esforco"
+    r.bot["pausa"] = 0
+    await r.handle_teste_bot_ligar(T.MASTER, h["id"], True)
+    await T.ir_para(r, "monster", gob["id"])
+    r.bot["jogando"] = True          # quem está no laço é outro ator automático
+    jogou_ls = {"n": 0}
+    orig_j = r._bot_jogar_vez
+    async def conta_ls(hero):
+        jogou_ls["n"] += 1
+        return await orig_j(hero)
+    r._bot_jogar_vez = conta_ls
+    await r._player_dies(h["id"])
+    check("herói em IA joga os mini-turnos ali mesmo, sem tarefa paralela à fila",
+          jogou_ls["n"] >= 1 and r.last_stand_pid is None and not h["alive"]
+          and (r._ultimo_esforco_tarefa is None or r._ultimo_esforco_tarefa.done()))
+    check("e devolve o 'jogando' de quem estava no laço", r.bot.get("jogando") is True)
+
     print(f"\n{'✅ OK' if not FAIL else '❌ FALHOU'} ({PASS} ok, {FAIL} falha)")
     sys.exit(1 if FAIL else 0)
 
