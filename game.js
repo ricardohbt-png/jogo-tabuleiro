@@ -29462,31 +29462,43 @@ function _escolherCasaDesmontar(me){
   overlay.onclick=e=>{if(e.target===overlay)overlay.remove();}; overlay.appendChild(card); document.body.appendChild(overlay);
 }
 
+// Herói de teste que o Mestre joga por procuração na mesa do editor (controlador = Mestre).
+function _heroiDeProcuracaoEmFoco(state){
+  if(!state || !state.test_mode || !GS.isMaster()) return false;
+  const me = (state.players || []).find(p => p.id === GS.myPid);
+  return !!(me && me.test_hero);
+}
+
 function renderMyPanel(state){
   _atualizarBotaoEncerrarTurno(state);
   $('side-actions').hidden = !state.test_mode && !GS.isMyTurn;
   // Mestre: sem ficha de personagem — mostra o HUD de controle de monstros
   // em vez da ficha normal (ele não está em state.players).
+  // Mesa do editor: o Mestre joga por procuração um herói de teste em foco. Ele continua Mestre
+  // (painel dele, painéis do herói escondidos), mas a lista de habilidades do herói PRECISA ser
+  // montada, porque a barra de ações a espelha — antes saía cedo e o menu Habilidades abria vazio.
+  const _procuracao = GS.canControlMonster() && _heroiDeProcuracaoEmFoco(state);
   if(GS.canControlMonster()){
     renderMasterPanel(state);
     const mp = document.getElementById('my-panel');
     if(mp) mp.style.display = 'none';
     const _pf = document.getElementById('player-fabs'); if(_pf) _pf.style.display = 'none';
     _avisoControleMonstro(state);
-    return;
+    if(!_procuracao) return;
+  } else {
+    _avisoControleMonstro(null);
+    const hudM = document.getElementById('hud-mestre');
+    if(hudM) hudM.classList.remove('aberto');
+    const mp2 = document.getElementById('my-panel');
+    if(mp2) mp2.style.display = '';
   }
-  _avisoControleMonstro(null);
-  const hudM = document.getElementById('hud-mestre');
-  if(hudM) hudM.classList.remove('aberto');
-  const mp2 = document.getElementById('my-panel');
-  if(mp2) mp2.style.display = '';
 
   const me = state.players.find(p => p.id === GS.myPid);
   if(!me) return;
 
   // Fileira de FABs do jogador (mobile): mostra a fileira; Magias só p/ conjuradores.
   const _pfabs = document.getElementById('player-fabs');
-  if(_pfabs) _pfabs.style.display = '';
+  if(_pfabs && !_procuracao) _pfabs.style.display = '';
   const _fabMag = document.getElementById('fab-magias');
   if(_fabMag) _fabMag.style.display = (me.class_id === 'mage' || me.class_id === 'cleric') ? '' : 'none';
 
