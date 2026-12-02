@@ -1655,7 +1655,8 @@ const GS = (() => {
     if (!ws || ws.readyState !== 1) return false;
     // Solo com grupo: a ação é do herói em foco. O servidor ignora `heroi` nas
     // mensagens da conexão (lobby, conta, Mestre…).
-    if (meusHerois.length > 1 && myPid && obj && obj.heroi === undefined)
+    if ((meusHerois.length > 1 || (connPid && myPid && myPid !== connPid))
+        && myPid && obj && obj.heroi === undefined)
       obj = Object.assign({}, obj, { heroi: myPid });
     if (_voltaFoco && obj && _voltaFoco.para === myPid && _RESPOSTAS_DE_AVISO.has(obj.type))
       _voltaFoco.respondido = true;
@@ -2038,11 +2039,18 @@ const GS = (() => {
       if (vez !== myPid) _limparPendentesDeFoco();
       _voltaFoco = null;   // a vez nova manda mais que a volta do aviso
       myPid = vez; _emit('focoHeroi', { pid: vez, auto: true });
+    } else if (!vez && msg.test_mode && connPid && myPid !== connPid) {
+      // Mesa do editor: na vez de um monstro (ou de um herói em IA) o foco volta ao Mestre,
+      // dono da conexão, para a barra e a ficha do monstro.
+      _limparPendentesDeFoco();
+      myPid = connPid; _emit('focoHeroi', { pid: connPid, auto: true });
     }
     _focoTurno = vez;
   }
   function _calcIsMyTurn(msg) {
-    if (msg.test_mode) return msg.master_pid === myPid;
+    // Mesa do editor: a vez é do Mestre (foco nele) ou do herói de teste em foco que está agindo.
+    if (msg.test_mode) return msg.master_pid === myPid || (myPid != null
+      && (msg.current_turn === myPid || msg.last_stand_pid === myPid || msg.animados_turn === myPid));
     // Subiu de nível e ainda escolhe a magia nova: o jogo espera (o servidor recusa
     // as ações) — a tela também não oferece nenhuma.
     const me = (msg.players || []).find(p => p && p.id === myPid);
@@ -2252,7 +2260,7 @@ const GS = (() => {
         }
         _aprenderConexao(msg.players);
         _devolverFocoAposAviso();
-        if (!msg.test_mode) _focarVez(msg);
+        _focarVez(msg);
         isMyTurn = _calcIsMyTurn(msg);
         // A prévia só permanece válida enquanto o herói continua na mesma
         // casa, com o mesmo orçamento de movimento e ainda no turno. Isso
@@ -3214,7 +3222,7 @@ const GS = (() => {
     // Mesa de teste do editor: o herói-teste não tem conexão; o Mestre escolhe
     // por ele numa mensagem própria (o `heroi` comum recusaria herói alheio).
     if (heroi && !meusHerois.includes(heroi) && gameState && gameState.test_mode
-        && gameState.master_pid === myPid) {
+        && gameState.master_pid === (connPid || myPid)) {
       send({ type: 'teste_escolher_magia_nivel', hero_id: heroi, magia_id: id });
       return;
     }
@@ -3371,7 +3379,9 @@ const GS = (() => {
   // aparece em players[] durante city/dungeon, só master_pid identifica).
   function isMaster() {
     const st = lobbyState || cityState || gameState;
-    return !!(st && st.master_pid && st.master_pid === myPid);
+    // Pela CONEXÃO: na mesa do editor o foco (myPid) vai ao herói de teste da vez e o Mestre
+    // continua Mestre. Sem connPid ainda (prévia, 1º estado), vale o myPid.
+    return !!(st && st.master_pid && st.master_pid === (connPid || myPid));
   }
   // O controle é do herói que lançou; no Solo com grupo vale para a conexão
   // inteira (o servidor aceita as ordens mestre_* vindas dela).

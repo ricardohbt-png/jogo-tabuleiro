@@ -29272,7 +29272,8 @@ function renderTurnHeroHud(state){
   if(mMestre){ _renderCartaoMestre(hud, mMestre, state.master_manual, state); _renderBarraMestre(state, mMestre); return; }
   hud.classList.remove('is-master');
   const pid = state.last_stand_pid || state.current_turn;
-  const hero = state.phase === 'playing' && !state.test_mode && !state.animados_turn
+  // Na mesa do editor vale também: o herói de teste manual é "meu" (procuração do Mestre).
+  const hero = state.phase === 'playing' && !state.animados_turn
     && pid != null && GS.ehMeuHeroi(pid)
     && (state.players || []).find(p => p.id === pid && !p.fora_masmorra && p.connected !== false);
   hud.classList.remove('is-other', 'is-monster');
