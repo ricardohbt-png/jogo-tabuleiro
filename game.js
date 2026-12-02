@@ -765,6 +765,7 @@ const DECOR_GLB_TYPES = {
   // A fonte usa o modelo GLB próprio; o PNG permanece somente como fallback
   // caso o arquivo não possa ser carregado.
   fonte: 'assets/objetos/fonte.glb',
+  chao_palha: 'assets/objetos/chao_palha.glb',
   poco_balde: 'assets/objetos/poco_balde.glb',
   cerca_reta: 'assets/objetos/cerca_reta.glb',
   cerca_curva: 'assets/objetos/cerca_curva.glb',
