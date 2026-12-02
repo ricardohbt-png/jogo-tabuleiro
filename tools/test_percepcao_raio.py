@@ -45,6 +45,18 @@ def andar(r, x, rolagem):
 
 
 class RaioTests(unittest.TestCase):
+    def test_boina_batedor_bonus_percepcao_e_reversivel(self):
+        r = sala()
+        p = r.players["p0"]
+        item = next(x for x in S.SHOP_MERCHANT if x.get("id") == "boina_batedor")
+        self.assertEqual(item["price"], 70)
+        self.assertEqual(r._get_percepcao_heroi(p), 12)
+        r._apply_gear_effect(p, item, True)
+        self.assertEqual(p.get("gear_perception_bonus"), 1)
+        self.assertEqual(r._get_percepcao_heroi(p), 14)
+        r._apply_gear_effect(p, item, False)
+        self.assertEqual(r._get_percepcao_heroi(p), 12)
+
     def test_raio_e_metade_da_visao(self):
         r = sala("mage")
         p = r.players["p0"]

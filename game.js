@@ -765,6 +765,7 @@ const DECOR_GLB_TYPES = {
   // A fonte usa o modelo GLB próprio; o PNG permanece somente como fallback
   // caso o arquivo não possa ser carregado.
   fonte: 'assets/objetos/fonte.glb',
+  chao_palha: 'assets/objetos/chao_palha.glb',
   poco_balde: 'assets/objetos/poco_balde.glb',
   cerca_reta: 'assets/objetos/cerca_reta.glb',
   cerca_curva: 'assets/objetos/cerca_curva.glb',
@@ -1788,14 +1789,15 @@ function _updateCityHeroBar(msg){
   bar.innerHTML=msg.players.map(p=>{
     const isMe=p.id===GS.myPid;
     const hpPct=p.max_hp>0?p.hp/p.max_hp*100:0;
-    const st=p.hp<=0?'dead':(hpPct<40?'wounded':'');
-    const foto=HERO_PORTRAIT_PATHS[p.class_id]||'';
+    const morto=p.alive === false;
+    const st=morto?'dead':(hpPct<40?'wounded':'');
+    const foto=morto ? 'assets/portraits/heroi_morto_caveira.png' : (HERO_PORTRAIT_PATHS[p.class_id]||'');
     // Foto 3:4 recortada no rosto; cai para emoji se faltar/erro de carregamento.
     const face = foto
       ? `<img class="city-hcard-face" src="${foto}" alt=""
             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-         <span class="city-hcard-face-fallback" style="display:none">${p.emoji}</span>`
-      : `<span class="city-hcard-face-fallback">${p.emoji}</span>`;
+         <span class="city-hcard-face-fallback" style="display:none">${morto?'💀':p.emoji}</span>`
+      : `<span class="city-hcard-face-fallback">${morto?'💀':p.emoji}</span>`;
     return `<div class="city-hcard${isMe?' me':''}" data-pid="${p.id}"
                  title="Clique para ver a ficha" style="cursor:pointer">
       ${face}
@@ -2053,12 +2055,12 @@ function _ammoStackKeyClient(it){
   if(!it || (it.effect!=='ammo' && it.item_slot!=='ammo')) return null;
   const poisons=it.poison_ids??[];
   if(!Array.isArray(poisons)||poisons.length>2||poisons.some((v,i)=>typeof v!=='string'||poisons.indexOf(v)!==i)) return null;
-  const fields=['ammo_type','damage_bonus','silver','extra_damage','extra_damage_types','damage_type','ammo_bonus','special_effect'];
+  const fields=['ammo_type','damage_bonus','silver','crit_min_nat_roll','crit_damage_multiplier','extra_damage','extra_damage_types','damage_type','ammo_bonus','special_effect'];
   const stats=Object.fromEntries(fields.filter(k=>Object.prototype.hasOwnProperty.call(it,k)).map(k=>[k,it[k]]));
   return JSON.stringify([it.id,it.ammo_type||it.id,stats,[...poisons].sort()]);
 }
 function _nomeMuncaoEnvenenada(it){
-  const keys={flechas_prata:'cat.item.flechas_prata_envenenadas.nome',flechas_incendiarias:'cat.item.flechas_incendiarias_envenenadas.nome',flechas_explosivas:'cat.item.flechas_explosivas_envenenadas.nome',flechas_magicas:'cat.item.flechas_magicas_envenenadas.nome',flechas_magicas_mais_2:'cat.item.flechas_magicas_mais_2_envenenadas.nome',virotes_prata:'cat.item.virotes_prata_envenenados.nome',virotes_incendiarios:'cat.item.virotes_incendiarios_envenenados.nome',virotes_explosivos:'cat.item.virotes_explosivos_envenenados.nome',virotes_magicos:'cat.item.virotes_magicos_envenenados.nome',virotes_magicos_mais_2:'cat.item.virotes_magicos_mais_2_envenenados.nome'};
+  const keys={flechas_prata:'cat.item.flechas_prata_envenenadas.nome',flechas_incendiarias:'cat.item.flechas_incendiarias_envenenadas.nome',flechas_explosivas:'cat.item.flechas_explosivas_envenenadas.nome',flechas_magicas:'cat.item.flechas_magicas_envenenadas.nome',flechas_magicas_mais_2:'cat.item.flechas_magicas_mais_2_envenenadas.nome',flechas_cristal_actus:'cat.item.flechas_cristal_actus_envenenadas.nome',flechas_cristal_fragmentacao:'cat.item.flechas_cristal_fragmentacao_envenenadas.nome',virotes_prata:'cat.item.virotes_prata_envenenados.nome',virotes_incendiarios:'cat.item.virotes_incendiarios_envenenados.nome',virotes_explosivos:'cat.item.virotes_explosivos_envenenados.nome',virotes_magicos:'cat.item.virotes_magicos_envenenados.nome',virotes_magicos_mais_2:'cat.item.virotes_magicos_mais_2_envenenados.nome',virotes_cristal_actus:'cat.item.virotes_cristal_actus_envenenados.nome',virotes_cristal_fragmentacao:'cat.item.virotes_cristal_fragmentacao_envenenados.nome'};
   return t(keys[it?.ammo_type]||(String(it?.ammo_type||'').includes('virote')?'cat.item.virote_envenenado.nome':'cat.item.flecha_envenenada.nome'));
 }
 window._nomeMuncaoEnvenenada = _nomeMuncaoEnvenenada;
@@ -3320,6 +3322,10 @@ const ITEM_ICON_OVERRIDES = Object.freeze({
   marreta: 'assets/itens/marreta.png',
   marreta_prata: 'assets/itens/marreta_prata.png',
 });
+const ITEM_ICON_ATUALIZADO = Object.freeze({
+  ring_vita: 'assets/itens/anel_vitalidade_coracao.png',
+  amulet: 'assets/itens/amuleto_sorte_coracao.png',
+});
 
 function itemIconHTML(item, fallbackEmoji){
   const emoji = (item && item.emoji) || fallbackEmoji || '📦';
@@ -3334,7 +3340,7 @@ function itemIconHTML(item, fallbackEmoji){
     : (item.tipo_item === 'instrumento' && item.base) ? item.base
     : (item.effect === 'coat_poison' || itemId.startsWith('veneno_')) ? baseItemId
     : item.id;
-  const icon = item.icon || GS.CATALOGO_ITENS[item.id]?.icon || ITEM_ICON_OVERRIDES[item.id];
+  const icon = ITEM_ICON_ATUALIZADO[item.id] || item.icon || GS.CATALOGO_ITENS[item.id]?.icon || ITEM_ICON_OVERRIDES[item.id];
   // Ícone reduzido (192 px cobre o slot e o zoom do hover) e carregado só
   // quando a linha aparece: a loja do ferreiro tem mais de 200 itens.
   const original = _assetURL(icon || `assets/itens/${fileId}.png`);
@@ -20112,6 +20118,8 @@ function _htmlPrevisaoAtaque(prev){
   const tags = [];
   if(prev.vantagem)    tags.push(t('ui.previsao.vantagem'));
   if(prev.desvantagem) tags.push(t('ui.previsao.desvantagem'));
+  const critMin = Math.max(2, Math.min(20, Number(prev.crit_min_nat_roll) || 20));
+  const critMultiplier = Math.max(0, Math.min(10, Number(prev.crit_damage_multiplier) || 0));
   const fixo = Number(prev.dano_fixo) || 0;
   let expr = String(prev.dano_dado || '1');
   if(Number(prev.golpe_mult) > 1){
@@ -20125,7 +20133,8 @@ function _htmlPrevisaoAtaque(prev){
   const resumo = `<div class="previsao-resumo" style="font-size:15px;font-weight:700;letter-spacing:.02em">`
     + `<span style="color:${cor}">🎯 ${pct}%</span> <span style="color:#e8dcc2">·</span> `
     + `<span style="color:#ffd9a0">⚔ ${faixa.min === faixa.max ? faixa.min : faixa.min + '–' + faixa.max}</span></div>`;
-  return resumo + `<span style="color:${cor};font-size:10px">${t('ui.previsao.chance', {pct})}</span>${tagsHTML}`
+  return resumo + `<span style="color:${cor};font-size:10px">${t('ui.previsao.chance', {pct})}</span>`
+       + `<span style="color:#bfe8ff;font-size:10px;margin-left:6px">${t('ui.previsao.critico', {min:critMin})}${critMultiplier ? ` ×${critMultiplier}` : ''}</span>${tagsHTML}`
        + _htmlContaPrevisao(prev)
        + `<br><span style="color:#c8b89a" title="${t('ui.previsao.dica')}">⚔ ${t('ui.previsao.dano', {media: GS.danoMedioPrevisao(prev), expr})}</span>`;
 }
@@ -31081,7 +31090,9 @@ function _showSmokeReaction(msg){
   const hasFlash=msg.candidates.some(c=>c.item_id==='bomba_flash');
   const effectKey=hasSmoke&&hasFlash?'ui.reacao_fumaca.efeito_ambos'
     :hasFlash?'ui.reacao_fumaca.efeito_flash':'ui.reacao_fumaca.efeito_fumaca';
-  hint.textContent = riposte?t('ui.reacao_laminas.efeito'):t(effectKey);
+  const hasGlue=msg.candidates.some(c=>c.item_id==='cola_alquimica'||c.item_id==='cola_alquimica_superior');
+  hint.textContent = riposte?t('ui.reacao_laminas.efeito')
+    :[hasSmoke||hasFlash?t(effectKey):'',hasGlue?t('ui.reacao_fumaca.efeito_cola'):''].filter(Boolean).join(' ');
   hint.style.cssText = 'color:#bcc4d2;font-size:.9rem;line-height:1.5;';
   const countdown = document.createElement('p');
   countdown.setAttribute('role','status');
@@ -32904,29 +32915,35 @@ function _modificadoresTemporariosStatus(p){
   return out;
 }
 function fecharMenuStatus(){ document.getElementById('menu-status-overlay')?.classList.remove('open'); }
+function _weaponIsRanged(weapon){
+  weapon = weapon || {};
+  const base = GS.armaBaseId(weapon.id);
+  return ['arco_curto','arco_composto_curto','longbow','arco_composto_longo',
+    'arco_bruto_combatente','hand_crossbow','besta_duelista','besta','besta_pesada',
+    'besta_repetidora_patrulha','besta_repetidora_guerra'].includes(base)
+    || !!(weapon.ammo || weapon.ammo_type || weapon.projectile || weapon.chain_hook_range);
+}
 function _weaponAttributeKey(player, weapon, thrown=false){
   weapon = weapon || {};
   if(thrown) return weapon.granted_ability === 'arremesso_bruto'
     || ['machado_basico','machadinha_arremesso_ana'].includes(GS.armaBaseId(weapon.id)) ? 'str_' : 'dex';
   const base = GS.armaBaseId(weapon.id);
-  const ranged = ['arco_curto','arco_composto_curto','longbow','arco_composto_longo',
-    'arco_bruto_combatente','hand_crossbow','besta_duelista','besta','besta_pesada',
-    'besta_repetidora_patrulha','besta_repetidora_guerra'].includes(base);
-  if(ranged || weapon.ammo || weapon.projectile || weapon.chain_hook_range) return 'dex';
+  if(['dex','dexterity','destreza'].includes(String(weapon.stat || '').toLowerCase())) return 'dex';
+  if(_weaponIsRanged(weapon)) return 'dex';
   if((weapon.finesse || ['dagger','punhal_assassino','punhal_assassino_maior','bordao','cajado_madeira','staff'].includes(base)) && _modAtributo(player.dex) > _modAtributo(player.str_)) return 'dex';
   return 'str_';
 }
 // Percepção e visão na ficha de status. O servidor manda o valor final (`percepcao`);
-// aqui só se separa quanto vem do equipamento (Óculos do Terceiro Olho e afins) e das
-// penalidades, para o bônus do item aparecer em vez de sumir dentro do total.
+// aqui se separa quanto vem do equipamento e das penalidades, para o bônus aparecer.
 function _percepcaoDetalhesStatus(p){
   const total = Number(p?.percepcao);
   const raio = Number(p?.vision_radius);
   let equip = 0;
   for(const item of Object.values(p?.gear || {})){
     if(!item || typeof item !== 'object') continue;
-    if(item.effect === 'perception_bonus') equip += Number(item.value) || 0;
-    for(const b of (item.bonuses || [])) if(b && b.effect === 'perception_bonus') equip += Number(b.value) || 0;
+    if(['perception_bonus','percepcao','perception'].includes(item.effect)) equip += Number(item.value) || 0;
+    for(const b of (item.bonuses || []))
+      if(b && ['perception_bonus','percepcao','perception'].includes(b.effect)) equip += Number(b.value) || 0;
   }
   const pen = Number(p?.penalidades?.percepcao) || 0;
   const valor = Number.isFinite(total) ? total : Math.max(1, 10 + Math.floor((Number.isFinite(raio) ? raio : 1) / 2) + pen + equip);
@@ -32965,7 +32982,8 @@ function _menuStatusMarkup(p, opts = {}){
   const bonusDanoHabilidade = Number(p.skill_bonus_dano || 0) || 0;
   // Anéis de Impacto/Supremacia: `damage_bonus` de equipamento fica em `gear_damage_bonus`
   // e soma em todo golpe armado (o servidor o lê em `_bonus_fixo_dano_arma`).
-  const bonusDanoEquip = Number(p.gear_damage_bonus || 0) || 0;
+  const bonusDanoEquip = (Number(p.gear_damage_bonus || 0) || 0)
+    + (_weaponIsRanged(weapon) ? 0 : (Number(p.gear_melee_damage_bonus || 0) || 0));
   const bonusDano = sobrevivencia + (cancao.bonus_dano || 0) + (gl.dano || 0)
     + (p.tecnica_buff_dano_arma || 0) + bonusDanoArma + bonusDanoHabilidade + bonusDanoEquip;
   const tempCa = Number(p.temp_ca_bonus || 0);
@@ -32992,7 +33010,7 @@ function _menuStatusMarkup(p, opts = {}){
     const nomeAtrOff = _rotulo(offAttr, 'ui.atributo.sigla', offAttr);
     const levelBonus = Number(p.level_bonus ?? 1) || 0;
     const bonusArmaOff = Number(off.atk_bonus) || 0;
-    const bonusDanoOff = Number(off.damage_bonus) || 0;
+    const bonusDanoOff = (Number(off.damage_bonus) || 0) + (Number(p.gear_melee_damage_bonus) || 0);
     const acertoOff = offMod + bonusBaseAtaque + bonusAtaque + bonusArmaOff;
     const danoOff = `${off.die} ${_fmtBonus(offMod)} → ${off.die} ${_fmtBonus(offMod + sobrevivencia + bonusDanoOff)}`;
     linhasOff = linha(t('ui.ladino.mao_secundaria'), off.name || '')

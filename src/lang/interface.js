@@ -27,6 +27,7 @@ window.LANG_INTERFACE = {
   "ui.reacao_fumaca.ataque": {"pt": "{inimigo} vai atacar {alvo}. Escolha um item para reagir:", "en": "{inimigo} is about to attack {alvo}. Choose an item to react:"},
   "ui.reacao_fumaca.efeito_fumaca": {"pt": "A bomba de fumaça deixa o golpe anunciado com desvantagem e cria uma nuvem por 2 rodadas. Consome a bomba sem gastar ações.", "en": "The Smoke Bomb gives the announced attack disadvantage and creates a cloud for 2 rounds. It consumes the bomb without spending actions."},
   "ui.reacao_fumaca.efeito_flash": {"pt": "A bomba de flash exige uma jogada de ataque. Se acertar, o golpe anunciado recebe −2 e desvantagem. Consome a bomba sem gastar ações.", "en": "The Flash Bomb requires an attack roll. On a hit, the announced attack gets −2 and disadvantage. It consumes the bomb without spending actions."},
+  "ui.reacao_fumaca.efeito_cola": {"pt": "Cola: exige acerto e o inimigo testa Reflexos (CD 15 ou 18 para a superior); se falhar, seu movimento fica em zero por 2 rodadas. O ataque anunciado continua. Consome a cola sem gastar ações.", "en": "Glue: requires a hit and the enemy makes a Reflex save (DC 15, or 18 for superior); on failure, its movement becomes zero for 2 rounds. The announced attack continues. The glue is consumed without spending actions."},
   "ui.reacao_fumaca.efeito_ambos": {"pt": "Fumaça: desvantagem no golpe anunciado e nuvem por 2 rodadas. Flash: exige acerto para impor −2 e desvantagem ao golpe anunciado. Itens consumidos sem gastar ações.", "en": "Smoke: disadvantage on the announced attack and a cloud for 2 rounds. Flash: must hit to give the announced attack −2 and disadvantage. Items are consumed without spending actions."},
   "ui.reacao_fumaca.lancar": {"pt": "{heroi}: {item} (estoque: {n})", "en": "{heroi}: {item} ({n} available)"},
   "ui.reacao_fumaca.recusar": {"pt": "Não reagir", "en": "Do not react"},
@@ -168,6 +169,14 @@ window.LANG_INTERFACE = {
     "en": "Poisoned Magic Arrows +2",
     "pt": "Flechas Mágicas +2 Envenenadas"
   },
+  "cat.item.flechas_cristal_actus_envenenadas.nome": {
+    "en": "Poisoned Actus Crystal Arrows",
+    "pt": "Flechas de Cristal Actus Envenenadas"
+  },
+  "cat.item.flechas_cristal_fragmentacao_envenenadas.nome": {
+    "en": "Poisoned Fragmentation Crystal Arrows",
+    "pt": "Flechas de Cristal de Fragmentação Envenenadas"
+  },
   "cat.item.municao_envenenada": {
     "en": "{nome}",
     "pt": "{nome}"
@@ -195,6 +204,14 @@ window.LANG_INTERFACE = {
   "cat.item.virotes_magicos_mais_2_envenenados.nome": {
     "en": "Poisoned Magic Bolts +2",
     "pt": "Virotes Mágicos +2 Envenenados"
+  },
+  "cat.item.virotes_cristal_actus_envenenados.nome": {
+    "en": "Poisoned Actus Crystal Bolts",
+    "pt": "Virotes de Cristal Actus Envenenados"
+  },
+  "cat.item.virotes_cristal_fragmentacao_envenenados.nome": {
+    "en": "Poisoned Fragmentation Crystal Bolts",
+    "pt": "Virotes de Cristal de Fragmentação Envenenados"
   },
   "dado.ataque": {"en":"Attack","pt":"Ataque"},
   "dado.ataque_da_lanca": {"en":"Spear attack","pt":"Ataque da lança"},
@@ -239,6 +256,10 @@ window.LANG_INTERFACE = {
   "dado.manto_de_raios": {
     "en": "Lightning Mantle",
     "pt": "Manto de Raios"
+  },
+  "dado.cota_ourico": {
+    "en": "Hedgehog Chainmail Spikes",
+    "pt": "Espinhos da Cota do Ouriço"
   },
   "dado.ataque_furtivo_reacao": {
     "en": "Sneak Attack (reaction)",
@@ -5394,6 +5415,14 @@ window.LANG_INTERFACE = {
   "ui.inv.auto_arrow.magic_2": {
     "en": "Magic arrows +2",
     "pt": "Flechas mágicas +2"
+  },
+  "ui.inv.auto_arrow.actus": {
+    "en": "Actus Crystal arrows",
+    "pt": "Flechas de Cristal Actus"
+  },
+  "ui.inv.auto_arrow.fragmentation": {
+    "en": "Fragmentation Crystal arrows",
+    "pt": "Flechas de Cristal de Fragmentação"
   },
   "ui.inv.auto_arrow.up": {
     "en": "Move up",
@@ -11324,6 +11353,10 @@ window.LANG_INTERFACE = {
   "ui.previsao.chance": {
     "en": "{pct}% to hit",
     "pt": "{pct}% de acerto"
+  },
+  "ui.previsao.critico": {
+    "en": "Critical on {min}–20",
+    "pt": "Crítico com {min}–20"
   },
   "ui.previsao.dano": {
     "en": "~{media} damage ({expr})",

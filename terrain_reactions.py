@@ -28,6 +28,9 @@ RX_DURACAO_CHAMAS = 3
 RX_FENO_TETO = 24          # montes de feno encostados que pegam fogo juntos
 RX_DURACAO_FENO = 3        # rodadas em chamas antes de virar fuligem
 RX_DADO_FENO = "1d4"       # dano da fogueira
+RX_PALHA_TETO = 24
+RX_DURACAO_PALHA = 2       # a rodada da ignição conta como a primeira
+RX_DADO_PALHA = "1d4"
 RX_DADO_CHAMAS = "1d6"
 RX_GAS_DANO = "2d6"          # explosão de gás: dano de fogo
 RX_GAS_CD = 17               # Reflexos fixo (metade do dano)
@@ -67,6 +70,7 @@ REACOES = [
     {"id": "explodir_gas",    "elemento": RX_FIRE,      "estado": "gas",        "efeito": "_rx_explodir_gas",    "ativa": True},
     {"id": "derreter_gelo",   "elemento": RX_FIRE,      "estado": "gelo",      "efeito": "_rx_derreter_gelo",   "ativa": True},
     {"id": "incendiar_feno",  "elemento": RX_FIRE,      "estado": "feno",      "efeito": "_rx_incendiar_feno",  "ativa": True},
+    {"id": "incendiar_chao_palha", "elemento": RX_FIRE, "estado": "chao_palha", "efeito": "_rx_incendiar_chao_palha", "ativa": True},
     {"id": "incendiar_carroca_feno", "elemento": RX_FIRE, "estado": "carroca_feno", "efeito": "_rx_incendiar_carroca_feno", "ativa": True},
 ]
 
@@ -159,6 +163,8 @@ class TerrainReactions:
             return any(tile in self._rx_gas_tiles(z) for z in self._rx_gas_zonas())
         if estado == "feno":
             return self._rx_feno_em(tile) is not None
+        if estado == "chao_palha":
+            return self._rx_chao_palha_em(tile) is not None
         if estado == "carroca_feno":
             return self._rx_carroca_feno_em(tile) is not None
         return False
@@ -167,6 +173,14 @@ class TerrainReactions:
         """Monte de feno (ainda intacto) que ocupa a casa, ou None."""
         for d in getattr(self, "decorations", []):
             if d.get("type") == "monte_feno" and not d.get("queimando") and list(tile) in [list(t) for t in self._decor_tiles(d)]:
+                return d
+        return None
+
+    def _rx_chao_palha_em(self, tile):
+        """Chão de palha intacto na casa, ou None."""
+        for d in getattr(self, "decorations", []):
+            if (d.get("type") == "chao_palha" and not d.get("queimando")
+                    and list(tile) in [list(t) for t in self._decor_tiles(d)]):
                 return d
         return None
 
@@ -425,6 +439,69 @@ class TerrainReactions:
         self._rebuild_decor_index()
         await self._rx_anunciar("fuligem", zona.get("tiles", []), (zona.get("tiles") or [[0, 0]])[0])
         await self.gm_say(self._rx_T("narracao.reacao.feno_virou_cinzas"))
+
+    async def _rx_incendiar_chao_palha(self, tiles, origem, pend, prof):
+        """Acende só a palha atingida diretamente; as vizinhas pegam na próxima rodada."""
+        await self._rx_chao_palha_acender(tiles, origem)
+
+    async def _rx_chao_palha_acender(self, tiles, origem, propaga_em=None):
+        """Acende até 24 casas nesta leva; cada leva agenda a vizinha para a rodada seguinte."""
+        casas_atingidas = sorted({(int(t[0]), int(t[1])) for t in tiles}, key=lambda t: (t[1], t[0]))
+        ids, casas = [], []
+        for tile in casas_atingidas:
+            d = self._rx_chao_palha_em(tile)
+            if d is None or d.get("id") in ids:
+                continue
+            d["queimando"] = True
+            ids.append(d["id"])
+            casas.extend([list(q) for q in self._decor_tiles(d)])
+            if len(ids) >= RX_PALHA_TETO:
+                break
+        if not ids:
+            return
+        casas = [list(t) for t in sorted({(int(q[0]), int(q[1])) for q in casas}, key=lambda t: (t[1], t[0]))]
+        self._rebuild_decor_index()
+        centro = casas[0]
+        zona = {
+            "id": self._rx_id("chamas_palha"), "tipo": "chamas_piche", "feno": True,
+            "chao_palha": True, "dado": RX_DADO_PALHA, "tiles": casas, "decor_ids": ids,
+            "criado_em": self.round_num, "expira_em": self.round_num + RX_DURACAO_PALHA,
+            "propaga_em": int(propaga_em if propaga_em is not None else self.round_num + 1),
+            "propagacao_feita": False, "ativa": True, "caster": origem.get("caster_id"),
+        }
+        self.zonas_especiais.append(zona)
+        await self._rx_anunciar("incendio", casas, centro)
+        await self.broadcast({
+            "type": "spell_animation", "spell_id": "ignicao_piche", "phase": "start",
+            "animation_id": f"ignicao_palha_{self.round_num}_{centro[0]}_{centro[1]}_{self._rx_id('anim')}",
+            "origin": centro, "center": centro, "tiles": casas, "one_shot": True,
+        })
+        await self.gm_say(self._rx_T("narracao.reacao.chao_palha_pegou_fogo"))
+        zona["ignicao"] = {}
+        for alvo in self._alvos_no_inverno(casas):
+            await self._rx_fogo_piche(alvo, zona, "ignição")
+            pos = alvo.get("pos") or [0, 0]
+            zona["ignicao"][str(alvo.get("id"))] = [self.round_num, int(pos[0]), int(pos[1])]
+
+    async def _rx_chao_palha_propagar(self, zona):
+        """Acende somente as quatro casas ortogonais vizinhas desta leva."""
+        vizinhas = set()
+        for x, y in zona.get("tiles", []):
+            for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
+                tile = (int(x) + dx, int(y) + dy)
+                if self._rx_chao_palha_em(tile) is not None:
+                    vizinhas.add(tile)
+        if vizinhas:
+            origem = {"caster_id": zona.get("caster")}
+            await self._rx_chao_palha_acender(sorted(vizinhas, key=lambda t: (t[1], t[0])), origem)
+
+    async def _rx_chao_palha_acabou(self, zona):
+        """Remove a palha consumida e deixa a fuligem temporária padrão."""
+        ids = set(zona.get("decor_ids") or [])
+        self.decorations = [d for d in self.decorations if d.get("id") not in ids]
+        self._rebuild_decor_index()
+        await self._rx_anunciar("fuligem", zona.get("tiles", []), (zona.get("tiles") or [[0, 0]])[0])
+        await self.gm_say(self._rx_T("narracao.reacao.chao_palha_virou_cinzas"))
 
     async def _rx_incendiar_carroca_feno(self, tiles, origem, pend, prof):
         """Acende apenas a carroça atingida; ela vira cinza no início da rodada 5."""

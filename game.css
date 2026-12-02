@@ -988,9 +988,9 @@ input:focus { outline: none; border-color: var(--gold); }
 .shop-box h3 { color: var(--gold); font-size: 1.1rem; letter-spacing: 2px; }
 .shop-subtitle { color: var(--text2); font-size: .76rem; margin-top: -6px; }
 .shop-tabs { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
-.shop-tab { padding: 5px 14px; background: var(--bg3); border: 1px solid var(--border);
-            border-radius: var(--radius); color: var(--text2); font-size: .8rem; cursor: pointer; font-family: inherit; }
-.shop-tab.active { border-color: var(--gold); color: var(--gold); background: #1a1600; }
+.shop-tab { padding: 6px 14px; background: var(--bg3); border: 1px solid var(--border);
+            border-radius: var(--radius); color: #d1c6ad; font-size: .9rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+.shop-tab.active { border-color: var(--gold); color: #ffe08a; background: #1a1600; }
 .shop-tab:hover:not(.active) { border-color: var(--border2); }
 /* Taverna: fundo estático e frequentadores como camadas clicáveis independentes. */
 /* A cena é o MESMO palco 3:2 da prévia do editor (.cityed-tavern-preview).
@@ -1055,9 +1055,9 @@ input:focus { outline: none; border-color: var(--gold); }
 .shop-item:has(.poison-upgrade-controls){align-items:flex-start;flex-wrap:wrap}
 .shop-item:has(.poison-upgrade-controls) .shop-item-info{min-width:min(100%,270px)}
 .shop-item:has(.poison-upgrade-controls) .shop-item-price,.shop-item:has(.poison-upgrade-controls) .btn-buy{align-self:center}
-.shop-item-name { font-size: .86rem; font-weight: bold; }
-.shop-item-desc { font-size: .7rem; color: var(--text2); margin-top: 2px; }
-.shop-item-price { color: var(--gold); font-size: .86rem; font-weight: bold;
+.shop-item-name { color: #f2e6ce; font-size: .96rem; font-weight: bold; }
+.shop-item-desc { font-size: .78rem; color: #c0b8a8; margin-top: 3px; line-height: 1.35; }
+.shop-item-price { color: #f0cf70; font-size: .94rem; font-weight: bold;
                    white-space: nowrap; flex-shrink: 0; margin-right: 4px; }
 .btn-buy { padding: 5px 13px; background: var(--gold); color: #000; font-weight: bold;
            font-size: .78rem; flex-shrink: 0; font-family: inherit; }

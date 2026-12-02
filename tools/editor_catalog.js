@@ -7748,7 +7748,7 @@ window.EDITOR_CATALOG = {
           "requires": null,
           "name": "Ataque Furtivo II",
           "icon": "🗡️",
-          "description": "Ataque Furtivo também dispara se há aliado adjacente ao alvo."
+          "description": "Ataque Furtivo também dispara pelo flanco do alvo e se há aliado adjacente a ele."
         },
         {
           "id": "ladino_furtivo_3",
@@ -10158,7 +10158,7 @@ window.EDITOR_CATALOG = {
       "source_id": "ladino_furtivo_2",
       "name": "Ataque Furtivo II",
       "icon": "✦",
-      "descricao": "Ataque Furtivo também dispara se há aliado adjacente ao alvo.",
+      "descricao": "Ataque Furtivo também dispara pelo flanco do alvo e se há aliado adjacente a ele.",
       "action_type": "passiva",
       "monster_effect": "passiva_combate",
       "guild_category": "especializacao"
@@ -13875,6 +13875,30 @@ window.EDITOR_CATALOG = {
       "descricao": "Machado de Aço Damasco: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
     },
     {
+      "id": "machadinha_arremesso_ana_aco_damasco",
+      "name": "Machadinha de Arremesso Anã de Aço Damasco",
+      "emoji": "🪓",
+      "die": "1d6",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/machadinha_arremesso_ana_aco_damasco.png",
+      "allowed_classes": [
+        "warrior"
+      ],
+      "off_hand_forca": true,
+      "off_hand_stat": "str_",
+      "throw_nat1_damage_levels": 2,
+      "corrosion_max": 3,
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "material": "metal",
+      "throw_range": 3,
+      "categoria": "cortante",
+      "granted_ability": "arremesso_bruto",
+      "atk_bonus": 1,
+      "descricao": "Machadinha de Arremesso Anã de Aço Damasco: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    },
+    {
       "id": "machado_duplo_aco_damasco",
       "name": "Machado Duplo de Aço Damasco",
       "emoji": "🪓",
@@ -14549,6 +14573,30 @@ window.EDITOR_CATALOG = {
       "granted_ability": "arremesso_bruto",
       "damage_bonus": 1,
       "descricao": "Machado de Obsidiana de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+    },
+    {
+      "id": "machadinha_arremesso_ana_obsidiana_ferro",
+      "name": "Machadinha de Arremesso Anã de Obsidiana de Ferro",
+      "emoji": "🪓",
+      "die": "1d6",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/machadinha_arremesso_ana_obsidiana_ferro.png",
+      "allowed_classes": [
+        "warrior"
+      ],
+      "off_hand_forca": true,
+      "off_hand_stat": "str_",
+      "throw_nat1_damage_levels": 2,
+      "corrosion_max": 1,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "metal",
+      "throw_range": 3,
+      "categoria": "cortante",
+      "granted_ability": "arremesso_bruto",
+      "damage_bonus": 1,
+      "descricao": "Machadinha de Arremesso Anã de Obsidiana de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
     },
     {
       "id": "machado_duplo_obsidiana_ferro",
@@ -15240,6 +15288,29 @@ window.EDITOR_CATALOG = {
       "descricao": "Machado de Liga de Titânio: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
     },
     {
+      "id": "machadinha_arremesso_ana_liga_titanio",
+      "name": "Machadinha de Arremesso Anã de Liga de Titânio",
+      "emoji": "🪓",
+      "die": "1d6",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/machadinha_arremesso_ana_liga_titanio.png",
+      "allowed_classes": [
+        "warrior"
+      ],
+      "off_hand_forca": true,
+      "off_hand_stat": "str_",
+      "throw_nat1_damage_levels": 2,
+      "corrosion_max": 3,
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "material": "metal",
+      "throw_range": 3,
+      "categoria": "cortante",
+      "granted_ability": "arremesso_bruto",
+      "descricao": "Machadinha de Arremesso Anã de Liga de Titânio: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    },
+    {
       "id": "machado_duplo_liga_titanio",
       "name": "Machado Duplo de Liga de Titânio",
       "emoji": "🪓",
@@ -15863,6 +15934,463 @@ window.EDITOR_CATALOG = {
       "descricao": "Lança Enorme de Prata: 1d10 de dano perfurante, usando Força. Alcance: 2 casas ortogonais à frente ou 1 casa diagonal adjacente. Também pode ser arremessada até 3 casas. Requer as duas mãos. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Recebe um encantamento raro +1 no acerto e no dano."
     },
     {
+      "id": "dagger_cristal_actus",
+      "name": "Adaga de Cristal Actus",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "icon": "assets/itens/dagger_cristal_actus.png",
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "throw_range": 3,
+      "categoria": "perfurante",
+      "descricao": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "chicote_cristal_actus",
+      "name": "Chicote de Cristal Actus",
+      "emoji": "🪢",
+      "die": "1d4",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/chicote_cristal_actus.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "range": 2,
+      "categoria": "cortante",
+      "descricao": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "lanca_curta_cristal_actus",
+      "name": "Lança Curta de Cristal Actus",
+      "emoji": "🔱",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/lanca_curta_cristal_actus.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "throw_range": 4,
+      "categoria": "perfurante",
+      "descricao": "Lança Curta: 1d6 de dano perfurante, usando Força. Também pode ser arremessada até 4 casas. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "shortsword_cristal_actus",
+      "name": "Espada Curta de Cristal Actus",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/shortsword_cristal_actus.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 18,
+      "categoria": "cortante",
+      "descricao": "Espada Curta: 1d6 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "sword_cristal_actus",
+      "name": "Espada Curta de Ferro Serrilhado de Cristal Actus",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/sword_cristal_actus.png",
+      "corrosion_max": 2,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "descricao": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico natural com 19–20. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "rapieira_do_dueto_cristal_actus",
+      "name": "Rapieira do Dueto de Cristal Actus",
+      "emoji": "🗡️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/rapieira_do_dueto_cristal_actus.png",
+      "allowed_classes": [
+        "bard"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "categoria": "perfurante",
+      "bardo_lira_counter_d4": true,
+      "descricao": "Arma mundana exclusiva do Bardo: rapieira de uma mão que causa 1d6 perfurante usando Destreza. Enquanto a Lira estiver equipada na mão secundária e o Dueto Marcial estiver ativo, o primeiro contra-ataque gratuito do Bardo em cada rodada causa +1d4 de dano perfurante. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "machado_basico_cristal_actus",
+      "name": "Machado de Ferro de Cristal Actus",
+      "emoji": "🪓",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/machado_basico_cristal_actus.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "cleric",
+        "ranger",
+        "paladin"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "throw_range": 2,
+      "categoria": "cortante",
+      "granted_ability": "arremesso_bruto",
+      "descricao": "Machado de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "machadinha_arremesso_ana_cristal_actus",
+      "name": "Machadinha de Arremesso Anã de Cristal Actus",
+      "emoji": "🪓",
+      "die": "1d6",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/machadinha_arremesso_ana_cristal_actus.png",
+      "allowed_classes": [
+        "warrior"
+      ],
+      "off_hand_forca": true,
+      "off_hand_stat": "str_",
+      "throw_nat1_damage_levels": 2,
+      "corrosion_max": 3,
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "throw_range": 3,
+      "categoria": "cortante",
+      "granted_ability": "arremesso_bruto",
+      "descricao": "Machadinha de Arremesso Anã: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "lanca_cristal_actus",
+      "name": "Lança de Cristal Actus",
+      "emoji": "🔱",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/lanca_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "reach": "lanca",
+      "throw_range": 4,
+      "categoria": "perfurante",
+      "descricao": "Lança: 1d8 de dano perfurante, usando Força. Alcance: 2 casas ortogonais à frente ou 1 casa diagonal adjacente. Também pode ser arremessada até 4 casas. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "lanca_enorme_cristal_actus",
+      "name": "Lança Enorme de Cristal Actus",
+      "emoji": "🔱",
+      "die": "1d10",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/lanca_enorme_cristal_actus.png",
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "reach": "lanca",
+      "throw_range": 3,
+      "categoria": "perfurante",
+      "descricao": "Lança Enorme: causa 1d10 perfurante + Força, alcança 2 casas em linha ortogonal ou 1 casa na diagonal e pode ser arremessada até 3 casas. Exige duas mãos de heróis; ogros conseguem empunhá-la com uma mão. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "longsword_cristal_actus",
+      "name": "Espada Longa de Cristal Actus",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/longsword_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 18,
+      "categoria": "cortante",
+      "descricao": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "gancho_corrente_cristal_actus",
+      "name": "Gancho de Corrente de Cristal Actus",
+      "emoji": "🪝",
+      "die": "1d6",
+      "stat": "dex",
+      "icon": "assets/itens/gancho_corrente_cristal_actus.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "range": 3,
+      "chain_hook_range": 3,
+      "chain_pull_distance": 2,
+      "chain_pull_cooldown": 10,
+      "chain_pull_save_dc": 13,
+      "categoria": "perfurante",
+      "descricao": "Gancho de Corrente mundano: causa 1d6 perfurante usando Destreza, alcança 3 casas em linha reta e exige linha de visão. Uma vez a cada 10 rodadas, ao acertar, o alvo testa Fortitude CD 13; se falhar, é puxado até 2 casas em direção ao portador. Obstáculos e criaturas bloqueiam o deslocamento; um alvo puxado para um abismo sofre a queda normal. Usável por Bardo, Ladino, Paladino e Guerreiro. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "gancho_escorpiao_superior_cristal_actus",
+      "name": "Gancho do Escorpião Superior de Cristal Actus",
+      "emoji": "🪝",
+      "die": "1d6",
+      "stat": "dex",
+      "icon": "assets/itens/gancho_escorpiao_superior_cristal_actus.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "range": 5,
+      "chain_hook_range": 5,
+      "chain_pull_distance": 3,
+      "chain_pull_cooldown": 10,
+      "chain_pull_save_dc": 13,
+      "categoria": "perfurante",
+      "descricao": "Gancho do Escorpião Superior mundano: causa 1d6 perfurante usando Destreza, alcança 5 casas em linha reta e exige linha de visão. Uma vez a cada 10 rodadas, ao acertar, o alvo testa Fortitude CD 13; se falhar, é puxado até 3 casas em direção ao portador. Obstáculos e criaturas bloqueiam o deslocamento; um alvo puxado para um abismo sofre a queda normal. Usável por Bardo, Ladino, Paladino e Guerreiro. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "machado_duplo_cristal_actus",
+      "name": "Machado Duplo de Cristal Actus",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/machado_duplo_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "extra_attack_on_crit_min_nat": 19,
+      "categoria": "cortante",
+      "descricao": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "bastsword_cristal_actus",
+      "name": "Espada Bastarda de Cristal Actus",
+      "emoji": "⚔️",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/bastsword_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 18,
+      "categoria": "cortante",
+      "descricao": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "machado_orc_cristal_actus",
+      "name": "Machado de Guerra Órquico de Cristal Actus",
+      "emoji": "🪓",
+      "die": "1d12",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/machado_orc_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_nat20_multiplier": 3,
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "descricao": "Machado de Guerra Órquico: 1d12 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 19–20: dano multiplicado por 3. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "alabarda_cristal_actus",
+      "name": "Alabarda de Cristal Actus",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/alabarda_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "range": 2,
+      "categoria": "perfurante",
+      "descricao": "Alabarda: 1d10 de dano perfurante, usando Força. Alcance: 2 casas em linha reta. Requer as duas mãos. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "espada2m_cristal_actus",
+      "name": "Espada de 2 Mãos de Cristal Actus",
+      "emoji": "⚔️",
+      "die": "2d6",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/espada2m_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 18,
+      "categoria": "cortante",
+      "descricao": "Espada de 2 Mãos: 2d6 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "bordao_basalto_oxis",
+      "name": "Bordão de Basalto Óxis",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/bordao_basalto_oxis.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_min_nat_roll": 19,
+      "categoria": "contundente",
+      "descricao": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "cajado_madeira_basalto_oxis",
+      "name": "Cajado de Madeira de Basalto Óxis",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/cajado_madeira_basalto_oxis.png",
+      "material": "basalto_oxis",
+      "crit_min_nat_roll": 19,
+      "reach": "cajado",
+      "categoria": "contundente",
+      "descricao": "Cajado de Madeira: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "staff_basalto_oxis",
+      "name": "Cajado Arcano de Basalto Óxis",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/staff_basalto_oxis.png",
+      "allowed_classes": [
+        "mage",
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_min_nat_roll": 19,
+      "reach": "cajado",
+      "categoria": "contundente",
+      "descricao": "Cajado Arcano: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "maca_basalto_oxis",
+      "name": "Maça de Basalto Óxis",
+      "emoji": "🔨",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/maca_basalto_oxis.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_nat20_multiplier": 3,
+      "crit_min_nat_roll": 19,
+      "categoria": "contundente",
+      "descricao": "Maça: 1d6 de dano contundente, usando Força. Crítico natural com 19–20: dano multiplicado por 3. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "warhammer_basalto_oxis",
+      "name": "Martelo de Guerra de Basalto Óxis",
+      "emoji": "🔨",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/warhammer_basalto_oxis.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_nat20_multiplier": 3,
+      "crit_min_nat_roll": 19,
+      "categoria": "contundente",
+      "descricao": "Martelo de Guerra: 1d8 de dano contundente, usando Força. Crítico natural com 19–20: dano multiplicado por 3. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "mangual_basalto_oxis",
+      "name": "Mangual de Basalto Óxis",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/mangual_basalto_oxis.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_nat20_multiplier": 2.5,
+      "crit_min_nat_roll": 19,
+      "reach": "mangual",
+      "categoria": "contundente",
+      "descricao": "Mangual: 1d8 de dano contundente, usando Força. Alcance: qualquer uma das 8 casas adjacentes, incluindo diagonais. Crítico natural com 19–20: dano multiplicado por 2.5. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "marreta_basalto_oxis",
+      "name": "Marreta de Basalto Óxis",
+      "emoji": "🔨",
+      "die": "2d8",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/marreta_basalto_oxis.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_min_nat_roll": 19,
+      "categoria": "contundente",
+      "ignora_reducao_dano": 1,
+      "descricao": "Marreta: 2d8 de dano contundente, usando Força. Requer as duas mãos. Ignora 1 ponto total de redução de dano por golpe. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
       "id": "escudo_p",
       "name": "Escudo Pequeno",
       "emoji": "🛡️",
@@ -16083,6 +16611,24 @@ window.EDITOR_CATALOG = {
       "ac_bonus": 1
     },
     {
+      "id": "manto_coracao_rubro",
+      "name": "Manto do Coração Rubro",
+      "emoji": "🧣",
+      "icon": "assets/itens/manto_coracao_rubro.png",
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 1,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 2
+        }
+      ],
+      "descricao": "Manto leve: +1 de Classe de Armadura e +2 de vida máxima enquanto equipado. Pode ser corroído pelo Devorador Orgânico."
+    },
+    {
       "id": "manto_linho_engomado",
       "name": "Manto de Linho Engomado",
       "emoji": "🧣",
@@ -16093,6 +16639,24 @@ window.EDITOR_CATALOG = {
       "kind": "armor",
       "ac_bonus": 2,
       "descricao": "Manto mundano de linho espesso e engomado, com capuz e bordados reforçados. Concede +2 CA total. Pode ser corroído pelo Devorador Orgânico."
+    },
+    {
+      "id": "manto_segunda_vida",
+      "name": "Manto da Segunda Vida",
+      "emoji": "🧣",
+      "icon": "assets/itens/manto_segunda_vida.png",
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 2,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 5
+        }
+      ],
+      "descricao": "Manto leve de linho: +2 de Classe de Armadura e +5 de vida máxima enquanto equipado. Pode ser corroído pelo Devorador Orgânico."
     },
     {
       "id": "manto_seda_aracne",
@@ -16169,6 +16733,88 @@ window.EDITOR_CATALOG = {
       ],
       "kind": "armor",
       "ac_bonus": 2
+    },
+    {
+      "id": "couro_do_vigor",
+      "name": "Couro do Vigor",
+      "emoji": "🥋",
+      "icon": "assets/itens/couro_do_vigor.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 2
+        }
+      ],
+      "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +2 de vida máxima enquanto equipada. Pode ser corroída pelo Devorador Orgânico."
+    },
+    {
+      "id": "couro_do_andarilho",
+      "name": "Couro do Andarilho",
+      "emoji": "🥋",
+      "icon": "assets/itens/couro_do_andarilho.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "fome_max",
+          "value": 5
+        },
+        {
+          "effect": "sede_max",
+          "value": 5
+        }
+      ],
+      "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +5 aos máximos de fome e sede enquanto equipada. Pode ser corroída pelo Devorador Orgânico."
+    },
+    {
+      "id": "couro_da_fera",
+      "name": "Couro da Fera",
+      "emoji": "🥋",
+      "icon": "assets/itens/couro_da_fera.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "melee_damage_bonus",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +1 de dano em ataques corpo a corpo enquanto equipada. Pode ser corroída pelo Devorador Orgânico."
     },
     {
       "id": "leather_plate",
@@ -16306,6 +16952,106 @@ window.EDITOR_CATALOG = {
       "ac_bonus": 4
     },
     {
+      "id": "cota_coracao_ferro",
+      "name": "Cota do Coração de Ferro",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_coracao_ferro.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 4,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 4
+        },
+        {
+          "effect": "save_bonus",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de malha mágica: mantém +4 CA e concede +4 de vida máxima e +1 em todos os testes de resistência enquanto equipada."
+    },
+    {
+      "id": "cota_malha_mais_1",
+      "name": "Cota de Malha +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_malha_mais_1.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "save_bonus",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de Malha +1: concede +1 CA sobre a cota comum (+5 CA total), +1 em todos os testes de resistência e tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes reduzem a CA e o próximo nível destrói a peça."
+    },
+    {
+      "id": "cota_passo_ferro",
+      "name": "Cota do Passo de Ferro",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_passo_ferro.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 4,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "spd",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de malha mágica: concede +4 CA e +1 quadrado de movimento enquanto equipada."
+    },
+    {
+      "id": "cota_ourico",
+      "name": "Cota do Ouriço",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_ourico.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 4,
+      "magical": true,
+      "descricao": "Cota de malha mágica coberta de espinhos. Uma vez por rodada, o primeiro atacante que acertar o usuário com um ataque corpo a corpo sofre automaticamente 1d4 de dano perfurante."
+    },
+    {
       "id": "bronze_armor",
       "name": "Armadura de Bronze",
       "emoji": "🪖",
@@ -16318,6 +17064,85 @@ window.EDITOR_CATALOG = {
       ],
       "kind": "armor",
       "ac_bonus": 5
+    },
+    {
+      "id": "armadura_bronze_brasa",
+      "name": "Armadura de Bronze da Brasa",
+      "emoji": "🪖",
+      "icon": "assets/itens/armadura_bronze_brasa.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "fire",
+          "value": 3
+        }
+      ],
+      "descricao": "Armadura de bronze mágica: concede +5 CA e reduz em 3 cada instância de dano de fogo recebido enquanto equipada."
+    },
+    {
+      "id": "armadura_bronze_bastiao_dourado",
+      "name": "Armadura de Bronze do Bastião Dourado",
+      "emoji": "🪖",
+      "icon": "assets/itens/armadura_bronze_bastiao_dourado.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 2
+        }
+      ],
+      "descricao": "Armadura de bronze mágica: concede +5 CA e reduz em 2 cada instância de dano físico recebido enquanto equipada."
+    },
+    {
+      "id": "armadura_bronze_olho_aguia",
+      "name": "Armadura de Bronze do Olho de Águia",
+      "emoji": "🪖",
+      "icon": "assets/itens/armadura_bronze_olho_aguia.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "dex",
+          "value": 1
+        },
+        {
+          "effect": "percepcao",
+          "value": 1
+        },
+        {
+          "effect": "vision",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de bronze mágica: concede +5 CA, +1 em Destreza, +1 em Percepção e +1 de visão enquanto equipada."
     },
     {
       "id": "leather_mail",
@@ -17244,6 +18069,52 @@ window.EDITOR_CATALOG = {
       "descricao": "Pacote com 10 virotes mágicos. Cada disparo concede +2 no acerto e no dano."
     },
     {
+      "id": "flechas_cristal_actus",
+      "name": "Flechas de Cristal Actus (×10)",
+      "emoji": "🏹",
+      "icon": "assets/itens/flechas_cristal_actus.png",
+      "crit_min_nat_roll": 19,
+      "item_slot": "ammo",
+      "effect": "ammo",
+      "ammo_type": "flechas_cristal_actus",
+      "ammo_count": 10,
+      "descricao": "Pacote com 10 flechas. Cada disparo que acerta com resultado natural 19 ou 20 é crítico. Se a arma já tiver margem crítica mais ampla, prevalece a da arma; as faixas não se somam. Uma flecha é consumida a cada disparo, mesmo que erre."
+    },
+    {
+      "id": "virotes_cristal_actus",
+      "name": "Virotes de Cristal Actus (×10)",
+      "emoji": "🏹",
+      "icon": "assets/itens/virotes_cristal_actus.png",
+      "crit_min_nat_roll": 19,
+      "item_slot": "ammo",
+      "effect": "ammo",
+      "ammo_type": "virotes_cristal_actus",
+      "ammo_count": 10,
+      "descricao": "Pacote com 10 virotes. Cada disparo que acerta com resultado natural 19 ou 20 é crítico. Se a arma já tiver margem crítica mais ampla, prevalece a da arma; as faixas não se somam. Um virote é consumido a cada disparo, mesmo que erre."
+    },
+    {
+      "id": "flechas_cristal_fragmentacao",
+      "name": "Flechas de Cristal de Fragmentação (×10)",
+      "emoji": "🏹",
+      "icon": "assets/itens/flechas_cristal_fragmentacao.png",
+      "item_slot": "ammo",
+      "effect": "ammo",
+      "ammo_type": "flechas_cristal_fragmentacao",
+      "ammo_count": 10,
+      "descricao": "Pacote com 10 flechas. Não amplia a margem crítica. Em um acerto crítico, usa multiplicador ×3 no dado da arma + modificador do atributo, substituindo o multiplicador crítico normal da arma, sem acumular. Bônus fixos e danos adicionais são somados normalmente, sem multiplicação. Uma flecha é consumida a cada disparo, mesmo que erre."
+    },
+    {
+      "id": "virotes_cristal_fragmentacao",
+      "name": "Virotes de Cristal de Fragmentação (×10)",
+      "emoji": "🏹",
+      "icon": "assets/itens/virotes_cristal_fragmentacao.png",
+      "item_slot": "ammo",
+      "effect": "ammo",
+      "ammo_type": "virotes_cristal_fragmentacao",
+      "ammo_count": 10,
+      "descricao": "Pacote com 10 virotes. Não amplia a margem crítica. Em um acerto crítico, usa multiplicador ×3 no dado da arma + modificador do atributo, substituindo o multiplicador crítico normal da arma, sem acumular. Bônus fixos e danos adicionais são somados normalmente, sem multiplicação. Um virote é consumido a cada disparo, mesmo que erre."
+    },
+    {
       "id": "virote_incendiario",
       "name": "Virotes Incendiários (×5)",
       "emoji": "🔥",
@@ -17519,9 +18390,21 @@ window.EDITOR_CATALOG = {
       "id": "ring_vita",
       "name": "Anel da Vitalidade",
       "emoji": "💍",
+      "icon": "assets/itens/anel_vitalidade_coracao.png",
       "item_slot": "ring",
       "effect": "maxhp",
-      "value": 5
+      "value": 5,
+      "descricao": "+5 de vida máxima enquanto equipado."
+    },
+    {
+      "id": "anel_vitalidade_menor",
+      "name": "Anel da Vitalidade Menor",
+      "emoji": "💍",
+      "icon": "assets/itens/anel_vitalidade_menor.png",
+      "item_slot": "ring",
+      "effect": "maxhp",
+      "value": 2,
+      "descricao": "+2 de vida máxima enquanto equipado."
     },
     {
       "id": "anel_touro_ferro",
@@ -17748,7 +18631,13 @@ window.EDITOR_CATALOG = {
       "item_slot": "head",
       "effect": "vision",
       "value": 1,
-      "descricao": "+1 de visão enquanto equipada."
+      "bonuses": [
+        {
+          "effect": "percepcao",
+          "value": 1
+        }
+      ],
+      "descricao": "+1 de visão e +1 de Percepção enquanto equipada."
     },
     {
       "id": "boina_alerta",
@@ -17931,9 +18820,21 @@ window.EDITOR_CATALOG = {
       "id": "amulet",
       "name": "Amuleto da Sorte",
       "emoji": "📿",
+      "icon": "assets/itens/amuleto_sorte_coracao.png",
       "item_slot": "item",
       "effect": "maxhp",
-      "value": 5
+      "value": 5,
+      "descricao": "+5 de vida máxima enquanto equipado."
+    },
+    {
+      "id": "amuleto_sorte_menor",
+      "name": "Amuleto da Sorte Menor",
+      "emoji": "📿",
+      "icon": "assets/itens/amuleto_sorte_menor.png",
+      "item_slot": "item",
+      "effect": "maxhp",
+      "value": 2,
+      "descricao": "+2 de vida máxima enquanto equipado."
     },
     {
       "id": "talisma_despertar_forca",
@@ -19783,6 +20684,171 @@ window.EDITOR_CATALOG = {
       "damage_bonus": 1,
       "magical": true,
       "descricao": "Martelo de Guerra de Liga de Titânio: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "dagger_cristal_actus_magica",
+      "name": "Adaga de Cristal Actus Mágica +1",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "icon": "assets/itens/dagger_cristal_actus.png",
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "throw_range": 3,
+      "categoria": "perfurante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "chicote_cristal_actus_magica",
+      "name": "Chicote de Cristal Actus Mágica +1",
+      "emoji": "🪢",
+      "die": "1d4",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/chicote_cristal_actus.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "range": 2,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "shortsword_cristal_actus_magica",
+      "name": "Espada Curta de Cristal Actus Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/shortsword_cristal_actus.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 18,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Curta: 1d6 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "sword_cristal_actus_magica",
+      "name": "Espada Curta de Ferro Serrilhado de Cristal Actus Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/sword_cristal_actus.png",
+      "corrosion_max": 2,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico natural com 19–20. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "longsword_cristal_actus_magica",
+      "name": "Espada Longa de Cristal Actus Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/longsword_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 18,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "bordao_basalto_oxis_magica",
+      "name": "Bordão de Basalto Óxis Mágica +1",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/bordao_basalto_oxis.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_min_nat_roll": 19,
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "maca_basalto_oxis_magica",
+      "name": "Maça de Basalto Óxis Mágica +1",
+      "emoji": "🔨",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/maca_basalto_oxis.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_nat20_multiplier": 3,
+      "crit_min_nat_roll": 19,
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Maça: 1d6 de dano contundente, usando Força. Crítico natural com 19–20: dano multiplicado por 3. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "warhammer_basalto_oxis_magica",
+      "name": "Martelo de Guerra de Basalto Óxis Mágica +1",
+      "emoji": "🔨",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/warhammer_basalto_oxis.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_nat20_multiplier": 3,
+      "crit_min_nat_roll": 19,
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Martelo de Guerra: 1d8 de dano contundente, usando Força. Crítico natural com 19–20: dano multiplicado por 3. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
     },
     {
       "id": "espada2m_magica",
@@ -22436,6 +23502,21 @@ window.EDITOR_CATALOG = {
       "loot_capaz": false,
       "special": null,
       "image": null
+    },
+    {
+      "type": "chao_palha",
+      "nome": "Chão de Palha",
+      "emoji": "🌾",
+      "size": [
+        1,
+        1
+      ],
+      "gira": false,
+      "alto": false,
+      "pisavel": true,
+      "loot_capaz": false,
+      "special": null,
+      "image": "chao_palha.png"
     },
     {
       "type": "espantalho",

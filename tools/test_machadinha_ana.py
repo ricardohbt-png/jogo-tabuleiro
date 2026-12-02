@@ -288,7 +288,7 @@ vm.runInContext(fs.readFileSync('src/lang/interface.js','utf8'),c);
 vm.runInContext(fs.readFileSync('src/lang/catalogo.js','utf8'),c);
 c.t=(key,args={})=>(c.window.LANG_STRINGS[key]?.pt||key).replace(/\{(\w+)\}/g,(_,k)=>args[k]??'');
 const source=fs.readFileSync('game.js','utf8');
-vm.runInContext(source.slice(source.indexOf('function _weaponAttributeKey('),
+vm.runInContext(source.slice(source.indexOf('function _weaponIsRanged('),
   source.indexOf('function _menuStatusMarkup(')),c);
 vm.runInContext(source.slice(source.indexOf('function renderLinhaTooltip('),
   source.indexOf('function gerarHabilidadesEspeciais(')),c);

@@ -20924,6 +20924,50 @@ window.EDITOR_DUNGEONS = [
           ]
         },
         {
+          "id": "treino_furtivo_costas",
+          "pos": [
+            9,
+            7
+          ],
+          "falante": {
+            "nome": "Mestre de Armas",
+            "emoji": "🎓",
+            "retrato": "assets/portraits/mestre_de_armas.png"
+          },
+          "texto": "Nem sempre é preciso se esconder: o Ataque Furtivo também acontece quando você golpeia pelas costas. Os bonecos olham para o sul. Sem se esconder, vá para a casa atrás de um deles e ataque.",
+          "trigger": {
+            "tipo": "sala"
+          },
+          "classe": "rogue",
+          "sala_exclusiva": true,
+          "tarefa": {
+            "tipo": "usar_habilidade",
+            "vezes": 1,
+            "texto_curto": "Acerte um Ataque Furtivo pelas costas, sem se esconder",
+            "alvo": "ataque_furtivo",
+            "requer_setor": "costas",
+            "requer_visivel": true
+          },
+          "ordem": 9,
+          "guia": [
+            {
+              "id": "olhar",
+              "texto": "ui.tutorial.guia.treino_furtivo_costas.olhar.texto",
+              "porque": "ui.tutorial.guia.treino_furtivo_costas.olhar.porque",
+              "ui": "monstro:boneco_treino"
+            },
+            {
+              "id": "costas",
+              "texto": "ui.tutorial.guia.treino_furtivo_costas.costas.texto",
+              "porque": "ui.tutorial.guia.treino_furtivo_costas.costas.porque",
+              "ui": "casa:[11,6]",
+              "dica": [
+                "ui.tutorial.guia.treino_furtivo_costas.costas.dica.1"
+              ]
+            }
+          ]
+        },
+        {
           "id": "treino_veneno",
           "pos": [
             9,
@@ -20940,7 +20984,7 @@ window.EDITOR_DUNGEONS = [
           },
           "classe": "rogue",
           "sala_exclusiva": true,
-          "ordem": 9,
+          "ordem": 10,
           "tarefa": {
             "tipo": "usar_habilidade",
             "vezes": 1,
@@ -20973,7 +21017,7 @@ window.EDITOR_DUNGEONS = [
           },
           "classe": "rogue",
           "sala_exclusiva": true,
-          "ordem": 10,
+          "ordem": 11,
           "tarefa": {
             "tipo": "atacar",
             "vezes": 1,
@@ -21007,7 +21051,7 @@ window.EDITOR_DUNGEONS = [
           },
           "classe": "rogue",
           "sala_exclusiva": true,
-          "ordem": 11,
+          "ordem": 12,
           "tarefa": {
             "tipo": "usar_habilidade",
             "vezes": 1,
@@ -22299,7 +22343,7 @@ window.EDITOR_DUNGEONS = [
             "tipo": "sala"
           },
           "classe": "rogue",
-          "ordem": 12,
+          "ordem": 13,
           "tarefa": {
             "tipo": "mover_ate",
             "alvo": [
@@ -210820,7 +210864,7 @@ window.EDITOR_DUNGEONS = [
       "start_mode": "entrance",
       "grid": {
         "w": 24,
-        "h": 18
+        "h": 19
       },
       "tiles": [
         [
@@ -211085,69 +211129,6 @@ window.EDITOR_DUNGEONS = [
         ],
         [
           0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0
-        ],
-        [
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
           0,
           0,
           0,
@@ -211157,86 +211138,19 @@ window.EDITOR_DUNGEONS = [
           0,
           0,
           0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          1,
-          1,
           1,
           1,
           1,
           1,
           1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          1,
           1,
           1,
           1,
           1,
           1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
           1,
           1,
           1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
           0
         ],
         [
@@ -211261,6 +211175,162 @@ window.EDITOR_DUNGEONS = [
           0,
           0,
           0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
           0,
           0,
           0
@@ -211325,8 +211395,8 @@ window.EDITOR_DUNGEONS = [
         },
         {
           "id": 2,
-          "x": 1,
-          "y": 10,
+          "x": 13,
+          "y": 12,
           "w": 8,
           "h": 6,
           "role": "monster",
@@ -211341,6 +211411,8 @@ window.EDITOR_DUNGEONS = [
       },
       "hero_spawns": [],
       "exit": null,
+      "routes": [],
+      "route_exits": [],
       "monsters": [
         {
           "type": "troll",
@@ -211350,7 +211422,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 1,
           "boss": true,
-          "target": true
+          "target": true,
+          "source_id": "mob_0"
         },
         {
           "type": "orc_guerreiro",
@@ -211360,7 +211433,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 1,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_1"
         },
         {
           "type": "goblin_arqueiro",
@@ -211370,7 +211444,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 1,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_2"
         },
         {
           "type": "goblin_arqueiro",
@@ -211380,57 +211455,48 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 1,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_3"
         },
         {
           "type": "bugbear_sombras",
           "pos": [
-            5,
-            14
+            17,
+            16
           ],
           "room_id": 2,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_4"
         },
         {
           "type": "aranha_sombria",
           "pos": [
-            2,
-            13
+            14,
+            15
           ],
           "room_id": 2,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_5"
         },
         {
           "type": "aranha_sombria",
           "pos": [
-            7,
-            13
+            19,
+            15
           ],
           "room_id": 2,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_6"
         }
       ],
       "chests": [
         {
           "pos": [
-            7,
-            11
-          ],
-          "gold": 30,
-          "items": [
-            {
-              "id": "anel_garra_negra"
-            }
-          ],
-          "key_objective": false
-        },
-        {
-          "pos": [
-            16,
-            14
+            4,
+            15
           ],
           "gold": 0,
           "items": [
@@ -211457,18 +211523,22 @@ window.EDITOR_DUNGEONS = [
             }
           ],
           "key_objective": false
-        }
-      ],
-      "traps": [
+        },
         {
-          "id": "trap_0",
-          "tipo": "teto_esmagador",
           "pos": [
-            14,
-            14
-          ]
+            19,
+            13
+          ],
+          "gold": 30,
+          "items": [
+            {
+              "id": "anel_garra_negra"
+            }
+          ],
+          "key_objective": false
         }
       ],
+      "traps": [],
       "decorations": [
         {
           "id": "trono_fonte",
@@ -211489,8 +211559,8 @@ window.EDITOR_DUNGEONS = [
           "id": "trono_estante",
           "type": "estante_livros",
           "pos": [
-            6,
-            8
+            18,
+            10
           ],
           "facing": [
             0,
@@ -211574,12 +211644,12 @@ window.EDITOR_DUNGEONS = [
             ]
           },
           "key_objective": false,
+          "escondido": true,
+          "cd_busca": 15,
           "vscale": [
             1.5,
             1.5
-          ],
-          "escondido": true,
-          "cd_busca": 15
+          ]
         },
         {
           "id": "decor_2",
@@ -211620,23 +211690,6 @@ window.EDITOR_DUNGEONS = [
           ]
         },
         {
-          "id": "decor_4",
-          "type": "gaiola",
-          "pos": [
-            2,
-            11
-          ],
-          "facing": [
-            0,
-            1
-          ],
-          "loot": null,
-          "key_objective": false,
-          "disable_trap_ids": [
-            "trap_0"
-          ]
-        },
-        {
           "id": "decor_5",
           "type": "gaiola",
           "pos": [
@@ -211670,11 +211723,25 @@ window.EDITOR_DUNGEONS = [
           "key_objective": false
         },
         {
+          "id": "decor_4",
+          "type": "gaiola",
+          "pos": [
+            14,
+            13
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false
+        },
+        {
           "id": "trono_barril_esconderijo",
           "type": "barril",
           "pos": [
-            1,
-            15
+            13,
+            17
           ],
           "facing": [
             0,
@@ -211688,73 +211755,163 @@ window.EDITOR_DUNGEONS = [
               }
             ]
           },
+          "key_objective": false,
           "escondido": true,
           "cd_busca": 15
         }
       ],
       "secret_passages": [
         {
-          "id": "trono_passagem",
+          "id": "passage_6",
           "type": "mechanism",
           "pos": [
-            4,
-            9
+            17,
+            11
           ],
+          "wall_material": "enegrecida",
           "key_decor_ids": [
             "trono_estante"
           ],
           "keys_mode": "any"
         },
         {
-          "id": "passage_1",
+          "id": "passage_7",
           "type": "illusion",
           "pos": [
-            13,
-            14
+            4,
+            9
           ],
           "wall_material": "enegrecida",
           "key_decor_ids": [],
           "keys_mode": "any"
         },
         {
-          "id": "passage_2",
+          "id": "passage_8",
           "type": "illusion",
           "pos": [
-            12,
-            14
+            4,
+            10
           ],
           "wall_material": "enegrecida",
           "key_decor_ids": [],
           "keys_mode": "any"
         },
         {
-          "id": "passage_3",
+          "id": "passage_9",
           "type": "illusion",
           "pos": [
-            11,
-            14
+            3,
+            10
           ],
           "wall_material": "enegrecida",
           "key_decor_ids": [],
           "keys_mode": "any"
         },
         {
-          "id": "passage_4",
+          "id": "passage_10",
           "type": "illusion",
           "pos": [
-            10,
-            14
+            5,
+            10
           ],
           "wall_material": "enegrecida",
           "key_decor_ids": [],
           "keys_mode": "any"
         },
         {
-          "id": "passage_5",
+          "id": "passage_11",
           "type": "illusion",
           "pos": [
-            9,
-            14
+            5,
+            11
+          ],
+          "wall_material": "enegrecida",
+          "key_decor_ids": [],
+          "keys_mode": "any"
+        },
+        {
+          "id": "passage_12",
+          "type": "illusion",
+          "pos": [
+            4,
+            11
+          ],
+          "wall_material": "enegrecida",
+          "key_decor_ids": [],
+          "keys_mode": "any"
+        },
+        {
+          "id": "passage_13",
+          "type": "illusion",
+          "pos": [
+            3,
+            11
+          ],
+          "wall_material": "enegrecida",
+          "key_decor_ids": [],
+          "keys_mode": "any"
+        },
+        {
+          "id": "passage_14",
+          "type": "illusion",
+          "pos": [
+            5,
+            12
+          ],
+          "wall_material": "enegrecida",
+          "key_decor_ids": [],
+          "keys_mode": "any"
+        },
+        {
+          "id": "passage_15",
+          "type": "illusion",
+          "pos": [
+            4,
+            12
+          ],
+          "wall_material": "enegrecida",
+          "key_decor_ids": [],
+          "keys_mode": "any"
+        },
+        {
+          "id": "passage_16",
+          "type": "illusion",
+          "pos": [
+            3,
+            12
+          ],
+          "wall_material": "enegrecida",
+          "key_decor_ids": [],
+          "keys_mode": "any"
+        },
+        {
+          "id": "passage_17",
+          "type": "illusion",
+          "pos": [
+            3,
+            13
+          ],
+          "wall_material": "enegrecida",
+          "key_decor_ids": [],
+          "keys_mode": "any"
+        },
+        {
+          "id": "passage_18",
+          "type": "illusion",
+          "pos": [
+            4,
+            13
+          ],
+          "wall_material": "enegrecida",
+          "key_decor_ids": [],
+          "keys_mode": "any"
+        },
+        {
+          "id": "passage_19",
+          "type": "illusion",
+          "pos": [
+            5,
+            13
           ],
           "wall_material": "enegrecida",
           "key_decor_ids": [],
@@ -211765,8 +211922,8 @@ window.EDITOR_DUNGEONS = [
         {
           "id": "trono_pista",
           "pos": [
-            4,
-            6
+            17,
+            8
           ],
           "falante": {
             "nome": "Vento",
@@ -211831,21 +211988,20 @@ window.EDITOR_DUNGEONS = [
         "23,17": "enegrecida",
         "22,17": "enegrecida",
         "21,17": "enegrecida",
-        "20,17": "enegrecida",
-        "19,17": "enegrecida",
-        "18,17": "enegrecida",
-        "17,17": "enegrecida",
-        "16,17": "enegrecida",
-        "15,17": "enegrecida",
-        "14,17": "enegrecida",
-        "13,17": "enegrecida",
+        "20,17": "pedra_negra",
+        "19,17": "pedra_negra",
+        "18,17": "pedra_negra",
+        "17,17": "pedra_negra",
+        "16,17": "pedra_negra",
+        "15,17": "pedra_negra",
+        "14,17": "pedra_negra",
+        "13,17": "pedra_negra",
         "12,17": "enegrecida",
         "11,17": "enegrecida",
         "10,17": "enegrecida",
         "9,17": "enegrecida",
         "9,16": "enegrecida",
         "9,15": "enegrecida",
-        "9,14": "enegrecida",
         "9,13": "enegrecida",
         "9,12": "enegrecida",
         "9,11": "enegrecida",
@@ -211901,7 +212057,6 @@ window.EDITOR_DUNGEONS = [
         "10,16": "enegrecida",
         "10,15": "enegrecida",
         "11,15": "enegrecida",
-        "11,14": "enegrecida",
         "11,13": "enegrecida",
         "10,13": "enegrecida",
         "10,11": "enegrecida",
@@ -211921,107 +212076,51 @@ window.EDITOR_DUNGEONS = [
         "22,13": "enegrecida",
         "23,15": "enegrecida",
         "21,16": "enegrecida",
-        "20,16": "enegrecida",
-        "19,16": "enegrecida",
-        "18,16": "enegrecida",
-        "17,16": "enegrecida",
-        "16,16": "enegrecida",
-        "15,16": "enegrecida",
-        "14,16": "enegrecida",
-        "13,16": "enegrecida",
+        "20,16": "pedra_negra",
+        "19,16": "pedra_negra",
+        "18,16": "pedra_negra",
+        "17,16": "pedra_negra",
+        "16,16": "pedra_negra",
+        "15,16": "pedra_negra",
+        "14,16": "pedra_negra",
+        "13,16": "pedra_negra",
         "12,16": "enegrecida",
         "11,16": "enegrecida",
-        "10,14": "enegrecida",
         "10,12": "enegrecida",
         "11,12": "enegrecida",
         "12,12": "enegrecida",
-        "13,12": "enegrecida",
-        "14,12": "enegrecida",
-        "15,12": "enegrecida",
-        "16,12": "enegrecida",
-        "17,12": "enegrecida",
-        "18,12": "enegrecida",
-        "19,12": "enegrecida",
-        "20,12": "enegrecida",
+        "13,12": "pedra_negra",
+        "14,12": "pedra_negra",
+        "15,12": "pedra_negra",
+        "16,12": "pedra_negra",
+        "17,12": "pedra_negra",
+        "18,12": "pedra_negra",
+        "19,12": "pedra_negra",
+        "20,12": "pedra_negra",
         "21,12": "enegrecida",
         "21,13": "enegrecida",
         "21,14": "enegrecida",
         "21,15": "enegrecida",
-        "20,15": "enegrecida",
-        "19,15": "enegrecida",
-        "18,15": "enegrecida",
-        "17,15": "enegrecida",
-        "16,15": "pedra_negra",
-        "15,15": "pedra_negra",
-        "14,15": "pedra_negra",
-        "13,15": "enegrecida",
+        "20,15": "pedra_negra",
+        "19,15": "pedra_negra",
+        "18,15": "pedra_negra",
+        "17,15": "pedra_negra",
+        "13,15": "pedra_negra",
         "12,15": "enegrecida",
         "12,13": "enegrecida",
-        "13,13": "enegrecida",
-        "14,13": "enegrecida",
-        "15,13": "enegrecida",
-        "16,13": "enegrecida",
-        "17,13": "enegrecida",
-        "18,13": "enegrecida",
-        "19,13": "enegrecida",
-        "20,13": "enegrecida",
-        "20,14": "enegrecida",
-        "19,14": "enegrecida",
-        "18,14": "enegrecida",
-        "17,14": "enegrecida",
+        "13,13": "pedra_negra",
+        "14,13": "pedra_negra",
+        "15,13": "pedra_negra",
+        "16,13": "pedra_negra",
+        "17,13": "pedra_negra",
+        "18,13": "pedra_negra",
+        "19,13": "pedra_negra",
+        "20,13": "pedra_negra",
+        "20,14": "pedra_negra",
+        "19,14": "pedra_negra",
+        "18,14": "pedra_negra",
+        "17,14": "pedra_negra",
         "16,14": "pedra_negra",
-        "15,14": "pedra_negra",
-        "14,14": "pedra_negra",
-        "13,14": "enegrecida",
-        "12,14": "enegrecida",
-        "1,10": "pedra_negra",
-        "2,10": "pedra_negra",
-        "3,10": "pedra_negra",
-        "4,10": "pedra_negra",
-        "5,10": "pedra_negra",
-        "6,10": "pedra_negra",
-        "7,10": "pedra_negra",
-        "8,10": "pedra_negra",
-        "8,11": "pedra_negra",
-        "8,12": "pedra_negra",
-        "8,13": "pedra_negra",
-        "8,14": "pedra_negra",
-        "8,15": "pedra_negra",
-        "7,15": "pedra_negra",
-        "6,15": "pedra_negra",
-        "5,15": "pedra_negra",
-        "4,15": "pedra_negra",
-        "3,15": "pedra_negra",
-        "2,15": "pedra_negra",
-        "1,15": "pedra_negra",
-        "1,14": "pedra_negra",
-        "1,13": "pedra_negra",
-        "1,12": "pedra_negra",
-        "1,11": "pedra_negra",
-        "2,11": "pedra_negra",
-        "3,11": "pedra_negra",
-        "4,11": "pedra_negra",
-        "5,11": "pedra_negra",
-        "6,11": "pedra_negra",
-        "7,11": "pedra_negra",
-        "7,12": "pedra_negra",
-        "7,13": "pedra_negra",
-        "7,14": "pedra_negra",
-        "6,14": "pedra_negra",
-        "5,14": "pedra_negra",
-        "4,14": "pedra_negra",
-        "3,14": "pedra_negra",
-        "2,14": "pedra_negra",
-        "2,13": "pedra_negra",
-        "2,12": "pedra_negra",
-        "3,12": "pedra_negra",
-        "4,12": "pedra_negra",
-        "5,12": "pedra_negra",
-        "6,12": "pedra_negra",
-        "6,13": "pedra_negra",
-        "5,13": "pedra_negra",
-        "4,13": "pedra_negra",
-        "3,13": "pedra_negra",
         "1,1": "madeira_escura",
         "1,2": "madeira_escura",
         "1,3": "madeira_escura",
@@ -212085,10 +212184,94 @@ window.EDITOR_DUNGEONS = [
         "4,4": "madeira_escura",
         "4,5": "madeira_escura",
         "5,5": "madeira_escura",
-        "5,4": "madeira_escura"
+        "5,4": "madeira_escura",
+        "13,14": "pedra_negra",
+        "14,14": "pedra_negra",
+        "15,14": "pedra_negra",
+        "14,15": "pedra_negra",
+        "15,15": "pedra_negra",
+        "16,15": "pedra_negra",
+        "6,10": "enegrecida",
+        "5,10": "enegrecida",
+        "4,10": "enegrecida",
+        "3,10": "enegrecida",
+        "2,10": "enegrecida",
+        "2,11": "enegrecida",
+        "1,10": "enegrecida",
+        "1,11": "enegrecida",
+        "1,12": "enegrecida",
+        "1,13": "enegrecida",
+        "2,13": "enegrecida",
+        "3,13": "enegrecida",
+        "3,12": "enegrecida",
+        "4,12": "enegrecida",
+        "5,12": "enegrecida",
+        "6,12": "enegrecida",
+        "8,12": "enegrecida",
+        "12,14": "enegrecida",
+        "11,14": "enegrecida",
+        "9,14": "enegrecida",
+        "10,14": "enegrecida",
+        "8,14": "enegrecida",
+        "8,15": "enegrecida",
+        "7,15": "enegrecida",
+        "6,15": "enegrecida",
+        "3,15": "pedra_negra",
+        "4,15": "pedra_negra",
+        "5,15": "pedra_negra",
+        "2,15": "enegrecida",
+        "1,15": "enegrecida",
+        "2,14": "enegrecida",
+        "1,14": "enegrecida",
+        "3,14": "pedra_negra",
+        "4,14": "pedra_negra",
+        "6,14": "enegrecida",
+        "7,14": "enegrecida",
+        "8,13": "enegrecida",
+        "7,13": "enegrecida",
+        "7,12": "enegrecida",
+        "7,11": "enegrecida",
+        "8,11": "enegrecida",
+        "7,10": "enegrecida",
+        "8,10": "enegrecida",
+        "6,11": "enegrecida",
+        "5,11": "enegrecida",
+        "4,11": "enegrecida",
+        "3,11": "enegrecida",
+        "2,12": "enegrecida",
+        "4,13": "enegrecida",
+        "5,14": "pedra_negra",
+        "5,13": "enegrecida",
+        "6,13": "enegrecida",
+        "4,9": "enegrecida",
+        "0,18": "enegrecida",
+        "1,18": "enegrecida",
+        "2,18": "enegrecida",
+        "3,18": "enegrecida",
+        "4,18": "enegrecida",
+        "5,18": "enegrecida",
+        "6,18": "enegrecida",
+        "7,18": "enegrecida",
+        "8,18": "enegrecida",
+        "9,18": "enegrecida",
+        "10,18": "enegrecida",
+        "11,18": "enegrecida",
+        "12,18": "enegrecida",
+        "13,18": "enegrecida",
+        "14,18": "enegrecida",
+        "15,18": "enegrecida",
+        "16,18": "enegrecida",
+        "17,18": "enegrecida",
+        "18,18": "enegrecida",
+        "19,18": "enegrecida",
+        "20,18": "enegrecida",
+        "21,18": "enegrecida",
+        "22,18": "enegrecida",
+        "23,18": "enegrecida"
       },
       "pontes": [],
       "elevacoes": {},
+      "alturas_parede": {},
       "transicao_altura": "rampa",
       "objectives": {
         "primary": {

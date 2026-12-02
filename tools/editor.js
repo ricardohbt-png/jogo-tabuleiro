@@ -154,6 +154,13 @@
       loot_capaz: false, special: null, image: null,
     });
   }
+  if (!(CAT.decorations || []).some(d => d && d.type === "chao_palha")) {
+    CAT.decorations = (CAT.decorations || []).concat({
+      type: "chao_palha", nome: nomeCat("decor", "chao_palha", "Chão de Palha"), emoji: "🌾",
+      size: [1, 1], gira: false, alto: false, pisavel: true,
+      loot_capaz: false, special: null, image: "chao_palha.png",
+    });
+  }
   if (!(CAT.decorations || []).some(d => d && d.type === "caldeirao")) {
     CAT.decorations = (CAT.decorations || []).concat({
       type: "caldeirao", nome: nomeCat("decor", "caldeirao", "Caldeirão"), emoji: "⚗️",

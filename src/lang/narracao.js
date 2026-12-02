@@ -8,6 +8,10 @@ window.LANG_NARRACAO = {
     "en": "👻 **{monstro}** attacks the phantom image, and it vanishes.",
     "pt": "👻 **{monstro}** ataca a imagem fantasma, que desaparece."
   },
+  "narracao.cota_ourico_retalha": {
+    "en": "🦔 The spikes of the Hedgehog Chainmail pierce **{atacante}** for **{dano}** damage!",
+    "pt": "🦔 Os espinhos da Cota do Ouriço ferem **{atacante}** e causam **{dano}** de dano!"
+  },
   "narracao.chamas_apagadas_na_agua": {
     "en": "🌊 {nome} plunges into the water and the flames go out.",
     "pt": "🌊 {nome} mergulha na água e as chamas se apagam."
@@ -3427,6 +3431,14 @@ window.LANG_NARRACAO = {
   "narracao.reacao.crosta_acabando": {
     "en": "⚠️ The lava crust is breaking apart!",
     "pt": "⚠️ A crosta de lava está se desfazendo!"
+  },
+  "narracao.reacao.chao_palha_pegou_fogo": {
+    "en": "🔥 The dry straw catches fire!",
+    "pt": "🔥 A palha seca pega fogo!"
+  },
+  "narracao.reacao.chao_palha_virou_cinzas": {
+    "en": "🌫️ The straw burns away, leaving ash on the ground.",
+    "pt": "🌫️ A palha se consome e deixa cinzas no chão."
   },
   "narracao.reacao.feno_pegou_fogo": {
     "en": "🔥 The hay catches fire and burns fiercely!",
