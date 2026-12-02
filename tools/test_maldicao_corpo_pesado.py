@@ -115,6 +115,29 @@ async def main():
     await room3.handle_golpe_sagrado("pal", {"nivel": 1})
     check("com a maldição o Golpe Sagrado custa 6/6", pal["fome"] == 34 and pal["sede"] == 34)
 
+    print("\n[5] Manutenções por turno também dobram")
+    room4 = setup_room()
+    rog = make_player("rog", "Luccas", "rogue", 0)
+    rog["pos"] = [1, 1]
+    rog["invisivel_sombras"] = True
+    room4.players["rog"] = rog
+    rog["fome"] = rog["sede"] = 40
+    await room4._cobrar_manutencao_sombras(rog)
+    check("Esconder nas Sombras custa 1/1 sem a maldição", rog["fome"] == 39 and rog["sede"] == 39)
+    rog["maldicao_corpo_pesado_rodadas"] = 2
+    await room4._cobrar_manutencao_sombras(rog)
+    check("com a maldição custa 2/2", rog["fome"] == 37 and rog["sede"] == 37)
+    pal2 = make_player("pal2", "Richard", "paladin", 0)
+    pal2["pos"] = [1, 1]
+    pal2["regeneracao_ativa"] = True
+    pal2["hp"] = 1
+    pal2["max_hp"] = 10
+    room4.players["pal2"] = pal2
+    pal2["fome"] = pal2["sede"] = 40
+    pal2["maldicao_corpo_pesado_rodadas"] = 2
+    await room4._processar_manutencao_richard(pal2)
+    check("Regeneração Divina mantida custa 2/2 com a maldição", pal2["fome"] == 38 and pal2["sede"] == 38)
+
     print(f"\n{'=' * 40}\nPASS: {PASS}  FAIL: {FAIL}\n{'=' * 40}")
     raise SystemExit(1 if FAIL else 0)
 

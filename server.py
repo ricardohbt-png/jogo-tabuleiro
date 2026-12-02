@@ -33829,8 +33829,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             else:
                 _cura_treino = self._curar_hp(p, 1, "Regeneração Divina")
                 await self._training_event(p, "regenerou", p, _cura_treino)
-                p["fome"] = max(0, p["fome"] - 1)
-                p["sede"] = max(0, p["sede"] - 1)
+                _rf, _rs = self._corpo_pesado(p, 1, 1)
+                p["fome"] = max(0, p["fome"] - _rf)
+                p["sede"] = max(0, p["sede"] - _rs)
                 await self.gm_say(T("narracao.regeneracao_divina_1_hp_1_1", heroi=p['name'], p_hp=p['hp'], p_max_hp=p['max_hp']))
                 raio_reg = self._regen_raio(p)
                 if raio_reg > 0:
@@ -33873,7 +33874,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 p["protetor_alvo"] = None
                 await self.gm_say(T("narracao.protetor_de_se_desfaz_aliado_fora_do_rai", heroi=p['name']))
             else:
-                p["fome"] = max(0, p["fome"] - 1)
+                p["fome"] = max(0, p["fome"] - self._corpo_pesado(p, 1))
                 await self.gm_say(T("narracao.mantem_protetor_sobre_1", heroi=p['name'], alvo=nome_criatura(alvo)))
 
         # Guerreiro da Luz â€” manutenÃ§Ã£o conforme os bÃ´nus escolhidos
@@ -48575,8 +48576,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             p["invisivel_sombras"] = False
             await self.gm_say(T("narracao.sai_das_sombras_sem_folego_para_se_mante", heroi=p['name']))
             return
-        p["fome"] = max(0, p["fome"] - 1)
-        p["sede"] = max(0, p["sede"] - 1)
+        _ef, _es = self._corpo_pesado(p, 1, 1)
+        p["fome"] = max(0, p["fome"] - _ef)
+        p["sede"] = max(0, p["sede"] - _es)
 
     async def handle_veneno_rapido(self, pid, msg):
         """Compatibilidade do comando antigo; prepara munição pelo fluxo novo."""
