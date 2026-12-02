@@ -3340,10 +3340,12 @@ const GS = (() => {
   // servidor fora de uma sala test_mode comandada pelo próprio Mestre.
   function testeIniciarCombate() { send({ type: 'teste_iniciar_combate' }); }
   function testeBotLigar(heroId, ligado) { send({ type: 'teste_bot_ligar', hero_id: heroId, ligado: !!ligado }); }
-  // Bloco do herói-bot da mesa do editor ({hero_id, velocidade, rodando, relatorio}); vazio fora dela.
-  function bot() { return (gameState && gameState.bot) || { hero_id: null, velocidade: 'normal', rodando: false, relatorio: null }; }
+  // Bloco da IA dos heróis da mesa do editor ({herois, velocidade, rodando, relatorio}); vazio fora dela.
+  function bot() { return (gameState && gameState.bot) || { herois: [], velocidade: 'normal', rodando: false, relatorio: null }; }
   function testeBotRodar() { send({ type: 'teste_bot_rodar' }); }
   function testeBotParar() { send({ type: 'teste_bot_parar' }); }
+  function testeBotGrupo(ligado) { send({ type: 'teste_bot_grupo', ligado: !!ligado }); }
+  function testeMesaParar() { send({ type: 'teste_mesa_parar' }); }
   // Linhas do relatório do "rodar tudo" ({chave, params}, sem texto fixo; o game.js traduz). Puro.
   const BOT_ACOES = ['atacou', 'curou', 'moveu', 'recuou', 'abriu', 'invalida', 'erro'];
   function linhasRelatorioBot(rel) {
@@ -3352,6 +3354,10 @@ const GS = (() => {
     out.push({ chave: 'ui.bot.linha.rodadas', params: { n: Number(rel.rodadas) || 0 } });
     out.push({ chave: 'ui.bot.linha.pv_final', params: { n: Number(rel.pv_final) || 0 } });
     out.push({ chave: 'ui.bot.linha.mortes', params: { n: Number(rel.mortes) || 0 } });
+    for (const h of (Array.isArray(rel.herois) ? rel.herois : [])) {
+      if (h && h.vivo) out.push({ chave: 'ui.bot.linha.heroi_vivo', params: { nome: h.nome, pv: Number(h.pv_final) || 0 } });
+      else if (h) out.push({ chave: 'ui.bot.linha.heroi_caiu', params: { nome: h.nome } });
+    }
     for (const o of (Array.isArray(rel.objetivos) ? rel.objetivos : [])) {
       const m = /^secundario_(\d+)$/.exec(String(o.id));
       out.push({ chave: 'ui.bot.linha.objetivo_' + (m ? 'secundario' : 'principal') + (o.feito ? '_feito' : '_pendente'),
@@ -5259,6 +5265,8 @@ const GS = (() => {
     testeBotLigar,
     testeBotRodar,
     testeBotParar,
+    testeBotGrupo,
+    testeMesaParar,
     linhasRelatorioBot,
     bot,
     testeEncerrarVez,
