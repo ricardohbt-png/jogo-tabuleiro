@@ -3599,6 +3599,50 @@ const GS = (() => {
     };
   }
 
+  // Inventário do monstro em slots, como o do herói (ficha e menu Itens do Mestre). Só organiza o que o
+  // monstro já carrega: equipamento (equipment_items/equipped_weapon) nos slots do herói, consumíveis
+  // na bolsa e munição em pilhas de até 20, como a mão do escudo do herói. null = nada a mostrar.
+  const MUNICAO_PILHA_MAX_MONSTRO = 20;
+  function inventarioMonstro(m) {
+    if (!m) return null;
+    const equip = Array.isArray(m.equipment_items) ? m.equipment_items.filter(Boolean) : [];
+    if (m.equipped_weapon && !equip.some(i => i.id === m.equipped_weapon.id)) equip.unshift(m.equipped_weapon);
+    const bolsa = Array.isArray(m.equipment_consumables) ? m.equipment_consumables.filter(Boolean) : [];
+    const municao = [];
+    const empilhar = (nome, emoji, total, especial, tipo) => {
+      let resta = Math.max(0, Math.trunc(Number(total)) || 0);
+      while (resta > 0) {
+        const n = Math.min(MUNICAO_PILHA_MAX_MONSTRO, resta);
+        municao.push({ tipo, nome, emoji, count: n, max: MUNICAO_PILHA_MAX_MONSTRO, especial });
+        resta -= n;
+      }
+    };
+    if (m.municao_arqueiro && Number(m.flechas) > 0) {
+      empilhar(m.municao_arqueiro.name || m.municao_arqueiro.id, m.municao_arqueiro.emoji || '🏹', m.flechas,
+        m.municao_arqueiro.id !== 'flechas', m.municao_arqueiro.ammo_type || m.municao_arqueiro.id);
+    } else if (Number(m.flechas) > 0) {
+      empilhar('flechas', '🏹', m.flechas, false, 'flechas');
+    }
+    const virotes = Math.max(0, Math.trunc(Number(m.virotes)) || 0);
+    if (virotes > 0) {
+      const esp = Math.min(virotes, Math.max(0, Math.trunc(Number(m.virotes_especiais_count)) || 0));
+      empilhar('virotes', '🏹', virotes - esp, false, 'virotes');
+      if (esp > 0) empilhar(String(m.virotes_especiais_tipo || 'virotes'), '✨', esp, true, m.virotes_especiais_tipo || 'virotes');
+    }
+    const slots = ['weapon', 'off_hand', 'armor', 'head', 'boots'].map(id => ({ id, item: null }));
+    const extras = [];
+    const porId = id => slots.find(s => s.id === id);
+    for (const it of equip) {
+      const cat = _slotCategoryForItem(it);
+      const alvo = cat === 'weapon' && porId('weapon').item ? 'off_hand' : cat;
+      const s = porId(alvo);
+      if (s && !s.item) s.item = it; else extras.push(it);
+    }
+    if (!equip.length && !bolsa.length && !municao.length) return null;
+    const mostrarExtras = extras.map((item, i) => ({ id: 'extra' + (i + 1), item }));
+    return { slots: slots.concat(mostrarExtras), bolsa, municao, pilhaMax: MUNICAO_PILHA_MAX_MONSTRO };
+  }
+
   // Resumo dos espaços de magia de um monstro conjurador (cartão e ficha do Mestre), como o cartão do
   // Mago/Clérigo mostra os slots. Espelha _debitar_magia_monstro / _monster_spell_slot_available:
   //  - reserva (spell_slots_per_combat): um conjunto de espaços do combate, dividido por todas as magias;
@@ -5383,6 +5427,7 @@ const GS = (() => {
     acoesDoMonstro,
     opcoesAlturaMonstro,
     espacosMagiaMonstro,
+    inventarioMonstro,
     filaIniciativaMesa,
     licaoAtual, repetirTutorial, podeRepetirTutorial, avancarPasso,
 

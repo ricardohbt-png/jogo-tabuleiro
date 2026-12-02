@@ -28091,6 +28091,7 @@ function abrirFichaMonstro(m){
       <section><h3>${t('ui.mestre.habilidades')}</h3>${habilidades.length ? habilidades.map(a => `<div class="fm-linha"><b>${_esc(a.name||a.id)}</b><span>${_esc(a.descricao||a.description||a.desc||a.action_type||'')}</span></div>`).join('') : `<p>${t('ui.mestre.sem_habilidade')}</p>`}</section>
       <section><h3>${t('ui.status.modificadores_temp')}</h3><div class="fm-status-effects">${_modificadoresTemporariosMarkup(efeitosTemporarios)}</div></section>
       <section><h3>${t('ui.mestre.magias')}</h3>${espacos && espacos.pool ? `<p class="fm-espacos"><b>${t('ui.magia.slots_titulo')}</b> ${_esc(t('ui.mestre.espacos.reserva', {n: espacos.pool.restantes, total: espacos.pool.total}))}${espacos.chapeu ? ' · ' + _esc(_textoChapeuArquimagoMonstro(espacos.chapeu)) : ''}</p>` : ''}<p>${magias.length ? _esc(magias.join(' · ')) : t('ui.mestre.sem_magia')}</p></section>
+      ${_inventarioMonstroHTML(m) ? `<section><h3>${t('ui.mestre.inv.titulo')}</h3>${_inventarioMonstroHTML(m)}</section>` : ''}
       <section><h3>${t('ui.mestre.defesas')}</h3><div class="fm-linha"><b>${t('ui.mestre.imunidades')}</b><span>${_esc(_fmtFichaMonstroLista(m.immunities))}</span></div><div class="fm-linha"><b>${t('ui.mestre.resistencias')}</b><span>${_esc(_fmtFichaMonstroLista(m.resistances))}</span></div><div class="fm-linha"><b>${t('ui.mestre.fraquezas')}</b><span>${_esc(_fmtFichaMonstroLista(m.weaknesses))}</span></div></section>
       <section><h3>${t('ui.mestre.caracteristicas')}</h3><p>${t('ui.mestre.caract_linha', {ia:_esc(m.ai_type||m.ai_profile||t('ui.mestre.ia_padrao')), tam:_esc((m.size||[1,1]).join('×')), xp:m.xp ?? '—', ouro:m.gold ?? '—'})}${m.armor_description ? `<br><b data-i18n="ui.ficha.protecao">Proteção:</b> ${_esc(m.armor_description)}` : ''}</p></section>
     </div>
@@ -29229,6 +29230,37 @@ function _barraMestrePopIa(pop, m, mm){
     linha('ui.mestre.ia.depois_auto', o.depoisAuto.tambemJogaAgora ? 'ui.mestre.ia.depois_auto_agora' : 'ui.mestre.ia.depois_auto_depois',
       o.depoisAuto.habilitado, null, () => GS.mestreIaJoga(m.id, {auto: true})));
 }
+// Inventário do monstro em slots, como o do herói (ficha e menu Itens da barra). O que há em cada
+// slot vem de GS.inventarioMonstro (puro); `usaveis` (id → entrada da barra) torna clicáveis as células
+// da bolsa no menu Itens.
+const _INV_MON_ROTULO = {weapon:'ui.mestre.inv.mao_principal', off_hand:'ui.mestre.inv.mao_secundaria', armor:'ui.mestre.inv.armadura',
+  head:'ui.mestre.inv.cabeca', boots:'ui.mestre.inv.botas'};
+function _invMonCelula(rotulo, item, classe, extra){
+  const nome = item ? _esc(item.name || item.id) : '';
+  return `<div class="inv-mon-cel ${item ? 'cheio' : 'vazio'} ${classe || ''}" ${extra || ''} title="${nome}">`
+    + `<span class="inv-mon-rot">${_esc(rotulo)}</span><span class="inv-mon-ico">${item ? itemIconHTML(item, item.emoji) : ''}</span>`
+    + `<span class="inv-mon-nome">${nome}</span></div>`;
+}
+function _inventarioMonstroHTML(m, usaveis){
+  const inv = GS.inventarioMonstro(m);
+  if(!inv) return '';
+  const slots = inv.slots.map(sl => _invMonCelula(_INV_MON_ROTULO[sl.id] ? t(_INV_MON_ROTULO[sl.id]) : t('ui.mestre.inv.extra'), sl.item, 'slot')).join('');
+  const bolsa = inv.bolsa.map(it => {
+    const e = usaveis && usaveis[it.id];
+    const clic = e && e.pode ? ` data-usar="${_esc(it.id)}"` : '';
+    const num = e && e.pode && e._n && e._n <= 9 ? `<i class="inv-mon-n">${e._n}</i>` : '';
+    return _invMonCelula(t('ui.mestre.inv.bolsa'), it, 'bolsa' + (usaveis ? (e && e.pode ? ' usavel' : ' off') : ''), clic).replace('</div>', num + '</div>');
+  }).join('');
+  const mun = inv.municao.map(p => `<div class="inv-mon-cel cheio municao${p.especial ? ' especial' : ''}" title="${_esc(p.nome)}">`
+    + `<span class="inv-mon-rot">${t('ui.mestre.inv.municao')}</span><span class="inv-mon-ico">${p.emoji}</span>`
+    + `<span class="inv-mon-nome">${_esc(p.nome)}</span><b class="inv-mon-qtd">${p.count}/${p.max}</b></div>`).join('');
+  return `<div class="inv-mon">`
+    + `<div class="inv-mon-grupo">${slots}</div>`
+    + (bolsa ? `<div class="inv-mon-sub">${t('ui.mestre.inv.bolsa')}</div><div class="inv-mon-grupo">${bolsa}</div>` : '')
+    + (mun ? `<div class="inv-mon-sub">${t('ui.mestre.inv.municao')}</div><div class="inv-mon-grupo">${mun}</div>` : '')
+    + `</div>`;
+}
+
 function _barraMestreLinha(e, m, ordem){
   const b = document.createElement('button');
   b.type = 'button';
@@ -29248,9 +29280,28 @@ function _barraMestreLinha(e, m, ordem){
   };
   return b;
 }
-function _barraMestrePop(pop, grupo, m){
+function _barraMestrePop(pop, grupo, m, menu){
   const partes = [];
-  if(!grupo.pode.length){
+  if(menu === 'itens'){
+    // Os itens da bolsa viram células clicáveis do inventário em slots; a lista só guarda o que sobra.
+    const naGrade = new Set(((GS.inventarioMonstro(m) || {}).bolsa || []).map(i => i.id));
+    grupo = {pode: grupo.pode.filter(e => !naGrade.has(e.id)), ind: grupo.ind.filter(e => !naGrade.has(e.id)),
+      todos: grupo};
+  }
+  if(menu === 'itens'){
+    const orig = grupo.todos || grupo;
+    const usaveis = Object.fromEntries([...orig.pode.map((e, i) => [e.id, {...e, _n: i + 1}]), ...orig.ind.map(e => [e.id, e])]);
+    const html = _inventarioMonstroHTML(m, usaveis);
+    if(html){
+      const box = document.createElement('div'); box.innerHTML = html;
+      box.querySelectorAll('[data-usar]').forEach(el => el.onclick = () => {
+        const e = usaveis[el.dataset.usar]; if(!e) return;
+        _barraFechar(); _barraMestreAcionar(e, m);
+      });
+      partes.push(box);
+    }
+  }
+  if(!grupo.pode.length && !partes.length){
     const p = document.createElement('p'); p.className = 'tam-vazio'; p.textContent = t('ui.mestre.barra.nada'); partes.push(p);
   }
   grupo.pode.forEach((e, i) => partes.push(_barraMestreLinha(e, m, i + 1)));
@@ -29293,7 +29344,7 @@ function _renderBarraMestre(estado, m){
   bar.querySelectorAll('.tam-pop').forEach(pop => {
     if(pop.hidden) return;
     if(pop.dataset.menu === 'ia') _barraMestrePopIa(pop, m, mm);
-    else _barraMestrePop(pop, modelo[pop.dataset.menu], m);
+    else _barraMestrePop(pop, modelo[pop.dataset.menu], m, pop.dataset.menu);
   });
   bar.querySelector('.tam-end').onclick = () => { _barraFechar(); GS.mestreEncerrarMonstro(m.id); };
   if(alt){

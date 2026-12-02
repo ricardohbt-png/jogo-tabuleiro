@@ -2564,3 +2564,22 @@ body.preview-mode #map-panel { width:100%; }
 #bot-relatorio.is-teto .bot-resultado, #bot-relatorio.is-parado .bot-resultado { color: #e0b25a; }
 #bot-relatorio .bot-linhas { margin: 0 0 4px; padding-left: 18px; font-size: .85rem; line-height: 1.55; }
 #bot-relatorio .bot-fechar { display: block; margin: 12px auto 0; }
+
+/* Inventário do monstro em slots (ficha e menu Itens do Mestre) */
+.inv-mon { display: flex; flex-direction: column; gap: 4px; }
+.inv-mon-grupo { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 4px; }
+.inv-mon-sub { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-top: 2px; }
+.inv-mon-cel { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 2px 2px;
+  border: 1px solid #5a4a2e; border-radius: 4px; background: rgba(10, 8, 5, .55); min-height: 64px; }
+.inv-mon-cel.vazio { border-style: dashed; opacity: .55; }
+.inv-mon-cel.municao { border-color: #8a6a2a; }
+.inv-mon-cel.municao.especial { border-color: #7fb4ff; }
+.inv-mon-cel.usavel { cursor: pointer; border-color: #d8b25a; }
+.inv-mon-cel.usavel:hover { border-color: #ffd98a; }
+.inv-mon-cel.off { opacity: .5; }
+.inv-mon-rot { font-size: .55rem; color: #bda878; text-transform: uppercase; }
+.inv-mon-ico { font-size: 1.25rem; line-height: 1.3; }
+.inv-mon-ico img { width: 26px; height: 26px; object-fit: contain; }
+.inv-mon-nome { font-size: .6rem; text-align: center; color: #eee0c0; line-height: 1.1; max-width: 100%; overflow-wrap: anywhere; }
+.inv-mon-qtd { position: absolute; right: 3px; top: 2px; font-size: .62rem; color: #ffd98a; }
+.inv-mon-n { position: absolute; left: 3px; top: 2px; font-size: .62rem; color: #ffd98a; font-style: normal; }
