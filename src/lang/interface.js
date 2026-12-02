@@ -8260,6 +8260,42 @@ window.LANG_INTERFACE = {
     "en": "EQUIPPED ({eq}) · PASSIVES ({pas})",
     "pt": "EQUIPADO ({eq}) · PASSIVAS ({pas})"
   },
+  "ui.mestre.inv.titulo": {
+    "en": "Inventory",
+    "pt": "Inventário"
+  },
+  "ui.mestre.inv.mao_principal": {
+    "en": "Main hand",
+    "pt": "Mão principal"
+  },
+  "ui.mestre.inv.mao_secundaria": {
+    "en": "Off hand",
+    "pt": "Mão secundária"
+  },
+  "ui.mestre.inv.armadura": {
+    "en": "Armor",
+    "pt": "Armadura"
+  },
+  "ui.mestre.inv.cabeca": {
+    "en": "Head",
+    "pt": "Cabeça"
+  },
+  "ui.mestre.inv.botas": {
+    "en": "Boots",
+    "pt": "Botas"
+  },
+  "ui.mestre.inv.extra": {
+    "en": "Extra",
+    "pt": "Extra"
+  },
+  "ui.mestre.inv.bolsa": {
+    "en": "Bag",
+    "pt": "Bolsa"
+  },
+  "ui.mestre.inv.municao": {
+    "en": "Ammo",
+    "pt": "Munição"
+  },
   "ui.mestre.espacos.chapeu_pronto": {
     "en": "extra slot ready",
     "pt": "espaço extra pronto"
