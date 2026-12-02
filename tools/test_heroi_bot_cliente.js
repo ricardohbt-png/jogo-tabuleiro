@@ -79,7 +79,7 @@ function resto() {
   const todas = new Set();
   for (const r of ['venceu', 'travou']) for (const x of GS.linhasRelatorioBot(rel({ resultado: r, travou_em: { onde: [1, 1], causa: 'sem_alvo' } }))) todas.add(x.chave);
   check('toda linha que o cliente gera tem chave pt e en', [...todas].every(tem));
-  check('o erro do servidor tem pt e en', tem('erro.bot_sem_heroi_automatico'));
+  check('o erro do servidor tem pt e en', tem('erro.rodar_tudo_sem_heroi'));
 
   // ── [4] o painel do Mestre ────────────────────────────────────────────────
   console.log('[4] painel do Mestre');

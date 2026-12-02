@@ -31222,7 +31222,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if p.get("alive") and self._bot_ativo(p):
                 # Herói automático: joga a vez inteira e fecha; a fila anda sem esperar o Mestre.
                 await self._bot_jogar_vez(p)
-                await self._teste_combate_fechar_vez_atual()
+                await self._bot_fechar_vez(p, avancar=False)   # fim de vez real (servos, Dor Constante...)
                 return False
             return bool(p.get("alive"))
         m = self.monsters.get(actor["id"])
@@ -65218,6 +65218,8 @@ async def handler(ws):
                     if room: await room.handle_teste_bot_rodar(pid)
                 elif t == "teste_bot_parar":
                     if room: await room.handle_teste_bot_parar(pid)
+                elif t == "teste_bot_grupo":
+                    if room: await room.handle_teste_bot_grupo(pid, msg.get("ligado"))
                 elif t == "teste_iniciar_combate":
                     if room: await room.handle_teste_iniciar_combate(pid)
                 elif t == "teste_encerrar_vez":

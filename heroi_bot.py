@@ -38,39 +38,106 @@ BOT_HABILIDADE_PREFERIDA = {
 class HeroiBot:
     def _bot_iniciar_estado(self):
         """Estado efêmero do bot (só existe na sala de teste)."""
-        self.bot = {"hero_id": None, "velocidade": "normal", "rodando": False, "relatorio": None,
-                    "acoes": {}, "jogando": False}
+        self.bot = {"herois": [], "velocidade": "normal", "rodando": False, "relatorio": None,
+                    "acoes": {}, "acoes_por_heroi": {}, "jogando": False, "desligar_depois": []}
 
     def _bot_estado_payload(self):
         """Bloco `bot` do game_state (None fora da sala de teste)."""
         if not getattr(self, "test_mode", False) or not isinstance(getattr(self, "bot", None), dict):
             return None
         b = self.bot
-        return {"hero_id": b["hero_id"], "velocidade": b["velocidade"],
+        return {"herois": list(b.get("herois") or []), "velocidade": b["velocidade"],
                 "rodando": b["rodando"], "relatorio": b["relatorio"]}
 
     def _bot_ativo(self, hero):
-        """True só para o herói marcado como automático, na sala de teste."""
+        """True para um herói marcado como automático, na sala de teste."""
         b = getattr(self, "bot", None)
         return bool(getattr(self, "test_mode", False) and isinstance(b, dict) and hero
-                    and b.get("hero_id") is not None and b["hero_id"] == hero.get("id"))
+                    and hero.get("id") in (b.get("herois") or []))
+
+    def _bot_definir(self, hero, ligado):
+        """Marca/desmarca a IA do herói. Em IA ele deixa de ser herói por procuração do Mestre
+        (sem `controlador`: o cliente não lhe dá barra); manual, volta a ser."""
+        lista = self.bot.setdefault("herois", [])
+        hid = hero["id"]
+        if ligado:
+            if hid not in lista:
+                lista.append(hid)
+            hero.pop("controlador", None)
+        else:
+            if hid in lista:
+                lista.remove(hid)
+            hero["controlador"] = self.master_pid
+
+    async def _bot_ligar_um(self, hero, ligado):
+        """Aplica o interruptor a um herói. Devolve a chave de erro (ou None)."""
+        hid = hero["id"]
+        if ligado:
+            if self._bot_ativo(hero):
+                return None
+            self._bot_definir(hero, True)
+            # Na própria vez: o bot assume agora, joga o resto da vez e a fecha (a fila não fica sem dono).
+            vez = self._teste_heroi_da_vez()
+            if vez is hero and not self.bot.get("jogando"):
+                await self._bot_jogar_vez(hero)
+                await self._bot_fechar_vez(hero, avancar=True)
+            return None
+        if not self._bot_ativo(hero):
+            return None
+        if self.bot.get("jogando") and self._teste_heroi_da_vez() is hero:
+            # O bot está jogando a vez dele: a troca vale da próxima vez (aplicada ao fechar).
+            if hid not in self.bot.setdefault("desligar_depois", []):
+                self.bot["desligar_depois"].append(hid)
+            return "erro.ia_desliga_na_proxima_vez"
+        self._bot_definir(hero, False)
+        return None
+
+    def _bot_aplicar_pendentes(self):
+        for hid in list(self.bot.get("desligar_depois") or []):
+            h = self.players.get(hid)
+            if h:
+                self._bot_definir(h, False)
+        self.bot["desligar_depois"] = []
+
+    def _bot_pedido_valido(self, pid):
+        return (getattr(self, "test_mode", False) and pid == self.master_pid
+                and isinstance(getattr(self, "bot", None), dict) and not self.bot.get("rodando"))
 
     async def handle_teste_bot_ligar(self, pid, hero_id, ligado):
-        """Mestre marca/desmarca o herói de teste automático (um por sala)."""
-        if (not getattr(self, "test_mode", False) or pid != self.master_pid
-                or not isinstance(getattr(self, "bot", None), dict)
-                or not isinstance(hero_id, str) or self.bot.get("rodando")):
+        """Mestre marca/desmarca a IA de um herói de teste (quantos quiser)."""
+        if not self._bot_pedido_valido(pid) or not isinstance(hero_id, str):
             return
         hero = self.players.get(hero_id)
         if not hero or not hero.get("test_hero"):
             return
-        if ligado is True:
-            self.bot["hero_id"] = hero_id          # marcar outro desmarca o anterior
-        elif self.bot["hero_id"] == hero_id:
-            self.bot["hero_id"] = None
-        else:
-            return
+        erro = await self._bot_ligar_um(hero, ligado is True)
+        if erro:
+            await self.send_to(pid, {"type": "error", "msg": sys.modules[type(self).__module__].T(erro)})
         await self.push_state()
+
+    async def handle_teste_bot_grupo(self, pid, ligado):
+        """Grupo todo em IA (ligado) ou todo manual: aplica a cada herói de teste vivo."""
+        if not self._bot_pedido_valido(pid):
+            return
+        erro = None
+        for hero in [p for p in self.players.values() if p.get("test_hero") and p.get("alive")]:
+            erro = await self._bot_ligar_um(hero, ligado is True) or erro
+        if erro:
+            await self.send_to(pid, {"type": "error", "msg": sys.modules[type(self).__module__].T(erro)})
+        await self.push_state()
+
+    async def _bot_fechar_vez(self, hero, avancar=False):
+        """Fecha a vez do herói em IA pelo fim de vez REAL (Dor Constante, servos, refém...).
+        Se a janela dos servos abrir, o bot os comanda e fecha a janela. `avancar`: a fila da
+        mesa anda ao fim (False quando quem chama já está dentro do laço da fila)."""
+        hid = hero["id"]
+        for _ in range(6):
+            await self.handle_end_turn(hid, _avancar_fila=avancar)
+            if self.animados_phase_pid == hid:
+                await self.handle_comandar_animados(hid)
+                continue
+            break
+        self._bot_aplicar_pendentes()
 
     # ── Percepção e caminho ──────────────────────────────────────────────────
     def _bot_perceber(self, hero):
@@ -392,13 +459,17 @@ class HeroiBot:
             onde, causa = next(iter(bloqueios.items()))
             return {"onde": list(onde), "causa": causa}
         causa = self.bot.get("ultima_falha") or "sem_alvo"
-        hero = self.players.get(self.bot.get("hero_id"))
+        hero = next((self.players[h] for h in (self.bot.get("herois") or [])
+                     if h in self.players and self.players[h].get("alive")), None)
         return {"onde": list(hero["pos"]) if hero else None, "causa": causa}
 
     # ── A vez do herói automático ────────────────────────────────────────────
-    def _bot_contar(self, chave):
+    def _bot_contar(self, chave, hero=None):
         a = self.bot.setdefault("acoes", {})
         a[chave] = a.get(chave, 0) + 1
+        if hero is not None:
+            ph = self.bot.setdefault("acoes_por_heroi", {}).setdefault(hero["id"], {})
+            ph[chave] = ph.get(chave, 0) + 1
 
     async def _bot_uma_acao(self, hero, saida):
         """Uma decisão: com inimigo à vista age contra ele; sem inimigo, explora. Resultado em `saida`."""
@@ -422,14 +493,14 @@ class HeroiBot:
                     break
                 saida = []
                 if not await self._isolar(self._bot_uma_acao(hero, saida), f"bot: decisão de {hero['id']}"):
-                    self._bot_contar("erro")
+                    self._bot_contar("erro", hero)
                     break
                 res = saida[0] if saida else "nada"
                 if res in ("nada", "invalida"):
                     if res == "invalida":
-                        self._bot_contar("invalida")
+                        self._bot_contar("invalida", hero)
                     break
-                self._bot_contar(res)
+                self._bot_contar(res, hero)
                 if b.get("velocidade") == "normal":
                     await self.push_state()
                     pausa = b.get("pausa", BOT_PAUSA_S)
@@ -446,9 +517,8 @@ class HeroiBot:
         if (not getattr(self, "test_mode", False) or pid != self.master_pid
                 or not isinstance(b, dict) or b.get("rodando")):
             return
-        hero = self.players.get(b.get("hero_id"))
-        if not hero or not hero.get("test_hero") or not hero.get("alive"):
-            await self.send_to(pid, {"type": "error", "msg": sys.modules[type(self).__module__].T("erro.bot_sem_heroi_automatico")})
+        if not any(p.get("test_hero") and p.get("alive") for p in self.players.values()):
+            await self.send_to(pid, {"type": "error", "msg": sys.modules[type(self).__module__].T("erro.rodar_tudo_sem_heroi")})
             return
         b["rodando"] = True
         b["parar"] = False
@@ -459,13 +529,16 @@ class HeroiBot:
         if getattr(self, "test_mode", False) and pid == self.master_pid and isinstance(b, dict) and b.get("rodando"):
             b["parar"] = True
 
-    def _bot_fim_do_tudo(self, hero, inicio):
-        """None enquanto segue; senão o resultado: venceu | morreu | parado | travou | teto."""
+    def _bot_herois_teste(self):
+        return [p for p in self.players.values() if p.get("test_hero")]
+
+    def _bot_fim_do_tudo(self, inicio):
+        """None enquanto segue; senão o resultado do GRUPO: venceu | morreu | parado | travou | teto.
+        `morreu` só com todos os heróis de teste caídos."""
         b = self.bot
-        if not hero:
-            return "parado"
         test = getattr(self, "test_combat", {})
-        if not hero.get("alive") or test.get("ended_reason") == "herois_eliminados":
+        if (not any(p.get("alive") for p in self._bot_herois_teste())
+                or test.get("ended_reason") == "herois_eliminados"):
             return "morreu"
         if test.get("ended_reason") == "monstros_eliminados" or getattr(self, "mission_complete_pending", False):
             return "venceu"
@@ -477,8 +550,7 @@ class HeroiBot:
             return "teto"
         return None
 
-    def _bot_relatorio(self, resultado, hero, inicio, monstros_iniciais):
-        hero = hero or {}
+    def _bot_relatorio(self, resultado, inicio, monstros_iniciais):
         vivos = {m["id"] for m in self.monsters.values() if self._teste_combate_monstro_vivo(m)}
         objetivos = []
         try:
@@ -487,24 +559,37 @@ class HeroiBot:
             objetivos = [{"id": i, "feito": self._objetivo_status(o) == "done"} for i, o in alvos if o]
         except Exception:
             objetivos = []
-        acoes = {k: 0 for k in ("atacou", "curou", "moveu", "recuou", "abriu", "invalida", "erro")}
+        chaves = ("atacou", "curou", "moveu", "recuou", "abriu", "invalida", "erro")
+        acoes = {k: 0 for k in chaves}
         acoes.update(self.bot.get("acoes") or {})
+        por_heroi = self.bot.get("acoes_por_heroi") or {}
+        herois = []
+        for p in self._bot_herois_teste():
+            a = {k: 0 for k in chaves}
+            a.update(por_heroi.get(p["id"]) or {})
+            herois.append({"id": p["id"], "nome": p.get("name") or p.get("class_id"),
+                           "pv_final": max(0, int(p.get("hp", 0) or 0)), "vivo": bool(p.get("alive")),
+                           "acoes": a})
         return {"resultado": resultado, "rodadas": max(1, self.round_num - inicio + 1),
-                "objetivos": objetivos, "pv_final": int(hero.get("hp", 0) or 0),
+                "objetivos": objetivos, "pv_final": sum(h["pv_final"] for h in herois),
                 "mortes": len(monstros_iniciais - vivos),
                 "travou_em": self._bot_travado() if resultado == "travou" else None,
-                "acoes": acoes}
+                "acoes": acoes, "herois": herois}
 
     async def _bot_rodar_tudo(self):
         """Joga a mesa inteira sem pausa: monstros Manuais passam à IA (e voltam a Manual no fim),
         a fila anda sozinha até vencer, morrer, travar, bater o teto ou o Mestre parar. Sempre
         termina com UM relatório (enviado ao Mestre e guardado em `bot["relatorio"]`)."""
         b = self.bot
-        hero = self.players.get(b.get("hero_id"))
         modos = {m["id"]: m.get("control_mode") for m in self.monsters.values() if m.get("control_mode") not in (None, "auto")}
+        # Heróis manuais também jogam pela IA durante a corrida e voltam ao estado anterior no fim.
+        manuais = [p for p in self._bot_herois_teste() if p.get("alive") and not self._bot_ativo(p)]
         resultado, inicio, monstros_iniciais = "parado", self.round_num, set()
         try:
-            b.update({"velocidade": "tudo", "relatorio": None, "acoes": {}, "bloqueios": {}, "invalidas": set()})
+            b.update({"velocidade": "tudo", "relatorio": None, "acoes": {}, "acoes_por_heroi": {},
+                      "bloqueios": {}, "invalidas": set()})
+            for p in manuais:
+                self._bot_definir(p, True)
             for k in ("assin", "progresso_desde", "ultima_falha"):
                 b.pop(k, None)
             for m in self.monsters.values():
@@ -514,17 +599,21 @@ class HeroiBot:
             if not self.test_combat.get("active"):
                 await self.handle_teste_iniciar_combate(self.master_pid)
             inicio = self.round_num
-            if hero and self.test_combat.get("active"):
-                await self._teste_combate_fechar_vez_atual()   # a vez que já estava aberta fecha antes de a fila andar
+            if self.test_combat.get("active"):
+                # A vez que já estava aberta fecha antes de a fila andar: herói (manual até agora)
+                # é jogado pela IA e fechado pelo fim real; monstro, pelo fechamento da mesa.
+                aberto = self._teste_heroi_da_vez()
+                if aberto is not None:
+                    await self._bot_jogar_vez(aberto)
+                    await self._bot_fechar_vez(aberto, avancar=False)
+                else:
+                    await self._teste_combate_fechar_vez_atual()
             while True:
-                fim = self._bot_fim_do_tudo(hero, inicio)
+                fim = self._bot_fim_do_tudo(inicio)
                 if fim:
                     resultado = fim
                     break
                 await asyncio.sleep(0)       # deixa o `parar` do Mestre entrar
-                ator = self._teste_combate_ator()
-                if ator and ator.get("kind") == "hero" and ator.get("id") != hero["id"]:
-                    await self._teste_combate_fechar_vez_atual()   # outro herói de teste: sem Mestre para jogá-lo
                 await self._teste_combate_avancar()
         except Exception as e:                # nunca derruba a sala: vira "parado" com erro contado
             self._bot_contar("erro")
@@ -533,11 +622,14 @@ class HeroiBot:
         finally:
             # Solta a trava ANTES de qualquer coisa que possa falhar: a sala nunca fica presa em "rodando".
             b.update({"velocidade": "normal", "rodando": False, "parar": False})
+            for p in manuais:
+                if p.get("id") in self.players:
+                    self._bot_definir(p, False)
             for mid, modo in modos.items():
                 if mid in self.monsters:
                     self.monsters[mid]["control_mode"] = modo
             try:
-                rel = self._bot_relatorio(resultado, hero, inicio, monstros_iniciais)
+                rel = self._bot_relatorio(resultado, inicio, monstros_iniciais)
             except Exception as e:
                 print(f"[bot] relatório: {type(e).__name__}: {e}", file=sys.stderr)
                 rel = {"resultado": resultado, "rodadas": 0, "objetivos": [], "pv_final": 0, "mortes": 0,
