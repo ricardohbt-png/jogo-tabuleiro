@@ -220,5 +220,65 @@ console.log('\n[6] fila de iniciativa da mesa do editor');
   check('sem test_combat: null', GS.filaIniciativaMesa({ test_mode: true }) === null);
 }
 
+console.log('\n[8] espaços de magia do monstro (resumo no cartão e na ficha do Mestre)');
+{
+  const cfg = (id, extra) => Object.assign({ id, limit_mode: 'encounter', uses_per_combat: 3 }, extra);
+  check('monstro sem magia e sem espaços: null', GS.espacosMagiaMonstro({ id: 'g', type: 'goblin' }, 1) === null);
+  check('sem monstro: null', GS.espacosMagiaMonstro(null, 1) === null);
+
+  const mago = { id: 'm', type: 'kobold_mago', spell_slots_per_combat: 3, spell_slots_remaining: 2,
+    monster_spells: [cfg('sono'), cfg('relampago')] };
+  let r = GS.espacosMagiaMonstro(mago, 4);
+  check('com reserva: total e restantes vêm da ficha', r && r.pool && r.pool.total === 3 && r.pool.restantes === 2);
+  check('sem chapéu: nada de slot extra', r.chapeu === null);
+  check('uma entrada por magia da ficha', r.magias.length === 2 && r.magias.map(x => x.id).join() === 'sono,relampago');
+
+  r = GS.espacosMagiaMonstro({ ...mago, spell_slots_remaining: 9 }, 1);
+  check('restantes nunca passa do total', r.pool.restantes === 3);
+  r = GS.espacosMagiaMonstro({ ...mago, spell_slots_remaining: undefined }, 1);
+  check('reserva ainda sem contagem (monstro recém-montado): cheia', r.pool.restantes === 3);
+  r = GS.espacosMagiaMonstro({ ...mago, spell_slots_remaining: 0 }, 1);
+  check('reserva zerada: 0/3', r.pool.restantes === 0 && r.pool.total === 3);
+
+  const arq = { ...mago, spell_slots_remaining: 0, equipped_items: ['chapeu_arquimago'], kobold_mago_slot_arquimago_pronto_em: 12 };
+  r = GS.espacosMagiaMonstro(arq, 5);
+  check('Chapéu do Arquimago em recarga: volta em N rodadas', r.chapeu && !r.chapeu.pronto && r.chapeu.voltaEm === 7);
+  r = GS.espacosMagiaMonstro(arq, 12);
+  check('Chapéu do Arquimago pronto na rodada marcada', r.chapeu.pronto && r.chapeu.voltaEm === 0);
+  r = GS.espacosMagiaMonstro({ ...arq, kobold_mago_slot_arquimago_pronto_em: undefined }, 1);
+  check('Chapéu sem marca de recarga: pronto', r.chapeu.pronto);
+
+  // Sem reserva (Necromante, Xamã...): o limite é por magia, usos ou recarga.
+  const xama = { id: 'x', type: 'goblin_xama', spell_cooldowns: { relampago: 9 }, spell_uses: { sono: 1 },
+    monster_spells: [cfg('sono', { uses_per_combat: 2 }), cfg('relampago', { limit_mode: 'cooldown', cooldown_turns: 6 }), cfg('detectar', { source: 'scroll' })] };
+  r = GS.espacosMagiaMonstro(xama, 6);
+  check('sem reserva: pool nulo, magias listadas', r.pool === null && r.magias.length === 3);
+  const por = id => r.magias.find(x => x.id === id);
+  check('magia por usos: restantes/máximo', por('sono').modo === 'usos' && por('sono').usos === 1 && por('sono').usosMax === 2);
+  check('magia por recarga: rodadas que faltam', por('relampago').modo === 'recarga' && por('relampago').recarga === 3);
+  check('recarga vencida: pronta, sem rodadas', GS.espacosMagiaMonstro(xama, 9).magias.find(x => x.id === 'relampago').recarga === 0);
+  check('usos nunca usados: cheios', GS.espacosMagiaMonstro({ ...xama, spell_uses: {} }, 1).magias.find(x => x.id === 'sono').usos === 2);
+  check('pergaminho não gasta uso nem espaço', por('detectar').modo === 'pergaminho');
+  check('magia esgotada: usos 0', GS.espacosMagiaMonstro({ ...xama, spell_uses: { sono: 0 } }, 1).magias.find(x => x.id === 'sono').usos === 0);
+
+  const soReserva = { id: 'r', spell_slots_per_combat: 2, spell_slots_remaining: 1 };
+  r = GS.espacosMagiaMonstro(soReserva, 1);
+  check('reserva sem lista de magias ainda aparece', r && r.pool.restantes === 1 && r.magias.length === 0);
+  check('lista vazia de magias sem reserva: null', GS.espacosMagiaMonstro({ id: 'v', monster_spells: [] }, 1) === null);
+  check('entrada de magia inválida é ignorada', GS.espacosMagiaMonstro({ id: 'v', monster_spells: [null, {}, cfg('sono')] }, 1).magias.length === 1);
+
+  // Coerência com a regra que decide se a magia pode ser lançada (espacoOk de acoesDoMonstro).
+  const opc = { grimorio: { sono: { tipo: 'alvo', nome: 'Sono' } }, implementadas: new Set(['sono']) };
+  const mm = { mid: 'm', acao: null, bonus: false };
+  for (const [rest, chapeu, rodada] of [[0, false, 1], [1, false, 1], [0, true, 1], [0, true, 30]]) {
+    const ficha = { id: 'm', type: 'kobold_mago', spell_slots_per_combat: 3, spell_slots_remaining: rest,
+      equipped_items: chapeu ? ['chapeu_arquimago'] : [], kobold_mago_slot_arquimago_pronto_em: 20, monster_spells: [cfg('sono')] };
+    const resumo = GS.espacosMagiaMonstro(ficha, rodada);
+    const temEspaco = resumo.pool.restantes > 0 || !!(resumo.chapeu && resumo.chapeu.pronto);
+    const pode = GS.acoesDoMonstro(ficha, mm, { round: rodada }, opc).magias[0].motivo !== 'ui.mestre.magia_sem_espaco';
+    check(`resumo concorda com o lançamento (restam ${rest}, chapéu ${chapeu}, rodada ${rodada})`, temEspaco === pode);
+  }
+}
+
 console.log(`\n${FAIL ? '❌ ' + FAIL + ' falha(s)' : '✅ OK'} (${PASS} ok)`);
 process.exit(FAIL ? 1 : 0);

@@ -231,5 +231,63 @@ console.log('[7] altura do monstro voador');
   check('botão direito + rodinha para cima sobe o monstro voador da vez', enviados.length === 1 && enviados[0][0] === 1 && enviados[0][1] === 'g1');
 }
 
+// ── [8] espaços de magia no cartão do Mestre e detalhe vivo na ficha ─────────
+console.log('[8] espaços de magia do monstro: cartão e ficha');
+{
+  const ctx8 = { GS, _esc: s => s, t: (k, p) => k + (p ? JSON.stringify(p) : ''),
+    GRIMORIO_CLIENT: { relampago: { nome: 'Relâmpago' }, sono: { nome: 'Sono' } } };
+  const A = U.executar(SRC, ['_espacosMagiaMonstroCartao', '_chipsEspacosMagiaMonstro', '_nomeMagiaMonstro',
+    '_textoChapeuArquimagoMonstro', '_detalheVivoMagiaMonstro'], ctx8).api;
+  const cfg = (id, extra) => Object.assign({ id, limit_mode: 'encounter', uses_per_combat: 3 }, extra);
+
+  check('monstro sem magia: cartão sem bloco de espaços', A._espacosMagiaMonstroCartao(goblin(), { round: 1 }) === '');
+  const trevas = goblin({ type: 'dark_mage', spell_slots_per_combat: 3, spell_slots_remaining: 2,
+    monster_spells: [cfg('relampago'), cfg('sono')] });
+  let html = A._espacosMagiaMonstroCartao(trevas, { round: 1 });
+  check('com reserva: título e restantes/total', /ui\.magia\.slots_titulo/.test(html) && /<b>2\/3<\/b>/.test(html));
+  check('com reserva: não repete a lista por magia', !/Relâmpago|Sono/.test(html));
+  check('reserva cheia não sai marcada como vazia', !/is-vazio/.test(html));
+  html = A._espacosMagiaMonstroCartao({ ...trevas, spell_slots_remaining: 0 }, { round: 1 });
+  check('reserva zerada: marcada como vazia', /is-vazio/.test(html) && /<b>0\/3<\/b>/.test(html));
+
+  const kobold = { ...trevas, equipped_items: ['chapeu_arquimago'], spell_slots_remaining: 0, kobold_mago_slot_arquimago_pronto_em: 12 };
+  html = A._espacosMagiaMonstroCartao(kobold, { round: 5 });
+  check('Chapéu do Arquimago em recarga mostra quando volta', /chapeu_volta/.test(html) && /"n":7/.test(html));
+  html = A._espacosMagiaMonstroCartao(kobold, { round: 12 });
+  check('Chapéu do Arquimago pronto', /chapeu_pronto/.test(html) && !/chapeu_volta/.test(html));
+  check('a rodada vem do estado do jogo', /chapeu_volta/.test(A._espacosMagiaMonstroCartao(kobold, { round: 11 })));
+
+  const xama = goblin({ type: 'goblin_xama', spell_uses: { sono: 1 }, spell_cooldowns: { relampago: 9 },
+    monster_spells: [cfg('sono', { uses_per_combat: 2 }), cfg('relampago', { limit_mode: 'cooldown', cooldown_turns: 6 })] });
+  html = A._espacosMagiaMonstroCartao(xama, { round: 6 });
+  check('sem reserva: uma ficha por magia, com o nome', /Sono <b>1\/2<\/b>/.test(html) && /Relâmpago <b>⏳ 3<\/b>/.test(html));
+  html = A._espacosMagiaMonstroCartao(xama, { round: 9 });
+  check('recarga vencida mostra "pronta"', /Relâmpago <b>ui\.mestre\.espacos\.pronta<\/b>/.test(html));
+  html = A._espacosMagiaMonstroCartao({ ...xama, spell_uses: { sono: 0 } }, { round: 9 });
+  check('magia sem usos fica marcada como vazia', /is-vazio">Sono <b>0\/2/.test(html));
+  check('magia desconhecida do grimório cai no id', /desconhecida/.test(A._espacosMagiaMonstroCartao(goblin({ monster_spells: [cfg('desconhecida')] }), { round: 1 })));
+
+  const r = GS.espacosMagiaMonstro(xama, 6);
+  const por = id => r.magias.find(x => x.id === id);
+  check('ficha: magia por usos mostra o que resta', /restam_usos/.test(A._detalheVivoMagiaMonstro(por('sono'))) && /"n":1,"max":2/.test(A._detalheVivoMagiaMonstro(por('sono'))));
+  check('ficha: magia em recarga mostra as rodadas que faltam', /recarga_n_rodadas.*"n":3/.test(A._detalheVivoMagiaMonstro(por('relampago'))));
+  check('ficha: magia pronta', /pronta/.test(A._detalheVivoMagiaMonstro(GS.espacosMagiaMonstro(xama, 9).magias.find(x => x.id === 'relampago'))));
+  check('ficha: pergaminho e magia ausente não ganham detalhe', A._detalheVivoMagiaMonstro({ modo: 'pergaminho' }) === '' && A._detalheVivoMagiaMonstro(undefined) === '');
+}
+
+// O cartão do Mestre de fato desenha o resumo (não só o helper isolado).
+{
+  const hud = { hidden: true, innerHTML: '', classList: { add() {}, remove() {} }, setAttribute() {}, querySelector: () => null };
+  const ctx9 = { GS, _esc: s => s, _escAttr: s => s, t: (k, p) => k + (p ? JSON.stringify(p) : ''), _assetURL: s => s,
+    _retratoDoAtor: () => '', _statusCardHTML: () => '', abrirFichaMonstro: () => {},
+    GRIMORIO_CLIENT: { sono: { nome: 'Sono' } } };
+  const B = U.executar(SRC, ['_renderCartaoMestre', '_espacosMagiaMonstroCartao', '_chipsEspacosMagiaMonstro', '_nomeMagiaMonstro', '_textoChapeuArquimagoMonstro'], ctx9).api;
+  const conj = goblin({ spell_slots_per_combat: 3, spell_slots_remaining: 1, monster_spells: [{ id: 'sono', limit_mode: 'encounter', uses_per_combat: 3 }] });
+  B._renderCartaoMestre(hud, conj, mmBase(), { round: 2 });
+  check('cartão do Mestre mostra os espaços do conjurador', /turn-mon-slots/.test(hud.innerHTML) && /<b>1\/3<\/b>/.test(hud.innerHTML));
+  B._renderCartaoMestre(hud, goblin(), mmBase(), { round: 2 });
+  check('cartão de monstro que não conjura não ganha o bloco', !/turn-mon-slots/.test(hud.innerHTML));
+}
+
 console.log(`\n${FAIL ? '❌ FALHOU' : '✅ OK'} (${PASS} ok, ${FAIL} falha)`);
 process.exit(FAIL ? 1 : 0);

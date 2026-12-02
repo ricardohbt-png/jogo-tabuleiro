@@ -8260,6 +8260,26 @@ window.LANG_INTERFACE = {
     "en": "EQUIPPED ({eq}) · PASSIVES ({pas})",
     "pt": "EQUIPADO ({eq}) · PASSIVAS ({pas})"
   },
+  "ui.mestre.espacos.chapeu_pronto": {
+    "en": "extra slot ready",
+    "pt": "espaço extra pronto"
+  },
+  "ui.mestre.espacos.chapeu_volta": {
+    "en": "extra slot back in {n} round(s)",
+    "pt": "espaço extra volta em {n} rodada(s)"
+  },
+  "ui.mestre.espacos.pronta": {
+    "en": "ready",
+    "pt": "pronta"
+  },
+  "ui.mestre.espacos.reserva": {
+    "en": "{n} of {total} left this combat",
+    "pt": "{n} de {total} restantes no combate"
+  },
+  "ui.mestre.espacos.restam_usos": {
+    "en": "{n}/{max} uses left",
+    "pt": "restam {n}/{max}"
+  },
   "ui.mestre.escolha_o_alvo_item": {
     "en": "{nome} — Choose the target",
     "pt": "{nome} — Escolha o alvo"

@@ -2539,6 +2539,12 @@ body.preview-mode #map-panel { width:100%; }
 .tam-indisp > summary { cursor: pointer; font: 700 .64rem var(--font-title); color: #e4d2ae; padding: 4px 2px; }
 .turn-mon-recursos { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; font-size: .7rem; }
 .turn-mon-modo { padding: 0 6px; border: 1px solid #ead4a577; border-radius: 8px; font-size: .62rem; }
+/* Espaços de magia do monstro conjurador no cartão do Mestre (mesmo papel do .turn-hero-slots do Mago). */
+.turn-mon-slots { max-width: 100%; }
+.turn-mon-slot b { color: #fff; }
+.turn-mon-slot.is-vazio, .turn-mon-slot.is-vazio b { color: #d99a8c; }
+.fm-espacos { color: #cfe4ff; font-size: .8rem; margin: 0 0 4px; }
+.fm-espacos b { color: var(--gold); margin-right: 4px; }
 .turn-mon-relogio { color: #ffb09a; }
 #turn-hero-hud.is-master .turn-hero-portrait { cursor: pointer; }
 
