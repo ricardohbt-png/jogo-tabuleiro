@@ -46,7 +46,8 @@ const comMestre = (st) => { GS.injectPreviewState(Object.assign({ type: 'game_st
 
 // ── [2] modelo dos menus ────────────────────────────────────────────────────
 console.log('[2] modelo: pode primeiro, indisponíveis no fim com o motivo');
-const ctx = { GS, _esc: s => s, t: (k, p) => k + (p ? JSON.stringify(p) : ''), toast: () => {}, window: {}, document: {} };
+const ctx = { GS, _esc: s => s, t: (k, p) => k + (p ? JSON.stringify(p) : ''), toast: () => {}, window: {}, document: {},
+  GRIMORIO_CLIENT: { relampago: { tipo: 'linha_reflexiva', nome: 'Relâmpago' } }, GRIMORIO_IMPLEMENTADAS_CLIENT: new Set(['relampago']) };
 const R = U.executar(SRC, ['_barraMestreModelo', '_barraMestreNome', '_barraMestreMotivo', '_barraMestreAcionar', '_barraMestreAtalho'], ctx);
 const api = R.api;
 {
@@ -128,6 +129,33 @@ console.log('[5] aba IA');
   check('com toque a primeira mostra o motivo e fica desabilitada', /ja_agiu/.test(pop.filhos[0].innerHTML) && /is-off/.test(pop.filhos[0].className));
   enviados.length = 0; pop.filhos[0].onclick();
   check('clicar na primeira desabilitada não envia nada', enviados.length === 0);
+}
+
+// ── [6] aba Magias ──────────────────────────────────────────────────────────
+console.log('[6] aba Magias');
+{
+  const mago = goblin({ monster_spells: [{ id: 'relampago', limit_mode: 'cooldown', cooldown_turns: 6 }] });
+  const mm = mmBase();
+  const mod = api._barraMestreModelo(estadoDe(mago, mm), mago, mm);
+  check('o modelo tem o menu magias com a magia da ficha', mod.magias && mod.magias.pode.map(e => e.id).join() === 'relampago');
+  R.chamadas.length = 0;
+  api._barraMestreAcionar(mod.magias.pode[0], mago);
+  const mg = R.chamadas.find(c => c.nome === '_mestreAtivarMagia');
+  check('magia chama _mestreAtivarMagia(m, id) (mesma mira da janela de magias)', !!mg && mg.args[0] === mago && mg.args[1] === 'relampago');
+  R.chamadas.length = 0;
+  check('atalho 1 no menu magias lança a magia', api._barraMestreAtalho(1, 'magias', mod, mago) && R.chamadas.some(c => c.nome === '_mestreAtivarMagia'));
+  const semMagia = api._barraMestreModelo(estadoDe(goblin(), mm), goblin(), mm);
+  check('monstro sem magias: menu magias vazio', semMagia.magias.pode.length === 0 && semMagia.magias.ind.length === 0);
+
+  const desenha = (m) => {
+    const bar = { dataset: {}, hidden: true, innerHTML: '', querySelectorAll: () => [], querySelector: () => ({}) };
+    const R3 = U.executar(SRC, ['_renderBarraMestre', '_barraMestreModelo'], Object.assign({}, ctx, {
+      document: { getElementById: id => id === 'turn-actions-bar' ? bar : null }, _barraMenuAberto: null }));
+    R3.api._renderBarraMestre(estadoDe(m, mm), m);
+    return bar.innerHTML;
+  };
+  check('monstro com magias: a barra tem a aba Magias', /data-menu="magias"/.test(desenha(mago)));
+  check('monstro sem magias: a barra não mostra a aba', !/data-menu="magias"/.test(desenha(goblin())));
 }
 
 console.log(`\n${FAIL ? '❌ FALHOU' : '✅ OK'} (${PASS} ok, ${FAIL} falha)`);

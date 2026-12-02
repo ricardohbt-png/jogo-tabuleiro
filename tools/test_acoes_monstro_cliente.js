@@ -51,7 +51,7 @@ console.log('\n[1] equivalência com a regra antiga de game.js');
       const m = { id: 'm1', type: tipo, special_abilities: [a] };
       const mm = { mid: 'm1', acao: null, bonus: false, attack_charges: {} };
       const novo = GS.acoesDoMonstro(m, mm, { test_mode: teste, round: 1 });
-      const todas = [...novo.habilidades, ...novo.indisponiveis].filter(x => x.tipo === 'habilidade');
+      const todas = [...novo.habilidades, ...novo.indisponiveis, ...(novo.magias || [])].filter(x => x.tipo === 'habilidade');
       const entrada = todas.find(x => x.id === a.id);
       const listada = (['atq_mandibula', 'esmagar'].includes(a.id) || (a.action_type && a.action_type !== 'passiva'));
       if (!listada) { if (entrada) difAtiv++; continue; }
@@ -90,7 +90,7 @@ console.log('\n[2] tabelas do módulo == tabelas de game.js (não divergem)');
   for (const id of [...ctxAntigo._MP_HAB_EXTRAIDAS, ...ctxAntigo._MP_ESMAGAR_PRESO, ...ctxAntigo._MP_NAO_IMPLEMENTADAS]) {
     m.special_abilities = [{ id, action_type: 'acao' }];
     const r = GS.acoesDoMonstro(m, mm, { round: 1 });
-    const nova = [...r.habilidades, ...r.indisponiveis].find(x => x.id === id);
+    const nova = [...r.habilidades, ...r.indisponiveis, ...(r.magias || [])].find(x => x.id === id);
     if (!nova || nova.ativavel !== !!antigo._mpAtivavel(m.special_abilities[0], m)) ok = false;
   }
   check('toda habilidade das tabelas antigas tem o mesmo ativável', ok);
@@ -151,6 +151,58 @@ console.log('\n[5] ataque legado e monstro sem nada');
   check('sem attacks e com atk_bonus: um ataque com nome por chave', l.ataques.length === 1 && l.ataques[0].nomeChave === 'ui.mestre.ataque');
   const v = GS.acoesDoMonstro({ id: 'm1', type: 'x' }, mm, { round: 1 });
   check('monstro sem nada: listas vazias', !v.ataques.length && !v.habilidades.length && !v.itens.length && !v.indisponiveis.length);
+}
+
+console.log('\n[7] magias do monstro (aba Magias da barra do Mestre)');
+{
+  const opc = {
+    grimorio: { relampago: { tipo: 'linha_reflexiva', nome: 'Relâmpago', desc: 'raio' }, sono: { tipo: 'area', nome: 'Sono' },
+                barreira_arcana: { tipo: 'buff_self', nome: 'Barreira' }, detectar: { tipo: 'utilidade', nome: 'Detectar' },
+                x_nao_impl: { tipo: 'alvo', nome: 'X' }, medo: { tipo: 'alvo', nome: 'Medo' }, bola_fogo: { tipo: 'area', nome: 'Bola de Fogo' } },
+    implementadas: new Set(['relampago', 'sono', 'barreira_arcana', 'detectar', 'medo', 'bola_fogo']),
+  };
+  const mm = { mid: 'm1', acao: null, bonus: false, attack_charges: {} };
+  const m = { id: 'm1', type: 'dark_mage', monster_spells: [
+      { id: 'relampago', limit_mode: 'cooldown', cooldown_turns: 6 }, { id: 'sono', limit_mode: 'encounter', uses_per_combat: 1 },
+      { id: 'barreira_arcana', limit_mode: 'encounter', uses_per_combat: 2 }, { id: 'detectar', limit_mode: 'encounter' },
+      { id: 'x_nao_impl', limit_mode: 'encounter' }],
+    spell_cooldowns: { relampago: 3 }, spell_uses: { sono: 0, barreira_arcana: 1 } };
+  const r = GS.acoesDoMonstro(m, mm, { round: 1 }, opc);
+  const por = id => r.magias.find(e => e.id === id);
+  check('uma entrada por magia da ficha, tipo magia, custo principal',
+    r.magias.length === 5 && r.magias.every(e => e.tipo === 'magia' && e.custo === 'principal'));
+  check('nome e descrição vêm do grimório', por('relampago').nome === 'Relâmpago' && por('relampago').descricao === 'raio');
+  check('magia com uso e sem recarga: pode, com usos/total', por('barreira_arcana').pode && por('barreira_arcana').cargas === 1 && por('barreira_arcana').totalCargas === 2);
+  check('recarga: rodadas restantes no motivo', !por('relampago').pode && por('relampago').motivo === 'ui.mestre.recarga_n_rodadas' && por('relampago').motivoParams.n === 2);
+  check('sem usos no combate', !por('sono').pode && por('sono').motivo === 'ui.mestre.magia_sem_usos');
+  check('magia de utilidade/reação não tem uso manual', !por('detectar').pode && por('detectar').motivo === 'ui.mestre.magia_sem_uso_manual');
+  check('magia não implementada', !por('x_nao_impl').pode && por('x_nao_impl').motivo === 'ui.mestre.nao_implementada');
+  const gasto = GS.acoesDoMonstro(m, { ...mm, acao: 'ataque' }, { round: 1 }, opc);
+  check('ação principal gasta bloqueia a magia', gasto.magias.find(e => e.id === 'barreira_arcana').motivo === 'ui.mestre.acao_gasta');
+  const fora = GS.acoesDoMonstro(m, null, { round: 1 }, opc);
+  check('fora da janela Manual nenhuma magia pode', fora.magias.every(e => !e.pode));
+  check('recarga vencida libera', GS.acoesDoMonstro(m, mm, { round: 3 }, opc).magias.find(e => e.id === 'relampago').pode);
+
+  const kob = { id: 'm1', type: 'kobold_mago', monster_spells: [{ id: 'sono', limit_mode: 'encounter', uses_per_combat: 3 }],
+    spell_slots_per_combat: 3, spell_slots_remaining: 0 };
+  check('sem espaço de magia (Kobold Mago)', GS.acoesDoMonstro(kob, mm, { round: 5 }, opc).magias[0].motivo === 'ui.mestre.magia_sem_espaco');
+  const kobChapeu = { ...kob, equipped_items: ['chapeu_arquimago'], kobold_mago_slot_arquimago_pronto_em: 5 };
+  check('o espaço pronto do Chapéu do Arquimago libera', GS.acoesDoMonstro(kobChapeu, mm, { round: 5 }, opc).magias[0].pode);
+  check('pergaminho não gasta espaço', GS.acoesDoMonstro({ ...kob, monster_spells: [{ id: 'sono', source: 'scroll', limit_mode: 'encounter' }] }, mm, { round: 5 }, opc).magias[0].pode);
+
+  const nec = { id: 'm1', type: 'necromante', special_abilities: [{ id: 'bola_fogo', name: 'Bola de Fogo', action_type: 'magia' },
+    { id: 'golpe_x', name: 'Golpe', action_type: 'acao', source: 'heroi' }] };
+  const rn = GS.acoesDoMonstro(nec, mm, { round: 1 }, opc);
+  check('habilidade marcada como magia (Necromante) vai para Magias, não para Ações',
+    rn.magias.some(e => e.id === 'bola_fogo' && e.tipo === 'habilidade') && !rn.habilidades.some(e => e.id === 'bola_fogo')
+    && !rn.indisponiveis.some(e => e.id === 'bola_fogo') && rn.habilidades.some(e => e.id === 'golpe_x'));
+  const gig = { id: 'm1', type: 'gigante_runico', monster_spells: [{ id: 'medo', limit_mode: 'encounter', uses_per_combat: 1 }],
+    special_abilities: [{ id: 'medo', name: 'Medo', action_type: 'magia' }] };
+  const rg = GS.acoesDoMonstro(gig, mm, { round: 1 }, opc);
+  check('magia repetida na ficha e nas habilidades (Gigante Rúnico) aparece uma vez, pela ficha de magias',
+    rg.magias.filter(e => e.id === 'medo').length === 1 && rg.magias[0].tipo === 'magia' && !rg.habilidades.some(e => e.id === 'medo'));
+  check('sem o grimório (opções ausentes) não quebra', GS.acoesDoMonstro(m, mm, { round: 1 }).magias.length === 5);
+  check('monstro sem magias: lista vazia', GS.acoesDoMonstro({ id: 'm1', type: 'goblin' }, mm, { round: 1 }, opc).magias.length === 0);
 }
 
 console.log('\n[6] fila de iniciativa da mesa do editor');

@@ -29115,7 +29115,10 @@ function _renderServosFichas(state){
 // ── Barra e cartão do Mestre (monstro da janela Manual) ─────────────────────
 // O que entra em cada menu vem de GS.acoesDoMonstro (regra pura); aqui só se agrupa e se desenha.
 function _barraMestreModelo(estado, m, mm){
-  const a = GS.acoesDoMonstro(m, mm, estado);
+  const a = GS.acoesDoMonstro(m, mm, estado, {
+    grimorio: typeof GRIMORIO_CLIENT !== 'undefined' ? GRIMORIO_CLIENT : null,
+    implementadas: typeof GRIMORIO_IMPLEMENTADAS_CLIENT !== 'undefined' ? GRIMORIO_IMPLEMENTADAS_CLIENT : null,
+  });
   const dividir = lista => ({
     pode: lista.filter(e => e.pode),
     ind: lista.filter(e => !e.pode),
@@ -29123,7 +29126,8 @@ function _barraMestreModelo(estado, m, mm){
   const acoes = dividir([...a.ataques, ...a.habilidades]);
   const itens = dividir(a.itens);
   for(const e of a.indisponiveis) (e.tipo === 'item' ? itens : acoes).ind.push(e);
-  return {acoes, itens};
+  const magias = dividir(a.magias || []);
+  return {acoes, itens, magias};
 }
 function _barraMestreNome(e){ return e.nomeChave ? t(e.nomeChave) : (e.nome || e.id); }
 function _barraMestreMotivo(e){ return e.motivo ? t(e.motivo, e.motivoParams || {}) : ''; }
@@ -29136,6 +29140,7 @@ function _barraMestreAcionar(e, m){
       range:atk.range ?? 1, icon:'⚔️', label:_barraMestreNome(e)});
     toast(t('ui.mestre.golpe_armado_clique_numa_casa_vermelha'), 'var(--gold)');
   } else if(e.tipo === 'habilidade') _mestreAtivarHabilidade(m, e.id);
+  else if(e.tipo === 'magia') _mestreAtivarMagia(m, e.id);
   else if(e.tipo === 'item') _mestreUsarItemFicha(m, e.id);
 }
 // Atalho 1–9: a n-ésima entrada HABILITADA do menu aberto (por posição, não por nome).
@@ -29212,7 +29217,10 @@ function _renderBarraMestre(estado, m){
   bar.hidden = false;
   bar.dataset.modo = 'mestre'; delete bar.dataset.pronta;
   const aba = (id, icone, chave) => `<div class="tam-slot"><button type="button" class="tam-tab" data-menu="${id}" data-gamepad-action="activate" aria-expanded="${_barraMenuAberto === id}">${icone} <span>${_esc(t(chave))}</span></button><div class="tam-pop tam-pop-mestre" data-menu="${id}" ${_barraMenuAberto === id ? '' : 'hidden'}></div></div>`;
-  bar.innerHTML = aba('acoes', '⚔️', 'ui.mestre.barra.acoes') + aba('itens', '🎒', 'ui.mestre.barra.itens')
+  const temMagias = modelo.magias && (modelo.magias.pode.length + modelo.magias.ind.length) > 0;
+  bar.innerHTML = aba('acoes', '⚔️', 'ui.mestre.barra.acoes')
+    + (temMagias ? aba('magias', '✨', 'ui.mestre.barra.magias') : '')
+    + aba('itens', '🎒', 'ui.mestre.barra.itens')
     + aba('ia', '🤖', 'ui.mestre.barra.ia')
     + `<button type="button" class="tam-tab tam-end" data-gamepad-action="activate">⏭ <span>${_esc(t('ui.mestre.barra.encerrar'))}</span></button>`;
   bar.querySelectorAll('.tam-tab[data-menu]').forEach(b => b.onclick = () => {

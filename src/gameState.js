@@ -3466,11 +3466,15 @@ const GS = (() => {
     return lista.map((x, i) => [x, i]).sort((a, b) => (Number(b[0].pode) - Number(a[0].pode)) || (a[1] - b[1])).map(p => p[0]);
   }
   // m: monstro de state.monsters; mm: GS.masterManual() ou null; estado: game_state (lê test_mode e round).
-  function acoesDoMonstro(m, mm, estado) {
+  // opcoes (opcional): {grimorio: {id: {tipo, nome, desc}}, implementadas: Set} — o catálogo de magias
+  // que o renderer conhece; sem ele as magias aparecem pelo id e nenhuma é recusada por "não implementada".
+  function acoesDoMonstro(m, mm, estado, opcoes) {
     const testMode = !!estado?.test_mode;
     const manual = !!(mm && mm.mid === m.id);
     const principalGasta = !!(mm && mm.acao), bonusGasto = !!(mm && mm.bonus);
-    const out = { ataques: [], habilidades: [], itens: [], indisponiveis: [] };
+    const out = { ataques: [], habilidades: [], itens: [], indisponiveis: [], magias: [] };
+    const cfgsMagia = Array.isArray(m.monster_spells) ? m.monster_spells.filter(c => c && c.id) : [];
+    const idsMagia = new Set(cfgsMagia.map(c => c.id));
 
     const ataques = (m.attacks && m.attacks.length) ? m.attacks
       : (m.atk_bonus != null ? [{ name: null, atk_bonus: m.atk_bonus, damage: m.damage, num_attacks: 1 }] : []);
@@ -3487,6 +3491,10 @@ const GS = (() => {
 
     (m.special_abilities || []).forEach(a => {
       if (!(_AM_ESMAGAR_PRESO.includes(a.id) || (a.action_type && a.action_type !== 'passiva'))) return;
+      // Magia como habilidade (Necromante): vai para a aba Magias; repetida na ficha de magias
+      // (Gigante Rúnico), fica só a entrada da ficha de magias.
+      const ehMagia = a.action_type === 'magia';
+      if (ehMagia && idsMagia.has(a.id)) return;
       const naoImpl = _AM_NAO_IMPLEMENTADAS.includes(a.id);
       const ativavel = _amAtivavel(a, m, testMode);
       const custo = _amCusto(a);
@@ -3500,8 +3508,37 @@ const GS = (() => {
         recarga, ativavel, pode, motivo, motivoParams: motivo === 'ui.mestre.recarga_n_rodadas' ? { n: recarga } : null,
         descricao: a.descricao || a.desc || '', alcance: a.range ?? null, areaRaio: a.area_raio ?? null, emoji: '✦',
       };
+      if (ehMagia) { e.emoji = '✨'; out.magias.push(e); return; }
       (naoImpl || !ativavel ? out.indisponiveis : out.habilidades).push(e);
     });
+
+    // Magias da ficha (monster_spells): mesmos limites de _magia_monstro_disponivel e de
+    // handle_mestre_usar_magia no servidor (ação principal, recarga, usos, espaço de magia).
+    const grim = (opcoes && opcoes.grimorio) || {};
+    const impl = opcoes && opcoes.implementadas && typeof opcoes.implementadas.has === 'function' ? opcoes.implementadas : null;
+    const rodada = Number(estado?.round) || 0;
+    const espacoOk = m.spell_slots_per_combat == null || Number(m.spell_slots_remaining || 0) > 0
+      || ((m.equipped_items || []).includes('chapeu_arquimago') && rodada >= Number(m.kobold_mago_slot_arquimago_pronto_em || 0));
+    const magiasFicha = cfgsMagia.map(cfg => {
+      const g = grim[cfg.id] || {};
+      const naoImpl = !!(impl && !impl.has(cfg.id));
+      const semUso = ['utilidade', 'reacao'].includes(g.tipo);
+      const cooldown = cfg.limit_mode === 'cooldown';
+      const recarga = cooldown ? Math.max(0, Number((m.spell_cooldowns || {})[cfg.id] || 0) - rodada) : 0;
+      const usosMax = Math.max(1, Number(cfg.uses_per_combat || 1));
+      const usos = cooldown ? null : ((m.spell_uses || {})[cfg.id] ?? usosMax);
+      const semEspaco = cfg.source !== 'scroll' && !espacoOk;
+      const motivo = naoImpl ? 'ui.mestre.nao_implementada' : semUso ? 'ui.mestre.magia_sem_uso_manual'
+        : recarga > 0 ? 'ui.mestre.recarga_n_rodadas' : (usos != null && usos <= 0) ? 'ui.mestre.magia_sem_usos'
+        : semEspaco ? 'ui.mestre.magia_sem_espaco' : principalGasta ? 'ui.mestre.acao_gasta' : null;
+      return {
+        id: cfg.id, tipo: 'magia', nome: g.nome || cfg.id, nomeChave: null, custo: 'principal',
+        cargas: usos, totalCargas: usos == null ? null : usosMax, recarga, ativavel: !naoImpl && !semUso,
+        pode: manual && motivo == null, motivo, motivoParams: motivo === 'ui.mestre.recarga_n_rodadas' ? { n: recarga } : null,
+        descricao: g.desc || g.descricao || '', alcance: null, areaRaio: null, emoji: g.icone || '✨',
+      };
+    });
+    out.magias = [...magiasFicha, ...out.magias];
 
     (m.equipment_consumables || []).forEach(it => {
       const principal = it.effect === 'throwable' || it.effect === 'scroll';
