@@ -15010,6 +15010,8 @@ def _configurar_gilo_spawn(monstro):
     for item_id, quantity in consumable_ids.items():
         if item_id == "bomba_flash":
             continue  # uso reservado à reação pessoal do Gilo
+        if item_id in ("virote_incendiario", "virote_alquimico"):
+            continue  # a munição vive nos contadores gilo_virotes_*; a bolsa só guarda o que se usa
         item = (_DUNGEON_ITEM_CATALOG.get(item_id)
                 or next((candidate for candidate in SHOP_AMMO if candidate.get("id") == item_id), None)
                 or next((candidate for candidate in SHOP_MERCHANT if candidate.get("id") == item_id), None))

@@ -29,6 +29,10 @@ A maldição só dobrava o custo que passava por `_custo_fome_sede_efetivo` (mag
 
 O menu ⚔️ Habilidades da barra copia os botões de `#skills-list`, que o `renderMyPanel` monta. Para o Mestre ele saía cedo (`canControlMonster`), então o herói de teste jogado por procuração (`test_hero`, `controlador = Mestre`) ficava com a lista vazia. `_heroiDeProcuracaoEmFoco(state)` (mesa do editor, Mestre com herói de teste em foco) faz o `renderMyPanel` seguir e montar a lista, mantendo o painel do Mestre e os painéis do herói escondidos. Teste: `node tools/test_habilidades_heroi_mesa_cliente.js`.
 
+### Virotes do Gilo em pilhas de 20 (2026-12-02)
+
+O loadout do Gilo diz `virote_incendiario: 30`, mas o item do catálogo é um pacote de 5 (`ammo_count`), então `_configurar_gilo_spawn` colocava 30 pacotes (150 virotes de mentira) na bolsa. A munição real do Gilo vive nos contadores `gilo_virotes_incendiarios` (30) e `gilo_virotes_alquimicos` (10), que a IA consome; a bolsa agora guarda só o que se usa (óleo, piche, fogo grego, poções, venenos). O inventário do Mestre (`GS.inventarioMonstro`) lê os contadores e mostra 20+10 incendiários e 10 alquímicos, sempre iguais ao que resta. Testes: `python -X utf8 tools/test_gilo_virotes_slots.py` e `node tools/test_inventario_monstro_cliente.js` [7].
+
 ### Inventário do monstro em slots (2026-12-02)
 
 Só visualização: o que o monstro já carrega aparece organizado como o do herói, na ficha (seção Inventário) e no menu 🎒 Itens da barra do Mestre. `GS.inventarioMonstro(m)` (`gameState.js`, pura) distribui `equipment_items`/`equipped_weapon` nos slots mão principal, mão secundária (escudo ou 2ª arma), armadura, cabeça e botas (mesma regra de `slotCategoryForItem`; o que não cabe vira "extra"), os consumíveis na bolsa e a munição (`flechas`, `virotes`, `virotes_especiais_*`, `municao_arqueiro`) em pilhas de até 20, a pilha especial marcada. Desenho: `_inventarioMonstroHTML(m, usaveis)` (game.js); no menu Itens as células da bolsa são clicáveis e numeradas (mesmos atalhos 1–9 de `acoesDoMonstro`). Nenhum limite de regra foi imposto no servidor. Teste: `node tools/test_inventario_monstro_cliente.js`.

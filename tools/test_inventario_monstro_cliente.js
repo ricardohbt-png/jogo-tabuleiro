@@ -80,5 +80,15 @@ console.log('[6] o desenho: slots, bolsa clicável e munição com contagem');
   check('munição aparece como 14/20 e 6/20', /14\/20/.test(html) && /6\/20/.test(html));
   check('monstro sem inventário não desenha nada', R.api._inventarioMonstroHTML({ id: 'g', type: 'goblin' }) === '');
 }
+console.log('[7] Gilo: 30 incendiários em 20+10 e 10 alquímicos (contadores gilo_virotes_*)');
+{
+  const g = GS.inventarioMonstro({ id: 'g', type: 'gilo_dedos_sujos', gilo_virotes_incendiarios: 30, gilo_virotes_alquimicos: 10,
+    equipment_items: [{ id: 'hand_crossbow', name: 'Besta de Mão', die: '1d4' }, { id: 'hand_crossbow', name: 'Besta de Mão', die: '1d4' }] });
+  check('três pilhas: 20 + 10 incendiários e 10 alquímicos', g.municao.map(p => p.count).join() === '20,10,10');
+  check('as pilhas incendiárias vêm antes das alquímicas', g.municao[0].tipo === 'virote_incendiario' && g.municao[2].tipo === 'virote_alquimico');
+  check('duas bestas: mão principal e secundária', g.slots.find(s => s.id === 'weapon').item && g.slots.find(s => s.id === 'off_hand').item);
+  const depois = GS.inventarioMonstro({ id: 'g', type: 'gilo_dedos_sujos', gilo_virotes_incendiarios: 14, gilo_virotes_alquimicos: 10 });
+  check('ao gastar virotes a pilha acompanha o contador', depois.municao[0].count === 14);
+}
 console.log(`\n${FAIL ? '❌ FALHOU' : '✅ OK'} (${PASS} ok, ${FAIL} falha)`);
 process.exit(FAIL ? 1 : 0);
