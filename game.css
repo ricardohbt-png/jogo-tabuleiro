@@ -2515,3 +2515,34 @@ body.preview-mode #map-panel { width:100%; }
 #resumo-missao .resumo-nums { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font-size: .8rem; color: #d9ccb2; }
 #resumo-missao .resumo-num.is-destaque { color: #ffe08a; }
 #resumo-missao .resumo-fechar { display: block; margin: 14px auto 0; }
+
+/* Barra e cartão do Mestre (monstro da janela Manual) */
+.tam-pop-mestre { flex-direction: column; align-items: stretch; min-width: 240px; max-height: 50vh; overflow-y: auto; }
+.tam-linha { display: grid; grid-template-columns: 18px 1fr; gap: 0 6px; align-items: baseline; text-align: left; padding: 5px 8px;
+  border: 1px solid #ead4a544; border-radius: 6px; background: #1c2735cc; color: #fff5e4; cursor: pointer; font: 700 .74rem var(--font-title); }
+.tam-linha:hover:not(.is-off), .tam-linha:focus-visible { border-color: #ffd98a; }
+.tam-linha small { grid-column: 2; font: 400 .66rem var(--font-body, inherit); color: #e4d2ae; }
+.tam-linha.is-off { opacity: .55; }
+.tam-n { font-style: normal; color: var(--gold); }
+.tam-indisp > summary { cursor: pointer; font: 700 .64rem var(--font-title); color: #e4d2ae; padding: 4px 2px; }
+.turn-mon-recursos { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; font-size: .7rem; }
+.turn-mon-modo { padding: 0 6px; border: 1px solid #ead4a577; border-radius: 8px; font-size: .62rem; }
+.turn-mon-relogio { color: #ffb09a; }
+#turn-hero-hud.is-master .turn-hero-portrait { cursor: pointer; }
+
+/* Relatório do herói automático (mesa do editor). */
+#bot-relatorio {
+  position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center;
+  background: rgba(6, 4, 10, .72); padding: 16px;
+}
+#bot-relatorio .bot-caixa {
+  width: min(420px, 100%); max-height: calc(100vh - 32px); overflow-y: auto;
+  background: linear-gradient(160deg, #1d1712, #120e0b); border: 1px solid #c8a95188;
+  border-radius: var(--radius, 8px); padding: 18px 20px; color: #f1e6cf; box-shadow: 0 10px 40px #000a;
+}
+#bot-relatorio h2 { margin: 0; font-family: 'Cinzel', serif; color: var(--gold, #c8a951); text-align: center; font-size: 1.05rem; }
+#bot-relatorio .bot-resultado { text-align: center; margin: 4px 0 10px; font-size: 1rem; color: #9fd68a; }
+#bot-relatorio.is-morreu .bot-resultado, #bot-relatorio.is-travou .bot-resultado { color: #e07a6a; }
+#bot-relatorio.is-teto .bot-resultado, #bot-relatorio.is-parado .bot-resultado { color: #e0b25a; }
+#bot-relatorio .bot-linhas { margin: 0 0 4px; padding-left: 18px; font-size: .85rem; line-height: 1.55; }
+#bot-relatorio .bot-fechar { display: block; margin: 12px auto 0; }

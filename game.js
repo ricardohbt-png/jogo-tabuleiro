@@ -1056,15 +1056,14 @@ function formatGMText(text){
 }
 
 // Endereço do servidor inferido de ONDE a página foi aberta:
-//  • localhost / arquivo local → servidor local na porta 8765 (host jogando no PC)
-//  • domínio real (túnel https) → MESMO domínio via wss (amigos pelo link único).
-// Assim ninguém precisa digitar endereço: o cliente fala com quem o serviu.
+//  • arquivo local → servidor local na porta 8765 (host jogando no PC)
+//  • localhost / domínio real → MESMA origem (host e PORTA) via ws/wss: o servidor que serviu a página.
+// Assim ninguém precisa digitar endereço: o cliente fala com quem o serviu. A porta importa: um servidor
+// subido com LFH_PORT=8791 não pode mandar o jogo para a 8765 (outro código, outra sala).
 function defaultServerUrl(){
   const loc = window.location;
   const host = loc.hostname;
-  if(loc.protocol==='file:' || !host || host==='localhost' || host==='127.0.0.1'){
-    return 'ws://localhost:8765';
-  }
+  if(loc.protocol==='file:' || !host) return 'ws://localhost:8765';
   return (loc.protocol==='https:' ? 'wss:' : 'ws:') + '//' + loc.host;
 }
 // Página aberta via link de túnel (domínio real) → amigo entrando: o endereço é
@@ -7239,10 +7238,12 @@ function _condsIniciativaEl(conds){
 function updateInitiativeTrack(state){
   const track = $('initiative-track'), list = $('initiative-track-actors');
   if(!track || !list) return;
-  const order = state.initiative_order || [];
-  const currentKey = _initiativeActorKey(state.current_actor);
+  // Mesa do editor: a fila de teste (test_combat) alimenta a mesma coluna; sem combate de teste ativo ela some.
+  const filaMesa = state.test_mode ? GS.filaIniciativaMesa(state) : null;
+  const order = filaMesa ? filaMesa.order : (state.initiative_order || []);
+  const currentKey = _initiativeActorKey(filaMesa ? filaMesa.current : state.current_actor);
   const currentIndex = order.findIndex(entry => _initiativeActorKey(entry) === currentKey);
-  if(state.phase !== 'playing' || state.test_mode || currentIndex < 0){
+  if(state.phase !== 'playing' || (state.test_mode && !filaMesa) || currentIndex < 0){
     track.hidden = true;
     list.replaceChildren();
     _initiativeTrackKey = '';
@@ -7263,7 +7264,7 @@ function updateInitiativeTrack(state){
     if(monster){
       if(!actor.initiative_engaged || _monstroOcultadoParaJogador(actor)
         || (!master && !vision.has(actor.pos?.join(',')))) continue;
-    } else if(entry.kind !== 'player' || actor.alive === false || actor.connected === false
+    } else if(entry.kind !== 'player' || actor.alive === false || (actor.connected === false && !actor.test_hero)
       || actor.fora_masmorra || actor.fosso_oculto) continue;
     const portrait = _retratoDoAtor(actor, monster);
     entries.push({
@@ -26982,6 +26983,65 @@ function _mpWireMonstros(host, state){
 }
 
 // Aba Mestre: reforços da reserva (implantar em casa livre) + falas de NPC manuais.
+// Para valores que entram DENTRO de um atributo entre aspas: escapa o `"` com replace por expressão
+// regular (o que o CodeQL reconhece como saneamento de atributo; o split/join do _esc ele não vê).
+function _escAttr(s){
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+// Herói automático (bot) da mesa do editor: um interruptor por herói de teste e, com um marcado,
+// "Rodar tudo" / "Parar". O estado vem de GS.bot(); o servidor é quem decide tudo.
+function _mpSecaoBot(state){
+  const bot = GS.bot();
+  const herois = (state.players || []).filter(p => p.test_hero);
+  let h = `<div class="mp-sec">${t('ui.bot.secao')}</div>`;
+  if(!herois.length)
+    return h + `<div style="font-size:.6rem;color:var(--text2);margin:3px 0 8px">${t('ui.bot.sem_heroi')}</div>`;
+  h += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">` + herois.map(p =>
+    `<button class="mestre-bot-btn mp-linha ${bot.hero_id === p.id ? 'atk armado' : 'hab'}" data-hero-id="${_escAttr(p.id)}" ${bot.rodando ? 'disabled' : ''} data-i18n-title="ui.bot.automatico_dica">
+       <span class="txt">🤖 ${_esc(p.name || p.class_id)}</span>
+     </button>`).join('') + `</div>`;
+  if(bot.rodando)
+    h += `<div style="font-size:.62rem;color:var(--orange);margin:5px 0 3px">${t('ui.bot.rodando')}</div>
+      <button class="mestre-bot-parar mp-linha atk"><span class="txt">${t('ui.bot.parar')}</span></button>`;
+  else if(bot.hero_id)
+    h += `<button class="mestre-bot-rodar mp-linha hab" style="margin-top:5px"><span class="txt">${t('ui.bot.rodar_tudo')}</span></button>`;
+  return h;
+}
+function _mpWireBot(host){
+  host.querySelectorAll('.mestre-bot-btn').forEach(btn => {
+    btn.onclick = () => GS.testeBotLigar(btn.dataset.heroId, GS.bot().hero_id !== btn.dataset.heroId);
+  });
+  const rodar = host.querySelector('.mestre-bot-rodar');
+  if(rodar) rodar.onclick = () => GS.testeBotRodar();
+  const parar = host.querySelector('.mestre-bot-parar');
+  if(parar) parar.onclick = () => GS.testeBotParar();
+}
+// Relatório do "rodar tudo": quadro com o resultado e os números. Fecha pelo botão ou por Esc.
+function _mostrarRelatorioBot(rel){
+  const linhas = GS.linhasRelatorioBot(rel);
+  if(!linhas.length) return;
+  document.getElementById('bot-relatorio')?.remove();
+  const [titulo, ...resto] = linhas;
+  const ov = document.createElement('div');
+  ov.id = 'bot-relatorio';
+  ov.className = 'is-' + String(rel.resultado || '');
+  ov.innerHTML = `<div class="bot-caixa" role="dialog" aria-modal="true">`
+    + `<h2>${_esc(t('ui.bot.relatorio_titulo'))}</h2>`
+    + `<div class="bot-resultado">${_esc(t(titulo.chave))}</div>`
+    + `<ul class="bot-linhas">${resto.map(l => `<li>${_esc(t(l.chave, l.params))}</li>`).join('')}</ul>`
+    + `<button type="button" class="bot-fechar" data-gamepad-action="activate">${_esc(t('ui.bot.fechar'))}</button></div>`;
+  ov.querySelector('.bot-fechar').onclick = () => ov.remove();
+  document.body.appendChild(ov);
+}
+GS.on('botRelatorio', rel => _mostrarRelatorioBot(rel));
+document.addEventListener('keydown', e => {
+  // Em captura, como o quadro do resumo: sem isso o mesmo Esc ainda abriria o menu ⚙️ por cima.
+  if(e.key !== 'Escape') return;
+  const o = document.getElementById('bot-relatorio');
+  if(o){ o.remove(); e.preventDefault(); e.stopPropagation(); }
+}, true);
+
 function _mpAbaMestre(state){
   const reserva = state.master_reserve || [];
   const falas = state.falas || [];
@@ -27032,6 +27092,7 @@ function _mpAbaMestre(state){
       <div style="font-size:.6rem;color:var(--text2);margin:5px 0 8px">${window._modoAdicionarHeroiTeste
         ? t('ui.mestre.clique_em_uma_casa_livre_para_posicionar_o')
         : t('ui.mestre.escolha_um_heroi_e_clique_em_uma_casa_livr')}</div>`;
+    h += _mpSecaoBot(state);
     h += `<div class="mp-sec">${t('ui.mestre.diagnostico')}</div>
       <button class="mestre-diag-btn mp-linha hab">
         <span class="txt">${t('ui.mestre.arte_3d')}</span>
@@ -27166,6 +27227,7 @@ function _mpWireMestre(host, state){
       GS.mestrePedirOpcoesHeroiTeste(classId);
     };
   });
+  _mpWireBot(host);
   const sim = host.querySelector('.mestre-test-combat-btn');
   if(sim) sim.onclick = () => sim.dataset.testCombat === 'start' ? GS.testeIniciarCombate() : GS.testeEncerrarCombate();
   host.querySelectorAll('.mestre-reforco-btn').forEach(btn => {
@@ -28700,9 +28762,10 @@ function _renderBarraAcoes(state, hero){
   const bar = document.getElementById('turn-actions-bar');
   if(!bar) return;
   if(!hero){
-    _barraFechar(); bar.hidden = true; bar.replaceChildren(); delete bar.dataset.pronta;
+    _barraFechar(); bar.hidden = true; bar.replaceChildren(); delete bar.dataset.pronta; delete bar.dataset.modo;
     return;
   }
+  if(bar.dataset.modo === 'mestre'){ delete bar.dataset.modo; delete bar.dataset.pronta; bar.replaceChildren(); }
   bar.hidden = false;
   const temMagias = hero.class_id === 'mage' || hero.class_id === 'cleric';
   if(!bar.dataset.pronta || bar.dataset.magias !== String(temMagias)){
@@ -28735,7 +28798,7 @@ function _renderBarraAcoes(state, hero){
 }
 function _barraSincronizar(){
   const bar = document.getElementById('turn-actions-bar');
-  if(!bar || bar.hidden) return;
+  if(!bar || bar.hidden || bar.dataset.modo === 'mestre') return;
   const fim = bar.querySelector('.tam-end');
   if(fim) fim.disabled = !!document.getElementById('btn-end-turn')?.disabled;
   const st = GS.gameState;
@@ -29048,10 +29111,165 @@ function _renderServosFichas(state){
   }
 }
 
+// ── Barra e cartão do Mestre (monstro da janela Manual) ─────────────────────
+// O que entra em cada menu vem de GS.acoesDoMonstro (regra pura); aqui só se agrupa e se desenha.
+function _barraMestreModelo(estado, m, mm){
+  const a = GS.acoesDoMonstro(m, mm, estado);
+  const dividir = lista => ({
+    pode: lista.filter(e => e.pode),
+    ind: lista.filter(e => !e.pode),
+  });
+  const acoes = dividir([...a.ataques, ...a.habilidades]);
+  const itens = dividir(a.itens);
+  for(const e of a.indisponiveis) (e.tipo === 'item' ? itens : acoes).ind.push(e);
+  return {acoes, itens};
+}
+function _barraMestreNome(e){ return e.nomeChave ? t(e.nomeChave) : (e.nome || e.id); }
+function _barraMestreMotivo(e){ return e.motivo ? t(e.motivo, e.motivoParams || {}) : ''; }
+// Aciona uma entrada do menu pelos MESMOS caminhos do painel do Mestre.
+function _barraMestreAcionar(e, m){
+  if(e.tipo === 'ataque'){
+    const atk = (m.attacks || [{}])[e.indice] || {};
+    window._mpGolpeArmado = e.indice;
+    _iniciarMiraMestre({kind:'attack', caster:m, attackIndex:e.indice, attackDef:atk,
+      range:atk.range ?? 1, icon:'⚔️', label:_barraMestreNome(e)});
+    toast(t('ui.mestre.golpe_armado_clique_numa_casa_vermelha'), 'var(--gold)');
+  } else if(e.tipo === 'habilidade') _mestreAtivarHabilidade(m, e.id);
+  else if(e.tipo === 'item') _mestreUsarItemFicha(m, e.id);
+}
+// Atalho 1–9: a n-ésima entrada HABILITADA do menu aberto (por posição, não por nome).
+function _barraMestreAtalho(n, menu, modelo, m){
+  const grupo = modelo && modelo[menu];
+  const e = grupo && grupo.pode[n - 1];
+  if(!e) return false;
+  _barraMestreAcionar(e, m);
+  return true;
+}
+let _barraMestreUltimo = null;   // {m, modelo} da última barra desenhada (para os atalhos)
+// Aba IA: duas opções, com o texto certo para antes e depois de o Mestre agir.
+function _barraMestrePopIa(pop, m, mm){
+  const o = GS.opcoesIa(m, mm);
+  const linha = (chaveTitulo, chaveSub, habilitado, motivoChave, acao) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tam-linha' + (habilitado ? '' : ' is-off');
+    b.dataset.gamepadAction = 'activate';
+    b.innerHTML = `<i class="tam-n">🤖</i><span class="tam-nome">${_esc(t(chaveTitulo))}</span>`
+      + `<small>${_esc(!habilitado && motivoChave ? t(motivoChave) : t(chaveSub))}</small>`;
+    b.onclick = () => {
+      if(!habilitado){ toast(t(motivoChave || 'ui.menuacoes.indisponivel'), 'var(--orange)'); return; }
+      _barraFechar();
+      acao();
+    };
+    return b;
+  };
+  pop.replaceChildren(
+    linha('ui.mestre.ia.joga_este', 'ui.mestre.ia.joga_este_dica', o.jogaEste.habilitado, o.jogaEste.motivo,
+      () => GS.mestreIaJoga(m.id)),
+    linha('ui.mestre.ia.depois_auto', o.depoisAuto.tambemJogaAgora ? 'ui.mestre.ia.depois_auto_agora' : 'ui.mestre.ia.depois_auto_depois',
+      o.depoisAuto.habilitado, null, () => GS.mestreIaJoga(m.id, {auto: true})));
+}
+function _barraMestreLinha(e, m, ordem){
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'tam-linha' + (e.pode ? '' : ' is-off');
+  b.dataset.gamepadAction = 'activate';
+  const custo = e.custo ? t('ui.mestre.barra.custo_' + e.custo) : '';
+  const cargas = e.totalCargas != null && e.totalCargas > 1 ? ` ${e.cargas}/${e.totalCargas}` : '';
+  const motivo = _barraMestreMotivo(e);
+  b.innerHTML = `<i class="tam-n">${e.pode && ordem <= 9 ? ordem : ''}</i><span class="tam-nome">${_esc(_barraMestreNome(e))}</span>`
+    + `<small>${_esc(custo)}${_esc(cargas)}${!e.pode && motivo ? ' · ' + _esc(motivo) : ''}</small>`;
+  const corpo = `${_esc(e.descricao || '')}${e.recarga ? `<div class="tam-motivo">${_esc(motivo)}</div>` : ''}`;
+  if(typeof _barraLigarTip === 'function') _barraLigarTip(b, _esc(_barraMestreNome(e)), corpo);
+  b.onclick = () => {
+    if(!e.pode){ toast(motivo || t('ui.menuacoes.indisponivel'), 'var(--orange)'); return; }
+    _barraFechar();
+    _barraMestreAcionar(e, m);
+  };
+  return b;
+}
+function _barraMestrePop(pop, grupo, m){
+  const partes = [];
+  if(!grupo.pode.length){
+    const p = document.createElement('p'); p.className = 'tam-vazio'; p.textContent = t('ui.mestre.barra.nada'); partes.push(p);
+  }
+  grupo.pode.forEach((e, i) => partes.push(_barraMestreLinha(e, m, i + 1)));
+  if(grupo.ind.length){
+    const det = document.createElement('details'); det.className = 'tam-indisp';
+    const sum = document.createElement('summary'); sum.textContent = t('ui.mestre.barra.indisponiveis', {n: grupo.ind.length});
+    det.append(sum, ...grupo.ind.map(e => _barraMestreLinha(e, m, 0)));
+    partes.push(det);
+  }
+  pop.replaceChildren(...partes);
+}
+function _renderBarraMestre(estado, m){
+  const bar = document.getElementById('turn-actions-bar');
+  if(!bar) return;
+  const mm = estado.master_manual;
+  const modelo = _barraMestreModelo(estado, m, mm);
+  _barraMestreUltimo = {m, modelo};
+  bar.hidden = false;
+  bar.dataset.modo = 'mestre'; delete bar.dataset.pronta;
+  const aba = (id, icone, chave) => `<div class="tam-slot"><button type="button" class="tam-tab" data-menu="${id}" data-gamepad-action="activate" aria-expanded="${_barraMenuAberto === id}">${icone} <span>${_esc(t(chave))}</span></button><div class="tam-pop tam-pop-mestre" data-menu="${id}" ${_barraMenuAberto === id ? '' : 'hidden'}></div></div>`;
+  bar.innerHTML = aba('acoes', '⚔️', 'ui.mestre.barra.acoes') + aba('itens', '🎒', 'ui.mestre.barra.itens')
+    + aba('ia', '🤖', 'ui.mestre.barra.ia')
+    + `<button type="button" class="tam-tab tam-end" data-gamepad-action="activate">⏭ <span>${_esc(t('ui.mestre.barra.encerrar'))}</span></button>`;
+  bar.querySelectorAll('.tam-tab[data-menu]').forEach(b => b.onclick = () => {
+    const qual = b.dataset.menu;
+    if(_barraMenuAberto === qual){ _barraFechar(); return; }
+    _barraFechar();
+    _barraMenuAberto = qual;
+    _renderBarraMestre(GS.gameState, m);
+  });
+  bar.querySelectorAll('.tam-pop').forEach(pop => {
+    if(pop.hidden) return;
+    if(pop.dataset.menu === 'ia') _barraMestrePopIa(pop, m, mm);
+    else _barraMestrePop(pop, modelo[pop.dataset.menu], m);
+  });
+  bar.querySelector('.tam-end').onclick = () => { _barraFechar(); GS.mestreEncerrarMonstro(m.id); };
+}
+function _renderCartaoMestre(hud, m, mm, estado){
+  hud.hidden = false;
+  hud.classList.remove('is-other');
+  hud.classList.add('is-monster', 'is-master');
+  const nome = _esc(m.name || m.type);
+  const caminho = _retratoDoAtor(m, m);
+  // Sem arte (monstro de teste, criatura do editor sem retrato): a imagem quebrada vira o emoji, como nos outros cartões.
+  const retrato = caminho ? `<img src="${_escAttr(_assetURL(caminho))}" alt="" data-fallback="${_escAttr(m.emoji || '👹')}" onerror="this.replaceWith(this.dataset.fallback)">` : _esc(m.emoji || '👹');
+  const hp = Math.max(0, Number(m.hp) || 0), max = Math.max(1, Number(m.max_hp) || hp || 1);
+  const livre = v => `<span class="round-resource-state ${v ? 'is-ready' : 'is-used'}">${_esc(t(v ? 'ui.recursos.disponivel' : 'ui.recursos.usada'))}</span>`;
+  const recursos = `<div class="turn-mon-recursos">
+    <span>↝ ${_esc(t('ui.recursos.movimento'))} <b>${mm.moves_left}/${mm.moves_max}</b></span>
+    <span>⚔️ ${livre(!mm.acao)}</span><span>🧪 ${livre(!mm.bonus)}</span></div>`;
+  hud.setAttribute('aria-label', `${t('ui.menuacoes.vez_de')} ${m.name || m.type}`);
+  hud.innerHTML = `<div class="turn-hero-main">
+    <div class="turn-hero-portrait" role="button" tabindex="0" title="${_esc(t('ui.mestre.barra.ver_ficha'))}">${retrato}</div>
+    <div class="turn-hero-vitals"><strong>${nome}</strong>
+      <div class="bars"><div class="bar-row"><span class="bar-label">HP</span>
+        <div class="bar-bg"><div class="bar-fill hp" style="width:${Math.min(100, hp / max * 100)}%"></div></div>
+        <span class="bar-val">${hp}/${max}</span></div></div>
+      <div class="turn-mon-stats"><span>🛡️ ${_esc(t('ui.hud.sigla_ca'))} <b>${m.ac ?? '—'}</b></span>
+        <span class="turn-mon-modo">${_esc(t('ui.mestre.barra.modo_' + (m.control_mode || 'manual')))}</span>
+        ${Number(mm.restante) > 0 ? `<span class="turn-mon-relogio" title="${_esc(t('ui.mestre.barra.relogio'))}">⏱ ${Math.round(mm.restante)}s</span>` : ''}</div>
+    </div></div>${_statusCardHTML(m)}${recursos}`;
+  const ret = hud.querySelector('.turn-hero-portrait');
+  if(ret){ ret.onclick = () => abrirFichaMonstro(m); ret.onkeydown = e => { if(e.key === 'Enter') abrirFichaMonstro(m); }; }
+}
+document.addEventListener('keydown', e => {
+  if(!/^[1-9]$/.test(e.key) || !_barraMenuAberto || !_barraMestreUltimo) return;
+  if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '')) return;
+  if(_barraMestreAtalho(Number(e.key), _barraMenuAberto, _barraMestreUltimo.modelo, _barraMestreUltimo.m)){
+    e.preventDefault(); _barraFechar();
+  }
+});
+
 function renderTurnHeroHud(state){
   _renderServosFichas(state);
   const hud = $('turn-hero-hud');
   if(!hud) return;
+  const mMestre = GS.monstroDaBarraMestre(state);
+  if(mMestre){ _renderCartaoMestre(hud, mMestre, state.master_manual, state); _renderBarraMestre(state, mMestre); return; }
+  hud.classList.remove('is-master');
   const pid = state.last_stand_pid || state.current_turn;
   const hero = state.phase === 'playing' && !state.test_mode && !state.animados_turn
     && pid != null && GS.ehMeuHeroi(pid)
