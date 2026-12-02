@@ -18,7 +18,12 @@
   let nextId = 1;
   const pending = new Map();   // upload_id -> {resolve, reject}
 
-  function serverUrl() { return "ws://localhost:8765"; }
+  // O servidor que SERVIU o editor (host e porta). Fixo em 8765 só no arquivo local (file://).
+  // Fixar a porta mandava o "Testar como Mestre" de um servidor em outra porta para a 8765.
+  function serverUrl() {
+    if (location.protocol === "file:" || !location.hostname) return "ws://localhost:8765";
+    return (location.protocol === "https:" ? "wss:" : "ws:") + "//" + location.host;
+  }
 
   // Endereço do CLIENTE DO JOGO (prévia 3D e teste como mestre) visto do editor.
   //
@@ -263,7 +268,7 @@
   window.STORY_UPLOAD = { upload: upload };
   window.PRISONER_UPLOAD = { upload: uploadPrisoner };
   window.EDITOR_SAVE = { saveDungeon: saveDungeon, previewDungeon: previewDungeon, verificarIntegridade: verificarIntegridade, createTestDungeon: createTestDungeon, saveCampaign: saveCampaign, loadScenes: loadScenes, saveScenes: saveScenes, loadMonsterHostility: loadMonsterHostility, saveMonsterHostility: saveMonsterHostility, uploadSceneMedia: uploadSceneMedia, saveCustomMonster: saveCustomMonster, saveCustomItem: saveCustomItem, uploadMonsterArt: uploadMonsterArt, uploadItemArt: uploadItemArt, uploadTavernArt: uploadTavernArt, uploadCityArt: uploadCityArt, uploadRefugioArt: uploadRefugioArt, loadCityShops: loadCityShops, saveCityShops: saveCityShops, saveWorldCities: saveWorldCities, loadWorldAdventures: loadWorldAdventures, saveWorldAdventures: saveWorldAdventures };
-  window.EDITOR_CLIENTE = { url: clienteURL, emArquivoLocal: editorEmArquivoLocal };
+  window.EDITOR_CLIENTE = { url: clienteURL, emArquivoLocal: editorEmArquivoLocal, servidor: serverUrl };
 
   // Aviso fixo quando o editor foi aberto por duplo clique no arquivo. A prévia
   // e o teste já são redirecionados para o servidor, mas em file:// o navegador
