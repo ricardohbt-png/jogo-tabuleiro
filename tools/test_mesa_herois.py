@@ -66,6 +66,89 @@ async def main():
     check("fora da mesa, a vez do payload é a da iniciativa", real._vez_payload() == real.current_pid())
     check("fora da mesa, não há herói da vez da mesa", real._teste_heroi_da_vez() is None)
 
+    print("[5] fim de vez real: end_turn do herói anda a fila da mesa")
+    async def mesa(classe="warrior", hp=60, monstros=None):
+        r = T.sala(monstros or [{"type": "goblin", "pos": [9, 9]}])
+        h = await T.heroi(r, classe, 3, 3); h["hp"] = h["max_hp"] = hp
+        gob = T.monstro(r); gob["hp"] = gob["max_hp"] = 500
+        await T.iniciar(r)
+        await T.ir_para(r, "hero", h["id"])
+        return r, h, gob
+    r, h, gob = await mesa()
+    ordem0 = list(r.initiative_order)
+    await r.handle_end_turn(h["id"])
+    a = r._teste_combate_ator()
+    check("encerrar a vez do herói passa a vez ao monstro", a and a["kind"] == "monster" and a["id"] == gob["id"])
+    check("a iniciativa real não é tocada", r.initiative_order == ordem0)
+
+    print("[6] servos na mesa: a janela abre, o servo age e a fila segue")
+    r, h, gob = await mesa("mage")
+    h.setdefault("animados", []).append({
+        "id": "a1", "owner": h["id"], "pos": [4, 4], "vida_atual": 8, "vida_max": 8,
+        "movimento": 6, "moves_left": 6, "tipo": "skeleton", "nome": "Esqueleto",
+        "porte": "medio", "acted": False, "dex": 10})
+    await r.handle_end_turn(h["id"])
+    check("encerrar a vez com servo abre a janela dos servos", r.animados_phase_pid == h["id"])
+    check("a vez da mesa continua no herói enquanto os servos agem", r._teste_combate_ator()["id"] == h["id"])
+    check("a janela é mandada ao cliente como animados_turn", r._game_state_payload().get("animados_turn") == h["id"])
+    await r.handle_comandar_animados(h["id"])
+    check("o servo agiu", h["animados"][0].get("acted") is True)
+    await r.handle_end_turn(h["id"])
+    a = r._teste_combate_ator()
+    check("fechada a janela, a fila da mesa anda", r.animados_phase_pid is None and a and a["kind"] == "monster")
+
+    print("[7] Conjurar Elemental na mesa")
+    r, h, gob = await mesa("cleric")
+    await r._executar_conjurar_elemental(h, S.GRIMORIO["conjurar_elemental"], {"tipo_elemental": "pedra", "tx": 4, "ty": 3})
+    elementais = [x for x in h.get("animados", []) if x.get("tipo") == "elemental"]
+    check("o elemental nasce como servo do herói de teste", len(elementais) == 1)
+    h["action_done"] = True
+    await r.handle_end_turn(h["id"])
+    check("encerrar a vez abre a janela do elemental", r.animados_phase_pid == h["id"])
+    await r.handle_comandar_animados(h["id"]); await r.handle_end_turn(h["id"])
+    check("e depois a fila segue", r._teste_combate_ator()["kind"] == "monster")
+
+    print("[8] Dor Constante cobrada ao encerrar na mesa")
+    r, h, gob = await mesa()
+    h["maldicoes"] = ["dor_constante"]; h["action_done"] = True; hp0 = h["hp"]
+    await r.handle_end_turn(h["id"])
+    check("a Dor Constante tira 1 de PV ao encerrar a vez", h["hp"] == hp0 - 1)
+    r, h, gob = await mesa()
+    h["maldicoes"] = ["dor_constante"]; h["action_done"] = True; hp0 = h["hp"]
+    await r.handle_teste_encerrar_vez(T.MASTER)
+    check("o Encerrar vez do painel do Mestre também passa pelo fim de vez real", h["hp"] == hp0 - 1
+          and r._teste_combate_ator()["kind"] == "monster")
+
+    print("[9] Último Esforço na mesa não trava a mensagem do Mestre")
+    r, h, gob = await mesa()
+    h["guild_owned"]["tecnicas"] = ["tecnica_ultimo_esforco"]; h["guild_equip"]["tecnica"] = "tecnica_ultimo_esforco"
+    await T.ir_para(r, "monster", gob["id"])
+    try:
+        await asyncio.wait_for(r._player_dies(h["id"]), 3)
+        nao_travou = True
+    except asyncio.TimeoutError:
+        nao_travou = False
+    check("o herói cai na vez do monstro e a chamada volta (não espera os mini-turnos)", nao_travou)
+    check("o herói fica de pé com 1 PV no Último Esforço", r.last_stand_pid == h["id"] and h["alive"] and h["hp"] == 1)
+    check("o herói pode agir nos mini-turnos", r._is_turn(h["id"]))
+    await r.handle_end_turn(h["id"]); await r.handle_end_turn(h["id"])
+    for _ in range(20):
+        if not h["alive"]: break
+        await asyncio.sleep(0.01)
+    check("terminados os mini-turnos, a morte se completa", r.last_stand_pid is None and not h["alive"])
+
+    print("[10] herói que morre na própria vez não trava a fila")
+    r = T.sala([{"type": "goblin", "pos": [9, 9]}])
+    h = await T.heroi(r, "warrior", 3, 3); h["hp"] = h["max_hp"] = 60
+    h2 = await T.heroi(r, "mage", 2, 5); h2["hp"] = h2["max_hp"] = 60
+    gob = T.monstro(r); gob["hp"] = gob["max_hp"] = 500
+    await T.iniciar(r)
+    await T.ir_para(r, "hero", h["id"])
+    await r._player_dies(h["id"], force=True)
+    a = r._teste_combate_ator()
+    check("a vez sai do herói morto", r.test_combat.get("active") and a and a["id"] != h["id"])
+    check("o payload não aponta o morto como vez", r._game_state_payload()["current_turn"] != h["id"])
+
     print(f"\n{'✅ OK' if not FAIL else '❌ FALHOU'} ({PASS} ok, {FAIL} falha)")
     sys.exit(1 if FAIL else 0)
 
