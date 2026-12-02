@@ -1056,15 +1056,14 @@ function formatGMText(text){
 }
 
 // Endereço do servidor inferido de ONDE a página foi aberta:
-//  • localhost / arquivo local → servidor local na porta 8765 (host jogando no PC)
-//  • domínio real (túnel https) → MESMO domínio via wss (amigos pelo link único).
-// Assim ninguém precisa digitar endereço: o cliente fala com quem o serviu.
+//  • arquivo local → servidor local na porta 8765 (host jogando no PC)
+//  • localhost / domínio real → MESMA origem (host e PORTA) via ws/wss: o servidor que serviu a página.
+// Assim ninguém precisa digitar endereço: o cliente fala com quem o serviu. A porta importa: um servidor
+// subido com LFH_PORT=8791 não pode mandar o jogo para a 8765 (outro código, outra sala).
 function defaultServerUrl(){
   const loc = window.location;
   const host = loc.hostname;
-  if(loc.protocol==='file:' || !host || host==='localhost' || host==='127.0.0.1'){
-    return 'ws://localhost:8765';
-  }
+  if(loc.protocol==='file:' || !host) return 'ws://localhost:8765';
   return (loc.protocol==='https:' ? 'wss:' : 'ws:') + '//' + loc.host;
 }
 // Página aberta via link de túnel (domínio real) → amigo entrando: o endereço é
@@ -29227,7 +29226,8 @@ function _renderCartaoMestre(hud, m, mm, estado){
   hud.classList.add('is-monster', 'is-master');
   const nome = _esc(m.name || m.type);
   const caminho = _retratoDoAtor(m, m);
-  const retrato = caminho ? `<img src="${_esc(_assetURL(caminho))}" alt="">` : _esc(m.emoji || '👹');
+  // Sem arte (monstro de teste, criatura do editor sem retrato): a imagem quebrada vira o emoji, como nos outros cartões.
+  const retrato = caminho ? `<img src="${_esc(_assetURL(caminho))}" alt="" data-fallback="${_escAttr(m.emoji || '👹')}" onerror="this.replaceWith(this.dataset.fallback)">` : _esc(m.emoji || '👹');
   const hp = Math.max(0, Number(m.hp) || 0), max = Math.max(1, Number(m.max_hp) || hp || 1);
   const livre = v => `<span class="round-resource-state ${v ? 'is-ready' : 'is-used'}">${_esc(t(v ? 'ui.recursos.disponivel' : 'ui.recursos.usada'))}</span>`;
   const recursos = `<div class="turn-mon-recursos">
