@@ -21,6 +21,10 @@ Na mesa "Testar como Mestre" o Mestre escolhe herói a herói quem joga pela IA 
 - **Cliente:** `_mpSecaoBot`/`_mpWireBot` (🤖 por herói, grupo, Rodar/Parar, Parar a mesa), `GS.testeBotGrupo`, `GS.testeMesaParar`, `GS.linhasRelatorioBot` (puro).
 - **Testes:** `python -X utf8 tools/test_mesa_herois.py`, `node tools/test_mesa_herois_cliente.js`, `python -X utf8 tools/test_heroi_bot.py` e `node tools/test_heroi_bot_cliente.js`. Spec e plano: `docs/superpowers/{specs,plans}/2026-12-02-mesa-herois-jogaveis*`.
 
+### Habilidades do herói que o Mestre joga na mesa (2026-12-02)
+
+O menu ⚔️ Habilidades da barra copia os botões de `#skills-list`, que o `renderMyPanel` monta. Para o Mestre ele saía cedo (`canControlMonster`), então o herói de teste jogado por procuração (`test_hero`, `controlador = Mestre`) ficava com a lista vazia. `_heroiDeProcuracaoEmFoco(state)` (mesa do editor, Mestre com herói de teste em foco) faz o `renderMyPanel` seguir e montar a lista, mantendo o painel do Mestre e os painéis do herói escondidos. Teste: `node tools/test_habilidades_heroi_mesa_cliente.js`.
+
 ### Cartão e barra do Mestre (2026-12-01)
 
 Na vez de um monstro que o Mestre controla (janela Manual, `game_state.master_manual`) o Mestre vê o mesmo conjunto do jogador, na mesa do editor e na partida real: cartão do monstro (retrato, PV, CA, modo, relógio, movimento/ação/bônus; clicar no retrato abre a ficha) em `#turn-hero-hud` e barra `#turn-actions-bar` com **⚔️ Ações** (ataques + habilidades), **🎒 Itens**, **🤖 IA** e **⏭ Encerrar**. Desenho em `game.js` (`_renderCartaoMestre`, `_renderBarraMestre`, `_barraMestreModelo`, `_barraMestrePopIa`); sem monstro na janela o painel de antes aparece como sempre, e o controle por Comando segue na aba "Ativo" antiga. A coluna de iniciativa também aparece na mesa do editor (`GS.filaIniciativaMesa` lê `test_combat`).
