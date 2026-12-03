@@ -81,6 +81,17 @@ console.log('\n[1] equivalência com a regra antiga de game.js');
   check('recarga novo == _mpRecargaRestante (ability, monster_ability, spell_cooldowns)', difRec === 0);
 }
 
+console.log('\n[1c] Esconder-se (Assassino Goblin, Bandido) e Veneno Rápido (Assassino da Serra) clicáveis');
+{
+  for (const [tipo, aid] of [['goblin_assassino', 'hero_rogue_esconder_sombras'], ['bandido', 'bandido_esconder_se'], ['assassino_da_caravana', 'assassino_veneno_rapido']]) {
+    const ab = { id: aid, action_type: aid === 'assassino_veneno_rapido' ? 'acao_livre' : 'acao_bonus', source: aid === 'assassino_veneno_rapido' ? 'monstro' : undefined };
+    const r = GS.acoesDoMonstro({ id: 'x', type: tipo, special_abilities: [ab] }, { mid: 'x', acao: 'ataque', bonus: false, attack_charges: {} }, { test_mode: false, round: 1 });
+    const e = r.habilidades.find(a => a.id === aid);
+    check(tipo + ': aparece em Ações e pode usar mesmo com a ação principal gasta', !!e && e.pode && e.custo === (aid === 'assassino_veneno_rapido' ? 'livre' : 'bonus'));
+    check(tipo + ': o espelho legado de game.js concorda', antigo._mpAtivavel(ab, { type: tipo }) === true);
+  }
+}
+
 console.log('\n[2] tabelas do módulo == tabelas de game.js (não divergem)');
 {
   // O módulo carrega as tabelas por conta própria; o teste as lê da função pura variando o id.

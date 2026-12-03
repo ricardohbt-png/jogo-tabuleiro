@@ -90,5 +90,13 @@ console.log('[7] Gilo: 30 incendiários em 20+10 e 10 alquímicos (contadores gi
   const depois = GS.inventarioMonstro({ id: 'g', type: 'gilo_dedos_sujos', gilo_virotes_incendiarios: 14, gilo_virotes_alquimicos: 10 });
   check('ao gastar virotes a pilha acompanha o contador', depois.municao[0].count === 14);
 }
+console.log('[8] instrumento do Bardo/Xamã aparece na mão secundária'); {
+  const inst = { id: 'inst_1', name: 'Harpa Velha', emoji: '🪕', tipo_item: 'instrumento', base: 'harpa', item_slot: 'instrumento' };
+  const inv = GS.inventarioMonstro({ id: 'x', type: 'goblin_xama', bardo_instrumento: inst });
+  check('o instrumento ocupa a mão secundária', inv && slot(inv, 'off_hand').item === inst);
+  const com = GS.inventarioMonstro({ id: 'b', type: 'bardo', bardo_instrumento: inst, equipment_items: [{ id: 'hand_crossbow', name: 'Besta', die: '1d4' }] });
+  check('arma na mão principal e instrumento na secundária', slot(com, 'weapon').item.id === 'hand_crossbow' && slot(com, 'off_hand').item === inst);
+  check('sem instrumento (objeto vazio) não cria slot', GS.inventarioMonstro({ id: 'x', bardo_instrumento: {} }) === null);
+}
 console.log(`\n${FAIL ? '❌ FALHOU' : '✅ OK'} (${PASS} ok, ${FAIL} falha)`);
 process.exit(FAIL ? 1 : 0);

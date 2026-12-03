@@ -26550,11 +26550,14 @@ const _MP_HAB_EXTRAIDAS = ['mestre_dos_mortos','sopro_dragao','amaldicoar_monstr
                            // Técnicas que só a IA disparava; o servidor agora as
                            // aceita no controle manual (troll, goblin, necromante).
                            'golpe_devastador_troll','pressao_constante_troll',
-                           'investida_brutal_troll','arremesso','dominar_morto_vivo','kobold_disparo_duplo'];
+                           'investida_brutal_troll','arremesso','dominar_morto_vivo','kobold_disparo_duplo',
+                           'bardo_habilidade_instrumento',
+                           'hero_rogue_esconder_sombras','bandido_esconder_se','assassino_veneno_rapido'];
 // Ativações manuais sem mira: o servidor resolve sozinho (self-buff ou
 // escolha automática do alvo).
 const _MP_HAB_SEM_MIRA = new Set(['golpe_devastador_troll','investida_brutal_troll',
-                                  'dominar_morto_vivo']);
+                                  'dominar_morto_vivo','hero_rogue_esconder_sombras',
+                                  'bandido_esconder_se','assassino_veneno_rapido']);
 // Habilidades nativas do Gigante da Guerra e do Ciclope que o servidor aceita
 // no controle manual. A exceção fica separada e só é usada no modo de teste,
 // para não abrir ações novas no modo Mestre-jogador.
@@ -27956,6 +27959,20 @@ function _mestreAtivarHabilidade(m, abid){
   }
   if(abid === 'soltar_presa' || _MP_HAB_SEM_MIRA.has(abid)){
     GS.mestreUsarHabilidade(m.id, abid, null);
+    return;
+  }
+  // Instrumento equipado (Bardo, Xamã Goblin): as habilidades de área ou sem alvo
+  // saem direto; Harpa, Trompa e Violino pedem um herói como mira.
+  if(abid === 'bardo_habilidade_instrumento'){
+    const inst = m.bardo_instrumento || {};
+    if(!['harpa','trompa','violino'].includes(inst.base)){
+      GS.mestreUsarHabilidade(m.id, abid, null);
+      return;
+    }
+    const sts = GS.instrumentoStatsClient(inst) || {};
+    _iniciarMiraMestre({kind:'ability', caster:m, id:abid, lineRange: inst.base === 'harpa',
+      range: Math.max(1, Number(inst.base === 'trompa' ? sts.cone : sts.alcance) || 3),
+      icon:ab.icon||ab.icone, label:ab.name||abid});
     return;
   }
   if(abid === 'arremesso'){

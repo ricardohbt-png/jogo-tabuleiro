@@ -470,6 +470,10 @@ window.LANG_MONSTROS = {
     "en": "Bonus action. d20+DEX vs the monsters' perception. You may attack in the same round using the main action. Invisible (not a valid target) while active. Upkeep 🍖-1 💧-1/turn.",
     "pt": "Ação bônus. d20+DES vs percepção dos monstros. Pode atacar na mesma rodada usando a ação principal. Invisível (não é alvo) enquanto ativo. Manutenção 🍖-1 💧-1/turno."
   },
+  "cat.texto.acao_bonus_tenta_esconder_se_con_3593a7": {
+    "en": "Bonus action: tries to hide against the observers' Perception; on success it becomes invisible to the players until it attacks. The AI prioritizes hiding.",
+    "pt": "Ação bônus: tenta esconder-se contra a Percepção dos observadores; sucesso o deixa invisível aos jogadores até atacar. A IA prioriza esconder-se."
+  },
   "cat.texto.acao_livre_1_na_dificuldade_cd_d_ad5d0a": {
     "en": "Free action. +1 to the spell's saving throw DC. 🍖-3 when casting.",
     "pt": "Ação livre. +1 na dificuldade (CD) do teste de resistência da magia. 🍖-3 ao lançar."
@@ -686,6 +690,10 @@ window.LANG_MONSTROS = {
     "en": "On death, explodes in radius 3. Reflex DC 18 halves 8d6; the ground burns for 3 rounds.",
     "pt": "Ao morrer, explode em raio 3. Reflexos CD 18 reduz 8d6 à metade; o chão fica em chamas por 3 rodadas."
   },
+  "cat.texto.ao_sair_das_sombras_com_vantagem_15fb0b": {
+    "en": "When leaving the shadows (with advantage) or attacking from behind, deals +2d4 damage.",
+    "pt": "Ao sair das sombras (com vantagem) ou ao atacar pelas costas, causa +2d4 de dano."
+  },
   "cat.texto.ao_ser_revelado_2_de_ca_por_1_ro_5364fe": {
     "en": "When revealed, +2 AC for 1 round.",
     "pt": "Ao ser revelado, +2 de CA por 1 rodada."
@@ -865,6 +873,10 @@ window.LANG_MONSTROS = {
   "cat.texto.ataque_furtivo_supremo_d2dcea": {
     "en": "Supreme Sneak Attack",
     "pt": "Ataque Furtivo Supremo"
+  },
+  "cat.texto.ataque_furtivo_tambem_dispara_pe_c9cd22": {
+    "en": "Sneak Attack also triggers from the target's flank and when an ally is adjacent to it.",
+    "pt": "Ataque Furtivo também dispara pelo flanco do alvo e se há aliado adjacente a ele."
   },
   "cat.texto.ataque_furtivo_tambem_dispara_se_a84577": {
     "en": "Sneak Attack also triggers when an ally is adjacent to the target.",
