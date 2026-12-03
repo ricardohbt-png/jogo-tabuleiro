@@ -6143,6 +6143,7 @@ function handleGameState(msg){
   syncDiceCanvas();
   renderMap(msg);
   centerOnPlayer(msg);
+  try{ _camAcompanharVez(msg); }catch(e){ console.warn('câmera da vez:', e); }
   renderPlayers(msg);
   renderMyPanel(msg);
   _renderAtalhos();
@@ -7014,6 +7015,81 @@ function _centerInitiativeActor(id, monster){
   _initiativeCameraRequest++;
   if(mode3D) centralizarCamera3DNoPeao(pos);
   else _scrollMapToTile(pos);
+}
+
+// ── Câmera acompanha o monstro da vez ────────────────────────────────────────
+// Na vez de um monstro a câmera vai até ele, o segue passo a passo e, quando a
+// vez volta a um herói meu, retorna a esse herói. Só segue o que o jogador já
+// enxerga (o mesmo filtro da coluna de iniciativa), então a câmera nunca revela
+// um monstro escondido ou na névoa. Quando o controle do monstro é de uma pessoa
+// (janela Manual do Mestre, Comando, Dominar Mente) a câmera fica com ela.
+let _camMonstroVez = '';          // vez de monstro já enquadrada: rodada:ator
+let _camLevadaAoMonstro = false;  // a câmera saiu do herói por causa de um monstro
+let _camVisaoCache = {state: null, chave: '', set: null};
+function _camVisaoDe(state){
+  const me = (state.players || []).find(p => String(p.id) === String(GS.myPid));
+  if(GS.isMaster() || !me?.pos || !state.explored) return null;   // mestre/sem névoa: tudo visível
+  const chave = `${me.pos.join(',')}:${state.round}`;
+  if(_camVisaoCache.state === state && _camVisaoCache.chave === chave) return _camVisaoCache.set;
+  const set = computeVisionSet(state, me);
+  _camVisaoCache = {state, chave, set};
+  return set;
+}
+function _camMonstroSeguivel(state, m){
+  if(!state || !m || GS.isPreview || state.phase !== 'playing' || state.test_mode) return false;
+  if(!(m.hp > 0) || !m.initiative_engaged || _monstroOcultadoParaJogador(m)) return false;
+  if(state.master_manual_mid != null && String(state.master_manual_mid) === String(m.id)) return false;
+  return true;
+}
+function _camVeCasa(state, pos){
+  if(!Array.isArray(pos)) return false;
+  const vis = _camVisaoDe(state);
+  return !vis || vis.has(pos.join(','));
+}
+function _camIrPara(pos){
+  if(!Array.isArray(pos) || !Number.isFinite(pos[0]) || !Number.isFinite(pos[1]) || pos[0] < 0 || pos[1] < 0) return;
+  if(mode3D && g3){ centralizarCamera3DNoPeao(pos); return; }
+  // No 2D o centerOnPlayer reenquadra o próprio herói a cada estado; a mesma
+  // trava do clique na coluna de iniciativa o impede de desfazer este enquadramento.
+  const st = GS.gameState;
+  if(st){ _initiativeCameraTurn = _initiativeTurnKey(st); _initiativeCameraRequest++; }
+  _scrollMapToTile(pos);
+}
+// Chamada a cada game_state: enquadra o monstro quando a vez dele começa e devolve
+// a câmera ao herói quando a vez volta a um herói meu.
+function _camAcompanharVez(state){
+  const cur = state && state.current_actor;
+  if(!cur || state.phase !== 'playing'){ _camMonstroVez = ''; _camLevadaAoMonstro = false; return; }
+  if(cur.kind === 'monster'){
+    const chave = `${state.round}:${cur.id}`;
+    if(chave === _camMonstroVez) return;           // já enquadrado nesta vez
+    const m = (state.monsters || []).find(x => String(x.id) === String(cur.id));
+    if(!_camMonstroSeguivel(state, m) || !_camVeCasa(state, m.pos)) return;
+    _camMonstroVez = chave;
+    _camLevadaAoMonstro = true;
+    const [dx, dy] = _monsterVisualCenterOffset(m);
+    _camIrPara([m.pos[0] + dx, m.pos[1] + dy]);
+    return;
+  }
+  _camMonstroVez = '';
+  if(cur.kind === 'player' && _camLevadaAoMonstro && GS.ehMeuHeroi(cur.id)){
+    _camLevadaAoMonstro = false;
+    const h = (state.players || []).find(p => String(p.id) === String(cur.id));
+    if(h?.alive !== false && Array.isArray(h?.pos) && h.pos[0] >= 0) _camIrPara(h.pos);
+  }
+}
+// Cada passo do monstro da vez: a câmera anda junto (entity_step chega antes do
+// game_state final, então o seguimento não depende dele).
+function _camSeguirPassoMonstro(msg){
+  const state = GS.gameState;
+  const cur = state && state.current_actor;
+  if(!cur || cur.kind !== 'monster' || String(cur.id) !== String(msg.id)) return;
+  const m = (state.monsters || []).find(x => String(x.id) === String(msg.id));
+  if(!_camMonstroSeguivel(state, m)) return;
+  if(!_camVeCasa(state, msg.to) && !_camVeCasa(state, msg.from)) return;
+  _camLevadaAoMonstro = true;
+  const [dx, dy] = _monsterVisualCenterOffset({...m, pos: msg.to});
+  _camIrPara([msg.to[0] + dx, msg.to[1] + dy]);
 }
 
 // Retrato do ator (herói ou monstro) usado na ordem de iniciativa e no card da vez.
@@ -53221,6 +53297,10 @@ function _onEntityStep(msg){
       setTimeout(() => _somPassoEm(to), Math.max(0, pousoEm - performance.now()));
     }catch(err){}
   }
+  // A câmera acompanha o monstro da vez (depois de agendar o deslize e o som do passo).
+  if(msg.kind === 'monster' && Array.isArray(to)){
+    try{ _camSeguirPassoMonstro(msg); }catch(e){ console.warn('câmera do passo:', e); }
+  }
 }
 
 // Passo de um peão que não é o que você está animando: só soa se a casa
@@ -61385,6 +61465,7 @@ GS.on('shopResult',  msg =>
 GS.on('enterDungeon', (msg) => {
   _initiativeCameraTurn = '';
   _initiativeCameraRequest++;
+  _camMonstroVez = ''; _camLevadaAoMonstro = false;
   // GS.on mantém um único callback por evento: as limpezas ficam nesta transição.
   _monsterKnowledgeLevels.clear();
   _reacoesFuligensLimpar();
