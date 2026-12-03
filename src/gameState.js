@@ -3442,7 +3442,9 @@ const GS = (() => {
   const _AM_HAB_EXTRAIDAS = ['mestre_dos_mortos', 'sopro_dragao', 'amaldicoar_monstro',
     'golpe_brutal', 'desaparecer_nas_sombras', 'soltar_presa',
     'golpe_devastador_troll', 'pressao_constante_troll',
-    'investida_brutal_troll', 'arremesso', 'dominar_morto_vivo', 'kobold_disparo_duplo'];
+    'investida_brutal_troll', 'arremesso', 'dominar_morto_vivo', 'kobold_disparo_duplo',
+    'bardo_habilidade_instrumento',
+    'hero_rogue_esconder_sombras', 'bandido_esconder_se', 'assassino_veneno_rapido', 'bardo_provocacao'];
   const _AM_HAB_GIGANTE_TESTE = ['mira_certeira', 'investida_heroica', 'furia_berserker', 'arremesso_colossal'];
   const _AM_ESMAGAR_PRESO = ['atq_mandibula', 'esmagar'];
   const _AM_SACUDIDA_PRESA_TESTE = ['sacudida_brutal'];
@@ -3607,6 +3609,8 @@ const GS = (() => {
     if (!m) return null;
     const equip = Array.isArray(m.equipment_items) ? m.equipment_items.filter(Boolean) : [];
     if (m.equipped_weapon && !equip.some(i => i.id === m.equipped_weapon.id)) equip.unshift(m.equipped_weapon);
+    // Instrumento do Bardo/Xamã: vive na mão do escudo, como o do herói.
+    if (m.bardo_instrumento && m.bardo_instrumento.base && !equip.some(i => i.id === m.bardo_instrumento.id)) equip.push(m.bardo_instrumento);
     const bolsa = Array.isArray(m.equipment_consumables) ? m.equipment_consumables.filter(Boolean) : [];
     const municao = [];
     const empilhar = (nome, emoji, total, especial, tipo, nomeChave) => {

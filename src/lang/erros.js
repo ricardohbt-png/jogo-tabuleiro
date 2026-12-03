@@ -953,6 +953,22 @@ window.LANG_ERROS = {
     "en": "Ability has no uses left or is on cooldown.",
     "pt": "Habilidade sem usos ou em recarga."
   },
+  "erro.heroi_ja_provocado": {
+    "en": "This hero is already taunted.",
+    "pt": "Este herói já está provocado."
+  },
+  "erro.ja_esta_escondido": {
+    "en": "This creature is already hidden.",
+    "pt": "Esta criatura já está escondida."
+  },
+  "erro.sem_instrumento_equipado": {
+    "en": "This creature has no instrument equipped.",
+    "pt": "Esta criatura não tem instrumento equipado."
+  },
+  "erro.instrumento_sem_alvo_ao_alcance": {
+    "en": "The instrument ability has no valid target in range (check the line, distance and sight).",
+    "pt": "A habilidade do instrumento não tem alvo válido ao alcance (confira a linha, a distância e a visão)."
+  },
   "erro.investida_exige_3_casas": {
     "en": "Brutal Charge requires moving at least 3 squares this turn first.",
     "pt": "A Investida Brutal exige mover ao menos 3 casas neste turno antes."

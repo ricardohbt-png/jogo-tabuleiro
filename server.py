@@ -6348,11 +6348,11 @@ MONSTER_DEFS = [
             {"id": "envenenar_arma", "name": "Envenenar Arma", "action_type": "passiva",
              "descricao": "A IA aplica uma dose da bolsa à adaga como ação livre."},
             {"id": "hero_rogue_esconder_sombras", "name": "Esconder-se nas Sombras",
-             "action_type": "passiva",
-             "descricao": "A IA prioriza esconder-se; fica invisível aos jogadores até atacar."},
+             "action_type": "acao_bonus",
+             "descricao": "Ação bônus: tenta esconder-se contra a Percepção dos observadores; sucesso o deixa invisível aos jogadores até atacar. A IA prioriza esconder-se."},
             {"id": "hero_rogue_ataque_furtivo", "name": "Ataque Furtivo",
              "action_type": "passiva", "hero_level": 1, "requires_hidden": True,
-             "descricao": "O primeiro ataque ao sair das sombras tem vantagem e causa +2d4 de dano."},
+             "descricao": "Ao sair das sombras (com vantagem) ou ao atacar pelas costas, causa +2d4 de dano."},
             {"id": "vulnerabilidade", "name": "Vulnerabilidade", "action_type": "passiva",
              "saves": ["vontade"], "penalty": 2,
              "descricao": "-2 em testes de Vontade"},
@@ -6387,7 +6387,7 @@ MONSTER_DEFS = [
         "special_abilities": [
             {"id": "hero_rogue_ataque_furtivo", "name": "Ataque Furtivo 1",
              "action_type": "passiva", "hero_level": 1, "requires_hidden": True,
-             "descricao": "O primeiro ataque ao sair das sombras tem vantagem e causa +2d4 de dano."},
+             "descricao": "Ao sair das sombras (com vantagem) ou ao atacar pelas costas, causa +2d4 de dano."},
             {"id": "bandido_esconder_se", "name": "Esconder-se 1",
              "action_type": "acao_bonus", "cooldown_turns": 4,
              "descricao": "Tenta esconder-se contra a Percepção dos observadores; sucesso oculta o bandido até atacar."},
@@ -14909,6 +14909,7 @@ def _eh_bardo(m):
 def _configurar_bardo_spawn(m):
     """Sorteia equipamento e instrumento do Bardo inimigo na criação da instância."""
     cfg = m.get("random_equipment") or {}
+    equipado = _instrumento_do_equipamento(m)   # antes de equipped_items ser refeito abaixo
     armadura = random.choice(tuple(cfg.get("armors") or ("cloak", "leather", "leather_plate")))
     arma = random.choice(tuple(cfg.get("weapons") or (
         "hand_crossbow", "bordao", "cajado_madeira", "chicote", "dagger", "besta")))
@@ -14919,6 +14920,35 @@ def _configurar_bardo_spawn(m):
     m["base_attack_bonus"] = int(m.get("base_attack_bonus", 0) or 0)
     m["atk_bonus"] = mod(m.get("dex", 10)) + m["base_attack_bonus"]
 
+    if equipado:
+        m["bardo_instrumento"] = equipado
+    else:
+        _sortear_instrumento_monstro(m, cfg)
+
+    ammo_cfg = cfg.get("ammunition") or {}
+    m["virotes"] = int(ammo_cfg.get("count", 20)) if arma in {"hand_crossbow", "besta"} else 0
+    m["virotes_especiais_tipo"] = None
+    m["virotes_especiais_count"] = 0
+    if m["virotes"]:
+        chance = float((ammo_cfg.get("incendiary_chance") or {}).get(arma, 0))
+        if random.random() < chance / 100:
+            m["virotes_especiais_tipo"] = "incendiario"
+            m["virotes_especiais_count"] = m["virotes"]
+
+
+# Recarga padrão da habilidade do instrumento (rodadas) quando nem a ficha nem a
+# instância definem outra: `bardo_recarga` ou o `cooldown_turns` da habilidade.
+INSTRUMENTO_RECARGA_PADRAO = 4
+# Chance de um Xamã Goblin nascer com instrumento (a ficha pode trocar em
+# `random_equipment.instrument_chance`, em porcentagem).
+XAMA_INSTRUMENTO_CHANCE = 30
+
+
+def _sortear_instrumento_monstro(m, cfg):
+    """Sorteia e equipa um instrumento (bases, qualidade e origem de `cfg`) em `m`.
+
+    Chave `bardo_instrumento`: o nome é histórico (nasceu no Bardo), mas é a mesma
+    para qualquer monstro que toque; assim IA, ficha e Mestre leem um lugar só."""
     bases = tuple(cfg.get("instruments") or _ROLLER_BASES)
     base = random.choice(bases)
     quality = _weighted_choice([(str(row["id"]), float(row["chance"]))
@@ -14944,16 +14974,50 @@ def _configurar_bardo_spawn(m):
     m["bardo_instrumento"] = criar_instrumento(
         base, qualidade=quality, origem=origin,
         refinado_bonus=refined_bonus, origem_bonus=origin_bonus)
+    return m["bardo_instrumento"]
 
-    ammo_cfg = cfg.get("ammunition") or {}
-    m["virotes"] = int(ammo_cfg.get("count", 20)) if arma in {"hand_crossbow", "besta"} else 0
-    m["virotes_especiais_tipo"] = None
-    m["virotes_especiais_count"] = 0
-    if m["virotes"]:
-        chance = float((ammo_cfg.get("incendiary_chance") or {}).get(arma, 0))
-        if random.random() < chance / 100:
-            m["virotes_especiais_tipo"] = "incendiario"
-            m["virotes_especiais_count"] = m["virotes"]
+
+def _eh_xama(m):
+    return bool(m) and (m.get("type") in ("goblin_xama", "xama_goblin_customizado")
+                        or m.get("ai_type") == "goblin_xama")
+
+
+def _instrumento_do_equipamento(m):
+    """Instrumento que a ficha equipa pelo editor (item do catálogo com `tipo_item`
+    instrumento em `equipped_items`), ou None."""
+    for ref in m.get("equipped_items") or []:
+        iid = ref.get("id") if isinstance(ref, dict) else ref
+        item = _DUNGEON_ITEM_CATALOG.get(iid)
+        if item and item.get("tipo_item") == "instrumento":
+            return deepcopy(item)
+    return None
+
+
+def _garantir_habilidade_instrumento(m):
+    """Quem toca instrumento tem a habilidade dele (recarga padrão de 4 rodadas)."""
+    if not any(a.get("id") == "bardo_habilidade_instrumento" for a in m.get("special_abilities", [])):
+        m.setdefault("special_abilities", []).append({
+            "id": "bardo_habilidade_instrumento", "name": "Habilidade do Instrumento",
+            "cooldown_turns": INSTRUMENTO_RECARGA_PADRAO, "action_type": "acao",
+            "descricao": "Ativa a habilidade do instrumento equipado. Recarga de "
+                         f"{INSTRUMENTO_RECARGA_PADRAO} rodadas."})
+
+
+def _configurar_instrumento_spawn(m):
+    """Instrumento equipado na ficha libera a habilidade; sem ele, o Xamã Goblin ainda
+    pode nascer com um instrumento sorteado (chance da ficha ou `XAMA_INSTRUMENTO_CHANCE`)."""
+    if not (m.get("bardo_instrumento") or {}).get("base"):
+        equipado = _instrumento_do_equipamento(m)
+        if equipado:
+            m["bardo_instrumento"] = equipado
+        elif _eh_xama(m):
+            cfg = m.get("random_equipment") or {}
+            if random.random() * 100 < float(cfg.get("instrument_chance", XAMA_INSTRUMENTO_CHANCE)):
+                _sortear_instrumento_monstro(m, cfg)
+    if (m.get("bardo_instrumento") or {}).get("base"):
+        _garantir_habilidade_instrumento(m)
+        return True
+    return False
 
 def _vincular_envenenar_ataque(monstro):
     """Aplica a configuração passiva Envenenar ao ataque escolhido da ficha."""
@@ -15291,6 +15355,7 @@ def make_monster(mdef, room):
         _configurar_esqueleto_besteiro_spawn(m)
     elif _eh_bardo(m):
         _configurar_bardo_spawn(m)
+    _configurar_instrumento_spawn(m)
     _aplicar_material_aleatorio_monstro(m)
     if m.get("type") == "goblin_dual":
         _finalizar_goblin_dual_armas(m)
@@ -54955,7 +55020,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 raw_dmg = int(raw_dmg * float(atk_def["raw_damage_multiplier"]))
             if crit:
                 raw_dmg *= 2
-            sneak_damage = self._monster_editor_sneak_damage(m, hidden=attacker_hidden)
+            # Como o Ladino: escondido OU pelas costas do alvo dispara o Ataque Furtivo.
+            pelas_costas = self._setor_ataque(m, target) == "costas"
+            sneak_damage = self._monster_editor_sneak_damage(m, hidden=attacker_hidden or pelas_costas)
             if sneak_damage:
                 ability = self._habilidade_monstro(m, "hero_rogue_ataque_furtivo")
                 level = _monster_int((ability or {}).get("hero_level", 1), 1, 1, 20)
@@ -56270,8 +56337,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if aid in {"mestre_dos_mortos", "sopro_dragao", "explosao_vapor", "amaldicoar_monstro",
                    "golpe_brutal", "desaparecer_nas_sombras", "mira_certeira",
                    "furia_berserker", "investida_heroica", "soltar_presa", "regeneracao_runica",
-                   "passo_fantasma_runico", "provocacao_runica", "cauda_varredora"} or aid in self._ESMAGAR_PRESO:
+                   "passo_fantasma_runico", "provocacao_runica", "cauda_varredora",
+                   "bardo_habilidade_instrumento"} or aid in self._ESMAGAR_PRESO:
             return True
+        if aid == "bardo_provocacao" and not ability.get("source"):
+            return True   # Provocação do Bardo inimigo (ficha nativa)
+        if aid == "assassino_veneno_rapido":
+            return True   # Assassino da Serra: o Mestre unta a arma (ação livre)
+        if aid in {"hero_rogue_esconder_sombras", "bandido_esconder_se"} and not ability.get("source"):
+            return True   # Esconder-se do Assassino Goblin e do Bandido (ficha nativa)
         if aid in {"nuvem_acida", "sacudida_brutal", "engolir", "cuspir_acido"}:
             return True
         # Técnicas que só a IA disparava e agora o Mestre arma à mão.
@@ -56360,6 +56434,52 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error", "msg": T("erro.este_monstro_ja_agiu_neste_turno")}); return
         if custo == "bonus" and m.get("_master_bonus_acted"):
             await self.send_to(pid, {"type": "error", "msg": T("erro.este_monstro_ja_usou_a_acao_bonus")}); return
+        if ability_id == "bardo_provocacao" and not ability.get("source"):
+            if int((m.get("monster_ability_cooldowns") or {}).get(ability_id, 0) or 0) > 0:
+                await self.send_to(pid, {"type": "error", "msg": T("erro.habilidade_sem_usos_ou_em_recarga")}); return
+            alvo = self.players.get(target_id)
+            if not alvo or not alvo.get("alive"):
+                await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_invalido")}); return
+            if _distancia_chebyshev(m["pos"], alvo.get("pos", [-99, -99])) > PROVOCACAO_RAIO:
+                await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_fora_do_alcance")}); return
+            if alvo.get("bardo_provocado_por") and int(alvo.get("bardo_provocacao_turnos", 0) or 0) > 0:
+                await self.send_to(pid, {"type": "error", "msg": T("erro.heroi_ja_provocado")}); return
+            await self._bardo_iniciar_provocacao(m, alvo)
+            self._debitar_acao_mestre(m, custo, "habilidade")
+            await self.push_state(); return
+        if ability_id == "assassino_veneno_rapido":
+            if int((m.get("monster_ability_cooldowns") or {}).get(ability_id, 0) or 0) > 0:
+                await self.send_to(pid, {"type": "error", "msg": T("erro.habilidade_sem_usos_ou_em_recarga")}); return
+            if not await _assassino_veneno_rapido(self, m, {"kind": "mestre"}):
+                # Sem frasco de Agonia Sufocante ou com as duas armas já envenenadas.
+                await self.send_to(pid, {"type": "error", "msg": T("erro.nao_foi_possivel_envenenar_a_arma")}); return
+            self._debitar_acao_mestre(m, custo, "habilidade")
+            await self.push_state(); return
+        if ability_id in {"hero_rogue_esconder_sombras", "bandido_esconder_se"} and not ability.get("source"):
+            cds = m.setdefault("monster_ability_cooldowns", {})
+            if m.get("invisivel_sombras"):
+                await self.send_to(pid, {"type": "error", "msg": T("erro.ja_esta_escondido")}); return
+            if int(cds.get(ability_id, 0) or 0) > 0:
+                await self.send_to(pid, {"type": "error", "msg": T("erro.habilidade_sem_usos_ou_em_recarga")}); return
+            recarga = max(0, int(ability.get("cooldown_turns", 0) or 0))
+            if recarga:
+                cds[ability_id] = recarga
+            await self._monstro_esconder_se(m)    # falhar também gasta a ação, como o Ladino
+            self._debitar_acao_mestre(m, custo, "habilidade")
+            await self.push_state(); return
+        if ability_id == "bardo_habilidade_instrumento":
+            if not (m.get("bardo_instrumento") or {}).get("base"):
+                await self.send_to(pid, {"type": "error", "msg": T("erro.sem_instrumento_equipado")}); return
+            if int((m.get("monster_ability_cooldowns") or {}).get(ability_id, 0) or 0) > 0:
+                await self.send_to(pid, {"type": "error", "msg": T("erro.habilidade_sem_usos_ou_em_recarga")}); return
+            alvo, alvo_kind = self._alvo_manual_mestre(target_id)
+            alvos = [{"kind": "player", "obj": p} for p in self.players.values() if p.get("alive")]
+            escolhido = alvo if (alvo is not None and alvo_kind == "player") else None
+            if not await self._bardo_usar_instrumento(m, alvos, escolhido):
+                await self.send_to(pid, {"type": "error", "msg": T("erro.instrumento_sem_alvo_ao_alcance")}); return
+            self._debitar_acao_mestre(m, custo, "habilidade")
+            m["_ja_executou_acao"] = True
+            await self.push_state(); return
         if ability_id == "kobold_disparo_duplo" and m.get("type") == "kobold_besteiro":
             alvo, kind = self._alvo_manual_mestre(target_id)
             if not alvo or not await self._kobold_besteiro_disparar(m, {"kind": kind, "obj": alvo}, double=True):
@@ -58370,6 +58490,36 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         # AÃ§Ã£o bÃ´nus: arremesso (cobre alvos a atÃ© 3 casas, mesmo sem chegar ao corpo a corpo).
         await self._goblin_arremesso(m, targets)
 
+    async def _monstro_esconder_se(self, m):
+        """Teste de Furtividade (d20 + DES) contra a maior Percepção de quem o vê.
+        Sucesso o deixa invisível até atacar. Compartilhado pela IA (Assassino Goblin,
+        Bandido) e pelo Mestre. Devolve True se conseguiu."""
+        observadores = [p for p in self.players.values()
+                        if p.get("alive") and not p.get("is_master") and p.get("pos")
+                        and max(abs(m["pos"][0] - p["pos"][0]),
+                                abs(m["pos"][1] - p["pos"][1])) <= self._get_raio_visao(p)
+                        and self._tem_linha_de_visao(p["pos"], m["pos"])
+                        and not self._tall_oclui_caminho(p["pos"][0], p["pos"][1],
+                                                        m["pos"][0], m["pos"][1])]
+        dificuldade = max((self._get_percepcao_heroi(p) for p in observadores), default=8)
+        d20 = random.randint(1, 20)
+        bonus_dex = mod(m.get("dex", 10))
+        total = d20 + bonus_dex
+        sucesso = total >= dificuldade
+        await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
+                              "label": T("dado.furtividade_de", nome=nome_criatura(m)),
+                              "hit": sucesso})
+        if sucesso:
+            m["invisivel_sombras"] = True
+            await self.gm_say(T("narracao.assassino_goblin_some_nas_sombras",
+                                monstro=nome_criatura(m), d20=d20,
+                                bonus_dex=bonus_dex, total=total, dificuldade=dificuldade))
+            return True
+        await self.gm_say(T("narracao.falha_em_se_esconder_d20_vs",
+                            heroi=nome_criatura(m), d20=d20,
+                            bonus_dex=bonus_dex, total=total, dificuldade=dificuldade))
+        return False
+
     async def _ai_goblin_assassin(self, m, targets):
         """Esconde-se antes de atacar; ao sair das sombras, aplica o furtivo uma vez."""
         target_obj = self._get_monster_primary_target(m, targets)
@@ -58377,36 +58527,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
 
         if not m.get("invisivel_sombras"):
-            observadores = [p for p in self.players.values()
-                            if p.get("alive") and not p.get("is_master")
-                            and p.get("pos")
-                            and max(abs(m["pos"][0] - p["pos"][0]),
-                                    abs(m["pos"][1] - p["pos"][1])) <= self._get_raio_visao(p)
-                            and self._tem_linha_de_visao(p["pos"], m["pos"])
-                            and not self._tall_oclui_caminho(p["pos"][0], p["pos"][1],
-                                                            m["pos"][0], m["pos"][1])]
-            dificuldade = max((self._get_percepcao_heroi(p) for p in observadores), default=8)
-            d20 = random.randint(1, 20)
-            bonus_dex = mod(m.get("dex", 10))
-            total = d20 + bonus_dex
-            sucesso = total >= dificuldade
             m.setdefault("monster_ability_cooldowns", {})["bandido_esconder_se"] = 4
-            await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
-                                  "label": T("dado.furtividade_de", nome=nome_criatura(m)),
-                                  "hit": sucesso})
-            if sucesso:
-                m["invisivel_sombras"] = True
-                await self.gm_say(T("narracao.assassino_goblin_some_nas_sombras",
-                                    monstro=nome_criatura(m), d20=d20,
-                                    bonus_dex=bonus_dex, total=total,
-                                    dificuldade=dificuldade))
+            if await self._monstro_esconder_se(m):
                 # Guarda a ação ofensiva para o próximo turno, como o Ladino
                 # que usa a ação bônus para se esconder antes do golpe.
                 return
-            await self.gm_say(T("narracao.falha_em_se_esconder_d20_vs",
-                                heroi=nome_criatura(m), d20=d20,
-                                bonus_dex=bonus_dex, total=total,
-                                dificuldade=dificuldade))
 
         target = target_obj["obj"]
         melee_goal = self._monster_melee_goal(m, target_obj)
@@ -58449,7 +58574,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return False
         alvo["bardo_provocado_por"] = m.get("id")
         alvo["bardo_provocacao_turnos"] = 3
-        m.setdefault("monster_ability_cooldowns", {})["bardo_provocacao"] = int(m.get("bardo_recarga", 4) or 4)
+        m.setdefault("monster_ability_cooldowns", {})["bardo_provocacao"] = int(m.get("bardo_recarga", INSTRUMENTO_RECARGA_PADRAO) or INSTRUMENTO_RECARGA_PADRAO)
         await self.gm_say(T("narracao.bardo_provoca", bardo=nome_criatura(m), heroi=nome_criatura(alvo),
                             cd=int(m.get("bardo_cd_provocacao", 11) or 11)))
         return True
@@ -58481,7 +58606,18 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self._aplicar_dano_alvo(alvo, dano, "sound", m.get("id"))
         return dano, resistiu
 
-    async def _bardo_usar_instrumento(self, m, alvos):
+    def _recarga_instrumento(self, m):
+        """Recarga da habilidade do instrumento: `bardo_recarga` da ficha, senão o
+        `cooldown_turns` da habilidade, senão o padrão de 4 rodadas."""
+        if m.get("bardo_recarga"):
+            return max(1, int(m["bardo_recarga"]))
+        hab = next((a for a in m.get("special_abilities", [])
+                    if a.get("id") == "bardo_habilidade_instrumento"), None)
+        return max(1, int((hab or {}).get("cooldown_turns") or INSTRUMENTO_RECARGA_PADRAO))
+
+    async def _bardo_usar_instrumento(self, m, alvos, alvo_escolhido=None):
+        """Usa a habilidade do instrumento. `alvo_escolhido` (herói) é a mira do Mestre;
+        sem ele a IA escolhe. Devolve False, sem gastar recarga, se nada foi atingido."""
         instrumento = m.get("bardo_instrumento") or {}
         base = instrumento.get("base")
         if base not in INSTRUMENTOS_BASE or INSTRUMENTOS_BASE[base]["modo"] != "ativada":
@@ -58494,13 +58630,16 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         alvo = self._get_monster_primary_target(m, alvos)
         alvo = alvo.get("obj") if alvo and alvo.get("kind") == "player" else min(
             players, key=lambda p: _distancia_chebyshev(m.get("pos", [0, 0]), p.get("pos", [0, 0])))
+        if alvo_escolhido is not None:
+            alvo = alvo_escolhido
         if not alvo:
             return False
         usados = False
         if base == "harpa":
             candidatos = [p for p in players
                           if self._em_linha_cardinal(m["pos"], p["pos"], stats.get("alcance", 3))
-                          and self._tem_linha_de_visao(m["pos"], p["pos"])]
+                          and self._tem_linha_de_visao(m["pos"], p["pos"])
+                          and (alvo_escolhido is None or p is alvo_escolhido)]
             if not candidatos:
                 return False
             alvo = min(candidatos, key=lambda p: _distancia_chebyshev(m["pos"], p["pos"]))
@@ -58614,7 +58753,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             else:
                 usados = True
         if usados:
-            m.setdefault("monster_ability_cooldowns", {})["bardo_habilidade_instrumento"] = int(m.get("bardo_recarga", 4) or 4)
+            m.setdefault("monster_ability_cooldowns", {})["bardo_habilidade_instrumento"] = self._recarga_instrumento(m)
             await self.gm_say(T("narracao.bardo_usa_habilidade", bardo=nome_criatura(m),
                                 habilidade=T(f"narracao.habilidade_instrumento.{base}")))
         return usados
@@ -58746,32 +58885,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         oculto = bool(m.get("invisivel_sombras"))
 
         if not oculto and cooldowns.get("bandido_esconder_se", 0) <= 0:
-            observadores = [p for p in self.players.values()
-                            if p.get("alive") and not p.get("is_master") and p.get("pos")
-                            and max(abs(m["pos"][0] - p["pos"][0]),
-                                    abs(m["pos"][1] - p["pos"][1])) <= self._get_raio_visao(p)
-                            and self._tem_linha_de_visao(p["pos"], m["pos"])
-                            and not self._tall_oclui_caminho(
-                                p["pos"][0], p["pos"][1], m["pos"][0], m["pos"][1])]
-            dificuldade = max((self._get_percepcao_heroi(p) for p in observadores), default=8)
-            d20 = random.randint(1, 20)
-            bonus_dex = mod(m.get("dex", 10))
-            total = d20 + bonus_dex
-            sucesso = total >= dificuldade
-            await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
-                                  "label": T("dado.furtividade_de", nome=nome_criatura(m)),
-                                  "hit": sucesso})
-            if sucesso:
-                m["invisivel_sombras"] = True
-                await self.gm_say(T("narracao.assassino_goblin_some_nas_sombras",
-                                    monstro=nome_criatura(m), d20=d20,
-                                    bonus_dex=bonus_dex, total=total,
-                                    dificuldade=dificuldade))
+            if await self._monstro_esconder_se(m):
                 return
-            await self.gm_say(T("narracao.falha_em_se_esconder_d20_vs",
-                                heroi=nome_criatura(m), d20=d20,
-                                bonus_dex=bonus_dex, total=total,
-                                dificuldade=dificuldade))
 
         trap_action = False
         distancia = max(abs(m["pos"][0] - target["pos"][0]),
@@ -59065,6 +59180,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
         if pode_magia and await self._xama_tentar_magia(m, targets):
             return   # gastou a aÃ§Ã£o com a magia
+
+        # Com instrumento equipado e pronto, toca antes de partir para o cajado.
+        if ((m.get("bardo_instrumento") or {}).get("base")
+                and int((m.get("monster_ability_cooldowns") or {}).get("bardo_habilidade_instrumento", 0) or 0) <= 0
+                and await self._bardo_usar_instrumento(m, [t for t in targets if self._alvo_vivo(t)])):
+            return
 
         # Sem magia disponÃ­vel: aproxima e ataca de cajado.
         if not self._is_adjacent_to_monster(target["pos"], m):
@@ -62008,6 +62129,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 )
                 if gdef:
                     loot_items.append(deepcopy(gdef))
+            instrumento = m.get("bardo_instrumento") or {}
+            if instrumento.get("base") and instrumento.get("id") not in {
+                    *(m.get("guaranteed_loot") or []), *equipped_drop}:
+                # Bardo e Xamã Goblin deixam o instrumento que tocavam.
+                loot_items.append(deepcopy(instrumento))
             if m.get("type") in {"goblin_combatente", "dark_mage", "leonel"}:
                 # A bolsa restante preserva só os consumíveis não utilizados.
                 loot_items.extend(deepcopy(m.get("equipment_consumables", [])))
