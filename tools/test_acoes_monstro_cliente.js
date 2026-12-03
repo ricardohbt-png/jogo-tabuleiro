@@ -81,9 +81,9 @@ console.log('\n[1] equivalência com a regra antiga de game.js');
   check('recarga novo == _mpRecargaRestante (ability, monster_ability, spell_cooldowns)', difRec === 0);
 }
 
-console.log('\n[1c] Esconder-se (Assassino Goblin, Bandido) e Veneno Rápido (Assassino da Serra) clicáveis');
+console.log('\n[1c] Esconder-se (Assassino Goblin, Bandido) e Veneno Rápido (Assassino da Serra) e Provocação (Bardo) clicáveis');
 {
-  for (const [tipo, aid] of [['goblin_assassino', 'hero_rogue_esconder_sombras'], ['bandido', 'bandido_esconder_se'], ['assassino_da_caravana', 'assassino_veneno_rapido']]) {
+  for (const [tipo, aid] of [['goblin_assassino', 'hero_rogue_esconder_sombras'], ['bandido', 'bandido_esconder_se'], ['assassino_da_caravana', 'assassino_veneno_rapido'], ['bardo', 'bardo_provocacao']]) {
     const ab = { id: aid, action_type: aid === 'assassino_veneno_rapido' ? 'acao_livre' : 'acao_bonus', source: aid === 'assassino_veneno_rapido' ? 'monstro' : undefined };
     const r = GS.acoesDoMonstro({ id: 'x', type: tipo, special_abilities: [ab] }, { mid: 'x', acao: 'ataque', bonus: false, attack_charges: {} }, { test_mode: false, round: 1 });
     const e = r.habilidades.find(a => a.id === aid);

@@ -1,5 +1,9 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Provocação do Bardo pelo Mestre (2026-12-03)
+
+`bardo_provocacao` (Bardo e Bardo da Caravana, ficha nativa, ação bônus) só rodava na IA porque não estava em `_habilidade_ativavel_manual` nem nas tabelas do cliente. Agora o Mestre a ativa na janela Manual clicando num herói a até `PROVOCACAO_RAIO` (3) casas: reaproveita `_bardo_iniciar_provocacao` (3 turnos; recarga `bardo_recarga`, 4 por padrão, 3 no Bardo da Caravana) e recusa sem gastar nada em recarga, fora do alcance, alvo inválido ou herói já provocado. Espelho do cliente: `_AM_HAB_EXTRAIDAS`/`_MP_HAB_EXTRAIDAS` e a mira em `_mestreAtivarHabilidade`. Testes: `python -X utf8 tools/test_provocacao_bardo_mestre.py` e `node tools/test_acoes_monstro_cliente.js` [1c].
+
 ### Câmera acompanha o monstro da vez (2026-12-02)
 
 Na vez de um monstro a câmera vai até ele (`_camAcompanharVez`, chamada em `handleGameState` depois de `centerOnPlayer`), anda junto a cada `entity_step` `kind:"monster"` do monstro da vez (`_camSeguirPassoMonstro`) e, quando a vez volta a um herói meu, retorna a ele (só se a câmera tinha sido levada ao monstro). Só segue o que o jogador já enxerga (mesmo filtro da coluna de iniciativa: `initiative_engaged`, não oculto, casa na visão; Mestre vê tudo), então não revela monstro na névoa. Fica de fora a mesa do editor (`test_mode`), a prévia e o monstro sob controle humano (`master_manual_mid`: janela Manual, Comando, Dominar Mente). No 2D, `_camIrPara` usa a trava `_initiativeCameraTurn` para o `centerOnPlayer` não desfazer o enquadramento. Teste: `node tools/test_camera_vez_monstro.js`.

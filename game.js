@@ -26628,7 +26628,7 @@ const _MP_HAB_EXTRAIDAS = ['mestre_dos_mortos','sopro_dragao','amaldicoar_monstr
                            'golpe_devastador_troll','pressao_constante_troll',
                            'investida_brutal_troll','arremesso','dominar_morto_vivo','kobold_disparo_duplo',
                            'bardo_habilidade_instrumento',
-                           'hero_rogue_esconder_sombras','bandido_esconder_se','assassino_veneno_rapido'];
+                           'hero_rogue_esconder_sombras','bandido_esconder_se','assassino_veneno_rapido','bardo_provocacao'];
 // Ativações manuais sem mira: o servidor resolve sozinho (self-buff ou
 // escolha automática do alvo).
 const _MP_HAB_SEM_MIRA = new Set(['golpe_devastador_troll','investida_brutal_troll',
@@ -28035,6 +28035,12 @@ function _mestreAtivarHabilidade(m, abid){
   }
   if(abid === 'soltar_presa' || _MP_HAB_SEM_MIRA.has(abid)){
     GS.mestreUsarHabilidade(m.id, abid, null);
+    return;
+  }
+  // Provocação do Bardo: um herói a até 3 casas (PROVOCACAO_RAIO no servidor).
+  if(abid === 'bardo_provocacao'){
+    _iniciarMiraMestre({kind:'ability', caster:m, id:abid, range:3,
+      icon:ab.icon||ab.icone, label:ab.name||abid});
     return;
   }
   // Instrumento equipado (Bardo, Xamã Goblin): as habilidades de área ou sem alvo

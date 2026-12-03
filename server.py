@@ -56340,6 +56340,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                    "passo_fantasma_runico", "provocacao_runica", "cauda_varredora",
                    "bardo_habilidade_instrumento"} or aid in self._ESMAGAR_PRESO:
             return True
+        if aid == "bardo_provocacao" and not ability.get("source"):
+            return True   # Provocação do Bardo inimigo (ficha nativa)
         if aid == "assassino_veneno_rapido":
             return True   # Assassino da Serra: o Mestre unta a arma (ação livre)
         if aid in {"hero_rogue_esconder_sombras", "bandido_esconder_se"} and not ability.get("source"):
@@ -56432,6 +56434,19 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error", "msg": T("erro.este_monstro_ja_agiu_neste_turno")}); return
         if custo == "bonus" and m.get("_master_bonus_acted"):
             await self.send_to(pid, {"type": "error", "msg": T("erro.este_monstro_ja_usou_a_acao_bonus")}); return
+        if ability_id == "bardo_provocacao" and not ability.get("source"):
+            if int((m.get("monster_ability_cooldowns") or {}).get(ability_id, 0) or 0) > 0:
+                await self.send_to(pid, {"type": "error", "msg": T("erro.habilidade_sem_usos_ou_em_recarga")}); return
+            alvo = self.players.get(target_id)
+            if not alvo or not alvo.get("alive"):
+                await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_invalido")}); return
+            if _distancia_chebyshev(m["pos"], alvo.get("pos", [-99, -99])) > PROVOCACAO_RAIO:
+                await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_fora_do_alcance")}); return
+            if alvo.get("bardo_provocado_por") and int(alvo.get("bardo_provocacao_turnos", 0) or 0) > 0:
+                await self.send_to(pid, {"type": "error", "msg": T("erro.heroi_ja_provocado")}); return
+            await self._bardo_iniciar_provocacao(m, alvo)
+            self._debitar_acao_mestre(m, custo, "habilidade")
+            await self.push_state(); return
         if ability_id == "assassino_veneno_rapido":
             if int((m.get("monster_ability_cooldowns") or {}).get(ability_id, 0) or 0) > 0:
                 await self.send_to(pid, {"type": "error", "msg": T("erro.habilidade_sem_usos_ou_em_recarga")}); return

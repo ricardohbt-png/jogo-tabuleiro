@@ -953,6 +953,10 @@ window.LANG_ERROS = {
     "en": "Ability has no uses left or is on cooldown.",
     "pt": "Habilidade sem usos ou em recarga."
   },
+  "erro.heroi_ja_provocado": {
+    "en": "This hero is already taunted.",
+    "pt": "Este herói já está provocado."
+  },
   "erro.ja_esta_escondido": {
     "en": "This creature is already hidden.",
     "pt": "Esta criatura já está escondida."

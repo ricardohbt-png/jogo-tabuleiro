@@ -3444,7 +3444,7 @@ const GS = (() => {
     'golpe_devastador_troll', 'pressao_constante_troll',
     'investida_brutal_troll', 'arremesso', 'dominar_morto_vivo', 'kobold_disparo_duplo',
     'bardo_habilidade_instrumento',
-    'hero_rogue_esconder_sombras', 'bandido_esconder_se', 'assassino_veneno_rapido'];
+    'hero_rogue_esconder_sombras', 'bandido_esconder_se', 'assassino_veneno_rapido', 'bardo_provocacao'];
   const _AM_HAB_GIGANTE_TESTE = ['mira_certeira', 'investida_heroica', 'furia_berserker', 'arremesso_colossal'];
   const _AM_ESMAGAR_PRESO = ['atq_mandibula', 'esmagar'];
   const _AM_SACUDIDA_PRESA_TESTE = ['sacudida_brutal'];
