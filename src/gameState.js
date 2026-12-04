@@ -3332,6 +3332,7 @@ const GS = (() => {
     return (cat.itens || []).filter(i => (!tipo || i.t === tipo) && (!q || _semAcento(i.name).includes(q) || _semAcento(i.id).includes(q)));
   }
   function mestreCenaCriarMonstro(type, tx, ty) { send({ type: 'mestre_cena_criar_monstro', monster_type: type, tx, ty }); }
+  function mestreDesfazerMovimento(monsterId) { return send({ type: 'mestre_desfazer_movimento', monster_id: monsterId }); }
   function mestreCenaRemoverMonstro(id) { send({ type: 'mestre_cena_remover_monstro', monster_id: id }); }
   function mestreCenaMoverMonstro(id, tx, ty) { send({ type: 'mestre_cena_mover_monstro', monster_id: id, tx, ty }); }
   function mestreCenaSetPv(id, hp) { send({ type: 'mestre_cena_set_pv', monster_id: id, hp }); }
@@ -5500,6 +5501,7 @@ const GS = (() => {
     cenaMonstros,
     cenaItens,
     mestreCenaCriarMonstro,
+    mestreDesfazerMovimento,
     mestreCenaRemoverMonstro,
     mestreCenaMoverMonstro,
     mestreCenaSetPv,
