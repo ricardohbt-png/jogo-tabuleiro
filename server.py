@@ -14304,6 +14304,10 @@ def trap_xp(cr):
     """XP de uma armadilha derivado do seu cr (dividido entre os heróis vivos)."""
     return round(float(cr) * TRAP_XP_POR_CR)
 
+# Teto de itens carregados (equipamento + consumíveis) pelo monstro do Mestre.
+MONSTRO_BOLSA_MAX = 12
+
+
 def _contribuicao_equipamento_monstro(m, items):
     """O que o equipamento `items` concede à ficha do monstro (função pura, só somas)."""
     ac_bonus = sum(int(item.get("ac_bonus", 0) or 0) for item in items)
@@ -55804,6 +55808,41 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _duas_maos(self, item):
         return bool(item.get("two_handed") or item.get("duas_maos"))
 
+    async def handle_mestre_pegar_item(self, pid, monster_id, ground_id):
+        """Manual: o monstro pega um item do chão adjacente (pegada inteira, Chebyshev ≤ 1). Ação livre.
+        Equipamento vai para `equipment_bag_gear`, consumível para `equipment_consumables`; ouro,
+        munição e o que o monstro não carrega são recusados sem tocar no chão."""
+        if not self._manual_control_kind(pid, monster_id):
+            return
+        m = self.monsters.get(monster_id)
+        if not m or m["hp"] <= 0:
+            return
+        gi = self.ground_items.get(ground_id)
+        if not gi:
+            await self._erro_mestre(pid, "erro.item_nao_encontrado"); return
+        gx, gy = gi["pos"]
+        if not any(max(abs(tx - gx), abs(ty - gy)) <= 1 for tx, ty in self._monster_tiles(m)):
+            await self._erro_mestre(pid, "erro.muito_longe_do_item"); return
+        item = gi.get("item")
+        if gi.get("kind") == "gold" or not item:
+            await self._erro_mestre(pid, "erro.item_nao_carregavel_por_monstro"); return
+        if item.get("effect") == "ammo" or item.get("item_slot") == "ammo":
+            await self._erro_mestre(pid, "erro.item_nao_carregavel_por_monstro"); return
+        if self._slot_de_equipamento_monstro(item):
+            destino = m.setdefault("equipment_bag_gear", [])
+        elif item.get("item_slot") == "bag":
+            destino = m.setdefault("equipment_consumables", [])
+        else:
+            await self._erro_mestre(pid, "erro.item_nao_carregavel_por_monstro"); return
+        carregado = len(m.get("equipment_bag_gear") or []) + len(m.get("equipment_consumables") or [])
+        if carregado >= MONSTRO_BOLSA_MAX:
+            await self._erro_mestre(pid, "erro.bolsa_do_monstro_cheia"); return
+        destino.append(deepcopy(item))
+        del self.ground_items[ground_id]
+        self._debitar_acao_mestre(m, "livre", "item")
+        await self.gm_say(T("narracao.mestre_monstro_pega_item", monstro=nome_criatura(m), item=nome_item(item)))
+        await self.push_state()
+
     async def handle_mestre_equipar_item(self, pid, monster_id, item_id):
         """Manual: o Mestre veste um equipamento da bolsa do monstro. Ação livre, como no herói;
         o item do mesmo slot volta à bolsa e a ficha é recalculada (CA, ataque, dano, PV, movimento)."""
@@ -65609,6 +65648,8 @@ async def handler(ws):
                         pid, msg.get("monster_id"), msg.get("spell_id"), msg.get("target_id"),
                         msg.get("tx"), msg.get("ty"), msg.get("dir"))
 
+                elif t == "mestre_pegar_item":
+                    if room: await room.handle_mestre_pegar_item(pid, msg.get("monster_id"), msg.get("ground_id"))
                 elif t == "mestre_equipar_item":
                     if room: await room.handle_mestre_equipar_item(pid, msg.get("monster_id"), msg.get("item_id"))
                 elif t == "mestre_desequipar_item":
