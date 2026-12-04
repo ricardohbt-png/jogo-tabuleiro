@@ -2320,6 +2320,8 @@ window.LANG_ERROS = {
   "erro.bolsa_do_monstro_cheia": {"en": "The monster's bag is full.", "pt": "A bolsa do monstro está cheia."},
   "erro.heroi_sob_comando": {"en": "Your hero is under another's command this turn.", "pt": "Seu herói está sob comando de outro neste turno."},
   "erro.encerre_a_vez_do_monstro_antes": {"en": "End the monster's turn first.", "pt": "Encerre a vez do monstro antes."},
-  "erro.valor_invalido": {"en": "Invalid value.", "pt": "Valor inválido."}
+  "erro.valor_invalido": {"en": "Invalid value.", "pt": "Valor inválido."},
+  "erro.rolagem_so_mestre": {"en": "Only the Master can roll free dice.", "pt": "Só o Mestre pode rolar dados livres."},
+  "erro.rolagem_invalida": {"en": "Invalid roll. Use dice like 2d6+3 (d4, d6, d8, d10, d12, d20; up to 12 dice).", "pt": "Rolagem inválida. Use dados como 2d6+3 (d4, d6, d8, d10, d12, d20; até 12 dados)."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_ERROS);

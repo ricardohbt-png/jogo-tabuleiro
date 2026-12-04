@@ -12517,6 +12517,12 @@ window.LANG_INTERFACE = {
   "ui.mestre.cena.dar_bolsa": {"en": "Give (bag)", "pt": "Dar (bolsa)"},
   "ui.mestre.cena.dar_vestido": {"en": "Give (worn)", "pt": "Dar (vestido)"},
   "ui.mestre.cena.largar": {"en": "Drop on the ground (click on the map)", "pt": "Largar no chão (clicar no mapa)"},
-  "ui.mestre.cena.clique_mapa": {"en": "Click a tile on the map.", "pt": "Clique numa casa do mapa."}
+  "ui.mestre.cena.clique_mapa": {"en": "Click a tile on the map.", "pt": "Clique numa casa do mapa."},
+  "ui.mestre.rolagem.titulo": {"en":"🎲 Free roll","pt":"🎲 Rolagem livre"},
+  "ui.mestre.rolagem.expr": {"en":"Dice, e.g. 2d6+3","pt":"Dados, ex.: 2d6+3"},
+  "ui.mestre.rolagem.rotulo": {"en":"Label (optional)","pt":"Rótulo (opcional)"},
+  "ui.mestre.rolagem.secreta": {"en":"Secret (only you see it)","pt":"Secreta (só você vê)"},
+  "ui.mestre.rolagem.rolar": {"en":"Roll","pt":"Rolar"},
+  "ui.mestre.rolagem.so_voce": {"en":"only you","pt":"só você"}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);
