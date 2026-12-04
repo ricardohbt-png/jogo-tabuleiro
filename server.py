@@ -30892,6 +30892,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 and self._desfazer_diferencas(e["ficha"], m) <= self.DESFAZER_MON_CHAVES)
 
     async def handle_mestre_mover_monstro_para(self, pid, monster_id, tx, ty):
+        if not isinstance(monster_id, (str, int)) or isinstance(monster_id, bool):   # JSON qualquer: id inválido não vira chave
+            return
         m = self.monsters.get(monster_id)
         entrada = None
         if m and m.get("hp", 0) > 0 and self._manual_control_kind(pid, monster_id):
@@ -30907,6 +30909,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     pilha.pop()
 
     async def handle_mestre_desfazer_movimento(self, pid, monster_id):
+        if not isinstance(monster_id, (str, int)) or isinstance(monster_id, bool):
+            return
         m = self.monsters.get(monster_id)
         if not m or not self._manual_control_kind(pid, monster_id) or not self._pode_desfazer_monstro(m):
             await self.send_to(pid, {"type": "error", "msg": T("erro.nada_a_desfazer")})
