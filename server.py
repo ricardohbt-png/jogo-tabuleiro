@@ -56043,10 +56043,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             xp, ouro = self._inteiro(xp or 0), self._inteiro(ouro or 0)
         except (TypeError, ValueError):
             return await self._erro_mestre(pid, "erro.premio_invalido")
-        idef = self._resolve_reward_item(item_id) if item_id else None
+        idef = self._resolve_reward_item(item_id) if (item_id and isinstance(item_id, str)) else None
         if (not 0 <= xp <= self.PREMIO_MAX or not 0 <= ouro <= self.PREMIO_MAX
                 or (item_id and not idef) or not (xp or ouro or idef)):
             return await self._erro_mestre(pid, "erro.premio_invalido")
+        if alvo != "todos" and (not isinstance(alvo, (str, int)) or isinstance(alvo, bool)):
+            return await self._erro_mestre(pid, "erro.premio_sem_heroi")
         if alvo == "todos":
             herois = [p for p in self.players.values() if p.get("class_id") and p.get("alive")]
         else:
