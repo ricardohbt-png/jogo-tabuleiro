@@ -55970,6 +55970,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         só monstros que ainda não agiram nesta rodada (esconder vale para qualquer monstro)."""
         if pid != self.master_pid or self.phase != "playing" or acao not in ("adiar", "pular", "agrupar", "esconder"):
             return await self._erro_mestre(pid, "erro.fila_so_mestre")
+        if not isinstance(monster_id, (str, int)) or isinstance(monster_id, bool):
+            return await self._erro_mestre(pid, "erro.fila_ator_invalido")
         m = self.monsters.get(monster_id)
         if not m or not self._teste_combate_monstro_vivo(m):
             return await self._erro_mestre(pid, "erro.fila_ator_invalido")
