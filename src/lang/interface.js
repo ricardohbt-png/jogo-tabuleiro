@@ -12499,6 +12499,9 @@ window.LANG_INTERFACE = {
   "ui.mestre.status.bonus_pocao": {"en":"Potion attack bonus +{n}","pt":"Bônus de poção +{n} no ataque"},
   "ui.mestre.status.veneno": {"en":"Poison on {ataque} ({n} charges)","pt":"Veneno em {ataque} ({n} cargas)"},
   "ui.mestre.status.rodadas": {"en":"{n}r","pt":"{n}r"},
-  "ui.mestre.status.titulo": {"en":"Active effects","pt":"Efeitos ativos"}
+  "ui.mestre.status.titulo": {"en":"Active effects","pt":"Efeitos ativos"},
+  "ui.hud.banner_sob_comando": {"en": "🎭 UNDER COMMAND", "pt": "🎭 SOB COMANDO"},
+  "ui.hud.banner_sob_comando_mestre": {"en": "the Master plays this turn", "pt": "o Mestre joga este turno"},
+  "ui.hud.banner_sob_comando_ia": {"en": "the AI plays this turn", "pt": "a IA joga este turno"}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);
