@@ -12517,6 +12517,11 @@ window.LANG_INTERFACE = {
   "ui.mestre.cena.dar_bolsa": {"en": "Give (bag)", "pt": "Dar (bolsa)"},
   "ui.mestre.cena.dar_vestido": {"en": "Give (worn)", "pt": "Dar (vestido)"},
   "ui.mestre.cena.largar": {"en": "Drop on the ground (click on the map)", "pt": "Largar no chão (clicar no mapa)"},
-  "ui.mestre.cena.clique_mapa": {"en": "Click a tile on the map.", "pt": "Clique numa casa do mapa."}
+  "ui.mestre.cena.clique_mapa": {"en": "Click a tile on the map.", "pt": "Clique numa casa do mapa."},
+  "ui.mestre.filtro.buscar": {"en":"Search monster…","pt":"Buscar monstro…"},
+  "ui.mestre.filtro.todos_modos": {"en":"All modes","pt":"Todos os modos"},
+  "ui.mestre.filtro.acordados": {"en":"Awake only","pt":"Só acordados"},
+  "ui.mestre.filtro.selecionar": {"en":"Select shown","pt":"Selecionar os exibidos"},
+  "ui.mestre.filtro.nenhum": {"en":"No monster matches the filter.","pt":"Nenhum monstro combina com o filtro."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);
