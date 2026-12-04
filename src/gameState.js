@@ -2682,6 +2682,12 @@ const GS = (() => {
         _emit('resumoInimigo', null);
         break;
 
+      case 'premio_catalogo':
+        _emit('premioCatalogo', msg);
+      case 'rolagem_mestre':
+        _emit('rolagemMestre', msg);   // rolagem secreta: só o Mestre recebe o total
+        break;
+
       case 'saved':
         // O jogo salvo foi gravado (checkpoint na cidade ou 1ª foto da
         // masmorra); o renderer mostra o aviso discreto.
@@ -3332,6 +3338,25 @@ const GS = (() => {
     return (cat.itens || []).filter(i => (!tipo || i.t === tipo) && (!q || _semAcento(i.name).includes(q) || _semAcento(i.id).includes(q)));
   }
   function mestreCenaCriarMonstro(type, tx, ty) { send({ type: 'mestre_cena_criar_monstro', monster_type: type, tx, ty }); }
+  function mestrePremioCatalogo() { return send({ type: 'mestre_premio_catalogo' }); }
+  function mestrePremio(alvo, xp, ouro, itemId) { return send({ type: 'mestre_premio', alvo, xp: Number(xp) || 0, ouro: Number(ouro) || 0, item_id: itemId || null }); }
+  // Filtro puro do seletor de item do prêmio (sem acento, sem caixa).
+  function premioItens(itens, q) {
+    const n = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const f = n(q);
+    return (itens || []).filter(i => !f || n(i.name).includes(f));
+  }
+  function mestreRolar(expr, rotulo, secreto) { return send({ type: 'mestre_rolar', expr, rotulo, secreto: !!secreto }); }
+  // Filtro puro da lista de monstros do Mestre: texto (nome/tipo, sem acento), modo de controle e "só acordados".
+  function filtrarMonstros(monstros, f) {
+    const n = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const q = n(f && f.q).trim(), modo = (f && f.modo) || '', so = !!(f && f.acordados);
+    return (monstros || []).filter(m => {
+      if (so && !m.alertado) return false;
+      if (modo && (m.control_mode || 'auto') !== modo) return false;
+      return !q || n(m.name).includes(q) || n(m.type).includes(q);
+    });
+  }
   function mestreDesfazerMovimento(monsterId) { return send({ type: 'mestre_desfazer_movimento', monster_id: monsterId }); }
   // Fila de iniciativa conduzida pelo Mestre (acao: adiar | pular | agrupar | esconder).
   function mestreFila(acao, monsterId, ligado) { send({ type: 'mestre_fila', acao, monster_id: monsterId, ligado }); }
@@ -5516,6 +5541,11 @@ const GS = (() => {
     cenaMonstros,
     cenaItens,
     mestreCenaCriarMonstro,
+    mestrePremioCatalogo,
+    mestrePremio,
+    premioItens,
+    mestreRolar,
+    filtrarMonstros,
     mestreDesfazerMovimento,
     mestreFila,
     filaAgrupada,

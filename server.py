@@ -56123,6 +56123,111 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.gm_say(T("narracao.mestre_cria_monstro_na_cena", monstro=nome_criatura(m)))
         await self.push_state()
 
+    # ── Prêmio manual do Mestre (XP, ouro e item direto aos heróis) ────────────
+    PREMIO_MAX = 99999
+
+    async def handle_mestre_premio_catalogo(self, pid):
+        """Itens que o Mestre pode dar de prêmio (só id e nome), só para ele: não vai no game_state."""
+        if pid != self.master_pid:
+            return await self._erro_mestre(pid, "erro.premio_so_mestre")
+        cat = self._cena_catalogo()
+        await self.send_to(pid, {"type": "premio_catalogo", "itens": cat["itens"]})
+
+    async def handle_mestre_premio(self, pid, alvo, xp=0, ouro=0, item_id=None):
+        """`alvo` = id de um herói ou "todos" (heróis vivos). XP e ouro valem para CADA herói; o item
+        vai pela bolsa-primeiro de cada um e, se não couber, o Mestre é avisado."""
+        if pid != self.master_pid or self.phase != "playing":
+            return await self._erro_mestre(pid, "erro.premio_so_mestre")
+        try:
+            xp, ouro = self._inteiro(xp or 0), self._inteiro(ouro or 0)
+        except (TypeError, ValueError):
+            return await self._erro_mestre(pid, "erro.premio_invalido")
+        idef = self._resolve_reward_item(item_id) if (item_id and isinstance(item_id, str)) else None
+        if (not 0 <= xp <= self.PREMIO_MAX or not 0 <= ouro <= self.PREMIO_MAX
+                or (item_id and not idef) or not (xp or ouro or idef)):
+            return await self._erro_mestre(pid, "erro.premio_invalido")
+        if alvo != "todos" and (not isinstance(alvo, (str, int)) or isinstance(alvo, bool)):
+            return await self._erro_mestre(pid, "erro.premio_sem_heroi")
+        if alvo == "todos":
+            herois = [p for p in self.players.values() if p.get("class_id") and p.get("alive")]
+        else:
+            p = self.players.get(alvo)
+            herois = [p] if p and p.get("class_id") and p.get("alive") else []
+        if not herois:
+            return await self._erro_mestre(pid, "erro.premio_sem_heroi")
+        for p in herois:
+            if ouro:
+                await self._ganhar_ouro(p, ouro, T("narracao.premio_do_mestre_motivo"))
+                await self.gm_say(T("narracao.mestre_premia_ouro", heroi=p["name"], n=ouro))
+            if xp:
+                p["xp"] = p.get("xp", 0) + xp
+                await self.gm_say(T("narracao.mestre_premia_xp", heroi=p["name"], n=xp))
+                await self._check_level_up(p)
+            if idef:
+                destino = self._route_acquired_item(p, deepcopy(idef))
+                chave = "narracao.mestre_premia_item_cheio" if destino == "full" else "narracao.mestre_premia_item"
+                await self.gm_say(T(chave, heroi=p["name"], item=nome_item(idef)))
+        await self.push_state()
+    # ── Rolagem livre do Mestre ────────────────────────────────────────────────
+    ROLAGEM_LADOS = (4, 6, 8, 10, 12, 20)
+    ROLAGEM_MAX_DADOS = 12
+    _ROLAGEM_TERMO = re.compile(r"([+-]?)(\d*)d(\d+)|([+-]?)(\d+)")
+
+    def _rolagem_ler(self, expr):
+        """'2d6+3-1d4' -> lista de termos ({'sinal','n','lados'} ou {'sinal','const'}); None se inválida."""
+        s = str(expr or "").replace(" ", "").lower()
+        if not s or len(s) > 40:
+            return None
+        termos, pos, total_dados = [], 0, 0
+        while pos < len(s):
+            mt = self._ROLAGEM_TERMO.match(s, pos)
+            if not mt or mt.end() == pos:
+                return None
+            if mt.group(3) is not None:
+                n, lados = int(mt.group(2) or 1), int(mt.group(3))
+                if n < 1 or lados not in self.ROLAGEM_LADOS:
+                    return None
+                total_dados += n
+                termos.append({"sinal": -1 if mt.group(1) == "-" else 1, "n": n, "lados": lados})
+            else:
+                termos.append({"sinal": -1 if mt.group(4) == "-" else 1, "const": int(mt.group(5))})
+            pos = mt.end()
+        if not termos or total_dados > self.ROLAGEM_MAX_DADOS:
+            return None
+        return termos
+
+    async def handle_mestre_rolar(self, pid, expr, rotulo=None, secreto=False):
+        """O Mestre rola uma expressão livre (ex. 2d6+3) com os dados 3D: para todos, ou só para ele."""
+        if pid != self.master_pid or self.phase != "playing":
+            return await self._erro_mestre(pid, "erro.rolagem_so_mestre")
+        termos = self._rolagem_ler(expr)
+        if not termos or not any("lados" in t for t in termos):
+            return await self._erro_mestre(pid, "erro.rolagem_invalida")
+        rotulo = re.sub(r"\s+", " ", str(rotulo or "")).strip()[:40]
+        texto = str(expr).replace(" ", "").lower()
+        rotulo_dado = f"{texto} · {rotulo}" if rotulo else texto
+        total, dados = 0, []
+        for t in termos:
+            if "lados" in t:
+                for _ in range(t["n"]):
+                    v = random.randint(1, t["lados"])
+                    total += t["sinal"] * v
+                    dados.append((t["lados"], v))
+            else:
+                total += t["sinal"] * t["const"]
+        for i, (lados, v) in enumerate(dados):
+            msg = {"type": "dice_roll", "die": f"d{lados}", "value": v, "label": rotulo_dado}
+            if i == len(dados) - 1:
+                msg["total"] = total
+            if secreto:
+                await self.send_to(pid, msg)
+            else:
+                await self.broadcast(msg)
+        if secreto:
+            await self.send_to(pid, {"type": "rolagem_mestre", "expr": texto, "rotulo": rotulo, "total": total, "secreto": True})
+        else:
+            await self.gm_say(T("narracao.mestre_rola", expr=texto, rotulo=rotulo or "—", total=total))
+
     async def handle_mestre_cena_remover_monstro(self, pid, monster_id):
         if not self._cena_autorizada(pid):
             return
@@ -66058,6 +66163,12 @@ async def handler(ws):
                         pid, msg.get("monster_id"), msg.get("spell_id"), msg.get("target_id"),
                         msg.get("tx"), msg.get("ty"), msg.get("dir"))
 
+                elif t == "mestre_premio_catalogo":
+                    if room: await room.handle_mestre_premio_catalogo(pid)
+                elif t == "mestre_premio":
+                    if room: await room.handle_mestre_premio(pid, msg.get("alvo"), msg.get("xp"), msg.get("ouro"), msg.get("item_id"))
+                elif t == "mestre_rolar":
+                    if room: await room.handle_mestre_rolar(pid, msg.get("expr"), msg.get("rotulo"), bool(msg.get("secreto")))
                 elif t == "mestre_fila":
                     if room: await room.handle_mestre_fila(pid, msg.get("acao"), msg.get("monster_id"), msg.get("ligado"))
                 elif t == "mestre_cena_criar_monstro":
