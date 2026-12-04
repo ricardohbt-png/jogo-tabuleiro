@@ -1,5 +1,8 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Prévia de alcance dos ataques do monstro (2026-12-04)
+
+No menu ⚔️ Ações do Mestre, passar o mouse (ou o foco) num ATAQUE da criatura acende no mapa as casas que ele alcança, sem armar a mira. O cálculo saiu de `_iniciarMiraMestre` para `_alcanceMiraMestre(spec)` (pura sobre o estado: perímetro 2×2, fileira da frente, ataque traseiro, linha, ataque à distância), então a prévia e a mira usam a MESMA regra do clique e do servidor. A prévia reaproveita o marcador e o limpador da do herói (`_previaAlcanceAtiva`/`_previaAlcanceLimpar`) e some com uma mira armada (`_aimSessionState.current`). Habilidades e magias com área ficam sem prévia por ora. Teste: `node tools/test_mestre_previa_alcance_cliente.js`.
 ### Prêmio manual do Mestre (2026-12-04)
 
 Aba ⚠️ Mestre, seção 🎁: `mestre_premio {alvo, xp, ouro, item_id}` (`handle_mestre_premio`, só o Mestre, partida em andamento) dá XP, ouro e/ou um item a um herói vivo ou a `"todos"` (cada um recebe o valor CHEIO, não dividido). XP vai por `p["xp"]` + `_check_level_up`; ouro por `_ganhar_ouro` (Fortuna Roubada vale); item por `_resolve_reward_item` + `_route_acquired_item` (bolsa-primeiro) e, se não couber, o log avisa `mestre_premia_item_cheio`. Limites 0 a `PREMIO_MAX` (99999); pedido vazio, item inexistente ou alvo morto recusam. A lista de itens NÃO vai no `game_state` (revelaria o catálogo aos jogadores): o cliente a pede com `mestre_premio_catalogo` e recebe `premio_catalogo` só ele (`_cena_catalogo`). Filtro puro `GS.premioItens`. Testes: `python -X utf8 tools/test_mestre_premio.py` e `node tools/test_mestre_premio_cliente.js`.
