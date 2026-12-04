@@ -3319,6 +3319,14 @@ const GS = (() => {
     if (Array.isArray(dir)) msg.dir = dir;
     send(msg);
   }
+  function mestrePegarItem(monsterId, groundId) { send({ type: 'mestre_pegar_item', monster_id: monsterId, ground_id: groundId }); }
+  // Item (não ouro) numa casa adjacente à pegada do monstro; null se não há ou está longe. Espelha handle_mestre_pegar_item.
+  function itemDoChaoAoAlcanceDoMonstro(state, m, tx, ty) {
+    if (!state || !m || !m.pos) return null;
+    const gi = (state.ground_items || []).find(g => g.pos && g.pos[0] === tx && g.pos[1] === ty && g.item && g.kind !== 'gold');
+    if (!gi) return null;
+    return monsterTiles(m).some(([x, y]) => Math.max(Math.abs(x - tx), Math.abs(y - ty)) <= 1) ? gi : null;
+  }
   function mestreEquiparItem(monsterId, itemId) { send({ type: 'mestre_equipar_item', monster_id: monsterId, item_id: itemId }); }
   function mestreDesequiparItem(monsterId, itemId) { send({ type: 'mestre_desequipar_item', monster_id: monsterId, item_id: itemId }); }
   function mestreUsarItem(monsterId, itemId, targetId, tx, ty, attackIndex) { send({ type: 'mestre_usar_item', monster_id: monsterId, item_id: itemId, target_id: targetId, tx, ty, attack_index: attackIndex }); }
@@ -5443,6 +5451,8 @@ const GS = (() => {
     mestreUsarMagia,
     mestreUsarItem,
     mestreEquiparItem,
+    mestrePegarItem,
+    itemDoChaoAoAlcanceDoMonstro,
     statusTemporariosMonstro,
     mestreDesequiparItem,
     mestreAtacarMonstro,
