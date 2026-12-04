@@ -16,6 +16,10 @@ O mestre joga os monstros com as mesmas regras e mecânicas que o jogador usa no
 ## Abordagem escolhida (A)
 Reaproveitar o motor de equipamento do herói (`_apply_gear_effect`, `_route_acquired_item`, `_executar_equip_from_bag`) para o monstro, em vez de criar um motor paralelo. Prova por testes de equivalência herói × monstro. Rejeitada: motor próprio do monstro (duplica regras e diverge).
 
+## Decisão após recon da fatia 2 (A')
+
+O motor do herói aplica um item por vez em campos de herói; o monstro monta tudo uma vez no nascimento (`_aplicar_equipamentos_monstro`) e a lista de ataques vem da arma. Em vez de adaptar o motor do herói, o monstro ganha `_recalcular_equipamento_monstro(m)`: calcula o total que o equipamento atual concede e aplica só a DIFERENÇA para o total já aplicado (`m["_equip_aplicado"]`), então bônus de poção, corrosão e outros ajustes continuam intactos. Slots seguem `_slot_category_for_item`.
+
 ## Fatias (ordem)
 1. **Itens do mestre = jogador.** O envenenar usa o painel "Envenenar" e o clique direito. Poções e itens seguem as regras do herói (ação bônus, efeito reversível, duração).
 2. **Inventário completo do monstro.** Equipar/desequipar/arrastar, status temporários (poções, venenos nas armas, maldições, recargas) na ficha e na barra; cada troca recalcula a ficha.
