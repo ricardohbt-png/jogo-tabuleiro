@@ -3333,6 +3333,21 @@ const GS = (() => {
   }
   function mestreCenaCriarMonstro(type, tx, ty) { send({ type: 'mestre_cena_criar_monstro', monster_type: type, tx, ty }); }
   function mestreDesfazerMovimento(monsterId) { return send({ type: 'mestre_desfazer_movimento', monster_id: monsterId }); }
+  // Fila de iniciativa conduzida pelo Mestre (acao: adiar | pular | agrupar | esconder).
+  function mestreFila(acao, monsterId, ligado) { send({ type: 'mestre_fila', acao, monster_id: monsterId, ligado }); }
+  // Monstros do mesmo tipo em sequência na coluna: devolve, para cada entrada, o tamanho do grupo na
+  // primeira do trecho (>= 2) e 0 nas demais. Entradas: [{monster:boolean, tipo:string}].
+  function filaAgrupada(entradas) {
+    const out = entradas.map(() => 0);
+    let i = 0;
+    while (i < entradas.length) {
+      let j = i + 1;
+      if (entradas[i].monster) while (j < entradas.length && entradas[j].monster && entradas[j].tipo === entradas[i].tipo) j++;
+      if (j - i >= 2) out[i] = j - i;
+      i = j;
+    }
+    return out;
+  }
   function mestreCenaRemoverMonstro(id) { send({ type: 'mestre_cena_remover_monstro', monster_id: id }); }
   function mestreCenaMoverMonstro(id, tx, ty) { send({ type: 'mestre_cena_mover_monstro', monster_id: id, tx, ty }); }
   function mestreCenaSetPv(id, hp) { send({ type: 'mestre_cena_set_pv', monster_id: id, hp }); }
@@ -5502,6 +5517,8 @@ const GS = (() => {
     cenaItens,
     mestreCenaCriarMonstro,
     mestreDesfazerMovimento,
+    mestreFila,
+    filaAgrupada,
     mestreCenaRemoverMonstro,
     mestreCenaMoverMonstro,
     mestreCenaSetPv,
