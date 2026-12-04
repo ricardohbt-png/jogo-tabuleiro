@@ -3345,6 +3345,7 @@ const GS = (() => {
     const n = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     const f = n(q);
     return (itens || []).filter(i => !f || n(i.name).includes(f));
+  }
   function mestreRolar(expr, rotulo, secreto) { return send({ type: 'mestre_rolar', expr, rotulo, secreto: !!secreto }); }
   // Filtro puro da lista de monstros do Mestre: texto (nome/tipo, sem acento), modo de controle e "só acordados".
   function filtrarMonstros(monstros, f) {

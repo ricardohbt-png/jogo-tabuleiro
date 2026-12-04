@@ -27290,7 +27290,6 @@ function _mpSecaoPremio(state){
 function _mpAbaMestre(state){
   const reserva = state.master_reserve || [];
   const falas = state.falas || [];
-  let h = _mpSecaoPremio(state);
   const ro = window._rolagem;
   let h = `<div class="mp-sec">${t('ui.mestre.rolagem.titulo')}</div>
     <input data-rolagem="expr" placeholder="${_esc(t('ui.mestre.rolagem.expr'))}" value="${_esc(ro.expr)}" maxlength="40" style="width:100%">
@@ -27298,6 +27297,7 @@ function _mpAbaMestre(state){
     <label style="font-size:.65rem"><input type="checkbox" data-rolagem="secreto"${ro.secreto ? ' checked' : ''}> ${t('ui.mestre.rolagem.secreta')}</label>
     <div>${['1d20', '1d20+5', '2d6', '1d8+3', '3d6'].map(x => `<button class="mp-linha hab" data-rolagem-atalho="${x}" style="display:inline-block;width:auto;padding:2px 6px">${x}</button>`).join('')}</div>
     <button class="mp-linha atk" data-rolagem-ato="rolar">${t('ui.mestre.rolagem.rolar')}</button>`;
+  h += _mpSecaoPremio(state);
   if(reserva.length){
     h += `<div class="mp-sec">${t('ui.mestre.reforcos')}</div>` + reserva.map(r =>
       `<button class="mestre-reforco-btn mp-linha ${window._modoImplantarReforco === r.type ? 'atk armado' : 'atk'}" data-rtype="${_esc(r.type)}">
@@ -61307,6 +61307,7 @@ let _avisoSalvoEm = -Infinity;
 GS.on('premioCatalogo', (msg) => {
   window._premioCat = msg.itens || [];
   if(GS.gameState && window._masterTab === 'mestre') renderMasterPanel(GS.gameState);
+});
 GS.on('rolagemMestre', (msg) => {
   toast(`🎲 ${msg.expr}${msg.rotulo ? ` (${msg.rotulo})` : ''}: ${msg.total} · ${t('ui.mestre.rolagem.so_voce')}`, 'var(--gold)');
 });
