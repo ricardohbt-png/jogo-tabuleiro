@@ -60709,6 +60709,9 @@ function handleTileClick(tx, ty, opts){
           toast(t('ui.hud.alvo_fora_do_alcance_deste_golpe'), 'var(--orange)'); return;
         }
       }
+      // Item no chão ao alcance do monstro da janela: o clique manda pegar (ação livre).
+      const itemChao = monM ? GS.itemDoChaoAoAlcanceDoMonstro(st, monM, tx, ty) : null;
+      if(itemChao && !commandControl){ GS.mestrePegarItem(mm.mid, itemChao.id); return; }
       if((st.master_manual_reach||[]).some(([x,y])=>x===tx&&y===ty)){
         // Assim como para os heróis, o primeiro clique apenas arma a rota e o
         // segundo confirma. O servidor continua recalculando/validando o

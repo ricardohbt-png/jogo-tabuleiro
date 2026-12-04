@@ -2315,6 +2315,8 @@ window.LANG_ERROS = {
   "erro.nao_pode_esperar": {"en": "You can only wait at the start of your turn, once per round, and only if someone still acts after you.", "pt": "Você só pode esperar no começo da sua vez, uma vez por rodada, e só se alguém ainda agir depois de você."},
   "erro.ia_so_antes_de_agir": {"en": "The AI can only play the turn before you act.", "pt": "A IA só pode jogar o turno antes de você agir."},
   "erro.item_nao_e_equipamento": {"en": "This item is not equipment.", "pt": "Este item não é um equipamento."},
-  "erro.arma_de_duas_maos_ocupa_a_mao_do_escudo": {"en": "A two-handed weapon and a shield cannot be used together.", "pt": "Arma de duas mãos e escudo não podem ser usados juntos."}
+  "erro.arma_de_duas_maos_ocupa_a_mao_do_escudo": {"en": "A two-handed weapon and a shield cannot be used together.", "pt": "Arma de duas mãos e escudo não podem ser usados juntos."},
+  "erro.item_nao_carregavel_por_monstro": {"en": "A monster cannot carry this.", "pt": "O monstro não pode carregar isto."},
+  "erro.bolsa_do_monstro_cheia": {"en": "The monster's bag is full.", "pt": "A bolsa do monstro está cheia."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_ERROS);
