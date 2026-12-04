@@ -12523,6 +12523,8 @@ window.LANG_INTERFACE = {
   "ui.mestre.filtro.acordados": {"en":"Awake only","pt":"Só acordados"},
   "ui.mestre.filtro.selecionar": {"en":"Select shown","pt":"Selecionar os exibidos"},
   "ui.mestre.filtro.nenhum": {"en":"No monster matches the filter.","pt":"Nenhum monstro combina com o filtro."},
+  "ui.mestre.barra.desfazer": {"en":"Undo","pt":"Desfazer"},
+  "ui.mestre.barra.desfazer_dica": {"en":"Undo the monster's move (Ctrl+Z)","pt":"Desfazer o movimento do monstro (Ctrl+Z)"},
   "ui.mestre.fila.adiar": {"en":"Hold to the end of the round","pt":"Deixar para o fim da rodada"},
   "ui.mestre.fila.pular": {"en":"Skip this round","pt":"Pular esta rodada"},
   "ui.mestre.fila.agrupar": {"en":"Group the same kind to act together","pt":"Agrupar os do mesmo tipo em sequência"},
