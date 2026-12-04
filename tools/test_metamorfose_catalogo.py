@@ -47,10 +47,14 @@ async def main():
     print("\n[1] game_state sem o catálogo")
     d = r._game_state_payload()
     check("chave metamorfose_catalog ausente", "metamorfose_catalog" not in d)
-    tam = len(json.dumps(d, default=lambda o: S._t_render(o, "pt")))
-    cat = len(json.dumps(r._metamorfose_catalog()))
-    check(f"game_state ({tam // 1024} KB) menor que o catálogo sozinho ({cat // 1024} KB)",
-          tam < cat, f"{tam} >= {cat}")
+    # Comparar o TAMANHO do estado com o do catálogo era instável: o estado depende da masmorra
+    # sorteada (88 a 112 KB) e o limite era 106 KB. O que importa é o catálogo não estar lá dentro.
+    estado = json.dumps(d, default=lambda o: S._t_render(o, "pt"))
+    formas = r._metamorfose_catalog()
+    formas = formas.get("formas", formas) if isinstance(formas, dict) else formas
+    check("nenhuma forma do catálogo vai dentro do game_state",
+          bool(formas) and not any(json.dumps(f) in estado for f in formas),
+          "o catálogo voltou para o game_state")
 
     print("\n[2] Pedido responde só a quem pediu")
     enviados.clear()
