@@ -3584,6 +3584,15 @@ const GS = (() => {
   const _EFEITOS_ITEM_MONSTRO = new Set(['heal', 'regeneration', 'atk_bonus', 'antidote', 'coat_poison',
     'veil_shadow', 'invisibility', 'darkness_mantle', 'arcane_barrier_potion', 'elemental_resistance_potion',
     'throwable', 'scroll']);
+  // Cartões do painel "Envenenar" do monstro: um por ataque com dado; quem já tem veneno fica bloqueado.
+  function venenoAlvosMonstro(m) {
+    return ((m && m.attacks) || []).map((a, attackIndex) => ({ a, attackIndex }))
+      .filter(({ a }) => a && (a.damage || a.damage_dice))
+      .map(({ a, attackIndex }) => {
+        const cargas = Array.isArray(a.poison_slots) ? a.poison_slots.length : 0;
+        return { attackIndex, nome: a.name || '', cargas, bloqueado: cargas > 0, motivo: cargas > 0 ? 'ui.mestre.veneno_ativo' : null };
+      });
+  }
   function efeitoItemMonstroUsavel(effect) { return _EFEITOS_ITEM_MONSTRO.has(effect); }
 
   // Monstro que a barra do Mestre mostra: o da janela Manual do Mestre (master_manual). Comando e
@@ -5440,6 +5449,7 @@ const GS = (() => {
     masterPodeAtacar,
     acoesDoMonstro,
     efeitoItemMonstroUsavel,
+    venenoAlvosMonstro,
     opcoesAlturaMonstro,
     espacosMagiaMonstro,
     inventarioMonstro,

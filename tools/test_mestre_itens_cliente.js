@@ -26,5 +26,16 @@ const m = { id: 'm1', hp: 5, equipment_consumables: [
 const a = GS.acoesDoMonstro(m, { mid: 'm1', acao: false, bonus: false }, { round: 1 }, {});
 check('invisibilidade em itens', a.itens.some(e => e.id === 'pocao_invisibilidade' && e.pode));
 check('voo em indisponíveis', a.indisponiveis.some(e => e.id === 'pocao_voo'));
+console.log('[3] venenoAlvosMonstro: um cartão por ataque com dado');
+const mv = { attacks: [
+  { name: 'Espada', damage: '1d8' },
+  { name: 'Adaga', damage_dice: '1d4', poison_slots: [{ id: 'x', cargas: 3 }] },
+  { name: 'Rugido' }] };
+const alvos = GS.venenoAlvosMonstro(mv);
+check('2 cartões (Rugido sem dado fica fora)', alvos.length === 2);
+check('Espada livre', alvos[0].attackIndex === 0 && !alvos[0].bloqueado);
+check('Adaga bloqueada com motivo', alvos[1].attackIndex === 1 && alvos[1].bloqueado && !!alvos[1].motivo);
+check('sem ataque elegível = lista vazia', GS.venenoAlvosMonstro({ attacks: [{ name: 'R' }] }).length === 0);
+check('monstro sem attacks não quebra', GS.venenoAlvosMonstro({}).length === 0);
 console.log(`\n${PASS} passaram, ${FAIL} falharam`);
 process.exit(FAIL ? 1 : 0);

@@ -28276,25 +28276,31 @@ function abrirMenuMagiasMonstro(m){
 }
 
 window.fecharFichaMonstro=fecharFichaMonstro;
+// Painel "Envenenar" do monstro: mesmo visual do painel do jogador; um clique no cartão aplica.
+function _abrirPainelEnvenenarMonstro(m, it, alvos){
+  document.getElementById('painel-veneno-ataque-mestre')?.remove();
+  const painel=document.createElement('div');painel.id='painel-veneno-ataque-mestre';
+  painel.style.cssText="position:fixed;bottom:150px;left:50%;transform:translateX(-50%);background:rgba(10,8,5,.97);border:1px solid #9900cc;width:min(380px,92vw);max-height:70vh;overflow:auto;z-index:12000;padding:14px;font-family:'Cinzel',serif;";
+  painel.innerHTML=`<div style="color:#cc44ff;text-align:center;font-family:'Cinzel Decorative',serif;font-size:13px">${t('ui.mestre.escolha_ataque_envenenar')}</div><div style="color:#8a7a5a;font-size:9px;text-align:center;margin:3px 0 8px">${_esc(it.name||it.id)} · ${t('ui.mestre.custo.bonus')}</div><div data-lista></div><button type="button" data-fechar style="width:100%;margin-top:8px;padding:7px;background:transparent;border:1px solid #4a4a4a;color:#8a7a5a;font-family:inherit;font-size:10px;cursor:pointer">${t('ui.geral.cancelar_caixa')}</button>`;
+  const lista=painel.querySelector('[data-lista]');
+  alvos.forEach(a=>{
+    const b=document.createElement('button');b.type='button';b.disabled=a.bloqueado;
+    b.style.cssText=`display:block;width:100%;text-align:left;margin:5px 0;padding:8px 10px;background:${a.bloqueado?'#100d09':'#17120d'};color:${a.bloqueado?'#6c6252':'#e6dcc6'};border:1px solid ${a.bloqueado?'#3a3226':'#66502c'};cursor:${a.bloqueado?'not-allowed':'pointer'};font-family:inherit;font-size:11px;line-height:1.35`;
+    b.innerHTML=`<b>⚔️ ${_esc(a.nome||t('ui.mestre.golpe'))}</b><div style="font-size:10px;color:${a.bloqueado?'#b8704a':'#9fc48a'}">${t('ui.ladino.cargas_veneno',{n:a.cargas})}${a.motivo?' · '+t(a.motivo):''}</div>`;
+    if(!a.bloqueado)b.onclick=()=>{GS.mestreUsarItem(m.id,it.id,null,null,null,a.attackIndex);painel.remove();};
+    lista.appendChild(b);
+  });
+  painel.querySelector('[data-fechar]').onclick=()=>painel.remove();
+  document.body.appendChild(painel);
+}
 function _mestreUsarItemFicha(m, iid){
   const st = GS.gameState; if(!st) return;
   const it = (m.equipment_consumables||[]).find(i=>i.id===iid);
   if(!it) return;
   if(it.effect==='coat_poison'){
-    const attacks=(m.attacks||[]).map((a,index)=>({a,index}))
-      .filter(({a})=>(a.damage||a.damage_dice));
-    if(!attacks.some(({a})=>!(Array.isArray(a.poison_slots)&&a.poison_slots.length))){toast(t('ui.mestre.sem_ataque_elegivel_veneno'),'var(--orange)');return;}
-    document.getElementById('painel-veneno-ataque-mestre')?.remove();
-    const panel=document.createElement('div');panel.id='painel-veneno-ataque-mestre';
-    panel.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72);z-index:12000';
-    panel.innerHTML=`<section style="background:#17120d;border:1px solid #9a6a2a;padding:18px;width:min(360px,92vw);font-family:Cinzel,serif"><b style="display:block;text-align:center;margin-bottom:10px">${t('ui.mestre.escolha_ataque_envenenar')}</b><select style="width:100%;padding:8px;background:#0d0b08;color:#eee;border:1px solid #66502c">${attacks.map(({a,index})=>{const n=Array.isArray(a.poison_slots)?a.poison_slots.length:0;return `<option value="${index}" ${n?'disabled':''}>${_esc(a.name||t('ui.mestre.golpe'))} — ${t('ui.ladino.cargas_veneno',{n})}${n?' · '+t('ui.mestre.veneno_ativo'):''}</option>`;}).join('')}</select><button data-confirm style="width:100%;margin-top:10px;padding:8px">${t('ui.mestre.aplicar_veneno_ataque')}</button><button data-cancel style="width:100%;margin-top:6px;padding:8px">${t('ui.geral.cancelar_caixa')}</button></section>`;
-    panel.querySelector('[data-confirm]').onclick=()=>{
-      const index=Number(panel.querySelector('select')?.value);
-      GS.mestreUsarItem(m.id,iid,null,null,null,index);panel.remove();
-    };
-    panel.querySelector('[data-cancel]').onclick=()=>panel.remove();
-    panel.addEventListener('click',e=>{if(e.target===panel)panel.remove();});
-    document.body.appendChild(panel);return;
+    const alvos=GS.venenoAlvosMonstro(m);
+    if(!alvos.some(a=>!a.bloqueado)){toast(t('ui.mestre.sem_ataque_elegivel_veneno'),'var(--orange)');return;}
+    _abrirPainelEnvenenarMonstro(m,it,alvos);return;
   }
   // Arremessável / pergaminho de alvo: mira um herói.
   if(it.effect === 'throwable' || it.effect === 'scroll'){
