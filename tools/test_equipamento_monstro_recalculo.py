@@ -135,6 +135,20 @@ class RecalculoTests(unittest.TestCase):
         self.assertGreaterEqual(m["hp"], 1)
 
 
+class MonstroSemBaseTests(unittest.TestCase):
+    def test_monstro_sem_base_de_equipamento_volta_ao_ataque_original(self):
+        d0 = deepcopy(next(d for d in S.MONSTER_DEFS if d["type"] == "tiranossauro_rex"))
+        m = S.make_monster(d0, {"id": 1, "cx": 5, "cy": 5})
+        m.pop("equipment_base_attacks", None); m.pop("_equip_aplicado", None)
+        original = deepcopy(m["attacks"])
+        m["equipment_items"] = [item("sword")]
+        S._recalcular_equipamento_monstro(m)
+        self.assertEqual(m["attacks"][0]["equipment_weapon_id"], "sword")
+        m["equipment_items"] = []
+        S._recalcular_equipamento_monstro(m)
+        self.assertEqual(m["attacks"], original)
+
+
 if __name__ == "__main__":
     if "--gerar" in sys.argv:
         json.dump({t: digest(t) for t in tipos()}, open(GOLDEN, "w", encoding="utf-8"), indent=1)

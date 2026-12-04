@@ -26247,6 +26247,7 @@ function renderMasterPanel(state){
   const nMon = (state.monsters || []).length;
   const corpo = aba === 'ativo'    ? _mpAbaAtivo(state)
               : aba === 'monstros' ? _mpAbaMonstros(state)
+              : (aba === 'cena' && state.test_mode) ? _mpAbaCena(state)
               :                      _mpAbaMestre(state);
 
   const abas = commandControl
@@ -26255,6 +26256,7 @@ function renderMasterPanel(state){
        <button class="mp-aba${aba==='ativo'?' on':''}"    data-aba="ativo" data-i18n="ui.mestre.ativo">🎯 Ativo</button>
        <button class="mp-aba${aba==='monstros'?' on':''}" data-aba="monstros">${t('ui.mestre.aba_monstros')} <span style="opacity:.6">${nMon}</span></button>
        <button class="mp-aba${aba==='mestre'?' on':''}"   data-aba="mestre" data-i18n="ui.mestre.mestre">⚠️ Mestre</button>
+       ${state.test_mode ? `<button class="mp-aba${aba==='cena'?' on':''}" data-aba="cena">${t('ui.mestre.cena.aba')}</button>` : ''}
      </div>`;
   host.innerHTML =
     abas +
@@ -26278,6 +26280,7 @@ function renderMasterPanel(state){
   }
   if(aba === 'monstros') _mpWireMonstros(host, state);
   if(aba === 'mestre')   _mpWireMestre(host, state);
+  if(aba === 'cena' && state.test_mode) _mpWireCena(host, state);
   host.querySelectorAll('[data-master-history]').forEach(b => {
     b.onclick = () => _focarHistoricoAcao(b.dataset.masterHistory);
   });
@@ -27141,6 +27144,69 @@ document.addEventListener('keydown', e => {
   const o = document.getElementById('bot-relatorio');
   if(o){ o.remove(); e.preventDefault(); e.stopPropagation(); }
 }, true);
+
+// ── Aba 🎬 Cena (só na mesa do editor): criar/remover/mover monstro, PV e itens ──
+window._cena = window._cena || { mq: '', monster_type: null, iq: '', itipo: 'e', item_id: null };
+function _mpAbaCena(state){
+  const c = window._cena, alvo = _mpMonstroAtivo(state);
+  const monstros = GS.cenaMonstros(state, c.mq).slice(0, 60);
+  const itens = GS.cenaItens(state, c.iq, c.itipo).slice(0, 80);
+  const op = (v, nome, sel) => `<option value="${_esc(v)}"${sel ? ' selected' : ''}>${_esc(nome)}</option>`;
+  const armado = window._modoCena ? `<div style="font-size:.6rem;color:var(--gold)">${t('ui.mestre.cena.clique_mapa')}</div>` : '';
+  return `<div class="mp-sec">${t('ui.mestre.cena.monstro')}</div>
+    <input class="cena-q" data-cena="mq" placeholder="${_esc(t('ui.mestre.cena.buscar'))}" value="${_esc(c.mq)}" style="width:100%">
+    <select class="cena-lista" data-cena="monster_type" size="5" style="width:100%">${monstros.map(m => op(m.type, `${m.emoji || ''} ${m.name}`, m.type === c.monster_type)).join('')}</select>
+    <button class="mp-linha atk" data-cena-ato="criar"${c.monster_type ? '' : ' disabled'}>${t('ui.mestre.cena.criar')}</button>
+    <div class="mp-sec">${t('ui.mestre.cena.selecionado')}: ${alvo ? _esc(alvo.name || alvo.type) : '—'}</div>
+    ${alvo ? `<div><input type="number" data-cena="pv" min="1" max="${alvo.max_hp}" value="${alvo.hp}" style="width:70px"> / ${alvo.max_hp}
+      <button class="mp-linha atk" data-cena-ato="pv">${t('ui.mestre.cena.aplicar_pv')}</button>
+      <button class="mp-linha atk" data-cena-ato="mover">${t('ui.mestre.cena.teleportar')}</button>
+      <button class="mp-linha atk" data-cena-ato="remover">${t('ui.mestre.cena.remover')}</button></div>` : ''}
+    <div class="mp-sec">${t('ui.mestre.cena.item')}</div>
+    <select data-cena="itipo">${op('e', t('ui.mestre.cena.equipamento'), c.itipo === 'e')}${op('c', t('ui.mestre.cena.consumivel'), c.itipo === 'c')}</select>
+    <input class="cena-q" data-cena="iq" placeholder="${_esc(t('ui.mestre.cena.buscar'))}" value="${_esc(c.iq)}" style="width:100%">
+    <select class="cena-lista" data-cena="item_id" size="6" style="width:100%">${itens.map(i => op(i.id, i.name, i.id === c.item_id)).join('')}</select>
+    ${alvo ? `<button class="mp-linha atk" data-cena-ato="dar_bolsa"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.dar_bolsa')}</button>
+      ${c.itipo === 'e' ? `<button class="mp-linha atk" data-cena-ato="dar_vestido"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.dar_vestido')}</button>` : ''}` : ''}
+    <button class="mp-linha atk" data-cena-ato="largar"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.largar')}</button>
+    ${armado}`;
+}
+function _mpWireCena(host, state){
+  const c = window._cena, alvo = _mpMonstroAtivo(state);
+  host.querySelectorAll('[data-cena]').forEach(el => {
+    const k = el.dataset.cena;
+    if(k === 'pv') return;
+    const busca = (k === 'mq' || k === 'iq');
+    el.addEventListener(busca ? 'input' : 'change', () => {
+      c[k] = el.value;
+      if(k === 'itipo') c.item_id = null;
+      renderMasterPanel(GS.gameState);
+      if(busca){   // o painel é redesenhado: devolve o foco e o cursor ao campo de busca
+        const novo = document.querySelector(`[data-cena="${k}"]`);
+        if(novo){ novo.focus(); const n = novo.value.length; novo.setSelectionRange(n, n); }
+      }
+    });
+  });
+  host.querySelectorAll('[data-cena-ato]').forEach(b => b.onclick = () => {
+    const ato = b.dataset.cenaAto;
+    if(ato === 'criar') window._modoCena = { tipo: 'criar', monster_type: c.monster_type };
+    else if(ato === 'largar') window._modoCena = { tipo: 'largar', item_id: c.item_id };
+    else if(ato === 'mover' && alvo) window._modoCena = { tipo: 'mover', monster_id: alvo.id };
+    else if(ato === 'remover' && alvo) GS.mestreCenaRemoverMonstro(alvo.id);
+    else if(ato === 'pv' && alvo) GS.mestreCenaSetPv(alvo.id, Number(host.querySelector('[data-cena="pv"]')?.value));
+    else if(ato === 'dar_bolsa' && alvo) GS.mestreCenaDarItem(alvo.id, c.item_id, 'bolsa');
+    else if(ato === 'dar_vestido' && alvo) GS.mestreCenaDarItem(alvo.id, c.item_id, 'vestido');
+    renderMasterPanel(GS.gameState);
+  });
+}
+function _clickTileCena(tx, ty){
+  const m = window._modoCena; window._modoCena = null;
+  if(!m) return;
+  if(m.tipo === 'criar') GS.mestreCenaCriarMonstro(m.monster_type, tx, ty);
+  else if(m.tipo === 'largar') GS.mestreCenaLargarItem(m.item_id, tx, ty);
+  else if(m.tipo === 'mover') GS.mestreCenaMoverMonstro(m.monster_id, tx, ty);
+  renderMasterPanel(GS.gameState);
+}
 
 function _mpAbaMestre(state){
   const reserva = state.master_reserve || [];
@@ -60687,6 +60753,7 @@ function handleTileClick(tx, ty, opts){
       window._modoAdicionarHeroiTeste = null;
       return;
     }
+    if(!commandControl && window._modoCena){ _clickTileCena(tx, ty); return; }
     if(!commandControl && window._modoImplantarReforco){
       GS.mestreImplantarReforco(window._modoImplantarReforco, tx, ty);
       window._modoImplantarReforco = null;

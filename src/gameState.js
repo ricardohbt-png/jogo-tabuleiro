@@ -3319,6 +3319,24 @@ const GS = (() => {
     if (Array.isArray(dir)) msg.dir = dir;
     send(msg);
   }
+  // ── Montar cena na mesa (test_mode): catálogo e filtros puros, senders ─────
+  function _semAcento(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function cenaMonstros(state, filtro) {
+    const cat = state && state.cena_catalogo; if (!cat) return [];
+    const q = _semAcento(filtro);
+    return (cat.monstros || []).filter(m => !q || _semAcento(m.name).includes(q) || _semAcento(m.type).includes(q));
+  }
+  function cenaItens(state, filtro, tipo) {
+    const cat = state && state.cena_catalogo; if (!cat) return [];
+    const q = _semAcento(filtro);
+    return (cat.itens || []).filter(i => (!tipo || i.t === tipo) && (!q || _semAcento(i.name).includes(q) || _semAcento(i.id).includes(q)));
+  }
+  function mestreCenaCriarMonstro(type, tx, ty) { send({ type: 'mestre_cena_criar_monstro', monster_type: type, tx, ty }); }
+  function mestreCenaRemoverMonstro(id) { send({ type: 'mestre_cena_remover_monstro', monster_id: id }); }
+  function mestreCenaMoverMonstro(id, tx, ty) { send({ type: 'mestre_cena_mover_monstro', monster_id: id, tx, ty }); }
+  function mestreCenaSetPv(id, hp) { send({ type: 'mestre_cena_set_pv', monster_id: id, hp }); }
+  function mestreCenaDarItem(id, itemId, onde) { send({ type: 'mestre_cena_dar_item', monster_id: id, item_id: itemId, onde }); }
+  function mestreCenaLargarItem(itemId, tx, ty) { send({ type: 'mestre_cena_largar_item', item_id: itemId, tx, ty }); }
   function mestrePegarItem(monsterId, groundId) { send({ type: 'mestre_pegar_item', monster_id: monsterId, ground_id: groundId }); }
   // Item (não ouro) numa casa adjacente à pegada do monstro; null se não há ou está longe. Espelha handle_mestre_pegar_item.
   function itemDoChaoAoAlcanceDoMonstro(state, m, tx, ty) {
@@ -5479,6 +5497,14 @@ const GS = (() => {
     heroiSobMeuControle,
     heroiSobComando,
     mestrePegarItem,
+    cenaMonstros,
+    cenaItens,
+    mestreCenaCriarMonstro,
+    mestreCenaRemoverMonstro,
+    mestreCenaMoverMonstro,
+    mestreCenaSetPv,
+    mestreCenaDarItem,
+    mestreCenaLargarItem,
     itemDoChaoAoAlcanceDoMonstro,
     statusTemporariosMonstro,
     mestreDesequiparItem,

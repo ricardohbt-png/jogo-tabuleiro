@@ -14363,6 +14363,8 @@ def _recalcular_equipamento_monstro(m):
     """Reaplica o equipamento ATUAL (`equipment_items`) à ficha: soma só a diferença para o que
     já foi aplicado (`_equip_aplicado`), então bônus de poção, corrosão e outros ajustes ficam."""
     items = m.get("equipment_items") or []
+    # Monstro sem equipamento de nascimento ainda não guardou o ataque natural: guarda antes de trocá-lo.
+    m.setdefault("equipment_base_attacks", deepcopy(m.get("attacks") or []))
     chaves = ("ac", "atk", "dmg", "vision", "hp", "move", "spell_dc", "spell_area")
     novo = _contribuicao_equipamento_monstro(m, items)
     velho = m.get("_equip_aplicado") or {k: 0 for k in chaves}
@@ -55960,6 +55962,155 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _duas_maos(self, item):
         return bool(item.get("two_handed") or item.get("duas_maos"))
 
+    def _cena_catalogo(self):
+        """Monstros e itens que a mesa pode criar/dar (só id e nome; enviado uma vez por conexão)."""
+        if not hasattr(GameRoom, "_cena_cache"):
+            itens = []
+            for k, v in _DUNGEON_ITEM_CATALOG.items():
+                t = "e" if self._slot_de_equipamento_monstro(v) else ("c" if v.get("item_slot") == "bag" else None)
+                if t:
+                    itens.append({"id": k, "name": v.get("name", k), "t": t})
+            GameRoom._cena_cache = {
+                "monstros": [{"type": d["type"], "name": d.get("name", d["type"]), "emoji": d.get("emoji", "👾")}
+                             for d in MONSTER_DEFS],
+                "itens": itens}
+        return GameRoom._cena_cache
+
+    # ── Montar cena na mesa do Mestre (só na sala descartável do editor) ──────
+    def _cena_autorizada(self, pid):
+        return bool(getattr(self, "test_mode", False)) and pid == self.master_pid and self.phase == "playing"
+
+    @staticmethod
+    def _inteiro(valor):
+        if isinstance(valor, bool):
+            raise ValueError
+        return int(valor)
+
+    def _cena_pegada_livre(self, m, tx, ty, ignorar=None):
+        """Toda a pegada do monstro `m` (como ficaria em tx,ty) é chão livre; `ignorar` = o próprio monstro."""
+        ocupadas = {tuple(t) for o in self.monsters.values() if o is not ignorar and o.get("hp", 0) > 0
+                    for t in self._monster_tiles(o)}
+        for x, y in self._monster_tiles_at(m, tx, ty):
+            if not self._tile_livre_para_reforco_sem_monstros(x, y) or (x, y) in ocupadas:
+                return False
+        return True
+
+    def _tile_livre_para_reforco_sem_monstros(self, tx, ty):
+        if not (0 <= tx < self.map_w and 0 <= ty < self.map_h):
+            return False
+        if self._blocks_tile(tx, ty) or self._casa_abismo(tx, ty):
+            return False
+        ocupadas = {tuple(c["pos"]) for c in self.chests.values()}
+        ocupadas |= {tuple(pp["pos"]) for pp in self.players.values() if pp.get("alive")}
+        return (tx, ty) not in ocupadas
+
+    async def handle_mestre_cena_criar_monstro(self, pid, monster_type, tx, ty):
+        if not self._cena_autorizada(pid):
+            return
+        mdef = next((d for d in MONSTER_DEFS if d["type"] == monster_type), None)
+        if not mdef:
+            await self._erro_mestre(pid, "erro.tipo_de_monstro_invalido"); return
+        try:
+            tx, ty = self._inteiro(tx), self._inteiro(ty)
+        except (TypeError, ValueError):
+            return
+        m = make_monster(mdef, {"id": None, "cx": tx, "cy": ty})
+        if not self._cena_pegada_livre(m, tx, ty):
+            await self._erro_mestre(pid, "erro.casa_ocupada_ou_invalida_para_implantar"); return
+        m["pos"] = [tx, ty]
+        m["alertado"] = True
+        m["control_mode"] = "manual"
+        self.monsters[m["id"]] = m
+        await self.gm_say(T("narracao.mestre_cria_monstro_na_cena", monstro=nome_criatura(m)))
+        await self.push_state()
+
+    async def handle_mestre_cena_remover_monstro(self, pid, monster_id):
+        if not self._cena_autorizada(pid):
+            return
+        m = self.monsters.get(monster_id)
+        if not m:
+            return
+        if monster_id == self.master_manual_mid:
+            await self._erro_mestre(pid, "erro.encerre_a_vez_do_monstro_antes"); return
+        del self.monsters[monster_id]
+        await self.gm_say(T("narracao.mestre_remove_monstro_da_cena", monstro=nome_criatura(m)))
+        await self.push_state()
+
+    async def handle_mestre_cena_mover_monstro(self, pid, monster_id, tx, ty):
+        if not self._cena_autorizada(pid):
+            return
+        m = self.monsters.get(monster_id)
+        if not m:
+            return
+        try:
+            tx, ty = self._inteiro(tx), self._inteiro(ty)
+        except (TypeError, ValueError):
+            return
+        if monster_id == self.master_manual_mid:
+            await self._erro_mestre(pid, "erro.encerre_a_vez_do_monstro_antes"); return
+        if not self._cena_pegada_livre(m, tx, ty, ignorar=m):
+            await self._erro_mestre(pid, "erro.casa_ocupada_ou_invalida_para_implantar"); return
+        m["pos"] = [tx, ty]
+        await self.push_state()
+
+    async def handle_mestre_cena_set_pv(self, pid, monster_id, hp):
+        if not self._cena_autorizada(pid):
+            return
+        m = self.monsters.get(monster_id)
+        if not m:
+            return
+        try:
+            hp = self._inteiro(hp)
+        except (TypeError, ValueError):
+            await self._erro_mestre(pid, "erro.valor_invalido"); return
+        m["hp"] = max(1, min(int(m.get("max_hp", m["hp"])), hp))
+        await self.push_state()
+
+    async def handle_mestre_cena_dar_item(self, pid, monster_id, item_id, onde):
+        if not self._cena_autorizada(pid):
+            return
+        m = self.monsters.get(monster_id)
+        base = _DUNGEON_ITEM_CATALOG.get(item_id)
+        if not m or not base:
+            await self._erro_mestre(pid, "erro.item_nao_encontrado"); return
+        item = deepcopy(base)
+        slot = self._slot_de_equipamento_monstro(item)
+        if not slot and item.get("item_slot") != "bag":
+            await self._erro_mestre(pid, "erro.item_nao_carregavel_por_monstro"); return
+        carregado = len(m.get("equipment_bag_gear") or []) + len(m.get("equipment_consumables") or [])
+        if onde == "vestido":
+            if not slot:
+                await self._erro_mestre(pid, "erro.item_nao_e_equipamento"); return
+            vestido = m.setdefault("equipment_items", [])
+            velho = next((i for i in vestido if self._slot_de_equipamento_monstro(i) == slot), None) \
+                if slot != "ring" else (vestido[0] if sum(1 for i in vestido if self._slot_de_equipamento_monstro(i) == "ring") >= 2 else None)
+            if velho:
+                vestido.remove(velho); m.setdefault("equipment_bag_gear", []).append(velho)
+            item["_do_mestre"] = True
+            vestido.append(item)
+            _recalcular_equipamento_monstro(m)
+        else:
+            if carregado >= MONSTRO_BOLSA_MAX:
+                await self._erro_mestre(pid, "erro.bolsa_do_monstro_cheia"); return
+            (m.setdefault("equipment_bag_gear", []) if slot else m.setdefault("equipment_consumables", [])).append(item)
+        await self.push_state()
+
+    async def handle_mestre_cena_largar_item(self, pid, item_id, tx, ty):
+        if not self._cena_autorizada(pid):
+            return
+        base = _DUNGEON_ITEM_CATALOG.get(item_id)
+        if not base:
+            await self._erro_mestre(pid, "erro.item_nao_encontrado"); return
+        try:
+            tx, ty = self._inteiro(tx), self._inteiro(ty)
+        except (TypeError, ValueError):
+            return
+        if not self._tile_livre_para_reforco(tx, ty):
+            await self._erro_mestre(pid, "erro.casa_ocupada_ou_invalida_para_implantar"); return
+        gid = new_id()
+        self.ground_items[gid] = {"id": gid, "item": deepcopy(base), "pos": [tx, ty]}
+        await self.push_state()
+
     async def handle_mestre_pegar_item(self, pid, monster_id, ground_id):
         """Manual: o monstro pega um item do chão adjacente (pegada inteira, Chebyshev ≤ 1). Ação livre.
         Equipamento vai para `equipment_bag_gear`, consumível para `equipment_consumables`; ouro,
@@ -64663,6 +64814,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # os botões das técnicas — inclusive as concedidas por itens equipados.
             # É estático e vai como campo diferível: uma vez por conexão.
             "guild_catalog": list(GUILD_CATALOG.values()),
+            "cena_catalogo": self._cena_catalogo() if getattr(self, "test_mode", False) else None,
             # Saída individual: o cliente confirma o custo antes de enviar exit_dungeon.
             "saida_permitida": self.saida_permitida,
             "custo_saida": dict(zip(("fome", "sede"), self._custo_viagem_saida())),
@@ -64925,7 +65077,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 # Campos do game_state grandes e quase estáticos: ver GameRoom.push_state.
 ESTADO_DIFERIVEL = ("tiles", "rooms", "materiais", "decorations", "secret_passages",
                     "elevacoes", "alturas_parede", "pontes", "door_conditions", "hero_spawns",
-                    "guild_catalog")
+                    "guild_catalog", "cena_catalogo")
 # Listas de entidades com `id` enviadas como delta (só as que mudaram): ver push_state.
 ESTADO_LISTAS_DELTA = ("monsters", "players", "chests", "corpses", "armadilhas")
 
@@ -65805,6 +65957,18 @@ async def handler(ws):
                         pid, msg.get("monster_id"), msg.get("spell_id"), msg.get("target_id"),
                         msg.get("tx"), msg.get("ty"), msg.get("dir"))
 
+                elif t == "mestre_cena_criar_monstro":
+                    if room: await room.handle_mestre_cena_criar_monstro(pid, msg.get("monster_type"), msg.get("tx"), msg.get("ty"))
+                elif t == "mestre_cena_remover_monstro":
+                    if room: await room.handle_mestre_cena_remover_monstro(pid, msg.get("monster_id"))
+                elif t == "mestre_cena_mover_monstro":
+                    if room: await room.handle_mestre_cena_mover_monstro(pid, msg.get("monster_id"), msg.get("tx"), msg.get("ty"))
+                elif t == "mestre_cena_set_pv":
+                    if room: await room.handle_mestre_cena_set_pv(pid, msg.get("monster_id"), msg.get("hp"))
+                elif t == "mestre_cena_dar_item":
+                    if room: await room.handle_mestre_cena_dar_item(pid, msg.get("monster_id"), msg.get("item_id"), msg.get("onde"))
+                elif t == "mestre_cena_largar_item":
+                    if room: await room.handle_mestre_cena_largar_item(pid, msg.get("item_id"), msg.get("tx"), msg.get("ty"))
                 elif t == "mestre_pegar_item":
                     if room: await room.handle_mestre_pegar_item(pid, msg.get("monster_id"), msg.get("ground_id"))
                 elif t == "mestre_equipar_item":

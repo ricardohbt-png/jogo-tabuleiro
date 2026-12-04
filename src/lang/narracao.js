@@ -3603,6 +3603,8 @@ window.LANG_NARRACAO = {
   "narracao.heroi_sob_comando_mestre": {"en": "🎭 **{heroi}** is under command: the Master plays this turn.", "pt": "🎭 **{heroi}** está sob comando: o Mestre joga este turno."},
   "narracao.heroi_sob_comando_ia": {"en": "🎭 **{heroi}** is under command and turns on its allies.", "pt": "🎭 **{heroi}** está sob comando e se volta contra os aliados."},
   "narracao.comandado_ataca_aliado_erra": {"en": "⚔️ **{heroi}**, commanded, attacks **{alvo}** and misses.", "pt": "⚔️ **{heroi}**, sob comando, ataca **{alvo}** e erra."},
-  "narracao.comandado_ataca_aliado_acerta": {"en": "⚔️ **{heroi}**, commanded, hits **{alvo}** for {dmg} damage.", "pt": "⚔️ **{heroi}**, sob comando, atinge **{alvo}** com {dmg} de dano."}
+  "narracao.comandado_ataca_aliado_acerta": {"en": "⚔️ **{heroi}**, commanded, hits **{alvo}** for {dmg} damage.", "pt": "⚔️ **{heroi}**, sob comando, atinge **{alvo}** com {dmg} de dano."},
+  "narracao.mestre_cria_monstro_na_cena": {"en": "🎬 **{monstro}** appears on the scene.", "pt": "🎬 **{monstro}** surge na cena."},
+  "narracao.mestre_remove_monstro_da_cena": {"en": "🎬 **{monstro}** leaves the scene.", "pt": "🎬 **{monstro}** sai da cena."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_NARRACAO);
