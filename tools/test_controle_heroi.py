@@ -231,5 +231,57 @@ class IATests(unittest.TestCase):
         self.assertIsNone(h.get("controlador"))
 
 
+def despachar(r, conexao, msg):
+    """Repete o que o `handler` faz com a mensagem de uma conexão: traduz o herói, aplica a trava
+    do Comando e chama o handler do jogo. Devolve (ator, bloqueada)."""
+    ator = r.heroi_da_acao(conexao, msg)
+    if ator is None:
+        return None, True
+    if r._bloqueado_por_comando(conexao, ator, msg.get("type")):
+        return ator, True
+    if msg["type"] == "attack":
+        asyncio.run(r.handle_attack(ator, msg["target_id"]))
+    return ator, False
+
+
+class FluxoDoDespachoTests(unittest.TestCase):
+    def test_mestre_ataca_aliado_pelo_heroi_comandado(self):
+        r, _ = sala(); acertar(r); sob_controle(r)
+        vida = r.players["p1"]["hp"]
+        ator, bloqueada = despachar(r, "mestre", {"type": "attack", "target_id": "p1", "heroi": "p0"})
+        self.assertEqual((ator, bloqueada), ("p0", False))
+        self.assertLess(r.players["p1"]["hp"], vida)
+
+    def test_dono_e_recusado_e_nada_acontece(self):
+        r, _ = sala(); acertar(r); sob_controle(r)
+        vida = r.players["p1"]["hp"]
+        ator, bloqueada = despachar(r, "p0", {"type": "attack", "target_id": "p1"})
+        self.assertTrue(bloqueada)
+        self.assertEqual(r.players["p1"]["hp"], vida)
+        self.assertFalse(r.players["p0"]["action_done"])
+
+    def test_depois_do_fim_da_vez_o_mestre_nao_age_mais_pelo_heroi(self):
+        r, _ = sala(); sob_controle(r)
+        r._reset_fim_turno_jogador(r.players["p0"])
+        self.assertIsNone(r.heroi_da_acao("mestre", {"heroi": "p0"}))
+
+
+class IntegracaoComAIniciativaTests(unittest.TestCase):
+    def test_a_iniciativa_ativa_o_heroi_comandado_e_a_ia_joga_e_passa_a_vez(self):
+        r, _ = com_ia(); acertar(r)
+        r.round_num = 1
+        vida = r.players["p1"]["hp"]
+        r._tomar_controle_heroi(r.players["p0"], "harpia_1")
+
+        async def roda():
+            await r._activate_initiative_actor()
+            if r.initiative_task:
+                await r.initiative_task
+        asyncio.run(roda())
+        self.assertLess(r.players["p1"]["hp"], vida)
+        self.assertNotIn("controle_inimigo", r.players["p0"])
+        self.assertNotEqual(r.initiative_index, 0)          # a vez passou adiante
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
