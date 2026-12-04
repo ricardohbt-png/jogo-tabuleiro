@@ -29353,6 +29353,19 @@ function _invMonCelula(rotulo, item, classe, extra){
     + `<span class="inv-mon-rot">${_esc(rotulo)}</span><span class="inv-mon-ico">${item ? itemIconHTML(item, item.emoji) : ''}</span>`
     + `<span class="inv-mon-nome">${nome}</span></div>`;
 }
+// Chips dos efeitos temporários do monstro (poções, magias de item, venenos): ver GS.statusTemporariosMonstro.
+function _statusTempMonstroHTML(m){
+  const lista = GS.statusTemporariosMonstro(m, GS.gameState?.round || 0);
+  if(!lista.length) return '';
+  const chips = lista.map(s => {
+    const params = {...s.params};
+    if(params.elemento) params.elemento = _esc(params.elemento);
+    const nome = _esc(t(s.nomeChave, params));
+    const rod = s.rodadas != null ? ` <b>${_esc(t('ui.mestre.status.rodadas', {n: s.rodadas}))}</b>` : '';
+    return `<span class="mm-status-chip" title="${nome}">${s.icone} ${nome}${rod}</span>`;
+  }).join('');
+  return `<div class="mm-status"><div class="inv-mon-sub">${t('ui.mestre.status.titulo')}</div>${chips}</div>`;
+}
 function _inventarioMonstroHTML(m, usaveis){
   const inv = GS.inventarioMonstro(m);
   if(!inv) return '';
@@ -29369,6 +29382,7 @@ function _inventarioMonstroHTML(m, usaveis){
     + `<span class="inv-mon-rot">${t('ui.mestre.inv.municao')}</span><span class="inv-mon-ico">${p.emoji}</span>`
     + `<span class="inv-mon-nome">${_esc(nm)}</span><b class="inv-mon-qtd">${p.count}/${p.max}</b></div>`; }).join('');
   return `<div class="inv-mon">`
+    + _statusTempMonstroHTML(m)
     + `<div class="inv-mon-grupo">${slots}</div>`
     + (bolsa ? `<div class="inv-mon-sub">${t('ui.mestre.inv.bolsa')}</div><div class="inv-mon-grupo">${bolsa}</div>` : '')
     + (mun ? `<div class="inv-mon-sub">${t('ui.mestre.inv.municao')}</div><div class="inv-mon-grupo">${mun}</div>` : '')
@@ -29512,7 +29526,7 @@ function _renderCartaoMestre(hud, m, mm, estado){
       <div class="turn-mon-stats"><span>🛡️ ${_esc(t('ui.hud.sigla_ca'))} <b>${m.ac ?? '—'}</b></span>
         <span class="turn-mon-modo">${_esc(t('ui.mestre.barra.modo_' + (m.control_mode || 'manual')))}</span>
         ${Number(mm.restante) > 0 ? `<span class="turn-mon-relogio" title="${_esc(t('ui.mestre.barra.relogio'))}">⏱ ${Math.round(mm.restante)}s</span>` : ''}</div>
-    </div></div>${_statusCardHTML(m)}${recursos}${_espacosMagiaMonstroCartao(m, estado)}`;
+    </div></div>${_statusCardHTML(m)}${_statusTempMonstroHTML(m)}${recursos}${_espacosMagiaMonstroCartao(m, estado)}`;
   const ret = hud.querySelector('.turn-hero-portrait');
   if(ret){ ret.onclick = () => abrirFichaMonstro(m); ret.onkeydown = e => { if(e.key === 'Enter') abrirFichaMonstro(m); }; }
 }

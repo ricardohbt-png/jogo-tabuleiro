@@ -12489,6 +12489,16 @@ window.LANG_INTERFACE = {
   "ui.bot.acao.recuou": {"en":"Retreats: {n}","pt":"Recuos: {n}"},
   "ui.bot.acao.abriu": {"en":"Doors opened: {n}","pt":"Portas abertas: {n}"},
   "ui.bot.acao.invalida": {"en":"Invalid moves: {n}","pt":"Jogadas inválidas: {n}"},
-  "ui.bot.acao.erro": {"en":"Internal errors: {n}","pt":"Erros internos: {n}"}
+  "ui.bot.acao.erro": {"en":"Internal errors: {n}","pt":"Erros internos: {n}"},
+  "ui.mestre.status.invisivel": {"en":"Invisible","pt":"Invisível"},
+  "ui.mestre.status.oculto_vela": {"en":"Hidden (candle)","pt":"Oculto (vela)"},
+  "ui.mestre.status.barreira": {"en":"Arcane Barrier (-{n} damage)","pt":"Barreira Arcana (-{n} de dano)"},
+  "ui.mestre.status.resistencia": {"en":"Resistance: {elemento}","pt":"Resistência: {elemento}"},
+  "ui.mestre.status.visao_escuro": {"en":"Dark vision","pt":"Visão no escuro"},
+  "ui.mestre.status.regeneracao": {"en":"Regeneration ({n} HP left)","pt":"Regeneração ({n} PV restantes)"},
+  "ui.mestre.status.bonus_pocao": {"en":"Potion attack bonus +{n}","pt":"Bônus de poção +{n} no ataque"},
+  "ui.mestre.status.veneno": {"en":"Poison on {ataque} ({n} charges)","pt":"Veneno em {ataque} ({n} cargas)"},
+  "ui.mestre.status.rodadas": {"en":"{n}r","pt":"{n}r"},
+  "ui.mestre.status.titulo": {"en":"Active effects","pt":"Efeitos ativos"}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);

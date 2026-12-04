@@ -3623,6 +3623,25 @@ const GS = (() => {
   // monstro já carrega: equipamento (equipment_items/equipped_weapon) nos slots do herói, consumíveis
   // na bolsa e munição em pilhas de até 20, como a mão do escudo do herói. null = nada a mostrar.
   const MUNICAO_PILHA_MAX_MONSTRO = 20;
+  // Status temporários do monstro (poções, magias de item, venenos nas armas): uma entrada por efeito.
+  // `bonus_pocao` = o que o bônus de ataque tem além do que o equipamento concede (_equip_aplicado).
+  function statusTemporariosMonstro(m, rodada) {
+    if (!m) return [];
+    const out = [];
+    const add = (id, icone, rodadas, params) => out.push({ id, icone, nomeChave: 'ui.mestre.status.' + ((params && params.chave) || id), rodadas: rodadas == null ? null : rodadas, params: params || {} });
+    if (Number(m.invisivel_magico_rodadas) > 0) add('invisivel', '🫥', Number(m.invisivel_magico_rodadas));
+    if (m.oculto_vela) add('oculto_vela', '🕯️', m.oculto_item_expira_em != null ? Math.max(0, Number(m.oculto_item_expira_em) - Number(rodada || 0)) : null);
+    if (Number(m.barreira_arcana_rodadas) > 0) add('barreira', '🛡️', Number(m.barreira_arcana_rodadas), { n: Number(m.barreira_arcana_reducao) || 0 });
+    const prot = m.protecao_pocoes_elementais || {};
+    Object.keys(prot).forEach(el => { const p = prot[el] || {}; if (Number(p.rodadas) > 0) add('resistencia_' + el, '🧪', Number(p.rodadas), { chave: 'resistencia', elemento: el, restante: p.restante, max: p.max }); });
+    if (Number(m.visao_escuro_rodadas) > 0) add('visao_escuro', '👁️', Number(m.visao_escuro_rodadas));
+    if (Number(m.potion_regen_pool) > 0) add('regeneracao', '🌿', null, { n: Number(m.potion_regen_pool) });
+    const extraAtk = Number(m.equipment_attack_bonus || 0) - Number((m._equip_aplicado || {}).atk || 0);
+    if (extraAtk > 0) add('bonus_pocao', '🍷', null, { n: extraAtk });
+    (m.attacks || []).forEach((a, i) => { const n = Array.isArray(a && a.poison_slots) ? a.poison_slots.length : 0; if (n > 0) add('veneno_' + i, '☠️', null, { chave: 'veneno', ataque: a.name || '', n }); });
+    return out;
+  }
+
   const _SLOTS_VESTIVEIS_MONSTRO = new Set(['weapon', 'off_hand', 'armor', 'head', 'boots', 'ring']);
   function inventarioMonstro(m) {
     if (!m) return null;
@@ -5424,6 +5443,7 @@ const GS = (() => {
     mestreUsarMagia,
     mestreUsarItem,
     mestreEquiparItem,
+    statusTemporariosMonstro,
     mestreDesequiparItem,
     mestreAtacarMonstro,
     mestreEncerrarMonstro,
