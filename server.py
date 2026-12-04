@@ -55954,6 +55954,56 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     async def _erro_mestre(self, pid, chave):
         await self.send_to(pid, {"type": "error", "msg": T(chave)})
 
+    # ── Fila de iniciativa conduzida pelo Mestre (adiar, pular, agrupar, esconder) ──
+    def _fila_do_mestre(self):
+        """(lista, índice) da fila que está valendo: a da mesa do editor ou a da iniciativa real."""
+        tc = getattr(self, "test_combat", None)
+        if getattr(self, "test_mode", False) and tc and tc.get("active"):
+            return tc.get("queue") or [], int(tc.get("index", 0) or 0)
+        if self.initiative_active and self.initiative_order:
+            return self.initiative_order, self.initiative_index % len(self.initiative_order)
+        return None, 0
+
+    async def handle_mestre_fila(self, pid, acao, monster_id, ligado=None):
+        """`adiar` (vai para o fim da rodada), `pular` (sai desta rodada), `agrupar` (junta os do
+        mesmo tipo logo depois dele) e `esconder` (some da coluna dos jogadores). Só o Mestre,
+        só monstros que ainda não agiram nesta rodada (esconder vale para qualquer monstro)."""
+        if pid != self.master_pid or self.phase != "playing" or acao not in ("adiar", "pular", "agrupar", "esconder"):
+            return await self._erro_mestre(pid, "erro.fila_so_mestre")
+        if not isinstance(monster_id, (str, int)) or isinstance(monster_id, bool):
+            return await self._erro_mestre(pid, "erro.fila_ator_invalido")
+        m = self.monsters.get(monster_id)
+        if not m or not self._teste_combate_monstro_vivo(m):
+            return await self._erro_mestre(pid, "erro.fila_ator_invalido")
+        if acao == "esconder":
+            m["fila_oculta"] = (not m.get("fila_oculta")) if ligado is None else bool(ligado)
+            return await self.push_state()
+        fila, idx = self._fila_do_mestre()
+        pos = next((i for i, e in enumerate(fila or []) if e["kind"] == "monster" and e["id"] == monster_id), None)
+        if pos is None or pos <= idx:
+            return await self._erro_mestre(pid, "erro.fila_ja_agiu")
+        depois = [e for e in fila[pos + 1:] if self._ator_da_fila_vivo({"kind": e["kind"] if e["kind"] != "hero" else "player", "id": e["id"]})]
+        if acao == "agrupar":
+            iguais = [e for e in fila[pos + 1:] if e["kind"] == "monster"
+                      and (self.monsters.get(e["id"]) or {}).get("type") == m.get("type")
+                      and self._teste_combate_monstro_vivo(self.monsters.get(e["id"]))]
+            if not iguais:
+                return await self._erro_mestre(pid, "erro.fila_nada_a_fazer")
+            for e in iguais:
+                fila.remove(e)
+            fila[pos + 1:pos + 1] = iguais
+            await self.gm_say(T("narracao.mestre_fila_agrupa", monstro=nome_criatura(m), n=len(iguais) + 1))
+            return await self.push_state()
+        if not depois:
+            return await self._erro_mestre(pid, "erro.fila_nada_a_fazer")
+        entrada = fila.pop(pos)
+        if acao == "adiar":
+            fila.append(entrada)
+            await self.gm_say(T("narracao.mestre_fila_adia", monstro=nome_criatura(m)))
+        else:
+            await self.gm_say(T("narracao.mestre_fila_pula", monstro=nome_criatura(m)))
+        await self.push_state()
+
     def _slot_de_equipamento_monstro(self, item):
         """Slot (categoria do herói) de um item que o monstro pode vestir; None se não é equipamento."""
         cat = self._slot_category_for_item(item)
@@ -66019,6 +66069,8 @@ async def handler(ws):
 
                 elif t == "mestre_rolar":
                     if room: await room.handle_mestre_rolar(pid, msg.get("expr"), msg.get("rotulo"), bool(msg.get("secreto")))
+                elif t == "mestre_fila":
+                    if room: await room.handle_mestre_fila(pid, msg.get("acao"), msg.get("monster_id"), msg.get("ligado"))
                 elif t == "mestre_cena_criar_monstro":
                     if room: await room.handle_mestre_cena_criar_monstro(pid, msg.get("monster_type"), msg.get("tx"), msg.get("ty"))
                 elif t == "mestre_cena_remover_monstro":

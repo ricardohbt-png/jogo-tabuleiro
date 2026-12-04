@@ -808,6 +808,14 @@ input:focus { outline: none; border-color: var(--gold); }
 }
 .initiative-actor.is-monster { --actor-accent: #e88777; }
 /* Prévia do Esperar: quem esperou reaparece no fim da fila, tracejado e com ⏳. */
+.initiative-actor { position: relative; }
+.initiative-actor.is-oculto { opacity: .55; }
+.initiative-grupo { position: absolute; right: 2px; bottom: 2px; font-size: 11px; font-weight: 700; color: #f0c25a; text-shadow: 0 0 3px #000; pointer-events: none; }
+.initiative-oculto-marca { position: absolute; left: 2px; top: 2px; font-size: 12px; pointer-events: none; }
+.initiative-mestre { position: absolute; inset: 0; display: none; grid-template-columns: 1fr 1fr; align-items: stretch; background: rgba(20,16,10,.88); border: 1px solid var(--gold); z-index: 5; }
+.initiative-actor:hover .initiative-mestre, .initiative-actor:focus-within .initiative-mestre { display: grid; }
+.initiative-mestre-btn { background: transparent; border: 0; color: #fff; font-size: 14px; cursor: pointer; padding: 2px 4px; }
+.initiative-mestre-btn:hover { background: rgba(255,255,255,.18); }
 .initiative-actor.is-esperando { outline: 2px dashed #f0c25a; outline-offset: -2px; opacity: .85; }
 .initiative-focus {
   position: relative;

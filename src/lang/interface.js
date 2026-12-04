@@ -12523,6 +12523,10 @@ window.LANG_INTERFACE = {
   "ui.mestre.rolagem.rotulo": {"en":"Label (optional)","pt":"Rótulo (opcional)"},
   "ui.mestre.rolagem.secreta": {"en":"Secret (only you see it)","pt":"Secreta (só você vê)"},
   "ui.mestre.rolagem.rolar": {"en":"Roll","pt":"Rolar"},
-  "ui.mestre.rolagem.so_voce": {"en":"only you","pt":"só você"}
+  "ui.mestre.rolagem.so_voce": {"en":"only you","pt":"só você"},
+  "ui.mestre.fila.adiar": {"en":"Hold to the end of the round","pt":"Deixar para o fim da rodada"},
+  "ui.mestre.fila.pular": {"en":"Skip this round","pt":"Pular esta rodada"},
+  "ui.mestre.fila.agrupar": {"en":"Group the same kind to act together","pt":"Agrupar os do mesmo tipo em sequência"},
+  "ui.mestre.fila.esconder": {"en":"Hide from / show to the players","pt":"Esconder dos / mostrar aos jogadores"}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);

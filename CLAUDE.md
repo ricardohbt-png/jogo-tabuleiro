@@ -3,6 +3,9 @@
 ### Rolagem livre do Mestre (2026-12-04)
 
 Aba ⚠️ Mestre, seção 🎲: `mestre_rolar {expr, rotulo, secreto}` (`handle_mestre_rolar`, só o Mestre, partida em andamento). A expressão é lida por `_rolagem_ler` (termos `NdM` com M em `ROLAGEM_LADOS` = d4/d6/d8/d10/d12/d20, constantes, `+`/`-`, até 12 dados, 40 caracteres; precisa de ao menos um dado), então nada passa pelo `roll_dice` livre. Cada dado sai como um `dice_roll` (o último leva `total`) com o rótulo `expr · rótulo`: público = `broadcast` + linha no log; **secreta** = `send_to` só ao Mestre + `rolagem_mestre` (toast com o total, evento `GS.on('rolagemMestre')`). O painel guarda o texto em `window._rolagem` porque é redesenhado a cada estado. Teste: `python -X utf8 tools/test_mestre_rolagem.py`.
+### Fila de iniciativa conduzida pelo Mestre (2026-12-04)
+
+`mestre_fila {acao, monster_id, ligado?}` (`handle_mestre_fila`, só o Mestre) mexe na fila que estiver valendo (`_fila_do_mestre`: `test_combat.queue` na mesa do editor, `initiative_order` na partida com Mestre): `adiar` manda o monstro ao fim da rodada, `pular` tira da rodada atual (volta na próxima, que remonta pela iniciativa), `agrupar` põe os monstros vivos do mesmo tipo que ainda não agiram logo depois dele, e `esconder` alterna `fila_oculta` (só some da coluna dos jogadores; não muda alvo, visão nem IA). Adiar, pular e agrupar só valem para monstro com índice maior que o atual (`erro.fila_ja_agiu`) e nunca mexem em herói, que tem o próprio Esperar. Cliente: na coluna de iniciativa, passar o mouse num monstro por agir mostra ⏭ ⤼ 👥 🙈 (`_filaMestreControles`); `GS.filaAgrupada` (pura) calcula o contador ×N dos vizinhos do mesmo tipo. Testes: `python -X utf8 tools/test_mestre_fila.py` e `node tools/test_mestre_fila_cliente.js`. Spec: `docs/superpowers/specs/2026-12-04-mestre-fila-iniciativa-design.md`.
 
 ### Montar cena na mesa do Mestre (2026-12-03)
 

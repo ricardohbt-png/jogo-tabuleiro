@@ -2322,6 +2322,10 @@ window.LANG_ERROS = {
   "erro.encerre_a_vez_do_monstro_antes": {"en": "End the monster's turn first.", "pt": "Encerre a vez do monstro antes."},
   "erro.valor_invalido": {"en": "Invalid value.", "pt": "Valor inválido."},
   "erro.rolagem_so_mestre": {"en": "Only the Master can roll free dice.", "pt": "Só o Mestre pode rolar dados livres."},
-  "erro.rolagem_invalida": {"en": "Invalid roll. Use dice like 2d6+3 (d4, d6, d8, d10, d12, d20; up to 12 dice).", "pt": "Rolagem inválida. Use dados como 2d6+3 (d4, d6, d8, d10, d12, d20; até 12 dados)."}
+  "erro.rolagem_invalida": {"en": "Invalid roll. Use dice like 2d6+3 (d4, d6, d8, d10, d12, d20; up to 12 dice).", "pt": "Rolagem inválida. Use dados como 2d6+3 (d4, d6, d8, d10, d12, d20; até 12 dados)."},
+  "erro.fila_so_mestre": {"en": "Only the Master can change the turn order.", "pt": "Só o Mestre pode mudar a ordem dos turnos."},
+  "erro.fila_ator_invalido": {"en": "That monster is not in the fight.", "pt": "Esse monstro não está na luta."},
+  "erro.fila_ja_agiu": {"en": "Only monsters that have not acted yet this round can be moved.", "pt": "Só dá para mexer em monstros que ainda não agiram nesta rodada."},
+  "erro.fila_nada_a_fazer": {"en": "There is nothing to change in the order.", "pt": "Não há o que mudar na ordem."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_ERROS);
