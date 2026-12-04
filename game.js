@@ -29573,7 +29573,7 @@ function _renderBarraMestre(estado, m){
   if(!bar) return;
   const mm = estado.master_manual;
   const modelo = _barraMestreModelo(estado, m, mm);
-  _barraMestreUltimo = {m, modelo};
+  _barraMestreUltimo = {m, modelo, mm};
   bar.hidden = false;
   bar.dataset.modo = 'mestre'; delete bar.dataset.pronta;
   const aba = (id, icone, chave) => `<div class="tam-slot"><button type="button" class="tam-tab" data-menu="${id}" data-gamepad-action="activate" aria-expanded="${_barraMenuAberto === id}">${icone} <span>${_esc(t(chave))}</span></button><div class="tam-pop tam-pop-mestre" data-menu="${id}" ${_barraMenuAberto === id ? '' : 'hidden'}></div></div>`;
@@ -29587,6 +29587,7 @@ function _renderBarraMestre(estado, m){
     + (temMagias ? aba('magias', '✨', 'ui.mestre.barra.magias') : '')
     + aba('itens', '🎒', 'ui.mestre.barra.itens')
     + controleAltura
+    + (mm.pode_desfazer ? `<button type="button" class="tam-tab tam-desfazer" data-gamepad-action="activate" title="${_esc(t('ui.mestre.barra.desfazer_dica'))}">↶ <span>${_esc(t('ui.mestre.barra.desfazer'))}</span></button>` : '')
     + aba('ia', '🤖', 'ui.mestre.barra.ia')
     + `<button type="button" class="tam-tab tam-end" data-gamepad-action="activate">⏭ <span>${_esc(t('ui.mestre.barra.encerrar'))}</span></button>`;
   bar.querySelectorAll('.tam-tab[data-menu]').forEach(b => b.onclick = () => {
@@ -29601,6 +29602,8 @@ function _renderBarraMestre(estado, m){
     if(pop.dataset.menu === 'ia') _barraMestrePopIa(pop, m, mm);
     else _barraMestrePop(pop, modelo[pop.dataset.menu], m, pop.dataset.menu);
   });
+  const bDesf = bar.querySelector('.tam-desfazer');
+  if(bDesf) bDesf.onclick = () => { _barraFechar(); GS.mestreDesfazerMovimento(m.id); };
   bar.querySelector('.tam-end').onclick = () => { _barraFechar(); GS.mestreEncerrarMonstro(m.id); };
   if(alt){
     const dica = (delta) => {
@@ -29657,6 +29660,10 @@ function _renderCartaoMestre(hud, m, mm, estado){
 }
 function _barraMestreTecla(e){
   if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '')) return;
+  if((e.key === 'z' || e.key === 'Z') && e.ctrlKey && !e.altKey && !e.metaKey && !e.repeat
+      && _barraMestreUltimo?.mm?.pode_desfazer){
+    GS.mestreDesfazerMovimento(_barraMestreUltimo.m.id); e.preventDefault(); return;
+  }
   if(e.key === 'PageUp' || e.key === 'PageDown'){
     if(_barraMestreAltura(e.key === 'PageUp' ? 1 : -1)) e.preventDefault();
     return;

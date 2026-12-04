@@ -3332,6 +3332,7 @@ const GS = (() => {
     return (cat.itens || []).filter(i => (!tipo || i.t === tipo) && (!q || _semAcento(i.name).includes(q) || _semAcento(i.id).includes(q)));
   }
   function mestreCenaCriarMonstro(type, tx, ty) { send({ type: 'mestre_cena_criar_monstro', monster_type: type, tx, ty }); }
+  function mestreDesfazerMovimento(monsterId) { return send({ type: 'mestre_desfazer_movimento', monster_id: monsterId }); }
   // Fila de iniciativa conduzida pelo Mestre (acao: adiar | pular | agrupar | esconder).
   function mestreFila(acao, monsterId, ligado) { send({ type: 'mestre_fila', acao, monster_id: monsterId, ligado }); }
   // Monstros do mesmo tipo em sequência na coluna: devolve, para cada entrada, o tamanho do grupo na
@@ -5515,6 +5516,7 @@ const GS = (() => {
     cenaMonstros,
     cenaItens,
     mestreCenaCriarMonstro,
+    mestreDesfazerMovimento,
     mestreFila,
     filaAgrupada,
     mestreCenaRemoverMonstro,
