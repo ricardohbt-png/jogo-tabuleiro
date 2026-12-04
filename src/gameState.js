@@ -3343,6 +3343,7 @@ const GS = (() => {
     const n = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     const f = n(q);
     return (itens || []).filter(i => !f || n(i.name).includes(f));
+  }
   // Fila de iniciativa conduzida pelo Mestre (acao: adiar | pular | agrupar | esconder).
   function mestreFila(acao, monsterId, ligado) { send({ type: 'mestre_fila', acao, monster_id: monsterId, ligado }); }
   // Monstros do mesmo tipo em sequência na coluna: devolve, para cada entrada, o tamanho do grupo na
