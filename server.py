@@ -14330,6 +14330,72 @@ def _contribuicao_equipamento_monstro(m, items):
             "spell_dc": _soma("spell_dc"), "spell_area": _soma("spell_area")}
 
 
+def _ataque_da_arma_monstro(m, weapon, configured_attack):
+    """Ataque do monstro a partir da arma equipada (spawn e troca de equipamento)."""
+    attr = "dex" if weapon.get("stat") == "dex" or (m.get("type") == "bandido" or _eh_bardo(m)) else "str_"
+    atk_bonus = int(m.get("base_attack_bonus", 0)) + mod(m.get(attr, 10))
+    return {
+        "name": weapon.get("name", "Arma"), "atk_bonus": atk_bonus,
+        "damage": weapon["die"], "damage_types": [DMG_PHYSICAL],
+        "num_attacks": 1, "attack_attribute": attr,
+        "damage_attribute": attr, "apply_attribute_damage": True,
+        "attribute_mod_base": mod(m.get(attr, 10)),
+        "base_attack_bonus": int(m.get("base_attack_bonus", 0)),
+        "range": weapon.get("range"), "reach": weapon.get("reach"),
+        "categoria": weapon.get("categoria"),
+        "equipment_weapon_id": weapon.get("id"),
+        "silver": bool(weapon.get("silver")),
+        "magical": bool(weapon.get("magical")),
+        "ignora_reducao_dano": int(weapon.get("ignora_reducao_dano", 0) or 0),
+        "on_hit": configured_attack.get("on_hit"),
+        "on_hit_effect": configured_attack.get("on_hit_effect"),
+        "poison_dc": configured_attack.get("poison_dc"),
+        "extra_damage": configured_attack.get("extra_damage"),
+        "extra_damage_types": configured_attack.get("extra_damage_types", []),
+    }
+
+
+def _recalcular_equipamento_monstro(m):
+    """Reaplica o equipamento ATUAL (`equipment_items`) à ficha: soma só a diferença para o que
+    já foi aplicado (`_equip_aplicado`), então bônus de poção, corrosão e outros ajustes ficam."""
+    items = m.get("equipment_items") or []
+    chaves = ("ac", "atk", "dmg", "vision", "hp", "move", "spell_dc", "spell_area")
+    novo = _contribuicao_equipamento_monstro(m, items)
+    velho = m.get("_equip_aplicado") or {k: 0 for k in chaves}
+    d = {k: int(novo.get(k, 0)) - int(velho.get(k, 0)) for k in chaves}
+
+    def _campo(nome, delta, total):
+        valor = int(m.get(nome, 0) or 0) + delta
+        if total or valor:
+            m[nome] = valor if valor else 0
+        if not m.get(nome):
+            m.pop(nome, None)
+
+    m["ac"] += d["ac"]
+    _campo("equipment_ac_bonus", d["ac"], novo["ac"])
+    _campo("equipment_attack_bonus", d["atk"], novo["atk"])
+    _campo("equipment_damage_bonus", d["dmg"], novo["dmg"])
+    _campo("equipment_vision_bonus", d["vision"], novo["vision"])
+    _campo("equipment_hp_bonus", d["hp"], novo["hp"])
+    m["max_hp"] += d["hp"]
+    m["hp"] = max(1, min(m["max_hp"], m["hp"] + max(0, d["hp"])))
+    m["movement"] += d["move"]
+    _campo("equipment_movement_bonus", d["move"], novo["move"])
+    _campo("gear_spell_dc_bonus", d["spell_dc"], novo["spell_dc"])
+    _campo("gear_spell_area_bonus", d["spell_area"], novo["spell_area"])
+    weapon = next((it for it in items if it.get("die")), None)
+    atual = (m.get("equipped_weapon") or {}).get("id")
+    if (weapon or {}).get("id") != atual:
+        base = deepcopy(m.get("equipment_base_attacks") or m.get("attacks") or [])
+        if weapon:
+            m["attacks"] = [_ataque_da_arma_monstro(m, weapon, (base or [{}])[0])]
+            m["equipped_weapon"] = weapon
+        else:
+            m["attacks"] = base
+            m.pop("equipped_weapon", None)
+    m["_equip_aplicado"] = dict(novo)
+
+
 def _aplicar_equipamentos_monstro(m):
     """Equipa a criatura com itens da mesma loja usada pelos heróis.
 
@@ -14355,27 +14421,7 @@ def _aplicar_equipamentos_monstro(m):
     weapon = next((item for item in items if item.get("die")), None)
     if weapon:
         configured_attack = (m.get("attacks") or [{}])[0]
-        attr = "dex" if weapon.get("stat") == "dex" or (m.get("type") == "bandido" or _eh_bardo(m)) else "str_"
-        atk_bonus = int(m.get("base_attack_bonus", 0)) + mod(m.get(attr, 10))
-        m["attacks"] = [{
-            "name": weapon.get("name", "Arma"), "atk_bonus": atk_bonus,
-            "damage": weapon["die"], "damage_types": [DMG_PHYSICAL],
-            "num_attacks": 1, "attack_attribute": attr,
-            "damage_attribute": attr, "apply_attribute_damage": True,
-            "attribute_mod_base": mod(m.get(attr, 10)),
-            "base_attack_bonus": int(m.get("base_attack_bonus", 0)),
-            "range": weapon.get("range"), "reach": weapon.get("reach"),
-            "categoria": weapon.get("categoria"),
-            "equipment_weapon_id": weapon.get("id"),
-            "silver": bool(weapon.get("silver")),
-            "magical": bool(weapon.get("magical")),
-            "ignora_reducao_dano": int(weapon.get("ignora_reducao_dano", 0) or 0),
-            "on_hit": configured_attack.get("on_hit"),
-            "on_hit_effect": configured_attack.get("on_hit_effect"),
-            "poison_dc": configured_attack.get("poison_dc"),
-            "extra_damage": configured_attack.get("extra_damage"),
-            "extra_damage_types": configured_attack.get("extra_damage_types", []),
-        }]
+        m["attacks"] = [_ataque_da_arma_monstro(m, weapon, configured_attack)]
         m["equipped_weapon"] = weapon
         if m.get("type") == "bandido" and m.get("bandido_segunda_adaga"):
             second_attack = deepcopy(m["attacks"][0])
