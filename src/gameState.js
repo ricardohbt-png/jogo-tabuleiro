@@ -3560,7 +3560,7 @@ const GS = (() => {
 
     (m.equipment_consumables || []).forEach(it => {
       const principal = it.effect === 'throwable' || it.effect === 'scroll';
-      const inutil = ['food', 'ration', 'wine', 'ale'].includes(it.effect);
+      const inutil = !efeitoItemMonstroUsavel(it.effect);
       const venenoLivre = it.effect === 'coat_poison' && (m.special_abilities || []).some(a => a.id === 'envenenar_arma');
       const bloqueado = principal ? principalGasta : (bonusGasto && !venenoLivre);
       const e = {
@@ -3578,6 +3578,13 @@ const GS = (() => {
     out.itens = _amOrdenar(out.itens);
     return out;
   }
+
+  // Espelho de GameRoom.MONSTRO_EFEITOS_ITEM (server.py): o que o monstro do Mestre sabe aplicar.
+  // Mudou a tabela no servidor, mude aqui.
+  const _EFEITOS_ITEM_MONSTRO = new Set(['heal', 'regeneration', 'atk_bonus', 'antidote', 'coat_poison',
+    'veil_shadow', 'invisibility', 'darkness_mantle', 'arcane_barrier_potion', 'elemental_resistance_potion',
+    'throwable', 'scroll']);
+  function efeitoItemMonstroUsavel(effect) { return _EFEITOS_ITEM_MONSTRO.has(effect); }
 
   // Monstro que a barra do Mestre mostra: o da janela Manual do Mestre (master_manual). Comando e
   // Dominar Mente chegam em outras chaves (command_control/mind_control) e não entram aqui.
@@ -5432,6 +5439,7 @@ const GS = (() => {
     masterAttackCharges,
     masterPodeAtacar,
     acoesDoMonstro,
+    efeitoItemMonstroUsavel,
     opcoesAlturaMonstro,
     espacosMagiaMonstro,
     inventarioMonstro,

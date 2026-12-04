@@ -26920,7 +26920,7 @@ function _mpAbaAtivo(state){
     h += `<div class="mp-sec">${t('ui.mestre.itens_bolsa')}</div>`;
     cons.forEach(it => {
       const principal = it.effect === 'throwable' || it.effect === 'scroll';
-      const inutil = ['food','ration','wine','ale'].includes(it.effect);
+      const inutil = !GS.efeitoItemMonstroUsavel(it.effect);
       const venenoLivre = it.effect === 'coat_poison' && (m.special_abilities||[]).some(a=>a.id==='envenenar_arma');
       const bloqueado = principal ? !!(mm && mm.acao) : !!(mm && mm.bonus && !venenoLivre);
       const pode = manual && !inutil && !bloqueado;
