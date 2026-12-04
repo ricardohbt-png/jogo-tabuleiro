@@ -29356,12 +29356,14 @@ function _invMonCelula(rotulo, item, classe, extra){
 function _inventarioMonstroHTML(m, usaveis){
   const inv = GS.inventarioMonstro(m);
   if(!inv) return '';
-  const slots = inv.slots.map(sl => _invMonCelula(_INV_MON_ROTULO[sl.id] ? t(_INV_MON_ROTULO[sl.id]) : t('ui.mestre.inv.extra'), sl.item, 'slot')).join('');
+  const slots = inv.slots.map(sl => _invMonCelula(_INV_MON_ROTULO[sl.id] ? t(_INV_MON_ROTULO[sl.id]) : t('ui.mestre.inv.extra'), sl.item,
+    'slot' + (usaveis && sl.desequipavel ? ' usavel' : ''), usaveis && sl.desequipavel && sl.item ? ` data-desequipar="${_esc(sl.item.id)}"` : '')).join('');
   const bolsa = inv.bolsa.map(it => {
     const e = usaveis && usaveis[it.id];
-    const clic = e && e.pode ? ` data-usar="${_esc(it.id)}"` : '';
+    const equip = it.equipavel && usaveis;
+    const clic = equip ? ` data-equipar="${_esc(it.id)}"` : (e && e.pode ? ` data-usar="${_esc(it.id)}"` : '');
     const num = e && e.pode && e._n && e._n <= 9 ? `<i class="inv-mon-n">${e._n}</i>` : '';
-    return _invMonCelula(t('ui.mestre.inv.bolsa'), it, 'bolsa' + (usaveis ? (e && e.pode ? ' usavel' : ' off') : ''), clic).replace('</div>', num + '</div>');
+    return _invMonCelula(t('ui.mestre.inv.bolsa'), it, 'bolsa' + (usaveis ? ((equip || (e && e.pode)) ? ' usavel' : ' off') : ''), clic).replace('</div>', num + '</div>');
   }).join('');
   const mun = inv.municao.map(p => { const nm = p.nomeChave ? t(p.nomeChave) : p.nome; return `<div class="inv-mon-cel cheio municao${p.especial ? ' especial' : ''}" title="${_esc(nm)}">`
     + `<span class="inv-mon-rot">${t('ui.mestre.inv.municao')}</span><span class="inv-mon-ico">${p.emoji}</span>`
@@ -29406,6 +29408,8 @@ function _barraMestrePop(pop, grupo, m, menu){
     const html = _inventarioMonstroHTML(m, usaveis);
     if(html){
       const box = document.createElement('div'); box.innerHTML = html;
+      box.querySelectorAll('[data-equipar]').forEach(el => _ligarGestosItemMonstro(el, () => GS.mestreEquiparItem(m.id, el.dataset.equipar)));
+      box.querySelectorAll('[data-desequipar]').forEach(el => _ligarGestosItemMonstro(el, () => GS.mestreDesequiparItem(m.id, el.dataset.desequipar)));
       box.querySelectorAll('[data-usar]').forEach(el => _ligarGestosItemMonstro(el, () => {
         const e = usaveis[el.dataset.usar]; if(!e) return;
         _barraFechar(); _barraMestreAcionar(e, m);

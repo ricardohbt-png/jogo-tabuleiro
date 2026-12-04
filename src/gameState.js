@@ -3319,6 +3319,8 @@ const GS = (() => {
     if (Array.isArray(dir)) msg.dir = dir;
     send(msg);
   }
+  function mestreEquiparItem(monsterId, itemId) { send({ type: 'mestre_equipar_item', monster_id: monsterId, item_id: itemId }); }
+  function mestreDesequiparItem(monsterId, itemId) { send({ type: 'mestre_desequipar_item', monster_id: monsterId, item_id: itemId }); }
   function mestreUsarItem(monsterId, itemId, targetId, tx, ty, attackIndex) { send({ type: 'mestre_usar_item', monster_id: monsterId, item_id: itemId, target_id: targetId, tx, ty, attack_index: attackIndex }); }
   // Janela Manual: o monstro ataca um herói.
   function mestreAtacarMonstro(monsterId, targetId, attackIndex) {
@@ -3621,6 +3623,7 @@ const GS = (() => {
   // monstro já carrega: equipamento (equipment_items/equipped_weapon) nos slots do herói, consumíveis
   // na bolsa e munição em pilhas de até 20, como a mão do escudo do herói. null = nada a mostrar.
   const MUNICAO_PILHA_MAX_MONSTRO = 20;
+  const _SLOTS_VESTIVEIS_MONSTRO = new Set(['weapon', 'off_hand', 'armor', 'head', 'boots', 'ring']);
   function inventarioMonstro(m) {
     if (!m) return null;
     const equip = Array.isArray(m.equipment_items) ? m.equipment_items.filter(Boolean) : [];
@@ -3628,6 +3631,8 @@ const GS = (() => {
     // Instrumento do Bardo/Xamã: vive na mão do escudo, como o do herói.
     if (m.bardo_instrumento && m.bardo_instrumento.base && !equip.some(i => i.id === m.bardo_instrumento.id)) equip.push(m.bardo_instrumento);
     const bolsa = Array.isArray(m.equipment_consumables) ? m.equipment_consumables.filter(Boolean) : [];
+    // Equipamento carregado e não vestido (o Mestre veste pelo gesto; ver mestre_equipar_item).
+    if (Array.isArray(m.equipment_bag_gear)) m.equipment_bag_gear.filter(Boolean).forEach(it => bolsa.push({ ...it, equipavel: true }));
     const municao = [];
     const empilhar = (nome, emoji, total, especial, tipo, nomeChave) => {
       let resta = Math.max(0, Math.trunc(Number(total)) || 0);
@@ -3659,7 +3664,7 @@ const GS = (() => {
       const cat = _slotCategoryForItem(it);
       const alvo = cat === 'weapon' && porId('weapon').item ? 'off_hand' : cat;
       const s = porId(alvo);
-      if (s && !s.item) s.item = it; else extras.push(it);
+      if (s && !s.item) { s.item = it; if (_SLOTS_VESTIVEIS_MONSTRO.has(cat) && !it.tipo_item) s.desequipavel = true; } else extras.push(it);
     }
     if (!equip.length && !bolsa.length && !municao.length) return null;
     const mostrarExtras = extras.map((item, i) => ({ id: 'extra' + (i + 1), item }));
@@ -5418,6 +5423,8 @@ const GS = (() => {
     mestreUsarHabilidade,
     mestreUsarMagia,
     mestreUsarItem,
+    mestreEquiparItem,
+    mestreDesequiparItem,
     mestreAtacarMonstro,
     mestreEncerrarMonstro,
     mestreIaJoga,
