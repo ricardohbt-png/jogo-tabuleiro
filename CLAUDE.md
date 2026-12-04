@@ -3,6 +3,9 @@
 ### Prévia de alcance dos ataques do monstro (2026-12-04)
 
 No menu ⚔️ Ações do Mestre, passar o mouse (ou o foco) num ATAQUE da criatura acende no mapa as casas que ele alcança, sem armar a mira. O cálculo saiu de `_iniciarMiraMestre` para `_alcanceMiraMestre(spec)` (pura sobre o estado: perímetro 2×2, fileira da frente, ataque traseiro, linha, ataque à distância), então a prévia e a mira usam a MESMA regra do clique e do servidor. A prévia reaproveita o marcador e o limpador da do herói (`_previaAlcanceAtiva`/`_previaAlcanceLimpar`) e some com uma mira armada (`_aimSessionState.current`). Habilidades e magias com área ficam sem prévia por ora. Teste: `node tools/test_mestre_previa_alcance_cliente.js`.
+### Fila de iniciativa conduzida pelo Mestre (2026-12-04)
+
+`mestre_fila {acao, monster_id, ligado?}` (`handle_mestre_fila`, só o Mestre) mexe na fila que estiver valendo (`_fila_do_mestre`: `test_combat.queue` na mesa do editor, `initiative_order` na partida com Mestre): `adiar` manda o monstro ao fim da rodada, `pular` tira da rodada atual (volta na próxima, que remonta pela iniciativa), `agrupar` põe os monstros vivos do mesmo tipo que ainda não agiram logo depois dele, e `esconder` alterna `fila_oculta` (só some da coluna dos jogadores; não muda alvo, visão nem IA). Adiar, pular e agrupar só valem para monstro com índice maior que o atual (`erro.fila_ja_agiu`) e nunca mexem em herói, que tem o próprio Esperar. Cliente: na coluna de iniciativa, passar o mouse num monstro por agir mostra ⏭ ⤼ 👥 🙈 (`_filaMestreControles`); `GS.filaAgrupada` (pura) calcula o contador ×N dos vizinhos do mesmo tipo. Testes: `python -X utf8 tools/test_mestre_fila.py` e `node tools/test_mestre_fila_cliente.js`. Spec: `docs/superpowers/specs/2026-12-04-mestre-fila-iniciativa-design.md`.
 
 ### Montar cena na mesa do Mestre (2026-12-03)
 
