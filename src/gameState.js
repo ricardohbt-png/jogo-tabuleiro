@@ -2682,6 +2682,10 @@ const GS = (() => {
         _emit('resumoInimigo', null);
         break;
 
+      case 'premio_catalogo':
+        _emit('premioCatalogo', msg);
+        break;
+
       case 'saved':
         // O jogo salvo foi gravado (checkpoint na cidade ou 1ª foto da
         // masmorra); o renderer mostra o aviso discreto.
@@ -3332,6 +3336,14 @@ const GS = (() => {
     return (cat.itens || []).filter(i => (!tipo || i.t === tipo) && (!q || _semAcento(i.name).includes(q) || _semAcento(i.id).includes(q)));
   }
   function mestreCenaCriarMonstro(type, tx, ty) { send({ type: 'mestre_cena_criar_monstro', monster_type: type, tx, ty }); }
+  function mestrePremioCatalogo() { return send({ type: 'mestre_premio_catalogo' }); }
+  function mestrePremio(alvo, xp, ouro, itemId) { return send({ type: 'mestre_premio', alvo, xp: Number(xp) || 0, ouro: Number(ouro) || 0, item_id: itemId || null }); }
+  // Filtro puro do seletor de item do prêmio (sem acento, sem caixa).
+  function premioItens(itens, q) {
+    const n = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const f = n(q);
+    return (itens || []).filter(i => !f || n(i.name).includes(f));
+  }
   function mestreCenaRemoverMonstro(id) { send({ type: 'mestre_cena_remover_monstro', monster_id: id }); }
   function mestreCenaMoverMonstro(id, tx, ty) { send({ type: 'mestre_cena_mover_monstro', monster_id: id, tx, ty }); }
   function mestreCenaSetPv(id, hp) { send({ type: 'mestre_cena_set_pv', monster_id: id, hp }); }
@@ -5500,6 +5512,9 @@ const GS = (() => {
     cenaMonstros,
     cenaItens,
     mestreCenaCriarMonstro,
+    mestrePremioCatalogo,
+    mestrePremio,
+    premioItens,
     mestreCenaRemoverMonstro,
     mestreCenaMoverMonstro,
     mestreCenaSetPv,

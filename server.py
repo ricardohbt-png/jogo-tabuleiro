@@ -56024,6 +56024,50 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.gm_say(T("narracao.mestre_cria_monstro_na_cena", monstro=nome_criatura(m)))
         await self.push_state()
 
+    # ── Prêmio manual do Mestre (XP, ouro e item direto aos heróis) ────────────
+    PREMIO_MAX = 99999
+
+    async def handle_mestre_premio_catalogo(self, pid):
+        """Itens que o Mestre pode dar de prêmio (só id e nome), só para ele: não vai no game_state."""
+        if pid != self.master_pid:
+            return await self._erro_mestre(pid, "erro.premio_so_mestre")
+        cat = self._cena_catalogo()
+        await self.send_to(pid, {"type": "premio_catalogo", "itens": cat["itens"]})
+
+    async def handle_mestre_premio(self, pid, alvo, xp=0, ouro=0, item_id=None):
+        """`alvo` = id de um herói ou "todos" (heróis vivos). XP e ouro valem para CADA herói; o item
+        vai pela bolsa-primeiro de cada um e, se não couber, o Mestre é avisado."""
+        if pid != self.master_pid or self.phase != "playing":
+            return await self._erro_mestre(pid, "erro.premio_so_mestre")
+        try:
+            xp, ouro = self._inteiro(xp or 0), self._inteiro(ouro or 0)
+        except (TypeError, ValueError):
+            return await self._erro_mestre(pid, "erro.premio_invalido")
+        idef = self._resolve_reward_item(item_id) if item_id else None
+        if (not 0 <= xp <= self.PREMIO_MAX or not 0 <= ouro <= self.PREMIO_MAX
+                or (item_id and not idef) or not (xp or ouro or idef)):
+            return await self._erro_mestre(pid, "erro.premio_invalido")
+        if alvo == "todos":
+            herois = [p for p in self.players.values() if p.get("class_id") and p.get("alive")]
+        else:
+            p = self.players.get(alvo)
+            herois = [p] if p and p.get("class_id") and p.get("alive") else []
+        if not herois:
+            return await self._erro_mestre(pid, "erro.premio_sem_heroi")
+        for p in herois:
+            if ouro:
+                await self._ganhar_ouro(p, ouro, T("narracao.premio_do_mestre_motivo"))
+                await self.gm_say(T("narracao.mestre_premia_ouro", heroi=p["name"], n=ouro))
+            if xp:
+                p["xp"] = p.get("xp", 0) + xp
+                await self.gm_say(T("narracao.mestre_premia_xp", heroi=p["name"], n=xp))
+                await self._check_level_up(p)
+            if idef:
+                destino = self._route_acquired_item(p, deepcopy(idef))
+                chave = "narracao.mestre_premia_item_cheio" if destino == "full" else "narracao.mestre_premia_item"
+                await self.gm_say(T(chave, heroi=p["name"], item=nome_item(idef)))
+        await self.push_state()
+
     async def handle_mestre_cena_remover_monstro(self, pid, monster_id):
         if not self._cena_autorizada(pid):
             return
@@ -65957,6 +66001,10 @@ async def handler(ws):
                         pid, msg.get("monster_id"), msg.get("spell_id"), msg.get("target_id"),
                         msg.get("tx"), msg.get("ty"), msg.get("dir"))
 
+                elif t == "mestre_premio_catalogo":
+                    if room: await room.handle_mestre_premio_catalogo(pid)
+                elif t == "mestre_premio":
+                    if room: await room.handle_mestre_premio(pid, msg.get("alvo"), msg.get("xp"), msg.get("ouro"), msg.get("item_id"))
                 elif t == "mestre_cena_criar_monstro":
                     if room: await room.handle_mestre_cena_criar_monstro(pid, msg.get("monster_type"), msg.get("tx"), msg.get("ty"))
                 elif t == "mestre_cena_remover_monstro":

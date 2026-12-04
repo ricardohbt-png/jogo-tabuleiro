@@ -2320,6 +2320,9 @@ window.LANG_ERROS = {
   "erro.bolsa_do_monstro_cheia": {"en": "The monster's bag is full.", "pt": "A bolsa do monstro está cheia."},
   "erro.heroi_sob_comando": {"en": "Your hero is under another's command this turn.", "pt": "Seu herói está sob comando de outro neste turno."},
   "erro.encerre_a_vez_do_monstro_antes": {"en": "End the monster's turn first.", "pt": "Encerre a vez do monstro antes."},
-  "erro.valor_invalido": {"en": "Invalid value.", "pt": "Valor inválido."}
+  "erro.valor_invalido": {"en": "Invalid value.", "pt": "Valor inválido."},
+  "erro.premio_so_mestre": {"en": "Only the Master can hand out rewards.", "pt": "Só o Mestre pode dar prêmios."},
+  "erro.premio_invalido": {"en": "Invalid reward: give XP, gold (0 to 99999) or a valid item.", "pt": "Prêmio inválido: informe XP, ouro (0 a 99999) ou um item válido."},
+  "erro.premio_sem_heroi": {"en": "No living hero to receive the reward.", "pt": "Nenhum herói vivo para receber o prêmio."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_ERROS);

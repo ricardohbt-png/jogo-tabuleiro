@@ -12517,6 +12517,12 @@ window.LANG_INTERFACE = {
   "ui.mestre.cena.dar_bolsa": {"en": "Give (bag)", "pt": "Dar (bolsa)"},
   "ui.mestre.cena.dar_vestido": {"en": "Give (worn)", "pt": "Dar (vestido)"},
   "ui.mestre.cena.largar": {"en": "Drop on the ground (click on the map)", "pt": "Largar no chão (clicar no mapa)"},
-  "ui.mestre.cena.clique_mapa": {"en": "Click a tile on the map.", "pt": "Clique numa casa do mapa."}
+  "ui.mestre.cena.clique_mapa": {"en": "Click a tile on the map.", "pt": "Clique numa casa do mapa."},
+  "ui.mestre.premio.titulo": {"en":"🎁 Reward","pt":"🎁 Prêmio"},
+  "ui.mestre.premio.todos": {"en":"All living heroes","pt":"Todos os heróis vivos"},
+  "ui.mestre.premio.ouro": {"en":"Gold","pt":"Ouro"},
+  "ui.mestre.premio.buscar_item": {"en":"Search item…","pt":"Buscar item…"},
+  "ui.mestre.premio.sem_item": {"en":"(no item)","pt":"(sem item)"},
+  "ui.mestre.premio.dar": {"en":"Give","pt":"Dar"}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);

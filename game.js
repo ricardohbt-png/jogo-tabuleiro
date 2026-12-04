@@ -27146,6 +27146,8 @@ document.addEventListener('keydown', e => {
 }, true);
 
 // ── Aba 🎬 Cena (só na mesa do editor): criar/remover/mover monstro, PV e itens ──
+window._premio = window._premio || { alvo: 'todos', xp: '', ouro: '', q: '', item: null };
+window._premioCat = window._premioCat || null;
 window._cena = window._cena || { mq: '', monster_type: null, iq: '', itipo: 'e', item_id: null };
 function _mpAbaCena(state){
   const c = window._cena, alvo = _mpMonstroAtivo(state);
@@ -27208,10 +27210,24 @@ function _clickTileCena(tx, ty){
   renderMasterPanel(GS.gameState);
 }
 
+function _mpSecaoPremio(state){
+  const pr = window._premio;
+  if(!window._premioCat){ window._premioCat = []; GS.mestrePremioCatalogo(); }
+  const herois = (state.players || []).filter(p => p.class_id && p.alive !== false);
+  const itens = GS.premioItens(window._premioCat, pr.q).slice(0, 60);
+  const op = (v, nome, sel) => `<option value="${_esc(v)}"${sel ? ' selected' : ''}>${_esc(nome)}</option>`;
+  return `<div class="mp-sec">${t('ui.mestre.premio.titulo')}</div>
+    <select data-premio="alvo" style="width:100%">${op('todos', t('ui.mestre.premio.todos'), pr.alvo === 'todos')}${herois.map(p => op(p.id, p.name, String(p.id) === String(pr.alvo))).join('')}</select>
+    <input type="number" min="0" max="99999" data-premio="xp" placeholder="XP" value="${_esc(pr.xp)}" style="width:80px">
+    <input type="number" min="0" max="99999" data-premio="ouro" placeholder="${_esc(t('ui.mestre.premio.ouro'))}" value="${_esc(pr.ouro)}" style="width:80px">
+    <input data-premio="q" placeholder="${_esc(t('ui.mestre.premio.buscar_item'))}" value="${_esc(pr.q)}" style="width:100%">
+    <select data-premio="item" size="4" style="width:100%">${op('', t('ui.mestre.premio.sem_item'), !pr.item)}${itens.map(i => op(i.id, i.name, i.id === pr.item)).join('')}</select>
+    <button class="mp-linha atk" data-premio-ato="dar">${t('ui.mestre.premio.dar')}</button>`;
+}
 function _mpAbaMestre(state){
   const reserva = state.master_reserve || [];
   const falas = state.falas || [];
-  let h = '';
+  let h = _mpSecaoPremio(state);
   if(reserva.length){
     h += `<div class="mp-sec">${t('ui.mestre.reforcos')}</div>` + reserva.map(r =>
       `<button class="mestre-reforco-btn mp-linha ${window._modoImplantarReforco === r.type ? 'atk armado' : 'atk'}" data-rtype="${_esc(r.type)}">
@@ -27383,6 +27399,16 @@ function abrirConfiguracaoHeroiTeste(meta){
 GS.on('mestreHeroiTesteOpcoes', abrirConfiguracaoHeroiTeste);
 
 function _mpWireMestre(host, state){
+  const pr = window._premio;
+  host.querySelectorAll('[data-premio]').forEach(el => {
+    const k = el.dataset.premio, busca = (k === 'q');
+    el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', () => {
+      pr[k] = k === 'item' ? (el.value || null) : el.value;
+      if(busca){ renderMasterPanel(GS.gameState); const n = document.querySelector('[data-premio="q"]'); if(n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
+    });
+  });
+  const bDar = host.querySelector('[data-premio-ato="dar"]');
+  if(bDar) bDar.onclick = () => GS.mestrePremio(pr.alvo, pr.xp, pr.ouro, pr.item);
   const diag = host.querySelector('.mestre-diag-btn');
   if(diag) diag.onclick = () => abrirDiagnosticoArte3D();
   host.querySelectorAll('.mestre-heroi-teste-btn:not([disabled])').forEach(btn => {
@@ -61190,6 +61216,10 @@ GS.on('pontoSalvo', (p) => {
 // fora da cidade/masmorra (ex.: logo após "Salvar e sair") não aparece.
 const AVISO_SALVO_INTERVALO_MS = 30000;
 let _avisoSalvoEm = -Infinity;
+GS.on('premioCatalogo', (msg) => {
+  window._premioCat = msg.itens || [];
+  if(GS.gameState && window._masterTab === 'mestre') renderMasterPanel(GS.gameState);
+});
 GS.on('saved', (msg) => {
   const tela = document.querySelector('.screen.active');
   if (!tela || !['screen-city', 'screen-game'].includes(tela.id)) return;
