@@ -14363,6 +14363,8 @@ def _recalcular_equipamento_monstro(m):
     """Reaplica o equipamento ATUAL (`equipment_items`) à ficha: soma só a diferença para o que
     já foi aplicado (`_equip_aplicado`), então bônus de poção, corrosão e outros ajustes ficam."""
     items = m.get("equipment_items") or []
+    # Monstro sem equipamento de nascimento ainda não guardou o ataque natural: guarda antes de trocá-lo.
+    m.setdefault("equipment_base_attacks", deepcopy(m.get("attacks") or []))
     chaves = ("ac", "atk", "dmg", "vision", "hp", "move", "spell_dc", "spell_area")
     novo = _contribuicao_equipamento_monstro(m, items)
     velho = m.get("_equip_aplicado") or {k: 0 for k in chaves}
