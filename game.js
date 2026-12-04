@@ -27894,12 +27894,11 @@ function _drawMasterMonsterAttackPreview2D(ctx, state, terrainSet){
   ctx.restore();
 }
 
-function _iniciarMiraMestre(spec){
-  _limparMiraMestre();
+// Casas que o ataque/habilidade da criatura alcança (a mesma regra da mira e do servidor).
+function _alcanceMiraMestre(spec){
   const [x,y]=spec.caster.pos;
   const rawRange=Math.max(0, Number(spec.range ?? 1));
   const range=Math.max(0, _alcanceComAlturaCli(spec.caster, rawRange));
-  window._modoMestreMira=Object.assign({},spec,{range, rawRange});
   const alcance=spec.rearAttack
     ? new Set(_monsterRearAttackTilesClient(spec.caster, 1))
     : (spec.kind==='attack' && spec.attackDef && !spec.attackDef.range && _isEnemyMonster2x2Client(spec.caster))
@@ -27934,6 +27933,13 @@ function _iniciarMiraMestre(spec){
         alcance.add(`${tx},${ty}`);
     }
   }
+  return {alcance, range};
+}
+function _iniciarMiraMestre(spec){
+  _limparMiraMestre();
+  const [x,y]=spec.caster.pos;
+  const {alcance, range}=_alcanceMiraMestre(spec);
+  window._modoMestreMira=Object.assign({},spec,{range, rawRange:Math.max(0, Number(spec.range ?? 1))});
   _aimStart({
     kind:'mestre',
     title:`${spec.icon || '🎯'} ${spec.label || t('ui.mestre.custo.principal')}`,
@@ -29455,6 +29461,17 @@ function _inventarioMonstroHTML(m, usaveis){
     + `</div>`;
 }
 
+function _previaAlcanceMestre(e, m){
+  if(_aimSessionState.current || !m?.pos) return;   // com uma mira armada, ela manda nos realces
+  const atk = (m.attacks || [{}])[e.indice] || {};
+  try{
+    const {alcance} = _alcanceMiraMestre({kind:'attack', caster:m, attackIndex:e.indice, attackDef:atk, range:atk.range ?? 1});
+    window._spellHL.range = alcance;
+    window._spellHL.area = new Set();
+    _previaAlcanceAtiva = true;   // o mesmo marcador da prévia do herói: _previaAlcanceLimpar desfaz
+    _aplicarSpellHL();
+  }catch(err){ console.warn('prévia de alcance:', err); }
+}
 function _barraMestreLinha(e, m, ordem){
   const b = document.createElement('button');
   b.type = 'button';
@@ -29467,7 +29484,14 @@ function _barraMestreLinha(e, m, ordem){
     + `<small>${_esc(custo)}${_esc(cargas)}${!e.pode && motivo ? ' · ' + _esc(motivo) : ''}</small>`;
   const corpo = `${_esc(e.descricao || '')}${e.recarga ? `<div class="tam-motivo">${_esc(motivo)}</div>` : ''}`;
   if(typeof _barraLigarTip === 'function') _barraLigarTip(b, _esc(_barraMestreNome(e)), corpo);
+  if(e.tipo === 'ataque'){
+    // Prévia: passar o mouse (ou o foco) num ataque mostra o alcance dele no mapa, sem armar a mira.
+    const mostrar = () => _previaAlcanceMestre(e, m);
+    b.addEventListener('mouseenter', mostrar); b.addEventListener('focus', mostrar);
+    b.addEventListener('mouseleave', _previaAlcanceLimpar); b.addEventListener('blur', _previaAlcanceLimpar);
+  }
   b.onclick = () => {
+    _previaAlcanceLimpar();
     if(!e.pode){ toast(motivo || t('ui.menuacoes.indisponivel'), 'var(--orange)'); return; }
     _barraFechar();
     _barraMestreAcionar(e, m);
