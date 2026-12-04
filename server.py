@@ -36925,6 +36925,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
     # â”€â”€ AÃ§Ã£o BÃ´nus â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     # Efeitos de item que contam como aÃ§Ã£o bÃ´nus (mÃ¡x. 1 por turno).
+    # Efeitos de item que o monstro do Mestre sabe aplicar (subconjunto de
+    # BONUS_ACTION_EFFECTS). Efeito fora daqui é recusado sem gastar item nem ação.
+    MONSTRO_EFEITOS_ITEM = {"heal", "regeneration", "atk_bonus", "antidote", "coat_poison",
+                            "veil_shadow", "invisibility", "darkness_mantle",
+                            "arcane_barrier_potion", "elemental_resistance_potion"}
     BONUS_ACTION_EFFECTS = {"heal", "regeneration", "atk_bonus", "antidote", "coat_poison",
                             "veil_shadow", "reveal_traps_potion", "arcane_vigilance_potion", "illusion_lure", "disarm_traps_area", "luck_coin", "invisibility", "speed", "darkness_mantle", "elemental_resistance_potion", "arcane_barrier_potion", "strength_potion", "dexterity_potion", "cure_poison", "cure_petrification", "cure_disease",
                             "constitution_potion", "intelligence_potion", "flight_potion", "archery_potion", "ranged_range_potion", "restore_spell_slot", "meal_survival"}
@@ -55797,12 +55802,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 bag.remove(item)
             await self.push_state(); return
 
-        if effect not in self.BONUS_ACTION_EFFECTS:
+        if effect not in self.MONSTRO_EFEITOS_ITEM:
             await self.send_to(pid, {"type": "error", "msg": T("erro.item_nao_usavel_pelo_mestre")}); return
         veneno_livre = effect == "coat_poison" and self._tem_habilidade(m, "envenenar_arma")
         if m.get("_master_bonus_acted") and not veneno_livre:
             await self.send_to(pid, {"type": "error", "msg": T("erro.este_monstro_ja_usou_a_acao_bonus")}); return
-        val = int(item.get("value", 0) or 0)
+        try:
+            val = int(item.get("value", 0) or 0)
+        except (TypeError, ValueError):
+            val = item.get("value")     # dado ("1d6+4"): cada efeito rola o seu
         removed = True
         if effect == "heal":
             m["hp"] = min(m.get("max_hp", m["hp"]), m["hp"] + val)
@@ -55836,6 +55844,19 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         elif effect == "veil_shadow":
             m["oculto_item"] = True
             await self.gm_say(T("narracao.usa_e_fica_oculto", m_get_name_o_monstro=nome_criatura(m), item=nome_item(item)))
+        elif effect == "invisibility":
+            # Mesmo executor da magia/poção do jogador (duração fixa do item).
+            await self._executar_invisibilidade(
+                m, {**GRIMORIO["invisibilidade"], "duracao": str(max(1, int(val or 6)))}, 0)
+        elif effect == "darkness_mantle":
+            await self._executar_manto_escuridao(
+                m, {**GRIMORIO["manto_escuridao"], "duracao": str(val or "1d4")}, 0,
+                aplicar_bonus_cajado=False)
+        elif effect == "arcane_barrier_potion":
+            await self._executar_barreira_arcana(
+                m, {**GRIMORIO["barreira_arcana"], "duracao": "1d6", "duracao_por_nivel": 0}, 1, 1)
+        elif effect == "elemental_resistance_potion":
+            await self._executar_pocao_protecao_elemental(m, item)
         if not veneno_livre:
             self._debitar_acao_mestre(m, "bonus", "item")
         if removed and item in bag:

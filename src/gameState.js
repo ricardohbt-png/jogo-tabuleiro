@@ -3560,7 +3560,7 @@ const GS = (() => {
 
     (m.equipment_consumables || []).forEach(it => {
       const principal = it.effect === 'throwable' || it.effect === 'scroll';
-      const inutil = ['food', 'ration', 'wine', 'ale'].includes(it.effect);
+      const inutil = !efeitoItemMonstroUsavel(it.effect);
       const venenoLivre = it.effect === 'coat_poison' && (m.special_abilities || []).some(a => a.id === 'envenenar_arma');
       const bloqueado = principal ? principalGasta : (bonusGasto && !venenoLivre);
       const e = {
@@ -3578,6 +3578,22 @@ const GS = (() => {
     out.itens = _amOrdenar(out.itens);
     return out;
   }
+
+  // Espelho de GameRoom.MONSTRO_EFEITOS_ITEM (server.py): o que o monstro do Mestre sabe aplicar.
+  // Mudou a tabela no servidor, mude aqui.
+  const _EFEITOS_ITEM_MONSTRO = new Set(['heal', 'regeneration', 'atk_bonus', 'antidote', 'coat_poison',
+    'veil_shadow', 'invisibility', 'darkness_mantle', 'arcane_barrier_potion', 'elemental_resistance_potion',
+    'throwable', 'scroll']);
+  // Cartões do painel "Envenenar" do monstro: um por ataque com dado; quem já tem veneno fica bloqueado.
+  function venenoAlvosMonstro(m) {
+    return ((m && m.attacks) || []).map((a, attackIndex) => ({ a, attackIndex }))
+      .filter(({ a }) => a && (a.damage || a.damage_dice))
+      .map(({ a, attackIndex }) => {
+        const cargas = Array.isArray(a.poison_slots) ? a.poison_slots.length : 0;
+        return { attackIndex, nome: a.name || '', cargas, bloqueado: cargas > 0, motivo: cargas > 0 ? 'ui.mestre.veneno_ativo' : null };
+      });
+  }
+  function efeitoItemMonstroUsavel(effect) { return _EFEITOS_ITEM_MONSTRO.has(effect); }
 
   // Monstro que a barra do Mestre mostra: o da janela Manual do Mestre (master_manual). Comando e
   // Dominar Mente chegam em outras chaves (command_control/mind_control) e não entram aqui.
@@ -5432,6 +5448,8 @@ const GS = (() => {
     masterAttackCharges,
     masterPodeAtacar,
     acoesDoMonstro,
+    efeitoItemMonstroUsavel,
+    venenoAlvosMonstro,
     opcoesAlturaMonstro,
     espacosMagiaMonstro,
     inventarioMonstro,
