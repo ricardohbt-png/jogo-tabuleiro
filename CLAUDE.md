@@ -3,6 +3,9 @@
 ### Lista de monstros filtrável no painel do Mestre (2026-12-04)
 
 Com mais de 3 monstros, a aba Monstros mostra busca por texto (nome ou tipo, sem acento nem caixa), filtro por modo de controle (Auto/Semi/Manual; quem não tem `control_mode` conta como Auto), "só acordados" e o botão "Selecionar os exibidos" (soma os acordados filtrados à seleção em lote). O filtro é puro, `GS.filtrarMonstros(monstros, {q, modo, acordados})`, e fica em `window._mfiltro` porque o painel é redesenhado a cada estado. Só muda o que a lista MOSTRA: dormentes continuam não selecionáveis e nada vai ao servidor. Teste: `node tools/test_mestre_filtro_monstros_cliente.js`.
+### Fila de iniciativa conduzida pelo Mestre (2026-12-04)
+
+`mestre_fila {acao, monster_id, ligado?}` (`handle_mestre_fila`, só o Mestre) mexe na fila que estiver valendo (`_fila_do_mestre`: `test_combat.queue` na mesa do editor, `initiative_order` na partida com Mestre): `adiar` manda o monstro ao fim da rodada, `pular` tira da rodada atual (volta na próxima, que remonta pela iniciativa), `agrupar` põe os monstros vivos do mesmo tipo que ainda não agiram logo depois dele, e `esconder` alterna `fila_oculta` (só some da coluna dos jogadores; não muda alvo, visão nem IA). Adiar, pular e agrupar só valem para monstro com índice maior que o atual (`erro.fila_ja_agiu`) e nunca mexem em herói, que tem o próprio Esperar. Cliente: na coluna de iniciativa, passar o mouse num monstro por agir mostra ⏭ ⤼ 👥 🙈 (`_filaMestreControles`); `GS.filaAgrupada` (pura) calcula o contador ×N dos vizinhos do mesmo tipo. Testes: `python -X utf8 tools/test_mestre_fila.py` e `node tools/test_mestre_fila_cliente.js`. Spec: `docs/superpowers/specs/2026-12-04-mestre-fila-iniciativa-design.md`.
 
 ### Montar cena na mesa do Mestre (2026-12-03)
 

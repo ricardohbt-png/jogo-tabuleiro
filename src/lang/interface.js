@@ -12522,6 +12522,10 @@ window.LANG_INTERFACE = {
   "ui.mestre.filtro.todos_modos": {"en":"All modes","pt":"Todos os modos"},
   "ui.mestre.filtro.acordados": {"en":"Awake only","pt":"Só acordados"},
   "ui.mestre.filtro.selecionar": {"en":"Select shown","pt":"Selecionar os exibidos"},
-  "ui.mestre.filtro.nenhum": {"en":"No monster matches the filter.","pt":"Nenhum monstro combina com o filtro."}
+  "ui.mestre.filtro.nenhum": {"en":"No monster matches the filter.","pt":"Nenhum monstro combina com o filtro."},
+  "ui.mestre.fila.adiar": {"en":"Hold to the end of the round","pt":"Deixar para o fim da rodada"},
+  "ui.mestre.fila.pular": {"en":"Skip this round","pt":"Pular esta rodada"},
+  "ui.mestre.fila.agrupar": {"en":"Group the same kind to act together","pt":"Agrupar os do mesmo tipo em sequência"},
+  "ui.mestre.fila.esconder": {"en":"Hide from / show to the players","pt":"Esconder dos / mostrar aos jogadores"}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);

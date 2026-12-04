@@ -7312,6 +7312,22 @@ function _condsIniciativaEl(conds){
   }
   return box;
 }
+// Controles do Mestre sobre um monstro ainda por agir: adiar, pular, agrupar os iguais, esconder.
+function _filaMestreControles(id){
+  const box = document.createElement('span');
+  box.className = 'initiative-mestre';
+  for(const [acao, icone] of [['adiar', '⏭'], ['pular', '⤼'], ['agrupar', '👥'], ['esconder', '🙈']]){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'initiative-mestre-btn';
+    b.textContent = icone;
+    b.title = t(`ui.mestre.fila.${acao}`);
+    b.setAttribute('aria-label', b.title);
+    b.onclick = e => { e.stopPropagation(); GS.mestreFila(acao, Number.isNaN(Number(id)) ? id : Number(id)); };
+    box.appendChild(b);
+  }
+  return box;
+}
 function updateInitiativeTrack(state){
   const track = $('initiative-track'), list = $('initiative-track-actors');
   if(!track || !list) return;
@@ -7340,7 +7356,7 @@ function updateInitiativeTrack(state){
     if(!actor || !(actor.hp > 0)) continue;
     if(monster){
       if(!actor.initiative_engaged || _monstroOcultadoParaJogador(actor)
-        || (!master && !vision.has(actor.pos?.join(',')))) continue;
+        || (!master && (actor.fila_oculta || !vision.has(actor.pos?.join(','))))) continue;
     } else if(entry.kind !== 'player' || actor.alive === false || (actor.connected === false && !actor.test_hero)
       || actor.fora_masmorra || actor.fosso_oculto) continue;
     const portrait = _retratoDoAtor(actor, monster);
@@ -7348,6 +7364,10 @@ function updateInitiativeTrack(state){
       key: _initiativeActorKey(entry),
       id: String(entry.id),
       monster,
+      tipo: monster ? String(actor.type || '') : '',
+      oculto: !!(monster && actor.fila_oculta),
+      // Controles do Mestre só em monstro que ainda vai agir nesta rodada (não o atual, não na prévia).
+      mexivel: !!(master && monster && _initiativeActorKey(entry) !== currentKey && !previa),
       portrait,
       name: String(actor.name || actor.class_id || actor.type || actor.id),
       icon: actor.emoji || (monster ? '👹' : '🛡️'),
@@ -7373,13 +7393,15 @@ function updateInitiativeTrack(state){
   track.setAttribute('aria-label', title);
   const focusedKey = list.contains(document.activeElement) ? document.activeElement.dataset.actorKey : null;
   let focusTarget = null;
-  list.replaceChildren(...entries.map(({key, id, monster, portrait, name, icon, conds}, index) => {
+  const grupos = GS.filaAgrupada(entries.map(e => ({monster: e.monster, tipo: e.tipo})));
+  list.replaceChildren(...entries.map(({key, id, monster, oculto, mexivel, portrait, name, icon, conds}, index) => {
     // Na prévia do Esperar ninguém está "agora": quem esperou aparece no fim, tracejado.
     const esperando = previa && key === currentKey;
     const active = !previa && key === currentKey;
     const item = document.createElement('div');
     item.className = `initiative-actor ${monster ? 'is-monster' : 'is-hero'}${active ? ' is-current' : ''}${esperando ? ' is-esperando' : ''}`;
     item.setAttribute('role', 'listitem');
+    if(oculto) item.classList.add('is-oculto');
     if(active) item.setAttribute('aria-current', 'step');
     const button = document.createElement('button');
     button.type = 'button';
@@ -7409,6 +7431,19 @@ function updateInitiativeTrack(state){
     label.textContent = name;
     button.append(frame, position, label);
     item.appendChild(button);
+    if(grupos[index] > 1){
+      const g = document.createElement('span');
+      g.className = 'initiative-grupo';
+      g.textContent = `×${grupos[index]}`;
+      item.appendChild(g);
+    }
+    if(mexivel) item.appendChild(_filaMestreControles(id));
+    else if(oculto && master){
+      const o = document.createElement('span');
+      o.className = 'initiative-oculto-marca';
+      o.textContent = '🙈';
+      item.appendChild(o);
+    }
     if(conds && conds.length) item.appendChild(_condsIniciativaEl(conds));
     return item;
   }));
