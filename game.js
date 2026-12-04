@@ -27176,9 +27176,16 @@ function _mpWireCena(host, state){
   host.querySelectorAll('[data-cena]').forEach(el => {
     const k = el.dataset.cena;
     if(k === 'pv') return;
-    const ev = (el.tagName === 'INPUT') ? 'input' : 'change';
-    el.addEventListener(ev, () => { c[k] = el.value; if(k === 'itipo'){ c.item_id = null; } if(el.tagName !== 'INPUT' || k === 'mq' || k === 'iq'){ if(ev === 'change') renderMasterPanel(GS.gameState); } });
-    if(el.tagName === 'INPUT') el.addEventListener('change', () => renderMasterPanel(GS.gameState));
+    const busca = (k === 'mq' || k === 'iq');
+    el.addEventListener(busca ? 'input' : 'change', () => {
+      c[k] = el.value;
+      if(k === 'itipo') c.item_id = null;
+      renderMasterPanel(GS.gameState);
+      if(busca){   // o painel é redesenhado: devolve o foco e o cursor ao campo de busca
+        const novo = document.querySelector(`[data-cena="${k}"]`);
+        if(novo){ novo.focus(); const n = novo.value.length; novo.setSelectionRange(n, n); }
+      }
+    });
   });
   host.querySelectorAll('[data-cena-ato]').forEach(b => b.onclick = () => {
     const ato = b.dataset.cenaAto;
