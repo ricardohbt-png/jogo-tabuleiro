@@ -2320,6 +2320,10 @@ window.LANG_ERROS = {
   "erro.bolsa_do_monstro_cheia": {"en": "The monster's bag is full.", "pt": "A bolsa do monstro está cheia."},
   "erro.heroi_sob_comando": {"en": "Your hero is under another's command this turn.", "pt": "Seu herói está sob comando de outro neste turno."},
   "erro.encerre_a_vez_do_monstro_antes": {"en": "End the monster's turn first.", "pt": "Encerre a vez do monstro antes."},
-  "erro.valor_invalido": {"en": "Invalid value.", "pt": "Valor inválido."}
+  "erro.valor_invalido": {"en": "Invalid value.", "pt": "Valor inválido."},
+  "erro.fila_so_mestre": {"en": "Only the Master can change the turn order.", "pt": "Só o Mestre pode mudar a ordem dos turnos."},
+  "erro.fila_ator_invalido": {"en": "That monster is not in the fight.", "pt": "Esse monstro não está na luta."},
+  "erro.fila_ja_agiu": {"en": "Only monsters that have not acted yet this round can be moved.", "pt": "Só dá para mexer em monstros que ainda não agiram nesta rodada."},
+  "erro.fila_nada_a_fazer": {"en": "There is nothing to change in the order.", "pt": "Não há o que mudar na ordem."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_ERROS);

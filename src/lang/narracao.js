@@ -3605,6 +3605,9 @@ window.LANG_NARRACAO = {
   "narracao.comandado_ataca_aliado_erra": {"en": "⚔️ **{heroi}**, commanded, attacks **{alvo}** and misses.", "pt": "⚔️ **{heroi}**, sob comando, ataca **{alvo}** e erra."},
   "narracao.comandado_ataca_aliado_acerta": {"en": "⚔️ **{heroi}**, commanded, hits **{alvo}** for {dmg} damage.", "pt": "⚔️ **{heroi}**, sob comando, atinge **{alvo}** com {dmg} de dano."},
   "narracao.mestre_cria_monstro_na_cena": {"en": "🎬 **{monstro}** appears on the scene.", "pt": "🎬 **{monstro}** surge na cena."},
-  "narracao.mestre_remove_monstro_da_cena": {"en": "🎬 **{monstro}** leaves the scene.", "pt": "🎬 **{monstro}** sai da cena."}
+  "narracao.mestre_remove_monstro_da_cena": {"en": "🎬 **{monstro}** leaves the scene.", "pt": "🎬 **{monstro}** sai da cena."},
+  "narracao.mestre_fila_adia": {"en": "⏭ {monstro} is held back to the end of the round.", "pt": "⏭ {monstro} fica para o fim da rodada."},
+  "narracao.mestre_fila_pula": {"en": "⤼ {monstro} sits this round out.", "pt": "⤼ {monstro} fica de fora desta rodada."},
+  "narracao.mestre_fila_agrupa": {"en": "👥 {n} of the same kind act together, starting with {monstro}.", "pt": "👥 {n} do mesmo tipo agem em sequência, a começar por {monstro}."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_NARRACAO);
