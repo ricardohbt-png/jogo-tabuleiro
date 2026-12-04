@@ -1,5 +1,8 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Lista de monstros filtrável no painel do Mestre (2026-12-04)
+
+Com mais de 3 monstros, a aba Monstros mostra busca por texto (nome ou tipo, sem acento nem caixa), filtro por modo de controle (Auto/Semi/Manual; quem não tem `control_mode` conta como Auto), "só acordados" e o botão "Selecionar os exibidos" (soma os acordados filtrados à seleção em lote). O filtro é puro, `GS.filtrarMonstros(monstros, {q, modo, acordados})`, e fica em `window._mfiltro` porque o painel é redesenhado a cada estado. Só muda o que a lista MOSTRA: dormentes continuam não selecionáveis e nada vai ao servidor. Teste: `node tools/test_mestre_filtro_monstros_cliente.js`.
 ### Desfazer movimento do monstro pelo Mestre (2026-12-04)
 
 Na janela Manual, `mestre_desfazer_movimento {monster_id}` volta o monstro ao ponto anterior ao último comando de andar. Mesmo molde do desfazer do herói: `handle_mestre_mover_monstro_para` empilha em `_desfazer_mon[id]` uma cópia da ficha + `_desfazer_mundo()` e descarta se o monstro não andou; `_pode_desfazer_monstro` só vale se o mundo é o mesmo e as ÚNICAS diferenças na ficha são as de `DESFAZER_MON_CHAVES` (as do herói + `master_moves_left`, `_water_moves_left`, `_master_touched`, `_moved_this_turn`), então PV, ação gasta, status ou item pego bloqueiam sem lista de casos. **Chave nova que o passo do monstro mexer e não estiver na lista bloqueia o desfazer** (falha segura). A pilha zera a cada janela (`_preparar_janela_controle_monstro`). Vale para Mestre, Comando e Dominar Mente (`_manual_control_kind`). `master_manual.pode_desfazer` alimenta o botão ↶ da barra e o Ctrl+Z. Teste: `python -X utf8 tools/test_mestre_desfazer_monstro.py`.
