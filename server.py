@@ -23595,6 +23595,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         await self._isolar(lobo_corpo(pid), f"turno licantropo de {pid}")
                         await self._advance_initiative()
                     self.initiative_task = asyncio.create_task(lobo_step(actor["id"]))
+                elif (p.get("controle_inimigo") or {}).get("modo") == "ia":
+                    # Sem Mestre: a IA joga a vez do herói comandado contra os aliados dele.
+                    self._cancelar_timer_turno()
+                    self.initiative_task = asyncio.create_task(self._ia_joga_heroi_comandado(p))
             else:
                 await self._advance_initiative()
             return
@@ -32020,6 +32024,17 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     await self.gm_phase(m)   # só resolve via IA se o mestre não tinha agido
             self.master_manual_event.set()   # libera _master_manual_window â†’ o turno avanÃ§a
         await self.gm_say(T("narracao.o_mestre_caiu_os_monstros_voltam_ao_cont"))
+        # Herói que o Mestre estava jogando: a procuração volta ao dono e a IA termina a vez dele.
+        for hero in list(self.players.values()):
+            marca = hero.get("controle_inimigo") or {}
+            if marca.get("modo") == "mestre" and marca.get("ativo") and hero.get("alive"):
+                marca["modo"] = "ia"
+                original = hero.pop("_controlador_original", None)
+                if original is None:
+                    hero.pop("controlador", None)
+                else:
+                    hero["controlador"] = original
+                await self._ia_joga_heroi_comandado(hero)
         await self.push_state()
 
     def _montar_cargas_ataque(self, m):
@@ -50407,11 +50422,49 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         marca["modo"] = "ia"
         await self.gm_say(T("narracao.heroi_sob_comando_ia", heroi=p["name"]))
-        await self._isolar(self._ia_joga_heroi_comandado(p), f"IA joga herói comandado {p['id']}")
+
+    def _aliados_do_heroi_comandado(self, hero):
+        return [q for q in self.players.values()
+                if q is not hero and q.get("alive") and q.get("class_id") and not q.get("is_master")
+                and q.get("pos") and q["pos"][0] >= 0 and not q.get("fora_masmorra")]
+
+    async def _ia_heroi_passo_ate(self, hero, alvo):
+        """Um passo rumo a uma casa de onde a arma alcança o aliado. False se não há como andar."""
+        w = hero.get("weapon") or {}
+        raio = max(1, int(w.get("range") or 1))
+        ax, ay = alvo["pos"]
+        destinos = {(x, y) for x in range(ax - raio, ax + raio + 1) for y in range(ay - raio, ay + raio + 1)
+                    if (x, y) != (ax, ay) and self._bot_casa_livre(hero, x, y)}
+        caminho = self._bot_caminho(hero, destinos)
+        if not caminho:
+            return False
+        antes = list(hero["pos"])
+        await self.handle_move(hero["id"], caminho[0][0] - antes[0], caminho[0][1] - antes[1], _push=False)
+        return list(hero["pos"]) != antes
+
+    async def _ia_heroi_acoes(self, hero):
+        for _ in range(8):
+            if not hero.get("alive"):
+                return
+            alvos = self._aliados_do_heroi_comandado(hero)
+            if not alvos:
+                return
+            alvo = min(alvos, key=lambda q: (max(abs(hero["pos"][0] - q["pos"][0]),
+                                                 abs(hero["pos"][1] - q["pos"][1])), q["id"]))
+            if not hero.get("action_done") and self._alvo_aliado_ao_alcance_da_arma(hero, alvo):
+                await self._heroi_ataca_aliado(hero, alvo)
+                return
+            if int(hero.get("moves_left", 0) or 0) <= 0 or not await self._ia_heroi_passo_ate(hero, alvo):
+                return
 
     async def _ia_joga_heroi_comandado(self, hero):
-        """A IA joga a vez do herói comandado contra os aliados dele (implementada na tarefa da IA)."""
-        return
+        """A IA joga a vez do herói comandado contra os aliados dele: vai até o mais próximo e ataca.
+        Qualquer falha é isolada e a vez termina sempre (a iniciativa nunca trava)."""
+        await self._isolar(self._ia_heroi_acoes(hero), f"IA joga herói comandado {hero.get('id')}")
+        if hero.get("alive") and hero.get("controle_inimigo"):
+            await self._isolar(self.handle_end_turn(hero["id"]), f"IA encerra a vez do comandado {hero.get('id')}")
+            if hero.get("controle_inimigo"):
+                self._liberar_controle_heroi(hero)
 
     def _alvo_aliado_ao_alcance_da_arma(self, hero, alvo):
         """Alcance simples do ataque de um herói comandado contra um aliado (corpo a corpo ou a distância)."""

@@ -166,5 +166,70 @@ class AtaqueAoAliadoTests(unittest.TestCase):
         self.assertLess(r.players["p1"]["hp"], vida)
 
 
+def com_ia(posp1=(9, 6)):
+    r, erros = sala(com_mestre=False)
+    r.explored = {(x, y) for y in range(len(r.tiles)) for x in range(len(r.tiles[0]))}
+    r.players["p1"]["pos"] = list(posp1)
+    return r, erros
+
+
+def jogar_ia(r, pid="p0"):
+    h = r.players[pid]
+    r._tomar_controle_heroi(h, "harpia_1")
+    comecar_vez(r, pid)
+    asyncio.run(r._ia_joga_heroi_comandado(h))
+    return h
+
+
+class IATests(unittest.TestCase):
+    def test_ia_ataca_o_aliado_mais_proximo_e_encerra_a_vez(self):
+        r, _ = com_ia(); acertar(r)
+        r.players["p2"] = S.make_player("p2", "Cris", "rogue", 2)
+        r.players["p2"].update(hp=40, max_hp=40, alive=True, connected=True, pos=[12, 6])
+        vida1, vida2 = r.players["p1"]["hp"], r.players["p2"]["hp"]
+        h = jogar_ia(r)
+        self.assertLess(r.players["p1"]["hp"], vida1)
+        self.assertEqual(r.players["p2"]["hp"], vida2)
+        self.assertNotIn("controle_inimigo", h)
+
+    def test_ia_anda_ate_o_aliado_e_ataca_se_chegar(self):
+        r, _ = com_ia(posp1=(11, 6)); acertar(r)
+        vida = r.players["p1"]["hp"]
+        h = jogar_ia(r)
+        self.assertLess(r.players["p1"]["hp"], vida)
+        self.assertLessEqual(max(abs(h["pos"][0] - 11), abs(h["pos"][1] - 6)), 1)
+
+    def test_aliado_longe_demais_so_se_aproxima(self):
+        r, _ = com_ia(posp1=(30, 6)); acertar(r)
+        vida = r.players["p1"]["hp"]; x0 = r.players["p0"]["pos"][0]
+        h = jogar_ia(r)
+        self.assertEqual(r.players["p1"]["hp"], vida)
+        self.assertGreater(h["pos"][0], x0)
+
+    def test_sem_aliado_vivo_encerra_a_vez(self):
+        r, _ = com_ia(); r.players["p1"]["alive"] = False
+        h = jogar_ia(r)
+        self.assertNotIn("controle_inimigo", h)
+
+    def test_excecao_na_ia_nao_trava_a_iniciativa(self):
+        r, _ = com_ia()
+        async def quebra(*a, **k): raise RuntimeError("boom")
+        r._heroi_ataca_aliado = quebra
+        h = jogar_ia(r)
+        self.assertNotIn("controle_inimigo", h)            # a vez foi encerrada mesmo assim
+
+    def test_mestre_que_cai_passa_a_vez_para_a_ia(self):
+        r, _ = sala(); r.explored = {(x, y) for y in range(len(r.tiles)) for x in range(len(r.tiles[0]))}
+        acertar(r)
+        h = sob_controle(r)
+        self.assertEqual(h["controle_inimigo"]["modo"], "mestre")
+        r.connections.pop("mestre")
+        vida = r.players["p1"]["hp"]
+        asyncio.run(r._on_master_disconnect())
+        self.assertLess(r.players["p1"]["hp"], vida)
+        self.assertNotIn("controle_inimigo", h)
+        self.assertIsNone(h.get("controlador"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
