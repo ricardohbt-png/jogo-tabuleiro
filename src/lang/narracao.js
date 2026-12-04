@@ -3610,6 +3610,9 @@ window.LANG_NARRACAO = {
   "narracao.mestre_premia_ouro": {"en": "💰 The Master rewards {heroi} with {n} gold.", "pt": "💰 O Mestre premia {heroi} com {n} de ouro."},
   "narracao.mestre_premia_xp": {"en": "✨ The Master rewards {heroi} with {n} XP.", "pt": "✨ O Mestre premia {heroi} com {n} XP."},
   "narracao.mestre_premia_item": {"en": "🎁 The Master gives {item} to {heroi}.", "pt": "🎁 O Mestre entrega {item} a {heroi}."},
-  "narracao.mestre_premia_item_cheio": {"en": "🎒 {heroi} has no room for {item}.", "pt": "🎒 {heroi} não tem espaço para {item}."}
+  "narracao.mestre_premia_item_cheio": {"en": "🎒 {heroi} has no room for {item}.", "pt": "🎒 {heroi} não tem espaço para {item}."},
+  "narracao.mestre_fila_adia": {"en": "⏭ {monstro} is held back to the end of the round.", "pt": "⏭ {monstro} fica para o fim da rodada."},
+  "narracao.mestre_fila_pula": {"en": "⤼ {monstro} sits this round out.", "pt": "⤼ {monstro} fica de fora desta rodada."},
+  "narracao.mestre_fila_agrupa": {"en": "👥 {n} of the same kind act together, starting with {monstro}.", "pt": "👥 {n} do mesmo tipo agem em sequência, a começar por {monstro}."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_NARRACAO);

@@ -12523,6 +12523,10 @@ window.LANG_INTERFACE = {
   "ui.mestre.premio.ouro": {"en":"Gold","pt":"Ouro"},
   "ui.mestre.premio.buscar_item": {"en":"Search item…","pt":"Buscar item…"},
   "ui.mestre.premio.sem_item": {"en":"(no item)","pt":"(sem item)"},
-  "ui.mestre.premio.dar": {"en":"Give","pt":"Dar"}
+  "ui.mestre.premio.dar": {"en":"Give","pt":"Dar"},
+  "ui.mestre.fila.adiar": {"en":"Hold to the end of the round","pt":"Deixar para o fim da rodada"},
+  "ui.mestre.fila.pular": {"en":"Skip this round","pt":"Pular esta rodada"},
+  "ui.mestre.fila.agrupar": {"en":"Group the same kind to act together","pt":"Agrupar os do mesmo tipo em sequência"},
+  "ui.mestre.fila.esconder": {"en":"Hide from / show to the players","pt":"Esconder dos / mostrar aos jogadores"}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);

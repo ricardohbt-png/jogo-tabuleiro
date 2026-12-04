@@ -2323,6 +2323,10 @@ window.LANG_ERROS = {
   "erro.valor_invalido": {"en": "Invalid value.", "pt": "Valor inválido."},
   "erro.premio_so_mestre": {"en": "Only the Master can hand out rewards.", "pt": "Só o Mestre pode dar prêmios."},
   "erro.premio_invalido": {"en": "Invalid reward: give XP, gold (0 to 99999) or a valid item.", "pt": "Prêmio inválido: informe XP, ouro (0 a 99999) ou um item válido."},
-  "erro.premio_sem_heroi": {"en": "No living hero to receive the reward.", "pt": "Nenhum herói vivo para receber o prêmio."}
+  "erro.premio_sem_heroi": {"en": "No living hero to receive the reward.", "pt": "Nenhum herói vivo para receber o prêmio."},
+  "erro.fila_so_mestre": {"en": "Only the Master can change the turn order.", "pt": "Só o Mestre pode mudar a ordem dos turnos."},
+  "erro.fila_ator_invalido": {"en": "That monster is not in the fight.", "pt": "Esse monstro não está na luta."},
+  "erro.fila_ja_agiu": {"en": "Only monsters that have not acted yet this round can be moved.", "pt": "Só dá para mexer em monstros que ainda não agiram nesta rodada."},
+  "erro.fila_nada_a_fazer": {"en": "There is nothing to change in the order.", "pt": "Não há o que mudar na ordem."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_ERROS);
