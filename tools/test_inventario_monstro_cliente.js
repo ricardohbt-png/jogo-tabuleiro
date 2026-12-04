@@ -110,5 +110,22 @@ console.log('[9] gestos do inventário do monstro: direito e duplo clique usam; 
   el.h.contextmenu({ preventDefault() { prevenido = true; } }); check('clique direito usa e bloqueia o menu do navegador', usos === 1 && prevenido);
   el.h.dblclick({}); check('duplo clique usa', usos === 2);
 }
+console.log('[10] equipar/desequipar: equipamento da bolsa e flags por célula');
+{
+  const m = { id: 'g', type: 'goblin', equipment_items: [{ id: 'escudo_p', name: 'Escudo Pequeno', kind: 'shield', item_slot: 'shield', _do_mestre: true }],
+    equipment_bag_gear: [{ id: 'sword', name: 'Espada Curta', die: '1d6' }],
+    equipment_consumables: [{ id: 'health_potion_small', name: 'Poção', effect: 'heal' }] };
+  const inv = GS.inventarioMonstro(m);
+  const eq = inv.bolsa.find(i => i.id === 'sword');
+  check('equipamento da bolsa aparece como equipável', !!eq && eq.equipavel === true);
+  check('consumível não é equipável', !inv.bolsa.find(i => i.id === 'health_potion_small').equipavel);
+  check('item vestido tem slot desequipável', slot(inv, 'off_hand').desequipavel === true);
+  check('slot vazio não é desequipável', !slot(inv, 'weapon').desequipavel);
+  const fonte = fs.readFileSync(path.join(__dirname, '..', 'src', 'gameState.js'), 'utf8');
+  const servidor = fs.readFileSync(path.join(__dirname, '..', 'server.py'), 'utf8');
+  for (const t of ['mestre_equipar_item', 'mestre_desequipar_item']) {
+    check('cliente e servidor falam ' + t, fonte.includes("type: '" + t + "'") && servidor.includes('t == "' + t + '"'));
+  }
+}
 console.log(`\n${FAIL ? '❌ FALHOU' : '✅ OK'} (${PASS} ok, ${FAIL} falha)`);
 process.exit(FAIL ? 1 : 0);

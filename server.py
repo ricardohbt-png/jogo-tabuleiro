@@ -14304,6 +14304,98 @@ def trap_xp(cr):
     """XP de uma armadilha derivado do seu cr (dividido entre os heróis vivos)."""
     return round(float(cr) * TRAP_XP_POR_CR)
 
+def _contribuicao_equipamento_monstro(m, items):
+    """O que o equipamento `items` concede à ficha do monstro (função pura, só somas)."""
+    ac_bonus = sum(int(item.get("ac_bonus", 0) or 0) for item in items)
+    ac_bonus += sum(int(item.get("value", 0) or 0) for item in items if item.get("effect") == "def_")
+    # O Bardo usa CA base 13 já contando o Manto inicial da ficha de classe;
+    # as outras armaduras sorteadas substituem esse manto, sem somar sobre ele.
+    if _eh_bardo(m):
+        ac_bonus = max(0, ac_bonus - 1)
+    atk_bonus = sum(int(item.get("value", 0) or 0) for item in items if item.get("effect") == "atk")
+    atk_bonus += sum(int(item.get("atk_bonus", 0) or 0) for item in items if item.get("die"))
+    damage_bonus = sum(int(b.get("value", 0) or 0) for item in items
+                       for b in [item, *(item.get("bonuses") or [])]
+                       if b.get("effect") == "damage_bonus")
+    damage_bonus += sum(int(item.get("damage_bonus", 0) or 0)
+                        + int(item.get("dmg_bonus", 0) or 0)
+                        for item in items if item.get("die"))
+    def _soma(efeito):
+        return sum(int(item.get("value", 0) or 0) for item in items if item.get("effect") == efeito)
+    vision_bonus = sum(int(b.get("value", 0) or 0) for item in items
+                       for b in [item, *(item.get("bonuses") or [])]
+                       if b.get("effect") == "vision")
+    return {"ac": ac_bonus, "atk": atk_bonus, "dmg": damage_bonus, "vision": vision_bonus,
+            "hp": _soma("maxhp"), "move": _soma("spd"),
+            "spell_dc": _soma("spell_dc"), "spell_area": _soma("spell_area")}
+
+
+def _ataque_da_arma_monstro(m, weapon, configured_attack):
+    """Ataque do monstro a partir da arma equipada (spawn e troca de equipamento)."""
+    attr = "dex" if weapon.get("stat") == "dex" or (m.get("type") == "bandido" or _eh_bardo(m)) else "str_"
+    atk_bonus = int(m.get("base_attack_bonus", 0)) + mod(m.get(attr, 10))
+    return {
+        "name": weapon.get("name", "Arma"), "atk_bonus": atk_bonus,
+        "damage": weapon["die"], "damage_types": [DMG_PHYSICAL],
+        "num_attacks": 1, "attack_attribute": attr,
+        "damage_attribute": attr, "apply_attribute_damage": True,
+        "attribute_mod_base": mod(m.get(attr, 10)),
+        "base_attack_bonus": int(m.get("base_attack_bonus", 0)),
+        "range": weapon.get("range"), "reach": weapon.get("reach"),
+        "categoria": weapon.get("categoria"),
+        "equipment_weapon_id": weapon.get("id"),
+        "silver": bool(weapon.get("silver")),
+        "magical": bool(weapon.get("magical")),
+        "ignora_reducao_dano": int(weapon.get("ignora_reducao_dano", 0) or 0),
+        "on_hit": configured_attack.get("on_hit"),
+        "on_hit_effect": configured_attack.get("on_hit_effect"),
+        "poison_dc": configured_attack.get("poison_dc"),
+        "extra_damage": configured_attack.get("extra_damage"),
+        "extra_damage_types": configured_attack.get("extra_damage_types", []),
+    }
+
+
+def _recalcular_equipamento_monstro(m):
+    """Reaplica o equipamento ATUAL (`equipment_items`) à ficha: soma só a diferença para o que
+    já foi aplicado (`_equip_aplicado`), então bônus de poção, corrosão e outros ajustes ficam."""
+    items = m.get("equipment_items") or []
+    chaves = ("ac", "atk", "dmg", "vision", "hp", "move", "spell_dc", "spell_area")
+    novo = _contribuicao_equipamento_monstro(m, items)
+    velho = m.get("_equip_aplicado") or {k: 0 for k in chaves}
+    d = {k: int(novo.get(k, 0)) - int(velho.get(k, 0)) for k in chaves}
+
+    def _campo(nome, delta, total):
+        valor = int(m.get(nome, 0) or 0) + delta
+        if total or valor:
+            m[nome] = valor if valor else 0
+        if not m.get(nome):
+            m.pop(nome, None)
+
+    m["ac"] += d["ac"]
+    _campo("equipment_ac_bonus", d["ac"], novo["ac"])
+    _campo("equipment_attack_bonus", d["atk"], novo["atk"])
+    _campo("equipment_damage_bonus", d["dmg"], novo["dmg"])
+    _campo("equipment_vision_bonus", d["vision"], novo["vision"])
+    _campo("equipment_hp_bonus", d["hp"], novo["hp"])
+    m["max_hp"] += d["hp"]
+    m["hp"] = max(1, min(m["max_hp"], m["hp"] + max(0, d["hp"])))
+    m["movement"] += d["move"]
+    _campo("equipment_movement_bonus", d["move"], novo["move"])
+    _campo("gear_spell_dc_bonus", d["spell_dc"], novo["spell_dc"])
+    _campo("gear_spell_area_bonus", d["spell_area"], novo["spell_area"])
+    weapon = next((it for it in items if it.get("die")), None)
+    atual = (m.get("equipped_weapon") or {}).get("id")
+    if (weapon or {}).get("id") != atual:
+        base = deepcopy(m.get("equipment_base_attacks") or m.get("attacks") or [])
+        if weapon:
+            m["attacks"] = [_ataque_da_arma_monstro(m, weapon, (base or [{}])[0])]
+            m["equipped_weapon"] = weapon
+        else:
+            m["attacks"] = base
+            m.pop("equipped_weapon", None)
+    m["_equip_aplicado"] = dict(novo)
+
+
 def _aplicar_equipamentos_monstro(m):
     """Equipa a criatura com itens da mesma loja usada pelos heróis.
 
@@ -14329,27 +14421,7 @@ def _aplicar_equipamentos_monstro(m):
     weapon = next((item for item in items if item.get("die")), None)
     if weapon:
         configured_attack = (m.get("attacks") or [{}])[0]
-        attr = "dex" if weapon.get("stat") == "dex" or (m.get("type") == "bandido" or _eh_bardo(m)) else "str_"
-        atk_bonus = int(m.get("base_attack_bonus", 0)) + mod(m.get(attr, 10))
-        m["attacks"] = [{
-            "name": weapon.get("name", "Arma"), "atk_bonus": atk_bonus,
-            "damage": weapon["die"], "damage_types": [DMG_PHYSICAL],
-            "num_attacks": 1, "attack_attribute": attr,
-            "damage_attribute": attr, "apply_attribute_damage": True,
-            "attribute_mod_base": mod(m.get(attr, 10)),
-            "base_attack_bonus": int(m.get("base_attack_bonus", 0)),
-            "range": weapon.get("range"), "reach": weapon.get("reach"),
-            "categoria": weapon.get("categoria"),
-            "equipment_weapon_id": weapon.get("id"),
-            "silver": bool(weapon.get("silver")),
-            "magical": bool(weapon.get("magical")),
-            "ignora_reducao_dano": int(weapon.get("ignora_reducao_dano", 0) or 0),
-            "on_hit": configured_attack.get("on_hit"),
-            "on_hit_effect": configured_attack.get("on_hit_effect"),
-            "poison_dc": configured_attack.get("poison_dc"),
-            "extra_damage": configured_attack.get("extra_damage"),
-            "extra_damage_types": configured_attack.get("extra_damage_types", []),
-        }]
+        m["attacks"] = [_ataque_da_arma_monstro(m, weapon, configured_attack)]
         m["equipped_weapon"] = weapon
         if m.get("type") == "bandido" and m.get("bandido_segunda_adaga"):
             second_attack = deepcopy(m["attacks"][0])
@@ -14358,49 +14430,28 @@ def _aplicar_equipamentos_monstro(m):
             second_attack["categoria"] = "perfurante"
             m["attacks"].append(second_attack)
 
-    ac_bonus = sum(int(item.get("ac_bonus", 0) or 0) for item in items)
-    ac_bonus += sum(int(item.get("value", 0) or 0) for item in items if item.get("effect") == "def_")
-    # O Bardo usa CA base 13 já contando o Manto inicial da ficha de classe;
-    # as outras armaduras sorteadas substituem esse manto, sem somar sobre ele.
-    if _eh_bardo(m):
-        ac_bonus = max(0, ac_bonus - 1)
-    if ac_bonus:
-        m["ac"] += ac_bonus
-        m["equipment_ac_bonus"] = ac_bonus
-    atk_bonus = sum(int(item.get("value", 0) or 0) for item in items if item.get("effect") == "atk")
-    atk_bonus += sum(int(item.get("atk_bonus", 0) or 0) for item in items if item.get("die"))
-    if atk_bonus:
-        m["equipment_attack_bonus"] = atk_bonus
-    damage_bonus = sum(int(b.get("value", 0) or 0) for item in items
-                       for b in [item, *(item.get("bonuses") or [])]
-                       if b.get("effect") == "damage_bonus")
-    damage_bonus += sum(int(item.get("damage_bonus", 0) or 0)
-                        + int(item.get("dmg_bonus", 0) or 0)
-                        for item in items if item.get("die"))
-    if damage_bonus:
-        m["equipment_damage_bonus"] = damage_bonus
-    vision_bonus = sum(int(b.get("value", 0) or 0) for item in items
-                       for b in [item, *(item.get("bonuses") or [])]
-                       if b.get("effect") == "vision")
-    if vision_bonus:
-        m["equipment_vision_bonus"] = vision_bonus
-    hp_bonus = sum(int(item.get("value", 0) or 0) for item in items if item.get("effect") == "maxhp")
-    if hp_bonus:
-        m["max_hp"] += hp_bonus
-        m["hp"] += hp_bonus
-        m["equipment_hp_bonus"] = hp_bonus
-    move_bonus = sum(int(item.get("value", 0) or 0) for item in items if item.get("effect") == "spd")
-    if move_bonus:
-        m["movement"] += move_bonus
-        m["equipment_movement_bonus"] = move_bonus
-    spell_dc_bonus = sum(int(item.get("value", 0) or 0) for item in items
-                         if item.get("effect") == "spell_dc")
-    if spell_dc_bonus:
-        m["gear_spell_dc_bonus"] = spell_dc_bonus
-    spell_area_bonus = sum(int(item.get("value", 0) or 0) for item in items
-                           if item.get("effect") == "spell_area")
-    if spell_area_bonus:
-        m["gear_spell_area_bonus"] = spell_area_bonus
+    contrib = _contribuicao_equipamento_monstro(m, items)
+    m["_equip_aplicado"] = dict(contrib)
+    if contrib["ac"]:
+        m["ac"] += contrib["ac"]
+        m["equipment_ac_bonus"] = contrib["ac"]
+    if contrib["atk"]:
+        m["equipment_attack_bonus"] = contrib["atk"]
+    if contrib["dmg"]:
+        m["equipment_damage_bonus"] = contrib["dmg"]
+    if contrib["vision"]:
+        m["equipment_vision_bonus"] = contrib["vision"]
+    if contrib["hp"]:
+        m["max_hp"] += contrib["hp"]
+        m["hp"] += contrib["hp"]
+        m["equipment_hp_bonus"] = contrib["hp"]
+    if contrib["move"]:
+        m["movement"] += contrib["move"]
+        m["equipment_movement_bonus"] = contrib["move"]
+    if contrib["spell_dc"]:
+        m["gear_spell_dc_bonus"] = contrib["spell_dc"]
+    if contrib["spell_area"]:
+        m["gear_spell_area_bonus"] = contrib["spell_area"]
     poison = (None if m.get("type") == "bandido" else next((
         item.get("veneno_id") for item in items
         if item.get("effect") == "coat_poison" and item.get("veneno_id")), None))
@@ -55742,6 +55793,68 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                             item=nome_item(item), attack_name=attack_name))
         return True
 
+    async def _erro_mestre(self, pid, chave):
+        await self.send_to(pid, {"type": "error", "msg": T(chave)})
+
+    def _slot_de_equipamento_monstro(self, item):
+        """Slot (categoria do herói) de um item que o monstro pode vestir; None se não é equipamento."""
+        cat = self._slot_category_for_item(item)
+        return cat if cat in ("weapon", "off_hand", "armor", "head", "boots", "ring") else None
+
+    def _duas_maos(self, item):
+        return bool(item.get("two_handed") or item.get("duas_maos"))
+
+    async def handle_mestre_equipar_item(self, pid, monster_id, item_id):
+        """Manual: o Mestre veste um equipamento da bolsa do monstro. Ação livre, como no herói;
+        o item do mesmo slot volta à bolsa e a ficha é recalculada (CA, ataque, dano, PV, movimento)."""
+        if not self._manual_control_kind(pid, monster_id):
+            return
+        m = self.monsters.get(monster_id)
+        if not m or m["hp"] <= 0:
+            return
+        bolsa = m.setdefault("equipment_bag_gear", [])
+        item = next((i for i in bolsa if i.get("id") == item_id), None)
+        if not item:
+            await self._erro_mestre(pid, "erro.item_nao_encontrado_no_inventario"); return
+        slot = self._slot_de_equipamento_monstro(item)
+        if not slot:
+            await self._erro_mestre(pid, "erro.item_nao_e_equipamento"); return
+        vestido = m.setdefault("equipment_items", [])
+        no_slot = [i for i in vestido if self._slot_de_equipamento_monstro(i) == slot]
+        if slot == "off_hand" and any(self._duas_maos(i) for i in vestido if self._slot_de_equipamento_monstro(i) == "weapon"):
+            await self._erro_mestre(pid, "erro.arma_de_duas_maos_ocupa_a_mao_do_escudo"); return
+        if slot == "weapon" and self._duas_maos(item) and any(
+                self._slot_de_equipamento_monstro(i) == "off_hand" for i in vestido):
+            await self._erro_mestre(pid, "erro.arma_de_duas_maos_ocupa_a_mao_do_escudo"); return
+        if len(no_slot) >= (2 if slot == "ring" else 1):
+            velho = no_slot[0]
+            vestido.remove(velho); bolsa.append(velho)
+        bolsa.remove(item)
+        item["_do_mestre"] = True
+        vestido.append(item)
+        _recalcular_equipamento_monstro(m)
+        self._debitar_acao_mestre(m, "livre", "item")
+        await self.gm_say(T("narracao.mestre_equipa_item_monstro", monstro=nome_criatura(m), item=nome_item(item)))
+        await self.push_state()
+
+    async def handle_mestre_desequipar_item(self, pid, monster_id, item_id):
+        """Manual: o Mestre tira um equipamento do monstro (vai para a bolsa); ação livre."""
+        if not self._manual_control_kind(pid, monster_id):
+            return
+        m = self.monsters.get(monster_id)
+        if not m or m["hp"] <= 0:
+            return
+        vestido = m.setdefault("equipment_items", [])
+        item = next((i for i in vestido if i.get("id") == item_id and self._slot_de_equipamento_monstro(i)), None)
+        if not item:
+            await self._erro_mestre(pid, "erro.item_nao_encontrado_no_inventario"); return
+        vestido.remove(item)
+        m.setdefault("equipment_bag_gear", []).append(item)
+        _recalcular_equipamento_monstro(m)
+        self._debitar_acao_mestre(m, "livre", "item")
+        await self.gm_say(T("narracao.mestre_desequipa_item_monstro", monstro=nome_criatura(m), item=nome_item(item)))
+        await self.push_state()
+
     async def handle_mestre_usar_item(self, pid, monster_id, item_id, target_id, tx, ty, attack_index=None):
         """Manual: o mestre usa um item de bolsa do monstro (equipment_consumables).
         Consumíveis de alvo-próprio = ação bônus; arremesso/pergaminho = principal.
@@ -61961,6 +62074,17 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 mroom_f["cleared"] = True
             return
 
+        # Equipamento que o Mestre mexeu (na bolsa ou vestido por ele) cai à parte; o resto segue as
+        # tabelas de cada espécie. Vestido pelo Mestre sai de equipment_items para não duplicar.
+        extras = [deepcopy(i) for i in (m.pop("equipment_bag_gear", None) or [])]
+        do_mestre = [i for i in (m.get("equipment_items") or []) if i.get("_do_mestre")]
+        for i in do_mestre:
+            m["equipment_items"].remove(i)
+            extras.append(deepcopy(i))
+        extras = [i for i in extras if not i.get("corrosion_destroyed")]
+        if extras:
+            self._spawn_monster_loot(list(m["pos"]), 0, extras)
+
         # Loot: monstros novos tÃªm tabela prÃ³pria por monstro; legados usam sala+65%
         mroom = next((r for r in self.rooms if r["id"] == m.get("room_id")), None)
 
@@ -65485,6 +65609,10 @@ async def handler(ws):
                         pid, msg.get("monster_id"), msg.get("spell_id"), msg.get("target_id"),
                         msg.get("tx"), msg.get("ty"), msg.get("dir"))
 
+                elif t == "mestre_equipar_item":
+                    if room: await room.handle_mestre_equipar_item(pid, msg.get("monster_id"), msg.get("item_id"))
+                elif t == "mestre_desequipar_item":
+                    if room: await room.handle_mestre_desequipar_item(pid, msg.get("monster_id"), msg.get("item_id"))
                 elif t == "mestre_usar_item":
                     if room: await room._run_smoke_capable_command(room.handle_mestre_usar_item(pid, msg.get("monster_id"), msg.get("item_id"), msg.get("target_id"), msg.get("tx"), msg.get("ty"), msg.get("attack_index")), "item manual com reação")
 
