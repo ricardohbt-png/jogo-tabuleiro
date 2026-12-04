@@ -109,5 +109,62 @@ class CicloDeVidaTests(unittest.TestCase):
         self.assertEqual(r.players["p0"]["controlador"], "conexao_dona")
 
 
+def sob_controle(r, pid="p0"):
+    r._tomar_controle_heroi(r.players[pid], "harpia_1")
+    comecar_vez(r, pid)
+    return r.players[pid]
+
+
+def acertar(r):
+    r._rolar_ataque = lambda *a, **k: (True, 15, 25, False, None)
+
+
+class AtaqueAoAliadoTests(unittest.TestCase):
+    def test_ataca_aliado_adjacente_rola_d20_contra_ca_e_gasta_acao(self):
+        r, erros = sala(); h = sob_controle(r); acertar(r)
+        vida = r.players["p1"]["hp"]
+        self.assertTrue(asyncio.run(r._heroi_ataca_aliado(h, r.players["p1"])))
+        self.assertLess(r.players["p1"]["hp"], vida)
+        self.assertTrue(h["action_done"])
+
+    def test_erro_no_d20_nao_causa_dano_mas_gasta_a_acao(self):
+        r, erros = sala(); h = sob_controle(r)
+        r._rolar_ataque = lambda *a, **k: (False, 3, 9, False, None)
+        vida = r.players["p1"]["hp"]
+        asyncio.run(r._heroi_ataca_aliado(h, r.players["p1"]))
+        self.assertEqual(r.players["p1"]["hp"], vida)
+        self.assertTrue(h["action_done"])
+
+    def test_acerto_passa_pelo_funil_de_dano_com_resistencia(self):
+        r, erros = sala(); h = sob_controle(r); acertar(r)
+        r.players["p1"].update(barreira_arcana_rodadas=3, barreira_arcana_reducao=999)
+        vida = r.players["p1"]["hp"]
+        asyncio.run(r._heroi_ataca_aliado(h, r.players["p1"]))
+        self.assertEqual(r.players["p1"]["hp"], vida)
+
+    def test_fora_do_alcance_recusa_sem_gastar(self):
+        r, erros = sala(); h = sob_controle(r); acertar(r)
+        r.players["p1"]["pos"] = [14, 6]
+        self.assertFalse(asyncio.run(r._heroi_ataca_aliado(h, r.players["p1"])))
+        self.assertFalse(h["action_done"])
+
+    def test_nao_ataca_a_si_nem_morto(self):
+        r, erros = sala(); h = sob_controle(r); acertar(r)
+        self.assertFalse(asyncio.run(r._heroi_ataca_aliado(h, h)))
+        r.players["p1"]["alive"] = False
+        self.assertFalse(asyncio.run(r._heroi_ataca_aliado(h, r.players["p1"])))
+        self.assertFalse(h["action_done"])
+
+    def test_mensagem_attack_em_aliado_so_vale_sob_controle(self):
+        r, erros = sala(); acertar(r)
+        vida = r.players["p1"]["hp"]
+        asyncio.run(r.handle_attack("p0", "p1"))            # sem controle: não é alvo válido
+        self.assertEqual(r.players["p1"]["hp"], vida)
+        r.players["p0"]["action_done"] = False
+        sob_controle(r)
+        asyncio.run(r.handle_attack("p0", "p1"))
+        self.assertLess(r.players["p1"]["hp"], vida)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

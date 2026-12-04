@@ -28143,6 +28143,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         p = self.players[pid]
         if not p["alive"] or self._acao_bloqueada(p): return
+        if target_id in self.players and (p.get("controle_inimigo") or {}).get("ativo"):
+            # Herói sob controle inimigo: o alvo é um aliado (só neste estado).
+            if await self._heroi_ataca_aliado(p, self.players[target_id]):
+                await self.push_state()
+            else:
+                await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_invalido")})
+            return
         machado_duplo_extra_attack = bool(p.get("machado_duplo_ataque_extra"))
 
         # â”€â”€ Status de veneno: petrificado nÃ£o age; cego nÃ£o usa ataque Ã  distÃ¢ncia â”€â”€
@@ -50405,6 +50412,45 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     async def _ia_joga_heroi_comandado(self, hero):
         """A IA joga a vez do herói comandado contra os aliados dele (implementada na tarefa da IA)."""
         return
+
+    def _alvo_aliado_ao_alcance_da_arma(self, hero, alvo):
+        """Alcance simples do ataque de um herói comandado contra um aliado (corpo a corpo ou a distância)."""
+        w = hero.get("weapon") or {}
+        alcance = int(w.get("range") or (2 if w.get("reach") in ("lanca", "cajado") else 1))
+        dist = max(abs(hero["pos"][0] - alvo["pos"][0]), abs(hero["pos"][1] - alvo["pos"][1]))
+        if dist > alcance:
+            return False
+        return dist <= 1 or self._tem_linha_de_visao(hero["pos"], alvo["pos"])
+
+    async def _heroi_ataca_aliado(self, hero, alvo):
+        """Ataque básico de um herói sob controle inimigo contra um aliado (d20 vs CA, dano da arma pelo
+        funil de dano). Gasta a ação principal; devolve False sem gastar nada se o ataque é inválido."""
+        if (not hero or not alvo or hero is alvo or not hero.get("alive") or not alvo.get("alive")
+                or alvo.get("id") not in self.players or hero.get("action_done")
+                or not (hero.get("controle_inimigo") or {}).get("ativo")):
+            return False
+        if not self._alvo_aliado_ao_alcance_da_arma(hero, alvo):
+            return False
+        self._face_toward(hero, alvo["pos"])
+        w = hero.get("weapon") or {}
+        atk = _hero_attack_bonus_with_weapon(hero, w) + int(w.get("atk_bonus", 0) or 0)
+        hit, roll, total, crit, _d = self._rolar_ataque(atk, alvo.get("ac", 10), False, False, atacante=hero)
+        hero["action_done"] = True
+        hero["fome"] = max(0, hero.get("fome", 0) - self._corpo_pesado(hero, 1))
+        await self.broadcast({"type": "dice_roll", "die": "d20", "value": roll, "label": T("dado.ataque"), "hit": hit, "crit": crit})
+        if not hit:
+            await self.gm_say(T("narracao.comandado_ataca_aliado_erra", heroi=hero["name"], alvo=alvo["name"]))
+            return True
+        die = w.get("die")
+        base = roll_dice(die) if die else 1
+        dmg = max(1, base + self._bonus_atributo_dano_arma(hero, w) + int(w.get("damage_bonus", 0) or 0))
+        if crit:
+            dmg *= 2
+        antes = alvo["hp"]
+        await self._aplicar_dano_alvo(alvo, dmg, DMG_PHYSICAL, killer_pid=hero["id"], is_attack=True)
+        await self.gm_say(T("narracao.comandado_ataca_aliado_acerta", heroi=hero["name"], alvo=alvo["name"],
+                            dmg=max(0, antes - alvo["hp"])))
+        return True
 
     def _liberar_controle_heroi(self, p):
         """Fim da vez (ou morte): devolve a procuração e apaga a marca."""
