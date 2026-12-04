@@ -1,5 +1,8 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Prêmio manual do Mestre (2026-12-04)
+
+Aba ⚠️ Mestre, seção 🎁: `mestre_premio {alvo, xp, ouro, item_id}` (`handle_mestre_premio`, só o Mestre, partida em andamento) dá XP, ouro e/ou um item a um herói vivo ou a `"todos"` (cada um recebe o valor CHEIO, não dividido). XP vai por `p["xp"]` + `_check_level_up`; ouro por `_ganhar_ouro` (Fortuna Roubada vale); item por `_resolve_reward_item` + `_route_acquired_item` (bolsa-primeiro) e, se não couber, o log avisa `mestre_premia_item_cheio`. Limites 0 a `PREMIO_MAX` (99999); pedido vazio, item inexistente ou alvo morto recusam. A lista de itens NÃO vai no `game_state` (revelaria o catálogo aos jogadores): o cliente a pede com `mestre_premio_catalogo` e recebe `premio_catalogo` só ele (`_cena_catalogo`). Filtro puro `GS.premioItens`. Testes: `python -X utf8 tools/test_mestre_premio.py` e `node tools/test_mestre_premio_cliente.js`.
 ### Rolagem livre do Mestre (2026-12-04)
 
 Aba ⚠️ Mestre, seção 🎲: `mestre_rolar {expr, rotulo, secreto}` (`handle_mestre_rolar`, só o Mestre, partida em andamento). A expressão é lida por `_rolagem_ler` (termos `NdM` com M em `ROLAGEM_LADOS` = d4/d6/d8/d10/d12/d20, constantes, `+`/`-`, até 12 dados, 40 caracteres; precisa de ao menos um dado), então nada passa pelo `roll_dice` livre. Cada dado sai como um `dice_roll` (o último leva `total`) com o rótulo `expr · rótulo`: público = `broadcast` + linha no log; **secreta** = `send_to` só ao Mestre + `rolagem_mestre` (toast com o total, evento `GS.on('rolagemMestre')`). O painel guarda o texto em `window._rolagem` porque é redesenhado a cada estado. Teste: `python -X utf8 tools/test_mestre_rolagem.py`.
