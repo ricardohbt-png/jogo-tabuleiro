@@ -12517,6 +12517,10 @@ window.LANG_INTERFACE = {
   "ui.mestre.cena.dar_bolsa": {"en": "Give (bag)", "pt": "Dar (bolsa)"},
   "ui.mestre.cena.dar_vestido": {"en": "Give (worn)", "pt": "Dar (vestido)"},
   "ui.mestre.cena.largar": {"en": "Drop on the ground (click on the map)", "pt": "Largar no chão (clicar no mapa)"},
-  "ui.mestre.cena.clique_mapa": {"en": "Click a tile on the map.", "pt": "Clique numa casa do mapa."}
+  "ui.mestre.cena.clique_mapa": {"en": "Click a tile on the map.", "pt": "Clique numa casa do mapa."},
+  "ui.mestre.fila.adiar": {"en":"Hold to the end of the round","pt":"Deixar para o fim da rodada"},
+  "ui.mestre.fila.pular": {"en":"Skip this round","pt":"Pular esta rodada"},
+  "ui.mestre.fila.agrupar": {"en":"Group the same kind to act together","pt":"Agrupar os do mesmo tipo em sequência"},
+  "ui.mestre.fila.esconder": {"en":"Hide from / show to the players","pt":"Esconder dos / mostrar aos jogadores"}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);
