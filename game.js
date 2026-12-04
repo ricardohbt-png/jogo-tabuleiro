@@ -27031,7 +27031,10 @@ function _mpTickRelogio(host){
 // mudança de modo (auto/semi/manual) + alvo do Semi.
 function _mpAbaMonstros(state){
   const mm = GS.masterManual();
-  const rows = (state.monsters || []).map(m => {
+  const fl = window._mfiltro;
+  const todos = state.monsters || [];
+  const visiveis = GS.filtrarMonstros(todos, fl);
+  const rows = visiveis.map(m => {
     const dormente = !m.alertado;
     const sel = _masterSel.has(m.id) ? ' sel' : '';
     const foco = String(window._mpFocoMid || '') === String(m.id) ? ' foco' : '';
@@ -27051,7 +27054,16 @@ function _mpAbaMonstros(state){
   }).join('');
   const heroOpts = (state.players || []).filter(p => p.alive)
     .map(p => `<option value="${_esc(p.id)}">${_esc(p.name)}</option>`).join('');
-  return `<div class="mestre-lista">${rows || '<div class="mestre-vazio">'+t('ui.mestre.nenhum_monstro_na_masmorra')+'</div>'}</div>
+  const filtrando = !!(fl.q || fl.modo || fl.acordados);
+  const op = (v, nome) => `<option value="${v}"${fl.modo === v ? ' selected' : ''}>${_esc(nome)}</option>`;
+  const filtro = todos.length > 3 ? `<div class="mestre-filtro" style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px">
+      <input data-mfiltro="q" placeholder="${_esc(t('ui.mestre.filtro.buscar'))}" value="${_esc(fl.q)}" style="flex:1 1 90px;min-width:0">
+      <select data-mfiltro="modo">${op('', t('ui.mestre.filtro.todos_modos'))}${op('auto', 'Auto')}${op('semi', 'Semi')}${op('manual', 'Manual')}</select>
+      <label style="font-size:.6rem"><input type="checkbox" data-mfiltro="acordados"${fl.acordados ? ' checked' : ''}> ${t('ui.mestre.filtro.acordados')}</label>
+      <button data-mfiltro-ato="selecionar" style="font-size:.6rem">${t('ui.mestre.filtro.selecionar')} (${visiveis.length}/${todos.length})</button>
+    </div>` : '';
+  const vazioTxt = filtrando && todos.length ? t('ui.mestre.filtro.nenhum') : t('ui.mestre.nenhum_monstro_na_masmorra');
+  return `${filtro}<div class="mestre-lista">${rows || '<div class="mestre-vazio">'+vazioTxt+'</div>'}</div>
     <div style="font-size:.6rem;color:var(--text2);margin-bottom:3px">${t('ui.mestre.selecionados_aplicar_todos', {n: _masterSel.size})}</div>
     <div class="mestre-modos" style="display:flex;gap:4px;margin-bottom:6px">
       <button data-modo="auto" style="flex:1" data-i18n="ui.mestre.auto">Auto</button>
@@ -27064,6 +27076,20 @@ function _mpAbaMonstros(state){
 }
 
 function _mpWireMonstros(host, state){
+  const fl = window._mfiltro;
+  host.querySelectorAll('[data-mfiltro]').forEach(el => {
+    const k = el.dataset.mfiltro;
+    el.addEventListener(el.tagName === 'INPUT' && el.type !== 'checkbox' ? 'input' : 'change', () => {
+      fl[k] = el.type === 'checkbox' ? el.checked : el.value;
+      renderMasterPanel(GS.gameState);
+      if(k === 'q'){ const n = document.querySelector('[data-mfiltro="q"]'); if(n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
+    });
+  });
+  const bSel = host.querySelector('[data-mfiltro-ato="selecionar"]');
+  if(bSel) bSel.onclick = () => {
+    for(const m of GS.filtrarMonstros(state.monsters || [], fl)) if(m.alertado) _masterSel.add(m.id);
+    renderMasterPanel(GS.gameState);
+  };
   host.querySelectorAll('.mestre-row[data-mid]').forEach(row => {
     row.onclick = () => {
       const mid = row.dataset.mid;
@@ -27183,6 +27209,8 @@ document.addEventListener('keydown', e => {
 // ── Aba 🎬 Cena (só na mesa do editor): criar/remover/mover monstro, PV e itens ──
 window._premio = window._premio || { alvo: 'todos', xp: '', ouro: '', q: '', item: null };
 window._premioCat = window._premioCat || null;
+window._rolagem = window._rolagem || { expr: '', rotulo: '', secreto: false };
+window._mfiltro = window._mfiltro || { q: '', modo: '', acordados: false };
 window._cena = window._cena || { mq: '', monster_type: null, iq: '', itipo: 'e', item_id: null };
 function _mpAbaCena(state){
   const c = window._cena, alvo = _mpMonstroAtivo(state);
@@ -27263,6 +27291,13 @@ function _mpAbaMestre(state){
   const reserva = state.master_reserve || [];
   const falas = state.falas || [];
   let h = _mpSecaoPremio(state);
+  const ro = window._rolagem;
+  let h = `<div class="mp-sec">${t('ui.mestre.rolagem.titulo')}</div>
+    <input data-rolagem="expr" placeholder="${_esc(t('ui.mestre.rolagem.expr'))}" value="${_esc(ro.expr)}" maxlength="40" style="width:100%">
+    <input data-rolagem="rotulo" placeholder="${_esc(t('ui.mestre.rolagem.rotulo'))}" value="${_esc(ro.rotulo)}" maxlength="40" style="width:100%">
+    <label style="font-size:.65rem"><input type="checkbox" data-rolagem="secreto"${ro.secreto ? ' checked' : ''}> ${t('ui.mestre.rolagem.secreta')}</label>
+    <div>${['1d20', '1d20+5', '2d6', '1d8+3', '3d6'].map(x => `<button class="mp-linha hab" data-rolagem-atalho="${x}" style="display:inline-block;width:auto;padding:2px 6px">${x}</button>`).join('')}</div>
+    <button class="mp-linha atk" data-rolagem-ato="rolar">${t('ui.mestre.rolagem.rolar')}</button>`;
   if(reserva.length){
     h += `<div class="mp-sec">${t('ui.mestre.reforcos')}</div>` + reserva.map(r =>
       `<button class="mestre-reforco-btn mp-linha ${window._modoImplantarReforco === r.type ? 'atk armado' : 'atk'}" data-rtype="${_esc(r.type)}">
@@ -27444,6 +27479,17 @@ function _mpWireMestre(host, state){
   });
   const bDar = host.querySelector('[data-premio-ato="dar"]');
   if(bDar) bDar.onclick = () => GS.mestrePremio(pr.alvo, pr.xp, pr.ouro, pr.item);
+  const ro = window._rolagem;
+  const rolar = () => { if(ro.expr.trim()) GS.mestreRolar(ro.expr, ro.rotulo, ro.secreto); };
+  host.querySelectorAll('[data-rolagem]').forEach(el => {
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
+      ro[el.dataset.rolagem] = el.type === 'checkbox' ? el.checked : el.value;
+    });
+    if(el.dataset.rolagem === 'expr') el.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); rolar(); } });
+  });
+  host.querySelectorAll('[data-rolagem-atalho]').forEach(b => b.onclick = () => { ro.expr = b.dataset.rolagemAtalho; rolar(); renderMasterPanel(GS.gameState); });
+  const bRolar = host.querySelector('[data-rolagem-ato="rolar"]');
+  if(bRolar) bRolar.onclick = rolar;
   const diag = host.querySelector('.mestre-diag-btn');
   if(diag) diag.onclick = () => abrirDiagnosticoArte3D();
   host.querySelectorAll('.mestre-heroi-teste-btn:not([disabled])').forEach(btn => {
@@ -61261,6 +61307,8 @@ let _avisoSalvoEm = -Infinity;
 GS.on('premioCatalogo', (msg) => {
   window._premioCat = msg.itens || [];
   if(GS.gameState && window._masterTab === 'mestre') renderMasterPanel(GS.gameState);
+GS.on('rolagemMestre', (msg) => {
+  toast(`🎲 ${msg.expr}${msg.rotulo ? ` (${msg.rotulo})` : ''}: ${msg.total} · ${t('ui.mestre.rolagem.so_voce')}`, 'var(--gold)');
 });
 GS.on('saved', (msg) => {
   const tela = document.querySelector('.screen.active');
