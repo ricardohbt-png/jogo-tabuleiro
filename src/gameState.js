@@ -3344,6 +3344,7 @@ const GS = (() => {
     const f = n(q);
     return (itens || []).filter(i => !f || n(i.name).includes(f));
   }
+  function mestreDesfazerMovimento(monsterId) { return send({ type: 'mestre_desfazer_movimento', monster_id: monsterId }); }
   // Fila de iniciativa conduzida pelo Mestre (acao: adiar | pular | agrupar | esconder).
   function mestreFila(acao, monsterId, ligado) { send({ type: 'mestre_fila', acao, monster_id: monsterId, ligado }); }
   // Monstros do mesmo tipo em sequência na coluna: devolve, para cada entrada, o tamanho do grupo na
@@ -5530,6 +5531,7 @@ const GS = (() => {
     mestrePremioCatalogo,
     mestrePremio,
     premioItens,
+    mestreDesfazerMovimento,
     mestreFila,
     filaAgrupada,
     mestreCenaRemoverMonstro,
