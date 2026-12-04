@@ -3596,6 +3596,8 @@ window.LANG_NARRACAO = {
   },
   "narracao.desfaz_movimento": {"en": "↶ {heroi} takes the step back.", "pt": "↶ {heroi} desfaz o movimento."},
   "narracao.espera_a_vez": {"en": "⏳ {heroi} waits for the others to act first.", "pt": "⏳ {heroi} espera para ver os outros agirem primeiro."},
-  "narracao.volta_a_vez": {"en": "⏳ {heroi}'s turn comes back.", "pt": "⏳ A vez de {heroi} volta."}
+  "narracao.volta_a_vez": {"en": "⏳ {heroi}'s turn comes back.", "pt": "⏳ A vez de {heroi} volta."},
+  "narracao.mestre_equipa_item_monstro": {"en": "🛡️ **{monstro}** equips **{item}**.", "pt": "🛡️ **{monstro}** equipa **{item}**."},
+  "narracao.mestre_desequipa_item_monstro": {"en": "🎒 **{monstro}** takes off **{item}**.", "pt": "🎒 **{monstro}** tira **{item}**."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_NARRACAO);

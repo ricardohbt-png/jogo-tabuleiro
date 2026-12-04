@@ -55793,6 +55793,68 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                             item=nome_item(item), attack_name=attack_name))
         return True
 
+    async def _erro_mestre(self, pid, chave):
+        await self.send_to(pid, {"type": "error", "msg": T(chave)})
+
+    def _slot_de_equipamento_monstro(self, item):
+        """Slot (categoria do herói) de um item que o monstro pode vestir; None se não é equipamento."""
+        cat = self._slot_category_for_item(item)
+        return cat if cat in ("weapon", "off_hand", "armor", "head", "boots", "ring") else None
+
+    def _duas_maos(self, item):
+        return bool(item.get("two_handed") or item.get("duas_maos"))
+
+    async def handle_mestre_equipar_item(self, pid, monster_id, item_id):
+        """Manual: o Mestre veste um equipamento da bolsa do monstro. Ação livre, como no herói;
+        o item do mesmo slot volta à bolsa e a ficha é recalculada (CA, ataque, dano, PV, movimento)."""
+        if not self._manual_control_kind(pid, monster_id):
+            return
+        m = self.monsters.get(monster_id)
+        if not m or m["hp"] <= 0:
+            return
+        bolsa = m.setdefault("equipment_bag_gear", [])
+        item = next((i for i in bolsa if i.get("id") == item_id), None)
+        if not item:
+            await self._erro_mestre(pid, "erro.item_nao_encontrado_no_inventario"); return
+        slot = self._slot_de_equipamento_monstro(item)
+        if not slot:
+            await self._erro_mestre(pid, "erro.item_nao_e_equipamento"); return
+        vestido = m.setdefault("equipment_items", [])
+        no_slot = [i for i in vestido if self._slot_de_equipamento_monstro(i) == slot]
+        if slot == "off_hand" and any(self._duas_maos(i) for i in vestido if self._slot_de_equipamento_monstro(i) == "weapon"):
+            await self._erro_mestre(pid, "erro.arma_de_duas_maos_ocupa_a_mao_do_escudo"); return
+        if slot == "weapon" and self._duas_maos(item) and any(
+                self._slot_de_equipamento_monstro(i) == "off_hand" for i in vestido):
+            await self._erro_mestre(pid, "erro.arma_de_duas_maos_ocupa_a_mao_do_escudo"); return
+        if len(no_slot) >= (2 if slot == "ring" else 1):
+            velho = no_slot[0]
+            vestido.remove(velho); bolsa.append(velho)
+        bolsa.remove(item)
+        item["_do_mestre"] = True
+        vestido.append(item)
+        _recalcular_equipamento_monstro(m)
+        self._debitar_acao_mestre(m, "livre", "item")
+        await self.gm_say(T("narracao.mestre_equipa_item_monstro", monstro=nome_criatura(m), item=nome_item(item)))
+        await self.push_state()
+
+    async def handle_mestre_desequipar_item(self, pid, monster_id, item_id):
+        """Manual: o Mestre tira um equipamento do monstro (vai para a bolsa); ação livre."""
+        if not self._manual_control_kind(pid, monster_id):
+            return
+        m = self.monsters.get(monster_id)
+        if not m or m["hp"] <= 0:
+            return
+        vestido = m.setdefault("equipment_items", [])
+        item = next((i for i in vestido if i.get("id") == item_id and self._slot_de_equipamento_monstro(i)), None)
+        if not item:
+            await self._erro_mestre(pid, "erro.item_nao_encontrado_no_inventario"); return
+        vestido.remove(item)
+        m.setdefault("equipment_bag_gear", []).append(item)
+        _recalcular_equipamento_monstro(m)
+        self._debitar_acao_mestre(m, "livre", "item")
+        await self.gm_say(T("narracao.mestre_desequipa_item_monstro", monstro=nome_criatura(m), item=nome_item(item)))
+        await self.push_state()
+
     async def handle_mestre_usar_item(self, pid, monster_id, item_id, target_id, tx, ty, attack_index=None):
         """Manual: o mestre usa um item de bolsa do monstro (equipment_consumables).
         Consumíveis de alvo-próprio = ação bônus; arremesso/pergaminho = principal.
@@ -62012,6 +62074,17 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 mroom_f["cleared"] = True
             return
 
+        # Equipamento que o Mestre mexeu (na bolsa ou vestido por ele) cai à parte; o resto segue as
+        # tabelas de cada espécie. Vestido pelo Mestre sai de equipment_items para não duplicar.
+        extras = [deepcopy(i) for i in (m.pop("equipment_bag_gear", None) or [])]
+        do_mestre = [i for i in (m.get("equipment_items") or []) if i.get("_do_mestre")]
+        for i in do_mestre:
+            m["equipment_items"].remove(i)
+            extras.append(deepcopy(i))
+        extras = [i for i in extras if not i.get("corrosion_destroyed")]
+        if extras:
+            self._spawn_monster_loot(list(m["pos"]), 0, extras)
+
         # Loot: monstros novos tÃªm tabela prÃ³pria por monstro; legados usam sala+65%
         mroom = next((r for r in self.rooms if r["id"] == m.get("room_id")), None)
 
@@ -65536,6 +65609,10 @@ async def handler(ws):
                         pid, msg.get("monster_id"), msg.get("spell_id"), msg.get("target_id"),
                         msg.get("tx"), msg.get("ty"), msg.get("dir"))
 
+                elif t == "mestre_equipar_item":
+                    if room: await room.handle_mestre_equipar_item(pid, msg.get("monster_id"), msg.get("item_id"))
+                elif t == "mestre_desequipar_item":
+                    if room: await room.handle_mestre_desequipar_item(pid, msg.get("monster_id"), msg.get("item_id"))
                 elif t == "mestre_usar_item":
                     if room: await room._run_smoke_capable_command(room.handle_mestre_usar_item(pid, msg.get("monster_id"), msg.get("item_id"), msg.get("target_id"), msg.get("tx"), msg.get("ty"), msg.get("attack_index")), "item manual com reação")
 
