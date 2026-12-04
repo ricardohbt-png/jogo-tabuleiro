@@ -3599,6 +3599,8 @@ window.LANG_NARRACAO = {
   "narracao.volta_a_vez": {"en": "⏳ {heroi}'s turn comes back.", "pt": "⏳ A vez de {heroi} volta."},
   "narracao.mestre_equipa_item_monstro": {"en": "🛡️ **{monstro}** equips **{item}**.", "pt": "🛡️ **{monstro}** equipa **{item}**."},
   "narracao.mestre_desequipa_item_monstro": {"en": "🎒 **{monstro}** takes off **{item}**.", "pt": "🎒 **{monstro}** tira **{item}**."},
-  "narracao.mestre_monstro_pega_item": {"en": "✋ **{monstro}** picks up **{item}**.", "pt": "✋ **{monstro}** pega **{item}**."}
+  "narracao.mestre_monstro_pega_item": {"en": "✋ **{monstro}** picks up **{item}**.", "pt": "✋ **{monstro}** pega **{item}**."},
+  "narracao.heroi_sob_comando_mestre": {"en": "🎭 **{heroi}** is under command: the Master plays this turn.", "pt": "🎭 **{heroi}** está sob comando: o Mestre joga este turno."},
+  "narracao.heroi_sob_comando_ia": {"en": "🎭 **{heroi}** is under command and turns on its allies.", "pt": "🎭 **{heroi}** está sob comando e se volta contra os aliados."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_NARRACAO);

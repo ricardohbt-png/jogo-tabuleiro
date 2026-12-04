@@ -23540,6 +23540,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             p["bonus_action_used"] = True
         self._preparar_congelamento_chamado_inverno_turno(p)
         self._iniciar_timer_turno()
+        await self._iniciar_controle_heroi(p)
 
     async def _activate_initiative_actor(self):
         actor = self.current_actor()
@@ -50375,6 +50376,57 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         await self.push_state()
 
+    # ── Controle temporário de herói (Comando sobre herói) ─────────────────────
+    def _tomar_controle_heroi(self, hero, por_id):
+        """Marca o herói para ficar sob controle inimigo na PRÓXIMA vez dele (uma só vez).
+        Quem joga é decidido quando a vez abre: Mestre humano, se conectado; senão a IA."""
+        if (not hero or not hero.get("alive") or not hero.get("class_id")
+                or hero.get("is_master") or hero.get("test_hero")):
+            return False
+        hero["controle_inimigo"] = {"por": por_id, "modo": None, "ativo": False}
+        return True
+
+    async def _iniciar_controle_heroi(self, p):
+        """Início da vez: se há marca, o Mestre vira o controlador (procuração) ou a IA joga."""
+        marca = p.get("controle_inimigo")
+        if not marca or marca.get("ativo") or not p.get("alive"):
+            return
+        marca["ativo"] = True
+        if self._mestre_ativo():
+            marca["modo"] = "mestre"
+            p["_controlador_original"] = p.get("controlador")
+            p["controlador"] = self.master_pid
+            await self.gm_say(T("narracao.heroi_sob_comando_mestre", heroi=p["name"]))
+            return
+        marca["modo"] = "ia"
+        await self.gm_say(T("narracao.heroi_sob_comando_ia", heroi=p["name"]))
+        await self._isolar(self._ia_joga_heroi_comandado(p), f"IA joga herói comandado {p['id']}")
+
+    async def _ia_joga_heroi_comandado(self, hero):
+        """A IA joga a vez do herói comandado contra os aliados dele (implementada na tarefa da IA)."""
+        return
+
+    def _liberar_controle_heroi(self, p):
+        """Fim da vez (ou morte): devolve a procuração e apaga a marca."""
+        if "controle_inimigo" not in p:
+            return
+        p.pop("controle_inimigo", None)
+        if "_controlador_original" in p:
+            original = p.pop("_controlador_original")
+            if original is None:
+                p.pop("controlador", None)
+            else:
+                p["controlador"] = original
+
+    def _bloqueado_por_comando(self, conexao, ator, tipo):
+        """O dono não age pelo herói enquanto o MESTRE o controla; o Mestre (e mensagens só de leitura) passam."""
+        marca = (self.players.get(ator) or {}).get("controle_inimigo")
+        if not marca or marca.get("modo") != "mestre":
+            return False
+        if conexao == self.master_pid:
+            return False
+        return tipo not in {"prever_ataque", "prever_intencoes", "pedir_metamorfose_catalog"}
+
     def _reset_fim_turno_jogador(self, p):
         """Limpeza de fim de turno do herói: movimento/ações, buffs de turno
         (guerreiro, metamagia, técnicas armadas), temp_def/blessed.
@@ -50384,6 +50436,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         MESMA limpeza — antes, Golpe Devastador e metamagias ficavam armados
         para sempre ali. Byte-idêntico ao bloco original para o jogo real."""
         pid = p["id"]
+        self._liberar_controle_heroi(p)
         p["moved_this_turn"]   = False   # inicia o próximo turno antes de renovar terreno
         p["moves_left"]        = self._water_turn_moves(p, p["spd"])
         p["action_done"]       = False
@@ -62370,6 +62423,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         # pode deixar a fila apontando para um morto. Fora disso (fim de vez em curso, bot
         # jogando) quem está no laço já anda a fila.
         p = self.players.get(pid) or {}
+        if not p.get("alive"):
+            self._liberar_controle_heroi(p)
         if (getattr(self, "test_mode", False) and p.get("test_hero") and not p.get("alive")
                 and not getattr(self, "_fim_vez_mesa", False)
                 and not (isinstance(getattr(self, "bot", None), dict) and self.bot.get("jogando"))):
@@ -65062,6 +65117,9 @@ async def handler(ws):
                 ator = room.heroi_da_acao(pid, msg)
                 if ator is None:
                     await err(T("erro.esse_heroi_nao_e_seu"))
+                    continue
+                if room._bloqueado_por_comando(pid, ator, t):
+                    await err(T("erro.heroi_sob_comando"))
                     continue
                 if ator != pid:
                     _traduzido, pid = pid, ator
