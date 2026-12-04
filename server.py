@@ -55962,6 +55962,20 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _duas_maos(self, item):
         return bool(item.get("two_handed") or item.get("duas_maos"))
 
+    def _cena_catalogo(self):
+        """Monstros e itens que a mesa pode criar/dar (só id e nome; enviado uma vez por conexão)."""
+        if not hasattr(GameRoom, "_cena_cache"):
+            itens = []
+            for k, v in _DUNGEON_ITEM_CATALOG.items():
+                t = "e" if self._slot_de_equipamento_monstro(v) else ("c" if v.get("item_slot") == "bag" else None)
+                if t:
+                    itens.append({"id": k, "name": v.get("name", k), "t": t})
+            GameRoom._cena_cache = {
+                "monstros": [{"type": d["type"], "name": d.get("name", d["type"]), "emoji": d.get("emoji", "👾")}
+                             for d in MONSTER_DEFS],
+                "itens": itens}
+        return GameRoom._cena_cache
+
     # ── Montar cena na mesa do Mestre (só na sala descartável do editor) ──────
     def _cena_autorizada(self, pid):
         return bool(getattr(self, "test_mode", False)) and pid == self.master_pid and self.phase == "playing"
@@ -64800,6 +64814,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # os botões das técnicas — inclusive as concedidas por itens equipados.
             # É estático e vai como campo diferível: uma vez por conexão.
             "guild_catalog": list(GUILD_CATALOG.values()),
+            "cena_catalogo": self._cena_catalogo() if getattr(self, "test_mode", False) else None,
             # Saída individual: o cliente confirma o custo antes de enviar exit_dungeon.
             "saida_permitida": self.saida_permitida,
             "custo_saida": dict(zip(("fome", "sede"), self._custo_viagem_saida())),
@@ -65062,7 +65077,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 # Campos do game_state grandes e quase estáticos: ver GameRoom.push_state.
 ESTADO_DIFERIVEL = ("tiles", "rooms", "materiais", "decorations", "secret_passages",
                     "elevacoes", "alturas_parede", "pontes", "door_conditions", "hero_spawns",
-                    "guild_catalog")
+                    "guild_catalog", "cena_catalogo")
 # Listas de entidades com `id` enviadas como delta (só as que mudaram): ver push_state.
 ESTADO_LISTAS_DELTA = ("monsters", "players", "chests", "corpses", "armadilhas")
 

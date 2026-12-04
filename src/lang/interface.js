@@ -12502,6 +12502,21 @@ window.LANG_INTERFACE = {
   "ui.mestre.status.titulo": {"en":"Active effects","pt":"Efeitos ativos"},
   "ui.hud.banner_sob_comando": {"en": "🎭 UNDER COMMAND", "pt": "🎭 SOB COMANDO"},
   "ui.hud.banner_sob_comando_mestre": {"en": "the Master plays this turn", "pt": "o Mestre joga este turno"},
-  "ui.hud.banner_sob_comando_ia": {"en": "the AI plays this turn", "pt": "a IA joga este turno"}
+  "ui.hud.banner_sob_comando_ia": {"en": "the AI plays this turn", "pt": "a IA joga este turno"},
+  "ui.mestre.cena.aba": {"en": "🎬 Scene", "pt": "🎬 Cena"},
+  "ui.mestre.cena.monstro": {"en": "Monster", "pt": "Monstro"},
+  "ui.mestre.cena.buscar": {"en": "Search…", "pt": "Buscar…"},
+  "ui.mestre.cena.criar": {"en": "Create (click on the map)", "pt": "Criar (clicar no mapa)"},
+  "ui.mestre.cena.selecionado": {"en": "Selected", "pt": "Selecionado"},
+  "ui.mestre.cena.aplicar_pv": {"en": "Set HP", "pt": "Aplicar PV"},
+  "ui.mestre.cena.teleportar": {"en": "Teleport (click on the map)", "pt": "Teleportar (clicar no mapa)"},
+  "ui.mestre.cena.remover": {"en": "Remove", "pt": "Remover"},
+  "ui.mestre.cena.item": {"en": "Item", "pt": "Item"},
+  "ui.mestre.cena.equipamento": {"en": "Equipment", "pt": "Equipamento"},
+  "ui.mestre.cena.consumivel": {"en": "Consumable", "pt": "Consumível"},
+  "ui.mestre.cena.dar_bolsa": {"en": "Give (bag)", "pt": "Dar (bolsa)"},
+  "ui.mestre.cena.dar_vestido": {"en": "Give (worn)", "pt": "Dar (vestido)"},
+  "ui.mestre.cena.largar": {"en": "Drop on the ground (click on the map)", "pt": "Largar no chão (clicar no mapa)"},
+  "ui.mestre.cena.clique_mapa": {"en": "Click a tile on the map.", "pt": "Clique numa casa do mapa."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);
