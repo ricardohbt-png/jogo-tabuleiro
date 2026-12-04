@@ -3341,6 +3341,7 @@ const GS = (() => {
       if (modo && (m.control_mode || 'auto') !== modo) return false;
       return !q || n(m.name).includes(q) || n(m.type).includes(q);
     });
+  }
   // Fila de iniciativa conduzida pelo Mestre (acao: adiar | pular | agrupar | esconder).
   function mestreFila(acao, monsterId, ligado) { send({ type: 'mestre_fila', acao, monster_id: monsterId, ligado }); }
   // Monstros do mesmo tipo em sequência na coluna: devolve, para cada entrada, o tamanho do grupo na
