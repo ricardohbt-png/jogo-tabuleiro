@@ -23540,6 +23540,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             p["bonus_action_used"] = True
         self._preparar_congelamento_chamado_inverno_turno(p)
         self._iniciar_timer_turno()
+        await self._iniciar_controle_heroi(p)
 
     async def _activate_initiative_actor(self):
         actor = self.current_actor()
@@ -23594,6 +23595,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         await self._isolar(lobo_corpo(pid), f"turno licantropo de {pid}")
                         await self._advance_initiative()
                     self.initiative_task = asyncio.create_task(lobo_step(actor["id"]))
+                elif (p.get("controle_inimigo") or {}).get("modo") == "ia":
+                    # Sem Mestre: a IA joga a vez do herói comandado contra os aliados dele.
+                    self._cancelar_timer_turno()
+                    self.initiative_task = asyncio.create_task(self._ia_joga_heroi_comandado(p))
             else:
                 await self._advance_initiative()
             return
@@ -28142,6 +28147,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         p = self.players[pid]
         if not p["alive"] or self._acao_bloqueada(p): return
+        if target_id in self.players and (p.get("controle_inimigo") or {}).get("ativo"):
+            # Herói sob controle inimigo: o alvo é um aliado (só neste estado).
+            if await self._heroi_ataca_aliado(p, self.players[target_id]):
+                await self.push_state()
+            else:
+                await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_invalido")})
+            return
         machado_duplo_extra_attack = bool(p.get("machado_duplo_ataque_extra"))
 
         # â”€â”€ Status de veneno: petrificado nÃ£o age; cego nÃ£o usa ataque Ã  distÃ¢ncia â”€â”€
@@ -32012,6 +32024,17 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     await self.gm_phase(m)   # só resolve via IA se o mestre não tinha agido
             self.master_manual_event.set()   # libera _master_manual_window â†’ o turno avanÃ§a
         await self.gm_say(T("narracao.o_mestre_caiu_os_monstros_voltam_ao_cont"))
+        # Herói que o Mestre estava jogando: a procuração volta ao dono e a IA termina a vez dele.
+        for hero in list(self.players.values()):
+            marca = hero.get("controle_inimigo") or {}
+            if marca.get("modo") == "mestre" and marca.get("ativo") and hero.get("alive"):
+                marca["modo"] = "ia"
+                original = hero.pop("_controlador_original", None)
+                if original is None:
+                    hero.pop("controlador", None)
+                else:
+                    hero["controlador"] = original
+                await self._ia_joga_heroi_comandado(hero)
         await self.push_state()
 
     def _montar_cargas_ataque(self, m):
@@ -50375,6 +50398,134 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         await self.push_state()
 
+    # ── Controle temporário de herói (Comando sobre herói) ─────────────────────
+    def _tomar_controle_heroi(self, hero, por_id):
+        """Marca o herói para ficar sob controle inimigo na PRÓXIMA vez dele (uma só vez).
+        Quem joga é decidido quando a vez abre: Mestre humano, se conectado; senão a IA."""
+        if (not hero or not hero.get("alive") or not hero.get("class_id")
+                or hero.get("is_master") or hero.get("test_hero")):
+            return False
+        hero["controle_inimigo"] = {"por": por_id, "modo": None, "ativo": False}
+        return True
+
+    async def _iniciar_controle_heroi(self, p):
+        """Início da vez: se há marca, o Mestre vira o controlador (procuração) ou a IA joga."""
+        marca = p.get("controle_inimigo")
+        if not marca or marca.get("ativo") or not p.get("alive"):
+            return
+        marca["ativo"] = True
+        if self._mestre_ativo():
+            marca["modo"] = "mestre"
+            p["_controlador_original"] = p.get("controlador")
+            p["controlador"] = self.master_pid
+            await self.gm_say(T("narracao.heroi_sob_comando_mestre", heroi=p["name"]))
+            return
+        marca["modo"] = "ia"
+        await self.gm_say(T("narracao.heroi_sob_comando_ia", heroi=p["name"]))
+
+    def _aliados_do_heroi_comandado(self, hero):
+        return [q for q in self.players.values()
+                if q is not hero and q.get("alive") and q.get("class_id") and not q.get("is_master")
+                and q.get("pos") and q["pos"][0] >= 0 and not q.get("fora_masmorra")]
+
+    async def _ia_heroi_passo_ate(self, hero, alvo):
+        """Um passo rumo a uma casa de onde a arma alcança o aliado. False se não há como andar."""
+        w = hero.get("weapon") or {}
+        raio = max(1, int(w.get("range") or 1))
+        ax, ay = alvo["pos"]
+        destinos = {(x, y) for x in range(ax - raio, ax + raio + 1) for y in range(ay - raio, ay + raio + 1)
+                    if (x, y) != (ax, ay) and self._bot_casa_livre(hero, x, y)}
+        caminho = self._bot_caminho(hero, destinos)
+        if not caminho:
+            return False
+        antes = list(hero["pos"])
+        await self.handle_move(hero["id"], caminho[0][0] - antes[0], caminho[0][1] - antes[1], _push=False)
+        return list(hero["pos"]) != antes
+
+    async def _ia_heroi_acoes(self, hero):
+        for _ in range(8):
+            if not hero.get("alive"):
+                return
+            alvos = self._aliados_do_heroi_comandado(hero)
+            if not alvos:
+                return
+            alvo = min(alvos, key=lambda q: (max(abs(hero["pos"][0] - q["pos"][0]),
+                                                 abs(hero["pos"][1] - q["pos"][1])), q["id"]))
+            if not hero.get("action_done") and self._alvo_aliado_ao_alcance_da_arma(hero, alvo):
+                await self._heroi_ataca_aliado(hero, alvo)
+                return
+            if int(hero.get("moves_left", 0) or 0) <= 0 or not await self._ia_heroi_passo_ate(hero, alvo):
+                return
+
+    async def _ia_joga_heroi_comandado(self, hero):
+        """A IA joga a vez do herói comandado contra os aliados dele: vai até o mais próximo e ataca.
+        Qualquer falha é isolada e a vez termina sempre (a iniciativa nunca trava)."""
+        await self._isolar(self._ia_heroi_acoes(hero), f"IA joga herói comandado {hero.get('id')}")
+        if hero.get("alive") and hero.get("controle_inimigo"):
+            await self._isolar(self.handle_end_turn(hero["id"]), f"IA encerra a vez do comandado {hero.get('id')}")
+            if hero.get("controle_inimigo"):
+                self._liberar_controle_heroi(hero)
+
+    def _alvo_aliado_ao_alcance_da_arma(self, hero, alvo):
+        """Alcance simples do ataque de um herói comandado contra um aliado (corpo a corpo ou a distância)."""
+        w = hero.get("weapon") or {}
+        alcance = int(w.get("range") or (2 if w.get("reach") in ("lanca", "cajado") else 1))
+        dist = max(abs(hero["pos"][0] - alvo["pos"][0]), abs(hero["pos"][1] - alvo["pos"][1]))
+        if dist > alcance:
+            return False
+        return dist <= 1 or self._tem_linha_de_visao(hero["pos"], alvo["pos"])
+
+    async def _heroi_ataca_aliado(self, hero, alvo):
+        """Ataque básico de um herói sob controle inimigo contra um aliado (d20 vs CA, dano da arma pelo
+        funil de dano). Gasta a ação principal; devolve False sem gastar nada se o ataque é inválido."""
+        if (not hero or not alvo or hero is alvo or not hero.get("alive") or not alvo.get("alive")
+                or alvo.get("id") not in self.players or hero.get("action_done")
+                or not (hero.get("controle_inimigo") or {}).get("ativo")):
+            return False
+        if not self._alvo_aliado_ao_alcance_da_arma(hero, alvo):
+            return False
+        self._face_toward(hero, alvo["pos"])
+        w = hero.get("weapon") or {}
+        atk = _hero_attack_bonus_with_weapon(hero, w) + int(w.get("atk_bonus", 0) or 0)
+        hit, roll, total, crit, _d = self._rolar_ataque(atk, alvo.get("ac", 10), False, False, atacante=hero)
+        hero["action_done"] = True
+        hero["fome"] = max(0, hero.get("fome", 0) - self._corpo_pesado(hero, 1))
+        await self.broadcast({"type": "dice_roll", "die": "d20", "value": roll, "label": T("dado.ataque"), "hit": hit, "crit": crit})
+        if not hit:
+            await self.gm_say(T("narracao.comandado_ataca_aliado_erra", heroi=hero["name"], alvo=alvo["name"]))
+            return True
+        die = w.get("die")
+        base = roll_dice(die) if die else 1
+        dmg = max(1, base + self._bonus_atributo_dano_arma(hero, w) + int(w.get("damage_bonus", 0) or 0))
+        if crit:
+            dmg *= 2
+        antes = alvo["hp"]
+        await self._aplicar_dano_alvo(alvo, dmg, DMG_PHYSICAL, killer_pid=hero["id"], is_attack=True)
+        await self.gm_say(T("narracao.comandado_ataca_aliado_acerta", heroi=hero["name"], alvo=alvo["name"],
+                            dmg=max(0, antes - alvo["hp"])))
+        return True
+
+    def _liberar_controle_heroi(self, p):
+        """Fim da vez (ou morte): devolve a procuração e apaga a marca."""
+        if "controle_inimigo" not in p:
+            return
+        p.pop("controle_inimigo", None)
+        if "_controlador_original" in p:
+            original = p.pop("_controlador_original")
+            if original is None:
+                p.pop("controlador", None)
+            else:
+                p["controlador"] = original
+
+    def _bloqueado_por_comando(self, conexao, ator, tipo):
+        """O dono não age pelo herói enquanto o MESTRE o controla; o Mestre (e mensagens só de leitura) passam."""
+        marca = (self.players.get(ator) or {}).get("controle_inimigo")
+        if not marca or marca.get("modo") != "mestre":
+            return False
+        if conexao == self.master_pid:
+            return False
+        return tipo not in {"prever_ataque", "prever_intencoes", "pedir_metamorfose_catalog"}
+
     def _reset_fim_turno_jogador(self, p):
         """Limpeza de fim de turno do herói: movimento/ações, buffs de turno
         (guerreiro, metamagia, técnicas armadas), temp_def/blessed.
@@ -50384,6 +50535,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         MESMA limpeza — antes, Golpe Devastador e metamagias ficavam armados
         para sempre ali. Byte-idêntico ao bloco original para o jogo real."""
         pid = p["id"]
+        self._liberar_controle_heroi(p)
         p["moved_this_turn"]   = False   # inicia o próximo turno antes de renovar terreno
         p["moves_left"]        = self._water_turn_moves(p, p["spd"])
         p["action_done"]       = False
@@ -62370,6 +62522,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         # pode deixar a fila apontando para um morto. Fora disso (fim de vez em curso, bot
         # jogando) quem está no laço já anda a fila.
         p = self.players.get(pid) or {}
+        if not p.get("alive"):
+            self._liberar_controle_heroi(p)
         if (getattr(self, "test_mode", False) and p.get("test_hero") and not p.get("alive")
                 and not getattr(self, "_fim_vez_mesa", False)
                 and not (isinstance(getattr(self, "bot", None), dict) and self.bot.get("jogando"))):
@@ -65062,6 +65216,9 @@ async def handler(ws):
                 ator = room.heroi_da_acao(pid, msg)
                 if ator is None:
                     await err(T("erro.esse_heroi_nao_e_seu"))
+                    continue
+                if room._bloqueado_por_comando(pid, ator, t):
+                    await err(T("erro.heroi_sob_comando"))
                     continue
                 if ator != pid:
                     _traduzido, pid = pid, ator

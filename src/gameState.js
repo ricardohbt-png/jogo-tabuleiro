@@ -3407,6 +3407,17 @@ const GS = (() => {
       (gameState.mind_control && ehMeuHeroi(gameState.mind_control_pid))
     ));
   }
+  // Herói que o Mestre joga agora (Comando sobre herói); null se não há.
+  function heroiSobMeuControle(state) {
+    if (!state || !isMaster()) return null;
+    return (state.players || []).find(p => p && p.alive && p.controle_inimigo
+      && p.controle_inimigo.ativo && p.controle_inimigo.modo === 'mestre') || null;
+  }
+  // O dono deste herói está sob comando nesta vez (faixa "sob comando").
+  function heroiSobComando(state, pid) {
+    const p = state && (state.players || []).find(q => q && q.id === pid);
+    return !!(p && p.alive && p.controle_inimigo && p.controle_inimigo.ativo);
+  }
   function canControlMonster() { return isMaster() || isCommandController(); }
   // Prévia do editor: injeta um game_state pelo MESMO caminho de um estado
   // vindo do servidor, sem socket e sem duplicar normalização. Adotar o
@@ -4961,6 +4972,20 @@ const GS = (() => {
     const myP = gameState.players.find(p => p.id === myPid && p.alive);
     if (!myP) return null;
 
+    // Herói sob controle inimigo (Comando): clicar num aliado vivo ao alcance da arma é um ataque a ele.
+    if (myP.controle_inimigo && myP.controle_inimigo.ativo && !myP.action_done
+        && !pendingInstrumento && !pendingSkill && !pendingThrow) {
+      const aliado = gameState.players.find(q => q.id !== myP.id && q.alive && q.pos
+        && q.pos[0] === tx && q.pos[1] === ty);
+      if (aliado) {
+        const w = myP.weapon || {};
+        const alcance = Number(w.range) || (w.reach === 'lanca' || w.reach === 'cajado' ? 2 : 1);
+        const dist = Math.max(Math.abs(myP.pos[0] - tx), Math.abs(myP.pos[1] - ty));
+        if (dist <= alcance && (dist <= 1 || hasLineOfSight(gameState, myP.pos[0], myP.pos[1], tx, ty)))
+          return { type: 'attack', targetId: aliado.id, targetPos: [tx, ty] };
+      }
+    }
+
     // ── Pending-skill targeting ──────────────────────────────────────────────
     if (pendingInstrumento) {
       const inst = pendingInstrumento;
@@ -5451,6 +5476,8 @@ const GS = (() => {
     mestreUsarMagia,
     mestreUsarItem,
     mestreEquiparItem,
+    heroiSobMeuControle,
+    heroiSobComando,
     mestrePegarItem,
     itemDoChaoAoAlcanceDoMonstro,
     statusTemporariosMonstro,

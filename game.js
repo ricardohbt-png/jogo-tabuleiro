@@ -29679,9 +29679,12 @@ function _escolherCasaDesmontar(me){
 
 // Herói de teste que o Mestre joga por procuração na mesa do editor (controlador = Mestre).
 function _heroiDeProcuracaoEmFoco(state){
-  if(!state || !state.test_mode || !GS.isMaster()) return false;
+  if(!state || !GS.isMaster()) return false;
   const me = (state.players || []).find(p => p.id === GS.myPid);
-  return !!(me && me.test_hero);
+  if(!me) return false;
+  if(state.test_mode) return !!me.test_hero;
+  // Partida real: o Mestre joga o herói que está sob Comando (controle_inimigo) nesta vez.
+  return !!(me.alive && me.controle_inimigo && me.controle_inimigo.ativo && me.controle_inimigo.modo === 'mestre');
 }
 
 function renderMyPanel(state){
@@ -29822,6 +29825,11 @@ function renderMyPanel(state){
     <div style="margin-top:4px; padding:5px 8px; background:rgba(72,180,92,0.13); border:1px solid #48b45c66; border-radius:3px; display:flex; align-items:center; justify-content:center; gap:8px; font-family:'Cinzel',serif;">
       <span style="color:#7ee890; font-weight:bold; font-size:.95rem;">🌿 +1 HP</span>
       <span style="color:#d4f0d0; font-size:.6rem; letter-spacing:1px;">${t('ui.hud.banner_pocao_regen', {n:me.potion_regen_pool})}</span>
+    </div>` : ''}
+    ${me.controle_inimigo && me.controle_inimigo.ativo ? `
+    <div class="banner-sob-comando" style="margin-top:4px; padding:5px 8px; background:rgba(160,60,200,0.15); border:1px solid #a03cc866; border-radius:3px; display:flex; align-items:center; justify-content:center; gap:8px;">
+      <span style="color:#d78bff; font-weight:bold; font-size:.95rem;">${t('ui.hud.banner_sob_comando')}</span>
+      <span style="color:#e0c0f0; font-size:.6rem; letter-spacing:1px;">${t(me.controle_inimigo.modo === 'mestre' ? 'ui.hud.banner_sob_comando_mestre' : 'ui.hud.banner_sob_comando_ia')}</span>
     </div>` : ''}
     ${state.last_stand_pid === GS.myPid ? `
     <div class="banner-ultimo-esforco" style="margin-top:4px; padding:5px 8px; background:rgba(224,40,40,0.15); border:1px solid #e0282866; border-radius:3px; display:flex; align-items:center; justify-content:center; gap:8px; font-family:'Cinzel',serif;">
@@ -60669,7 +60677,7 @@ function handleTileClick(tx, ty, opts){
   // `test_mode` esta guarda é falsa e o fluxo mestre normal segue intacto.
   if(_handleTesteHeroiTileClick(tx, ty)) return;
   // ── Mestre: clicar num monstro abre a ficha; o mestre não faz ações de herói ──
-  if(GS.canControlMonster()){
+  if(GS.canControlMonster() && !(GS.gameState && !GS.gameState.test_mode && _heroiDeProcuracaoEmFoco(GS.gameState))){
     const commandControl = GS.isCommandController();
     const st = GS.gameState;
     if(!commandControl && st?.test_mode && window._modoAdicionarHeroiTeste){
