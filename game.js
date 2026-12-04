@@ -27207,6 +27207,7 @@ document.addEventListener('keydown', e => {
 }, true);
 
 // ── Aba 🎬 Cena (só na mesa do editor): criar/remover/mover monstro, PV e itens ──
+window._rolagem = window._rolagem || { expr: '', rotulo: '', secreto: false };
 window._mfiltro = window._mfiltro || { q: '', modo: '', acordados: false };
 window._cena = window._cena || { mq: '', monster_type: null, iq: '', itipo: 'e', item_id: null };
 function _mpAbaCena(state){
@@ -27273,7 +27274,13 @@ function _clickTileCena(tx, ty){
 function _mpAbaMestre(state){
   const reserva = state.master_reserve || [];
   const falas = state.falas || [];
-  let h = '';
+  const ro = window._rolagem;
+  let h = `<div class="mp-sec">${t('ui.mestre.rolagem.titulo')}</div>
+    <input data-rolagem="expr" placeholder="${_esc(t('ui.mestre.rolagem.expr'))}" value="${_esc(ro.expr)}" maxlength="40" style="width:100%">
+    <input data-rolagem="rotulo" placeholder="${_esc(t('ui.mestre.rolagem.rotulo'))}" value="${_esc(ro.rotulo)}" maxlength="40" style="width:100%">
+    <label style="font-size:.65rem"><input type="checkbox" data-rolagem="secreto"${ro.secreto ? ' checked' : ''}> ${t('ui.mestre.rolagem.secreta')}</label>
+    <div>${['1d20', '1d20+5', '2d6', '1d8+3', '3d6'].map(x => `<button class="mp-linha hab" data-rolagem-atalho="${x}" style="display:inline-block;width:auto;padding:2px 6px">${x}</button>`).join('')}</div>
+    <button class="mp-linha atk" data-rolagem-ato="rolar">${t('ui.mestre.rolagem.rolar')}</button>`;
   if(reserva.length){
     h += `<div class="mp-sec">${t('ui.mestre.reforcos')}</div>` + reserva.map(r =>
       `<button class="mestre-reforco-btn mp-linha ${window._modoImplantarReforco === r.type ? 'atk armado' : 'atk'}" data-rtype="${_esc(r.type)}">
@@ -27445,6 +27452,17 @@ function abrirConfiguracaoHeroiTeste(meta){
 GS.on('mestreHeroiTesteOpcoes', abrirConfiguracaoHeroiTeste);
 
 function _mpWireMestre(host, state){
+  const ro = window._rolagem;
+  const rolar = () => { if(ro.expr.trim()) GS.mestreRolar(ro.expr, ro.rotulo, ro.secreto); };
+  host.querySelectorAll('[data-rolagem]').forEach(el => {
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
+      ro[el.dataset.rolagem] = el.type === 'checkbox' ? el.checked : el.value;
+    });
+    if(el.dataset.rolagem === 'expr') el.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); rolar(); } });
+  });
+  host.querySelectorAll('[data-rolagem-atalho]').forEach(b => b.onclick = () => { ro.expr = b.dataset.rolagemAtalho; rolar(); renderMasterPanel(GS.gameState); });
+  const bRolar = host.querySelector('[data-rolagem-ato="rolar"]');
+  if(bRolar) bRolar.onclick = rolar;
   const diag = host.querySelector('.mestre-diag-btn');
   if(diag) diag.onclick = () => abrirDiagnosticoArte3D();
   host.querySelectorAll('.mestre-heroi-teste-btn:not([disabled])').forEach(btn => {
@@ -61259,6 +61277,9 @@ GS.on('pontoSalvo', (p) => {
 // fora da cidade/masmorra (ex.: logo após "Salvar e sair") não aparece.
 const AVISO_SALVO_INTERVALO_MS = 30000;
 let _avisoSalvoEm = -Infinity;
+GS.on('rolagemMestre', (msg) => {
+  toast(`🎲 ${msg.expr}${msg.rotulo ? ` (${msg.rotulo})` : ''}: ${msg.total} · ${t('ui.mestre.rolagem.so_voce')}`, 'var(--gold)');
+});
 GS.on('saved', (msg) => {
   const tela = document.querySelector('.screen.active');
   if (!tela || !['screen-city', 'screen-game'].includes(tela.id)) return;

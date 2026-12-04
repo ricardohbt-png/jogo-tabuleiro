@@ -2682,6 +2682,10 @@ const GS = (() => {
         _emit('resumoInimigo', null);
         break;
 
+      case 'rolagem_mestre':
+        _emit('rolagemMestre', msg);   // rolagem secreta: só o Mestre recebe o total
+        break;
+
       case 'saved':
         // O jogo salvo foi gravado (checkpoint na cidade ou 1ª foto da
         // masmorra); o renderer mostra o aviso discreto.
@@ -3332,6 +3336,7 @@ const GS = (() => {
     return (cat.itens || []).filter(i => (!tipo || i.t === tipo) && (!q || _semAcento(i.name).includes(q) || _semAcento(i.id).includes(q)));
   }
   function mestreCenaCriarMonstro(type, tx, ty) { send({ type: 'mestre_cena_criar_monstro', monster_type: type, tx, ty }); }
+  function mestreRolar(expr, rotulo, secreto) { return send({ type: 'mestre_rolar', expr, rotulo, secreto: !!secreto }); }
   // Filtro puro da lista de monstros do Mestre: texto (nome/tipo, sem acento), modo de controle e "só acordados".
   function filtrarMonstros(monstros, f) {
     const n = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -5526,6 +5531,7 @@ const GS = (() => {
     cenaMonstros,
     cenaItens,
     mestreCenaCriarMonstro,
+    mestreRolar,
     filtrarMonstros,
     mestreDesfazerMovimento,
     mestreFila,

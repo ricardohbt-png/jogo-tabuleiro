@@ -56123,6 +56123,66 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.gm_say(T("narracao.mestre_cria_monstro_na_cena", monstro=nome_criatura(m)))
         await self.push_state()
 
+    # ── Rolagem livre do Mestre ────────────────────────────────────────────────
+    ROLAGEM_LADOS = (4, 6, 8, 10, 12, 20)
+    ROLAGEM_MAX_DADOS = 12
+    _ROLAGEM_TERMO = re.compile(r"([+-]?)(\d*)d(\d+)|([+-]?)(\d+)")
+
+    def _rolagem_ler(self, expr):
+        """'2d6+3-1d4' -> lista de termos ({'sinal','n','lados'} ou {'sinal','const'}); None se inválida."""
+        s = str(expr or "").replace(" ", "").lower()
+        if not s or len(s) > 40:
+            return None
+        termos, pos, total_dados = [], 0, 0
+        while pos < len(s):
+            mt = self._ROLAGEM_TERMO.match(s, pos)
+            if not mt or mt.end() == pos:
+                return None
+            if mt.group(3) is not None:
+                n, lados = int(mt.group(2) or 1), int(mt.group(3))
+                if n < 1 or lados not in self.ROLAGEM_LADOS:
+                    return None
+                total_dados += n
+                termos.append({"sinal": -1 if mt.group(1) == "-" else 1, "n": n, "lados": lados})
+            else:
+                termos.append({"sinal": -1 if mt.group(4) == "-" else 1, "const": int(mt.group(5))})
+            pos = mt.end()
+        if not termos or total_dados > self.ROLAGEM_MAX_DADOS:
+            return None
+        return termos
+
+    async def handle_mestre_rolar(self, pid, expr, rotulo=None, secreto=False):
+        """O Mestre rola uma expressão livre (ex. 2d6+3) com os dados 3D: para todos, ou só para ele."""
+        if pid != self.master_pid or self.phase != "playing":
+            return await self._erro_mestre(pid, "erro.rolagem_so_mestre")
+        termos = self._rolagem_ler(expr)
+        if not termos or not any("lados" in t for t in termos):
+            return await self._erro_mestre(pid, "erro.rolagem_invalida")
+        rotulo = re.sub(r"\s+", " ", str(rotulo or "")).strip()[:40]
+        texto = str(expr).replace(" ", "").lower()
+        rotulo_dado = f"{texto} · {rotulo}" if rotulo else texto
+        total, dados = 0, []
+        for t in termos:
+            if "lados" in t:
+                for _ in range(t["n"]):
+                    v = random.randint(1, t["lados"])
+                    total += t["sinal"] * v
+                    dados.append((t["lados"], v))
+            else:
+                total += t["sinal"] * t["const"]
+        for i, (lados, v) in enumerate(dados):
+            msg = {"type": "dice_roll", "die": f"d{lados}", "value": v, "label": rotulo_dado}
+            if i == len(dados) - 1:
+                msg["total"] = total
+            if secreto:
+                await self.send_to(pid, msg)
+            else:
+                await self.broadcast(msg)
+        if secreto:
+            await self.send_to(pid, {"type": "rolagem_mestre", "expr": texto, "rotulo": rotulo, "total": total, "secreto": True})
+        else:
+            await self.gm_say(T("narracao.mestre_rola", expr=texto, rotulo=rotulo or "—", total=total))
+
     async def handle_mestre_cena_remover_monstro(self, pid, monster_id):
         if not self._cena_autorizada(pid):
             return
@@ -66058,6 +66118,8 @@ async def handler(ws):
                         pid, msg.get("monster_id"), msg.get("spell_id"), msg.get("target_id"),
                         msg.get("tx"), msg.get("ty"), msg.get("dir"))
 
+                elif t == "mestre_rolar":
+                    if room: await room.handle_mestre_rolar(pid, msg.get("expr"), msg.get("rotulo"), bool(msg.get("secreto")))
                 elif t == "mestre_fila":
                     if room: await room.handle_mestre_fila(pid, msg.get("acao"), msg.get("monster_id"), msg.get("ligado"))
                 elif t == "mestre_cena_criar_monstro":

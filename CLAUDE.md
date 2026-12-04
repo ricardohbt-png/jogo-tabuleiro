@@ -1,5 +1,8 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Rolagem livre do Mestre (2026-12-04)
+
+Aba ⚠️ Mestre, seção 🎲: `mestre_rolar {expr, rotulo, secreto}` (`handle_mestre_rolar`, só o Mestre, partida em andamento). A expressão é lida por `_rolagem_ler` (termos `NdM` com M em `ROLAGEM_LADOS` = d4/d6/d8/d10/d12/d20, constantes, `+`/`-`, até 12 dados, 40 caracteres; precisa de ao menos um dado), então nada passa pelo `roll_dice` livre. Cada dado sai como um `dice_roll` (o último leva `total`) com o rótulo `expr · rótulo`: público = `broadcast` + linha no log; **secreta** = `send_to` só ao Mestre + `rolagem_mestre` (toast com o total, evento `GS.on('rolagemMestre')`). O painel guarda o texto em `window._rolagem` porque é redesenhado a cada estado. Teste: `python -X utf8 tools/test_mestre_rolagem.py`.
 ### Lista de monstros filtrável no painel do Mestre (2026-12-04)
 
 Com mais de 3 monstros, a aba Monstros mostra busca por texto (nome ou tipo, sem acento nem caixa), filtro por modo de controle (Auto/Semi/Manual; quem não tem `control_mode` conta como Auto), "só acordados" e o botão "Selecionar os exibidos" (soma os acordados filtrados à seleção em lote). O filtro é puro, `GS.filtrarMonstros(monstros, {q, modo, acordados})`, e fica em `window._mfiltro` porque o painel é redesenhado a cada estado. Só muda o que a lista MOSTRA: dormentes continuam não selecionáveis e nada vai ao servidor. Teste: `node tools/test_mestre_filtro_monstros_cliente.js`.
