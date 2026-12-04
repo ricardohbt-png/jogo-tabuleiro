@@ -12524,6 +12524,8 @@ window.LANG_INTERFACE = {
   "ui.mestre.rolagem.secreta": {"en":"Secret (only you see it)","pt":"Secreta (só você vê)"},
   "ui.mestre.rolagem.rolar": {"en":"Roll","pt":"Rolar"},
   "ui.mestre.rolagem.so_voce": {"en":"only you","pt":"só você"},
+  "ui.mestre.barra.desfazer": {"en":"Undo","pt":"Desfazer"},
+  "ui.mestre.barra.desfazer_dica": {"en":"Undo the monster's move (Ctrl+Z)","pt":"Desfazer o movimento do monstro (Ctrl+Z)"},
   "ui.mestre.fila.adiar": {"en":"Hold to the end of the round","pt":"Deixar para o fim da rodada"},
   "ui.mestre.fila.pular": {"en":"Skip this round","pt":"Pular esta rodada"},
   "ui.mestre.fila.agrupar": {"en":"Group the same kind to act together","pt":"Agrupar os do mesmo tipo em sequência"},

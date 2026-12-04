@@ -4019,6 +4019,7 @@ FOTO_SALA_CATEGORIAS = {
     "_secundarios_pagos": "foto", "_faixa_paga": "foto",
     # turno (a foto é tirada na virada da rodada; a iniciativa é remontada)
     "_desfazer_pilhas": "efemero",
+    "_desfazer_mon": "efemero",
     "round_num": "foto", "initiative_order": "foto", "initiative_index": "foto",
     "turn_index": "foto",
     # contadores de id (evitam id repetido depois de retomar)
@@ -15924,6 +15925,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self.turn_index = 0
         self.round_num = 1
         self._desfazer_pilhas = {}   # pid -> pontos de retorno do movimento (efêmero)
+        self._desfazer_mon = {}      # id do monstro -> pontos de retorno do Mestre (efêmero)
         # Ordem individual de iniciativa: [{kind:"player"|"monster", id, ...}].
         # Ã‰ recalculada no inÃ­cio de cada rodada, pois DES/INT podem mudar.
         self.initiative_order = []
@@ -30877,7 +30879,52 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 m["master_target_id"] = target_id
         await self.push_state()
 
+    # Desfazer o movimento do monstro na janela do Mestre: mesmas regras do herói (só vale se
+    # nada além de posição e movimento mudou na ficha e o mundo é o mesmo).
+    DESFAZER_MON_CHAVES = DESFAZER_CHAVES_PERMITIDAS | {"master_moves_left", "_water_moves_left", "_master_touched", "_moved_this_turn"}
+
+    def _pode_desfazer_monstro(self, m):
+        pilha = self._desfazer_mon.get(m["id"]) if m else None
+        if not pilha or m.get("hp", 0) <= 0:
+            return False
+        e = pilha[-1]
+        return (e["mundo"] == self._desfazer_mundo()
+                and self._desfazer_diferencas(e["ficha"], m) <= self.DESFAZER_MON_CHAVES)
+
     async def handle_mestre_mover_monstro_para(self, pid, monster_id, tx, ty):
+        if not isinstance(monster_id, (str, int)) or isinstance(monster_id, bool):   # JSON qualquer: id inválido não vira chave
+            return
+        m = self.monsters.get(monster_id)
+        entrada = None
+        if m and m.get("hp", 0) > 0 and self._manual_control_kind(pid, monster_id):
+            entrada = {"ficha": deepcopy(m), "mundo": self._desfazer_mundo()}
+            self._desfazer_mon.setdefault(monster_id, []).append(entrada)
+        pos0 = list(m.get("pos") or []) if m else None
+        try:
+            await self._mestre_mover_monstro_para_impl(pid, monster_id, tx, ty)
+        finally:
+            if entrada is not None and (not m or list(m.get("pos") or []) == pos0):
+                pilha = self._desfazer_mon.get(monster_id) or []
+                if pilha and pilha[-1] is entrada:
+                    pilha.pop()
+
+    async def handle_mestre_desfazer_movimento(self, pid, monster_id):
+        if not isinstance(monster_id, (str, int)) or isinstance(monster_id, bool):
+            return
+        m = self.monsters.get(monster_id)
+        if not m or not self._manual_control_kind(pid, monster_id) or not self._pode_desfazer_monstro(m):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.nada_a_desfazer")})
+            return
+        entrada = self._desfazer_mon[monster_id].pop()
+        for k in self._desfazer_diferencas(entrada["ficha"], m):
+            if k in entrada["ficha"]:
+                m[k] = deepcopy(entrada["ficha"][k])
+            else:
+                m.pop(k, None)
+        await self.gm_say(T("narracao.mestre_desfaz_movimento", monstro=nome_criatura(m)))
+        await self.push_state()
+
+    async def _mestre_mover_monstro_para_impl(self, pid, monster_id, tx, ty):
         """Manual: caminha o monstro da janela até (tx,ty), passo a passo,
         gastando master_moves_left. O servidor acha o caminho (footprint-aware) e
         comita cada passo; para no bloqueio ou ao esgotar o orçamento."""
@@ -32104,6 +32151,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
     def _preparar_janela_controle_monstro(self, m):
         """Prepara o mesmo conjunto de ações usado pelo Mestre."""
+        self._desfazer_mon.pop(m["id"], None)   # janela nova: nada para desfazer
         m["_moved_this_turn"] = False
         m["_water_moves_left"] = self._water_turn_moves(m, m.get("movement", 4))
         m["master_moves_left"] = int(m.get("_water_moves_left", 0) or 0)
@@ -53737,6 +53785,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             "attack_charges": {str(k): v for k, v in (m.get("master_attack_charges") or {}).items()},
             "move_paths": move_paths,
             "tocou": bool(m.get("_master_touched")),
+            "pode_desfazer": self._pode_desfazer_monstro(m),
         }
 
     def _command_control_payload(self):
@@ -66053,6 +66102,8 @@ async def handler(ws):
                 elif t == "mestre_set_alvo":
                     if room: await room.handle_mestre_set_alvo(pid, msg.get("monster_ids"), msg.get("target_id"))
 
+                elif t == "mestre_desfazer_movimento":
+                    if room: await room.handle_mestre_desfazer_movimento(pid, msg.get("monster_id"))
                 elif t == "mestre_mover_monstro_para":
                     if room: await room.handle_mestre_mover_monstro_para(pid, msg.get("monster_id"), msg.get("tx"), msg.get("ty"))
 
