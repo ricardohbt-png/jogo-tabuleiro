@@ -26970,7 +26970,7 @@ function _mpWireAtivo(host, state){
     el.onclick = () => _mestreAtivarHabilidade(m, el.dataset.hab);
   });
   host.querySelectorAll('.mp-linha.item').forEach(el => {
-    el.onclick = () => _mestreUsarItemFicha(m, el.dataset.item);
+    _ligarGestosItemMonstro(el, () => _mestreUsarItemFicha(m, el.dataset.item));
   });
 }
 
@@ -29340,6 +29340,13 @@ function _barraMestrePopIa(pop, m, mm){
 // da bolsa no menu Itens.
 const _INV_MON_ROTULO = {weapon:'ui.mestre.inv.mao_principal', off_hand:'ui.mestre.inv.mao_secundaria', armor:'ui.mestre.inv.armadura',
   head:'ui.mestre.inv.cabeca', boots:'ui.mestre.inv.botas'};
+// Gestos do inventário do herói, também no do monstro: clique direito ou duplo clique USAM;
+// o clique esquerdo só seleciona (não dispara nada por engano).
+function _ligarGestosItemMonstro(el, usar){
+  el.addEventListener('click', () => { el.classList.add('selecionado'); });
+  el.addEventListener('contextmenu', e => { e.preventDefault(); usar(); });
+  el.addEventListener('dblclick', () => usar());
+}
 function _invMonCelula(rotulo, item, classe, extra){
   const nome = item ? _esc(item.name || item.id) : '';
   return `<div class="inv-mon-cel ${item ? 'cheio' : 'vazio'} ${classe || ''}" ${extra || ''} title="${nome}">`
@@ -29399,10 +29406,10 @@ function _barraMestrePop(pop, grupo, m, menu){
     const html = _inventarioMonstroHTML(m, usaveis);
     if(html){
       const box = document.createElement('div'); box.innerHTML = html;
-      box.querySelectorAll('[data-usar]').forEach(el => el.onclick = () => {
+      box.querySelectorAll('[data-usar]').forEach(el => _ligarGestosItemMonstro(el, () => {
         const e = usaveis[el.dataset.usar]; if(!e) return;
         _barraFechar(); _barraMestreAcionar(e, m);
-      });
+      }));
       partes.push(box);
     }
   }

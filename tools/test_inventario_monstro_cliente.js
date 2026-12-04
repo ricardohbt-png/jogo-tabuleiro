@@ -98,5 +98,17 @@ console.log('[8] instrumento do Bardo/Xamã aparece na mão secundária'); {
   check('arma na mão principal e instrumento na secundária', slot(com, 'weapon').item.id === 'hand_crossbow' && slot(com, 'off_hand').item === inst);
   check('sem instrumento (objeto vazio) não cria slot', GS.inventarioMonstro({ id: 'x', bardo_instrumento: {} }) === null);
 }
+console.log('[9] gestos do inventário do monstro: direito e duplo clique usam; esquerdo só seleciona');
+{
+  const U = require('./js_teste_util');
+  const GAME = U.ler('game.js');
+  const ligar = U.executar(GAME, ['_ligarGestosItemMonstro'], {}).api._ligarGestosItemMonstro;
+  const el = { h: {}, classList: { add() {} }, addEventListener(ev, fn) { this.h[ev] = fn; } };
+  let usos = 0, prevenido = false;
+  ligar(el, () => { usos++; });
+  el.h.click({}); check('clique esquerdo não usa', usos === 0);
+  el.h.contextmenu({ preventDefault() { prevenido = true; } }); check('clique direito usa e bloqueia o menu do navegador', usos === 1 && prevenido);
+  el.h.dblclick({}); check('duplo clique usa', usos === 2);
+}
 console.log(`\n${FAIL ? '❌ FALHOU' : '✅ OK'} (${PASS} ok, ${FAIL} falha)`);
 process.exit(FAIL ? 1 : 0);
