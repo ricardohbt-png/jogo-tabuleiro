@@ -14304,6 +14304,32 @@ def trap_xp(cr):
     """XP de uma armadilha derivado do seu cr (dividido entre os heróis vivos)."""
     return round(float(cr) * TRAP_XP_POR_CR)
 
+def _contribuicao_equipamento_monstro(m, items):
+    """O que o equipamento `items` concede à ficha do monstro (função pura, só somas)."""
+    ac_bonus = sum(int(item.get("ac_bonus", 0) or 0) for item in items)
+    ac_bonus += sum(int(item.get("value", 0) or 0) for item in items if item.get("effect") == "def_")
+    # O Bardo usa CA base 13 já contando o Manto inicial da ficha de classe;
+    # as outras armaduras sorteadas substituem esse manto, sem somar sobre ele.
+    if _eh_bardo(m):
+        ac_bonus = max(0, ac_bonus - 1)
+    atk_bonus = sum(int(item.get("value", 0) or 0) for item in items if item.get("effect") == "atk")
+    atk_bonus += sum(int(item.get("atk_bonus", 0) or 0) for item in items if item.get("die"))
+    damage_bonus = sum(int(b.get("value", 0) or 0) for item in items
+                       for b in [item, *(item.get("bonuses") or [])]
+                       if b.get("effect") == "damage_bonus")
+    damage_bonus += sum(int(item.get("damage_bonus", 0) or 0)
+                        + int(item.get("dmg_bonus", 0) or 0)
+                        for item in items if item.get("die"))
+    def _soma(efeito):
+        return sum(int(item.get("value", 0) or 0) for item in items if item.get("effect") == efeito)
+    vision_bonus = sum(int(b.get("value", 0) or 0) for item in items
+                       for b in [item, *(item.get("bonuses") or [])]
+                       if b.get("effect") == "vision")
+    return {"ac": ac_bonus, "atk": atk_bonus, "dmg": damage_bonus, "vision": vision_bonus,
+            "hp": _soma("maxhp"), "move": _soma("spd"),
+            "spell_dc": _soma("spell_dc"), "spell_area": _soma("spell_area")}
+
+
 def _aplicar_equipamentos_monstro(m):
     """Equipa a criatura com itens da mesma loja usada pelos heróis.
 
@@ -14358,49 +14384,28 @@ def _aplicar_equipamentos_monstro(m):
             second_attack["categoria"] = "perfurante"
             m["attacks"].append(second_attack)
 
-    ac_bonus = sum(int(item.get("ac_bonus", 0) or 0) for item in items)
-    ac_bonus += sum(int(item.get("value", 0) or 0) for item in items if item.get("effect") == "def_")
-    # O Bardo usa CA base 13 já contando o Manto inicial da ficha de classe;
-    # as outras armaduras sorteadas substituem esse manto, sem somar sobre ele.
-    if _eh_bardo(m):
-        ac_bonus = max(0, ac_bonus - 1)
-    if ac_bonus:
-        m["ac"] += ac_bonus
-        m["equipment_ac_bonus"] = ac_bonus
-    atk_bonus = sum(int(item.get("value", 0) or 0) for item in items if item.get("effect") == "atk")
-    atk_bonus += sum(int(item.get("atk_bonus", 0) or 0) for item in items if item.get("die"))
-    if atk_bonus:
-        m["equipment_attack_bonus"] = atk_bonus
-    damage_bonus = sum(int(b.get("value", 0) or 0) for item in items
-                       for b in [item, *(item.get("bonuses") or [])]
-                       if b.get("effect") == "damage_bonus")
-    damage_bonus += sum(int(item.get("damage_bonus", 0) or 0)
-                        + int(item.get("dmg_bonus", 0) or 0)
-                        for item in items if item.get("die"))
-    if damage_bonus:
-        m["equipment_damage_bonus"] = damage_bonus
-    vision_bonus = sum(int(b.get("value", 0) or 0) for item in items
-                       for b in [item, *(item.get("bonuses") or [])]
-                       if b.get("effect") == "vision")
-    if vision_bonus:
-        m["equipment_vision_bonus"] = vision_bonus
-    hp_bonus = sum(int(item.get("value", 0) or 0) for item in items if item.get("effect") == "maxhp")
-    if hp_bonus:
-        m["max_hp"] += hp_bonus
-        m["hp"] += hp_bonus
-        m["equipment_hp_bonus"] = hp_bonus
-    move_bonus = sum(int(item.get("value", 0) or 0) for item in items if item.get("effect") == "spd")
-    if move_bonus:
-        m["movement"] += move_bonus
-        m["equipment_movement_bonus"] = move_bonus
-    spell_dc_bonus = sum(int(item.get("value", 0) or 0) for item in items
-                         if item.get("effect") == "spell_dc")
-    if spell_dc_bonus:
-        m["gear_spell_dc_bonus"] = spell_dc_bonus
-    spell_area_bonus = sum(int(item.get("value", 0) or 0) for item in items
-                           if item.get("effect") == "spell_area")
-    if spell_area_bonus:
-        m["gear_spell_area_bonus"] = spell_area_bonus
+    contrib = _contribuicao_equipamento_monstro(m, items)
+    m["_equip_aplicado"] = dict(contrib)
+    if contrib["ac"]:
+        m["ac"] += contrib["ac"]
+        m["equipment_ac_bonus"] = contrib["ac"]
+    if contrib["atk"]:
+        m["equipment_attack_bonus"] = contrib["atk"]
+    if contrib["dmg"]:
+        m["equipment_damage_bonus"] = contrib["dmg"]
+    if contrib["vision"]:
+        m["equipment_vision_bonus"] = contrib["vision"]
+    if contrib["hp"]:
+        m["max_hp"] += contrib["hp"]
+        m["hp"] += contrib["hp"]
+        m["equipment_hp_bonus"] = contrib["hp"]
+    if contrib["move"]:
+        m["movement"] += contrib["move"]
+        m["equipment_movement_bonus"] = contrib["move"]
+    if contrib["spell_dc"]:
+        m["gear_spell_dc_bonus"] = contrib["spell_dc"]
+    if contrib["spell_area"]:
+        m["gear_spell_area_bonus"] = contrib["spell_area"]
     poison = (None if m.get("type") == "bandido" else next((
         item.get("veneno_id") for item in items
         if item.get("effect") == "coat_poison" and item.get("veneno_id")), None))
