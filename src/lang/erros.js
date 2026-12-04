@@ -2318,6 +2318,8 @@ window.LANG_ERROS = {
   "erro.arma_de_duas_maos_ocupa_a_mao_do_escudo": {"en": "A two-handed weapon and a shield cannot be used together.", "pt": "Arma de duas mãos e escudo não podem ser usados juntos."},
   "erro.item_nao_carregavel_por_monstro": {"en": "A monster cannot carry this.", "pt": "O monstro não pode carregar isto."},
   "erro.bolsa_do_monstro_cheia": {"en": "The monster's bag is full.", "pt": "A bolsa do monstro está cheia."},
-  "erro.heroi_sob_comando": {"en": "Your hero is under another's command this turn.", "pt": "Seu herói está sob comando de outro neste turno."}
+  "erro.heroi_sob_comando": {"en": "Your hero is under another's command this turn.", "pt": "Seu herói está sob comando de outro neste turno."},
+  "erro.encerre_a_vez_do_monstro_antes": {"en": "End the monster's turn first.", "pt": "Encerre a vez do monstro antes."},
+  "erro.valor_invalido": {"en": "Invalid value.", "pt": "Valor inválido."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_ERROS);
