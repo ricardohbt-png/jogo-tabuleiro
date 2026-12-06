@@ -149,7 +149,7 @@ class HeroiBot:
         for m in self.monsters.values():
             if m.get("hp", 0) <= 0 or not m.get("pos"):
                 continue
-            if m.get("invisivel_sombras") and not self._lampada_vigilia_arcana_revela_monstro(m):
+            if self._ocultacao_impede_mira(hero, m):
                 continue
             if not self._heroi_enxerga_monstro(hero, m):
                 continue

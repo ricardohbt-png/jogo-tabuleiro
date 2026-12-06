@@ -18,7 +18,9 @@ const t = (k, p) => 'T:' + k + (p ? JSON.stringify(p) : '');
 
 function painel(p, state = { round: 3, zonas_especiais: [], monsters: [] }, condicoesDe = GSreal.condicoesDe) {
   const GS = { condicoesDe, gameState: state, cityState: null, getWarriorSelected: () => [], armaBaseId: GSreal.armaBaseId };
-  const { api } = U.executar(game, ['_modificadoresTemporariosStatus'], { t, GS });
+  const { api } = U.executar(game, ['_modificadoresTemporariosStatus'], {
+    t, GS, _esc: value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+  });
   return api._modificadoresTemporariosStatus(p);
 }
 const nomes = linhas => linhas.map(l => l.nome);
@@ -56,6 +58,18 @@ check('silêncio: linha do painel, com a duração da ÁREA', l.length === 1 && 
 check('silêncio: quem tem imunidade não é listado (o servidor não o silencia)', painel(heroi({ imune_silencio_ate: 3 }), est({ zonas_especiais: [zona] })).length === 0);
 l = painel(heroi(), est({ zonas_especiais: [{ tipo: 'escuridao', ativa: true, cx: 5, cy: 5, lado: 4, duracao: 2 }] }));
 check('escuridão (zona) continua com a linha própria do painel', l.length === 1 && l[0].nome === 'T:ui.status.escuridao');
+l = painel(heroi({ vinculos_malditos_dor: [
+  { target_id: 'm7', expira_em: 5, duracao: 4 },
+  { target_id: 'm8', expira_em: 3, duracao: 2 },
+  { target_id: 'm9', expira_em: 7, duracao: 4 },
+] }), est({ monsters: [
+  { id: 'm7', name: 'Kobold <script>' },
+  { id: 'm8', name: 'Orc' },
+]}));
+check('vínculo lista alvos vivos, omite vencido e sem monstro', l.length === 1
+  && l[0].nome === 'T:ui.status.vinculo_maldito_da_dor — Kobold &lt;script&gt;');
+check('vínculo mostra efeito e rodadas restantes pela rodada atual', l.length === 1
+  && l[0].efeito === 'T:ui.status.vinculo_maldito_da_dor_ef' && l[0].rodadas === 2);
 l = painel(heroi({ derrubado_sem_movimento: true, cola_sem_movimento: true, mov_reduzido_rodadas: 2 }), est());
 check('derrubado e cola, que o painel não mostrava, aparecem no fim com ícone e texto do tooltip',
   l.length === 2 && l[0].nome === '💥 T:ui.condicao.tip.derrubado.nome' && l[1].nome === '🍯 T:ui.condicao.tip.cola.nome' && l[1].rodadas === 2);

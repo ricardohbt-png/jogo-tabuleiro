@@ -22,9 +22,9 @@ _AUSENTE = object()
 # orçamento de movimento e memória de adaptação.
 INTENT_CAMPOS_ALVO = (
     "alive", "hp", "max_hp", "vida_atual", "vida_max",
-    "invisivel_sombras", "invisivel_magico", "oculto_vela", "fosso_oculto",
+    "invisivel_sombras", "invisivel_magico", "oculto_vela", "oculto_item", "fosso_oculto",
     "paralisado", "imobilizado", "enredado", "preso", "derrubado",
-    "engolido", "altura", "voo", "voo_magico", "visao_escuro", "cego",
+    "engolido", "altura", "voo", "voo_magico", "visao_escuro", "visao_escuro_missao", "cego",
     "fora_masmorra", "connected", "class_id", "requiem_alvo",
     "facing",   # o setor (costas/flanco) depende da direção do alvo
 )
@@ -69,10 +69,11 @@ class MonsterIntent:
                 saida.append(m)
         return saida
 
-    def _intent_monstro_elegivel(self, m):
+    def _intent_monstro_elegivel(self, m, observador=None):
         if m.get("hp", 0) <= 0:
             return False
-        if m.get("invisivel_sombras") or m.get("invisivel_magico") or m.get("oculto_vela"):
+        if self._ocultacao_completa(m) and not (
+                observador and self._visao_do_oculto_revela(observador, m)):
             return False
         if not self._monstro_ativo_em_combate(m):
             return False
@@ -250,7 +251,7 @@ class MonsterIntent:
             observadores = self._intent_observadores(p)
             itens = []
             for m in self._intent_monstros_em_ordem():
-                if not self._intent_monstro_elegivel(m):
+                if not self._intent_monstro_elegivel(m, p):
                     continue
                 if not any(self._heroi_enxerga_monstro(o, m) for o in observadores):
                     continue

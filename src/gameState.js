@@ -1107,6 +1107,13 @@ const GS = (() => {
   // Criaturas dentro de `casas` (Set ou lista de "x,y") que o efeito atinge.
   // `visivel(x,y)` (opcional) filtra monstros que o jogador não enxerga.
   // Devolve { alcance, inimigos:[{id,nome,tiles}], aliados:[...], beneficiados:[...] }.
+  function monstroOcultoParaHeroi(state, monstro, heroiId) {
+    const oculto = monstro?.invisivel_sombras || monstro?.invisivel_magico
+      || monstro?.oculto_vela || monstro?.oculto_item;
+    return !!(oculto && !monstro.revealed_by_arcane_vigilance
+      && !state?.visao_do_oculto?.[heroiId]?.includes(monstro.id));
+  }
+
   function atingidosNaArea(state, casas, efeitoId, euId, visivel) {
     const alcance = AREA_ALCANCE[efeitoId] || null;
     const out = { alcance, inimigos: [], aliados: [], beneficiados: [] };
@@ -1130,7 +1137,7 @@ const GS = (() => {
     if (alcance === 'aliados') { out.beneficiados = grupo; return out; }
     out.aliados = grupo;
     for (const m of (state.monsters || [])) {
-      if (!m || !(m.hp > 0) || !Array.isArray(m.pos) || m.invisivel_sombras) continue;
+      if (!m || !(m.hp > 0) || !Array.isArray(m.pos) || monstroOcultoParaHeroi(state, m, euId)) continue;
       const tiles = monsterTiles(m).filter(t => !visivel || visivel(t[0], t[1]));
       if (toca(tiles)) out.inimigos.push({ id: m.id, nome: m.name, tiles: monsterTiles(m) });
     }
@@ -1482,6 +1489,8 @@ const GS = (() => {
     if (_ponteEm(x, y, moveCtx?.state || gameState)) return Math.max(1 + custoElevacao, vento);
     const kind = moveCtx?.materiais?.[`${x},${y}`];
     if (kind === 'piso_congelado') return Math.max(1 + custoElevacao, vento);
+    const botasVauSeguro = actor.gear?.boots?.id === 'botas_vau_seguro';
+    if (kind === 'areia_deserto' && botasVauSeguro) return Math.max(1 + custoElevacao, vento);
     if (kind === 'areia_deserto' || kind === 'lava' || kind === 'piche') return Math.max(2 + custoElevacao, vento);
     if (kind !== 'agua' && kind !== 'agua_profunda' && kind !== 'rodamoinho'
         && kind !== 'rodamoinho_profundo') return Math.max(1 + custoElevacao, vento);
@@ -1492,7 +1501,8 @@ const GS = (() => {
         || ignoraAguaSemRedemoinho
         || (actor.special_abilities || []).some(h => h &&
         ['movimento_erratico', 'movimento_aquatico', 'nadar', 'natacao', 'natação'].includes(h.id))) return Math.max(1, vento);
-    let cost = (kind === 'agua_profunda' || kind === 'rodamoinho_profundo') ? 3 : 2;
+    let cost = botasVauSeguro && (kind === 'agua' || kind === 'agua_profunda')
+      ? 1 : ((kind === 'agua_profunda' || kind === 'rodamoinho_profundo') ? 3 : 2);
     const armor = actor.gear?.armor || {};
     const category = armor.armor_category;
     if (category === 'media') cost += 1;
@@ -1504,6 +1514,7 @@ const GS = (() => {
   function _ignoraPenalidadePantano(moveCtx) {
     const actor = moveCtx?.actor || {};
     return !!(actor.voo && alturaDe(actor) > 0)
+      || actor.gear?.boots?.id === 'botas_vau_seguro'
       || (actor.special_abilities || []).some(h => h && h.ignora_pantano === true);
   }
 
@@ -1674,7 +1685,7 @@ const GS = (() => {
   let _previsoesPedidas = {};
   function _previsaoChave(targetId, targetPos) {
     const pos = Array.isArray(targetPos) ? targetPos.join(',') : '';
-    return `${targetId}|${pos}|${warriorSelected.join(',')}`;
+    return `${myPid}|${targetId}|${pos}|${warriorSelected.join(',')}`;
   }
   function previsaoAtaque(targetId, targetPos) {
     return _previsoes[_previsaoChave(targetId, targetPos)] || null;
@@ -2591,11 +2602,18 @@ const GS = (() => {
         _emit('entityStep', msg);
         break;
 
+      case 'flaming_boots_hit':
+        _emit('flamingBootsHit', msg);
+        break;
+
       case 'servos_viram_po':
         _emit('servosViramPo', msg);
         break;
       case 'explosion_area':
         _emit('explosionArea', msg);
+        break;
+      case 'barrel_fire_explosion':
+        _emit('barrelFireExplosion', msg);
         break;
 
       case 'spell_pick_prompt':
@@ -2626,6 +2644,9 @@ const GS = (() => {
         // Cascata 2d6 da Gaita (Fase 5) — quadro de resultado + fila de mira
         // dos passos que precisam de alvo (ver renderImprovisoQuadro em game.js).
         _emit('improvisoResultado', msg);
+        break;
+      case 'improviso_proximo':
+        _emit('improvisoProximo', msg);
         break;
 
       case 'improviso_encore_choice':
@@ -3524,12 +3545,13 @@ const GS = (() => {
     'golpe_devastador_troll', 'pressao_constante_troll',
     'investida_brutal_troll', 'arremesso', 'dominar_morto_vivo', 'kobold_disparo_duplo',
     'bardo_habilidade_instrumento',
+    'encantar_vampirico', 'encantar_area_vampirico', 'encantar_supremo_vampirico',
     'hero_rogue_esconder_sombras', 'bandido_esconder_se', 'assassino_veneno_rapido', 'bardo_provocacao'];
   const _AM_HAB_GIGANTE_TESTE = ['mira_certeira', 'investida_heroica', 'furia_berserker', 'arremesso_colossal'];
   const _AM_ESMAGAR_PRESO = ['atq_mandibula', 'esmagar'];
-  const _AM_SACUDIDA_PRESA_TESTE = ['sacudida_brutal'];
-  const _AM_TIRANO_TYPES_TESTE = ['tiranossauro_rex', 'tirano_da_mata', 'tirano_ancestral'];
-  const _AM_NAO_IMPLEMENTADAS = ['encantar_vampirico', 'encantar_area_vampirico', 'encantar_supremo_vampirico'];
+  const _AM_SACUDIDA_PRESA = ['sacudida_brutal'];
+  const _AM_TIRANO_TYPES = ['tiranossauro_rex', 'tirano_da_mata', 'tirano_ancestral'];
+  const _AM_NAO_IMPLEMENTADAS = [];
 
   function _amCusto(a) {
     if (a && a.source === 'heroi' && a.source_id === 'golpe_devastador') return 'bonus';
@@ -3544,8 +3566,8 @@ const GS = (() => {
     if (_AM_NAO_IMPLEMENTADAS.includes(a.id)) return false;
     if ((monster?.type === 'gigante_guerra' || monster?.type === 'ciclope')
         && testMode && _AM_HAB_GIGANTE_TESTE.includes(a.id)) return true;
-    if (testMode && _AM_TIRANO_TYPES_TESTE.includes(monster?.type)
-        && _AM_SACUDIDA_PRESA_TESTE.includes(a.id)) return true;
+    if (_AM_TIRANO_TYPES.includes(monster?.type)
+        && _AM_SACUDIDA_PRESA.includes(a.id)) return true;
     if (_AM_HAB_EXTRAIDAS.includes(a.id) || _AM_ESMAGAR_PRESO.includes(a.id)) return true;
     if (a.action_type === 'passiva') return false;
     if (a.action_type === 'magia') return true;
@@ -3972,7 +3994,9 @@ const GS = (() => {
     return out;
   }
   function sorrateiroAtivo() {
-    return guildEquipOf(myPid).tecnicas.includes('sorrateiro');
+    const player = (gameState?.players || []).find(p => p?.id === myPid);
+    return guildEquipOf(myPid).tecnicas.includes('sorrateiro')
+      || tecnicasConcedidasPorItem(player).includes('sorrateiro');
   }
 
   // ── Instrumentos do Bardo (Fase 1/2) ─────────────────────────────────────
@@ -4033,10 +4057,10 @@ const GS = (() => {
   // Fase 5 (Gaita/Improviso) — mira, em sequência, os passos pendentes da
   // cascata (res 7/9/11: Nota Cortante/Réquiem/Chamado do General
   // improvisados). O servidor resolve o 1º da fila (FIFO) a cada chamada.
-  function improvisoAlvo(targetId, dir) {
+  function improvisoAlvo(targetId, dir, skip = false) {
     send({ type: 'improviso_alvo',
            target_id: targetId != null ? targetId : null,
-           dir: dir || null });
+           dir: dir || null, skip });
   }
   function improvisoEncoreChoice(requestId, choice) {
     send({ type: 'improviso_encore_choice', request_id: requestId, choice });
@@ -5030,6 +5054,9 @@ const GS = (() => {
     if (gameState.animados_turn != null && gameState.animados_turn === myPid) return null;
     const myP = gameState.players.find(p => p.id === myPid && p.alive);
     if (!myP) return null;
+    const monstroNaCasa = () => gameState.monsters.find(m => m.hp > 0
+      && !monstroOcultoParaHeroi(gameState, m, myPid)
+      && monsterTiles(m).some(([bx, by]) => bx === tx && by === ty));
 
     // Herói sob controle inimigo (Comando): clicar num aliado vivo ao alcance da arma é um ataque a ele.
     if (myP.controle_inimigo && myP.controle_inimigo.ativo && !myP.action_done
@@ -5048,8 +5075,7 @@ const GS = (() => {
     // ── Pending-skill targeting ──────────────────────────────────────────────
     if (pendingInstrumento) {
       const inst = pendingInstrumento;
-      const m = gameState.monsters.find(mm => mm.hp > 0 &&
-        monsterTiles(mm).some(([bx, by]) => bx === tx && by === ty));
+      const m = monstroNaCasa();
       if (m) {
         const distancia = Math.max(Math.abs(myP.pos[0] - tx), Math.abs(myP.pos[1] - ty));
         const alcance = (inst.alcance || 0) - custoVerticalTerreno(
@@ -5081,8 +5107,7 @@ const GS = (() => {
       const ddx  = Math.abs(myP.pos[0] - tx);
       const ddy  = Math.abs(myP.pos[1] - ty);
       const alvoAltura = alvo === 'area' ? 0 : (() => {
-        const alvoMonstro = gameState.monsters.find(mm => mm.hp > 0 &&
-          monsterTiles(mm).some(([bx, by]) => bx === tx && by === ty));
+        const alvoMonstro = monstroNaCasa();
         return alvoMonstro ? alturaDe(alvoMonstro) : 0;
       })();
       const alcance = Number(th.alcance || 0) - custoVerticalTerreno(
@@ -5095,8 +5120,7 @@ const GS = (() => {
         return { type: 'throw_blocked' };
       }
       // ataque_alvo (Sub-projeto A): precisa de um monstro na casa.
-      const m = gameState.monsters.find(m => m.hp > 0 &&
-        monsterTiles(m).some(([bx, by]) => bx === tx && by === ty));
+      const m = monstroNaCasa();
       if (m) {
         if (inRange && losOk) return { type: 'throw', itemId: th.id, targetId: m.id, targetPos: [tx, ty] };
         return { type: 'throw_blocked' };   // fora de alcance / parede
@@ -5133,8 +5157,7 @@ const GS = (() => {
     }
 
     // ── Attack monster in range ──────────────────────────────────────────────
-    const monster = gameState.monsters.find(m => m.hp > 0 &&
-      monsterTiles(m).some(([bx, by]) => bx === tx && by === ty));
+    const monster = monstroNaCasa();
     if (monster && !myP.action_done) {
       if (myP.engolido && monster.id === myP.engolido_por)
         return { type: 'attack', targetId: monster.id, targetPos: [tx, ty] };
@@ -5175,6 +5198,7 @@ const GS = (() => {
     if (!hero) return null;
 
     const monster = (gameState.monsters || []).find(m => m && m.hp > 0 &&
+      !monstroOcultoParaHeroi(gameState, m, heroId) &&
       monsterTiles(m).some(([bx, by]) => bx === tx && by === ty));
     if (monster && !hero.action_done) {
       if (hero.engolido && monster.id === hero.engolido_por)
@@ -5277,7 +5301,7 @@ const GS = (() => {
     hasLineOfSight,
     sombraDeObjetos,
     AREA_ALCANCE,
-    atingidosNaArea,
+    atingidosNaArea, monstroOcultoParaHeroi,
     coberturaBaixa,
     setorAtaque,
     bonusPosicional,

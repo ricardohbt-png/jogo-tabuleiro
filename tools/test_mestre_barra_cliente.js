@@ -82,6 +82,25 @@ console.log('[3] clique: mesmos caminhos');
   check('item chama _mestreUsarItemFicha(m, id)', !!it && it.args[0] === m && it.args[1] === 'health_potion_small');
 }
 
+// Sacudida Brutal deve estar disponível também na janela Manual da partida;
+// o servidor resolve a presa agarrada e não precisa de mira.
+{
+  const m = goblin({ id: 'mata', type: 'tirano_da_mata', special_abilities: [
+    { id: 'sacudida_brutal', name: 'Sacudida Brutal', action_type: 'acao', cooldown_turns: 5, damage: '4d6' },
+  ] });
+  const mm = mmBase({ mid: 'mata' });
+  const st = estadoDe(m, mm, { test_mode: false });
+  const mod = api._barraMestreModelo(st, m, mm);
+  const sacudida = mod.acoes.pode.find(e => e.id === 'sacudida_brutal');
+  check('barra habilita Sacudida Brutal no Mestre Manual da partida', !!sacudida);
+  if (sacudida) {
+    R.chamadas.length = 0;
+    api._barraMestreAcionar(sacudida, m);
+    const hab = R.chamadas.find(c => c.nome === '_mestreAtivarHabilidade');
+    check('clique envia Sacudida Brutal sem abrir mira', !!hab && hab.args[0] === m && hab.args[1] === 'sacudida_brutal');
+  } else check('clique envia Sacudida Brutal sem abrir mira', false);
+}
+
 // ── [4] atalhos ─────────────────────────────────────────────────────────────
 console.log('[4] atalhos 1–9');
 {

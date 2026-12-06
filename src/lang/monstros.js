@@ -446,6 +446,10 @@ window.LANG_MONSTROS = {
     "en": "The bite heals the damage dealt.",
     "pt": "A mordida cura o dano causado."
   },
+  "cat.texto.a_mordida_cura_o_vampiro_pelos_p_629cee": {
+    "en": "",
+    "pt": "A Mordida cura o vampiro pelos PV efetivamente retirados do alvo."
+  },
   "cat.texto.a_primeira_vez_que_errar_um_ataq_e3ecab": {
     "en": "The first time you miss an attack, you may reroll it.",
     "pt": "A primeira vez que errar um ataque, você pode rolá-lo novamente."
@@ -1622,6 +1626,14 @@ window.LANG_MONSTROS = {
     "en": "Hide in Shadows",
     "pt": "Esconder-se nas Sombras"
   },
+  "cat.texto.escravos_vampiricos_aliados_na_m_561654": {
+    "en": "",
+    "pt": "Escravos Vampíricos aliados na mesma sala recebem +1 no ataque e no dano. O bônus não acumula."
+  },
+  "cat.texto.escravos_vampiricos_jovens_e_anc_10cef8": {
+    "en": "",
+    "pt": "Escravos Vampíricos, Jovens e Anciões aliados na mesma sala recebem +1 no ataque e no dano. O bônus não acumula."
+  },
   "cat.texto.esmagar_172cdb": {
     "en": "Crush",
     "pt": "Esmagar"
@@ -1989,6 +2001,14 @@ window.LANG_MONSTROS = {
   "cat.texto.herois_nao_conseguem_se_esconder_9a6bf4": {
     "en": "Heroes cannot hide from the minotaur with invisibility or the Rogue's stealth abilities.",
     "pt": "Heróis não conseguem se esconder do minotauro com invisibilidade ou habilidades de furtividade do Ladino."
+  },
+  "cat.texto.herois_visiveis_em_ate_4_casas_d_84616b": {
+    "en": "",
+    "pt": "Heróis visíveis em até 4 casas do vampiro testam Vontade (CD 13). Quem falhar gasta a próxima ação principal tentando atacar um aliado. Recarga: 2 rodadas."
+  },
+  "cat.texto.herois_visiveis_em_ate_6_casas_d_0a89e5": {
+    "en": "",
+    "pt": "Heróis visíveis em até 6 casas do vampiro testam Vontade (CD 14). Quem falhar gasta a próxima ação principal tentando atacar um aliado. Recarga: 2 rodadas."
   },
   "cat.texto.ignora_a_ca_concedida_por_armadu_f78776": {
     "en": "Ignores the AC granted by metal armor.",
@@ -2998,6 +3018,10 @@ window.LANG_MONSTROS = {
     "en": "Recovers 5 HP; holy/light and fire block it.",
     "pt": "Recupera 5 HP; sagrado/luz e fogo bloqueiam."
   },
+  "cat.texto.recupera_5_pv_no_inicio_do_turno_6def09": {
+    "en": "",
+    "pt": "Recupera 5 PV no início do turno. Sofrer dano de fogo ou sagrado bloqueia a próxima cura."
+  },
   "cat.texto.recupera_5_pv_por_turno_e_pode_v_e0f491": {
     "en": "Recovers 5 HP per turn and can come back with 1 HP when it falls, except for a final death by silver or fire.",
     "pt": "Recupera 5 PV por turno e pode voltar com 1 PV ao cair, salvo morte definitiva por prata ou fogo."
@@ -3013,6 +3037,10 @@ window.LANG_MONSTROS = {
   "cat.texto.reduz_em_2_todo_dano_recebido_ex_7ea251": {
     "en": "Reduces all damage taken by 2, except fire.",
     "pt": "Reduz em 2 todo dano recebido, exceto fogo."
+  },
+  "cat.texto.reduz_em_5_o_dano_fisico_de_arma_e57441": {
+    "en": "",
+    "pt": "Reduz em 5 o dano físico de armas comuns. Prata, armas mágicas e dano sem arma ignoram a redução."
   },
   "cat.texto.reduz_todo_dano_fisico_em_3_fora_18a4a7": {
     "en": "Reduces all physical damage by 3 outside the weak spot",
@@ -3362,6 +3390,10 @@ window.LANG_MONSTROS = {
     "en": "An adjacent hero takes -2 AC for 2 rounds.",
     "pt": "Um herói adjacente sofre -2 de CA por 2 rodadas."
   },
+  "cat.texto.um_heroi_visivel_em_ate_4_casas_b96a97": {
+    "en": "",
+    "pt": "Um herói visível em até 4 casas testa Vontade (CD 12). Se falhar, gasta a próxima ação principal tentando atacar um aliado. Recarga: 3 rodadas."
+  },
   "cat.texto.uma_criatura_presa_acompanha_os_f3edb8": {
     "en": "A grabbed creature follows the Alligator's movement, staying adjacent.",
     "pt": "Uma criatura presa acompanha os movimentos do Jacaré, permanecendo adjacente."
@@ -3429,6 +3461,10 @@ window.LANG_MONSTROS = {
   "cat.texto.visao_no_escuro_9ea804": {
     "en": "Darkvision",
     "pt": "Visão no Escuro"
+  },
+  "cat.texto.volta_uma_vez_com_metade_dos_pv_265363": {
+    "en": "",
+    "pt": "Volta uma vez com metade dos PV após 1d4 rodadas. Um golpe letal sagrado impede o retorno."
   },
   "cat.texto.voo_12163c": {
     "en": "Flight",

@@ -106,6 +106,27 @@ async def main():
     check("cooperative_markers vai vazio em todos", all(m.get("cooperative_markers") == [] for m in por.values()))
     check("payload cru não leva cooperative_markers", "cooperative_markers" not in r._game_state_payload())
 
+    print("\n[7] Visão do Oculto por conexão e por herói")
+    r = sala(2)
+    r.map_w, r.map_h = 9, 5
+    r.tiles = [[S.FLOOR] * r.map_w for _ in range(r.map_h)]
+    r.rooms = []
+    for i, pid in enumerate(("b0", "b1", "extra")):
+        p = S.make_player(pid, pid, "mage", i)
+        p["pos"] = [1, 2]
+        r.players[pid] = p
+    r.players["extra"].update(controlador="b0", visao_escuro_missao=True, visao_escuro=True)
+    m = S.make_monster(S.MONSTER_DEFS[0], {"id": 0, "cx": 3, "cy": 2})
+    m.update(pos=[3, 2], invisivel_sombras=True)
+    r.monsters = {m["id"]: m}
+    await r.push_state()
+    ler = lambda pid: json.loads(r.connections[pid].msgs[-1])["visao_do_oculto"]
+    check("só a conexão dona recebe a lista, chaveada pelo herói em solo",
+          ler("b0") == {"extra": [m["id"]]} and ler("b1") == {})
+    r.tiles[2][2] = S.WALL
+    await r.push_state()
+    check("a lista é limpa quando a visão é bloqueada com o monstro parado", ler("b0") == {})
+
 asyncio.run(main())
 print(f"\n{PASS} ok, {FAIL} falhas")
 sys.exit(1 if FAIL else 0)

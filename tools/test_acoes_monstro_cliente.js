@@ -19,7 +19,7 @@ const GS = eval(fs.readFileSync(path.join(__dirname, '..', 'src', 'gameState.js'
 // ── Regra antiga, executada do próprio game.js ──────────────────────────────
 const SRC = U.ler('game.js');
 const TABELAS = ['_MP_HAB_EXTRAIDAS', '_MP_HAB_SEM_MIRA', '_MP_HAB_GIGANTE_TESTE', '_MP_ESMAGAR_PRESO',
-  '_MP_SACUDIDA_PRESA_TESTE', '_MP_TIRANO_TYPES_TESTE', '_MP_NAO_IMPLEMENTADAS'];
+  '_MP_SACUDIDA_PRESA', '_MP_TIRANO_TYPES', '_MP_NAO_IMPLEMENTADAS'];
 const ctxAntigo = { GS: { gameState: { test_mode: false } } };
 for (const n of TABELAS) ctxAntigo[n] = U.constante(SRC, n);
 const antigo = U.executar(SRC, ['_mpAtivavel', '_mpCustoDe', '_mpRecargaRestante'], ctxAntigo).api;
@@ -35,7 +35,7 @@ const sinteticas = [
   { id: 's_guilda', action_type: 'acao', source: 'guilda' }, { id: 's_nada', action_type: 'acao' },
   { id: 'golpe_devastador', action_type: 'acao', source: 'heroi', source_id: 'golpe_devastador' },
   ...TABELAS.filter(n => Array.isArray(ctxAntigo[n])).flatMap(n => ctxAntigo[n].map(id => ({ id, action_type: 'passiva' }))),
-  ...[...ctxAntigo._MP_HAB_GIGANTE_TESTE, ...ctxAntigo._MP_SACUDIDA_PRESA_TESTE].map(id => ({ id, action_type: 'acao' })),
+  ...[...ctxAntigo._MP_HAB_GIGANTE_TESTE, ...ctxAntigo._MP_SACUDIDA_PRESA].map(id => ({ id, action_type: 'acao' })),
 ];
 const tiposComRegra = ['gigante_guerra', 'ciclope', 'tiranossauro_rex', 'tirano_da_mata', 'tirano_ancestral', 'goblin'];
 const corpus = [];
@@ -81,6 +81,19 @@ console.log('\n[1] equivalência com a regra antiga de game.js');
   check('recarga novo == _mpRecargaRestante (ability, monster_ability, spell_cooldowns)', difRec === 0);
 }
 
+console.log('\n[1b] Sacudida Brutal no Mestre Manual fora do test_mode');
+{
+  const m = { id: 'mata', type: 'tirano_da_mata', special_abilities: [
+    { id: 'sacudida_brutal', action_type: 'acao', cooldown_turns: 5, damage: '4d6' },
+  ] };
+  const ab = m.special_abilities[0];
+  const mm = { mid: 'mata', acao: null, bonus: false, attack_charges: {} };
+  const r = GS.acoesDoMonstro(m, mm, { test_mode: false, round: 1 });
+  const entrada = r.habilidades.find(a => a.id === 'sacudida_brutal');
+  check('Sacudida Brutal fica habilitada na janela Manual da partida', !!entrada && entrada.pode);
+  check('espelho legado de game.js também a habilita', antigo._mpAtivavel(ab, m) === true);
+}
+
 console.log('\n[1c] Esconder-se (Assassino Goblin, Bandido) e Veneno Rápido (Assassino da Serra) e Provocação (Bardo) clicáveis');
 {
   for (const [tipo, aid] of [['goblin_assassino', 'hero_rogue_esconder_sombras'], ['bandido', 'bandido_esconder_se'], ['assassino_da_caravana', 'assassino_veneno_rapido'], ['bardo', 'bardo_provocacao']]) {
@@ -124,12 +137,12 @@ console.log('\n[3] distribuição e ordem');
   check('ataques: o com carga vem antes do sem carga', r.ataques.map(a => a.nome).join() === 'Com carga,Sem carga');
   check('ataque com carga: cargas=2, pode, alcance 4', r.ataques[0].cargas === 2 && r.ataques[0].pode && r.ataques[0].alcance === 4);
   check('ataque sem carga: pode=false', r.ataques[1].cargas === 0 && !r.ataques[1].pode);
-  check('habilidades: a usável antes da em recarga', r.habilidades.map(a => a.id).join() === 'livre_ok,em_recarga');
-  check('habilidade em recarga: motivo e parâmetros', r.habilidades[1].motivo === 'ui.mestre.recarga_n_rodadas' && r.habilidades[1].motivoParams.n === 2);
+  check('habilidades: as usáveis antes da em recarga', r.habilidades.map(a => a.id).join() === 'livre_ok,encantar_vampirico,em_recarga');
+  const emRecarga = r.habilidades.find(a => a.id === 'em_recarga');
+  check('habilidade em recarga: motivo e parâmetros', emRecarga.motivo === 'ui.mestre.recarga_n_rodadas' && emRecarga.motivoParams.n === 2);
   check('passiva não é listada em lugar nenhum', ![...r.habilidades, ...r.indisponiveis].some(a => a.id === 'passiva_x'));
-  check('indisponíveis: não implementada e só IA, com motivo',
-    r.indisponiveis.find(a => a.id === 'encantar_vampirico')?.motivo === 'ui.mestre.nao_implementada'
-    && r.indisponiveis.find(a => a.id === 'so_ia')?.motivo === 'ui.mestre.ia_apenas');
+  check('encanto vampírico disponível no Mestre Manual', r.habilidades.find(a => a.id === 'encantar_vampirico')?.pode);
+  check('indisponíveis: só IA, com motivo', r.indisponiveis.find(a => a.id === 'so_ia')?.motivo === 'ui.mestre.ia_apenas');
   check('itens: arremessável usável; comida em indisponíveis',
     r.itens.map(a => a.id).join() === 'b,d' && r.indisponiveis.find(a => a.id === 'c')?.motivo === 'ui.mestre.sem_efeito_em_monstros');
   check('custo do arremessável é principal; da poção, bônus', r.itens[0].custo === 'principal' && r.itens[1].custo === 'bonus');

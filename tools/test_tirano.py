@@ -199,6 +199,19 @@ async def main():
         await r._tirano_sacudida(m)
         check("[2f] Mata: Sacudida Brutal rola 4d6, solta e arremessa 2", rolls[1] == "4d6"
               and not p.get("preso") and p["pos"] == [9, 5])
+
+        # A janela Manual normal do Mestre (sem test_mode) usa o mesmo executor.
+        r = room(); m = creature(r, "tirano_da_mata", "m"); p = hero(r, "p", (7, 5))
+        p.update({"preso": True, "preso_por": m["id"]})
+        r.master_pid = "mestre"; r.master_manual_mid = m["id"]
+        m["control_mode"] = "manual"
+        rolls = []
+        S.roll_dice = lambda expr: (rolls.append(expr) or 1)
+        await r.handle_mestre_usar_habilidade("mestre", m["id"], "sacudida_brutal", None)
+        check("[2h] Mestre Manual sem test_mode: executa, gasta a ação e aplica recarga",
+              rolls == ["4d6"] and not p.get("preso") and p["pos"] == [9, 5]
+              and m.get("ability_cooldowns", {}).get("sacudida_brutal") == 5
+              and m.get("_master_acted"))
     finally:
         S.roll_dice = old_roll
 

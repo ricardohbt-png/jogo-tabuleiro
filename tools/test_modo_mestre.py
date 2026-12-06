@@ -1112,10 +1112,9 @@ async def main():
     check("sem usos não lança de novo", len(lancadas) == 1)
     check("ação preservada na recusa", m["_master_acted"] is False)
 
-    print("\n[34b] encantar_* segue não-ativável (não implementada)")
-    check("encantar_vampirico barrado",
-          r._habilidade_ativavel_manual({"id": "encantar_vampirico", "action_type": "acao",
-                                         "dc": 12}) is False)
+    print("\n[34b] encantos vampíricos estão disponíveis no controle manual")
+    for charm_id in S.ENCANTAMENTOS_VAMPIRICOS:
+        check(charm_id, r._habilidade_ativavel_manual({"id": charm_id, "action_type": "acao"}))
 
     print("\n[34c] magia de aliado não mira herói; utilidade/reação segue barrada")
     r = playing_room_com_mestre()

@@ -290,6 +290,18 @@ window.LANG_CATALOGO = {
     "en": "Beer Barrel",
     "pt": "Barril de cerveja"
   },
+  "cat.decor.barril_destilado.nome": {
+    "en": "Distilled Spirits Barrel",
+    "pt": "Barril de Destilado"
+  },
+  "cat.decor.barril_piche.nome": {
+    "en": "Pitch Barrel",
+    "pt": "Barril de Piche"
+  },
+  "cat.decor.barril_polvora.nome": {
+    "en": "Gunpowder Barrel",
+    "pt": "Barril de Pólvora"
+  },
   "cat.decor.bola_corrente.nome": {
     "en": "Ball and Chain",
     "pt": "Bola de ferro com corrente"
@@ -2459,24 +2471,24 @@ window.LANG_CATALOGO = {
     "pt": "Alabarda do Vendaval"
   },
   "cat.item.alforge_explorador.desc": {
-    "en": "While equipped, increases backpack capacity by 2 slots and provides 1 pocket for eligible throwables, potions, and poisons, holding up to 4 identical units. Its contents remain stored when unequipped.",
-    "pt": "Equipado, aumenta em 2 espaços a capacidade da mochila e oferece 1 bolso para arremessáveis, frascos de efeito, poções e venenos, com capacidade para até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo."
+    "en": "While equipped, increases backpack capacity by 2 slots and provides 1 pocket for throwables, bottled effects, potions, poisons, rations, water bottles or flasks, beer mugs, and selected bottled drinks, holding up to 4 identical units. Its contents remain stored when unequipped.",
+    "pt": "Equipado, aumenta em 2 espaços a mochila e oferece 1 bolso para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas, até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo."
   },
   "cat.item.alforge_explorador.nome": {
     "en": "Explorer's Pack",
     "pt": "Alforje de Explorador"
   },
   "cat.item.alforge_explorador_aprimorado.desc": {
-    "en": "While equipped, increases backpack capacity by 4 slots and provides 2 pockets for eligible throwables, potions, and poisons, each holding up to 4 identical units. Its contents remain stored when unequipped.",
-    "pt": "Equipado, aumenta em 4 espaços a capacidade da mochila e oferece 2 bolsos para arremessáveis, frascos de efeito, poções e venenos, cada um com capacidade para até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo."
+    "en": "While equipped, increases backpack capacity by 4 slots and provides 2 pockets for throwables, bottled effects, potions, poisons, rations, water bottles or flasks, beer mugs, and selected bottled drinks, holding up to 4 identical units each. Its contents remain stored when unequipped.",
+    "pt": "Equipado, aumenta em 4 espaços a mochila e oferece 2 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas, até 4 unidades iguais por bolso. O conteúdo permanece guardado ao desequipá-lo."
   },
   "cat.item.alforge_explorador_aprimorado.nome": {
     "en": "Improved Explorer's Pack",
     "pt": "Alforje de Explorador Aprimorado"
   },
   "cat.item.alforge_explorador_superior.desc": {
-    "en": "While equipped, increases backpack capacity by 6 slots and provides 3 pockets for eligible throwables, potions, and poisons, each holding up to 4 identical units. Its contents remain stored when unequipped.",
-    "pt": "Equipado, aumenta em 6 espaços a capacidade da mochila e oferece 3 bolsos para arremessáveis, frascos de efeito, poções e venenos, cada um com capacidade para até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo."
+    "en": "While equipped, increases backpack capacity by 6 slots and provides 3 pockets for throwables, bottled effects, potions, poisons, rations, water bottles or flasks, beer mugs, and selected bottled drinks, holding up to 4 identical units each. Its contents remain stored when unequipped.",
+    "pt": "Equipado, aumenta em 6 espaços a mochila e oferece 3 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas, até 4 unidades iguais por bolso. O conteúdo permanece guardado ao desequipá-lo."
   },
   "cat.item.alforge_explorador_superior.nome": {
     "en": "Superior Explorer's Pack",
@@ -3238,6 +3250,70 @@ window.LANG_CATALOGO = {
     "en": "Feline Step Boots",
     "pt": "Botas do Passo Felino"
   },
+  "cat.item.botas_passo_silencioso.desc": {
+    "en": "+2 Stealth on the Hide in Shadows check while equipped.",
+    "pt": "+2 em Furtividade no teste de Esconder-se nas Sombras enquanto equipada."
+  },
+  "cat.item.botas_passo_silencioso.nome": {
+    "en": "Silent Step Boots",
+    "pt": "Botas do Passo Silencioso"
+  },
+  "cat.item.botas_vau_seguro.desc": {
+    "en": "While equipped, ignores movement penalties from shallow and deep water, desert sand, and swamps. Armor still affects movement cost in water.",
+    "pt": "Enquanto equipada, ignora as penalidades de movimento da água rasa e profunda, areia do deserto e pântano. Armaduras ainda afetam o custo de movimento na água."
+  },
+  "cat.item.botas_vau_seguro.nome": {
+    "en": "Safe Ford Boots",
+    "pt": "Botas do Vau Seguro"
+  },
+  "cat.item.botas_passada_flamejante.desc": {
+    "en": "After moving on your turn, your first successful melee attack deals +1d4 fire damage. Misses do not consume the effect. 4-round cooldown; reactions do not trigger it. The movement trail is visual only.",
+    "pt": "Depois de se mover no seu turno, seu primeiro ataque corpo a corpo que acertar causa +1d4 de dano de fogo. Erros não consomem o efeito. Recarga de 4 rodadas; reações não ativam. O rastro de fogo durante o movimento é apenas visual."
+  },
+  "cat.item.botas_passada_flamejante.nome": {
+    "en": "Flamebound Stride Boots",
+    "pt": "Botas da Passada Flamejante"
+  },
+  "cat.item.botas_passo_espectral.desc": {
+    "en": "+1 movement while equipped. Grants Ghost Step: for 1d4 rounds, +2 movement and lets you move through object-occupied tiles (not walls or creatures). Costs 4 hunger/4 thirst; 5-round cooldown.",
+    "pt": "+1 de movimento enquanto equipadas. Concedem a técnica Passo Fantasma: por 1d4 rodadas, +2 de movimento e atravessa casas ocupadas por objetos (não paredes nem criaturas). Custo 4 de fome/4 de sede; recarga de 5 rodadas."
+  },
+  "cat.item.botas_passo_espectral.nome": {
+    "en": "Spectral Step Boots",
+    "pt": "Botas do Passo Espectral"
+  },
+  "cat.item.botas_contratempo.desc": {
+    "en": "+1 to Reflex saves and +1 initiative while equipped.",
+    "pt": "+1 nos testes de Reflexos e +1 de iniciativa enquanto equipada."
+  },
+  "cat.item.botas_contratempo.nome": {
+    "en": "Offbeat Boots",
+    "pt": "Botas do Contratempo"
+  },
+  "cat.item.botas_guarda_pedra.desc": {
+    "en": "+1 Armor Class while equipped.",
+    "pt": "+1 de Classe de Armadura enquanto equipada."
+  },
+  "cat.item.botas_guarda_pedra.nome": {
+    "en": "Stoneguard Boots",
+    "pt": "Botas da Guarda de Pedra"
+  },
+  "cat.item.elmo_vanguarda.desc": {
+    "en": "+1 Armor Class and +2 initiative while equipped. For Warrior, Paladin, and Cleric only.",
+    "pt": "+1 de Classe de Armadura e +2 de iniciativa enquanto equipado. Uso exclusivo de Guerreiro, Paladino e Clérigo."
+  },
+  "cat.item.elmo_vanguarda.nome": {
+    "en": "Vanguard Helm",
+    "pt": "Elmo da Vanguarda"
+  },
+  "cat.item.elmo_vontade_ferro.desc": {
+    "en": "+1 Armor Class and +2 Will saves while equipped. For Warrior, Paladin, and Cleric only.",
+    "pt": "+1 de Classe de Armadura e +2 nos testes de Vontade enquanto equipado. Uso exclusivo de Guerreiro, Paladino e Clérigo."
+  },
+  "cat.item.elmo_vontade_ferro.nome": {
+    "en": "Iron Will Helm",
+    "pt": "Elmo da Vontade de Ferro"
+  },
   "cat.item.bote_da_serpente.desc": {
     "en": "Bonus action. Increase Dexterity by 1d4+1 for 1d6+4 rounds, applying its normal modifiers to attacks, damage, AC, Reflex saves, initiative, vision radius, Dexterity checks, and Bard instrument ability DCs. Drinking another renews the duration without stacking the bonus.",
     "pt": "Ação bônus. Aumenta a Destreza em 1d4+1 por 1d6+4 rodadas, aplicando os modificadores normais a ataques, dano, CA, Reflexos, iniciativa, raio de visão, testes de Destreza e CD de habilidades de instrumento do Bardo. Beber outro renova a duração sem acumular o bônus."
@@ -3511,32 +3587,32 @@ window.LANG_CATALOGO = {
     "pt": "Choque do Trovão"
   },
   "cat.item.cinto_arsenal_encantado.desc": {
-    "en": "While equipped, provides 4 pockets for throwables, bottled effects, potions and poisons, each holding up to 8 identical units, plus 1 quiver slot for up to 40 arrows or bolts. Contents remain stored when unequipped.",
-    "pt": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções e venenos, cada um com até 8 unidades iguais, e 1 espaço de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo."
+    "en": "While equipped, provides 4 pockets for throwables, bottled effects, potions, poisons, rations, water bottles or flasks, beer mugs, wine, rum, absinthe, and mead, each holding up to 8 identical units, plus 1 quiver slot for up to 40 arrows or bolts. Contents remain stored when unequipped.",
+    "pt": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, garrafas ou cantis de água, cervejas, vinho, rum, absinto e hidromel, cada um com até 8 unidades iguais, e 1 espaço de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo."
   },
   "cat.item.cinto_arsenal_encantado.nome": {
     "en": "Enchanted Arsenal Belt",
     "pt": "Cinto-Arsenal Encantado"
   },
   "cat.item.cinto_com_bolsos.desc": {
-    "en": "While equipped, provides 2 pockets for throwables, bottled effects, potions and poisons. Each pocket holds up to 4 identical units. Items remain in the belt when it is unequipped and are inaccessible until it is equipped again.",
-    "pt": "Equipado, oferece 2 bolsos para arremessáveis, frascos de efeito, poções e venenos. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto quando ele é desequipado e ficam inacessíveis até ser equipado novamente."
+    "en": "While equipped, provides 2 pockets for throwables, bottled effects, potions, poisons, rations, water bottles or flasks, beer mugs, wine, rum, absinthe, and mead. Each pocket holds up to 4 identical units. Items remain in the belt and are inaccessible until it is equipped again.",
+    "pt": "Equipado, oferece 2 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, garrafas ou cantis de água, cervejas, vinho, rum, absinto e hidromel. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto e ficam inacessíveis até equipá-lo novamente."
   },
   "cat.item.cinto_com_bolsos.nome": {
     "en": "Pocket Belt",
     "pt": "Cinto com Bolsos"
   },
   "cat.item.cinto_utilidades.desc": {
-    "en": "While equipped, provides 4 pockets for throwables, bottled effects, potions and poisons. Each pocket holds up to 4 identical units. Items remain in the belt when it is unequipped and are inaccessible until it is equipped again.",
-    "pt": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções e venenos. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto quando ele é desequipado e ficam inacessíveis até ser equipado novamente."
+    "en": "While equipped, provides 4 pockets for throwables, bottled effects, potions, poisons, rations, water bottles or flasks, beer mugs, wine, rum, absinthe, and mead. Each pocket holds up to 4 identical units. Items remain in the belt and are inaccessible until it is equipped again.",
+    "pt": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, garrafas ou cantis de água, cervejas, vinho, rum, absinto e hidromel. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto e ficam inacessíveis até equipá-lo novamente."
   },
   "cat.item.cinto_utilidades.nome": {
     "en": "Utility Belt",
     "pt": "Cinto de Utilidades"
   },
   "cat.item.cinto_utilidades_aprimorado.desc": {
-    "en": "While equipped, provides 4 pockets for throwables, bottled effects, potions and poisons. Each pocket holds up to 8 identical units. Items remain in the belt when it is unequipped and are inaccessible until it is equipped again.",
-    "pt": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções e venenos. Cada bolso guarda até 8 unidades iguais. Os itens permanecem no cinto quando ele é desequipado e ficam inacessíveis até ser equipado novamente."
+    "en": "While equipped, provides 4 pockets for throwables, bottled effects, potions, poisons, rations, water bottles or flasks, beer mugs, wine, rum, absinthe, and mead. Each pocket holds up to 8 identical units. Items remain in the belt and are inaccessible until it is equipped again.",
+    "pt": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, garrafas ou cantis de água, cervejas, vinho, rum, absinto e hidromel. Cada bolso guarda até 8 unidades iguais. Os itens permanecem no cinto e ficam inacessíveis até equipá-lo novamente."
   },
   "cat.item.cinto_utilidades_aprimorado.nome": {
     "en": "Improved Utility Belt",
@@ -5711,16 +5787,16 @@ window.LANG_CATALOGO = {
     "pt": "Manto da Segunda Vida"
   },
   "cat.item.maravilha_aventureiro_maior.desc": {
-    "en": "While equipped, increases backpack capacity by 12 slots, provides 4 utility pockets holding up to 8 identical units each, and 2 quiver slots for up to 40 arrows or bolts each. Contents remain stored when unequipped.",
-    "pt": "Equipado, aumenta em 12 espaços a capacidade da mochila, oferece 4 bolsos para até 8 unidades iguais cada e 2 slots de aljava para até 40 flechas ou virotes cada. Os conteúdos permanecem guardados ao desequipá-lo."
+    "en": "While equipped, increases backpack capacity by 12 slots, provides 4 utility pockets for throwables, potions, poisons, rations, water bottles or flasks, beer mugs, wine, rum, absinthe, and mead, holding up to 8 identical units each, and 2 quiver slots for up to 40 arrows or bolts each. Contents remain stored when unequipped.",
+    "pt": "Equipado, aumenta em 12 espaços a mochila e oferece 4 bolsos para arremessáveis, poções, venenos, rações, garrafas ou cantis de água, cervejas, vinho, rum, absinto e hidromel (até 8 unidades iguais cada), além de 2 slots de aljava para até 40 flechas ou virotes cada. Os conteúdos permanecem guardados ao desequipá-lo."
   },
   "cat.item.maravilha_aventureiro_maior.nome": {
     "en": "Greater Adventurer's Wonder",
     "pt": "Maravilha do Aventureiro Maior"
   },
   "cat.item.maravilha_aventureiro_menor.desc": {
-    "en": "While equipped, increases backpack capacity by 9 slots, provides 4 utility pockets holding up to 4 identical units each, and 1 quiver slot for up to 40 arrows or bolts. Contents remain stored when unequipped.",
-    "pt": "Equipado, aumenta em 9 espaços a capacidade da mochila, oferece 4 bolsos para até 4 unidades iguais cada e 1 slot de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo."
+    "en": "While equipped, increases backpack capacity by 9 slots, provides 4 utility pockets for throwables, potions, poisons, rations, water bottles or flasks, beer mugs, wine, rum, absinthe, and mead, holding up to 4 identical units each, and 1 quiver slot for up to 40 arrows or bolts. Contents remain stored when unequipped.",
+    "pt": "Equipado, aumenta em 9 espaços a mochila e oferece 4 bolsos para arremessáveis, poções, venenos, rações, garrafas ou cantis de água, cervejas, vinho, rum, absinto e hidromel (até 4 unidades iguais cada), além de 1 slot de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo."
   },
   "cat.item.maravilha_aventureiro_menor.nome": {
     "en": "Lesser Adventurer's Wonder (Simple)",
@@ -6483,12 +6559,20 @@ window.LANG_CATALOGO = {
     "pt": "Talismã do Despertar: Inteligência"
   },
   "cat.item.tiara_expansao_arcana.desc": {
-    "en": "+1 square of radius to area spells while equipped. Stacks with the Arcane Staff.",
-    "pt": "+1 quadrado de raio nas magias de área enquanto equipada. Acumula com o Cajado Arcano."
+    "en": "+1 square of radius to area spells while equipped. Stacks with the Arcane Staff. Usable only by Mage and Cleric.",
+    "pt": "+1 quadrado de raio nas magias de área enquanto equipada. Acumula com o Cajado Arcano. Uso exclusivo do Mago e do Clérigo."
   },
   "cat.item.tiara_expansao_arcana.nome": {
     "en": "Circlet of Arcane Expansion",
     "pt": "Tiara da Expansão Arcana"
+  },
+  "cat.item.tiara_vigilia_arcana.desc": {
+    "en": "+1 vision and +1 Perception. While equipped, grants Sneaky, revealing the vision range circles of visible monsters. For Rogue, Ranger, Mage, and Cleric only.",
+    "pt": "+1 de visão e +1 de Percepção. Enquanto equipada, concede Sorrateiro, que revela o círculo do alcance de visão dos monstros visíveis. Uso exclusivo de Ladino, Patrulheiro, Mago e Clérigo."
+  },
+  "cat.item.tiara_vigilia_arcana.nome": {
+    "en": "Circlet of Arcane Vigilance",
+    "pt": "Tiara da Vigília Arcana"
   },
   "cat.item.ultimo_suspiro.desc": {
     "en": "While equipped, prevents one death: upon reaching 0 HP, the hero is left with 1 HP and this amulet is consumed. Two equipped copies grant two protections, one at a time.",
@@ -7067,12 +7151,12 @@ window.LANG_CATALOGO = {
     "pt": "Vínculo Maldito da Dor"
   },
   "cat.magia.visao_escuro.desc": {
-    "en": "Ally completely ignores darkness until the end of the mission.",
-    "pt": "Aliado ignora escuridão completamente até o fim da missão."
+    "en": "Until the end of the mission, the target sees in darkness and reveals traps, hidden stashes, and hidden or invisible creatures within sight.",
+    "pt": "Até o fim da missão, o alvo vê no escuro e revela armadilhas, esconderijos e criaturas ocultas ou invisíveis no raio e na linha de visão."
   },
   "cat.magia.visao_escuro.nome": {
-    "en": "Darkvision",
-    "pt": "Visão no Escuro"
+    "en": "Sight of the Hidden",
+    "pt": "Visão do Oculto"
   },
   "cat.magia.voo.desc": {
     "en": "Grants Flight to an ally: range 3 squares +1 every 3 caster levels; starting altitude 2, maximum 10.",

@@ -219,7 +219,17 @@
       "maca_basalto_oxis",
       "warhammer_basalto_oxis",
       "mangual_basalto_oxis",
-      "marreta_basalto_oxis"
+      "marreta_basalto_oxis",
+      "lanca_enorme",
+      "lanca_enorme_prata",
+      "lanca_enorme_aco_damasco",
+      "lanca_enorme_obsidiana_ferro",
+      "lanca_enorme_liga_titanio",
+      "lanca_enorme_magica",
+      "lanca_enorme_aco_damasco_magica",
+      "lanca_enorme_obsidiana_ferro_magica",
+      "lanca_enorme_liga_titanio_magica",
+      "lanca_enorme_prata_magica"
     ],
     "ferreiro_armor": [
       "escudo_p",
@@ -312,7 +322,11 @@
       "aljava_pequena",
       "aljava_grande",
       "mini_aljava",
-      "kit_reparo_campo"
+      "kit_reparo_campo",
+      "flechas_cristal_actus",
+      "virotes_cristal_actus",
+      "flechas_cristal_fragmentacao",
+      "virotes_cristal_fragmentacao"
     ],
     "mercador": [
       "veneno_fungo_acre",
@@ -340,6 +354,7 @@
       "helm_iron",
       "circlet",
       "tiara_expansao_arcana",
+      "tiara_vigilia_arcana",
       "boots",
       "bota_alada",
       "amulet",
@@ -455,13 +470,23 @@
       "talisma_ascensao_inteligencia",
       "talisma_ascensao_constituicao",
       "botas_passo_felino",
+      "botas_passo_silencioso",
+      "botas_vau_seguro",
+      "botas_passada_flamejante",
+      "botas_passo_espectral",
+      "botas_contratempo",
+      "botas_guarda_pedra",
       "laminas_riposta",
       "amuleto_jornada",
       "amuleto_jornada_infindavel",
       "relicario_jornada_eterna",
       "anel_caminhante_incansavel",
       "anel_peregrino_vigilante",
-      "oculos_terceiro_olho"
+      "oculos_terceiro_olho",
+      "elmo_vanguarda",
+      "elmo_vontade_ferro",
+      "bracelete_guarda_reflexa",
+      "bracelete_guarda_reflexa_maior"
     ],
     "templo": [
       "lagrima_ultima_luz",
@@ -739,7 +764,17 @@
       "maca_basalto_oxis",
       "warhammer_basalto_oxis",
       "mangual_basalto_oxis",
-      "marreta_basalto_oxis"
+      "marreta_basalto_oxis",
+      "lanca_enorme",
+      "lanca_enorme_prata",
+      "lanca_enorme_aco_damasco",
+      "lanca_enorme_obsidiana_ferro",
+      "lanca_enorme_liga_titanio",
+      "lanca_enorme_magica",
+      "lanca_enorme_aco_damasco_magica",
+      "lanca_enorme_obsidiana_ferro_magica",
+      "lanca_enorme_liga_titanio_magica",
+      "lanca_enorme_prata_magica"
     ],
     "ferreiro_armor": [
       "escudo_p",
@@ -832,7 +867,11 @@
       "aljava_pequena",
       "aljava_grande",
       "mini_aljava",
-      "kit_reparo_campo"
+      "kit_reparo_campo",
+      "flechas_cristal_actus",
+      "virotes_cristal_actus",
+      "flechas_cristal_fragmentacao",
+      "virotes_cristal_fragmentacao"
     ],
     "mercador": [
       "veneno_fungo_acre",
@@ -862,6 +901,7 @@
       "helm_iron",
       "circlet",
       "tiara_expansao_arcana",
+      "tiara_vigilia_arcana",
       "bota_alada",
       "boots",
       "amulet",
@@ -975,13 +1015,23 @@
       "talisma_ascensao_inteligencia",
       "talisma_ascensao_constituicao",
       "botas_passo_felino",
+      "botas_passo_silencioso",
+      "botas_vau_seguro",
+      "botas_passada_flamejante",
+      "botas_passo_espectral",
+      "botas_contratempo",
+      "botas_guarda_pedra",
       "laminas_riposta",
       "amuleto_jornada",
       "amuleto_jornada_infindavel",
       "relicario_jornada_eterna",
       "anel_caminhante_incansavel",
       "anel_peregrino_vigilante",
-      "oculos_terceiro_olho"
+      "oculos_terceiro_olho",
+      "elmo_vanguarda",
+      "elmo_vontade_ferro",
+      "bracelete_guarda_reflexa",
+      "bracelete_guarda_reflexa_maior"
     ],
     "templo": [
       "lagrima_ultima_luz",
@@ -1259,7 +1309,17 @@
       "maca_basalto_oxis",
       "warhammer_basalto_oxis",
       "mangual_basalto_oxis",
-      "marreta_basalto_oxis"
+      "marreta_basalto_oxis",
+      "lanca_enorme",
+      "lanca_enorme_prata",
+      "lanca_enorme_aco_damasco",
+      "lanca_enorme_obsidiana_ferro",
+      "lanca_enorme_liga_titanio",
+      "lanca_enorme_magica",
+      "lanca_enorme_aco_damasco_magica",
+      "lanca_enorme_obsidiana_ferro_magica",
+      "lanca_enorme_liga_titanio_magica",
+      "lanca_enorme_prata_magica"
     ],
     "ferreiro_armor": [
       "escudo_p",
@@ -1352,7 +1412,11 @@
       "aljava_pequena",
       "aljava_grande",
       "mini_aljava",
-      "kit_reparo_campo"
+      "kit_reparo_campo",
+      "flechas_cristal_actus",
+      "virotes_cristal_actus",
+      "flechas_cristal_fragmentacao",
+      "virotes_cristal_fragmentacao"
     ],
     "mercador": [
       "veneno_fungo_acre",
@@ -1382,6 +1446,7 @@
       "helm_iron",
       "circlet",
       "tiara_expansao_arcana",
+      "tiara_vigilia_arcana",
       "bota_alada",
       "boots",
       "amulet",
@@ -1495,13 +1560,23 @@
       "talisma_ascensao_inteligencia",
       "talisma_ascensao_constituicao",
       "botas_passo_felino",
+      "botas_passo_silencioso",
+      "botas_vau_seguro",
+      "botas_passada_flamejante",
+      "botas_passo_espectral",
+      "botas_contratempo",
+      "botas_guarda_pedra",
       "laminas_riposta",
       "amuleto_jornada",
       "amuleto_jornada_infindavel",
       "relicario_jornada_eterna",
       "anel_caminhante_incansavel",
       "anel_peregrino_vigilante",
-      "oculos_terceiro_olho"
+      "oculos_terceiro_olho",
+      "elmo_vanguarda",
+      "elmo_vontade_ferro",
+      "bracelete_guarda_reflexa",
+      "bracelete_guarda_reflexa_maior"
     ],
     "templo": [
       "lagrima_ultima_luz",
@@ -1779,7 +1854,17 @@
       "maca_basalto_oxis",
       "warhammer_basalto_oxis",
       "mangual_basalto_oxis",
-      "marreta_basalto_oxis"
+      "marreta_basalto_oxis",
+      "lanca_enorme",
+      "lanca_enorme_prata",
+      "lanca_enorme_aco_damasco",
+      "lanca_enorme_obsidiana_ferro",
+      "lanca_enorme_liga_titanio",
+      "lanca_enorme_magica",
+      "lanca_enorme_aco_damasco_magica",
+      "lanca_enorme_obsidiana_ferro_magica",
+      "lanca_enorme_liga_titanio_magica",
+      "lanca_enorme_prata_magica"
     ],
     "ferreiro_armor": [
       "escudo_p",
@@ -1872,7 +1957,11 @@
       "aljava_pequena",
       "aljava_grande",
       "mini_aljava",
-      "kit_reparo_campo"
+      "kit_reparo_campo",
+      "flechas_cristal_actus",
+      "virotes_cristal_actus",
+      "flechas_cristal_fragmentacao",
+      "virotes_cristal_fragmentacao"
     ],
     "mercador": [
       "veneno_fungo_acre",
@@ -1902,6 +1991,7 @@
       "helm_iron",
       "circlet",
       "tiara_expansao_arcana",
+      "tiara_vigilia_arcana",
       "bota_alada",
       "boots",
       "amulet",
@@ -2015,13 +2105,23 @@
       "talisma_ascensao_inteligencia",
       "talisma_ascensao_constituicao",
       "botas_passo_felino",
+      "botas_passo_silencioso",
+      "botas_vau_seguro",
+      "botas_passada_flamejante",
+      "botas_passo_espectral",
+      "botas_contratempo",
+      "botas_guarda_pedra",
       "laminas_riposta",
       "amuleto_jornada",
       "amuleto_jornada_infindavel",
       "relicario_jornada_eterna",
       "anel_caminhante_incansavel",
       "anel_peregrino_vigilante",
-      "oculos_terceiro_olho"
+      "oculos_terceiro_olho",
+      "elmo_vanguarda",
+      "elmo_vontade_ferro",
+      "bracelete_guarda_reflexa",
+      "bracelete_guarda_reflexa_maior"
     ],
     "templo": [
       "lagrima_ultima_luz",
@@ -2324,7 +2424,17 @@
       "maca_basalto_oxis",
       "warhammer_basalto_oxis",
       "mangual_basalto_oxis",
-      "marreta_basalto_oxis"
+      "marreta_basalto_oxis",
+      "lanca_enorme",
+      "lanca_enorme_prata",
+      "lanca_enorme_aco_damasco",
+      "lanca_enorme_obsidiana_ferro",
+      "lanca_enorme_liga_titanio",
+      "lanca_enorme_magica",
+      "lanca_enorme_aco_damasco_magica",
+      "lanca_enorme_obsidiana_ferro_magica",
+      "lanca_enorme_liga_titanio_magica",
+      "lanca_enorme_prata_magica"
     ],
     "ferreiro_armor": [
       "escudo_p",
@@ -2417,7 +2527,11 @@
       "aljava_pequena",
       "aljava_grande",
       "mini_aljava",
-      "kit_reparo_campo"
+      "kit_reparo_campo",
+      "flechas_cristal_actus",
+      "virotes_cristal_actus",
+      "flechas_cristal_fragmentacao",
+      "virotes_cristal_fragmentacao"
     ],
     "mercador": [
       "grimorio_bola_fogo",
@@ -2479,16 +2593,27 @@
       "talisma_ascensao_inteligencia",
       "talisma_ascensao_constituicao",
       "tiara_expansao_arcana",
+      "tiara_vigilia_arcana",
       "amulet_alcance_arcano",
       "ultimo_suspiro",
       "botas_passo_felino",
+      "botas_passo_silencioso",
+      "botas_vau_seguro",
+      "botas_passada_flamejante",
+      "botas_passo_espectral",
+      "botas_contratempo",
+      "botas_guarda_pedra",
       "laminas_riposta",
       "amuleto_jornada",
       "amuleto_jornada_infindavel",
       "relicario_jornada_eterna",
       "anel_caminhante_incansavel",
       "anel_peregrino_vigilante",
-      "oculos_terceiro_olho"
+      "oculos_terceiro_olho",
+      "elmo_vanguarda",
+      "elmo_vontade_ferro",
+      "bracelete_guarda_reflexa",
+      "bracelete_guarda_reflexa_maior"
     ]
   }
 }

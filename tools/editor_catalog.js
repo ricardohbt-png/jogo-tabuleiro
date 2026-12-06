@@ -4383,25 +4383,25 @@ window.EDITOR_CATALOG = {
           "id": "reducao_vampirica",
           "name": "Redução de Dano 5",
           "action_type": "passiva",
-          "descricao": "Armas comuns sofrem –5; prata, magia e magias ignoram."
+          "descricao": "Reduz em 5 o dano físico de armas comuns. Prata, armas mágicas e dano sem arma ignoram a redução."
         },
         {
           "id": "cura_acelerada_vampirica",
           "name": "Cura Acelerada",
           "action_type": "passiva",
-          "descricao": "Recupera 5 HP; sagrado/luz e fogo bloqueiam."
+          "descricao": "Recupera 5 PV no início do turno. Sofrer dano de fogo ou sagrado bloqueia a próxima cura."
         },
         {
           "id": "drenar_vida",
           "name": "Drenar Vida",
           "action_type": "passiva",
-          "descricao": "A mordida cura o dano causado."
+          "descricao": "A Mordida cura o vampiro pelos PV efetivamente retirados do alvo."
         },
         {
           "id": "ressurreicao_vampirica",
           "name": "Ressurreição Vampírica",
           "action_type": "passiva",
-          "descricao": "Retorna uma vez após 1d4 rodadas, salvo dano sagrado/luz suficiente."
+          "descricao": "Volta uma vez com metade dos PV após 1d4 rodadas. Um golpe letal sagrado impede o retorno."
         }
       ],
       "immunities": [
@@ -4484,21 +4484,25 @@ window.EDITOR_CATALOG = {
       "special_abilities": [
         {
           "id": "reducao_vampirica",
+          "descricao": "Reduz em 5 o dano físico de armas comuns. Prata, armas mágicas e dano sem arma ignoram a redução.",
           "name": "Redução de Dano 5",
           "action_type": "passiva"
         },
         {
           "id": "cura_acelerada_vampirica",
+          "descricao": "Recupera 5 PV no início do turno. Sofrer dano de fogo ou sagrado bloqueia a próxima cura.",
           "name": "Cura Acelerada",
           "action_type": "passiva"
         },
         {
           "id": "drenar_vida",
+          "descricao": "A Mordida cura o vampiro pelos PV efetivamente retirados do alvo.",
           "name": "Drenar Vida",
           "action_type": "passiva"
         },
         {
           "id": "encantar_vampirico",
+          "descricao": "Um herói visível em até 4 casas testa Vontade (CD 12). Se falhar, gasta a próxima ação principal tentando atacar um aliado. Recarga: 3 rodadas.",
           "name": "Encantar",
           "action_type": "acao",
           "dc": 12,
@@ -4506,6 +4510,7 @@ window.EDITOR_CATALOG = {
         },
         {
           "id": "ressurreicao_vampirica",
+          "descricao": "Volta uma vez com metade dos PV após 1d4 rodadas. Um golpe letal sagrado impede o retorno.",
           "name": "Ressurreição Vampírica",
           "action_type": "passiva"
         }
@@ -4583,21 +4588,25 @@ window.EDITOR_CATALOG = {
       "special_abilities": [
         {
           "id": "reducao_vampirica",
+          "descricao": "Reduz em 5 o dano físico de armas comuns. Prata, armas mágicas e dano sem arma ignoram a redução.",
           "name": "Redução de Dano 5",
           "action_type": "passiva"
         },
         {
           "id": "cura_acelerada_vampirica",
+          "descricao": "Recupera 5 PV no início do turno. Sofrer dano de fogo ou sagrado bloqueia a próxima cura.",
           "name": "Cura Acelerada",
           "action_type": "passiva"
         },
         {
           "id": "drenar_vida",
+          "descricao": "A Mordida cura o vampiro pelos PV efetivamente retirados do alvo.",
           "name": "Drenar Vida",
           "action_type": "passiva"
         },
         {
           "id": "encantar_area_vampirico",
+          "descricao": "Heróis visíveis em até 4 casas do vampiro testam Vontade (CD 13). Quem falhar gasta a próxima ação principal tentando atacar um aliado. Recarga: 2 rodadas.",
           "name": "Encantar em Área",
           "action_type": "acao",
           "dc": 13,
@@ -4606,11 +4615,13 @@ window.EDITOR_CATALOG = {
         },
         {
           "id": "comandar_escravos",
+          "descricao": "Escravos Vampíricos aliados na mesma sala recebem +1 no ataque e no dano. O bônus não acumula.",
           "name": "Comandar Escravos",
           "action_type": "passiva"
         },
         {
           "id": "ressurreicao_vampirica",
+          "descricao": "Volta uma vez com metade dos PV após 1d4 rodadas. Um golpe letal sagrado impede o retorno.",
           "name": "Ressurreição Vampírica",
           "action_type": "passiva"
         }
@@ -4688,21 +4699,25 @@ window.EDITOR_CATALOG = {
       "special_abilities": [
         {
           "id": "reducao_vampirica",
+          "descricao": "Reduz em 5 o dano físico de armas comuns. Prata, armas mágicas e dano sem arma ignoram a redução.",
           "name": "Redução de Dano 5",
           "action_type": "passiva"
         },
         {
           "id": "cura_acelerada_vampirica",
+          "descricao": "Recupera 5 PV no início do turno. Sofrer dano de fogo ou sagrado bloqueia a próxima cura.",
           "name": "Cura Acelerada",
           "action_type": "passiva"
         },
         {
           "id": "drenar_vida",
+          "descricao": "A Mordida cura o vampiro pelos PV efetivamente retirados do alvo.",
           "name": "Drenar Vida",
           "action_type": "passiva"
         },
         {
           "id": "encantar_supremo_vampirico",
+          "descricao": "Heróis visíveis em até 6 casas do vampiro testam Vontade (CD 14). Quem falhar gasta a próxima ação principal tentando atacar um aliado. Recarga: 2 rodadas.",
           "name": "Encantar Supremo em Área",
           "action_type": "acao",
           "dc": 14,
@@ -4711,11 +4726,13 @@ window.EDITOR_CATALOG = {
         },
         {
           "id": "comandar_vampiros",
+          "descricao": "Escravos Vampíricos, Jovens e Anciões aliados na mesma sala recebem +1 no ataque e no dano. O bônus não acumula.",
           "name": "Comandar Vampiros",
           "action_type": "passiva"
         },
         {
           "id": "ressurreicao_vampirica",
+          "descricao": "Volta uma vez com metade dos PV após 1d4 rodadas. Um golpe letal sagrado impede o retorno.",
           "name": "Ressurreição Vampírica",
           "action_type": "passiva"
         }
@@ -8189,32 +8206,33 @@ window.EDITOR_CATALOG = {
       "id": "reducao_vampirica",
       "name": "Redução de Dano 5",
       "action_type": "passiva",
-      "descricao": "Armas comuns sofrem –5; prata, magia e magias ignoram.",
+      "descricao": "Reduz em 5 o dano físico de armas comuns. Prata, armas mágicas e dano sem arma ignoram a redução.",
       "source": "monstro"
     },
     {
       "id": "cura_acelerada_vampirica",
       "name": "Cura Acelerada",
       "action_type": "passiva",
-      "descricao": "Recupera 5 HP; sagrado/luz e fogo bloqueiam.",
+      "descricao": "Recupera 5 PV no início do turno. Sofrer dano de fogo ou sagrado bloqueia a próxima cura.",
       "source": "monstro"
     },
     {
       "id": "drenar_vida",
       "name": "Drenar Vida",
       "action_type": "passiva",
-      "descricao": "A mordida cura o dano causado.",
+      "descricao": "A Mordida cura o vampiro pelos PV efetivamente retirados do alvo.",
       "source": "monstro"
     },
     {
       "id": "ressurreicao_vampirica",
       "name": "Ressurreição Vampírica",
       "action_type": "passiva",
-      "descricao": "Retorna uma vez após 1d4 rodadas, salvo dano sagrado/luz suficiente.",
+      "descricao": "Volta uma vez com metade dos PV após 1d4 rodadas. Um golpe letal sagrado impede o retorno.",
       "source": "monstro"
     },
     {
       "id": "encantar_vampirico",
+      "descricao": "Um herói visível em até 4 casas testa Vontade (CD 12). Se falhar, gasta a próxima ação principal tentando atacar um aliado. Recarga: 3 rodadas.",
       "name": "Encantar",
       "action_type": "acao",
       "dc": 12,
@@ -8223,6 +8241,7 @@ window.EDITOR_CATALOG = {
     },
     {
       "id": "encantar_area_vampirico",
+      "descricao": "Heróis visíveis em até 4 casas do vampiro testam Vontade (CD 13). Quem falhar gasta a próxima ação principal tentando atacar um aliado. Recarga: 2 rodadas.",
       "name": "Encantar em Área",
       "action_type": "acao",
       "dc": 13,
@@ -8232,12 +8251,14 @@ window.EDITOR_CATALOG = {
     },
     {
       "id": "comandar_escravos",
+      "descricao": "Escravos Vampíricos aliados na mesma sala recebem +1 no ataque e no dano. O bônus não acumula.",
       "name": "Comandar Escravos",
       "action_type": "passiva",
       "source": "monstro"
     },
     {
       "id": "encantar_supremo_vampirico",
+      "descricao": "Heróis visíveis em até 6 casas do vampiro testam Vontade (CD 14). Quem falhar gasta a próxima ação principal tentando atacar um aliado. Recarga: 2 rodadas.",
       "name": "Encantar Supremo em Área",
       "action_type": "acao",
       "dc": 14,
@@ -8247,6 +8268,7 @@ window.EDITOR_CATALOG = {
     },
     {
       "id": "comandar_vampiros",
+      "descricao": "Escravos Vampíricos, Jovens e Anciões aliados na mesma sala recebem +1 no ataque e no dano. O bônus não acumula.",
       "name": "Comandar Vampiros",
       "action_type": "passiva",
       "source": "monstro"
@@ -11722,7 +11744,7 @@ window.EDITOR_CATALOG = {
     },
     {
       "id": "visao_escuro",
-      "nome": "Visão no Escuro",
+      "nome": "Visão do Oculto",
       "circulo": "segundo",
       "classe": [
         "mage",
@@ -11730,7 +11752,7 @@ window.EDITOR_CATALOG = {
       ],
       "icone": "👁️",
       "tipo": "buff_aliado",
-      "descricao": "Aliado ignora escuridão completamente até o fim da missão.",
+      "descricao": "Até o fim da missão, o alvo vê no escuro e revela armadilhas, esconderijos e criaturas ocultas ou invisíveis dentro do raio e da linha de visão.",
       "alcance": 6
     },
     {
@@ -16693,6 +16715,7 @@ window.EDITOR_CATALOG = {
       ],
       "kind": "armor",
       "ac_bonus": 2,
+      "hide_bonus": 2,
       "descricao": "Exclusivo do Ladino. Concede +2 de CA total e +2 em Esconder nas Sombras. Como ação principal, conjura Manto da Escuridão sem gastar espaço de magia. Recarga: 20 rodadas."
     },
     {
@@ -18618,10 +18641,38 @@ window.EDITOR_CATALOG = {
       "name": "Tiara da Expansão Arcana",
       "emoji": "👑",
       "icon": "assets/itens/circlet.png",
+      "allowed_classes": [
+        "mage",
+        "cleric"
+      ],
       "item_slot": "head",
       "effect": "spell_area",
       "value": 1,
-      "descricao": "+1 quadrado de raio nas magias de área enquanto equipada. Acumula com o Cajado Arcano."
+      "descricao": "+1 quadrado de raio nas magias de área enquanto equipada. Acumula com o Cajado Arcano. Uso exclusivo do Mago e do Clérigo."
+    },
+    {
+      "id": "tiara_vigilia_arcana",
+      "name": "Tiara da Vigília Arcana",
+      "emoji": "👑",
+      "icon": "assets/itens/tiara_vigilia_arcana.png",
+      "allowed_classes": [
+        "rogue",
+        "ranger",
+        "mage",
+        "cleric"
+      ],
+      "granted_ability": "guild_sorrateiro",
+      "magical": true,
+      "item_slot": "head",
+      "effect": "vision",
+      "value": 1,
+      "bonuses": [
+        {
+          "effect": "percepcao",
+          "value": 1
+        }
+      ],
+      "descricao": "+1 de visão e +1 de Percepção. Enquanto equipada, concede Sorrateiro, que revela o círculo do alcance de visão dos monstros visíveis. Uso exclusivo de Ladino, Patrulheiro, Mago e Clérigo."
     },
     {
       "id": "boina_batedor",
@@ -18661,6 +18712,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🧢",
       "icon": "assets/itens/chapeu1.png",
       "item_slot": "head",
+      "hide_bonus": 2,
       "descricao": "+2 nos testes de Esconder nas Sombras do Ladino enquanto equipada. Acumula com a especialização e com o Manto das Sombras."
     },
     {
@@ -18815,6 +18867,118 @@ window.EDITOR_CATALOG = {
       "effect": "dex",
       "value": 2,
       "descricao": "+2 de Destreza enquanto equipada."
+    },
+    {
+      "id": "botas_passo_silencioso",
+      "name": "Botas do Passo Silencioso",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_passo_silencioso.png",
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "hide_bonus": 2,
+      "descricao": "+2 em Furtividade no teste de Esconder-se nas Sombras enquanto equipada."
+    },
+    {
+      "id": "botas_vau_seguro",
+      "name": "Botas do Vau Seguro",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_vau_seguro.png",
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "descricao": "Enquanto equipada, ignora as penalidades de movimento da água rasa e profunda, areia do deserto e pântano. Armaduras ainda afetam o custo de movimento na água."
+    },
+    {
+      "id": "botas_passada_flamejante",
+      "name": "Botas da Passada Flamejante",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_passada_flamejante.png",
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "descricao": "Depois de se mover no seu turno, seu primeiro ataque corpo a corpo que acertar causa +1d4 de dano de fogo. Erros não consomem o efeito. Recarga de 4 rodadas; reações não ativam. O rastro de fogo durante o movimento é apenas visual."
+    },
+    {
+      "id": "botas_passo_espectral",
+      "name": "Botas do Passo Espectral",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_passo_espectral.png",
+      "granted_ability": "guild_tecnica_passo_fantasma",
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "effect": "spd",
+      "value": 1,
+      "descricao": "+1 de movimento enquanto equipadas. Concedem a técnica Passo Fantasma: por 1d4 rodadas, +2 de movimento e atravessa casas ocupadas por objetos (não paredes nem criaturas). Custo 4 de fome/4 de sede; recarga de 5 rodadas."
+    },
+    {
+      "id": "botas_contratempo",
+      "name": "Botas do Contratempo",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_contratempo.png",
+      "kind": "boots",
+      "magical": true,
+      "reflex_save_bonus": 1,
+      "item_slot": "boots",
+      "bonuses": [
+        {
+          "effect": "initiative",
+          "value": 1
+        }
+      ],
+      "descricao": "+1 nos testes de Reflexos e +1 de iniciativa enquanto equipada."
+    },
+    {
+      "id": "botas_guarda_pedra",
+      "name": "Botas da Guarda de Pedra",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_guarda_pedra.png",
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "effect": "def_",
+      "value": 1,
+      "descricao": "+1 de Classe de Armadura enquanto equipada."
+    },
+    {
+      "id": "elmo_vontade_ferro",
+      "name": "Elmo da Vontade de Ferro",
+      "emoji": "🪖",
+      "icon": "assets/itens/elmo_vontade_ferro.png",
+      "allowed_classes": [
+        "warrior",
+        "paladin",
+        "cleric"
+      ],
+      "magical": true,
+      "will_save_bonus": 2,
+      "item_slot": "head",
+      "effect": "def_",
+      "value": 1,
+      "descricao": "+1 de Classe de Armadura e +2 nos testes de Vontade enquanto equipado. Uso exclusivo de Guerreiro, Paladino e Clérigo."
+    },
+    {
+      "id": "elmo_vanguarda",
+      "name": "Elmo da Vanguarda",
+      "emoji": "🪖",
+      "icon": "assets/itens/elmo_vanguarda.png",
+      "allowed_classes": [
+        "warrior",
+        "paladin",
+        "cleric"
+      ],
+      "magical": true,
+      "item_slot": "head",
+      "effect": "def_",
+      "value": 1,
+      "bonuses": [
+        {
+          "effect": "initiative",
+          "value": 2
+        }
+      ],
+      "descricao": "+1 de Classe de Armadura e +2 de iniciativa enquanto equipado. Uso exclusivo de Guerreiro, Paladino e Clérigo."
     },
     {
       "id": "amulet",
@@ -19023,7 +19187,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "item",
       "effect": "bagslots",
       "value": 2,
-      "descricao": "Equipado, aumenta em 2 espaços a capacidade da mochila e oferece 1 bolso para arremessáveis, frascos de efeito, poções e venenos, com capacidade para até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo."
+      "descricao": "Equipado, aumenta em 2 espaços a mochila e oferece 1 bolso para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas, até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo."
     },
     {
       "id": "alforge_explorador_aprimorado",
@@ -19033,7 +19197,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "item",
       "effect": "bagslots",
       "value": 4,
-      "descricao": "Equipado, aumenta em 4 espaços a capacidade da mochila e oferece 2 bolsos para arremessáveis, frascos de efeito, poções e venenos, cada um com capacidade para até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo."
+      "descricao": "Equipado, aumenta em 4 espaços a mochila e oferece 2 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas, até 4 unidades iguais por bolso. O conteúdo permanece guardado ao desequipá-lo."
     },
     {
       "id": "alforge_explorador_superior",
@@ -19043,7 +19207,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "item",
       "effect": "bagslots",
       "value": 6,
-      "descricao": "Equipado, aumenta em 6 espaços a capacidade da mochila e oferece 3 bolsos para arremessáveis, frascos de efeito, poções e venenos, cada um com capacidade para até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo."
+      "descricao": "Equipado, aumenta em 6 espaços a mochila e oferece 3 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas, até 4 unidades iguais por bolso. O conteúdo permanece guardado ao desequipá-lo."
     },
     {
       "id": "maravilha_aventureiro_menor",
@@ -19054,7 +19218,7 @@ window.EDITOR_CATALOG = {
       "effect": "bagslots",
       "value": 9,
       "quiver_slots_capacity": 1,
-      "descricao": "Equipado, aumenta em 9 espaços a capacidade da mochila, oferece 4 bolsos para até 4 unidades iguais cada e 1 slot de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo."
+      "descricao": "Equipado, aumenta em 9 espaços a mochila, oferece 4 bolsos para consumíveis selecionados: rações, água engarrafada, cervejas e bebidas alcoólicas (até 4 unidades iguais por bolso) e 1 slot de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo."
     },
     {
       "id": "maravilha_aventureiro_maior",
@@ -19065,7 +19229,7 @@ window.EDITOR_CATALOG = {
       "effect": "bagslots",
       "value": 12,
       "quiver_slots_capacity": 2,
-      "descricao": "Equipado, aumenta em 12 espaços a capacidade da mochila, oferece 4 bolsos para até 8 unidades iguais cada e 2 slots de aljava para até 40 flechas ou virotes cada. Os conteúdos permanecem guardados ao desequipá-lo."
+      "descricao": "Equipado, aumenta em 12 espaços a mochila, oferece 4 bolsos para consumíveis selecionados: rações, água engarrafada, cervejas e bebidas alcoólicas (até 8 unidades iguais por bolso) e 2 slots de aljava para até 40 flechas ou virotes cada. Os conteúdos permanecem guardados ao desequipá-lo."
     },
     {
       "id": "cinto_utilidades",
@@ -19075,7 +19239,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "item",
       "effect": "utility_belt",
       "value": 0,
-      "descricao": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções e venenos. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto quando ele é desequipado e ficam inacessíveis até ser equipado novamente."
+      "descricao": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto ao desequipar e ficam inacessíveis até equipá-lo novamente."
     },
     {
       "id": "cinto_utilidades_aprimorado",
@@ -19085,7 +19249,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "item",
       "effect": "utility_belt",
       "value": 0,
-      "descricao": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções e venenos. Cada bolso guarda até 8 unidades iguais. Os itens permanecem no cinto quando ele é desequipado e ficam inacessíveis até ser equipado novamente."
+      "descricao": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas. Cada bolso guarda até 8 unidades iguais. Os itens permanecem no cinto ao desequipar e ficam inacessíveis até equipá-lo novamente."
     },
     {
       "id": "cinto_arsenal_encantado",
@@ -19096,7 +19260,7 @@ window.EDITOR_CATALOG = {
       "effect": "utility_belt",
       "value": 0,
       "quiver_slots_capacity": 1,
-      "descricao": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções e venenos, cada um com até 8 unidades iguais, e 1 espaço de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo."
+      "descricao": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas, cada um com até 8 unidades iguais, e 1 espaço de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo."
     },
     {
       "id": "cinto_com_bolsos",
@@ -19106,7 +19270,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "item",
       "effect": "utility_belt",
       "value": 0,
-      "descricao": "Equipado, oferece 2 bolsos para arremessáveis, frascos de efeito, poções e venenos. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto quando ele é desequipado e ficam inacessíveis até ser equipado novamente."
+      "descricao": "Equipado, oferece 2 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto ao desequipar e ficam inacessíveis até equipá-lo novamente."
     },
     {
       "id": "veneno_aranha_sombria",
@@ -22917,6 +23081,51 @@ window.EDITOR_CATALOG = {
       "loot_capaz": true,
       "special": null,
       "image": null
+    },
+    {
+      "type": "barril_destilado",
+      "nome": "Barril de Destilado",
+      "emoji": "🍶",
+      "size": [
+        1,
+        1
+      ],
+      "gira": false,
+      "alto": false,
+      "pisavel": false,
+      "loot_capaz": true,
+      "special": null,
+      "image": "barril.png"
+    },
+    {
+      "type": "barril_piche",
+      "nome": "Barril de Piche",
+      "emoji": "🛢️",
+      "size": [
+        1,
+        1
+      ],
+      "gira": false,
+      "alto": false,
+      "pisavel": false,
+      "loot_capaz": false,
+      "special": null,
+      "image": "barril_piche.png"
+    },
+    {
+      "type": "barril_polvora",
+      "nome": "Barril de Pólvora",
+      "emoji": "💣",
+      "size": [
+        1,
+        1
+      ],
+      "gira": false,
+      "alto": false,
+      "pisavel": false,
+      "loot_capaz": false,
+      "special": null,
+      "image": "barril_polvora.png"
     },
     {
       "type": "barril_cerveja",

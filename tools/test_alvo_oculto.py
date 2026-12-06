@@ -75,6 +75,51 @@ async def main():
     check(re.search(r"await room\._recusar_alvo_oculto\(pid, msg\)", src) is not None,
           "handler chama room._recusar_alvo_oculto(pid, msg)")
 
+    print("[4] Visão do Oculto por observador")
+    r = sala()
+    r.map_w, r.map_h = 10, 3
+    r.tiles = [[S.FLOOR] * r.map_w for _ in range(r.map_h)]
+    p = r.players["p1"]
+    q = S.make_player("p2", "Richard", "warrior", 0)
+    q["pos"] = [1, 2]
+    r.players["p2"] = q
+    m = r.monsters["m1"]
+    m.update(oculto_sombras=True, invisivel_magico=True)
+    p["visao_escuro"] = True
+    check(r._ocultacao_impede_mira(p, m), "visão noturna comum não revela")
+    await r._executar_magia_grimorio(p, S.GRIMORIO["visao_escuro"], {})
+    check(r._visao_do_oculto_por_heroi() == {"p1": ["m1"]}, "revelação individual ao conjurar")
+    check(not r._ocultacao_protege_bugbear(p, m) and r._ocultacao_protege_bugbear(q, m),
+          "só quem enxerga elimina as proteções do Bugbear")
+    check(not await r._recusar_alvo_oculto("p1", {"type": "magia", "target_id": "m1"})
+          and await r._recusar_alvo_oculto("p2", {"type": "magia", "target_id": "m1"}),
+          "alvo só é aceito para o observador")
+
+    r.tiles[1][2] = S.WALL
+    check(r._visao_do_oculto_por_heroi() == {"p1": []}, "parede interrompe a revelação")
+    r.traps = [{"pos": [3, 1], "triggered": False, "damage": 1}]
+    await r._visao_do_oculto_buscar_perigos(p)
+    check((3, 1) not in r.explored, "armadilha atrás da parede continua escondida")
+    r.tiles[1][2] = S.FLOOR
+    await r._visao_do_oculto_buscar_perigos(p)
+    check((3, 1) in r.explored and "detect_trap" not in p.get("status", []),
+          "a magia descobre a armadilha sem ativar a habilidade do Ladino")
+    p["ref_"] = 50
+    await r._verificar_trap_procedural(p["id"], p, 3, 1)
+    check(r.traps[0]["triggered"], "o buraco revelado ainda dispara ao pisar nele")
+    r.tiles[1][2] = S.WALL
+    m["pos"] = [8, 1]
+    check(not r._visao_do_oculto_revela(p, m), "alvo distante continua oculto")
+
+    m.update(pos=[3, 1], visao_escuro=True, visao_escuro_missao=True)
+    r.tiles[1][2] = S.FLOOR
+    p["invisivel_sombras"] = True
+    alvos = [{"kind": "player", "obj": p}]
+    check(r._alvos_visiveis_para_monstro(m, alvos) == alvos,
+          "monstro com a magia inclui o Ladino escondido entre os seus alvos")
+    m.pop("visao_escuro_missao")
+    check(not r._alvos_visiveis_para_monstro(m, alvos), "visão natural não tem esse efeito na IA")
+
 
 asyncio.run(main())
 print()

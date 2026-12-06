@@ -8,6 +8,7 @@
     explosao_gas: { cor: '#ffb347', duracaoMs: 1800 },
     derreter: { cor: '#a8e4ff', duracaoMs: 1000 },
     fuligem: { cor: '#3a3532', duracaoMs: 0 },
+    fuligem_estrutura: { cor: '#292522', duracaoMs: 0 },
   };
   function estilo(tipo) { return ESTILOS[tipo] ? Object.assign({}, ESTILOS[tipo]) : null; }
 

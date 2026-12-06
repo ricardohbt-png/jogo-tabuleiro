@@ -43,17 +43,49 @@ O Mestre veste e tira equipamento do monstro na janela Manual, em ação livre: 
 
 `bardo_provocacao` (Bardo e Bardo da Caravana, ficha nativa, ação bônus) só rodava na IA porque não estava em `_habilidade_ativavel_manual` nem nas tabelas do cliente. Agora o Mestre a ativa na janela Manual clicando num herói a até `PROVOCACAO_RAIO` (3) casas: reaproveita `_bardo_iniciar_provocacao` (3 turnos; recarga `bardo_recarga`, 4 por padrão, 3 no Bardo da Caravana) e recusa sem gastar nada em recarga, fora do alcance, alvo inválido ou herói já provocado. Espelho do cliente: `_AM_HAB_EXTRAIDAS`/`_MP_HAB_EXTRAIDAS` e a mira em `_mestreAtivarHabilidade`. Testes: `python -X utf8 tools/test_provocacao_bardo_mestre.py` e `node tools/test_acoes_monstro_cliente.js` [1c].
 
-### Câmera acompanha o monstro da vez (2026-12-02)
+### Habilidades vampíricas (2026-12-03)
 
-Na vez de um monstro a câmera vai até ele (`_camAcompanharVez`, chamada em `handleGameState` depois de `centerOnPlayer`), anda junto a cada `entity_step` `kind:"monster"` do monstro da vez (`_camSeguirPassoMonstro`) e, quando a vez volta a um herói meu, retorna a ele (só se a câmera tinha sido levada ao monstro). Só segue o que o jogador já enxerga (mesmo filtro da coluna de iniciativa: `initiative_engaged`, não oculto, casa na visão; Mestre vê tudo), então não revela monstro na névoa. Fica de fora a mesa do editor (`test_mode`), a prévia e o monstro sob controle humano (`master_manual_mid`: janela Manual, Comando, Dominar Mente). No 2D, `_camIrPara` usa a trava `_initiativeCameraTurn` para o `centerOnPlayer` não desfazer o enquadramento. Teste: `node tools/test_camera_vez_monstro.js`.
+O Mestre Manual e a IA usam o mesmo executor de Encantar. O Jovem mira um herói em até 4 casas (Vontade CD 12, recarga 3); o Ancião e o Lorde afetam os heróis visíveis a 4 e 6 casas do vampiro (CD 13 e 14, recarga 2). Quem falha usa a próxima ação principal para tentar atacar o aliado mais próximo ao alcance, pelo mesmo fluxo do Comando da Harpia. A perícia de comando de aliados dá +1 em ataque e dano sem acúmulo na mesma sala: o Ancião beneficia Escravos Vampíricos e o Lorde também beneficia Jovens e Anciões.
+
+### Equipamento aleatório da Cria Vampírica (2026-12-03)
+
+Cada Cria nasce com uma arma (espada curta 30%, Machado de Ferro 30%, espada longa 25%, espada curta serrilhada 15%) e uma proteção sorteada independentemente (Manto 40%, Armadura de Couro e Placas 35%, Cota de Malha 25%). A proteção começa a partir de CA 12 na ficha, que já soma 10 + DES +2; o bônus da peça é acrescentado uma vez ao equipar. Cada arma tem 20% de chance de material especial não prateado e 1% de encantamento mágico; cada armadura, 20% de material especial (no Manto, a variante é o Manto de Linho Engomado) e 0,5% de encantamento. As rolagens são independentes e variantes compostas preservam os dois efeitos. A arma equipada gera o primeiro ataque; a Mordida continua como segundo ataque e não recebe os bônus da arma. A CA, os efeitos passivos aplicáveis e o equipamento da instância seguem o pipeline nativo e entram no saque.
+
+### Lagarto Carniceiro no Mestre Manual (2026-12-03)
+
+`handle_mestre_atacar_monstro` aplica Predador Oportunista (+1 na Mordida contra alvo abaixo de 50% dos PV) e chama `_combo_devorador_mestre` após cada ataque manual. Duas Mordidas acertadas no mesmo alvo disparam as Garras extras e Sangramento sem exigir `test_mode`; os guardas internos mantêm o combo restrito ao Lagarto e à primeira carga. Teste: `python -X utf8 tools/test_lagarto_manual.py`.
+
+A RD 5 ignora prata, armas mágicas e dano que não vem de arma. O fogo causa ×1,5 e o sagrado/luz ×2. Receber dano de fogo ou sagrado bloqueia a próxima Cura Acelerada de 5 PV. A Mordida cura os PV efetivamente retirados. Ao cair, o vampiro permanece na iniciativa e conta para os objetivos até voltar uma vez com metade dos PV, após 1d4 rodadas. Golpe letal sagrado impede o retorno. Teste de regressão em `tools/test_vampiros.py`.
 
 ### Esconder-se do Assassino Goblin e do Bandido pelo Mestre; furtivo pelas costas (2026-12-02)
 
-`hero_rogue_esconder_sombras` (Assassino Goblin, antes `passiva`) e `bandido_esconder_se` viraram ação bônus ativável na janela Manual: `_monstro_esconder_se(m)` é o teste de Furtividade (d20 + DES contra a maior Percepção de quem o vê) que a IA e o Mestre compartilham; sucesso põe `invisivel_sombras`, falhar também gasta a ação (como o Ladino), já escondido recusa e a recarga é a `cooldown_turns` da ficha (Bandido 4; Assassino sem). Só vale para a ficha nativa (sem `source`); habilidade de herói vinda do editor segue o caminho de self-buff. O Ataque Furtivo de monstro (`hero_rogue_ataque_furtivo`, `requires_hidden`) agora também dispara pelas costas do alvo (`_setor_ataque(m, alvo) == costas`), como `_verificar_ataque_furtivo` do Ladino. O Veneno Rápido do Assassino da Serra (`assassino_veneno_rapido`, `source: monstro`, ação livre) também é ativável pelo Mestre: reaproveita `_assassino_veneno_rapido` (adaga primeiro, recarga 4) e recusa sem gastar nada se faltar frasco ou as duas armas já estiverem untadas. Espelho do cliente: `_AM_HAB_EXTRAIDAS`/`_MP_HAB_EXTRAIDAS`/`_MP_HAB_SEM_MIRA`. Testes: `python -X utf8 tools/test_esconder_se_monstros.py`, `python -X utf8 tools/test_veneno_rapido_assassino_mestre.py` e `node tools/test_acoes_monstro_cliente.js` [1c].
+`hero_rogue_esconder_sombras` (Assassino Goblin, antes `passiva`) e `bandido_esconder_se` viraram ação bônus ativável na janela Manual: `_monstro_esconder_se(m)` é o teste de Furtividade (d20 + DES contra a maior Percepção de quem o vê) que a IA e o Mestre compartilham; sucesso põe `invisivel_sombras`, falhar também gasta a ação (como o Ladino), já escondido recusa e a recarga é a `cooldown_turns` da ficha (Bandido 4; Assassino sem). Só vale para a ficha nativa (sem `source`); habilidade de herói vinda do editor segue o caminho de self-buff. O Ataque Furtivo de monstro (`hero_rogue_ataque_furtivo`, `requires_hidden`) agora também dispara pelas costas do alvo (`_setor_ataque(m, alvo) == costas`), como `_verificar_ataque_furtivo` do Ladino. Espelho do cliente: `_AM_HAB_EXTRAIDAS`/`_MP_HAB_EXTRAIDAS`/`_MP_HAB_SEM_MIRA`. Testes: `python -X utf8 tools/test_esconder_se_monstros.py` e `node tools/test_acoes_monstro_cliente.js` [1c].
 
 ### Instrumento no Xamã Goblin e no Bardo, ativável pelo Mestre (2026-12-02)
 
 Instrumento equipado na ficha pelo editor (item `instrumento_<base>_<qualidade>` em `equipped_items`) vira `m["bardo_instrumento"]` e libera a habilidade `bardo_habilidade_instrumento` (`_configurar_instrumento_spawn`, vale para qualquer monstro; o nome da chave é histórico, do Bardo). O Bardo sem instrumento na ficha sorteia um, como sempre; o Xamã Goblin sem instrumento equipado nasce com um sorteado em `XAMA_INSTRUMENTO_CHANCE` = 30% (ou `random_equipment.instrument_chance`). Recarga: `bardo_recarga` da ficha, senão `cooldown_turns` da habilidade, senão `INSTRUMENTO_RECARGA_PADRAO` = 4 (`_recarga_instrumento`). A IA do `goblin_xama` toca o instrumento depois das magias, quando pronto; a variante `xama_goblin_customizado` (perfil agressivo) só o usa pelo Mestre. Na janela Manual a habilidade é ativável (`_habilidade_ativavel_manual` + `_AM_HAB_EXTRAIDAS`/`_MP_HAB_EXTRAIDAS` no cliente): Tambor, Sino, Lira, Flauta e Gaita saem direto; Harpa, Trompa e Violino pedem um herói como mira (`_bardo_usar_instrumento(m, alvos, alvo_escolhido)`); sem alvo válido o servidor recusa sem gastar ação nem recarga. O instrumento aparece na mão secundária do inventário do monstro e cai no saque (sem duplicar o que já está em `equipped_items`). Testes: `python -X utf8 tools/test_instrumento_monstros.py` e `node tools/test_inventario_monstro_cliente.js` [8].
+
+### Câmera acompanha o monstro da vez (2026-12-02)
+
+Na vez de um monstro a câmera vai até ele (`_camAcompanharVez`, chamada em `handleGameState` depois de `centerOnPlayer`), anda junto a cada `entity_step` `kind:"monster"` do monstro da vez (`_camSeguirPassoMonstro`) e, quando a vez volta a um herói meu, retorna a ele (só se a câmera tinha sido levada ao monstro). Só segue o que o jogador já enxerga (mesmo filtro da coluna de iniciativa: `initiative_engaged`, não oculto, casa na visão; Mestre vê tudo), então não revela monstro na névoa. Fica de fora a mesa do editor (`test_mode`), a prévia e o monstro sob controle humano (`master_manual_mid`: janela Manual, Comando, Dominar Mente). No 2D, `_camIrPara` usa a trava `_initiativeCameraTurn` para o `centerOnPlayer` não desfazer o enquadramento. Teste: `node tools/test_camera_vez_monstro.js`.
+
+### Botas da Passada Flamejante (2026-12-02)
+
+`botas_passada_flamejante` custa 700 moedas e é vendida nos cinco mercadores. Depois que o herói se move no próprio turno, o primeiro acerto básico corpo a corpo (mão principal, secundária ou desarmado) causa +1d4 de fogo; erro não consome, ataque à distância e reações não ativam. O acerto inicia recarga de 4 rodadas (`passada_flamejante_ready_round`) persistida na própria bota e limpa no descanso/entrada em nova sala junto às demais recargas de item. `handle_attack_impl` aplica o dano de fogo separadamente, com resistências e Barreira Arcana. `entity_step.fire_trail` e `flaming_boots_hit` alimentam efeitos visuais 2D/3D: rastro de movimento só visual, sem ignição ou dano no terreno.
+
+### Visão do Oculto
+
+A magia mantém o ID `visao_escuro` e usa `visao_escuro_missao` para distinguir seu efeito da visão noturna natural ou do Manto. O servidor calcula a revelação de criaturas pela linha e pelo raio de visão do observador. `game_state.visao_do_oculto` contém somente os IDs dos alvos revelados para os heróis controlados pela conexão, separados por herói. O cliente consulta o herói em foco. O combate revalida a visão no momento da ação. Desaparecer nas Sombras perde a imunidade a disparos e a penalidade de acerto contra observadores que enxergam o Bugbear.
+
+Os heróis com a magia identificam armadilhas e descobrem esconderijos pelo mesmo sistema de descoberta do Ladino, com linha de visão. A magia não atribui `detect_trap`, que protege o Ladino dos buracos procedurais.
+
+### Vínculo Maldito da Dor — transferência sem perda por arredondamento (2026-12-02)
+
+Cada vínculo transfere `floor(dano recebido pelo conjurador × 25%)`; a parcela arredondada para baixo não tem mínimo de 1. O conjurador recebe o restante exato (`dano − parcela × vínculos ativos`), evitando criar ou apagar dano. Se a parcela for zero, o inimigo não recebe dano transferido nem a marca de −1 no próximo ataque. O painel de status do conjurador lista cada inimigo vivo ligado e as rodadas restantes (`expira_em − round`); vínculos vencidos e alvos que já não estão no estado vivo não aparecem. Testes: `python -X utf8 tools/test_vinculo_maldito_da_dor.py` e `node tools/test_status_painel_registro.js`.
+
+### Maldição do Corpo Pesado visível (2026-12-02)
+
+Quando `maldicao_corpo_pesado_rodadas > 0`, a ficha de status mostra a duração e que os custos de Fome e Sede estão dobrados; o ícone da magia aparece sobre o peão nos tabuleiros 2D e 3D. Os menus de magias, habilidades, técnicas e instrumentos mostram os valores dobrados, e as verificações de recursos nos botões de classe consideram o dobro. A cobrança continua autoritativa em `_custo_fome_sede_efetivo` no servidor.
 
 ### Comida da cidade sem limite (2026-12-01)
 
@@ -94,10 +126,23 @@ Só visualização: o que o monstro já carrega aparece organizado como o do her
 
 ### Cartão e barra do Mestre (2026-12-01)
 
+**Comando da Harpia:** a IA e o Mestre miram um herói. Se ele falhar em
+Vontade, o prólogo da próxima vez consome a sua ação principal e resolve um
+ataque básico contra o aliado visível mais próximo que a arma alcance.
+Sem alvo, a ação é gasta sem ataque. O efeito termina se a Harpia morrer
+antes da vez do herói. A magia dos heróis ainda abre o controle de monstros.
+
+**Xamã Goblin:** Abençoar e Amaldiçoar usam os mesmos executores no controle
+manual e na IA, inclusive na variante personalizada. Abençoar é centrado no
+Xamã e concede +1 em ataque, dano, CA e resistência aos monstros do seu lado
+em até 3 casas. Amaldiçoar permite escolher o centro a até 5 casas e aplica
+−1 nesses atributos somente aos heróis a até 1 casa do centro.
+
 Na vez de um monstro que o Mestre controla (janela Manual, `game_state.master_manual`) o Mestre vê o mesmo conjunto do jogador, na mesa do editor e na partida real: cartão do monstro (retrato, PV, CA, modo, relógio, movimento/ação/bônus; clicar no retrato abre a ficha) em `#turn-hero-hud` e barra `#turn-actions-bar` com **⚔️ Ações** (ataques + habilidades), **🎒 Itens**, **🤖 IA** e **⏭ Encerrar**. Desenho em `game.js` (`_renderCartaoMestre`, `_renderBarraMestre`, `_barraMestreModelo`, `_barraMestrePopIa`); sem monstro na janela o painel de antes aparece como sempre, e o controle por Comando segue na aba "Ativo" antiga. A coluna de iniciativa também aparece na mesa do editor (`GS.filaIniciativaMesa` lê `test_combat`).
 - **Altura do monstro voador (2026-12-02):** monstro com `voo` (Harpia, Pombo...) ganha na barra, entre Itens e IA, o controle "🪽 Altura N/max ▼ ▲" (`.tam-altura`, `flex: 0 0 auto` para a barra estreita não o espremer). Um clique por nível, sem menu; também PageUp/PageDown (`_barraMestreTecla`) e botão direito + rodinha (`_handleAltitudeWheel`, quando não há herói voador na vez). Tudo passa por `_barraMestreAltura` → `GS.alterarAltura(delta, m.id)` (servidor: `handle_alterar_altura` com `monster_id`). A regra pura é `GS.opcoesAlturaMonstro(m, mm)`, espelho do servidor: altura fixa, preso/imobilizado, no chão, no limite e movimento insuficiente para `custo_mov_altura` travam o botão (o clique só avisa o motivo); a dica mostra o custo e o risco de queda; a borda fica laranja/vermelha nas faixas média/alta.
 - **Espaços de magia no cartão e na ficha (2026-12-02):** como o cartão do Mago/Clérigo mostra os slots, o cartão do Mestre (`_espacosMagiaMonstroCartao`, linha "SLOTS DE MAGIAS") e a seção Magias da ficha (`abrirFichaMonstro`) mostram o que o monstro conjurador ainda pode lançar. A regra é `GS.espacosMagiaMonstro(m, rodada)` (pura): **reserva** `spell_slots_per_combat`/`spell_slots_remaining` (Mago das Trevas, Kobold Mago: um conjunto de espaços do combate dividido por todas as magias, `restantes/total`) com o espaço extra do Chapéu do Arquimago (pronto ou volta em N rodadas); sem reserva (Necromante, Xamã...) uma ficha por magia, com usos `restam/máx` (`spell_uses`), recarga que falta (`spell_cooldowns`) ou 📜 (pergaminho não gasta nada). Na ficha cada magia ganha também o detalhe vivo (`_detalheVivoMagiaMonstro`). Só o Mestre vê (o cartão e a ficha são dele). **Espelha `_debitar_magia_monstro`/`_monster_spell_slot_available`: mudou a regra de espaço no servidor, mude o resumo** (o teste confere que ele concorda com `acoesDoMonstro`). Chaves `ui.mestre.espacos.*`. Testes: `node tools/test_acoes_monstro_cliente.js` [8] e `node tools/test_mestre_barra_cliente.js` [8].
 - **Aba ✨ Magias (2026-12-02):** aparece só para monstro com magias. Junta `monster_spells` (Mago das Trevas, Xamã Goblin, Kobold Mago...) e as habilidades especiais `action_type: "magia"` (Necromante); magia repetida nos dois (Gigante Rúnico) aparece uma vez, pela ficha de magias. A disponibilidade espelha `_magia_monstro_disponivel`/`handle_mestre_usar_magia`: ação principal, recarga (`spell_cooldowns`), usos (`spell_uses`), espaço de magia (`spell_slots_remaining`, Chapéu do Arquimago; pergaminho não gasta), utilidade/reação sem uso manual e magia não implementada. Clicar usa `_mestreAtivarMagia` (a mesma mira da janela M); a habilidade-magia do Necromante segue por `_mestreAtivarHabilidade`. `acoesDoMonstro(m, mm, estado, {grimorio, implementadas})` devolve `magias`; o `game.js` passa `GRIMORIO_CLIENT`/`GRIMORIO_IMPLEMENTADAS_CLIENT`. **Mudou um limite de magia de monstro no servidor, mude o espelho.**
+- **Sacudida Brutal no Mestre Manual (2026-12-02):** tiranos com `sacudida_brutal` na ficha podem usá-la na partida normal, sem `test_mode`. A barra a envia sem mira; o servidor escolhe a criatura presa adjacente, valida uso/recarga, aplica a regra da ficha e só então consome a ação principal. Disponibilidade espelhada em `GS.acoesDoMonstro`, `_mpAtivavel` e `_habilidade_ativavel_manual`. Sem presa válida ou habilidade pronta, o servidor recusa sem debitar a ação. Testes: `node tools/test_acoes_monstro_cliente.js`, `node tools/test_mestre_barra_cliente.js` e `python -X utf8 tools/test_tirano.py`.
 - **O que cada menu lista** vem de `GS.acoesDoMonstro(m, mm, estado)` (`gameState.js`, pura; provada equivalente a `_mpAtivavel/_mpCustoDe/_mpRecargaRestante` com todo o bestiário). Quem pode vem primeiro; o resto fica em "Indisponíveis (n)" com o motivo. Atalhos 1–9 só com o menu aberto, pela posição entre os habilitados. **Regra nova de ação do Mestre = uma entrada em `acoesDoMonstro` E em `_habilidade_ativavel_manual` (servidor).**
 - **Aba IA:** `mestre_ia_joga {monster_id, auto?}` (`GS.mestreIaJoga`). Sem `auto`: a IA joga ESTE turno, só antes de o Mestre agir (`master_manual.tocou` falso; depois dele `erro.ia_so_antes_de_agir`). Com `auto`: o monstro vira Auto (`control_mode`) e, se o Mestre já agiu, ele termina o turno e a IA joga a partir do próximo. `GS.opcoesIa(m, mm)` decide o que a aba habilita e qual texto mostra.
 - **Servidor:** `_ia_joga_janela(mid, motivo)` é o trecho comum ao relógio de 60 s e ao botão; zera `master_manual_mid` ANTES de qualquer `await` (relógio e botão no mesmo instante jogam uma IA só). Na mesa do editor (`_mesa_ia_joga`) a IA joga e a fila anda pelo fim de vez do botão Encerrar; monstro em Auto na mesa joga sozinho (`_teste_combate_jogar_ia`, mesmo caminho de `monster_corpo`) e a fila para no próximo herói.
@@ -805,7 +850,11 @@ As versões menores `anel_vitalidade_menor` e `amuleto_sorte_menor` custam 125 m
 
 `amulet_alcance_arcano` custa 400 moedas, usa `assets/itens/amulet.png`, ocupa um dos slots `item1`/`item2` e está nos cinco mercadores. Enquanto equipado, dá +1 casa ao alcance de lançamento de magias com alcance positivo; não aumenta o tamanho da área, cones, nem alcance de pergaminhos ou magias de monstros. `_apply_single_effect` armazena o bônus reversível em `gear_spell_range_bonus`; `handle_magia` aplica-o a uma cópia da definição da magia antes das validações, e `game.js` espelha a faixa na mira do jogador. Chamado do Inverno e Senhor das Águas recebem o bônus em seus cálculos especiais de alcance.
 
-`tiara_expansao_arcana` (Tiara da Expansão Arcana) custa 800 moedas, ocupa `head`, usa `assets/itens/circlet.png` e é vendida nos mercadores das cinco cidades. Enquanto equipada, aumenta em 1 casa o raio das magias de área; o bônus adiciona duas casas à dimensão do quadrado da área, soma ao Cajado Arcano e não afeta pergaminhos, linhas ou cones. `spell_area` é reversível em `_apply_single_effect`; `_equipamento_area_magia_lado` e `_equipamento_area_magia_bonus` aplicam a área no servidor, e `game.js` espelha a mira.
+`tiara_expansao_arcana` (Tiara da Expansão Arcana) custa 800 moedas, ocupa `head`, usa `assets/itens/circlet.png` e é vendida nos mercadores das cinco cidades. É de uso exclusivo do Mago e do Clérigo (`allowed_classes`: `mage`, `cleric`), com compra e equipagem validadas pelo servidor. Enquanto equipada, aumenta em 1 casa o raio das magias de área; o bônus adiciona duas casas à dimensão do quadrado da área, soma ao Cajado Arcano e não afeta pergaminhos, linhas ou cones. `spell_area` é reversível em `_apply_single_effect`; `_equipamento_area_magia_lado` e `_equipamento_area_magia_bonus` aplicam a área no servidor, e `game.js` espelha a mira.
+
+### Tiara da Vigília Arcana (2026-12-02)
+
+`tiara_vigilia_arcana` custa 750 moedas, ocupa `head`, concede +1 visão, +1 Percepção e `guild_sorrateiro` enquanto equipada. É exclusiva de Ladino, Patrulheiro, Mago e Clérigo (`allowed_classes`: `rogue`, `ranger`, `mage`, `cleric`), com restrição de compra/equipagem validada pelo servidor. `sorrateiroAtivo()` combina a técnica equipada na Guilda com habilidades concedidas pelo equipamento; o indicador continua limitado a monstros vivos, visíveis e não ocultos. Usa `assets/itens/tiara_vigilia_arcana.png` e está nos cinco Mercadores.
 
 ### Anel do Vigia (2026-10-25)
 
@@ -1081,9 +1130,37 @@ Cerveja Anã custa 8 moedas, usa assets/itens/barril_de_cerveja.png e é vendida
 
 `botas_passo_felino` custa 500 moedas, usa o slot dedicado `boots`, concede +2 Destreza por `_apply_attribute_delta` enquanto equipada e aponta para `assets/itens/boots.png`. Está disponível nos cinco mercadores (`city_shops.json`) e no catálogo PT/EN e do editor. O Gilo já tinha um ajuste específico de +2 DES em `_configurar_gilo_spawn`; `Botas Velozes` continuam sendo o item separado que concede +1 movimento.
 
+### Botas do Passo Silencioso (2026-12-02)
+
+`botas_passo_silencioso` custa 500 moedas, ocupa `gear.boots`, concede +2 ao teste de Furtividade de `Esconder-se nas Sombras` enquanto equipada e usa `assets/itens/botas_passo_silencioso.png`. O bônus entra em `_esconder_bonus` e acumula com especialização, Boina do Gatuno e Manto das Sombras. Está na allow-list dos cinco Mercadores (`city_shops.json`); nome e descrição estão no catálogo PT/EN e os metadados do item são exportados ao editor por `tools/export_catalog.py`.
+
+### Botas do Vau Seguro (2026-12-02)
+
+`botas_vau_seguro` custa 450 moedas, ocupa `gear.boots` e usa `assets/itens/botas_vau_seguro.png`. Enquanto equipada, água rasa/profunda custa 1 ponto de movimento por casa, areia do deserto custa 1 e o contato com pântano não reduz o movimento total da rodada. O custo adicional de armadura média/pesada/natural na água continua valendo; gastos de fome/sede e efeitos de redemoinhos também permanecem. As regras são espelhadas no servidor (`_water_step_cost`/`_ignora_penalidade_pantano`) e na prévia/caminho cliente (`terrainMoveCost`/`_ignoraPenalidadePantano`). Está à venda nos cinco Mercadores (`city_shops.json`).
+
+### Botas do Contratempo (2026-12-02)
+
+`botas_contratempo` custa 550 moedas, ocupa `gear.boots`, usa `assets/itens/botas_contratempo.png` e concede +1 em Reflexos por `reflex_save_bonus`, mais +1 de iniciativa por `bonuses: [{effect: "initiative", value: 1}]`. Ambos os efeitos são aplicados/removidos pelo fluxo normal de equipamento e recalculados ao restaurar a ficha. Está à venda nos cinco Mercadores (`city_shops.json`) e consta nos catálogos PT/EN e do editor.
+
+### Botas da Guarda de Pedra (2026-12-02)
+
+`botas_guarda_pedra` custa 550 moedas, ocupa `gear.boots` e concede +1 CA pelo efeito padrão `def_`. Usa `assets/itens/botas_guarda_pedra.png` e está à venda nos cinco Mercadores (`city_shops.json`), com nome e descrição PT/EN e metadados no catálogo do editor.
+
+### Botas do Passo Espectral (2026-12-02)
+
+`botas_passo_espectral` custa 850 moedas, ocupa `gear.boots`, concede +1 movimento por `effect: "spd", value: 1` e a técnica `guild_tecnica_passo_fantasma` enquanto equipada. O item usa o fluxo genérico de técnicas concedidas: Passo Fantasma conserva custo 4/4, recarga de 5 rodadas, duração 1d4 rodadas, +2 movimento e travessia de objetos (não paredes nem criaturas). A técnica aparece no painel como habilidade de item, com a recarga compartilhada pelo id. Usa `assets/itens/botas_passo_espectral.png` e está nos cinco Mercadores; a técnica é universal, então não há restrição de classe.
+
 ### Elmo de Ferro — preço e classes (2026-10-25)
 
 `helm_iron` concede +1 CA, custa 40 moedas e só pode ser comprado/equipado por guerreiro, clérigo, patrulheiro e paladino. `allowed_classes` usa os IDs `warrior`, `cleric`, `ranger` e `paladin`; `handle_shop_buy` e o fluxo de equipamento aplicam a restrição no servidor.
+
+### Elmo da Vanguarda (2026-12-02)
+
+`elmo_vanguarda` custa 700 moedas, ocupa o slot `head`, concede +1 CA pelo efeito `def_` e +2 de iniciativa via `bonuses`. É mágico e exclusivo de Guerreiro, Paladino e Clérigo (`allowed_classes`), com compra e equipagem validadas pelo servidor. Usa `assets/itens/elmo_vanguarda.png` e está à venda nos cinco Mercadores (`city_shops.json`); nome e descrição estão em PT/EN e os metadados no catálogo do editor.
+
+### Elmo da Vontade de Ferro (2026-12-02)
+
+`elmo_vontade_ferro` custa 700 moedas, ocupa `head`, concede +1 CA e +2 nos testes de Vontade por `will_save_bonus`. O bônus específico é acumulado no equipamento, removido ao desequipar e aplicado apenas a testes `vontade` em `_testar_save`; é reconstruído ao restaurar o personagem. Uso exclusivo de Guerreiro, Paladino e Clérigo (`allowed_classes`), com compra/equipagem validadas pelo servidor. Arte `assets/itens/elmo_vontade_ferro.png`; está nos cinco Mercadores e nos catálogos PT/EN e do editor.
 
 ### Envenenar arrastando o frasco (2026-11-25)
 
@@ -1923,7 +2000,7 @@ resistência enquanto o herói permanecia na mesma sala.
 
 ### Server → Client
 
-**Cintos de consumíveis:** `gear.item1`/`item2` guardam `utility_belt_slots` (4 posições para `cinto_utilidades`, `cinto_utilidades_aprimorado` e `cinto_arsenal_encantado`; 2 para `cinto_com_bolsos`). Pilhas comportam até 4 unidades nos cintos atuais e até 8 nos modelos aprimorados/encantado. Cada pilha é `{item, quantity}` e pode carregar `remaining_items`: lista dos dicionários completos dos demais frascos, de comprimento `quantity - 1`. Sem a lista, os frascos após o atual são completos (compatibilidade com pilhas antigas). Movimentar ou consumir retira só o frasco atual e promove o próximo com suas doses preservadas. `utility_belt_token` identifica a ativação do equipamento; é renovado ao equipar e publicado nos estados da cidade/masmorra. Ações de cinto sem token ou com token antigo são recusadas sem consumir. `move_utility_belt_item {direction, gear_slot, pocket_index, bag_index}` move uma unidade entre bolsa e cinto; `direction` vale `to_belt` ou `to_bag`. Desequipar ou substituir cinto carregado preserva seu conteúdo e emite o aviso localizado de acesso indisponível. Testes: `tools/test_cinto_utilidades*.py`, `tools/test_cinto_utilidades*.js`, `tools/test_cinto_revisao_final.py`.
+**Cintos de consumíveis:** `gear.item1`/`item2` guardam `utility_belt_slots` (4 posições para `cinto_utilidades`, `cinto_utilidades_aprimorado` e `cinto_arsenal_encantado`; 2 para `cinto_com_bolsos`). Pilhas comportam até 4 unidades nos cintos atuais e até 8 nos modelos aprimorados/encantado. Cada pilha é `{item, quantity}` e pode carregar `remaining_items`: lista dos dicionários completos dos demais frascos, de comprimento `quantity - 1`. Sem a lista, os frascos após o atual são completos (compatibilidade com pilhas antigas). Movimentar ou consumir retira só o frasco atual e promove o próximo com suas doses preservadas. Itens aceitos: arremessáveis, venenos registrados, poções, `racao_viagem`, `racao_completa`, `garrafa_agua`, `cantil_agua`, `caneca_cerveja`, `cerveja_ana`, `garrafa_vinho`, `rum`, `absinto` e `hidromel`. `utility_belt_token` identifica a ativação do equipamento; é renovado ao equipar e publicado nos estados da cidade/masmorra. Ações de cinto sem token ou com token antigo são recusadas sem consumir. `move_utility_belt_item {direction, gear_slot, pocket_index, bag_index}` move uma unidade entre bolsa e cinto; `direction` vale `to_belt` ou `to_bag`. Desequipar ou substituir cinto carregado preserva seu conteúdo e emite o aviso localizado de acesso indisponível. Testes: `tools/test_cinto_utilidades*.py`, `tools/test_cinto_utilidades*.js`, `tools/test_cinto_revisao_final.py`.
 
 `lobby_state`, `game_start`, `city_state`, `shop_result`, `enter_dungeon`,
 `game_state`, `gm_narration`, `game_over`, `dice_roll`, `animar_result`, `error`,
@@ -2000,7 +2077,7 @@ resistência enquanto o herói permanecia na mesma sala.
 
 > **Decorações (`game_state.decorations`):** objetos colocáveis no editor que
 > ocupam a área definida por `size:[w,h]` + `facing` (giro 90°). Catálogo
-> autoritativo `DECOR_TYPES` (server.py, 116 tipos) com `alto`/`pisavel`/`loot_capaz`/
+> autoritativo `DECOR_TYPES` (server.py, 122 tipos) com `alto`/`pisavel`/`loot_capaz`/
 > `special`. Decorações sólidas bloqueiam movimento (entram em `_blocks_tile` via
 > `_decor_block_tiles`); as **altas** ocluem a revelação de névoa por raycast
 > (`_tall_oclui_caminho` em `_reveal_around`). **Fogueira** (`special:campfire`,
@@ -2013,6 +2090,29 @@ resistência enquanto o herói permanecia na mesma sala.
 > bloqueia e `porteira_aberta` permite passagem; ambas têm placa PASTO e dobradiças.
 > `celeiro_medieval` ocupa 4×4, é alto e bloqueia passagem; tem miniaturas PNG/GLB próprias.
 > `mansao_medieval` ocupa 4×4, gira, é alta e bloqueia passagem; sua imagem e seu modelo estão em `assets/objetos/mansao_medieval.png` e `.glb`. Fonte editável: `mansao_medieval.blend`, gerada por `tools/create_mansao_medieval.py`; exportação do GLB por `tools/export_mansao_medieval.py`.
+> `barril_piche` é uma decoração 1×1 baixa e sólida. Um efeito de fogo que a atinja
+> ou alcance uma das quatro casas laterais a detona: 3d6 de fogo numa área quadrada
+> 5×5 (diagonais incluídas), Reflexos CD 15 para metade; atinge aliados e inimigos.
+> O barril some, e a área deixa piche em chamas por 4 rodadas completas a partir da
+> seguinte, com dano/condição normais de piche em chamas. Fogo decorativo adjacente
+> e zonas de fogo persistentes também detonam o barril. PNG/GLB próprios em
+> `assets/objetos/barril_piche.*`. A explosão visual é um impacto radial de fogo
+> centrado no barril, cobrindo o raio 2; depois, o fogo persistente fica visível.
+> `barril_polvora` é uma decoração 1×1 baixa e sólida. Fogo direto, fogo em uma
+> das quatro casas laterais, fontes fixas de fogo ou zonas de chamas persistentes
+> a detonam: 6d6 de dano físico em uma área quadrada 9×9 (raio 4, diagonais
+> incluídas), Reflexos CD 15 para metade; atinge aliados e inimigos. O barril some,
+> não deixa fogo e anuncia fuligem temporária nas casas atingidas. A explosão reutiliza
+> a animação da Mina Terrestre, expandindo o clarão e a onda até cobrir o raio 4.
+> PNG/GLB próprios em `assets/objetos/barril_polvora.*`.
+> `barril_destilado` é uma decoração 1×1 baixa e sólida que reutiliza a miniatura e o
+> modelo 3D de `barril`. Cada instância recebe 10 frascos idênticos sorteados entre
+> rum, hidromel e absinto; um item de bebida configurado escolhe o tipo. Retirar itens
+> reduz a explosão: com 6–10 frascos restantes, fogo causa 2d6 de fogo em 5×5;
+> com 1–5, causa 1d6; vazio, não detona. Reflexos CD 15 reduz à metade. Fogo direto,
+> fogo lateral, fontes fixas e zonas persistentes ativam; a explosão consome o barril
+> e o loot restante, e as chamas podem encadear reações de fogo. A explosão visual
+> também é radial, centrada no barril e dimensionada para o raio 2.
 > `barril_cerveja` é uma decoração 1×1 baixa e sólida, sem interação; usa a arte
 > `assets/objetos/barril_cerveja.png` e o GLB colorido `assets/objetos/barril_cerveja.glb`,
 > derivado da referência `assets/itens/barril_de_cerveja.png` sem alterar o GLB original.
@@ -2053,6 +2153,7 @@ resistência enquanto o herói permanecia na mesma sala.
 > `gruta_parede` é um relevo mural 1×1 com imagem de gruta entre rochas; não é portal
 > nem entrada jogável e usa PNG/GLB próprios com transparência.
 > `braseiro_parede` também usa o loop GLB de `chama_viva.glb`, com tigela suspensa de ferro.
+> `chama_viva` causa 2d4 de dano de fogo ao entrar e no início de cada turno que a criatura começar sobre ela; também afeta criaturas voadoras. O dano de permanência é aplicado pelo prólogo comum de início de turno, junto das zonas persistentes.
 > `pira_chamas` ocupa 1×1, bloqueia passagem e usa GLB com três línguas de fogo animadas sobre lenha carbonizada; é decorativa, sem dano.
 > `vitral_templo` é uma decoração de parede com PNG/GLB próprios, arco de pedra e painéis de vidro colorido.
 > `gargula_pedra` é uma decoração de parede 1×1, encaixável em qualquer face de parede, com PNG/GLB próprios e sem efeito mecânico.
@@ -2085,7 +2186,7 @@ resistência enquanto o herói permanecia na mesma sala.
 > criaturas voadoras ignoram). O vapor irrompe em rajadas no GLB.
 > `cacto_deserto` ocupa 1×1 e bloqueia passagem; `ossos_semi_enterrados` ocupa
 > 1×1 e permite passagem. Ambos têm miniaturas PNG/GLB próprias.
-> `arbusto_seco` ocupa 1×1 e bloqueia passagem; `capim_amarelado` ocupa 1×1
+> `arbusto_seco` ocupa 1×1, bloqueia passagem intacto e tem miniatura visual 30% maior; `capim_amarelado` ocupa 1×1
 > e permite passagem. Ambos têm miniaturas PNG/GLB próprias.
 > `estatua_soterrada` ocupa 1×1, é baixa, bloqueia passagem e exibe a cabeça
 > de uma estátua antiga emergindo da areia; tem miniaturas PNG/GLB próprias.
@@ -3224,6 +3325,12 @@ de salvamento. Gerenciar pontos/capítulos com o jogo fechado continua só do Me
 > `_sinfonia_bonus`) passam a aceitar `off base=="gaita"`. Aquisição: SKUs na loja + `gaita` em
 > `_ROLLER_BASES` (loot procedural). Cliente: `game.js` `renderImprovisoQuadro` (quadro da
 > cascata) + fila de mira; `src/gameState.js` `improvisoAlvo` + evento `improvisoResultado`.
+> O instrumento virtual herda a qualidade, os bônus de refinamento e origem e o
+> encantamento da gaita. O quadro mostra os valores efetivos. Nota Cortante e Chamado
+> do General usam para a mira a linha e o cone calculados pelo servidor. O Réquiem
+> improvisado compartilha a validação de alcance, altura e visão do Violino, e aplica
+> um pulso imediato. Após cada escolha ou passo sem alvo válido, `improviso_proximo`
+> envia a próxima mira com o estado atualizado.
 > **Animações da Gaita:** `desafinado_gaita` desenha notas tortas tremendo e se desfazendo;
 > resultado 10 reaproveita `cancao_heroica`; `gaita_encore` divide a nota em pares e, no Grande
 > Encore, expande uma onda dourada até os aliados sob a Canção. Efeitos em 2D/3D, sem alterar regras.
@@ -5591,9 +5698,16 @@ a peça no seletor de decorações.
 > Provado no navegador em servidor isolado (20 casas de gelo e neve viraram água, clarão sobre a região). O
 > desenho 2D só passou em checagem de sintaxe. Testes: `tools/test_fogo_gelo.py` (32).
 
-> **Fogo + feno (2026-10-17):** sétima reação do motor (`incendiar_feno` em `REACOES`, estado `feno` = casa de um `monte_feno` intacto, `_rx_feno_em`). Fogo de qualquer fonte numa casa de feno o acende, junto com os montes encostados (4 vizinhos, teto `RX_FENO_TETO`=24), como o piche: cria uma zona `chamas_piche` com `feno: true`, `dado: "1d4"` (dano de fogueira, sem pôr ninguém em chamas) e `expira_em = rodada + RX_DURACAO_FENO` (3), então valem as mesmas chamas vivas, o `spell_animation` `ignicao_piche`, o clarão `incendio` e os ganchos de entrada/início de turno do piche (`_rx_fogo_piche` lê `zona["dado"]`). O monte **mantém a imagem** (nada de trocar por fogueira); `queimando` só o deixa de barrar o passo. Quem está na casa queima na ignição. Ao fim (`_rx_feno_acabou`, chamado no ramo `chamas_piche` de `_processar_zonas_turno`) os montes queimados somem e o servidor manda `reacao_elemental` `fuligem`, que o cliente trata como a marca da explosão de gás (`_reacoesFuligens`, ~30 s, só no cliente). Só o feno reage; para outro tipo inflamável, generalize `_rx_feno_em` por um campo `inflamavel`. `queimando` e a zona vão na foto. Testes: `tools/test_feno_fogo.py`.
-> **Chão de Palha (2026-11-30):** decoração 1×1 passável, sem altura/cobertura/oclusão, com arte própria assets/objetos/chao_palha.{blend,glb,png}, gerada por tools/create_chao_palha_glb.py. Reage a qualquer fonte de fogo: 1d4 de dano, chamas por 2 rodadas contando a ignição. Cada foco agenda palha ortogonalmente adjacente para a rodada seguinte; as ondas continuam com limite de 24 peças por leva. Cada leva remove as peças queimadas e anuncia a fuligem temporária padrão. A regra é separada da propagação simultânea do Monte de feno.
-> **Carroça com feno e espantalho (2026-10-30):** decorações próprias em `DECOR_TYPES`; a carroça usa o modelo da carroça-base com fardos de feno. `incendiar_carroca_feno` é uma linha separada de `REACOES`, sem espalhar fogo aos vizinhos. A zona `chamas_piche` marcada `carroca_feno` conserva o dano de contato de feno (`1d4`), mantém o bloqueio do objeto e troca `image`/`model3d` ao passar da etapa de feno (rodadas 1–2) para fogo total (rodadas 3–4); no começo da rodada 5 remove a carroça e anuncia `fuligem`. Assets/fonte Blender: `assets/objetos/{espantalho,carroca_feno}.*` e `tools/create_espantalho_carroca_feno.py`.
+> **Fogo + feno (2026-10-17):** sétima reação do motor (`incendiar_feno` em `REACOES`, estado `feno` = casa de um `monte_feno` intacto, `_rx_feno_em`). Fogo direto numa casa de feno o acende, junto com os montes encostados (4 vizinhos, teto `RX_FENO_TETO`=24); uma zona persistente de fogo ortogonalmente adjacente também o acende na rodada seguinte. A carroça com feno é excluída como fonte para preservar sua regra de não incendiar outras decorações. O feno queima como o piche: cria uma zona `chamas_piche` com `feno: true`, `dado: "1d4"` (dano de fogueira, sem pôr ninguém em chamas) e `expira_em = rodada + RX_DURACAO_FENO` (3), então valem as mesmas chamas vivas, o `spell_animation` `ignicao_piche`, o clarão `incendio` e os ganchos de entrada/início de turno do piche (`_rx_fogo_piche` lê `zona["dado"]`). Quem está no monte recebe 1d4 na ignição, ao entrar ou no início do turno; criaturas terrestres no anel de oito casas adjacentes recebem também 1 de dano de fogo no início do turno enquanto o feno queima. O monte **mantém a imagem** (nada de trocar por fogueira); `queimando` só o deixa de barrar o passo. Ao fim (`_rx_feno_acabou`, chamado no ramo `chamas_piche` de `_processar_zonas_turno`) os montes queimados somem e o servidor manda `reacao_elemental` `fuligem`, que o cliente trata como a marca da explosão de gás (`_reacoesFuligens`, ~30 s, só no cliente). `queimando` e a zona vão na foto. Testes: `tools/test_feno_fogo.py`.
+> **Chão de Palha (2026-11-30; Capim Amarelado integrado em 2026-12-02):** Chão de Palha e Capim Amarelado são decorações 1×1 passáveis. Reagem a qualquer fonte de fogo com 1d4 de dano na ignição/entrada/início de turno, chamas por 2 rodadas contando a ignição e sem condição "em chamas". Cada foco propaga para palha e capim ortogonalmente adjacentes na rodada seguinte, com limite de 24 peças por leva. Cada leva remove as peças queimadas e anuncia a fuligem temporária padrão; enquanto queima, continuam passáveis. A regra é separada da propagação simultânea do Monte de Feno. Assets: `assets/objetos/{chao_palha,capim_amarelado}.{blend,glb,png}`.
+> **Arbusto Seco (2026-12-02):** decoração 1×1 intransponível intacta, com miniatura visual ampliada em 30% (serializada por `vscale`, sem aumentar a pegada). Qualquer fonte de fogo acende o arbusto e os arbustos ortogonalmente conectados (até 24 por leva). Queima por 3 rodadas contando a ignição, usa a animação de fogo do piche e a regra do Monte de Feno: 1d4 de dano na ignição/entrada/início do turno dentro da pegada, 1 de dano de fogo no início do turno às criaturas terrestres nas oito casas ao redor, fica passável enquanto queima e depois é removido, deixando fuligem temporária. Zonas persistentes adjacentes também o acendem na rodada seguinte. Asset transparente sem base: `assets/objetos/arbusto_seco.{blend,glb,png}`; fonte: `tools/create_arbusto_seco_assets.py`.
+> **Árvore Seca, Choupana de Palha Escura e Cabana de Palha Velha em chamas (2026-12-02):** qualquer fonte de fogo inicia uma queima gradual nessas decorações, sem deixá-las transitáveis. A rodada da ignição conta como 1: fogo pequeno nas rodadas 1–4, médio nas rodadas 5–8 e total nas rodadas 9–16; a cada início de turno, criaturas terrestres em qualquer casa do anel de 8 adjacentes à pegada recebem 2 de dano de fogo durante o estágio total. No início da 17ª rodada a decoração é removida e deixa cinzas estruturais com opacidade máxima 0,50 por 90 segundos. A arte de fogo é animada no cliente 2D/3D e escala junto com o tamanho visual e a pegada da miniatura. A Cabana de Palha Velha usa 15% menos largura que a escala ampliada comum; a Choupana de Palha Escura usa 15% mais altura. Ondas de palha seca também podem acendê-las na rodada seguinte.
+> **Carroça com feno e espantalho (2026-10-30; calor adjacente e ignição ambiental em 2026-12-02):** decorações próprias em `DECOR_TYPES`; a carroça usa o modelo da carroça-base com fardos de feno. `incendiar_carroca_feno` conserva o dano de contato de feno (`1d4`) e o bloqueio do objeto. Fogo direto ou uma zona de chamas ortogonalmente adjacente por uma rodada acende a carroça; ela não espalha fogo para outras decorações. A zona `chamas_piche` marcada `carroca_feno` troca `image`/`model3d` ao passar da etapa de feno (rodadas 1–2) para fogo total (rodadas 3–4), quando causa 2 de dano de fogo a cada criatura terrestre em qualquer uma das oito casas ao redor da pegada, uma vez no início do turno da criatura. No começo da rodada 5 remove a carroça e anuncia `fuligem`. Assets/fonte Blender: `assets/objetos/{espantalho,carroca_feno}.*` e `tools/create_espantalho_carroca_feno.py`.
+> **Fontes de fogo em decorações (2026-12-02):** `chama_viva`, `geiser_lava`, `fogueira`, `pira_chamas` e `brasa_chao` acendem decorações inflamáveis nas quatro casas ortogonais ao redor: monte de feno, chão de palha/capim amarelado, arbusto seco, árvore seca, choupana/cabana de palha e carroça com feno. Cada combustível usa a própria reação de fogo existente; o dano atual dessas fontes às criaturas não muda.
+> **Barril de Piche (2026-12-02):** novo tipo independente do barril comum, com madeira enegrecida e brilhante. Fogo direto ou fogo na casa lateral detona imediatamente (3d6, área quadrada 5×5, Reflexos CD 15 para metade), consome o barril e cria uma zona `chamas_piche`. A zona começa a causar dano e aplicar a condição normal de piche em chamas na rodada seguinte, e dura quatro rodadas completas, igual à duração do piche deixado pelo Frasco de Piche. Barris adjacentes ao fogo de decorações e a zonas persistentes também detonam; explosões encadeiam outras reações de fogo. A área em chamas não duplica dano em casas já cobertas por outra zona ativa. Arte 2D e modelo 3D: `assets/objetos/barril_piche.{png,glb}`; arquivo editável e textura projetada: `assets/objetos/barril_piche.blend` e `assets/objetos/barril_piche_albedo.png`.
+> **Barril de Pólvora (2026-12-02):** variante cinza e sólida 1×1. Fogo direto ou nas quatro casas laterais o detona; fontes decorativas e zonas persistentes também o acendem ao encostar. Explode com 6d6 de dano físico em área quadrada 9×9 (raio 4), Reflexos CD 15 para metade, consome o barril e deixa fuligem visual temporária na área; não deixa fogo nem causa reações de fogo encadeadas. Arte 2D/3D e fonte editável: `assets/objetos/barril_polvora.{png,glb,blend}`; textura: `assets/objetos/barril_polvora_albedo.png`.
+> **Barril de Destilado (2026-12-02):** decoração sólida 1×1 com a arte/modelo normal de barril e loot interativo pelo painel de containers. Cada instância começa com 10 frascos do mesmo tipo (rum, hidromel ou absinto); item de bebida em loot autorado escolhe o tipo e sem escolha há sorteio. O fogo que atinge o barril ou encosta nas casas laterais (incluindo fontes fixas e zonas persistentes) o consome e detona: com 6–10 itens restantes, 2d6 de fogo em 5×5; com 1–5, 1d6; Reflexos CD 15 para metade. Barril vazio é inerte. A explosão destrói o loot restante e encadeia as reações de fogo na área. Usa `assets/objetos/barril.png` e `assets/objetos/barril.glb`.
+> **Espantalho em chamas (2026-12-02):** fogo direto, fontes decorativas de fogo ou zonas persistentes adjacentes acendem o espantalho. A rodada da ignição conta como a primeira de duas; no início da terceira ele é removido e deixa `fuligem_estrutura`. O efeito visual reutiliza a animação de chamas da árvore seca, sem causar dano a criaturas nem propagar fogo.
 
 > **Templo de Alva e Luz (2026-11-03):** decoração 6×6, sólida e girável, inspirada na referência do pátio de Alva e Luz. O servidor registra PNG e GLB em `DECOR_TYPES`/`DECOR_MODEL3D`, e o catálogo do editor é gerado por `tools/export_catalog.py`. Arquivos de origem e assets: `tools/create_templo_alva_e_luz.py` e `assets/objetos/templo_alva_e_luz.{blend,glb,png}`; a prévia transparente fica em `templo_alva_e_luz_preview.png`.
 
@@ -6048,6 +6162,19 @@ o limite elemental por rodada, depois a barreira reduz até 5 do dano restante.
 Ícone: `assets/itens/pocao_barreira_arcana.png`. Regressão:
 `python -X utf8 tools/test_potions.py`.
 
+### Barreira Arcana em monstros
+
+O Mago das Trevas pode conjurar Barreira Arcana pela IA. A redução de 5 pontos
+vale para qualquer criatura com `barreira_arcana_rodadas` ativa, incluindo
+monstros; o dano não pode ficar negativo. A duração avança no início do turno
+do protegido tanto para heróis quanto para monstros, e ao chegar a zero remove
+também `barreira_arcana_reducao`. Os funis gerais e os ataques diretos de armas
+aplicam a redução antes de registrar e subtrair o dano. O efeito visual localiza
+monstros pelo mesmo `target_id`. A IA prioriza erguer a barreira quando está com
+metade dos PV ou menos ou quando um inimigo está adjacente, e não gasta outro
+espaço enquanto ela permanece ativa. Regressão:
+`python -X utf8 tools/test_barreira_arcana_monstros.py`.
+
 ### Elixir da Mira do Falcão (2026-10-17)
 
 `mira_do_falcao` é vendido por 120 moedas nos quatro templos e usa ação
@@ -6158,3 +6285,17 @@ As 18 armas cortantes/perfurantes de mão têm variantes **Cristal Actus**; as 7
 ### Munição de Cristal de Fragmentação (2026-12-01)
 
 `flechas_cristal_fragmentacao` e `virotes_cristal_fragmentacao` são pacotes de 10, custam **100 moedas** cada e ficam à venda em `SHOP_AMMO`. Não ampliam a margem crítica. Em um crítico, o efeito usa multiplicador **×3** na mesma parcela já multiplicada pelo crítico — dado da arma + modificador de atributo — substituindo, sem acumular, o multiplicador crítico normal da arma. Bônus fixos e dano separado (furtivo, fogo, veneno, munição) permanecem aditivos, sem multiplicação. Cada disparo consome uma unidade mesmo quando erra. `crit_damage_multiplier` fica na identidade de empilhamento e é encaminhado como `crit_multiplier_override` somente no dano do ataque crítico; a prévia indica ×3 e a Sorte preserva o modificador da munição originalmente consumida. Os PNGs transparentes mostram pontas rubi facetadas estilhaçando após perfurar: `assets/itens/flechas_cristal_fragmentacao.png` e `assets/itens/virotes_cristal_fragmentacao.png`. Flechas entram como última prioridade do autoequipar.
+
+### Equipamento aleatório do Vampiro Jovem (2026-12-03)
+
+O Vampiro Jovem permanece CR 5. Ao surgir, sorteia Espada Longa, Espada Bastarda ou Machado Duplo em pesos iguais; armadura: Cota de Malha 50%, Armadura de Bronze 30% ou Couro Revestido com Malha 20%; e Chicote na mão secundária com 10% independente. Cada arma/chicote/armadura rola independentemente 20% de material especial não prateado e 1% de magia +1, com os resultados cumulativos. Materiais de arma compatíveis dividem o peso igualmente entre Aço Damasco, Obsidiana de Ferro, Liga de Titânio e Cristal Actus; armaduras usam 40/40/20. O encantamento +1 é genérico e conserva perfil e material.
+
+A CA parte de 14 (10 + DES +4) e soma a proteção equipada. Os ataques saem do item: arma principal, Chicote se houver, Mordida. Bônus de arma são aplicados apenas ao ataque correspondente; a Mordida e Drenar Vida permanecem como estavam. Espadas ameaçam crítico conforme a margem do item (19–20 na base; o Cristal Actus aumenta a margem em 1). Machado Duplo pode conceder um golpe extra em 19–20 naturais mesmo se errar; o Mestre recebe uma carga extra e a IA o executa contra o mesmo alvo se ele continuar vivo. O golpe extra não encadeia. Ao morrer, o Vampiro Jovem solta todo equipamento intacto e 30–50 moedas. Catálogo e cópias de itens por instância usam `_DUNGEON_ITEM_CATALOG` e `_aplicar_equipamentos_monstro`.
+
+### Equipamento aleatório do Vampiro Ancião (2026-12-03)
+
+O Vampiro Ancião permanece CR 7. Ao surgir, sorteia Espada Bastarda ou Machado Duplo em pesos iguais; armadura: Cota de Malha 50%, Armadura de Bronze 30% ou Armadura de Couro e Placas 20%. Há 20% de chance de uma peça secundária, com escolha equiprovável entre Chicote, Escudo Pequeno e Escudo Grande. Arma principal: 50% de material especial não prateado e 15% de magia +1; secundário: 30% e 10%; armadura: 20% e 5%. As rolagens são independentes, então material e magia podem coexistir. Os compostos preservam ambos os efeitos; o +1 dá +1 no acerto e dano da arma e +1 CA em armadura/escudo. A arma usa BBA +5 e Força +4; o Chicote usa o atributo declarado no item (Força +5 no catálogo atual), soma os bônus do próprio item e mantém alcance e características. A Mordida continua +8, 1d8+5, com Drenar Vida e sem bônus do equipamento. Machado Duplo mantém o ataque adicional em 19–20 natural, inclusive quando a primeira jogada erra; o ataque extra não encadeia. A CA parte de 15 (10 + DES +5) e soma os bônus da armadura e do escudo. Escudos também reduzem cada instância de dano conforme o valor e material do item, uma única vez. Ao morrer, deixa o equipamento intacto e 80–150 moedas, sorteadas uniformemente com extremos inclusivos. A ficha, PV, habilidades, salvaguardas e CR permanecem inalterados.
+
+### Equipamento aleatório do Lorde Vampiro (2026-12-03)
+
+O Lorde permanece CR 9 e 60 PV. Cada surgimento sorteia igualmente uma entre Cinzas Ardentes +1, +2 ou +3, Lâmina Trovejante, Espada Bastarda da Ruptura, Alabarda do Vendaval, Espada Longa comum, Espada Longa do Sangramento e Espada Bastarda do Sangramento. A variante Cinzas Ardentes +2 é registrada no catálogo e conserva os efeitos de fogo da +1, com +2 no acerto e no dano. A proteção é sorteada igualmente entre Armadura Rúnica, Armadura Completa e Armadura de Bronze da Brasa. A CA parte de 16 (10 + DES +6) e soma cada bônus equipado uma vez; a arma de duas mãos não recebe escudo. Para arma compatível, há 20% de chance de Escudo Grande da Retaliação Trovejante ou Escudo Grande do Vínculo Espinhoso, equiprováveis. O ataque de arma usa BBA +6, Força +5 e os bônus da arma; a Mordida mantém o perfil da ficha e não recebe esses bônus. A margem crítica e efeitos de sangramento, fogo, raio e ruptura pertencem ao ataque da arma equipada. A IA usa a Rajada do Vendaval se puder atingir pelo menos dois heróis alinhados; ativa a Barreira Arcana da Armadura Rúnica quando chega a 60% dos PV ou menos e sem proteção ativa; usa o Manto de Raios quando há herói ao alcance; e o Vínculo do escudo testa Vontade CD 14, transferindo 25% do dano recebido pelo Lorde ao herói que falhar durante cinco rodadas e impondo -1 ao próximo ataque desse herói. Cada habilidade usa a recarga inscrita no item e consome a ação do turno. Ao morrer, o Lorde deixa cada peça equipada intacta e exatamente 250 moedas. O escudo reduz cada instância de dano conforme seu valor, sem duplicação; CR e PV não mudam.

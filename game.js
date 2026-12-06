@@ -815,6 +815,9 @@ const DECOR_GLB_TYPES = {
   carrinho_entregas: 'assets/objetos/carrinho_entregas.glb',
   trono: 'assets/objetos/trono.glb',
   barril: 'assets/objetos/barril.glb',
+  barril_destilado: 'assets/objetos/barril.glb',
+  barril_piche: 'assets/objetos/barril_piche.glb',
+  barril_polvora: 'assets/objetos/barril_polvora.glb',
   barril_cerveja: 'assets/objetos/barril_cerveja.glb',
   // Toda decoração do tipo coluna usa o mesmo modelo, mesmo sem PNG próprio.
   coluna: 'assets/objetos/coluna.glb',
@@ -5965,7 +5968,7 @@ function _tooltipInstrumentoHTML(inst){
   if(b.efeito?.save) linhas.push(renderLinhaTooltip('🛡️', t('ui.tooltip.resistencia'), String(b.efeito.save).replace(/^./, c => c.toUpperCase())));
   const custoLinha = passiva
     ? renderLinhaTooltip('🎼', t('ui.instrumento.custo'), t('ui.instrumento.custo_cancao'))
-    : renderLinhaTooltip('🍖', t('ui.instrumento.custo'), `🍖${(st && st.custo_fome) ?? 0}  💧${(st && st.custo_sede) ?? 0}`);
+    : renderLinhaTooltip('🍖', t('ui.instrumento.custo'), _custoRecursosTextoVisivel(GS.me, `🍖${(st && st.custo_fome) ?? 0}  💧${(st && st.custo_sede) ?? 0}`));
   const qualidade = inst.qualidade ? _rotulo(inst.qualidade, 'ui.item.qualidade', inst.qualidade) : '';
   const origem = inst.origem && inst.origem !== 'humana' ? _rotulo(inst.origem, 'ui.item.origem', inst.origem) : '';
   const encantamento = inst.encantamento === 'runico' ? t('ui.tooltip.runico') : '';
@@ -9700,7 +9703,7 @@ function _marcasFrenteEntidades(state, visionSet){
     add(p.id, 'heroi', [p.pos], f, p.id === GS.myPid ? _MARCA_COR.eu : _MARCA_COR.heroi);
   }
   for(const m of (state.monsters || [])){
-    if(!m || !(m.hp > 0) || !Array.isArray(m.pos) || m.invisivel_sombras || !pode(m.pos[0], m.pos[1])) continue;
+    if(!m || !(m.hp > 0) || !Array.isArray(m.pos) || _monstroOcultadoParaJogador(m) || !pode(m.pos[0], m.pos[1])) continue;
     add(m.id, 'monstro', GS.monsterTiles(m), GS.facingDe(m), _MARCA_COR.monstro);
   }
   return out;
@@ -11063,8 +11066,8 @@ function _armadilhaDraw2D(ctx, state, anim, now){
     // O som de explosão toca aos 240 ms; o clarão começa nesse mesmo instante.
     const blast=Math.max(0,Math.min(1,(p-.20)/.16));
     const fadeOut=p>.60?Math.max(0,1-(p-.60)/.40):1;
-    const area=Math.max(1,Math.min(3,Number(anim.area)||1));
-    const wave=CELL*(.12+blast*(area+1.12));
+    const area=Math.max(1,Math.min(4,Number(anim.area)||1));
+    const wave=CELL*(.12+blast*(area+.12));
     const tileFlash=Math.max(0,Math.min(1,(p-.24)/.12))*(p>.54?Math.max(0,1-(p-.54)/.28):1);
     ctx.save(); ctx.globalCompositeOperation='screen';
     for(let dy=-area;dy<=area;dy++) for(let dx=-area;dx<=area;dx++){
@@ -11089,7 +11092,7 @@ function _armadilhaDraw2D(ctx, state, anim, now){
     ctx.beginPath(); ctx.arc(0,0,CELL*(.95+blast*.35),0,Math.PI*2); ctx.fill();
     for(let i=0;i<12;i++){
       const a=i*Math.PI/6+anim.seed*.1, travel=Math.max(0,Math.min(1,(p-.22-i*.006)/.42));
-      const dist=CELL*(.16+travel*(area+.60)), x=Math.cos(a)*dist, y=Math.sin(a)*dist;
+      const dist=CELL*(.16+travel*(area+.15)), x=Math.cos(a)*dist, y=Math.sin(a)*dist;
       ctx.save(); ctx.translate(x,y); ctx.rotate(a);
       ctx.globalAlpha=Math.max(0,1-travel)*fadeOut;
       ctx.fillStyle=i%3===0?'#fff0ae':(i%2?'#ff9c35':'#d85b25');
@@ -11098,7 +11101,7 @@ function _armadilhaDraw2D(ctx, state, anim, now){
       ctx.restore();
     }
     for(let i=0;i<7;i++){
-      const a=i*2.399+anim.seed, spread=CELL*(.2+blast*(area+.35));
+      const a=i*2.399+anim.seed, spread=CELL*(.2+blast*(area+.15));
       const x=Math.cos(a)*spread*.55, y=Math.sin(a)*spread*.55-CELL*(.10+blast*.28);
       ctx.globalAlpha=Math.max(0,.22*(1-blast))*fadeOut;
       ctx.fillStyle='#9a7965'; ctx.beginPath();
@@ -11535,7 +11538,7 @@ function _buildArmadilha3D(anim){
     flash.userData.trapBlast=1; group.add(flash);
     const wave = new T.Mesh(new T.TorusGeometry(.5,.025,8,40), mat(0xffedaa,.95));
     wave.rotation.x=Math.PI/2; wave.userData.trapWave=1; group.add(wave);
-    const area=Math.max(1,Math.min(3,Number(anim.area)||1));
+    const area=Math.max(1,Math.min(4,Number(anim.area)||1));
     for(let z=-area;z<=area;z++) for(let x=-area;x<=area;x++){
       const tile=new T.Mesh(new T.PlaneGeometry(1,1),mat(0xff7828,0));
       tile.rotation.x=-Math.PI/2; tile.position.set(x,.035,z);
@@ -11851,13 +11854,13 @@ function _updateArmadilhas3D(now){
       if(u.trapBlast){
         const rise=Math.max(0,Math.min(1,(p-.20)/.15));
         const fade=p>.50?Math.max(0,1-(p-.50)/.50):1;
-        obj.scale.setScalar(.08+rise*4.15);
+        obj.scale.setScalar(.08+rise*(Math.max(1,anim.area||1)*2));
         obj.material.opacity=(.68*(1-rise*.42)+.18*Math.sin(now/45))*fade;
       }
       if(u.trapWave){
         const wave=Math.max(0,Math.min(1,(p-.20)/.53));
         const fade=p>.48?Math.max(0,1-(p-.48)/.52):1;
-        obj.scale.setScalar(.12+wave*4.10);
+        obj.scale.setScalar(.12+wave*(Math.max(1,anim.area||1)*2));
         obj.material.opacity=.95*fade;
       }
       if(u.trapBlastTile){
@@ -13114,8 +13117,7 @@ function _tickProtetorVisual(now){
 }
 
 function _monstroOcultadoParaJogador(monstro){
-  return !!(monstro?.invisivel_sombras && !monstro?.revealed_by_arcane_vigilance
-    && !GS.isMaster());
+  return !GS.isMaster() && GS.monstroOcultoParaHeroi(GS.gameState, monstro, GS.myPid);
 }
 
 function _velaTrapRevealPositions(state){
@@ -18277,15 +18279,18 @@ function _positiveEffectColor(kind){
     : kind === 'regeneration' ? '#91ffbd'
     : kind === 'shield' ? '#76d8ff'
     : kind === 'armor' ? '#ffd76b'
-    : kind === 'flash' ? '#fff2a6' : '#f4d98b';
+    : kind === 'flash' ? '#fff2a6'
+    : kind === 'fire' || kind === 'fire_trail' ? '#ff6a24' : '#f4d98b';
 }
 
 function _spawnPositiveBurst(entry, kind='heal', amount=0, source=''){
   if(!entry || !Array.isArray(entry.pos)) return;
   const burst = {
     pos:[Number(entry.pos[0]), Number(entry.pos[1])], kind, amount:Number(amount)||0,
-    source:String(source || ''), start:performance.now(), duration:_animationProgressDuration(kind === 'flash' ? 680 : 920),
-    group:null, ring:null, core:null, particles:[],
+    from:Array.isArray(entry.from) ? [Number(entry.from[0]), Number(entry.from[1])] : null,
+    source:String(source || ''), start:performance.now(),
+    duration:_animationProgressDuration(kind === 'flash' ? 680 : kind === 'fire_trail' ? 620 : kind === 'fire' ? 720 : 920),
+    group:null, ring:null, core:null, trailMesh:null, particles:[],
   };
   _positiveBursts.push(burst);
   if(mode3D && g3) _buildPositiveBurst3D(burst);
@@ -18300,13 +18305,26 @@ function _buildPositiveBurst3D(b){
   const color = po ? 0x5a4570 : Number(`0x${_positiveEffectColor(b.kind).slice(1)}`);
   const blending = po ? T.NormalBlending : T.AdditiveBlending;
   const mat = new T.MeshBasicMaterial({color, transparent:true, opacity:0, depthWrite:false, depthTest:false, blending});
+  if(b.kind === 'fire_trail' && b.from){
+    const dx=b.pos[0]-b.from[0], dz=b.pos[1]-b.from[1], len=Math.hypot(dx,dz)||1;
+    const nx=-dz/len*.20, nz=dx/len*.20;
+    const x0=b.from[0]+.5, z0=b.from[1]+.5, x1=b.pos[0]+.5, z1=b.pos[1]+.5;
+    const geom=new T.BufferGeometry();
+    geom.setAttribute('position',new T.Float32BufferAttribute([
+      x0+nx,.025,z0+nz, x0-nx,.025,z0-nz, x1-nx,.025,z1-nz,
+      x0+nx,.025,z0+nz, x1-nx,.025,z1-nz, x1+nx,.025,z1+nz,
+    ],3));
+    geom.computeVertexNormals();
+    b.trailMesh=new T.Mesh(geom,mat); b.trailMesh.renderOrder=126; group.add(b.trailMesh);
+    g3.scene.add(group); b.group=group; return;
+  }
   b.ring = new T.Mesh(new T.TorusGeometry(.22, .025, 8, 28), mat);
   b.ring.rotation.x = Math.PI / 2; b.ring.renderOrder = 126; group.add(b.ring);
-  if(b.kind === 'flash'){
-    const coreMat = new T.MeshBasicMaterial({color:0xfffbe8, transparent:true, opacity:0,
+  if(b.kind === 'flash' || b.kind === 'fire'){
+    const coreMat = new T.MeshBasicMaterial({color:b.kind === 'fire' ? 0xff9a35 : 0xfffbe8, transparent:true, opacity:0,
       depthWrite:false, depthTest:false, blending:T.AdditiveBlending});
-    b.core = new T.Mesh(new T.SphereGeometry(.20, 12, 10), coreMat);
-    b.core.position.y = .88; b.core.renderOrder = 127; group.add(b.core);
+    b.core = new T.Mesh(new T.SphereGeometry(b.kind === 'fire' ? .24 : .20, 12, 10), coreMat);
+    b.core.position.y = b.kind === 'fire' ? .46 : .88; b.core.renderOrder = 127; group.add(b.core);
   }
   for(let i=0;i<11;i++){
     const pm = new T.MeshBasicMaterial({color, transparent:true, opacity:0, depthWrite:false, depthTest:false, blending});
@@ -18330,13 +18348,17 @@ function _updatePositiveBursts3D(now){
     if(!b.group) continue;
     const q = Math.max(0, Math.min(1, (now - b.start) / b.duration));
     const fade = q < .55 ? 1 : Math.max(0, 1 - (q - .55) / .45);
+    if(b.kind === 'fire_trail'){
+      if(b.trailMesh) b.trailMesh.material.opacity=.88*fade;
+      continue;
+    }
     const x = b.pos[0], z = b.pos[1];
     b.ring.position.set(x, .34 + q * .12, z);
     b.ring.scale.setScalar(b.kind === 'flash' ? .35 + q * 2.0 : .7 + q * 1.45);
     b.ring.material.opacity = (b.kind === 'flash' ? .94 : .72) * fade;
     if(b.core){
       const pulse = q < .22 ? .68 + q * 2.4 : Math.max(.12, 1.2 - q * 1.35);
-      b.core.position.set(x, .88, z); b.core.scale.setScalar(pulse);
+      b.core.position.set(x, b.kind === 'fire' ? .46 : .88, z); b.core.scale.setScalar(pulse);
       b.core.material.opacity = .92 * fade;
     }
     for(const mote of b.particles){
@@ -18357,6 +18379,20 @@ function _drawPositiveBursts2D(ctx, state, now){
     const x = b.pos[0] * CELL + CELL/2, y = b.pos[1] * CELL + CELL/2;
     const color = _positiveEffectColor(b.kind);
     ctx.save(); ctx.globalAlpha = fade; ctx.globalCompositeOperation = 'lighter';
+    if(b.kind === 'fire_trail' && b.from){
+      const x0=b.from[0]*CELL+CELL/2, y0=b.from[1]*CELL+CELL/2;
+      const grad=ctx.createLinearGradient(x0,y0,x,y);
+      grad.addColorStop(0,'rgba(255,72,18,0)'); grad.addColorStop(.45,'rgba(255,115,30,.88)');
+      grad.addColorStop(1,'rgba(255,213,86,.72)');
+      ctx.strokeStyle=grad; ctx.lineCap='round'; ctx.shadowColor='#ff5b16'; ctx.shadowBlur=CELL*.22;
+      ctx.lineWidth=Math.max(4,CELL*.12); ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x,y); ctx.stroke();
+      for(let i=0;i<4;i++){
+        const qf=(i+1)/5, px=x0+(x-x0)*qf, py=y0+(y-y0)*qf;
+        ctx.fillStyle=i%2?'#ffb33f':'#fff0a0'; ctx.beginPath();
+        ctx.arc(px+(i%2?2:-2),py-CELL*(.04+(i%3)*.025),Math.max(1.5,CELL*.025),0,Math.PI*2); ctx.fill();
+      }
+      ctx.restore(); continue;
+    }
     if(b.kind === 'flash'){
       const radius = CELL * (.12 + q * .58);
       const core = Math.max(0, 1 - q * 3.2);
@@ -18385,6 +18421,22 @@ function _drawPositiveBursts2D(ctx, state, now){
       }
       ctx.restore();
       continue;
+    }
+    if(b.kind === 'fire'){
+      const radius=CELL*(.20+q*.42), core=Math.max(0,1-q*1.8);
+      const glow=ctx.createRadialGradient(x,y,0,x,y,radius);
+      glow.addColorStop(0,`rgba(255,220,118,${(.95*core).toFixed(3)})`);
+      glow.addColorStop(.32,`rgba(255,108,28,${(.78*fade).toFixed(3)})`);
+      glow.addColorStop(1,'rgba(255,55,12,0)');
+      ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(x,y,radius,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle='#ffc44d'; ctx.shadowColor='#ff641f'; ctx.shadowBlur=CELL*.24;
+      ctx.lineWidth=Math.max(2,CELL*.045); ctx.beginPath(); ctx.arc(x,y,CELL*(.13+q*.35),0,Math.PI*2); ctx.stroke();
+      for(let i=0;i<7;i++){
+        const a=i*Math.PI*2/7, travel=CELL*(.14+q*.28), fx=x+Math.cos(a)*travel, fy=y+Math.sin(a)*travel;
+        ctx.fillStyle=i%2?'#ff7b24':'#ffe58a'; ctx.beginPath();
+        ctx.ellipse(fx,fy-CELL*(.10+q*.10),Math.max(2,CELL*.035),Math.max(3,CELL*.075),a*.35,0,Math.PI*2); ctx.fill();
+      }
+      ctx.restore(); continue;
     }
     ctx.strokeStyle = color; ctx.shadowColor = color; ctx.shadowBlur = CELL * .16;
     ctx.lineWidth = Math.max(2, CELL * .035); ctx.beginPath();
@@ -19823,8 +19875,9 @@ function renderFlagsWarrior(me) {
   // Caso armadas (fase de seleção, antes do ataque)
   if (armadas.length) {
     const skills = (me.skills || []).filter(s => armadas.includes(s.id))
-    const fome = skills.reduce((a, s) => a + (s.fome_cost || 0), 0)
-    const sede = skills.reduce((a, s) => a + (s.sede_cost || 0), 0)
+    const custoBase = {fome:skills.reduce((a, s) => a + (s.fome_cost || 0), 0),
+      sede:skills.reduce((a, s) => a + (s.sede_cost || 0), 0)};
+    const {fome, sede} = _custoFomeSedeVisivel(me, custoBase.fome, custoBase.sede);
     const chips = skills.map(s => EFEITO[s.id] || `<span>${s.name}</span>`)
     return `
       <div style="margin-top:6px; padding:6px 8px; background:rgba(200,169,81,0.10);
@@ -20573,7 +20626,8 @@ function _bardSkillBtn(me, sk){
       btn.onclick = () => abrirPainelCancao();
     }
   } else if(sk.id === 'provocacao'){
-    const fc = sk.fome_cost ?? 3, sc = sk.sede_cost ?? 3;
+    const base = _custoFomeSedeVisivel(me, sk.fome_cost ?? 3, sk.sede_cost ?? 3);
+    const fc = base.fome, sc = base.sede;
     const temRec = me.fome >= fc && me.sede >= sc;
     const pode   = myTurnPlay && !me.bonus_action_used && temRec;
     btn.disabled = !pode;
@@ -20618,14 +20672,15 @@ function _bardInstrumentoBtn(me){
   btn.className = 'skill-btn';
   btn.dataset.guia = 'botao:instrumento';   // halo do tutorial guiado (lição da Nota Cortante)
   btn.disabled = !disponivel;
-  btn.title = `${b.habilidade_nome} — 🍖${st.custo_fome ?? 0} 💧${st.custo_sede ?? 0}`
+  const custo = _custoFomeSedeVisivel(me, st.custo_fome ?? 0, st.custo_sede ?? 0);
+  btn.title = `${b.habilidade_nome} — 🍖${custo.fome} 💧${custo.sede}`
     + (detalhes.length ? ` — ${detalhes.join(' · ')}` : '');
   btn.innerHTML = `
     <div class="skill-info">
       <div class="skill-name">${b.icon} ${b.habilidade_nome}</div>
       <div class="skill-desc">${detalhes.join(' · ') || '—'}</div>
     </div>
-    <div class="skill-cost">🍖${st.custo_fome ?? 0} 💧${st.custo_sede ?? 0}</div>`;
+    <div class="skill-cost">🍖${custo.fome} 💧${custo.sede}</div>`;
   btn.onclick = () => acionarInstrumento(me, inst, b);
   if(b.efeito?.tipo === 'acorde_trovejante'){
     btn.addEventListener('mouseenter', () => _iniciarPreviaAcordeTrovejante(me, inst));
@@ -20636,8 +20691,9 @@ function _bardInstrumentoBtn(me){
   return btn;
 }
 
-function _iniciarPreviaAcordeTrovejante(me, inst){
-  const state = GS.gameState, raio = Number(GS.instrumentoStatsClient(inst)?.raio) || 0;
+function _iniciarPreviaAcordeTrovejante(me, inst, casas = null, raioEfetivo = null){
+  const state = GS.gameState;
+  const raio = raioEfetivo ?? (Number(GS.instrumentoStatsClient(inst)?.raio) || 0);
   if(!state?.tiles || !me?.pos || raio <= 0 || _aimAlgumModoAtivo()) return;
   _limparPreviaAcordeTrovejante(false);
   const oldRange = window._spellHL.range, oldArea = window._spellHL.area;
@@ -20645,10 +20701,12 @@ function _iniciarPreviaAcordeTrovejante(me, inst){
   for(const bridge of (state.pontes || []))
     for(const [x,y] of _bridgeTiles2D(bridge)) bridges.add(`${x},${y}`);
   const [px,py] = me.pos;
+  const areaServidor = casas && new Set(casas.map(tile => tile.join(',')));
   for(let y=Math.max(0,py-raio);y<=Math.min(state.tiles.length-1,py+raio);y++)
     for(let x=Math.max(0,px-raio);x<=Math.min((state.tiles[y]||[]).length-1,px+raio);x++){
       if(x===px && y===py) continue;
       const tile=state.tiles[y]?.[x], key=`${x},${y}`;
+      if(areaServidor && !areaServidor.has(key)) continue;
       if(tile===TILE_FLOOR || tile===TILE_DOOR || bridges.has(key)) tiles.add(key);
     }
   const preview = {tiles, oldRange, oldArea};
@@ -20656,6 +20714,7 @@ function _iniciarPreviaAcordeTrovejante(me, inst){
   window._spellHL.range = tiles;
   window._spellHL.area = new Set();
   _aplicarSpellHL();
+  return preview;
 }
 
 function _limparPreviaAcordeTrovejante(render=true){
@@ -20864,7 +20923,7 @@ window.acionarInstrumento = acionarInstrumento;
 // Convenção dx,dy (mesma da Relâmpago/movimento — ver _facingToRotY,
 // GS.move): +y = Sul, -y = Norte, +x = Leste, -x = Oeste.
 
-function escolherDirecaoInstrumento(b, onEscolher, ortogonal=false, alcanceOverride=null){
+function escolherDirecaoInstrumento(b, onEscolher, ortogonal=false, alcanceOverride=null, areasServidor=null){
   const me = GS.me;
   if(!me?.pos) return;
   const directions = new Set();
@@ -20875,11 +20934,17 @@ function escolherDirecaoInstrumento(b, onEscolher, ortogonal=false, alcanceOverr
     directions.delete(`${me.pos[0]},${me.pos[1]}`);
   }
   const alcanceNota = Math.max(0, Math.floor(Number(alcanceOverride) || 0));
-  const modo = { onEscolher, directions, ortogonal,
-    previewNota: ortogonal && alcanceNota > 0, alcanceNota };
+  const areas = areasServidor && Object.fromEntries(Object.entries(areasServidor)
+    .map(([dir, tiles]) => [dir, new Set(tiles.map(tile => tile.join(',')))]));
+  const modo = { onEscolher, directions, ortogonal, areas,
+    previewNota: ortogonal && (alcanceNota > 0 || !!areas), alcanceNota };
   window._modoDirecaoInstrumento = modo;
   const area = modo.previewNota ? new Set() : directions;
-  if(modo.previewNota) modo.possibleArea = _notaCortantePreviewTiles(me, alcanceNota);
+  if(modo.previewNota){
+    modo.possibleArea = areas
+      ? new Set(Object.values(areas).flatMap(tiles => [...tiles]))
+      : _notaCortantePreviewTiles(me, alcanceNota);
+  }
   _aimStart({
     kind:'instrumento_direcao',
     title:`${b.icon || '📯'} ${(b.habilidade_nome || t('ui.instrumento.escolher_direcao')).toUpperCase()}`,
@@ -20971,6 +21036,7 @@ function renderImprovisoQuadro(msg){
                background:var(--bg3); border-radius:var(--radius); text-align:left;">
       <div>🎲 ${c.res} — ${c.nome}${c.precisa_alvo ? ' <span style="color:var(--orange);">'+t('ui.hud.aguardando_alvo_parens')+'</span>' : ''}</div>
       <div style="color:var(--text2);font-size:.76rem;line-height:1.4;margin:3px 0 0 25px;">${t(`ui.instrumento.improviso_resultado_${c.res}`)}</div>
+      <div style="margin-left:25px;">${_esc(_improvisoResumo(c))}</div>
     </li>`).join('');
 
   const destaques = [];
@@ -21001,7 +21067,17 @@ function renderImprovisoQuadro(msg){
     if(fechado) return;
     fechado = true;
     overlay.remove();
-    if(pendentes.length) aimNextImprovisoAlvo(pendentes, 0);
+    if(pendentes.length){
+      aimNextImprovisoAlvo(pendentes[0]);
+    }else{
+      const acorde = (msg.cascata || []).find(c => c.res === 8 && c.casas);
+      if(acorde){
+        const preview = _iniciarPreviaAcordeTrovejante(GS.me, null, acorde.casas, acorde.raio);
+        if(preview) setTimeout(() => {
+          if(window._acordeTrovejantePreview === preview) _limparPreviaAcordeTrovejante();
+        }, 1800);
+      }
+    }
   }
   painel.querySelector('#improviso-ok-btn').onclick = fechar;
   overlay.onclick = e => { if(e.target === overlay) fechar(); };
@@ -21111,27 +21187,37 @@ function renderVereditoRadiantePrompt(msg){
   document.addEventListener('keydown', onKey);
 }
 
-// Mira, em sequência, os passos pendentes da cascata do Improviso (FIFO —
-// mesma ordem de msg.pendentes, que é a ordem que o servidor consome da fila
-// `improviso_pendente`). Cancelar um passo (Cancelar do target-modal, ou Esc
-// no seletor de direção) interrompe a fila: os passos restantes não são
-// enviados e expiram sozinhos no fim do turno (_limpar_improviso_pendente no
-// servidor) — nenhuma limpeza extra é necessária aqui.
-function aimNextImprovisoAlvo(pendentes, i){
-  if(i >= pendentes.length) return;
-  const step = pendentes[i];
+// Cada mira usa o passo que o servidor envia após atualizar o tabuleiro.
+// Cancelar a mira interrompe a sequência até os passos expirarem no fim do turno.
+function _improvisoResumo(step){
+  return ['alcance', 'raio', 'cone', 'dano', 'fracao']
+    .filter(key => step[key] != null)
+    .map(key => t(`ui.instrumento.improviso_stat_${key}`, {n:step[key]}))
+    .join(' · ');
+}
+
+function aimNextImprovisoAlvo(step){
+  if(!step || !GS.me?.pos) return;
+  const habilidade_nome = [t(`ui.instrumento.improviso_nome_${step.res}`), _improvisoResumo(step)]
+    .filter(Boolean).join(' · ');
   if(step.alvo_tipo === 'monstro'){
-    const gs = GS.gameState;
-    const alvos = (gs && gs.monsters || []).filter(m => m && m.hp > 0);
-    if(!alvos.length){ toast(t('ui.hud.nenhum_inimigo_vivo_para_o_improviso'), 'var(--orange)'); return; }
-    _iniciarMiraInstrumentoAlvo(GS.me, { icon:'🪗', habilidade_nome:t('ui.hud.improviso') }, 0,
-      id => { GS.improvisoAlvo(id, null); aimNextImprovisoAlvo(pendentes, i + 1); }, alvos);
+    const ids = new Set(step.alvos || []);
+    const alvos = (GS.gameState?.monsters || []).filter(m => m.hp > 0 && ids.has(m.id));
+    if(!alvos.length){
+      toast(t('ui.instrumento.sem_inimigo_raio', {n:step.alcance}), 'var(--orange)');
+      GS.improvisoAlvo(null, null, true);
+      return;
+    }
+    _iniciarMiraInstrumentoAlvo(GS.me, {icon:'🪗', habilidade_nome}, step.alcance,
+      id => GS.improvisoAlvo(id, null), alvos);
   } else if(step.alvo_tipo === 'direcao' || step.alvo_tipo === 'direcao_ortogonal'){
-    const harpaBase = step.alvo_tipo === 'direcao_ortogonal' ? GS.instrumentoBase('harpa') : null;
-    const alcanceNota = harpaBase?.stats?.[step.tier]?.alcance || 0;
-    escolherDirecaoInstrumento({ icon: '🪗', habilidade_nome: t('ui.instrumento.improviso_direcao') },
-      (dx, dy) => { GS.improvisoAlvo(null, [dx, dy]); aimNextImprovisoAlvo(pendentes, i + 1); },
-      step.alvo_tipo === 'direcao_ortogonal', alcanceNota);
+    if(step.areas && !Object.values(step.areas).some(tiles => tiles.length)){
+      GS.improvisoAlvo(null, null, true);
+      return;
+    }
+    escolherDirecaoInstrumento({icon:'🪗', habilidade_nome},
+      (dx, dy) => GS.improvisoAlvo(null, [dx, dy]),
+      step.alvo_tipo === 'direcao_ortogonal', step.alcance, step.areas);
   }
 }
 
@@ -21506,8 +21592,9 @@ function _paladinSkillBtn(me, sk){
   const btn = document.createElement('button');
   const myTurnPlay = GS.isMyTurn && me.alive && GS.gameState && GS.gameState.phase === 'playing';
   const fc = sk.fome_cost ?? 0, scst = sk.sede_cost ?? 0;
+  const custoEfetivo = _custoFomeSedeVisivel(me, fc, scst);
   const costStr = [fc?`🍖${fc}`:'', scst?`💧${scst}`:''].filter(Boolean).join(' ') || '—';
-  const temRec  = me.fome >= fc && me.sede >= scst;
+  const temRec  = me.fome >= custoEfetivo.fome && me.sede >= custoEfetivo.sede;
 
   const setBtn = (name, desc, cost, disabled, onclick, active) => {
     btn.className = 'skill-btn' + (active ? ' skill-active' : '');
@@ -21517,7 +21604,7 @@ function _paladinSkillBtn(me, sk){
         <div class="skill-name" data-ability-id="${sk.id || ''}">${name}</div>
         <div class="skill-desc">${desc}</div>
       </div>
-      <div class="skill-cost">${cost}</div>`;
+      <div class="skill-cost">${_custoRecursosTextoVisivel(me, cost)}</div>`;
     if(onclick) btn.onclick = onclick;
   };
 
@@ -22058,8 +22145,9 @@ function _rogueSkillBtn(me, sk){
   const btn = document.createElement('button');
   const myTurnPlay = _rogueMyTurn(me);
   const fc = sk.fome_cost ?? 0, scst = sk.sede_cost ?? 0;
+  const custoEfetivo = _custoFomeSedeVisivel(me, fc, scst);
   const costStr = [fc?`🍖${fc}`:'', scst?`💧${scst}`:''].filter(Boolean).join(' ') || '—';
-  const temRec  = (me.fome ?? 0) >= fc && (me.sede ?? 0) >= scst;
+  const temRec  = (me.fome ?? 0) >= custoEfetivo.fome && (me.sede ?? 0) >= custoEfetivo.sede;
 
   const setBtn = (name, desc, cost, disabled, onclick, active) => {
     btn.className = 'skill-btn' + (active ? ' skill-active' : '');
@@ -22069,7 +22157,7 @@ function _rogueSkillBtn(me, sk){
         <div class="skill-name" data-ability-id="${sk.id || ''}">${name}</div>
         <div class="skill-desc">${desc}</div>
       </div>
-      <div class="skill-cost">${cost}</div>`;
+      <div class="skill-cost">${_custoRecursosTextoVisivel(me, cost)}</div>`;
     if(onclick) btn.onclick = onclick;
   };
 
@@ -22419,6 +22507,7 @@ function _clericSkillBtn(me, sk){
   const btn = document.createElement('button');
   const myTurnPlay = GS.isMyTurn && me.alive && GS.gameState && GS.gameState.phase === 'playing';
   const fc = sk.fome_cost ?? 0, scst = sk.sede_cost ?? 0;
+  const custoEfetivo = _custoFomeSedeVisivel(me, fc, scst);
   const costStr = [fc?`🍖${fc}`:'', scst?`💧${scst}`:''].filter(Boolean).join(' ') || '—';
   const acaoUsada = me.action_done;
   const podePrincipal = myTurnPlay && !acaoUsada;
@@ -22432,7 +22521,7 @@ function _clericSkillBtn(me, sk){
         <div class="skill-name" data-ability-id="${sk.id || ''}">${name}</div>
         <div class="skill-desc">${desc}</div>
       </div>
-      <div class="skill-cost">${cost}</div>`;
+      <div class="skill-cost">${_custoRecursosTextoVisivel(me, cost)}</div>`;
     if(onclick) btn.onclick = onclick;
   };
 
@@ -22444,7 +22533,7 @@ function _clericSkillBtn(me, sk){
   } else if(sk.id === 'purificacao'){
     setBtn(`✨ ${sk.name}${avisoAcao}`, desc, '🍖1 a 5', !podePrincipal, () => iniciarModoPurificacao());
   } else if(sk.id === 'ressurreicao'){
-    const temRec = (me.fome||0) >= 10 && (me.sede||0) >= 10;
+    const temRec = (me.fome||0) >= custoEfetivo.fome && (me.sede||0) >= custoEfetivo.sede;
     const aviso  = acaoUsada ? avisoAcao
                  : !temRec ? ' <small style="color:var(--red);font-size:.62rem;">'+t('ui.hud.sem_recursos')+'</small>' : '';
     setBtn(`💫 ${sk.name}${aviso}`, desc, costStr, !podePrincipal || !temRec, () => iniciarModoRessurreicao());
@@ -22501,7 +22590,7 @@ function _mageSkillBtn(me, sk){
       <div class="skill-name">${cfg.icon} ${sk.name}${ativo ? ` <small style="color:var(--gold);font-size:.65rem;">● ${t('ui.hud.armada')}</small>` : ''}</div>
       <div class="skill-desc">${desc}</div>
     </div>
-    <div class="skill-cost">${ativo ? 'parar' : cfg.custo}</div>`;
+    <div class="skill-cost">${ativo ? 'parar' : _custoRecursosTextoVisivel(me, cfg.custo)}</div>`;
   btn.onclick = () => send({ type: sk.id });   // toggle: o servidor arma/desarma
   return btn;
 }
@@ -22871,11 +22960,11 @@ const GRIMORIO_CLIENT = {
                <b>Duração:</b> 1d6+1 rodadas`
   },
   visao_escuro: {
-    id:'visao_escuro', nome:'Visão no Escuro', icone:'👁️',
+    id:'visao_escuro', nome:'Visão do Oculto', icone:'👁️',
     circulo:'segundo', classe:['mage','cleric'],
     tipo:'buff_aliado', alcance:6,
     custo:'🍖-1 💧-1',
-    descricao:`<b>Efeito:</b> ignora completamente o sistema de escuridão<br>
+    descricao:`<b>Efeito:</b> vê no escuro e revela armadilhas, esconderijos e criaturas ocultas ou invisíveis no raio e na linha de visão<br>
                <b>Duração:</b> até sair da masmorra<br>
                <b>Custo:</b> 🍖-1 💧-1 + 1 slot`
   },
@@ -23056,7 +23145,7 @@ function _prepararTooltipDetalhes(tooltip){
 
 // Tooltip da carta — aceita (magiaId, event) [novo] OU (event, magiaId) [chamadas
 // antigas de renderAbaMagiasPedro], detectando qual argumento é o id (string).
-function mostrarTooltipMagia(a, b) {
+function mostrarTooltipMagia(a, b, descricao) {
   const magiaId = (typeof a === 'string') ? a : b;
   const event   = (typeof a === 'string') ? b : a;
   const m = GRIMORIO_CLIENT[magiaId];
@@ -23081,9 +23170,9 @@ function mostrarTooltipMagia(a, b) {
         <div class="menu-detail-tooltip-kind">${labelCirculo}</div>
       </div>
     </div>
-    <div class="menu-detail-tooltip-body">${m.descricao}</div>
+    <div class="menu-detail-tooltip-body">${descricao ? _esc(t(descricao)) : m.descricao}</div>
     <div class="menu-detail-tooltip-meta" style="border-color:${corCirculo}33;color:#e0c6f3;">${_magiaAcaoEtiquetaHTML(m)}</div>
-    <div class="menu-detail-tooltip-meta" style="border-color:${corCirculo}33;">${m.custo}</div>
+    <div class="menu-detail-tooltip-meta" style="border-color:${corCirculo}33;">${_custoRecursosTextoVisivel(GS.me, m.custo)}</div>
   `;
   tooltip.style.display = 'block';
   // Ancora o quadro ACIMA do ícone da magia (centralizado), sem seguir o cursor.
@@ -24008,7 +24097,8 @@ function _equipamentoAreaMagiaBonus(heroi, m, scroll = false) {
   const arma = heroi.gear?.weapon || heroi.weapon || {};
   if (!['area', 'area_persistente', 'area_fixa', 'area_centrada'].includes(m.tipo)) return 0;
   const bonusCajado = arma.id === 'staff' ? 1 : 0;
-  const bonusTiara = heroi.gear?.head?.id === 'tiara_expansao_arcana' ? 2 : 0;
+  const bonusTiara = heroi.gear?.head?.id === 'tiara_expansao_arcana'
+    && ['mage', 'cleric'].includes(heroi.class_id) ? 2 : 0;
   return bonusCajado + bonusTiara;
 }
 
@@ -24132,10 +24222,10 @@ function _specAlvoMagia(alvoTipo, tx, ty) {
     return { ok: true, fields: { target_id: alvoJogador.id } };
   }
   const alvo = (alvoTipo === 'foe')
-    ? (gs.monsters || []).find(mm => mm.hp > 0 &&
+    ? (gs.monsters || []).find(mm => mm.hp > 0 && !_monstroOcultadoParaJogador(mm) &&
         GS.monsterTiles(mm).some(([bx, by]) => bx === tx && by === ty))
     : (alvoTipo === 'foe_or_player')
-      ? (gs.monsters || []).find(mm => mm.hp > 0 &&
+      ? (gs.monsters || []).find(mm => mm.hp > 0 && !_monstroOcultadoParaJogador(mm) &&
           GS.monsterTiles(mm).some(([bx, by]) => bx === tx && by === ty))
         || (gs.players || []).find(pp => pp.alive && pp.id !== me?.id
           && pp.pos[0] === tx && pp.pos[1] === ty)
@@ -25044,8 +25134,10 @@ function _aimAlgumModoAtivo() {
 function _aimPreviewNone() {
   if (window._modoMagia) _recomputarAreaMagia(null, null);
   else if (window._modoThrowItem?.area != null) _recomputarAreaThrow(null, null);
-  else if (window._modoDirecaoInstrumento?.previewNota)
-    _aimSetHighlights({range:window._modoDirecaoInstrumento.possibleArea,area:new Set()});
+  else if (window._modoDirecaoInstrumento?.previewNota || window._modoDirecaoInstrumento?.areas){
+    const mode = window._modoDirecaoInstrumento;
+    _aimSetHighlights({range:mode.possibleArea || mode.directions,area:new Set()});
+  }
   if (window._modoInstrumento) { const tip = document.getElementById('tooltip'); if (tip) tip.style.display = 'none'; }
   _aimSetHover(null, null);
 }
@@ -25068,13 +25160,15 @@ function _aimPreviewAt(tx, ty, { event = null, tip = null } = {}) {
   }
   if (window._modoDirecaoInstrumento) {
     const mode=window._modoDirecaoInstrumento;
-    _aimSetHoverFromSets(tx, ty);
-    if(mode.previewNota){
-      const dx=tx-GS.me.pos[0],dy=ty-GS.me.pos[1],key=`${tx},${ty}`;
-      const dir=mode.possibleArea?.has(key)&&Math.abs(Math.sign(dx))+Math.abs(Math.sign(dy))===1
-        ? [Math.sign(dx),Math.sign(dy)] : null;
-      _aimSetHighlights({range:mode.possibleArea,
-        area:_notaCortantePreviewTiles(GS.me,mode.alcanceNota,dir)});
+    const range = mode.possibleArea || mode.directions;
+    const valid = range.has(`${tx},${ty}`);
+    _aimSetHoverFromSets(tx, ty, valid ? 'valid' : 'blocked');
+    if(mode.previewNota || mode.areas){
+      const dir = [Math.sign(tx-GS.me.pos[0]), Math.sign(ty-GS.me.pos[1])];
+      const area = !valid ? new Set() : mode.areas
+        ? mode.areas[dir.join(',')] || new Set()
+        : _notaCortantePreviewTiles(GS.me, mode.alcanceNota, dir);
+      _aimSetHighlights({range, area});
     }
     return true;
   }
@@ -25685,6 +25779,28 @@ function _atualizarZonasMagia(state) {
                                 .map(z => ({ cx: z.cx, cy: z.cy, raio: z.raio || 2, lado: z.area_lado || 0,
                                   tiles: z.flame_tiles || z.tiles || [], tipo: z.tipo,
                                   visualId: z.animation_id || z.visual_id || z.id || null }));
+  window._spellHL.arvoreSecaFogos = ((state && state.decorations) || [])
+    .filter(d => d && ['arvore_seca', 'choupana_palha_escura', 'cabana_palha_velha', 'espantalho'].includes(d.type) && Number(d.fire_stage) > 0)
+    .map(d => {
+      const size = Array.isArray(d.size) ? d.size : [1, 1];
+      const facing = Array.isArray(d.facing) ? d.facing : null;
+      const rotated = !!(facing && facing[0] !== 0);
+      const sx = Math.max(0.2, Number(d.vscale?.[0]) || 1);
+      const sy = Math.max(0.2, Number(d.vscale?.[1]) || 1);
+      const choupanaPalhaEscura = d.type === 'choupana_palha_escura';
+      const cabanaPalhaVelha = d.type === 'cabana_palha_velha';
+      const baseWidth = Math.max(1, Number(size[rotated ? 1 : 0]) || 1);
+      const baseHeight = Math.max(1, Number(size[rotated ? 0 : 1]) || 1);
+      return {
+        x: Number(d.pos?.[0]), y: Number(d.pos?.[1]),
+        centerX: Number(d.pos?.[0]) + (baseWidth - 1) / 2,
+        centerY: Number(d.pos?.[1]) + (baseHeight - 1) / 2,
+        stage: Math.max(1, Math.min(3, Number(d.fire_stage) || 1)),
+        baseWidth, baseHeight, width: baseWidth * sx, height: baseHeight * sy, sx, sy,
+        fireScaleX: cabanaPalhaVelha ? 0.95625 : choupanaPalhaEscura ? 1.125 : 1,
+        fireScaleY: choupanaPalhaEscura ? 1.8515 : cabanaPalhaVelha ? 1.61 : 1,
+      };
+    });
   window._spellHL.tempestades = zz.filter(z => z.ativa && z.tipo === 'tempestade_ciclones')
     .map(z => ({id:z.id, cx:z.cx, cy:z.cy, lado:z.lado, tiles:z.tiles||[], ciclones:z.ciclones||[], expira_em:z.expira_em}));
   window._spellHL.nuvensAcidas = zz.filter(z => z.ativa && z.tipo === 'nuvem_acida')
@@ -25725,6 +25841,22 @@ function _aplicarSpellHL3D() {
   const fogoSet = new Set();
   const chamasVivasSet = new Set();
   const chamasBaixasSet = new Set();
+  const arvoreFogoStages = new Map();
+  const arvoreFogoScale = new Map();
+  for (const tree of (hl.arvoreSecaFogos || [])) {
+    if (!Number.isFinite(tree.centerX) || !Number.isFinite(tree.centerY)) continue;
+    // Pools 3D são indexados por casa inteira (_ehChao lê state.tiles[y][x]).
+    // Em footprints pares, o centro real cai entre casas; usa a casa inferior
+    // esquerda como chave válida e reposiciona o grupo no centro depois de criado.
+    const poolX = Math.floor(tree.centerX), poolY = Math.floor(tree.centerY);
+    const key = `${poolX},${poolY}`;
+    chamasVivasSet.add(key);
+    arvoreFogoStages.set(key, tree.stage);
+    arvoreFogoScale.set(key, [(tree.width || 1) * (tree.fireScaleX || 1),
+      (tree.sy || 1) * (tree.fireScaleY || 1),
+      (tree.height || 1) * (tree.fireScaleX || 1),
+      tree.centerX, tree.centerY]);
+  }
   const adicionarZona = (z, destino) => {
     if (Array.isArray(z.tiles) && z.tiles.length) {
       for (const [x, y] of z.tiles) destino.add(`${x},${y}`);
@@ -25773,6 +25905,16 @@ function _aplicarSpellHL3D() {
   // persistente já fazia, para a parede continuar visível enquanto ativa.
   _overlayShowOnly(g3.spellLivingFlameFx, chamasVivasSet);
   _overlayShowOnly(g3.spellLivingFlameBaixoFx, chamasBaixasSet);
+  for (const [key, fx] of Object.entries(g3.spellLivingFlameFx || {})) {
+    const stage = arvoreFogoStages.get(key);
+    const scale = arvoreFogoScale.get(key) || [1, 1, 1];
+    if (fx.group) {
+      fx.group.position.x = scale[3] ?? Number(key.split(',')[0]);
+      fx.group.position.z = scale[4] ?? Number(key.split(',')[1]);
+      fx.group.scale.set(scale[0], scale[1], scale[2]);
+    }
+    fx.alturaMul = stage === 1 ? 0.38 : stage === 2 ? 0.82 : stage === 3 ? 2.05 : 1;
+  }
   toggle(g3.spellDoubleMeshes, hl.double || []);          // verde escuro (atingido 2x)
   toggle(g3.spellAreaMeshes,   hl.area);                 // verde claro por último (por cima)
   // Destaque das reações elementais: cor por tipo de reação + anel em quem sofreria dano.
@@ -26005,7 +26147,8 @@ function _desenharAimHover2D(ctx) {
 function _desenharFogoPersistente2D(ctx, exploredSet, now) {
   const hl = window._spellHL || { zonas: [] };
   const zonas = (hl.zonas || []);
-  if (!zonas.length) return;
+  const arvores = hl.arvoreSecaFogos || [];
+  if (!zonas.length && !arvores.length) return;
   const tiles = new Set();
   for (const z of zonas)
     if (_zonaFogoLiberada(z)) {
@@ -26070,6 +26213,32 @@ function _desenharFogoPersistente2D(ctx, exploredSet, now) {
     flame(x + CELL * .87, CELL * (.21 + .06 * Math.sin(now / 105 + tx + 3)), 2.8, 'rgba(218,38,0,.78)', 'rgba(255,169,32,.90)');
   }
   ctx.restore();
+  for (const tree of arvores) {
+    const tx = tree.x, ty = tree.y, stage = tree.stage;
+    if (!Number.isInteger(tx) || !Number.isInteger(ty)
+        || (exploredSet && !exploredSet.has(`${tx},${ty}`))) continue;
+    const x = tx * CELL, y = ty * CELL;
+    const baseWidth = Math.max(1, Number(tree.baseWidth) || 1);
+    const baseHeight = Math.max(1, Number(tree.baseHeight) || 1);
+    const cx = x + baseWidth * CELL / 2;
+    const layers = stage === 1 ? 1 : stage === 2 ? 3 : 6;
+    const width = CELL * (stage === 1 ? 0.38 : stage === 2 ? 0.57 : 0.90);
+    const baseY = y + baseHeight * CELL * 0.96;
+    const scaleX = Math.max(0.2, Number(tree.sx) || 1);
+    const scaleY = Math.max(0.2, Number(tree.sy) || 1);
+    ctx.save();
+    ctx.translate(cx, baseY);
+    ctx.scale(baseWidth * scaleX * (Number(tree.fireScaleX) || 1),
+      baseHeight * scaleY * (Number(tree.fireScaleY) || 1));
+    for (let i = 0; i < layers; i++) {
+      const level = stage === 1 ? 0 : i / (layers - 1);
+      const flameBaseY = -level * CELL * (stage === 1 ? 0 : stage === 2 ? 0.26 : 0.62);
+      const offsetX = Math.sin(now / 210 + i * 1.9 + tx * 0.8) * CELL * (stage === 3 ? 0.10 : 0.05);
+      _desenharChamasPeao2D(ctx, offsetX, flameBaseY, width * (0.82 + 0.18 * Math.sin(now / 190 + i)), now,
+        tx * 31 + ty * 17 + i * 13);
+    }
+    ctx.restore();
+  }
 }
 
 // Lewis (cleric): aba de magias = cartas do grimório por círculo.
@@ -26666,6 +26835,7 @@ const _MP_HAB_EXTRAIDAS = ['mestre_dos_mortos','sopro_dragao','amaldicoar_monstr
                            'golpe_devastador_troll','pressao_constante_troll',
                            'investida_brutal_troll','arremesso','dominar_morto_vivo','kobold_disparo_duplo',
                            'bardo_habilidade_instrumento',
+                           'encantar_vampirico','encantar_area_vampirico','encantar_supremo_vampirico',
                            'hero_rogue_esconder_sombras','bandido_esconder_se','assassino_veneno_rapido','bardo_provocacao'];
 // Ativações manuais sem mira: o servidor resolve sozinho (self-buff ou
 // escolha automática do alvo).
@@ -26680,21 +26850,17 @@ const _MP_HAB_GIGANTE_TESTE = new Set(['mira_certeira','investida_heroica','furi
 // Dano automático em quem já está agarrado. A ficha as declara 'passiva', mas
 // são A ação do turno da criatura — por isso passam na frente do corte abaixo.
 const _MP_ESMAGAR_PRESO = ['atq_mandibula','esmagar'];
-// A Sacudida Brutal também resolve automaticamente a presa agarrada, mas fica
-// liberada somente no simulador do Mestre. O modo Mestre-jogador permanece com
-// o comportamento visual anterior.
-const _MP_SACUDIDA_PRESA_TESTE = new Set(['sacudida_brutal']);
-const _MP_TIRANO_TYPES_TESTE = new Set(['tiranossauro_rex','tirano_da_mata','tirano_ancestral']);
-const _MP_NAO_IMPLEMENTADAS = ['encantar_vampirico','encantar_area_vampirico',
-                               'encantar_supremo_vampirico'];
+// Sacudida Brutal resolve automaticamente a presa agarrada; não precisa de mira.
+const _MP_SACUDIDA_PRESA = new Set(['sacudida_brutal']);
+const _MP_TIRANO_TYPES = new Set(['tiranossauro_rex','tirano_da_mata','tirano_ancestral']);
+const _MP_NAO_IMPLEMENTADAS = [];
 function _mpAtivavel(a, monster = null){
   if(!a) return false;
   if(_MP_NAO_IMPLEMENTADAS.includes(a.id)) return false;
   if((monster?.type === 'gigante_guerra' || monster?.type === 'ciclope')
       && GS.gameState?.test_mode
       && _MP_HAB_GIGANTE_TESTE.has(a.id)) return true;
-  if(GS.gameState?.test_mode && _MP_TIRANO_TYPES_TESTE.has(monster?.type)
-      && _MP_SACUDIDA_PRESA_TESTE.has(a.id)) return true;
+  if(_MP_TIRANO_TYPES.has(monster?.type) && _MP_SACUDIDA_PRESA.has(a.id)) return true;
   if(_MP_HAB_EXTRAIDAS.includes(a.id) || _MP_ESMAGAR_PRESO.includes(a.id)) return true;
   if(a.action_type === 'passiva') return false;
   if(a.action_type === 'magia') return true;   // servidor recusa as não implementadas
@@ -28050,7 +28216,7 @@ function _iniciarMiraMestre(spec){
   _aimStart({
     kind:'mestre',
     title:`${spec.icon || '🎯'} ${spec.label || t('ui.mestre.custo.principal')}`,
-    instruction:t('ui.mestre.escolha_uma_casa_ou_criatura_dentro_da_are'),
+    instruction:t(spec.heroisApenas ? 'ui.mestre.clique_em_um_heroi_dentro_das_casas_vermel' : 'ui.mestre.escolha_uma_casa_ou_criatura_dentro_da_are'),
     color:'#ff8c66', targetLabel: spec.kind === 'attack' ? t('ui.mestre.heroi') : t('ui.mestre.alvo'),
     range:alcance,
     cleanup:()=>{ window._modoMestreMira = null; },
@@ -28105,7 +28271,7 @@ function _clickMiraMestre(tx,ty){
   const mode=window._modoMestreMira, st=GS.gameState; if(!mode||!st) return;
   const targetMonster = _masterMonsterAtTileClient(st, tx, ty);
   const targetHero = (st.players||[]).find(p=>p.alive&&p.pos[0]===tx&&p.pos[1]===ty);
-  const targetEntity = targetMonster || targetHero;
+  const targetEntity = mode.heroisApenas ? targetHero : (targetMonster || targetHero);
   const d=Math.max(Math.abs(mode.caster.pos[0]-tx),Math.abs(mode.caster.pos[1]-ty));
   let dir = mode.dir;
   let spellPath = null;
@@ -28143,7 +28309,7 @@ function _clickMiraMestre(tx,ty){
     _mestreMiraErro(t('ui.mestre.este_ataque_so_pode_ser_usado_em_linha_ret')); return;
   }
   const alvo=targetHero
-    || ((st.test_mode || GS.isCommandController()) && targetMonster && targetMonster.id !== mode.caster.id
+    || (!mode.heroisApenas && (st.test_mode || GS.isCommandController()) && targetMonster && targetMonster.id !== mode.caster.id
         ? targetMonster : null)
     || (mode.allowEmpty ? {id:null} : null);
   if(!alvo){
@@ -28164,6 +28330,14 @@ function _mestreAtivarHabilidade(m, abid){
   const st = GS.gameState; if(!st) return;
   const ab = (m.special_abilities||[]).find(a=>a.id===abid);
   if(!ab) return;
+  if(['encantar_vampirico','encantar_area_vampirico','encantar_supremo_vampirico'].includes(abid)){
+    const area = abid !== 'encantar_vampirico';
+    const alcance = Number(ab.range) || 4;
+    _iniciarMiraMestre({kind:'ability', caster:m, id:abid, range:alcance,
+      heroisApenas:!area, allowEmpty:area, centerArea:area, areaRadius:area ? alcance : 0,
+      icon:ab.icon||ab.icone, label:ab.name||abid});
+    return;
+  }
   // O Gigante da Guerra e o Ciclope têm ações manuais implementadas no servidor,
   // mas elas não seguem o formato genérico de habilidade com save/CD. No
   // simulador, encaminhe cada uma para o fluxo que já existe no backend.
@@ -28245,8 +28419,7 @@ function _mestreAtivarHabilidade(m, abid){
   // Esmagar/Mandíbula: o alvo é sempre quem já está agarrado — o servidor o
   // resolve sozinho, então não há mira a fazer aqui.
   if(_MP_ESMAGAR_PRESO.includes(abid)
-      || (st.test_mode && _MP_TIRANO_TYPES_TESTE.has(m.type)
-          && _MP_SACUDIDA_PRESA_TESTE.has(abid))){
+      || (_MP_TIRANO_TYPES.has(m.type) && _MP_SACUDIDA_PRESA.has(abid))){
     GS.mestreUsarHabilidade(m.id, abid, null); return;
   }
   if(abid === 'hero_bard_cancao_heroica' || ab.source_id === 'cancao_heroica'){
@@ -28415,13 +28588,16 @@ function abrirMenuHabilidadesMonstro(m){
 function _mestreAtivarMagia(m, sid){
   const magia = GRIMORIO_CLIENT[sid] || {};
   const tipo = magia.tipo;
-  if(['buff_self','area_centrada'].includes(tipo)) return GS.mestreUsarMagia(m.id,sid,m.id);
+  const abencoarXama = sid === 'abencoar'
+    && (['goblin_xama','xama_goblin_customizado'].includes(m.type) || m.ai_type === 'goblin_xama');
+  if(abencoarXama || ['buff_self','area_centrada'].includes(tipo)) return GS.mestreUsarMagia(m.id,sid,m.id);
   const nivel = _nivelConjuradorMonstroCli(m);
   const ehLinha = tipo === 'linha_reflexiva';
   const ehCone = tipo === 'cone';
   const tiposArea = ['area','area_persistente','area_fixa'];
   const alcance = ehCone ? 0 : _alcanceMagiaCli(magia, nivel);
   _iniciarMiraMestre({kind:'spell',caster:m,id:sid,range:alcance,
+    heroisApenas:m.type === 'harpia' && sid === 'comando',
     lineRange:ehLinha, lineSpell:ehLinha, cone:ehCone,
     allowEmpty:tiposArea.includes(tipo),
     // Quando a ficha define lado, a área é quadrada (não um raio Chebyshev).
@@ -28447,7 +28623,8 @@ function abrirMenuMagiasMonstro(m){
     const usosMax=Math.max(1,Number(cfg.uses_per_combat||1));
     const usos=cfg.limit_mode==='cooldown' ? null : (m.spell_uses?.[cfg.id]??usosMax);
     const bloqueada=!manual||!!mm?.acao||restante>0||(usos!=null&&usos<=0)||['utilidade','reacao'].includes(magia.tipo);
-    return `<div class="mm-magia${bloqueada?'':' mm-acionavel'}" data-monster-spell="${_esc(cfg.id)}" onmouseenter="mostrarTooltipMagia('${_esc(cfg.id)}', event)" onmouseleave="ocultarTooltipMagia()"><span class="mm-magia-icon">${magiaIconHTML(magia,34)}</span><span><b>${_esc(magia.nome||cfg.id)}</b><small>${_labelCirculo(magia.circulo)||''}${usos!=null?` · ${usos}/${usosMax} usos`:''}${restante?` · recarga ${restante}r`:''}</small></span></div>`;
+    const dicaHarpia = m.type === 'harpia' && cfg.id === 'comando' ? ", 'quadro.comando_harpia_descricao'" : '';
+    return `<div class="mm-magia${bloqueada?'':' mm-acionavel'}" data-monster-spell="${_esc(cfg.id)}" onmouseenter="mostrarTooltipMagia('${_esc(cfg.id)}', event${dicaHarpia})" onmouseleave="ocultarTooltipMagia()"><span class="mm-magia-icon">${magiaIconHTML(magia,34)}</span><span><b>${_esc(magia.nome||cfg.id)}</b><small>${_labelCirculo(magia.circulo)||''}${usos!=null?` · ${usos}/${usosMax} usos`:''}${restante?` · recarga ${restante}r`:''}</small></span></div>`;
   }).join('');
   overlay.innerHTML=`<section class="menu-magias" role="dialog" aria-modal="true"><header class="mm-header"><div><b>${t('ui.mestre.magias_monstro')}</b><small>${_esc(m.name||m.type)} · ${t('ui.magia.tecla_m')}</small></div><button onclick="fecharMenuMagias()">✕</button></header><div class="mm-body"><section><h3>${t('ui.mestre.magias_disponiveis')}</h3><div class="mm-list">${cards}</div></section></div></section>`;
   overlay.querySelectorAll('.mm-magia.mm-acionavel[data-monster-spell]').forEach(el=>el.onclick=()=>{fecharMenuMagias();_mestreAtivarMagia(m,el.dataset.monsterSpell);});
@@ -29068,7 +29245,7 @@ function _barraPopMagias(pop, hero){
       b.setAttribute('aria-label', m.nome);
       b.innerHTML = `<span class="tam-glyph">${magiaIconHTML(m, 34)}</span>`;
       const motivo = !livre ? `<div class="tam-motivo">${_esc(t('ui.magia.sem_slot'))}</div>` : '';
-      _barraLigarTip(b, _esc(m.nome), `${m.custo ? `<div class="tam-custo">${_esc(m.custo)}</div>` : ''}${motivo}`);
+      _barraLigarTip(b, _esc(m.nome), `${m.custo ? `<div class="tam-custo">${_esc(_custoRecursosTextoVisivel(hero, m.custo))}</div>` : ''}${motivo}`);
       const alc = _alcancePreviaMagia(m, hero);
       const areaC = _areaCentradaPreviaMagia(m, hero);
       if(alc || areaC.raio || areaC.lado){
@@ -29458,6 +29635,10 @@ function _barraMestreModelo(estado, m, mm){
     grimorio: typeof GRIMORIO_CLIENT !== 'undefined' ? GRIMORIO_CLIENT : null,
     implementadas: typeof GRIMORIO_IMPLEMENTADAS_CLIENT !== 'undefined' ? GRIMORIO_IMPLEMENTADAS_CLIENT : null,
   });
+  if(m?.type === 'harpia'){
+    const comando = a.magias?.find(e => e.id === 'comando');
+    if(comando) comando.descricao = t('quadro.comando_harpia_descricao');
+  }
   const dividir = lista => ({
     pode: lista.filter(e => e.pode),
     ind: lista.filter(e => !e.pode),
@@ -30412,8 +30593,9 @@ function renderMyPanel(state){
       sl.appendChild(_mageSkillBtn(me, sk));
       continue;
     }
-    const fomeCost = sk.fome_cost || 0;
-    const sedeCost = sk.sede_cost || 0;
+    const custoBase = _custoFomeSedeVisivel(me, sk.fome_cost || 0, sk.sede_cost || 0);
+    const fomeCost = custoBase.fome;
+    const sedeCost = custoBase.sede;
     const icon = abilityIconHtml(sk, sk.icon || '') + ' ';
     let desc = sk.description || sk.desc || '';
     // Guerreiro: a descrição reflete o nível possuído da especialização (Fase 1a).
@@ -30514,9 +30696,10 @@ function renderMyPanel(state){
     // Fase 3: técnicas exclusivas usam o mesmo podeUsar de qualquer técnica —
     // GS.isMyTurn já cobre a janela do Último Esforço, e decidimos (brainstorming)
     // NÃO bloquear o uso de técnicas da Guilda durante esses mini-turnos.
+    const custoBase = _custoFomeSedeVisivel(me, cat.custo_fome || 0, cat.custo_sede || 0);
     const podeUsar = !cat.automatica && GS.isMyTurn && me.alive && state.phase === 'playing'
                      && restante === 0 && !pendente
-                     && (me.fome||0) >= (cat.custo_fome||0) && (me.sede||0) >= (cat.custo_sede||0);
+                     && (me.fome||0) >= custoBase.fome && (me.sede||0) >= custoBase.sede;
     const btn = document.createElement('button');
     btn.className = 'skill-btn guild-tec' + (restante > 0 ? ' skill-cooldown' : '');
     btn.disabled = !podeUsar;
@@ -30530,7 +30713,7 @@ function renderMyPanel(state){
         <div class="skill-name">${abilityIconHtml(cat, cat.icon||'⚔️')} ${cat.nome} <small style="color:var(--gold);font-size:.58rem;">${cat.automatica ? t('ui.hud.tag_automatica') : (_tecItem.includes(tid) ? t('ui.hud.tag_item') : t('ui.hud.guilda'))}</small>${estado}</div>
         <div class="skill-desc">${cat.desc||''}</div>
       </div>
-      <div class="skill-cost">${restante>0 ? `${restante}r` : `🍖${cat.custo_fome} 💧${cat.custo_sede}`}</div>`;
+      <div class="skill-cost">${restante>0 ? `${restante}r` : `🍖${custoBase.fome} 💧${custoBase.sede}`}</div>`;
     btn.onclick = () => {
       const pp = me.pos || [0,0];
       // Técnicas com alvo (Fase 2b) abrem o modal de seleção; as demais disparam direto.
@@ -30949,7 +31132,7 @@ function _receberDisparoMina(msg){
   if(!msg || msg.tick || msg.tipo_id !== 'mina_terrestre') return;
   const pos=_armadilhaPos(msg);
   if(!pos || !_armadilhaTileVisivel(pos)) return;
-  const anim={msg,pos,area:Math.max(1,Math.min(3,Number(msg.area)||1)),style:_armadilhaStyle(msg),
+  const anim={msg,pos,area:Math.max(1,Math.min(4,Number(msg.area)||1)),style:_armadilhaStyle(msg),
     startedAt:performance.now(),duration:1200,seed:Math.random()*Math.PI*2,group:null};
   _armadilhaAnims.push(anim);
   if(mode3D && g3) _buildArmadilha3D(anim);
@@ -33158,6 +33341,20 @@ function renderFichaCidadeBody(panel, player, editable){
 // ── Menu de Status ──────────────────────────────────────────────────────────
 function _fmtBonus(n){ n = Number(n) || 0; return `${n >= 0 ? '+' : ''}${n}`; }
 function _modAtributo(n){ return Math.floor(((Number(n) || 10) - 10) / 2); }
+function _maldiçãoCorpoPesadoAtiva(p){ return Number(p?.maldicao_corpo_pesado_rodadas || 0) > 0; }
+function _custoFomeSedeVisivel(p, fome = 0, sede = 0){
+  const multiplicador = _maldiçãoCorpoPesadoAtiva(p) ? 2 : 1;
+  return {fome:Math.max(0, Number(fome) || 0) * multiplicador,
+    sede:Math.max(0, Number(sede) || 0) * multiplicador};
+}
+function _custoRecursosTextoVisivel(p, texto){
+  if(!_maldiçãoCorpoPesadoAtiva(p) || typeof texto !== 'string') return texto || '';
+  return texto.replace(/([🍖💧]\s*)([−–-]?\s*)(\d+)(\s+a\s+\d+)?/g,
+    (_match, icone, sinal, valor, faixa = '') => {
+      const intervalo = faixa.match(/\s+a\s+(\d+)/);
+      return `${icone}${sinal}${Number(valor) * 2}${intervalo ? ` a ${Number(intervalo[1]) * 2}` : ''}`;
+    });
+}
 function _modificadoresTemporariosStatus(p){
   const out = [];
   const add = (nome, efeito, ate = null, rodadas = null) => out.push({nome, efeito, ate, rodadas});
@@ -33192,6 +33389,11 @@ function _modificadoresTemporariosStatus(p){
     const exaustao = (fome < 20 ? 1 : 0) + (sede < 20 ? 1 : 0);
     if(exaustao) add(S('exaustao'), S('exaustao_ef', {n: exaustao}));
   }
+  const desnutricaoMovRodadas = Math.max(0, Number(p.desnutricao_mov_rodadas || 0));
+  if(desnutricaoMovRodadas > 0 || p._desnutricao_mov_ativa){
+    const restantes = desnutricaoMovRodadas + (p._desnutricao_mov_ativa ? 1 : 0);
+    addRestante(`🍖 ${S('desnutricao')}`, S('desnutricao_ef'), restantes);
+  }
   if(p.buffs_cancao && typeof p.buffs_cancao === 'object'){
     const valores = Object.entries(p.buffs_cancao).filter(([,v]) => v)
       .map(([k,v]) => `+${v} ${_rotulo(k, 'ui.status.atrib', k)}`);
@@ -33204,6 +33406,9 @@ function _modificadoresTemporariosStatus(p){
   }
   if(p.golpe_sagrado_ativo) add(S('golpe_sagrado'), S('golpe_sagrado_ef'));
   if(p.regeneracao_ativa) add(S('regeneracao_divina'), S('regeneracao_divina_ef'));
+  const maldicaoCorpoPesado = Number(p.maldicao_corpo_pesado_rodadas || 0);
+  if(maldicaoCorpoPesado > 0)
+    addRestante(S('maldicao_corpo_pesado'), S('maldicao_corpo_pesado_ef'), maldicaoCorpoPesado);
   if(Number(p.barreira_arcana_rodadas || 0) > 0){
     add(S('barreira_arcana'), S('barreira_arcana_ef', {
       n: Number(p.barreira_arcana_reducao || 0), r: Number(p.barreira_arcana_rodadas)}));
@@ -33262,6 +33467,8 @@ function _modificadoresTemporariosStatus(p){
   // no painel de status.
   addCond('sono');
   if(p.comandado) addRestante(t('ui.status.comando'), t('ui.status.o_controlador_dirige_o_proximo_turno'), p.comandado_rodadas || 1);
+  if(p.comando_harpia_por) addRestante(t('ui.status.comando'), t('quadro.comando_harpia_efeito'), 1);
+  if(p.encanto_vampirico_por) addRestante(t('quadro.encanto_vampirico'), t('quadro.comando_harpia_efeito'), 1);
   if(p.dominado) addRestante(t('ui.status.dominacao'), t('ui.status.age_sob_controle_de_outra_criatura'), p.dominado_rodadas);
   addCond('imobilizado');
   // Agarrado (preso por um monstro) tem linha própria, com a fonte; preso por outra causa segue genérico.
@@ -33271,9 +33478,21 @@ function _modificadoresTemporariosStatus(p){
 
   // Magias de duração e reservas de regeneração.
   const magicName = id => GRIMORIO_CLIENT[id]?.nome || id;
+  const vinculoName = S('vinculo_maldito_da_dor');
+  const monstrosPorId = new Map((state.monsters || []).map(m => [String(m.id), m]));
+  for(const vinculo of (Array.isArray(p.vinculos_malditos_dor) ? p.vinculos_malditos_dor : [])){
+    const alvoId = String(vinculo?.target_id ?? '');
+    const alvo = monstrosPorId.get(alvoId);
+    if(!alvoId || !alvo || Number(alvo.hp ?? 1) <= 0) continue;
+    const expiraEm = Number(vinculo.expira_em || 0);
+    const restantes = r > 0 ? expiraEm - r : Number(vinculo.duracao || 0);
+    if(!Number.isFinite(restantes) || restantes <= 0) continue;
+    const nomeAlvo = _esc(alvo.name || alvo.nome || alvoId);
+    addRestante(`${vinculoName} — ${nomeAlvo}`, S('vinculo_maldito_da_dor_ef'), restantes);
+  }
   if(Number(p.visao_escuro_manto || p.visao_escuro_rodadas || 0) > 0)
     addRestante(`🌑 ${magicName('manto_escuridao')}`, t('ui.status.concede_visao_no_escuro_e_protege_contra_o'), p.visao_escuro_rodadas);
-  if(p.visao_escuro_missao) add(`🌌 ${magicName('visao_escuro')}`, t('ui.status.visao_no_escuro_ativa'));
+  if(p.visao_escuro_missao) add(`🌌 ${magicName('visao_escuro')}`, t('ui.status.visao_do_oculto_ativa'));
   if(Number(p.protecao_rodadas || 0) > 0)
     addRestante(`🛡️ ${magicName('protecao_energia')}`, t('ui.status.absorve_dano_elemental', {n: p.protecao_restante ?? p.protecao_max ?? 0}), p.protecao_rodadas);
   for(const [elemento, protecao] of Object.entries(p.protecao_pocoes_elementais || {}))
@@ -33854,7 +34073,7 @@ function abrirMenuMagias(pid){
     <div class="mm-magia${acionavel ? ' mm-acionavel' : ''}${(podeAgir || testePodeAgir) && !acionavel ? ' mm-sem-slot' : ''}" ${acionavel ? click : ''} ${gamepadAction} tabindex="0" aria-label="${_esc(m.nome)}" draggable="true" data-shortcut-kind="magic" data-shortcut-id="${_esc(m.id)}"
       onmouseenter="mostrarTooltipMagia('${m.id}', event)" onmouseleave="ocultarTooltipMagia(event)" onfocus="this.setAttribute('aria-describedby','tooltip-magia');mostrarTooltipMagia('${m.id}', event)" onblur="this.removeAttribute('aria-describedby');ocultarTooltipMagia()">
       <span class="mm-magia-icon">${magiaIconHTML(m, 34)}</span>
-      <span><b>${m.nome}</b><small>${_magiaAcaoEtiquetaHTML(m)} · ${_labelCirculo(m.circulo) || ''} · ${m.custo || ''}${(podeAgir || testePodeAgir) && !acionavel ? ' · '+t('ui.magia.sem_slot') : ''}</small></span>
+      <span><b>${m.nome}</b><small>${_magiaAcaoEtiquetaHTML(m)} · ${_labelCirculo(m.circulo) || ''} · ${_custoRecursosTextoVisivel(player, m.custo || '')}${(podeAgir || testePodeAgir) && !acionavel ? ' · '+t('ui.magia.sem_slot') : ''}</small></span>
     </div>`;
   };
   const renderMod = m => {
@@ -34129,8 +34348,9 @@ function mostrarTooltipMenuHabilidade(event, habilidadeId){
   const descricao = h.description || h.desc || t('ui.habilidade.sem_descricao');
   const tipo = (h.tipo || h.categoria || 'habilidade').replaceAll('_', ' ').toUpperCase();
   const custos = [];
-  if(h.fome_cost || h.custo_fome) custos.push(`🍖 ${h.fome_cost || h.custo_fome}`);
-  if(h.sede_cost || h.custo_sede) custos.push(`💧 ${h.sede_cost || h.custo_sede}`);
+  const custoBase = _custoFomeSedeVisivel(GS.me, h.fome_cost || h.custo_fome || 0, h.sede_cost || h.custo_sede || 0);
+  if(h.fome_cost || h.custo_fome) custos.push(`🍖 ${custoBase.fome}`);
+  if(h.sede_cost || h.custo_sede) custos.push(`💧 ${custoBase.sede}`);
   if(h.recarga_rodadas) custos.push(`⏳ ${h.recarga_rodadas} rodadas`);
   tooltip.innerHTML = `
     <div class="menu-detail-tooltip-head">
@@ -34584,8 +34804,9 @@ function abrirMenuHabilidades(pid){
   const passivas = [...baseComGraduacao.filter(ehPassiva), ...especializacoesRestantes];
   const custo = h => {
     const partes = [];
-    if(h.fome_cost || h.custo_fome) partes.push(`🍖 ${h.fome_cost || h.custo_fome}`);
-    if(h.sede_cost || h.custo_sede) partes.push(`💧 ${h.sede_cost || h.custo_sede}`);
+    const base = _custoFomeSedeVisivel(player, h.fome_cost || h.custo_fome || 0, h.sede_cost || h.custo_sede || 0);
+    if(h.fome_cost || h.custo_fome) partes.push(`🍖 ${base.fome}`);
+    if(h.sede_cost || h.custo_sede) partes.push(`💧 ${base.sede}`);
     if(h.recarga_rodadas) partes.push(`⏳ ${h.recarga_rodadas}r`);
     return partes.join(' · ');
   };
@@ -39267,6 +39488,8 @@ function _coletarEfeitosAtivos(state, player, incluirLocais = true){
   if(player.visao_escuro_missao) addMagic('visao_escuro');
   if(Number(player.barreira_arcana_rodadas || 0) > 0) addMagic('barreira_arcana', player.barreira_arcana_rodadas);
   if(Number(player.protecao_rodadas || 0) > 0) addMagic('protecao_energia', player.protecao_rodadas);
+  if(Number(player.maldicao_corpo_pesado_rodadas || 0) > 0)
+    addMagic('maldicao_corpo_pesado', player.maldicao_corpo_pesado_rodadas);
   if(Number(player.invisivel_magico_rodadas || 0) > 0 && player.invisivel_magico) addMagic('invisibilidade', player.invisivel_magico_rodadas);
   if(Number(player.velocidade_rodadas || 0) > 0) addMagic('velocidade', player.velocidade_rodadas);
   if(Number(player.regen_pool || 0) > 0) addMagic('regeneracao_magica');
@@ -44974,8 +45197,9 @@ function _bolaFogoAnimFromMessage(msg){
     areaTiles: (msg.area_tiles || []).filter(p => Array.isArray(p) && p.length >= 2)
       .map(p => [Number(p[0]), Number(p[1])]),
     areaRadius: Number(msg.area_radius) || 1,
+    impactOnly: !!msg.impact_only,
     travelMs, explosionMs, start: performance.now(),
-    duration: travelMs + explosionMs + 120,
+    duration: msg.impact_only ? explosionMs + 120 : travelMs + explosionMs + 120,
     seed: (origin[0] * 73856093) ^ (origin[1] * 19349663) ^ (target[0] * 83492791) ^ Date.now(),
     explosionPlayed: false,
     group: null, ball: null, glow: null, inner: null, trail: [], ballFlames: [],
@@ -45016,6 +45240,11 @@ function _zonaFogoLiberada(zona){
 
 function _bolaFogoProgress(anim, now){
   const elapsed = Math.max(0, now - anim.start);
+  if(anim.impactOnly) return {
+    elapsed, flight:1,
+    explosion:Math.max(0,Math.min(1,elapsed/anim.explosionMs)),
+    exploding:true
+  };
   return {
     elapsed,
     flight: Math.min(1, elapsed / anim.travelMs),
@@ -45128,9 +45357,11 @@ function _bolaFogoUpdate3D(anim, now){
   }
   anim.burst.visible = p.exploding;
   if(p.exploding){
-    const e = p.explosion, fade = Math.sin(Math.PI * e), grow = .55 + e * 1.65;
+    const e = p.explosion, fade = Math.sin(Math.PI * e), radius=anim.areaRadius;
+    const areaScale=anim.impactOnly ? (radius*2+1)/3 : 1;
+    const grow = (.55 + e * 1.65) * areaScale;
     anim.burst.position.set(anim.target[0], .72, anim.target[1]);
-    anim.burstRing.scale.setScalar(grow); anim.burstRing2.scale.setScalar(.75 + e * 2.2);
+    anim.burstRing.scale.setScalar(grow); anim.burstRing2.scale.setScalar((.75 + e * 2.2) * areaScale);
     anim.burstRing.material.opacity = .92 * fade; anim.burstRing2.material.opacity = .72 * fade;
     anim.burstFlash.scale.setScalar(.45 + fade * 1.45); anim.burstFlash.material.opacity = .72 * fade;
     for(let i = 0; i < anim.areaMeshes.length; i++) anim.areaMeshes[i].material.opacity = .15 + .30 * fade;
@@ -45138,13 +45369,13 @@ function _bolaFogoUpdate3D(anim, now){
       const a = _bolaFogoHash(anim.seed + i * 19) * Math.PI * 2;
       const speed = .42 + _bolaFogoHash(anim.seed + i * 31) * .92;
       const lift = .18 + _bolaFogoHash(anim.seed + i * 43) * .72;
-      const r = speed * (e * .78);
+      const r = speed * (e * .78) * areaScale;
       anim.burstParticles[i].position.set(Math.cos(a) * r, .08 + lift * e, Math.sin(a) * r);
       anim.burstParticles[i].material.opacity = .9 * (1 - e);
     }
     for(let i = 0; i < anim.burstFlames.length; i++){
       const a = _bolaFogoHash(anim.seed + i * 59) * Math.PI * 2;
-      const r = .14 + e * (.34 + _bolaFogoHash(anim.seed + i * 67) * .55);
+      const r = .14 + e * (.34 + _bolaFogoHash(anim.seed + i * 67) * .55) * areaScale;
       const flame = anim.burstFlames[i];
       flame.position.set(Math.cos(a) * r, .08 + e * (.10 + (i % 3) * .06), Math.sin(a) * r);
       flame.rotation.z = Math.cos(a) * .65;
@@ -45205,7 +45436,9 @@ function _bolaFogoDraw2D(ctx, state, anim, now){
     }
   }
   if(p.exploding && visible(anim.target)){
-    const e = p.explosion, fade = Math.sin(Math.PI * e), tx = anim.target[0] * CELL + CELL / 2, ty = anim.target[1] * CELL + CELL / 2;
+    const e = p.explosion, fade = Math.sin(Math.PI * e);
+    const areaScale=anim.impactOnly ? (anim.areaRadius*2+1)/3 : 1;
+    const tx = anim.target[0] * CELL + CELL / 2, ty = anim.target[1] * CELL + CELL / 2;
     for(const tile of _bolaFogoAreaTiles(anim)){
       if(!visible(tile)) continue;
       const cx = tile[0] * CELL + CELL / 2, cy = tile[1] * CELL + CELL / 2;
@@ -45218,7 +45451,8 @@ function _bolaFogoDraw2D(ctx, state, anim, now){
     // inclinações diferentes, em vez de um halo circular uniforme.
     for(let i = 0; i < 14; i++){
       const a = _bolaFogoHash(anim.seed + i * 73) * Math.PI * 2;
-      const baseR = CELL * (.32 + e * .48), tipR = baseR + CELL * (.18 + _bolaFogoHash(anim.seed + i * 79) * .48) * (1 - e * .22);
+      const baseR = CELL * (.32 + e * .48) * areaScale;
+      const tipR = baseR + CELL * (.18 + _bolaFogoHash(anim.seed + i * 79) * .48) * (1 - e * .22) * areaScale;
       const bx = tx + Math.cos(a) * baseR, by = ty + Math.sin(a) * baseR;
       const tx2 = tx + Math.cos(a) * tipR, ty2 = ty + Math.sin(a) * tipR - CELL * (.08 + .20 * (1 - e));
       const width = CELL * (.055 + (i % 3) * .018), sway = Math.sin(now / (70 + i * 3) + i) * CELL * .035;
@@ -45234,11 +45468,11 @@ function _bolaFogoDraw2D(ctx, state, anim, now){
     ctx.fillStyle = hot; ctx.beginPath(); ctx.arc(tx, ty, CELL * (.38 + fade * .45), 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = `rgba(255,205,80,${(.92 * fade).toFixed(3)})`; ctx.lineWidth = Math.max(3, CELL * .07);
     ctx.shadowColor = '#ff4b00'; ctx.shadowBlur = CELL * .45;
-    ctx.beginPath(); ctx.arc(tx, ty, CELL * (.25 + e * 1.10), 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(tx, ty, CELL * (.25 + e * 1.10) * areaScale, 0, Math.PI * 2); ctx.stroke();
     ctx.strokeStyle = `rgba(255,80,0,${(.65 * fade).toFixed(3)})`; ctx.lineWidth = Math.max(2, CELL * .045);
-    ctx.beginPath(); ctx.arc(tx, ty, CELL * (.44 + e * 1.45), 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(tx, ty, CELL * (.44 + e * 1.45) * areaScale, 0, Math.PI * 2); ctx.stroke();
     for(let i = 0; i < 18; i++){
-      const a = _bolaFogoHash(anim.seed + i * 19) * Math.PI * 2, r = CELL * (.18 + e * (.45 + _bolaFogoHash(anim.seed + i * 31) * .70));
+      const a = _bolaFogoHash(anim.seed + i * 19) * Math.PI * 2, r = CELL * (.18 + e * (.45 + _bolaFogoHash(anim.seed + i * 31) * .70)) * areaScale;
       const sx = tx + Math.cos(a) * r, sy = ty + Math.sin(a) * r - e * CELL * .24;
       ctx.fillStyle = `rgba(255,${120 + (i % 3) * 35},25,${(.88 * (1-e)).toFixed(3)})`;
       ctx.beginPath(); ctx.arc(sx, sy, Math.max(1.5, CELL * (.025 + (i % 3) * .012)), 0, Math.PI * 2); ctx.fill();
@@ -45290,7 +45524,7 @@ function _tickBolaFogo(now){
       _tocarSomBolaFogoExplosao(anim);
       // A explosão começa no centro do alvo: só agora os dados da magia
       // podem entrar em cena.
-      _liberarDadosMagia();
+      if(!anim.impactOnly) _liberarDadosMagia();
       // Libera a zona persistente exatamente no frame em que a explosão começa
       // também no 3D (no 2D o redraw abaixo já ocorre continuamente).
       if(mode3D && GS.gameState) renderMap3D(GS.gameState);
@@ -45311,6 +45545,17 @@ function _receberAnimacaoBolaFogo(msg){
   if(!msg || msg.spell_id !== 'bola_fogo') return;
   const anim = _bolaFogoAnimFromMessage(msg); _bolaFogoAnims.push(anim);
   _tocarSomBolaFogoDisparo(anim); _garantirLoopBolaFogo();
+}
+
+function _receberExplosaoDeBarrilEmChamas(msg){
+  if(!msg || !Number.isFinite(Number(msg.cx)) || !Number.isFinite(Number(msg.cy))) return;
+  const center=[Number(msg.cx),Number(msg.cy)];
+  const anim=_bolaFogoAnimFromMessage({
+    origin:center,target:center,area_tiles:msg.tiles||[],
+    area_radius:msg.raio||2,travel_ms:1,
+    explosion_ms:msg.duracao_ms||900,impact_only:true,
+  });
+  _bolaFogoAnims.push(anim); _garantirLoopBolaFogo();
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -46778,7 +47023,7 @@ function _requiemFinalSyncFromState(state){
     }
   }
   for(const anim of _requiemFinalAnims){
-    if(!ativos.has(anim.id)&&!anim.endingAt)anim.endingAt=now;
+    if(!ativos.has(anim.id)&&!anim.endingAt&&now >= (anim.pulseUntil || 0))anim.endingAt=now;
   }
   if(created&&!_requiemFinalRaf)_requiemFinalRaf=_scheduleVisualFrame(_tickRequiemFinal);
 }
@@ -46880,6 +47125,7 @@ function _requiemFinalDraw2D(ctx,state,anim,now){
 function _tickRequiemFinal(now){
   let active=false;const state=GS.gameState;
   for(let i=_requiemFinalAnims.length-1;i>=0;i--){const anim=_requiemFinalAnims[i],attackEnd=anim.attackStart?anim.attackStart+anim.attackMs:0;
+    if(anim.pulseUntil && now >= anim.pulseUntil && !anim.endingAt) anim.endingAt=anim.pulseUntil;
     if(anim.endingAt&&now>Math.max(anim.endingAt+REQUIEM_FINAL_END_FADE_MS,attackEnd)){_requiemFinalDispose3D(anim);_requiemFinalAnims.splice(i,1);continue;}
     active=true;if(mode3D&&g3)_requiemFinalUpdate3D(anim,now,state);
   }
@@ -46899,6 +47145,7 @@ function _receberAnimacaoRequiemFinal(msg){
     if(!anim){anim=_requiemFinalMakeAnim(msg);_requiemFinalAnims.push(anim);}
     if(Array.isArray(msg.target_pos))anim.pos=msg.target_pos.map(Number);
     anim.endingAt=0;anim.endedByEvent=false;anim.attackStart=now;anim.attackMs=Math.max(360,Number(msg.attack_ms)||REQUIEM_FINAL_ATTACK_MS);
+    if(msg.pulse_only) anim.pulseUntil=now+anim.attackMs;
   }else if(msg.phase==='end'&&anim){anim.endingAt=now;anim.endedByEvent=true;}
   if((msg.phase==='start'||msg.phase==='attack')&&!_requiemFinalRaf)
     _requiemFinalRaf=_scheduleVisualFrame(_tickRequiemFinal);
@@ -47578,8 +47825,10 @@ function _dominarMenteProgress(anim, now){
 function _dominarMenteTargetState(anim){
   const monsters = GS.gameState && Array.isArray(GS.gameState.monsters) ? GS.gameState.monsters : [];
   const monster = monsters.find(m => m && String(m.id) === String(anim.targetId));
-  if(monster || anim.spellId !== 'dominar_morto_vivo') return monster || null;
   const players = GS.gameState && Array.isArray(GS.gameState.players) ? GS.gameState.players : [];
+  if(monster) return monster;
+  if(anim.spellId === 'comando') return players.find(p => String(p.id) === String(anim.targetId)) || null;
+  if(anim.spellId !== 'dominar_morto_vivo') return null;
   for(const player of players){
     const animado = (player.animados || []).find(a => a && String(a.id) === String(anim.targetId));
     if(animado) return animado;
@@ -47600,6 +47849,7 @@ function _dominarMentePersistente(anim, now){
     const controle = GS.gameState && GS.gameState.command_control;
     ativo = !!(target && target.hp > 0 && (
       String(target.comando_pendente_pid || '') === String(anim.casterId)
+      || String(target.comando_harpia_por || '') === String(anim.casterId)
       || (controle && String(controle.mid) === String(anim.targetId)
           && String(GS.gameState.command_control_pid || '') === String(anim.casterId))
     ));
@@ -53523,6 +53773,14 @@ const SERVER_STEP_DUR_MS = 150;      // duração por casa (≥ STEP_ANIM_DELAY 
 
 function _onEntityStep(msg){
   const id = msg.id, frm = msg.from, to = msg.to;
+  if(msg.kind === 'monster' && Array.isArray(to)){
+    try{ _camSeguirPassoMonstro(msg); }catch(e){ console.warn('câmera do passo:', e); }
+  }
+  if(msg.fire_trail && Array.isArray(frm) && Array.isArray(to)){
+    const proprio = String(id) === String(GS.myPid);
+    if(proprio || _combatFeedbackVisible({pos:to}, GS.gameState))
+      _spawnPositiveBurst({pos:to, from:frm}, 'fire_trail', 0, 'botas_passada_flamejante');
+  }
   // Caminho próprio já animado localmente (3D): não deslizar duas vezes.
   if(msg.kind === 'player' && String(id) === String(GS.myPid) && estadoMovimento.emMovimento) return;
   // Herói no ritmo da animação local; a rajada do move_path encadeia pelo tempo.
@@ -55584,7 +55842,7 @@ function renderMap3D(state){
     state.players.map(p => [p.id, p.pos, p.altura, p.alive, p.color, p.class_id, p.pawn_override, !!p.metamorfose_ativa, p.metamorfose_forma_type, p.bau_engolido, p.fosso_oculto, !!p.invisivel_magico, !!p.petrificado, _estaParalisado(p), _invisibilidadeAnimAtiva(p.id), _queimando(p),
       p.acido_residual > 0, (p.efeitos_veneno||[]).length > 0,
       (p.animados||[]).map(a => [a.id, a.pos, a.vida_atual, a.tipo, a.image, a.porte, a.size, a.oriented, a.facing])]),
-    state.monsters.map(m => [m.type, m.pos, m.hp, m.image, !!m.metamorfose_ativa, m.metamorfose_forma_type, m.vscale, m.size, !!m.oriented, !!m.fill_footprint_3d, m.facing, _queimando(m), _estaParalisado(m),
+    state.monsters.map(m => [m.id, m.type, m.pos, m.hp, m.image, _monstroOcultadoParaJogador(m), !!m.metamorfose_ativa, m.metamorfose_forma_type, m.vscale, m.size, !!m.oriented, !!m.fill_footprint_3d, m.facing, _queimando(m), _estaParalisado(m),
     m.acido_residual > 0, (m.efeitos_veneno||[]).length > 0, !!m.petrificado, m.altura,
     !!(m.provocado && Number(m.provocado_turnos) > 0), !!m.procurando]),
     GS.refensNoMapa(state).map(pr => [pr.id, pr.pos, pr.freed, pr.image, pr.model3d]), _prisSel,
@@ -62935,6 +63193,8 @@ function _intencoesAtualizar3D(){
 const _reacoesAnims = [];
 const _reacoesFuligens = [];
 const _REACAO_FULIGEM_DURACAO_MS = 30000;
+const _REACAO_FULIGEM_ESTRUTURA_DURACAO_MS = 90000;
+const _REACAO_FULIGEM_ESTRUTURA_ALPHA = 0.50;
 function _tocarSomReacao(tipo, pos){
   if(tipo === 'choque') sfx('relampago', { pos });
   else if(tipo === 'incendio') sfx('incendio', { pos });
@@ -62947,11 +63207,16 @@ GS.on('reacaoElemental', msg => {
   const est = ReacoesElementais.estilo(msg && msg.tipo);
   if(!est || !Array.isArray(msg.casas)) return;
   const t0 = performance.now();
-  // `fuligem` é só a marca no chão (o feno queimado): sem efeito próprio, ela começa já.
-  if(msg.tipo !== 'fuligem') _reacoesAnims.push({ tipo: msg.tipo, casas: msg.casas, origem: msg.origem, t0, est, grupo: null });
-  if(msg.tipo === 'explosao_gas' || msg.tipo === 'fuligem'){
+  // `fuligem` e `fuligem_estrutura` são marcas persistentes no chão, sem clarão próprio.
+  if(msg.tipo !== 'fuligem' && msg.tipo !== 'fuligem_estrutura')
+    _reacoesAnims.push({ tipo: msg.tipo, casas: msg.casas, origem: msg.origem, t0, est, grupo: null });
+  if(msg.tipo === 'explosao_gas' || msg.tipo === 'fuligem' || msg.tipo === 'fuligem_estrutura'){
     const inicio = t0 + est.duracaoMs;
-    _reacoesFuligens.push({ casas: msg.casas.map(c => [c[0], c[1]]), inicio, fim: inicio + _REACAO_FULIGEM_DURACAO_MS, grupo: null });
+    const estrutura = msg.tipo === 'fuligem_estrutura';
+    const duracao = estrutura ? _REACAO_FULIGEM_ESTRUTURA_DURACAO_MS : _REACAO_FULIGEM_DURACAO_MS;
+    _reacoesFuligens.push({ casas: msg.casas.map(c => [c[0], c[1]]), inicio,
+      fim: inicio + duracao, alphaMax: estrutura ? _REACAO_FULIGEM_ESTRUTURA_ALPHA : 0.26,
+      grupo: null });
   }
   _tocarSomReacao(msg.tipo, msg.origem);
   if(GS.gameState && !(mode3D && g3)) renderMap(GS.gameState);
@@ -62967,7 +63232,7 @@ function _reacoesFuligemAlpha(r, now){
   if(now < r.inicio || now >= r.fim) return 0;
   const entrada = Math.min(1, (now - r.inicio) / 700);
   const saida = Math.min(1, Math.max(0, (r.fim - now) / 5000));
-  return 0.26 * entrada * saida;
+  return (Number(r.alphaMax) || 0.26) * entrada * saida;
 }
 function _reacoesFuligensDesenhar2D(ctx, state, visionSet){
   if(!_reacoesFuligens.length) return;
@@ -63738,6 +64003,9 @@ GS.on('fala', msg => {
 
 // Deslize fiel passo-a-passo de monstros inimigos e servos auto-comandados.
 GS.on('entityStep', msg => _onEntityStep(msg));
+GS.on('flamingBootsHit', msg => {
+  if(msg && Array.isArray(msg.pos)) _spawnPositiveBurst({pos:msg.pos}, 'fire', 0, 'botas_passada_flamejante');
+});
 GS.on('abilityActivation', msg => {
   _habilidadeFxReceber(msg);
   // A ativação local pode chegar antes do próximo game_state. Redesenhar aqui
@@ -63792,7 +64060,7 @@ GS.on('explosionArea', msg => {
   if(_explosionTimer) clearTimeout(_explosionTimer);
   _explosionTiles = new Set((msg.tiles||[]).map(([x,y])=>`${x},${y}`));
   sfx('explosao', {pos:[msg.cx, msg.cy]});
-  const raio=Math.max(1,...(msg.tiles||[]).map(([x,y])=>Math.max(Math.abs(x-msg.cx),Math.abs(y-msg.cy))));
+  const raio=Number(msg.raio)||Math.max(1,...(msg.tiles||[]).map(([x,y])=>Math.max(Math.abs(x-msg.cx),Math.abs(y-msg.cy))));
   // Reaproveita a animação completa da Mina Terrestre; o áudio permanece no
   // disparo original, para não tocar duas vezes a explosão de morte.
   _receberDisparoMina({tipo_id:'mina_terrestre',pos:[msg.cx,msg.cy],area:raio});
@@ -63803,6 +64071,7 @@ GS.on('explosionArea', msg => {
     if(GS.gameState) renderMap(GS.gameState);
   }, msg.duracao_ms || 2200);
 });
+GS.on('barrelFireExplosion', msg => _receberExplosaoDeBarrilEmChamas(msg));
 
 // Dados de magia são recebidos junto com o resultado autoritativo, mas sua
 // apresentação visual espera o impacto. Isso evita que a rolagem apareça
@@ -65277,6 +65546,7 @@ GS.on('spellPickPrompt', mostrarOverlayEscolhaMagia);
 // dos passos pendentes (ver renderImprovisoQuadro, definida perto de
 // escolherDirecaoInstrumento).
 GS.on('improvisoResultado', renderImprovisoQuadro);
+GS.on('improvisoProximo', msg => aimNextImprovisoAlvo(msg.passo));
 GS.on('improvisoEncoreChoice', renderImprovisoEncoreChoice);
 GS.on('votoGuardiaoPrompt', renderVotoGuardiaoPrompt);
 GS.on('vereditoRadiantePrompt', renderVereditoRadiantePrompt);

@@ -293,6 +293,18 @@ window.LANG_INTERFACE = {
     "en": "Pitch fire",
     "pt": "Chamas de piche"
   },
+  "dado.barril_piche_explosao": {
+    "en": "Pitch barrel explosion",
+    "pt": "Explosão do barril de piche"
+  },
+  "dado.barril_destilado_explosao": {
+    "en": "Liquor barrel explosion",
+    "pt": "Explosão do barril de destilado"
+  },
+  "dado.barril_polvora_explosao": {
+    "en": "Gunpowder barrel explosion",
+    "pt": "Explosão do barril de pólvora"
+  },
   "dado.chamas_vivas_ira_rocha": {
     "en": "🌋 Living Flames — Wrath of the Burning Rock",
     "pt": "🌋 Chamas Vivas — Ira da Rocha Ardente"
@@ -5132,6 +5144,14 @@ window.LANG_INTERFACE = {
     "en": "For 1 round, each successful basic attack by the Bard echoes on the same target for a fraction of its damage.",
     "pt": "Por 1 rodada, cada ataque básico acertado pelo Bardo ecoa no mesmo alvo e causa uma fração do dano."
   },
+  "ui.instrumento.improviso_nome_7": {"en": "Cutting Note", "pt": "Nota Cortante"},
+  "ui.instrumento.improviso_nome_9": {"en": "Requiem", "pt": "Réquiem"},
+  "ui.instrumento.improviso_nome_11": {"en": "General's Call", "pt": "Chamado do General"},
+  "ui.instrumento.improviso_stat_alcance": {"en": "Range {n} squares", "pt": "Alcance de {n} casas"},
+  "ui.instrumento.improviso_stat_raio": {"en": "Radius {n} squares", "pt": "Raio de {n} casas"},
+  "ui.instrumento.improviso_stat_cone": {"en": "Cone {n} squares long", "pt": "Cone de {n} casas de comprimento"},
+  "ui.instrumento.improviso_stat_dano": {"en": "{n} damage", "pt": "{n} de dano"},
+  "ui.instrumento.improviso_stat_fracao": {"en": "Echo deals {n}% of damage", "pt": "Eco causa {n}% do dano"},
   "ui.instrumento.improviso_resultado_7": {
     "en": "Choose an orthogonal direction: a sonic blade hits enemies in that line. A successful Reflex save halves the damage.",
     "pt": "Escolha uma direção ortogonal: uma lâmina sonora atinge inimigos na linha. Sucesso em Reflexos reduz o dano à metade."
@@ -7753,8 +7773,8 @@ window.LANG_INTERFACE = {
     "pt": "<b>Alvo:</b> 1 inimigo em linha de visão (máximo 4 vínculos)<br>\n               <b>Resistência:</b> Vontade nega<br>\n               <b>Efeito:</b> cada vínculo transfere 25% do dano sofrido pelo conjurador ao inimigo ligado; o restante permanece no conjurador<br>\n               <b>Duração:</b> 1d4 + nível de conjurador rodadas<br>\n               <b>Penalidade:</b> o inimigo sofre -1 no próximo ataque, sem acumular<br>\n               <b>Custo:</b> 🍖-1 💧-1 + 1 slot de 2º círculo"
   },
   "ui.magia.visao_escuro.desc": {
-    "en": "<b>Effect:</b> ignores the darkness system entirely<br>\n               <b>Duration:</b> until you leave the dungeon<br>\n               <b>Cost:</b> 🍖-1 💧-1 + 1 slot",
-    "pt": "<b>Efeito:</b> ignora completamente o sistema de escuridão<br>\n               <b>Duração:</b> até sair da masmorra<br>\n               <b>Custo:</b> 🍖-1 💧-1 + 1 slot"
+    "en": "<b>Effect:</b> see in darkness and reveal traps, hidden stashes, and hidden or invisible enemies within your sight. Revealed enemies lose concealment benefits against you. Traps can still trigger.<br>\n               <b>Duration:</b> until the end of the mission<br>\n               <b>Cost:</b> 🍖-1 💧-1 + 1 second-circle slot",
+    "pt": "<b>Efeito:</b> vê no escuro e revela armadilhas, esconderijos e inimigos ocultos ou invisíveis dentro do raio e da linha de visão. Inimigos revelados perdem os benefícios da ocultação contra você. Armadilhas ainda podem disparar.<br>\n               <b>Duração:</b> até o fim da missão<br>\n               <b>Custo:</b> 🍖-1 💧-1 + 1 slot de segundo círculo"
   },
   "ui.magia.voce": {
     "en": "🧙 You",
@@ -10506,6 +10526,14 @@ window.LANG_INTERFACE = {
     "en": "-{n} to all damage · {r} round(s)",
     "pt": "-{n} de todo dano · {r} rodada(s)"
   },
+  "ui.status.maldicao_corpo_pesado": {
+    "en": "Curse of the Heavy Body",
+    "pt": "Maldição do Corpo Pesado"
+  },
+  "ui.status.maldicao_corpo_pesado_ef": {
+    "en": "Hunger and Thirst costs are doubled",
+    "pt": "Custos de Fome e Sede dobrados"
+  },
   "ui.status.base_atual": {
     "en": "base → current",
     "pt": "base → atual"
@@ -10665,6 +10693,22 @@ window.LANG_INTERFACE = {
   "ui.status.exaustao_ef": {
     "en": "-{n} attack · -{n} damage · -{n} saves",
     "pt": "-{n} ataque · -{n} dano · -{n} resistências"
+  },
+  "ui.status.vinculo_maldito_da_dor": {
+    "en": "Cursed Bond of Pain",
+    "pt": "Vínculo Maldito da Dor"
+  },
+  "ui.status.vinculo_maldito_da_dor_ef": {
+    "en": "Transfers 25% of damage taken to the bound enemy; it takes -1 on its next attack when damaged by the bond",
+    "pt": "Transfere 25% do dano recebido ao inimigo ligado; ele sofre -1 no próximo ataque quando recebe dano do vínculo"
+  },
+  "ui.status.desnutricao": {
+    "en": "Malnutrition",
+    "pt": "Desnutrição"
+  },
+  "ui.status.desnutricao_ef": {
+    "en": "-1 Movement",
+    "pt": "-1 Movimento"
   },
   "ui.status.ferida_aberta": {
     "en": "Open Wound",
@@ -10994,9 +11038,9 @@ window.LANG_INTERFACE = {
     "en": "limited vision and ranged attacks impaired",
     "pt": "visão limitada e ataques à distância prejudicados"
   },
-  "ui.status.visao_no_escuro_ativa": {
-    "en": "darkvision active",
-    "pt": "visão no escuro ativa"
+  "ui.status.visao_do_oculto_ativa": {
+    "en": "Sees in darkness and reveals traps, stashes and concealed creatures within sight",
+    "pt": "Vê no escuro e revela armadilhas, esconderijos e criaturas ocultas no campo de visão"
   },
   "ui.status.vontade": {
     "en": "Will",

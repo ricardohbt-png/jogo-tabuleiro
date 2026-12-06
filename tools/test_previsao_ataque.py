@@ -143,7 +143,27 @@ async def main():
     check("Punhal do Assassino Maior soma +2d4 ao furtivo da prévia",
           prev is not None and prev.get("furtivo_d4") == base + 2)
 
-    print("\n[8] Fiação")
+    print("\n[8] Visão do Oculto contra Desaparecer nas Sombras")
+    r, p, m = sala("bugbear_sombras")
+    m["oculto_sombras"] = True
+    sem = await prever(r)
+    p.update(visao_escuro_missao=True, visao_escuro=True)
+    com = await prever(r)
+    check("só a prévia de quem enxerga remove os -4 de ocultação",
+          any(x["id"] == "oculto" and x["valor"] == -4 for x in sem["partes"])
+          and all(x["id"] != "oculto" for x in com["partes"]))
+    p["weapon"] = {**p["weapon"], "range": 6}
+    p.pop("visao_escuro_missao")
+    check("sem Visão do Oculto o disparo fica bloqueado na prévia", await prever(r) is None)
+    await r.handle_attack("h1", "m1")
+    check("sem Visão do Oculto o disparo real é recusado", not p.get("action_done"))
+    p["visao_escuro_missao"] = True
+    check("com Visão do Oculto a prévia do disparo responde", await prever(r) is not None)
+    await r.handle_attack("h1", "m1")
+    check("o disparo real é permitido preservando o estado de ocultação do Bugbear",
+          p.get("action_done") and m.get("oculto_sombras"))
+
+    print("\n[9] Fiação")
     fonte = open(S.__file__, encoding="utf-8").read()
     check("o despacho conhece prever_ataque", 'elif t == "prever_ataque":' in fonte)
     check("handle_attack usa o MESMO helper da prévia",
