@@ -70975,7 +70975,8 @@ _GZIP_TIPOS = (
 )
 _GZIP_MIN = 1024              # abaixo disso o cabecalho nao se paga
 _GZIP_CACHE = {}              # (rel, mtime, size) -> bytes comprimidos
-_GZIP_CACHE_MAX = 96          # ~algumas dezenas de MB; o suficiente p/ uma sessao
+_GZIP_CACHE_BYTES = 0
+_GZIP_CACHE_MAX_BYTES = 32 * 1024 * 1024  # limita RAM retida, nao quantidade de arquivos
 
 
 def _aceita_gzip(request):
@@ -70987,20 +70988,30 @@ def _aceita_gzip(request):
 
 def _talvez_gzip(body, ctype, chave):
     """Devolve (corpo, encoding) -- encoding None quando nao vale comprimir."""
+    global _GZIP_CACHE_BYTES
     if len(body) < _GZIP_MIN or not ctype.startswith(_GZIP_TIPOS):
         return body, None
     memo = _GZIP_CACHE.get(chave)
     if memo is None:
         memo = gzip.compress(body, 6)
-        # Se nao encolheu (arquivo ja comprimido dentro do container), guarda o
-        # proprio original: a decisao fica memorizada e nao se recomprime.
+        # Se nao encolheu (arquivo ja comprimido dentro do container), responde
+        # sem gzip: nao ha ganho de transferencia nem motivo para ocupar o cache.
         if len(memo) >= len(body):
-            memo = body
-        if len(_GZIP_CACHE) >= _GZIP_CACHE_MAX:
-            _GZIP_CACHE.clear()
-        _GZIP_CACHE[chave] = memo
-    if memo is body or len(memo) >= len(body):
-        return body, None
+            return body, None
+        # Arquivos grandes continuam sendo servidos comprimidos, mas nao ficam
+        # retidos na RAM. O cache tem um teto total e descarta os menos recentes.
+        if len(memo) <= _GZIP_CACHE_MAX_BYTES:
+            while _GZIP_CACHE_BYTES + len(memo) > _GZIP_CACHE_MAX_BYTES:
+                mais_antiga = next(iter(_GZIP_CACHE))
+                removida = _GZIP_CACHE.pop(mais_antiga)
+                _GZIP_CACHE_BYTES -= len(removida)
+            _GZIP_CACHE[chave] = memo
+            _GZIP_CACHE_BYTES += len(memo)
+        return memo, "gzip"
+
+    # Dicts preservam ordem de insercao: acessos recentes vao para o fim.
+    _GZIP_CACHE.pop(chave)
+    _GZIP_CACHE[chave] = memo
     return memo, "gzip"
 
 
