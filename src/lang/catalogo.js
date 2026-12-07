@@ -2891,19 +2891,19 @@ window.LANG_CATALOGO = {
     "pt": "Espada Bastarda"
   },
   "cat.item.bastsword__vampiro_anciao_mais_1.desc": {
-    "en": "",
+    "en": "Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 19–20. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.bastsword__vampiro_anciao_mais_1.nome": {
-    "en": "",
+    "en": "Magic Bastard Sword +1",
     "pt": "Espada Bastarda Mágico +1"
   },
   "cat.item.bastsword__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 19–20. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.bastsword__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Bastard Sword +1",
     "pt": "Espada Bastarda Mágico +1"
   },
   "cat.item.bastsword_aco_damasco.desc": {
@@ -2915,19 +2915,19 @@ window.LANG_CATALOGO = {
     "pt": "Espada Bastarda de Aço Damasco"
   },
   "cat.item.bastsword_aco_damasco__vampiro_anciao_mais_1.desc": {
-    "en": "",
+    "en": "Damascus Steel Bastard Sword: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Bastarda de Aço Damasco: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.bastsword_aco_damasco__vampiro_anciao_mais_1.nome": {
-    "en": "",
+    "en": "Magic Damascus Steel Bastard Sword +1",
     "pt": "Espada Bastarda de Aço Damasco Mágico +1"
   },
   "cat.item.bastsword_aco_damasco__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Damascus Steel Bastard Sword: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Bastarda de Aço Damasco: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.bastsword_aco_damasco__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Damascus Steel Bastard Sword +1",
     "pt": "Espada Bastarda de Aço Damasco Mágico +1"
   },
   "cat.item.bastsword_cristal_actus.desc": {
@@ -2939,19 +2939,19 @@ window.LANG_CATALOGO = {
     "pt": "Espada Bastarda de Cristal Actus"
   },
   "cat.item.bastsword_cristal_actus__vampiro_anciao_mais_1.desc": {
-    "en": "",
+    "en": "Actus Crystal Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 18–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.bastsword_cristal_actus__vampiro_anciao_mais_1.nome": {
-    "en": "",
+    "en": "Magic Actus Crystal Bastard Sword +1",
     "pt": "Espada Bastarda de Cristal Actus Mágico +1"
   },
   "cat.item.bastsword_cristal_actus__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Actus Crystal Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 18–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.bastsword_cristal_actus__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Actus Crystal Bastard Sword +1",
     "pt": "Espada Bastarda de Cristal Actus Mágico +1"
   },
   "cat.item.bastsword_liga_titanio.desc": {
@@ -2963,19 +2963,19 @@ window.LANG_CATALOGO = {
     "pt": "Espada Bastarda de Liga de Titânio"
   },
   "cat.item.bastsword_liga_titanio__vampiro_anciao_mais_1.desc": {
-    "en": "",
+    "en": "Titanium Alloy Bastard Sword: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Bastarda de Liga de Titânio: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.bastsword_liga_titanio__vampiro_anciao_mais_1.nome": {
-    "en": "",
+    "en": "Magic Titanium Alloy Bastard Sword +1",
     "pt": "Espada Bastarda de Liga de Titânio Mágico +1"
   },
   "cat.item.bastsword_liga_titanio__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Titanium Alloy Bastard Sword: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Bastarda de Liga de Titânio: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.bastsword_liga_titanio__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Titanium Alloy Bastard Sword +1",
     "pt": "Espada Bastarda de Liga de Titânio Mágico +1"
   },
   "cat.item.bastsword_obsidiana_ferro.desc": {
@@ -2987,19 +2987,19 @@ window.LANG_CATALOGO = {
     "pt": "Espada Bastarda de Obsidiana de Ferro"
   },
   "cat.item.bastsword_obsidiana_ferro__vampiro_anciao_mais_1.desc": {
-    "en": "",
+    "en": "Iron Obsidian Bastard Sword: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Bastarda de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.bastsword_obsidiana_ferro__vampiro_anciao_mais_1.nome": {
-    "en": "",
+    "en": "Magic Iron Obsidian Bastard Sword +1",
     "pt": "Espada Bastarda de Obsidiana de Ferro Mágico +1"
   },
   "cat.item.bastsword_obsidiana_ferro__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Iron Obsidian Bastard Sword: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Bastarda de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.bastsword_obsidiana_ferro__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Iron Obsidian Bastard Sword +1",
     "pt": "Espada Bastarda de Obsidiana de Ferro Mágico +1"
   },
   "cat.item.bastsword_prata.desc": {
@@ -3263,11 +3263,11 @@ window.LANG_CATALOGO = {
     "pt": "Bordão do Horizonte Partido"
   },
   "cat.item.bordao_magica.desc": {
-    "en": "",
+    "en": "Quarterstaff: 1d6 bludgeoning damage, using Strength or Dexterity. On a natural 20, the target makes a Fortitude save or is stunned. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.bordao_magica.nome": {
-    "en": "",
+    "en": "Magic Quarterstaff +1",
     "pt": "Bordão Mágica +1"
   },
   "cat.item.bordao_prata.desc": {
@@ -3279,11 +3279,11 @@ window.LANG_CATALOGO = {
     "pt": "Bordão de Prata"
   },
   "cat.item.bordao_prata_magica.desc": {
-    "en": "",
+    "en": "Silver Quarterstaff: 1d6 bludgeoning damage, using Strength or Dexterity. On a natural 20, the target makes a Fortitude save or is stunned. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Bordão de Prata: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.bordao_prata_magica.nome": {
-    "en": "",
+    "en": "Magic Silver Quarterstaff +1",
     "pt": "Bordão de Prata Mágica +1"
   },
   "cat.item.bordao_punho_ferro.desc": {
@@ -3587,19 +3587,19 @@ window.LANG_CATALOGO = {
     "pt": "Chicote"
   },
   "cat.item.chicote__vampiro_anciao_mais_1.desc": {
-    "en": "",
+    "en": "Whip: 1d4 slashing damage, using Dexterity. Range: 2 squares in a straight line. Can be used in the off hand for an extra attack, replacing the shield. Magic enchantment: +1 to attack and damage.",
     "pt": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.chicote__vampiro_anciao_mais_1.nome": {
-    "en": "",
+    "en": "Magic Whip +1",
     "pt": "Chicote Mágico +1"
   },
   "cat.item.chicote__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Whip: 1d4 slashing damage, using Dexterity. Range: 2 squares in a straight line. Can be used in the off hand for an extra attack, replacing the shield. Magic enchantment: +1 to attack and damage.",
     "pt": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.chicote__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Whip +1",
     "pt": "Chicote Mágico +1"
   },
   "cat.item.chicote_cristal_actus.desc": {
@@ -3611,19 +3611,19 @@ window.LANG_CATALOGO = {
     "pt": "Chicote de Cristal Actus"
   },
   "cat.item.chicote_cristal_actus__vampiro_anciao_mais_1.desc": {
-    "en": "",
+    "en": "Actus Crystal Whip: 1d4 slashing damage, using Dexterity. Range: 2 squares in a straight line. Can be used in the off hand for an extra attack, replacing the shield. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1. Magic enchantment: +1 to attack and damage.",
     "pt": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.chicote_cristal_actus__vampiro_anciao_mais_1.nome": {
-    "en": "",
+    "en": "Magic Actus Crystal Whip +1",
     "pt": "Chicote de Cristal Actus Mágico +1"
   },
   "cat.item.chicote_cristal_actus__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Actus Crystal Whip: 1d4 slashing damage, using Dexterity. Range: 2 squares in a straight line. Can be used in the off hand for an extra attack, replacing the shield. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1. Magic enchantment: +1 to attack and damage.",
     "pt": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.chicote_cristal_actus__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Actus Crystal Whip +1",
     "pt": "Chicote de Cristal Actus Mágico +1"
   },
   "cat.item.chicote_cristal_actus_magica.desc": {
@@ -3651,11 +3651,11 @@ window.LANG_CATALOGO = {
     "pt": "Chicote de Fogo"
   },
   "cat.item.chicote_magica.desc": {
-    "en": "",
+    "en": "Whip: 1d4 slashing damage, using Dexterity. Range: 2 squares in a straight line. Can be used in the off hand for an extra attack, replacing the shield. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.chicote_magica.nome": {
-    "en": "",
+    "en": "Magic Whip +1",
     "pt": "Chicote Mágica +1"
   },
   "cat.item.chicote_prata.desc": {
@@ -3667,11 +3667,11 @@ window.LANG_CATALOGO = {
     "pt": "Chicote de Prata"
   },
   "cat.item.chicote_prata_magica.desc": {
-    "en": "",
+    "en": "Silver Whip: 1d4 slashing damage, using Dexterity. Range: 2 squares in a straight line. Can be used in the off hand for an extra attack, replacing the shield. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Chicote de Prata: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.chicote_prata_magica.nome": {
-    "en": "",
+    "en": "Magic Silver Whip +1",
     "pt": "Chicote de Prata Mágica +1"
   },
   "cat.item.choque_do_trovao.desc": {
@@ -3723,11 +3723,11 @@ window.LANG_CATALOGO = {
     "pt": "Cinzas Ardentes"
   },
   "cat.item.cinzas_ardentes_mais_2.desc": {
-    "en": "",
+    "en": "Rarity: Very rare. Magic longsword, +1 to hit and damage; each hit deals +1d4 fire and sets the target ablaze for 1d4 rounds, taking 1 fire damage per round. The duration does not stack: new hits keep the highest value. On a critical hit, deals an extra 1d6 fire. Keeps a natural 19–20 critical range. Usable by Bard, Rogue, Paladin and Warrior. +2 enchantment: +2 to attack and damage.",
     "pt": "Raridade: Muito rara. Espada longa mágica +1 no acerto e no dano; cada acerto causa +1d4 de fogo e deixa o alvo queimando por 1d4 rodadas, sofrendo 1 de fogo por rodada. A duração não se soma: novos acertos mantêm o maior valor. Em crítico, causa mais 1d6 de fogo. Mantém crítico natural com 19–20. Uso de Bardo, Ladino, Paladino e Guerreiro. Encantamento +2: +2 no acerto e no dano."
   },
   "cat.item.cinzas_ardentes_mais_2.nome": {
-    "en": "",
+    "en": "Burning Ashes +2",
     "pt": "Cinzas Ardentes +2"
   },
   "cat.item.cinzas_ardentes_mais_3.desc": {
@@ -3835,11 +3835,11 @@ window.LANG_CATALOGO = {
     "pt": "Adaga de Aço Damasco"
   },
   "cat.item.dagger_aco_damasco_magica.desc": {
-    "en": "",
+    "en": "Damascus Steel Dagger: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Adaga de Aço Damasco: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.dagger_aco_damasco_magica.nome": {
-    "en": "",
+    "en": "Magic Damascus Steel Dagger +1",
     "pt": "Adaga de Aço Damasco Mágica +1"
   },
   "cat.item.dagger_cristal_actus.desc": {
@@ -3867,19 +3867,19 @@ window.LANG_CATALOGO = {
     "pt": "Adaga de Liga de Titânio"
   },
   "cat.item.dagger_liga_titanio_magica.desc": {
-    "en": "",
+    "en": "Titanium Alloy Dagger: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Adaga de Liga de Titânio: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.dagger_liga_titanio_magica.nome": {
-    "en": "",
+    "en": "Magic Titanium Alloy Dagger +1",
     "pt": "Adaga de Liga de Titânio Mágica +1"
   },
   "cat.item.dagger_magica.desc": {
-    "en": "",
+    "en": "Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.dagger_magica.nome": {
-    "en": "",
+    "en": "Magic Dagger +1",
     "pt": "Adaga Mágica +1"
   },
   "cat.item.dagger_obsidiana_ferro.desc": {
@@ -3891,11 +3891,11 @@ window.LANG_CATALOGO = {
     "pt": "Adaga de Obsidiana de Ferro"
   },
   "cat.item.dagger_obsidiana_ferro_magica.desc": {
-    "en": "",
+    "en": "Iron Obsidian Dagger: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Adaga de Obsidiana de Ferro: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.dagger_obsidiana_ferro_magica.nome": {
-    "en": "",
+    "en": "Magic Iron Obsidian Dagger +1",
     "pt": "Adaga de Obsidiana de Ferro Mágica +1"
   },
   "cat.item.dagger_prata.desc": {
@@ -3907,11 +3907,11 @@ window.LANG_CATALOGO = {
     "pt": "Adaga de Prata"
   },
   "cat.item.dagger_prata_magica.desc": {
-    "en": "",
+    "en": "Silver Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Adaga de Prata: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.dagger_prata_magica.nome": {
-    "en": "",
+    "en": "Magic Silver Dagger +1",
     "pt": "Adaga de Prata Mágica +1"
   },
   "cat.item.dente_da_fera.desc": {
@@ -5315,11 +5315,11 @@ window.LANG_CATALOGO = {
     "pt": "Espada Longa"
   },
   "cat.item.longsword__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Long Sword: 1d8 slashing damage, using Strength. Natural critical on 19–20. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.longsword__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Long Sword +1",
     "pt": "Espada Longa Mágico +1"
   },
   "cat.item.longsword_aco_damasco.desc": {
@@ -5331,11 +5331,11 @@ window.LANG_CATALOGO = {
     "pt": "Espada Longa de Aço Damasco"
   },
   "cat.item.longsword_aco_damasco__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Damascus Steel Longsword: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Longa de Aço Damasco: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.longsword_aco_damasco__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Damascus Steel Longsword +1",
     "pt": "Espada Longa de Aço Damasco Mágico +1"
   },
   "cat.item.longsword_aco_damasco_magica.desc": {
@@ -5355,11 +5355,11 @@ window.LANG_CATALOGO = {
     "pt": "Espada Longa de Cristal Actus"
   },
   "cat.item.longsword_cristal_actus__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Actus Crystal Long Sword: 1d8 slashing damage, using Strength. Natural critical on 18–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.longsword_cristal_actus__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Actus Crystal Long Sword +1",
     "pt": "Espada Longa de Cristal Actus Mágico +1"
   },
   "cat.item.longsword_cristal_actus_magica.desc": {
@@ -5379,11 +5379,11 @@ window.LANG_CATALOGO = {
     "pt": "Espada Longa de Liga de Titânio"
   },
   "cat.item.longsword_liga_titanio__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Titanium Alloy Longsword: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Longa de Liga de Titânio: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.longsword_liga_titanio__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Titanium Alloy Longsword +1",
     "pt": "Espada Longa de Liga de Titânio Mágico +1"
   },
   "cat.item.longsword_liga_titanio_magica.desc": {
@@ -5411,11 +5411,11 @@ window.LANG_CATALOGO = {
     "pt": "Espada Longa de Obsidiana de Ferro"
   },
   "cat.item.longsword_obsidiana_ferro__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Iron Obsidian Longsword: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Longa de Obsidiana de Ferro: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.longsword_obsidiana_ferro__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Iron Obsidian Longsword +1",
     "pt": "Espada Longa de Obsidiana de Ferro Mágico +1"
   },
   "cat.item.longsword_obsidiana_ferro_magica.desc": {
@@ -5435,11 +5435,11 @@ window.LANG_CATALOGO = {
     "pt": "Espada Longa de Prata"
   },
   "cat.item.longsword_prata_magica.desc": {
-    "en": "",
+    "en": "Silver Long Sword: 1d8 slashing damage, using Strength. Natural critical on 19–20. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Espada Longa de Prata: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.longsword_prata_magica.nome": {
-    "en": "",
+    "en": "Magic Silver Long Sword +1",
     "pt": "Espada Longa de Prata Mágica +1"
   },
   "cat.item.maca.desc": {
@@ -5459,11 +5459,11 @@ window.LANG_CATALOGO = {
     "pt": "Maça de Aço Damasco"
   },
   "cat.item.maca_aco_damasco_magica.desc": {
-    "en": "",
+    "en": "Damascus Steel Mace: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Maça de Aço Damasco: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.maca_aco_damasco_magica.nome": {
-    "en": "",
+    "en": "Magic Damascus Steel Mace +1",
     "pt": "Maça de Aço Damasco Mágica +1"
   },
   "cat.item.maca_basalto_oxis.desc": {
@@ -5491,19 +5491,19 @@ window.LANG_CATALOGO = {
     "pt": "Maça de Liga de Titânio"
   },
   "cat.item.maca_liga_titanio_magica.desc": {
-    "en": "",
+    "en": "Titanium Alloy Mace: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Maça de Liga de Titânio: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.maca_liga_titanio_magica.nome": {
-    "en": "",
+    "en": "Magic Titanium Alloy Mace +1",
     "pt": "Maça de Liga de Titânio Mágica +1"
   },
   "cat.item.maca_magica.desc": {
-    "en": "",
+    "en": "Mace: 1d6 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Maça: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.maca_magica.nome": {
-    "en": "",
+    "en": "Magic Mace +1",
     "pt": "Maça Mágica +1"
   },
   "cat.item.maca_obsidiana_ferro.desc": {
@@ -5515,11 +5515,11 @@ window.LANG_CATALOGO = {
     "pt": "Maça de Obsidiana de Ferro"
   },
   "cat.item.maca_obsidiana_ferro_magica.desc": {
-    "en": "",
+    "en": "Iron Obsidian Mace: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Maça de Obsidiana de Ferro: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.maca_obsidiana_ferro_magica.nome": {
-    "en": "",
+    "en": "Magic Iron Obsidian Mace +1",
     "pt": "Maça de Obsidiana de Ferro Mágica +1"
   },
   "cat.item.maca_prata.desc": {
@@ -5531,11 +5531,11 @@ window.LANG_CATALOGO = {
     "pt": "Maça de Prata"
   },
   "cat.item.maca_prata_magica.desc": {
-    "en": "",
+    "en": "Silver Mace: 1d6 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Maça de Prata: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.maca_prata_magica.nome": {
-    "en": "",
+    "en": "Magic Silver Mace +1",
     "pt": "Maça de Prata Mágica +1"
   },
   "cat.item.maca_voto_guardiao.desc": {
@@ -5643,27 +5643,27 @@ window.LANG_CATALOGO = {
     "pt": "Machadinha Rúnica Vai-e-Volta"
   },
   "cat.item.machadinha_runica_vai_e_volta__material_machado_basico_aco_damasco.desc": {
-    "en": "",
+    "en": "Rarity: Rare. Magic hatchet dealing 1d6 slashing + Strength, +1 to attack and damage. Keeps the extra off-hand attack using Strength. Brute Throw uses Strength for attack and damage when thrown up to 5 squares; it automatically returns to the thrower's hand, even on a miss. Warrior only. Special material: Damascus Steel. Damascus Steel Axe: 1d6 slashing damage, using Strength. Can also be thrown up to 2 squares. Brute Throw quality: when attacking at range by throwing this weapon, it uses Strength for attack and damage. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Raridade: Rara. Machadinha mágica de 1d6 cortante + Força, +1 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Arremesso Bruto usa Força no acerto e no dano ao arremessar até 5 casas; retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro. Material especial: Aço Damasco. Machado de Aço Damasco: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.machadinha_runica_vai_e_volta__material_machado_basico_aco_damasco.nome": {
-    "en": "",
+    "en": "Damascus Steel Runic Boomerang Hatchet",
     "pt": "Machadinha Rúnica Vai-e-Volta de Aço Damasco"
   },
   "cat.item.machadinha_runica_vai_e_volta__material_machado_basico_liga_titanio.desc": {
-    "en": "",
+    "en": "Rarity: Rare. Magic hatchet dealing 1d6 slashing + Strength, +1 to attack and damage. Keeps the extra off-hand attack using Strength. Brute Throw uses Strength for attack and damage when thrown up to 5 squares; it automatically returns to the thrower's hand, even on a miss. Warrior only. Special material: Titanium Alloy. Titanium Alloy Axe: 1d6 slashing damage, using Strength. Can also be thrown up to 2 squares. Brute Throw quality: when attacking at range by throwing this weapon, it uses Strength for attack and damage. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Raridade: Rara. Machadinha mágica de 1d6 cortante + Força, +1 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Arremesso Bruto usa Força no acerto e no dano ao arremessar até 5 casas; retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro. Material especial: Liga de Titânio. Machado de Liga de Titânio: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.machadinha_runica_vai_e_volta__material_machado_basico_liga_titanio.nome": {
-    "en": "",
+    "en": "Titanium Alloy Runic Boomerang Hatchet",
     "pt": "Machadinha Rúnica Vai-e-Volta de Liga de Titânio"
   },
   "cat.item.machadinha_runica_vai_e_volta__material_machado_basico_obsidiana_ferro.desc": {
-    "en": "",
+    "en": "Rarity: Rare. Magic hatchet dealing 1d6 slashing + Strength, +1 to attack and damage. Keeps the extra off-hand attack using Strength. Brute Throw uses Strength for attack and damage when thrown up to 5 squares; it automatically returns to the thrower's hand, even on a miss. Warrior only. Special material: Iron Obsidian. Iron Obsidian Axe: 1d6 slashing damage, using Strength. Can also be thrown up to 2 squares. Brute Throw quality: when attacking at range by throwing this weapon, it uses Strength for attack and damage. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Raridade: Rara. Machadinha mágica de 1d6 cortante + Força, +1 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Arremesso Bruto usa Força no acerto e no dano ao arremessar até 5 casas; retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro. Material especial: Obsidiana de Ferro. Machado de Obsidiana de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.machadinha_runica_vai_e_volta__material_machado_basico_obsidiana_ferro.nome": {
-    "en": "",
+    "en": "Iron Obsidian Runic Boomerang Hatchet",
     "pt": "Machadinha Rúnica Vai-e-Volta de Obsidiana de Ferro"
   },
   "cat.item.machadinha_runica_vai_e_volta_maior.desc": {
@@ -5731,19 +5731,19 @@ window.LANG_CATALOGO = {
     "pt": "Machado Duplo"
   },
   "cat.item.machado_duplo__vampiro_anciao_mais_1.desc": {
-    "en": "",
+    "en": "Double Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Magic enchantment: +1 to attack and damage.",
     "pt": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.machado_duplo__vampiro_anciao_mais_1.nome": {
-    "en": "",
+    "en": "Magic Double Axe +1",
     "pt": "Machado Duplo Mágico +1"
   },
   "cat.item.machado_duplo__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Double Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Magic enchantment: +1 to attack and damage.",
     "pt": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.machado_duplo__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Double Axe +1",
     "pt": "Machado Duplo Mágico +1"
   },
   "cat.item.machado_duplo_aco_damasco.desc": {
@@ -5755,19 +5755,19 @@ window.LANG_CATALOGO = {
     "pt": "Machado Duplo de Aço Damasco"
   },
   "cat.item.machado_duplo_aco_damasco__vampiro_anciao_mais_1.desc": {
-    "en": "",
+    "en": "Damascus Steel Double-Headed Axe: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Machado Duplo de Aço Damasco: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.machado_duplo_aco_damasco__vampiro_anciao_mais_1.nome": {
-    "en": "",
+    "en": "Magic Damascus Steel Double-Headed Axe +1",
     "pt": "Machado Duplo de Aço Damasco Mágico +1"
   },
   "cat.item.machado_duplo_aco_damasco__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Damascus Steel Double-Headed Axe: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Machado Duplo de Aço Damasco: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.machado_duplo_aco_damasco__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Damascus Steel Double-Headed Axe +1",
     "pt": "Machado Duplo de Aço Damasco Mágico +1"
   },
   "cat.item.machado_duplo_aco_damasco_magica.desc": {
@@ -5787,19 +5787,19 @@ window.LANG_CATALOGO = {
     "pt": "Machado Duplo de Cristal Actus"
   },
   "cat.item.machado_duplo_cristal_actus__vampiro_anciao_mais_1.desc": {
-    "en": "",
+    "en": "Actus Crystal Double Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1. Magic enchantment: +1 to attack and damage.",
     "pt": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.machado_duplo_cristal_actus__vampiro_anciao_mais_1.nome": {
-    "en": "",
+    "en": "Magic Actus Crystal Double Axe +1",
     "pt": "Machado Duplo de Cristal Actus Mágico +1"
   },
   "cat.item.machado_duplo_cristal_actus__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Actus Crystal Double Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1. Magic enchantment: +1 to attack and damage.",
     "pt": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.machado_duplo_cristal_actus__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Actus Crystal Double Axe +1",
     "pt": "Machado Duplo de Cristal Actus Mágico +1"
   },
   "cat.item.machado_duplo_liga_titanio.desc": {
@@ -5811,19 +5811,19 @@ window.LANG_CATALOGO = {
     "pt": "Machado Duplo de Liga de Titânio"
   },
   "cat.item.machado_duplo_liga_titanio__vampiro_anciao_mais_1.desc": {
-    "en": "",
+    "en": "Titanium Alloy Double-Headed Axe: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Machado Duplo de Liga de Titânio: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.machado_duplo_liga_titanio__vampiro_anciao_mais_1.nome": {
-    "en": "",
+    "en": "Magic Titanium Alloy Double-Headed Axe +1",
     "pt": "Machado Duplo de Liga de Titânio Mágico +1"
   },
   "cat.item.machado_duplo_liga_titanio__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Titanium Alloy Double-Headed Axe: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Machado Duplo de Liga de Titânio: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.machado_duplo_liga_titanio__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Titanium Alloy Double-Headed Axe +1",
     "pt": "Machado Duplo de Liga de Titânio Mágico +1"
   },
   "cat.item.machado_duplo_liga_titanio_magica.desc": {
@@ -5851,19 +5851,19 @@ window.LANG_CATALOGO = {
     "pt": "Machado Duplo de Obsidiana de Ferro"
   },
   "cat.item.machado_duplo_obsidiana_ferro__vampiro_anciao_mais_1.desc": {
-    "en": "",
+    "en": "Iron Obsidian Double-Headed Axe: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Machado Duplo de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.machado_duplo_obsidiana_ferro__vampiro_anciao_mais_1.nome": {
-    "en": "",
+    "en": "Magic Iron Obsidian Double-Headed Axe +1",
     "pt": "Machado Duplo de Obsidiana de Ferro Mágico +1"
   },
   "cat.item.machado_duplo_obsidiana_ferro__vampiro_jovem_mais_1.desc": {
-    "en": "",
+    "en": "Iron Obsidian Double-Headed Axe: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Machado Duplo de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.machado_duplo_obsidiana_ferro__vampiro_jovem_mais_1.nome": {
-    "en": "",
+    "en": "Magic Iron Obsidian Double-Headed Axe +1",
     "pt": "Machado Duplo de Obsidiana de Ferro Mágico +1"
   },
   "cat.item.machado_duplo_obsidiana_ferro_magica.desc": {
@@ -6627,11 +6627,11 @@ window.LANG_CATALOGO = {
     "pt": "Espada Curta de Prata"
   },
   "cat.item.shortsword_prata_magica.desc": {
-    "en": "",
+    "en": "Silver Short Sword: 1d6 slashing damage, using Strength. Natural critical on 19–20. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Espada Curta de Prata: 1d6 de dano cortante, usando Força. Crítico natural com 19–20. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.shortsword_prata_magica.nome": {
-    "en": "",
+    "en": "Magic Silver Short Sword +1",
     "pt": "Espada Curta de Prata Mágica +1"
   },
   "cat.item.solucao_mecanismo.desc": {
@@ -6679,11 +6679,11 @@ window.LANG_CATALOGO = {
     "pt": "Espada Curta Serrilhada de Aço Damasco"
   },
   "cat.item.sword_aco_damasco_magica.desc": {
-    "en": "",
+    "en": "Damascus Steel Serrated Shortsword: 1d6 slashing using Strength, +2 damage. +1 to attack. Critical only on a natural 20. Tolerates 1 corrosion level without penalty; at level 2 it suffers -2 to attack and damage; at level 3 it is destroyed.",
     "pt": "Espada Curta Serrilhada de Aço Damasco: 1d6 cortante usando Força, +2 de dano. +1 no acerto. Crítico apenas no 20 natural. Tolera 1 níveis de corrosão sem penalidade; no nível 2 sofre -2 no acerto e no dano; no nível 3 é destruída."
   },
   "cat.item.sword_aco_damasco_magica.nome": {
-    "en": "",
+    "en": "Magic Damascus Serrated Shortsword +1",
     "pt": "Espada Curta Serrilhada de Aço Damasco Mágica +1"
   },
   "cat.item.sword_cristal_actus.desc": {
@@ -6711,19 +6711,19 @@ window.LANG_CATALOGO = {
     "pt": "Espada Curta Serrilhada de Liga de Titânio"
   },
   "cat.item.sword_liga_titanio_magica.desc": {
-    "en": "",
+    "en": "Titanium Alloy Serrated Shortsword: 1d6 slashing using Strength, +2 damage. Critical only on a natural 20. Tolerates 2 corrosion levels without penalty; at level 3 it suffers -2 to attack and damage; at level 4 it is destroyed.",
     "pt": "Espada Curta Serrilhada de Liga de Titânio: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 2 níveis de corrosão sem penalidade; no nível 3 sofre -2 no acerto e no dano; no nível 4 é destruída."
   },
   "cat.item.sword_liga_titanio_magica.nome": {
-    "en": "",
+    "en": "Magic Titanium Alloy Serrated Shortsword +1",
     "pt": "Espada Curta Serrilhada de Liga de Titânio Mágica +1"
   },
   "cat.item.sword_magica.desc": {
-    "en": "",
+    "en": "Serrated Iron Shortsword: 1d6 slashing using Strength, +2 damage. Critical only on a natural 20. Tolerates 0 corrosion levels without penalty; at level 1 it suffers -2 to attack and damage; at level 2 it is destroyed.",
     "pt": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída."
   },
   "cat.item.sword_magica.nome": {
-    "en": "",
+    "en": "Magic Serrated Iron Shortsword +1",
     "pt": "Espada Curta de Ferro Serrilhado Mágica +1"
   },
   "cat.item.sword_obsidiana_ferro.desc": {
@@ -6735,11 +6735,11 @@ window.LANG_CATALOGO = {
     "pt": "Espada Curta Serrilhada de Obsidiana de Ferro"
   },
   "cat.item.sword_obsidiana_ferro_magica.desc": {
-    "en": "",
+    "en": "Iron Obsidian Serrated Shortsword: 1d6 slashing using Strength, +3 damage. Critical only on a natural 20. Destroyed by the first corrosion.",
     "pt": "Espada Curta Serrilhada de Obsidiana de Ferro: 1d6 cortante usando Força, +3 de dano. Crítico apenas no 20 natural. Destruída na primeira corrosão."
   },
   "cat.item.sword_obsidiana_ferro_magica.nome": {
-    "en": "",
+    "en": "Magic Iron Obsidian Serrated Shortsword +1",
     "pt": "Espada Curta Serrilhada de Obsidiana de Ferro Mágica +1"
   },
   "cat.item.sword_prata.desc": {
@@ -6751,11 +6751,11 @@ window.LANG_CATALOGO = {
     "pt": "Espada Curta Serrilhada de Prata"
   },
   "cat.item.sword_prata_magica.desc": {
-    "en": "",
+    "en": "Silver Serrated Shortsword: 1d6 slashing using Strength, +2 damage. Critical only on a natural 20. The first corrosion causes no penalty; the second destroys the weapon. Silver: harms creatures resistant to common weapons.",
     "pt": "Espada Curta Serrilhada de Prata: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Primeira corrosão sem penalidade; a segunda destrói a arma. Prata: fere criaturas resistentes a armas comuns."
   },
   "cat.item.sword_prata_magica.nome": {
-    "en": "",
+    "en": "Magic Silver Serrated Shortsword +1",
     "pt": "Espada Curta Serrilhada de Prata Mágica +1"
   },
   "cat.item.talisma_ascensao_constituicao.desc": {
@@ -7015,11 +7015,11 @@ window.LANG_CATALOGO = {
     "pt": "Martelo de Guerra de Aço Damasco"
   },
   "cat.item.warhammer_aco_damasco_magica.desc": {
-    "en": "",
+    "en": "Damascus Steel Warhammer: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Martelo de Guerra de Aço Damasco: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.warhammer_aco_damasco_magica.nome": {
-    "en": "",
+    "en": "Magic Damascus Steel Warhammer +1",
     "pt": "Martelo de Guerra de Aço Damasco Mágica +1"
   },
   "cat.item.warhammer_basalto_oxis.desc": {
@@ -7047,19 +7047,19 @@ window.LANG_CATALOGO = {
     "pt": "Martelo de Guerra de Liga de Titânio"
   },
   "cat.item.warhammer_liga_titanio_magica.desc": {
-    "en": "",
+    "en": "Titanium Alloy Warhammer: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Martelo de Guerra de Liga de Titânio: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.warhammer_liga_titanio_magica.nome": {
-    "en": "",
+    "en": "Magic Titanium Alloy Warhammer +1",
     "pt": "Martelo de Guerra de Liga de Titânio Mágica +1"
   },
   "cat.item.warhammer_magica.desc": {
-    "en": "",
+    "en": "Warhammer: 1d8 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Martelo de Guerra: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.warhammer_magica.nome": {
-    "en": "",
+    "en": "Magic Warhammer +1",
     "pt": "Martelo de Guerra Mágica +1"
   },
   "cat.item.warhammer_obsidiana_ferro.desc": {
@@ -7071,11 +7071,11 @@ window.LANG_CATALOGO = {
     "pt": "Martelo de Guerra de Obsidiana de Ferro"
   },
   "cat.item.warhammer_obsidiana_ferro_magica.desc": {
-    "en": "",
+    "en": "Iron Obsidian Warhammer: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Martelo de Guerra de Obsidiana de Ferro: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.warhammer_obsidiana_ferro_magica.nome": {
-    "en": "",
+    "en": "Magic Iron Obsidian Warhammer +1",
     "pt": "Martelo de Guerra de Obsidiana de Ferro Mágica +1"
   },
   "cat.item.warhammer_prata.desc": {
@@ -7087,11 +7087,11 @@ window.LANG_CATALOGO = {
     "pt": "Martelo de Guerra de Prata"
   },
   "cat.item.warhammer_prata_magica.desc": {
-    "en": "",
+    "en": "Silver Warhammer: 1d8 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Martelo de Guerra de Prata: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.warhammer_prata_magica.nome": {
-    "en": "",
+    "en": "Magic Silver Warhammer +1",
     "pt": "Martelo de Guerra de Prata Mágica +1"
   },
   "cat.local.alva_e_luz.nome": {
