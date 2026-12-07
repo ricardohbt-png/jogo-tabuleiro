@@ -5557,10 +5557,17 @@ a peça no seletor de decorações.
 > → ~18 KB por push (≈3,6 KB por jogador) com ~7 ms de CPU. **Para o cliente ler campo novo** não há nada a fazer: o
 > `gameState` já chega reconstruído. **Cuidado:** código novo que *mute* uma entrada de `monsters`/`players` no lugar
 > não vê a mutação no próximo estado (as entradas iguais são recopiadas do anterior, como antes eram objetos novos).
-> **Próximo passo (não feito):** `gm_log`, `chests` em treinamento e reduzir o custo de CPU (hash por entrada
-> a cada push). Testes: `tools/test_broadcast_otimizado.py`, `tools/test_estado_diferido.py`,
+> **Continuidade pendente:** `gm_log` e `chests` em treinamento. Testes: `tools/test_broadcast_otimizado.py`,
+> `tools/test_estado_diferido.py`,
 > `tools/test_estado_diferido_cliente.js`, `tools/test_estado_delta.py` (usa o `gameState.js` real via node) e
 > `tools/test_estado_delta_cliente.js`.
+
+> **Otimização Render (2026-12-06):** `push_state` calcula hashes das listas de delta num único percurso,
+> evitando listas temporárias de JSON e varreduras separadas para ids, duplicatas e tamanho. A assinatura do
+> `guild_catalog` é calculada uma vez por processo, pois o catálogo é estático durante a partida. Com
+> `LFH_ASSET_BASE_URL`, a inicialização não percorre nem pré-aquece miniaturas locais: imagens de assets vêm do CDN e
+> mídias de história continuam sendo reduzidas sob demanda pelo HTTP. Nesse modo, o cache de gzip tem teto de
+> 8 MiB (32 MiB no modo local), preservando margem de memória sem alterar o protocolo WebSocket.
 
 > **Intenção dos monstros (2026-10-12):** na vez do herói, setas que mostram qual alvo cada
 > monstro visível atacaria **no próximo turno dele**. Cliente pede `prever_intencoes` (sem

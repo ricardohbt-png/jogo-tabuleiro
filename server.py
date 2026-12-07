@@ -12092,6 +12092,19 @@ def _gerar_catalogo_lendas():
 
 GUILD_CATALOG.update(_gerar_catalogo_lendas())
 
+# O catálogo da Guilda é montado uma vez na inicialização e não muda durante
+# uma partida. Guarde sua assinatura, usada por push_state, uma vez por processo.
+_GUILD_CATALOG_SIGNATURE = None
+
+
+def _guild_catalog_signature():
+    global _GUILD_CATALOG_SIGNATURE
+    if _GUILD_CATALOG_SIGNATURE is None:
+        texto = json.dumps(list(GUILD_CATALOG.values()),
+                           default=lambda o: _t_render(o, "pt"))
+        _GUILD_CATALOG_SIGNATURE = hash(texto)
+    return _GUILD_CATALOG_SIGNATURE
+
 # â”€â”€â”€ DECORAÃ‡Ã•ES DE MASMORRA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 # Objetos colocÃ¡veis no editor. size=[w,h] no facing canÃ´nico (vertical).
 # gira: rotaÃ§Ã£o 90Â°. alto: oclui a revelaÃ§Ã£o de nÃ©voa (raycast). pisavel: nÃ£o
@@ -66691,10 +66704,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         # Campos grandes que quase nunca mudam (mapa, materiais, decorações...) só
         # viajam a quem ainda não os recebeu na versão atual; o cliente reaproveita
         # o que já tem. A assinatura é do conteúdo, então qualquer mudança reenvia.
-        assinaturas = {
-            k: hash(json.dumps(msg_state[k], default=lambda o: _t_render(o, "pt")))
-            for k in ESTADO_DIFERIVEL if k in msg_state
-        }
+        assinaturas = {}
+        for k in ESTADO_DIFERIVEL:
+            if k not in msg_state:
+                continue
+            if k == "guild_catalog":
+                assinaturas[k] = _guild_catalog_signature()
+            else:
+                assinaturas[k] = hash(json.dumps(
+                    msg_state[k], default=lambda o: _t_render(o, "pt")))
         fora = self._conexoes_fora()
         destinatarios = {ws for pid_, ws in self.connections.items() if pid_ not in fora}
         for ws_antigo in [w for w in self._diferidos_enviados if w not in destinatarios]:
@@ -66710,13 +66728,27 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             L = msg_state.get(k)
             if not isinstance(L, list) or len(L) < 2 or (k == "chests" and self.training_mode):
                 continue
-            ids = [e.get("id") if isinstance(e, dict) else None for e in L]
-            if None in ids or len(set(ids)) != len(ids):
+            ids = []
+            hashes = []
+            vistos = set()
+            tamanho_serializado = 0
+            valido = True
+            for e in L:
+                if not isinstance(e, dict):
+                    valido = False
+                    break
+                eid = e.get("id")
+                if eid is None or eid in vistos:
+                    valido = False
+                    break
+                vistos.add(eid)
+                texto = json.dumps(e, default=lambda o: _t_render(o, "pt"))
+                tamanho_serializado += len(texto)
+                hashes.append(hash(texto))
+                ids.append(eid)
+            if not valido or tamanho_serializado < 1500:
                 continue
-            textos = [json.dumps(e, default=lambda o: _t_render(o, "pt")) for e in L]
-            if sum(map(len, textos)) < 1500:
-                continue   # lista pequena: o delta não compensa a complexidade
-            listas[k] = (ids, [hash(x) for x in textos])
+            listas[k] = (ids, hashes)
         explorado = frozenset(self.explored)
 
         def sem_repetidos(pid, state):
@@ -70976,7 +71008,10 @@ _GZIP_TIPOS = (
 _GZIP_MIN = 1024              # abaixo disso o cabecalho nao se paga
 _GZIP_CACHE = {}              # (rel, mtime, size) -> bytes comprimidos
 _GZIP_CACHE_BYTES = 0
-_GZIP_CACHE_MAX_BYTES = 32 * 1024 * 1024  # limita RAM retida, nao quantidade de arquivos
+# No Render com CDN, imagens e modelos grandes não passam por este servidor;
+# 8 MiB bastam para manter em cache os estáticos textuais mais usados e limitam
+# a memória que a compressão HTTP pode reter. O modo local conserva o teto maior.
+_GZIP_CACHE_MAX_BYTES = (8 if os.environ.get("LFH_ASSET_BASE_URL", "").strip() else 32) * 1024 * 1024
 
 
 def _aceita_gzip(request):
@@ -72153,9 +72188,16 @@ async def main():
     # Deliberado: no spike SP0 o log da plataforma foi a UNICA janela para
     # diagnosticar o bind, e nao havia nada impresso.
     print(f"  escutando em: {', '.join(subiu)}")
-    # Miniaturas das imagens (?w=): prontas antes do primeiro jogador chegar.
-    import threading
-    threading.Thread(target=_preaquecer_miniaturas, name="miniaturas", daemon=True).start()
+    # Com o CDN configurado, os assets de jogo já chegam prontos (incluindo
+    # miniaturas WebP). Não percorra e recodifique todo o diretório de assets
+    # durante a inicialização do serviço. Mídias de história, que ficam fora do
+    # CDN, continuam sendo reduzidas sob demanda pelo caminho HTTP normal.
+    if os.environ.get("LFH_ASSET_BASE_URL", "").strip():
+        print("  pre-aquecimento de miniaturas ignorado: assets servidos pelo CDN")
+    else:
+        # Execução local: deixar as miniaturas (?w=) prontas antes do primeiro jogador.
+        import threading
+        threading.Thread(target=_preaquecer_miniaturas, name="miniaturas", daemon=True).start()
     # SIGTERM e como a plataforma (e o pkill) param o servico. SEM isto o
     # finally abaixo nunca roda, e a "saida limpa" nao existe -- medido: a conta
     # criada ficava so na memoria e sumia no encerramento.
