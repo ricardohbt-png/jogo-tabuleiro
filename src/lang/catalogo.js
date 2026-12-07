@@ -2407,7 +2407,7 @@ window.LANG_CATALOGO = {
     "pt": "Alabarda"
   },
   "cat.item.alabarda_aco_damasco.desc": {
-    "en": "Damascus Steel Halberd: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Damascus Steel Halberd: 1d10 piercing damage, using Strength. Range: 2 squares in a straight line. Requires both hands. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Alabarda de Aço Damasco: 1d10 de dano perfurante, usando Força. Alcance: 2 casas em linha reta. Requer as duas mãos. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.alabarda_aco_damasco.nome": {
@@ -2439,7 +2439,7 @@ window.LANG_CATALOGO = {
     "pt": "Alabarda do Eclipse"
   },
   "cat.item.alabarda_liga_titanio.desc": {
-    "en": "Titanium Alloy Halberd: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titanium Alloy Halberd: 1d10 piercing damage, using Strength. Range: 2 squares in a straight line. Requires both hands. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Alabarda de Liga de Titânio: 1d10 de dano perfurante, usando Força. Alcance: 2 casas em linha reta. Requer as duas mãos. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.alabarda_liga_titanio.nome": {
@@ -2447,7 +2447,7 @@ window.LANG_CATALOGO = {
     "pt": "Alabarda de Liga de Titânio"
   },
   "cat.item.alabarda_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Halberd: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Iron Obsidian Halberd: 1d10 piercing damage, using Strength. Range: 2 squares in a straight line. Requires both hands. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Alabarda de Obsidiana de Ferro: 1d10 de dano perfurante, usando Força. Alcance: 2 casas em linha reta. Requer as duas mãos. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.alabarda_obsidiana_ferro.nome": {
@@ -2455,7 +2455,7 @@ window.LANG_CATALOGO = {
     "pt": "Alabarda de Obsidiana de Ferro"
   },
   "cat.item.alabarda_prata.desc": {
-    "en": "Silver Halberd: 1d10 piercing damage, using Strength. Range: 2 squares in a straight line. Requires both hands. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
+    "en": "Silver Halberd: 1d10 piercing damage, using Strength. Range: 2 squares in a straight line. Requires both hands. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Alabarda de Prata: 1d10 de dano perfurante, usando Força. Alcance: 2 casas em linha reta. Requer as duas mãos. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.alabarda_prata.nome": {
@@ -2687,7 +2687,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Bruto do Combatente"
   },
   "cat.item.arco_bruto_combatente_cedro_rubro.desc": {
-    "en": "Red Cedar Combatant Bow: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Red Cedar Combatant Bow: a sturdy, nonmagical long composite bow with thick black wood and war carvings. Deals 1d10 piercing damage; uses Dexterity for attack rolls and adds both Dexterity and Strength modifiers to damage. Range: 10 squares in any direction, including diagonals. uses only the main hand (the arrows are equipped in the shield hand, so no shield), accepts all arrow types, and is exclusive to Paladins and Warriors. Nonmagical Red Cedar variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Arco Bruto do Combatente de Cedro Rubro: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.arco_bruto_combatente_cedro_rubro.nome": {
@@ -2695,7 +2695,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Bruto do Combatente de Cedro Rubro"
   },
   "cat.item.arco_bruto_combatente_cerne_tita.desc": {
-    "en": "Titan Heartwood Combatant Bow: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titan Heartwood Combatant Bow: a sturdy, nonmagical long composite bow with thick black wood and war carvings. Deals 1d10 piercing damage; uses Dexterity for attack rolls and adds both Dexterity and Strength modifiers to damage. Range: 10 squares in any direction, including diagonals. uses only the main hand (the arrows are equipped in the shield hand, so no shield), accepts all arrow types, and is exclusive to Paladins and Warriors. Mundane Titan Heartwood variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Arco Bruto do Combatente de Cerne de Titã: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.arco_bruto_combatente_cerne_tita.nome": {
@@ -2703,7 +2703,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Bruto do Combatente de Cerne de Titã"
   },
   "cat.item.arco_bruto_combatente_freixo_negro.desc": {
-    "en": "Black Ash Combatant Bow: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Black Ash Combatant Bow: a sturdy, nonmagical long composite bow with thick black wood and war carvings. Deals 1d10 piercing damage; uses Dexterity for attack rolls and adds both Dexterity and Strength modifiers to damage. Range: 10 squares in any direction, including diagonals. uses only the main hand (the arrows are equipped in the shield hand, so no shield), accepts all arrow types, and is exclusive to Paladins and Warriors. Nonmagical Black Ash variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Arco Bruto do Combatente de Freixo Negro: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.arco_bruto_combatente_freixo_negro.nome": {
@@ -2711,7 +2711,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Bruto do Combatente de Freixo Negro"
   },
   "cat.item.arco_composto_curto.desc": {
-    "en": "Nonmagical short composite bow: 1d8 piercing damage, using Dexterity. Range: 6 squares in any direction, including diagonals. uses only the main hand (the arrows are equipped in the shield hand, so no shield) and accepts all arrow types.",
+    "en": "Nonmagical short composite bow, made from reinforced layers of wood, horn and sinew. Deals 1d8 piercing damage using Dexterity, reaches up to 6 squares in any direction, including diagonals, uses only the main hand (the arrows are equipped in the shield hand, so no shield is used) and accepts all arrow types. Usable by Bard, Rogue, Paladin and Warrior.",
     "pt": "Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro."
   },
   "cat.item.arco_composto_curto.nome": {
@@ -2719,7 +2719,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Composto Curto"
   },
   "cat.item.arco_composto_curto_cedro_rubro.desc": {
-    "en": "Red Cedar Composite Shortbow: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Red Cedar Composite Shortbow: Nonmagical short composite bow, made from reinforced layers of wood, horn and sinew. Deals 1d8 piercing damage using Dexterity, reaches up to 6 squares in any direction, including diagonals, uses only the main hand (the arrows are equipped in the shield hand, so no shield is used) and accepts all arrow types. Usable by Bard, Rogue, Paladin and Warrior. Nonmagical Red Cedar variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Arco Composto Curto de Cedro Rubro: Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.arco_composto_curto_cedro_rubro.nome": {
@@ -2727,7 +2727,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Composto Curto de Cedro Rubro"
   },
   "cat.item.arco_composto_curto_cerne_tita.desc": {
-    "en": "Titan Heartwood Composite Shortbow: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titan Heartwood Composite Shortbow: Nonmagical short composite bow, made from reinforced layers of wood, horn and sinew. Deals 1d8 piercing damage using Dexterity, reaches up to 6 squares in any direction, including diagonals, uses only the main hand (the arrows are equipped in the shield hand, so no shield is used) and accepts all arrow types. Usable by Bard, Rogue, Paladin and Warrior. Mundane Titan Heartwood variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Arco Composto Curto de Cerne de Titã: Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.arco_composto_curto_cerne_tita.nome": {
@@ -2735,7 +2735,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Composto Curto de Cerne de Titã"
   },
   "cat.item.arco_composto_curto_freixo_negro.desc": {
-    "en": "Black Ash Composite Shortbow: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Black Ash Composite Shortbow: Nonmagical short composite bow, made from reinforced layers of wood, horn and sinew. Deals 1d8 piercing damage using Dexterity, reaches up to 6 squares in any direction, including diagonals, uses only the main hand (the arrows are equipped in the shield hand, so no shield is used) and accepts all arrow types. Usable by Bard, Rogue, Paladin and Warrior. Nonmagical Black Ash variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Arco Composto Curto de Freixo Negro: Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.arco_composto_curto_freixo_negro.nome": {
@@ -2743,7 +2743,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Composto Curto de Freixo Negro"
   },
   "cat.item.arco_composto_longo.desc": {
-    "en": "Nonmagical long composite bow: 1d10 piercing damage, using Dexterity. Range: 10 squares in any direction, including diagonals. uses only the main hand (the arrows are equipped in the shield hand, so no shield) and accepts all arrow types.",
+    "en": "Large nonmagical long composite bow, made from reinforced layers of wood, horn and sinew. Deals 1d10 piercing damage using Dexterity, reaches up to 10 squares in any direction, including diagonals, uses only the main hand (the arrows are equipped in the shield hand, so no shield is used) and accepts all arrow types. Usable by Paladin and Warrior.",
     "pt": "Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro."
   },
   "cat.item.arco_composto_longo.nome": {
@@ -2751,7 +2751,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Composto Longo"
   },
   "cat.item.arco_composto_longo_cedro_rubro.desc": {
-    "en": "Red Cedar Composite Longbow: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Red Cedar Composite Longbow: Large nonmagical long composite bow, made from reinforced layers of wood, horn and sinew. Deals 1d10 piercing damage using Dexterity, reaches up to 10 squares in any direction, including diagonals, uses only the main hand (the arrows are equipped in the shield hand, so no shield is used) and accepts all arrow types. Usable by Paladin and Warrior. Nonmagical Red Cedar variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Arco Composto Longo de Cedro Rubro: Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.arco_composto_longo_cedro_rubro.nome": {
@@ -2759,7 +2759,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Composto Longo de Cedro Rubro"
   },
   "cat.item.arco_composto_longo_cerne_tita.desc": {
-    "en": "Titan Heartwood Composite Longbow: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titan Heartwood Composite Longbow: Large nonmagical long composite bow, made from reinforced layers of wood, horn and sinew. Deals 1d10 piercing damage using Dexterity, reaches up to 10 squares in any direction, including diagonals, uses only the main hand (the arrows are equipped in the shield hand, so no shield is used) and accepts all arrow types. Usable by Paladin and Warrior. Mundane Titan Heartwood variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Arco Composto Longo de Cerne de Titã: Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.arco_composto_longo_cerne_tita.nome": {
@@ -2767,7 +2767,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Composto Longo de Cerne de Titã"
   },
   "cat.item.arco_composto_longo_freixo_negro.desc": {
-    "en": "Black Ash Composite Longbow: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Black Ash Composite Longbow: Large nonmagical long composite bow, made from reinforced layers of wood, horn and sinew. Deals 1d10 piercing damage using Dexterity, reaches up to 10 squares in any direction, including diagonals, uses only the main hand (the arrows are equipped in the shield hand, so no shield is used) and accepts all arrow types. Usable by Paladin and Warrior. Nonmagical Black Ash variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Arco Composto Longo de Freixo Negro: Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.arco_composto_longo_freixo_negro.nome": {
@@ -2783,7 +2783,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Curto"
   },
   "cat.item.arco_curto_cedro_rubro.desc": {
-    "en": "Red Cedar Shortbow: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Red Cedar Shortbow: 1d6 piercing damage, using Dexterity. Range: 6 squares in a straight line or 3 diagonally. Nonmagical Red Cedar variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Arco Curto de Cedro Rubro: 1d6 de dano perfurante, usando Destreza. Alcance: 6 casas em linha reta ou 3 na diagonal. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.arco_curto_cedro_rubro.nome": {
@@ -2791,7 +2791,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Curto de Cedro Rubro"
   },
   "cat.item.arco_curto_cerne_tita.desc": {
-    "en": "Titan Heartwood Shortbow: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titan Heartwood Shortbow: 1d6 piercing damage, using Dexterity. Range: 6 squares in a straight line or 3 diagonally. Mundane Titan Heartwood variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Arco Curto de Cerne de Titã: 1d6 de dano perfurante, usando Destreza. Alcance: 6 casas em linha reta ou 3 na diagonal. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.arco_curto_cerne_tita.nome": {
@@ -2799,7 +2799,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Curto de Cerne de Titã"
   },
   "cat.item.arco_curto_freixo_negro.desc": {
-    "en": "Black Ash Shortbow: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Black Ash Shortbow: 1d6 piercing damage, using Dexterity. Range: 6 squares in a straight line or 3 diagonally. Nonmagical Black Ash variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Arco Curto de Freixo Negro: 1d6 de dano perfurante, usando Destreza. Alcance: 6 casas em linha reta ou 3 na diagonal. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.arco_curto_freixo_negro.nome": {
@@ -2907,7 +2907,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Bastarda Mágico +1"
   },
   "cat.item.bastsword_aco_damasco.desc": {
-    "en": "Damascus Steel Bastard Sword: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Damascus Steel Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 19–20. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Espada Bastarda de Aço Damasco: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.bastsword_aco_damasco.nome": {
@@ -2915,7 +2915,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Bastarda de Aço Damasco"
   },
   "cat.item.bastsword_aco_damasco__vampiro_anciao_mais_1.desc": {
-    "en": "Damascus Steel Bastard Sword: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
+    "en": "Damascus Steel Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 19–20. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Bastarda de Aço Damasco: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.bastsword_aco_damasco__vampiro_anciao_mais_1.nome": {
@@ -2923,7 +2923,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Bastarda de Aço Damasco Mágico +1"
   },
   "cat.item.bastsword_aco_damasco__vampiro_jovem_mais_1.desc": {
-    "en": "Damascus Steel Bastard Sword: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
+    "en": "Damascus Steel Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 19–20. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Bastarda de Aço Damasco: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.bastsword_aco_damasco__vampiro_jovem_mais_1.nome": {
@@ -2955,7 +2955,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Bastarda de Cristal Actus Mágico +1"
   },
   "cat.item.bastsword_liga_titanio.desc": {
-    "en": "Titanium Alloy Bastard Sword: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titanium Alloy Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 19–20. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Espada Bastarda de Liga de Titânio: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.bastsword_liga_titanio.nome": {
@@ -2963,7 +2963,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Bastarda de Liga de Titânio"
   },
   "cat.item.bastsword_liga_titanio__vampiro_anciao_mais_1.desc": {
-    "en": "Titanium Alloy Bastard Sword: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon. Magic enchantment: +1 to attack and damage.",
+    "en": "Titanium Alloy Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 19–20. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Bastarda de Liga de Titânio: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.bastsword_liga_titanio__vampiro_anciao_mais_1.nome": {
@@ -2971,7 +2971,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Bastarda de Liga de Titânio Mágico +1"
   },
   "cat.item.bastsword_liga_titanio__vampiro_jovem_mais_1.desc": {
-    "en": "Titanium Alloy Bastard Sword: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon. Magic enchantment: +1 to attack and damage.",
+    "en": "Titanium Alloy Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 19–20. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Bastarda de Liga de Titânio: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.bastsword_liga_titanio__vampiro_jovem_mais_1.nome": {
@@ -2979,7 +2979,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Bastarda de Liga de Titânio Mágico +1"
   },
   "cat.item.bastsword_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Bastard Sword: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Iron Obsidian Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 19–20. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Espada Bastarda de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.bastsword_obsidiana_ferro.nome": {
@@ -2987,7 +2987,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Bastarda de Obsidiana de Ferro"
   },
   "cat.item.bastsword_obsidiana_ferro__vampiro_anciao_mais_1.desc": {
-    "en": "Iron Obsidian Bastard Sword: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
+    "en": "Iron Obsidian Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 19–20. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Bastarda de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.bastsword_obsidiana_ferro__vampiro_anciao_mais_1.nome": {
@@ -2995,7 +2995,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Bastarda de Obsidiana de Ferro Mágico +1"
   },
   "cat.item.bastsword_obsidiana_ferro__vampiro_jovem_mais_1.desc": {
-    "en": "Iron Obsidian Bastard Sword: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
+    "en": "Iron Obsidian Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 19–20. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Bastarda de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.bastsword_obsidiana_ferro__vampiro_jovem_mais_1.nome": {
@@ -3003,7 +3003,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Bastarda de Obsidiana de Ferro Mágico +1"
   },
   "cat.item.bastsword_prata.desc": {
-    "en": "Silver Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 19–20. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
+    "en": "Silver Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 19–20. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Espada Bastarda de Prata: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.bastsword_prata.nome": {
@@ -3019,7 +3019,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta"
   },
   "cat.item.besta_cedro_rubro.desc": {
-    "en": "Red Cedar Crossbow: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Red Cedar Crossbow: 1d8 piercing damage, using Dexterity. Range: 8 squares in a straight line. Nonmagical Red Cedar variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Besta de Cedro Rubro: 1d8 de dano perfurante, usando Destreza. Alcance: 8 casas em linha reta. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.besta_cedro_rubro.nome": {
@@ -3027,7 +3027,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta de Cedro Rubro"
   },
   "cat.item.besta_cerne_tita.desc": {
-    "en": "Titan Heartwood Crossbow: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titan Heartwood Crossbow: 1d8 piercing damage, using Dexterity. Range: 8 squares in a straight line. Mundane Titan Heartwood variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Besta de Cerne de Titã: 1d8 de dano perfurante, usando Destreza. Alcance: 8 casas em linha reta. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.besta_cerne_tita.nome": {
@@ -3043,7 +3043,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta do Duelista"
   },
   "cat.item.besta_duelista_cedro_rubro.desc": {
-    "en": "Red Cedar Duelist Crossbow: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Red Cedar Duelist Crossbow: a one-handed weapon dealing 1d6 piercing damage using Dexterity, with a range of 4 squares in a straight orthogonal line. Accepts all bolt types and can be used by characters of any class. It works with the existing Double Shot specialization when paired with another Hand Crossbow or Duelist's Crossbow. Nonmagical Red Cedar variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Besta do Duelista de Cedro Rubro: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Disparo Duplo quando pareada com outra Besta de Mão ou Besta do Duelista. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.besta_duelista_cedro_rubro.nome": {
@@ -3051,7 +3051,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta do Duelista de Cedro Rubro"
   },
   "cat.item.besta_duelista_cerne_tita.desc": {
-    "en": "Titan Heartwood Duelist Crossbow: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titan Heartwood Duelist Crossbow: a one-handed weapon dealing 1d6 piercing damage using Dexterity, with a range of 4 squares in a straight orthogonal line. Accepts all bolt types and can be used by characters of any class. It works with the existing Double Shot specialization when paired with another Hand Crossbow or Duelist's Crossbow. Mundane Titan Heartwood variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Besta do Duelista de Cerne de Titã: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Disparo Duplo quando pareada com outra Besta de Mão ou Besta do Duelista. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.besta_duelista_cerne_tita.nome": {
@@ -3059,7 +3059,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta do Duelista de Cerne de Titã"
   },
   "cat.item.besta_duelista_freixo_negro.desc": {
-    "en": "Black Ash Duelist Crossbow: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Black Ash Duelist Crossbow: a one-handed weapon dealing 1d6 piercing damage using Dexterity, with a range of 4 squares in a straight orthogonal line. Accepts all bolt types and can be used by characters of any class. It works with the existing Double Shot specialization when paired with another Hand Crossbow or Duelist's Crossbow. Nonmagical Black Ash variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Besta do Duelista de Freixo Negro: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Disparo Duplo quando pareada com outra Besta de Mão ou Besta do Duelista. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.besta_duelista_freixo_negro.nome": {
@@ -3067,7 +3067,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta do Duelista de Freixo Negro"
   },
   "cat.item.besta_freixo_negro.desc": {
-    "en": "Black Ash Crossbow: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Black Ash Crossbow: 1d8 piercing damage, using Dexterity. Range: 8 squares in a straight line. Nonmagical Black Ash variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Besta de Freixo Negro: 1d8 de dano perfurante, usando Destreza. Alcance: 8 casas em linha reta. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.besta_freixo_negro.nome": {
@@ -3083,7 +3083,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta Pesada"
   },
   "cat.item.besta_pesada_cedro_rubro.desc": {
-    "en": "Red Cedar Heavy Crossbow: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Red Cedar Heavy Crossbow: a nonmagical weapon dealing 1d10 piercing damage using Dexterity, with a range of 12 squares in a straight orthogonal line. Requires two hands, accepts all bolt types, and is exclusive to Warriors, Paladins, Clerics, and Rogues. Nonmagical Red Cedar variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Besta Pesada de Cedro Rubro: causa 1d10 perfurante usando Destreza, tem alcance de 12 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uso exclusivo de Guerreiro, Paladino, Clérigo e Ladino. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.besta_pesada_cedro_rubro.nome": {
@@ -3091,7 +3091,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta Pesada de Cedro Rubro"
   },
   "cat.item.besta_pesada_cerne_tita.desc": {
-    "en": "Titan Heartwood Heavy Crossbow: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titan Heartwood Heavy Crossbow: a nonmagical weapon dealing 1d10 piercing damage using Dexterity, with a range of 12 squares in a straight orthogonal line. Requires two hands, accepts all bolt types, and is exclusive to Warriors, Paladins, Clerics, and Rogues. Mundane Titan Heartwood variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Besta Pesada de Cerne de Titã: causa 1d10 perfurante usando Destreza, tem alcance de 12 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uso exclusivo de Guerreiro, Paladino, Clérigo e Ladino. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.besta_pesada_cerne_tita.nome": {
@@ -3099,7 +3099,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta Pesada de Cerne de Titã"
   },
   "cat.item.besta_pesada_freixo_negro.desc": {
-    "en": "Black Ash Heavy Crossbow: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Black Ash Heavy Crossbow: a nonmagical weapon dealing 1d10 piercing damage using Dexterity, with a range of 12 squares in a straight orthogonal line. Requires two hands, accepts all bolt types, and is exclusive to Warriors, Paladins, Clerics, and Rogues. Nonmagical Black Ash variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Besta Pesada de Freixo Negro: causa 1d10 perfurante usando Destreza, tem alcance de 12 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uso exclusivo de Guerreiro, Paladino, Clérigo e Ladino. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.besta_pesada_freixo_negro.nome": {
@@ -3115,7 +3115,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta Repetidora de Guerra"
   },
   "cat.item.besta_repetidora_guerra_cedro_rubro.desc": {
-    "en": "Red Cedar War Repeating Crossbow: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Red Cedar War Repeating Crossbow: deals 1d8 piercing damage using Dexterity, has a 8-square orthogonal straight-line range, requires two hands, and accepts all bolt types. Once every 10 rounds, as a main action, it can fire two separate attacks at the same target; requires two bolts available. Usable by Warrior, Paladin, Bard, and Rogue. Nonmagical Red Cedar variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Besta Repetidora de Guerra de Cedro Rubro: causa 1d8 perfurante usando Destreza, tem alcance de 8 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo e Ladino. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.besta_repetidora_guerra_cedro_rubro.nome": {
@@ -3123,7 +3123,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta Repetidora de Guerra de Cedro Rubro"
   },
   "cat.item.besta_repetidora_guerra_cerne_tita.desc": {
-    "en": "Titan Heartwood War Repeating Crossbow: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titan Heartwood War Repeating Crossbow: deals 1d8 piercing damage using Dexterity, has a 8-square orthogonal straight-line range, requires two hands, and accepts all bolt types. Once every 10 rounds, as a main action, it can fire two separate attacks at the same target; requires two bolts available. Usable by Warrior, Paladin, Bard, and Rogue. Mundane Titan Heartwood variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Besta Repetidora de Guerra de Cerne de Titã: causa 1d8 perfurante usando Destreza, tem alcance de 8 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo e Ladino. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.besta_repetidora_guerra_cerne_tita.nome": {
@@ -3131,7 +3131,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta Repetidora de Guerra de Cerne de Titã"
   },
   "cat.item.besta_repetidora_guerra_freixo_negro.desc": {
-    "en": "Black Ash War Repeating Crossbow: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Black Ash War Repeating Crossbow: deals 1d8 piercing damage using Dexterity, has a 8-square orthogonal straight-line range, requires two hands, and accepts all bolt types. Once every 10 rounds, as a main action, it can fire two separate attacks at the same target; requires two bolts available. Usable by Warrior, Paladin, Bard, and Rogue. Nonmagical Black Ash variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Besta Repetidora de Guerra de Freixo Negro: causa 1d8 perfurante usando Destreza, tem alcance de 8 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo e Ladino. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.besta_repetidora_guerra_freixo_negro.nome": {
@@ -3147,7 +3147,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta Repetidora de Patrulha"
   },
   "cat.item.besta_repetidora_patrulha_cedro_rubro.desc": {
-    "en": "Red Cedar Patrol Repeating Crossbow: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Red Cedar Patrol Repeating Crossbow: deals 1d6 piercing damage using Dexterity, has a 6-square orthogonal straight-line range, requires two hands, and accepts all bolt types. Once every 10 rounds, as a main action, it can fire two separate attacks at the same target; requires two bolts available. Usable by Warrior, Paladin, Bard, and Rogue. Nonmagical Red Cedar variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Besta Repetidora de Patrulha de Cedro Rubro: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo e Ladino. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.besta_repetidora_patrulha_cedro_rubro.nome": {
@@ -3155,7 +3155,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta Repetidora de Patrulha de Cedro Rubro"
   },
   "cat.item.besta_repetidora_patrulha_cerne_tita.desc": {
-    "en": "Titan Heartwood Patrol Repeating Crossbow: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titan Heartwood Patrol Repeating Crossbow: deals 1d6 piercing damage using Dexterity, has a 6-square orthogonal straight-line range, requires two hands, and accepts all bolt types. Once every 10 rounds, as a main action, it can fire two separate attacks at the same target; requires two bolts available. Usable by Warrior, Paladin, Bard, and Rogue. Mundane Titan Heartwood variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Besta Repetidora de Patrulha de Cerne de Titã: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo e Ladino. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.besta_repetidora_patrulha_cerne_tita.nome": {
@@ -3163,7 +3163,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta Repetidora de Patrulha de Cerne de Titã"
   },
   "cat.item.besta_repetidora_patrulha_freixo_negro.desc": {
-    "en": "Black Ash Patrol Repeating Crossbow: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Black Ash Patrol Repeating Crossbow: deals 1d6 piercing damage using Dexterity, has a 6-square orthogonal straight-line range, requires two hands, and accepts all bolt types. Once every 10 rounds, as a main action, it can fire two separate attacks at the same target; requires two bolts available. Usable by Warrior, Paladin, Bard, and Rogue. Nonmagical Black Ash variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Besta Repetidora de Patrulha de Freixo Negro: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo e Ladino. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.besta_repetidora_patrulha_freixo_negro.nome": {
@@ -3271,7 +3271,7 @@ window.LANG_CATALOGO = {
     "pt": "Bordão Mágica +1"
   },
   "cat.item.bordao_prata.desc": {
-    "en": "Silver Quarterstaff: 1d6 bludgeoning damage, using Strength or Dexterity. On a natural 20, the target makes a Fortitude save or is stunned. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
+    "en": "Silver Quarterstaff: 1d6 bludgeoning damage, using Strength or Dexterity. On a natural 20, the target makes a Fortitude save or is stunned. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Bordão de Prata: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.bordao_prata.nome": {
@@ -3279,7 +3279,7 @@ window.LANG_CATALOGO = {
     "pt": "Bordão de Prata"
   },
   "cat.item.bordao_prata_magica.desc": {
-    "en": "Silver Quarterstaff: 1d6 bludgeoning damage, using Strength or Dexterity. On a natural 20, the target makes a Fortitude save or is stunned. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
+    "en": "Silver Quarterstaff: 1d6 bludgeoning damage, using Strength or Dexterity. On a natural 20, the target makes a Fortitude save or is stunned. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Bordão de Prata: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.bordao_prata_magica.nome": {
@@ -3659,7 +3659,7 @@ window.LANG_CATALOGO = {
     "pt": "Chicote Mágica +1"
   },
   "cat.item.chicote_prata.desc": {
-    "en": "Silver Whip: 1d4 slashing damage, using Dexterity. Range: 2 squares in a straight line. Can be used in the off hand for an extra attack, replacing the shield. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
+    "en": "Silver Whip: 1d4 slashing damage, using Dexterity. Range: 2 squares in a straight line. Can be used in the off hand for an extra attack, replacing the shield. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Chicote de Prata: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.chicote_prata.nome": {
@@ -3667,7 +3667,7 @@ window.LANG_CATALOGO = {
     "pt": "Chicote de Prata"
   },
   "cat.item.chicote_prata_magica.desc": {
-    "en": "Silver Whip: 1d4 slashing damage, using Dexterity. Range: 2 squares in a straight line. Can be used in the off hand for an extra attack, replacing the shield. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
+    "en": "Silver Whip: 1d4 slashing damage, using Dexterity. Range: 2 squares in a straight line. Can be used in the off hand for an extra attack, replacing the shield. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Chicote de Prata: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.chicote_prata_magica.nome": {
@@ -3827,7 +3827,7 @@ window.LANG_CATALOGO = {
     "pt": "Adaga"
   },
   "cat.item.dagger_aco_damasco.desc": {
-    "en": "Damascus Steel Dagger: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Damascus Steel Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Adaga de Aço Damasco: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.dagger_aco_damasco.nome": {
@@ -3835,7 +3835,7 @@ window.LANG_CATALOGO = {
     "pt": "Adaga de Aço Damasco"
   },
   "cat.item.dagger_aco_damasco_magica.desc": {
-    "en": "Damascus Steel Dagger: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
+    "en": "Damascus Steel Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Adaga de Aço Damasco: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.dagger_aco_damasco_magica.nome": {
@@ -3859,7 +3859,7 @@ window.LANG_CATALOGO = {
     "pt": "Adaga de Cristal Actus Mágica +1"
   },
   "cat.item.dagger_liga_titanio.desc": {
-    "en": "Titanium Alloy Dagger: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titanium Alloy Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Adaga de Liga de Titânio: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.dagger_liga_titanio.nome": {
@@ -3867,7 +3867,7 @@ window.LANG_CATALOGO = {
     "pt": "Adaga de Liga de Titânio"
   },
   "cat.item.dagger_liga_titanio_magica.desc": {
-    "en": "Titanium Alloy Dagger: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
+    "en": "Titanium Alloy Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Adaga de Liga de Titânio: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.dagger_liga_titanio_magica.nome": {
@@ -3883,7 +3883,7 @@ window.LANG_CATALOGO = {
     "pt": "Adaga Mágica +1"
   },
   "cat.item.dagger_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Dagger: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Iron Obsidian Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Adaga de Obsidiana de Ferro: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.dagger_obsidiana_ferro.nome": {
@@ -3891,7 +3891,7 @@ window.LANG_CATALOGO = {
     "pt": "Adaga de Obsidiana de Ferro"
   },
   "cat.item.dagger_obsidiana_ferro_magica.desc": {
-    "en": "Iron Obsidian Dagger: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
+    "en": "Iron Obsidian Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Adaga de Obsidiana de Ferro: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.dagger_obsidiana_ferro_magica.nome": {
@@ -3899,7 +3899,7 @@ window.LANG_CATALOGO = {
     "pt": "Adaga de Obsidiana de Ferro Mágica +1"
   },
   "cat.item.dagger_prata.desc": {
-    "en": "Silver Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
+    "en": "Silver Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Adaga de Prata: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.dagger_prata.nome": {
@@ -3907,7 +3907,7 @@ window.LANG_CATALOGO = {
     "pt": "Adaga de Prata"
   },
   "cat.item.dagger_prata_magica.desc": {
-    "en": "Silver Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
+    "en": "Silver Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Adaga de Prata: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.dagger_prata_magica.nome": {
@@ -3959,7 +3959,7 @@ window.LANG_CATALOGO = {
     "pt": "Elmo da Vontade de Ferro"
   },
   "cat.item.ensaio_sobre_a_cegueira.desc": {
-    "en": "Potent poison made from the milky sap of poisonous plants causes blindness.",
+    "en": "Fortitude DC 14. Failure: blinded for 1d4+2 rounds, vision 1 square, -5 Perception, -4 to attacks and no ranged attacks. Success: -2 squares of vision and -3 Perception for 1d4 rounds; at the end, a new Fortitude DC 14 save. Failure: blindness for 1d2 rounds.",
     "pt": "Fortitude CD 14. Falha: cego por 1d4+2 rodadas, visão 1 quadrado, -5 percepção, -4 ataques e sem ataques à distância. Sucesso: visão -2 quadrados e -3 percepção por 1d4 rodadas; ao final, novo Fortitude CD 14. Falha: cegueira por 1d2 rodadas."
   },
   "cat.item.ensaio_sobre_a_cegueira.nome": {
@@ -4159,7 +4159,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada de 2 Mãos"
   },
   "cat.item.espada2m_aco_damasco.desc": {
-    "en": "Damascus Steel Two-Handed Sword: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Damascus Steel Two-Handed Sword: 2d6 slashing damage, using Strength. Requires both hands. Natural critical on 19–20. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Espada de 2 Mãos de Aço Damasco: 2d6 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.espada2m_aco_damasco.nome": {
@@ -4167,7 +4167,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada de 2 Mãos de Aço Damasco"
   },
   "cat.item.espada2m_aco_damasco_magica.desc": {
-    "en": "Damascus Steel Two-Handed Sword: 2d6 slashing damage, using Strength. Requires both hands. Natural critical on 19–20. Nonmagical Damascus Steel variant; +1 to attack rolls, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply normal penalties and the following level destroys the weapon.",
+    "en": "Damascus Steel Two-Handed Sword: 2d6 slashing damage, using Strength. Requires both hands. Natural critical on 19–20. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Espada de 2 Mãos de Aço Damasco: 2d6 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.espada2m_aco_damasco_magica.nome": {
@@ -4183,7 +4183,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada de 2 Mãos de Cristal Actus"
   },
   "cat.item.espada2m_liga_titanio.desc": {
-    "en": "Titanium Alloy Two-Handed Sword: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titanium Alloy Two-Handed Sword: 2d6 slashing damage, using Strength. Requires both hands. Natural critical on 19–20. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Espada de 2 Mãos de Liga de Titânio: 2d6 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.espada2m_liga_titanio.nome": {
@@ -4191,7 +4191,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada de 2 Mãos de Liga de Titânio"
   },
   "cat.item.espada2m_liga_titanio_magica.desc": {
-    "en": "Titanium Alloy Two-Handed Sword: 2d6 slashing damage, using Strength. Requires both hands. Natural critical on 19–20. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply normal penalties and the following level destroys the weapon.",
+    "en": "Titanium Alloy Two-Handed Sword: 2d6 slashing damage, using Strength. Requires both hands. Natural critical on 19–20. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Espada de 2 Mãos de Liga de Titânio: 2d6 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.espada2m_liga_titanio_magica.nome": {
@@ -4207,7 +4207,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada de 2 Mãos Mágica +1"
   },
   "cat.item.espada2m_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Two-Handed Sword: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Iron Obsidian Two-Handed Sword: 2d6 slashing damage, using Strength. Requires both hands. Natural critical on 19–20. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Espada de 2 Mãos de Obsidiana de Ferro: 2d6 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.espada2m_obsidiana_ferro.nome": {
@@ -4215,7 +4215,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada de 2 Mãos de Obsidiana de Ferro"
   },
   "cat.item.espada2m_obsidiana_ferro_magica.desc": {
-    "en": "Iron Obsidian Two-Handed Sword: 2d6 slashing damage, using Strength. Requires both hands. Natural critical on 19–20. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive hit destroys the weapon.",
+    "en": "Iron Obsidian Two-Handed Sword: 2d6 slashing damage, using Strength. Requires both hands. Natural critical on 19–20. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Espada de 2 Mãos de Obsidiana de Ferro: 2d6 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.espada2m_obsidiana_ferro_magica.nome": {
@@ -4279,7 +4279,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada do Juramento Inquebrantável de Liga de Titânio"
   },
   "cat.item.espada_juramento_inquebrantavel_obsidiana_ferro.desc": {
-    "en": "Obsidian Iron Sword of the Unbroken Oath: retains 1d8 slashing + Strength, natural 19–20 critical ×2, and Oath Protection (reaction reducing attack damage to a living ally within 3 squares by 1d6; 10-round cooldown). Paladin only; +1 damage, N=1/M=2 corrosion.",
+    "en": "Iron Obsidian Sword of the Unbroken Oath: retains 1d8 slashing + Strength, natural 19–20 critical ×2 and Oath Protection (reaction that reduces attack damage against a living ally within 3 squares by 1d6; 10-round cooldown). Paladin only; +1 damage; the first corrosive strike destroys the weapon.",
     "pt": "Espada do Juramento Inquebrantável de Obsidiana de Ferro: conserva 1d8 cortante + Força, crítico natural 19–20 ×2 e Proteção do Juramento (reação, reduz 1d6 do dano de ataque contra aliado vivo a até 3 casas; recarga 10 rodadas). Exclusiva do Paladino; +1 no dano; o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.espada_juramento_inquebrantavel_obsidiana_ferro.nome": {
@@ -4711,7 +4711,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta de Mão"
   },
   "cat.item.hand_crossbow_cedro_rubro.desc": {
-    "en": "Red Cedar Hand Crossbow: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Red Cedar Hand Crossbow: 1d4 piercing damage, using Dexterity. Range: 4 squares in a straight line. Nonmagical Red Cedar variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Besta de Mão de Cedro Rubro: 1d4 de dano perfurante, usando Destreza. Alcance: 4 casas em linha reta. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.hand_crossbow_cedro_rubro.nome": {
@@ -4719,7 +4719,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta de Mão de Cedro Rubro"
   },
   "cat.item.hand_crossbow_cerne_tita.desc": {
-    "en": "Titan Heartwood Hand Crossbow: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titan Heartwood Hand Crossbow: 1d4 piercing damage, using Dexterity. Range: 4 squares in a straight line. Mundane Titan Heartwood variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Besta de Mão de Cerne de Titã: 1d4 de dano perfurante, usando Destreza. Alcance: 4 casas em linha reta. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.hand_crossbow_cerne_tita.nome": {
@@ -4727,7 +4727,7 @@ window.LANG_CATALOGO = {
     "pt": "Besta de Mão de Cerne de Titã"
   },
   "cat.item.hand_crossbow_freixo_negro.desc": {
-    "en": "Black Ash Hand Crossbow: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Black Ash Hand Crossbow: 1d4 piercing damage, using Dexterity. Range: 4 squares in a straight line. Nonmagical Black Ash variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Besta de Mão de Freixo Negro: 1d4 de dano perfurante, usando Destreza. Alcance: 4 casas em linha reta. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.hand_crossbow_freixo_negro.nome": {
@@ -4951,7 +4951,7 @@ window.LANG_CATALOGO = {
     "pt": "Lâmina de Kriswoo"
   },
   "cat.item.lamina_do_vento.desc": {
-    "en": "Wind Blade: 1d8 slashing damage, using Strength. Can also be thrown up to 1 square.",
+    "en": "Wind Blade: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Grants Spinning Attack: main action, costs 4 hunger and 4 thirst. A single attack roll against the enemies in the four orthogonally adjacent squares, with damage rolled separately for each hit. 10-round cooldown when the technique is granted by the weapon; if equipped through the Guild, it keeps the technique's own cooldown.",
     "pt": "Lamina do Vento: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Concede Ataque Giratório: ação principal, custo de 4 de fome e 4 de sede. Uma única jogada de ataque contra os inimigos nos quatro quadrados ortogonais adjacentes, com dano separado por acerto. Recarga de 10 rodadas quando a técnica é concedida pela arma; se equipada pela Guilda, mantém a recarga da técnica."
   },
   "cat.item.lamina_do_vento.nome": {
@@ -4991,7 +4991,7 @@ window.LANG_CATALOGO = {
     "pt": "Lança"
   },
   "cat.item.lanca_aco_damasco.desc": {
-    "en": "Damascus Steel Spear: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Damascus Steel Spear: 1d8 piercing damage, using Strength. Range: 2 orthogonal squares ahead or 1 adjacent diagonal square. Can also be thrown up to 4 squares. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Lança de Aço Damasco: 1d8 de dano perfurante, usando Força. Alcance: 2 casas ortogonais à frente ou 1 casa diagonal adjacente. Também pode ser arremessada até 4 casas. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.lanca_aco_damasco.nome": {
@@ -5015,7 +5015,7 @@ window.LANG_CATALOGO = {
     "pt": "Lança Curta"
   },
   "cat.item.lanca_curta_aco_damasco.desc": {
-    "en": "Damascus Steel Short Spear: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Damascus Steel Short Spear: 1d6 piercing damage, using Strength. Can also be thrown up to 4 squares. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Lança Curta de Aço Damasco: 1d6 de dano perfurante, usando Força. Também pode ser arremessada até 4 casas. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.lanca_curta_aco_damasco.nome": {
@@ -5039,7 +5039,7 @@ window.LANG_CATALOGO = {
     "pt": "Lança Curta de Cristal Actus"
   },
   "cat.item.lanca_curta_liga_titanio.desc": {
-    "en": "Titanium Alloy Short Spear: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titanium Alloy Short Spear: 1d6 piercing damage, using Strength. Can also be thrown up to 4 squares. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Lança Curta de Liga de Titânio: 1d6 de dano perfurante, usando Força. Também pode ser arremessada até 4 casas. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.lanca_curta_liga_titanio.nome": {
@@ -5063,7 +5063,7 @@ window.LANG_CATALOGO = {
     "pt": "Lança Curta Mágica +1"
   },
   "cat.item.lanca_curta_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Short Spear: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Iron Obsidian Short Spear: 1d6 piercing damage, using Strength. Can also be thrown up to 4 squares. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Lança Curta de Obsidiana de Ferro: 1d6 de dano perfurante, usando Força. Também pode ser arremessada até 4 casas. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.lanca_curta_obsidiana_ferro.nome": {
@@ -5079,7 +5079,7 @@ window.LANG_CATALOGO = {
     "pt": "Lança Curta de Obsidiana de Ferro Mágica +1"
   },
   "cat.item.lanca_curta_prata.desc": {
-    "en": "Silver Short Spear: 1d6 piercing damage, using Strength. Can also be thrown up to 4 squares. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
+    "en": "Silver Short Spear: 1d6 piercing damage, using Strength. Can also be thrown up to 4 squares. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Lança Curta de Prata: 1d6 de dano perfurante, usando Força. Também pode ser arremessada até 4 casas. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.lanca_curta_prata.nome": {
@@ -5175,7 +5175,7 @@ window.LANG_CATALOGO = {
     "pt": "Lança Enorme de Prata Mágica +1"
   },
   "cat.item.lanca_liga_titanio.desc": {
-    "en": "Titanium Alloy Spear: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titanium Alloy Spear: 1d8 piercing damage, using Strength. Range: 2 orthogonal squares ahead or 1 adjacent diagonal square. Can also be thrown up to 4 squares. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Lança de Liga de Titânio: 1d8 de dano perfurante, usando Força. Alcance: 2 casas ortogonais à frente ou 1 casa diagonal adjacente. Também pode ser arremessada até 4 casas. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.lanca_liga_titanio.nome": {
@@ -5191,7 +5191,7 @@ window.LANG_CATALOGO = {
     "pt": "Lança Longa Colossal"
   },
   "cat.item.lanca_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Spear: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Iron Obsidian Spear: 1d8 piercing damage, using Strength. Range: 2 orthogonal squares ahead or 1 adjacent diagonal square. Can also be thrown up to 4 squares. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Lança de Obsidiana de Ferro: 1d8 de dano perfurante, usando Força. Alcance: 2 casas ortogonais à frente ou 1 casa diagonal adjacente. Também pode ser arremessada até 4 casas. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.lanca_obsidiana_ferro.nome": {
@@ -5199,7 +5199,7 @@ window.LANG_CATALOGO = {
     "pt": "Lança de Obsidiana de Ferro"
   },
   "cat.item.lanca_prata.desc": {
-    "en": "Silver Spear: 1d8 piercing damage, using Strength. Range: 2 orthogonal squares ahead or 1 adjacent diagonal square. Can also be thrown up to 4 squares. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
+    "en": "Silver Spear: 1d8 piercing damage, using Strength. Range: 2 orthogonal squares ahead or 1 adjacent diagonal square. Can also be thrown up to 4 squares. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Lança de Prata: 1d8 de dano perfurante, usando Força. Alcance: 2 casas ortogonais à frente ou 1 casa diagonal adjacente. Também pode ser arremessada até 4 casas. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.lanca_prata.nome": {
@@ -5283,7 +5283,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Longo"
   },
   "cat.item.longbow_cedro_rubro.desc": {
-    "en": "Red Cedar Longbow: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Red Cedar Longbow: 1d8 piercing damage, using Dexterity. Range: 10 squares in a straight line or 5 diagonally. Nonmagical Red Cedar variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Arco Longo de Cedro Rubro: 1d8 de dano perfurante, usando Destreza. Alcance: 10 casas em linha reta ou 5 na diagonal. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.longbow_cedro_rubro.nome": {
@@ -5291,7 +5291,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Longo de Cedro Rubro"
   },
   "cat.item.longbow_cerne_tita.desc": {
-    "en": "Titan Heartwood Longbow: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titan Heartwood Longbow: 1d8 piercing damage, using Dexterity. Range: 10 squares in a straight line or 5 diagonally. Mundane Titan Heartwood variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Arco Longo de Cerne de Titã: 1d8 de dano perfurante, usando Destreza. Alcance: 10 casas em linha reta ou 5 na diagonal. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.longbow_cerne_tita.nome": {
@@ -5299,7 +5299,7 @@ window.LANG_CATALOGO = {
     "pt": "Arco Longo de Cerne de Titã"
   },
   "cat.item.longbow_freixo_negro.desc": {
-    "en": "Black Ash Longbow: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Black Ash Longbow: 1d8 piercing damage, using Dexterity. Range: 10 squares in a straight line or 5 diagonally. Nonmagical Black Ash variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Arco Longo de Freixo Negro: 1d8 de dano perfurante, usando Destreza. Alcance: 10 casas em linha reta ou 5 na diagonal. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.longbow_freixo_negro.nome": {
@@ -5323,7 +5323,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Longa Mágico +1"
   },
   "cat.item.longsword_aco_damasco.desc": {
-    "en": "Damascus Steel Longsword: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Damascus Steel Longsword: 1d8 slashing damage, using Strength. Natural critical on 19–20. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Espada Longa de Aço Damasco: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.longsword_aco_damasco.nome": {
@@ -5331,7 +5331,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Longa de Aço Damasco"
   },
   "cat.item.longsword_aco_damasco__vampiro_jovem_mais_1.desc": {
-    "en": "Damascus Steel Longsword: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
+    "en": "Damascus Steel Longsword: 1d8 slashing damage, using Strength. Natural critical on 19–20. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Longa de Aço Damasco: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.longsword_aco_damasco__vampiro_jovem_mais_1.nome": {
@@ -5371,7 +5371,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Longa de Cristal Actus Mágica +1"
   },
   "cat.item.longsword_liga_titanio.desc": {
-    "en": "Titanium Alloy Longsword: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titanium Alloy Longsword: 1d8 slashing damage, using Strength. Natural critical on 19–20. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Espada Longa de Liga de Titânio: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.longsword_liga_titanio.nome": {
@@ -5379,7 +5379,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Longa de Liga de Titânio"
   },
   "cat.item.longsword_liga_titanio__vampiro_jovem_mais_1.desc": {
-    "en": "Titanium Alloy Longsword: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon. Magic enchantment: +1 to attack and damage.",
+    "en": "Titanium Alloy Longsword: 1d8 slashing damage, using Strength. Natural critical on 19–20. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Longa de Liga de Titânio: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.longsword_liga_titanio__vampiro_jovem_mais_1.nome": {
@@ -5403,7 +5403,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Longa Mágica +1"
   },
   "cat.item.longsword_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Longsword: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Iron Obsidian Longsword: 1d8 slashing damage, using Strength. Natural critical on 19–20. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Espada Longa de Obsidiana de Ferro: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.longsword_obsidiana_ferro.nome": {
@@ -5411,7 +5411,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Longa de Obsidiana de Ferro"
   },
   "cat.item.longsword_obsidiana_ferro__vampiro_jovem_mais_1.desc": {
-    "en": "Iron Obsidian Longsword: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
+    "en": "Iron Obsidian Longsword: 1d8 slashing damage, using Strength. Natural critical on 19–20. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Espada Longa de Obsidiana de Ferro: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.longsword_obsidiana_ferro__vampiro_jovem_mais_1.nome": {
@@ -5427,7 +5427,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Longa de Obsidiana de Ferro Mágica +1"
   },
   "cat.item.longsword_prata.desc": {
-    "en": "Silver Long Sword: 1d8 slashing damage, using Strength. Natural critical on 19–20. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
+    "en": "Silver Long Sword: 1d8 slashing damage, using Strength. Natural critical on 19–20. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Espada Longa de Prata: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.longsword_prata.nome": {
@@ -5435,7 +5435,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Longa de Prata"
   },
   "cat.item.longsword_prata_magica.desc": {
-    "en": "Silver Long Sword: 1d8 slashing damage, using Strength. Natural critical on 19–20. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
+    "en": "Silver Long Sword: 1d8 slashing damage, using Strength. Natural critical on 19–20. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Espada Longa de Prata: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.longsword_prata_magica.nome": {
@@ -5451,7 +5451,7 @@ window.LANG_CATALOGO = {
     "pt": "Maça"
   },
   "cat.item.maca_aco_damasco.desc": {
-    "en": "Damascus Steel Mace: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Damascus Steel Mace: 1d6 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Maça de Aço Damasco: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.maca_aco_damasco.nome": {
@@ -5459,7 +5459,7 @@ window.LANG_CATALOGO = {
     "pt": "Maça de Aço Damasco"
   },
   "cat.item.maca_aco_damasco_magica.desc": {
-    "en": "Damascus Steel Mace: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
+    "en": "Damascus Steel Mace: 1d6 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Maça de Aço Damasco: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.maca_aco_damasco_magica.nome": {
@@ -5483,7 +5483,7 @@ window.LANG_CATALOGO = {
     "pt": "Maça de Basalto Óxis Mágica +1"
   },
   "cat.item.maca_liga_titanio.desc": {
-    "en": "Titanium Alloy Mace: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titanium Alloy Mace: 1d6 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Maça de Liga de Titânio: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.maca_liga_titanio.nome": {
@@ -5491,7 +5491,7 @@ window.LANG_CATALOGO = {
     "pt": "Maça de Liga de Titânio"
   },
   "cat.item.maca_liga_titanio_magica.desc": {
-    "en": "Titanium Alloy Mace: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
+    "en": "Titanium Alloy Mace: 1d6 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Maça de Liga de Titânio: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.maca_liga_titanio_magica.nome": {
@@ -5507,7 +5507,7 @@ window.LANG_CATALOGO = {
     "pt": "Maça Mágica +1"
   },
   "cat.item.maca_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Mace: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Iron Obsidian Mace: 1d6 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Maça de Obsidiana de Ferro: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.maca_obsidiana_ferro.nome": {
@@ -5515,7 +5515,7 @@ window.LANG_CATALOGO = {
     "pt": "Maça de Obsidiana de Ferro"
   },
   "cat.item.maca_obsidiana_ferro_magica.desc": {
-    "en": "Iron Obsidian Mace: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
+    "en": "Iron Obsidian Mace: 1d6 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Maça de Obsidiana de Ferro: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.maca_obsidiana_ferro_magica.nome": {
@@ -5523,7 +5523,7 @@ window.LANG_CATALOGO = {
     "pt": "Maça de Obsidiana de Ferro Mágica +1"
   },
   "cat.item.maca_prata.desc": {
-    "en": "Silver Mace: 1d6 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
+    "en": "Silver Mace: 1d6 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Maça de Prata: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.maca_prata.nome": {
@@ -5531,7 +5531,7 @@ window.LANG_CATALOGO = {
     "pt": "Maça de Prata"
   },
   "cat.item.maca_prata_magica.desc": {
-    "en": "Silver Mace: 1d6 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
+    "en": "Silver Mace: 1d6 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Maça de Prata: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.maca_prata_magica.nome": {
@@ -5563,7 +5563,7 @@ window.LANG_CATALOGO = {
     "pt": "Maça do Voto Guardião de Liga de Titânio"
   },
   "cat.item.maca_voto_guardiao_obsidiana_ferro.desc": {
-    "en": "Magical Cleric-only Mace of the Guardian Vow: 1d8 bludgeoning + Strength, natural 20 critical ×3, no magical attack or damage bonus. Guardian Supplication heals 1d6 HP on a hit, once every 10 rounds, to the Cleric or a living ally within 2 squares; it cannot revive. Obsidian Iron adds +1 damage and tolerates 1 corrosion level without penalty, then 2 penalized levels.",
+    "en": "Magical Cleric-only Iron Obsidian Mace of the Guardian Vow: 1d8 bludgeoning + Strength, natural 20 critical ×3, no magical attack or damage bonus. Guardian Supplication heals 1d6 HP on a hit, once every 10 rounds, to the Cleric or a living ally within 2 squares; it cannot revive. Iron Obsidian: +1 damage; the first corrosive strike destroys the weapon.",
     "pt": "Maça do Voto Guardião de Obsidiana de Ferro: arma mágica exclusiva do Clérigo; 1d8 contundente + Força, crítico natural ×3, sem bônus mágico no acerto ou no dano. Súplica Vital: ao acertar, uma vez a cada 10 rodadas, cura 1d6 PV do Clérigo ou de um aliado vivo a até 2 casas; não ressuscita. Obsidiana de Ferro: +1 no dano; o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.maca_voto_guardiao_obsidiana_ferro.nome": {
@@ -5587,7 +5587,7 @@ window.LANG_CATALOGO = {
     "pt": "Maça do Zero Absoluto"
   },
   "cat.item.machadinha_ana_prata.desc": {
-    "en": "Silver Dwarven Throwing Hatchet: 1d6 slashing damage, using Strength. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. The attack uses Strength. Silver: withstands 5 levels of corrosion, the first 2 without penalty, and can hurt enemies resistant to normal weapons.",
+    "en": "Silver Dwarven Throwing Hatchet: 1d6 slashing damage, using Strength. Can also be thrown up to 3 squares. Brute Throw quality: when attacking at range by throwing this weapon, it uses Strength for attack and damage. Can be used in the off hand for an extra attack, replacing the shield. The attack uses Strength. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Machadinha de Arremesso Anã de Prata: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.machadinha_ana_prata.nome": {
@@ -5683,7 +5683,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado de Ferro"
   },
   "cat.item.machado_basico_aco_damasco.desc": {
-    "en": "Damascus Steel Axe: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Damascus Steel Axe: 1d6 slashing damage, using Strength. Can also be thrown up to 2 squares. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Machado de Aço Damasco: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.machado_basico_aco_damasco.nome": {
@@ -5699,7 +5699,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado de Ferro de Cristal Actus"
   },
   "cat.item.machado_basico_liga_titanio.desc": {
-    "en": "Titanium Alloy Axe: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titanium Alloy Axe: 1d6 slashing damage, using Strength. Can also be thrown up to 2 squares. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Machado de Liga de Titânio: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.machado_basico_liga_titanio.nome": {
@@ -5707,7 +5707,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado de Liga de Titânio"
   },
   "cat.item.machado_basico_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Axe: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Iron Obsidian Axe: 1d6 slashing damage, using Strength. Can also be thrown up to 2 squares. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Machado de Obsidiana de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.machado_basico_obsidiana_ferro.nome": {
@@ -5715,7 +5715,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado de Obsidiana de Ferro"
   },
   "cat.item.machado_basico_prata.desc": {
-    "en": "Silver Axe: 1d6 slashing damage, using Strength. Can also be thrown up to 2 squares. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
+    "en": "Silver Axe: 1d6 slashing damage, using Strength. Can also be thrown up to 2 squares. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Machado de Prata: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.machado_basico_prata.nome": {
@@ -5747,7 +5747,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado Duplo Mágico +1"
   },
   "cat.item.machado_duplo_aco_damasco.desc": {
-    "en": "Damascus Steel Double-Headed Axe: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Damascus Steel Double-Headed Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Machado Duplo de Aço Damasco: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.machado_duplo_aco_damasco.nome": {
@@ -5755,7 +5755,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado Duplo de Aço Damasco"
   },
   "cat.item.machado_duplo_aco_damasco__vampiro_anciao_mais_1.desc": {
-    "en": "Damascus Steel Double-Headed Axe: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
+    "en": "Damascus Steel Double-Headed Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Machado Duplo de Aço Damasco: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.machado_duplo_aco_damasco__vampiro_anciao_mais_1.nome": {
@@ -5763,7 +5763,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado Duplo de Aço Damasco Mágico +1"
   },
   "cat.item.machado_duplo_aco_damasco__vampiro_jovem_mais_1.desc": {
-    "en": "Damascus Steel Double-Headed Axe: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
+    "en": "Damascus Steel Double-Headed Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Machado Duplo de Aço Damasco: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.machado_duplo_aco_damasco__vampiro_jovem_mais_1.nome": {
@@ -5803,7 +5803,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado Duplo de Cristal Actus Mágico +1"
   },
   "cat.item.machado_duplo_liga_titanio.desc": {
-    "en": "Titanium Alloy Double-Headed Axe: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titanium Alloy Double-Headed Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Machado Duplo de Liga de Titânio: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.machado_duplo_liga_titanio.nome": {
@@ -5811,7 +5811,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado Duplo de Liga de Titânio"
   },
   "cat.item.machado_duplo_liga_titanio__vampiro_anciao_mais_1.desc": {
-    "en": "Titanium Alloy Double-Headed Axe: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon. Magic enchantment: +1 to attack and damage.",
+    "en": "Titanium Alloy Double-Headed Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Machado Duplo de Liga de Titânio: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.machado_duplo_liga_titanio__vampiro_anciao_mais_1.nome": {
@@ -5819,7 +5819,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado Duplo de Liga de Titânio Mágico +1"
   },
   "cat.item.machado_duplo_liga_titanio__vampiro_jovem_mais_1.desc": {
-    "en": "Titanium Alloy Double-Headed Axe: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon. Magic enchantment: +1 to attack and damage.",
+    "en": "Titanium Alloy Double-Headed Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Machado Duplo de Liga de Titânio: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.machado_duplo_liga_titanio__vampiro_jovem_mais_1.nome": {
@@ -5843,7 +5843,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado Duplo Mágica +1"
   },
   "cat.item.machado_duplo_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Double-Headed Axe: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Iron Obsidian Double-Headed Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Machado Duplo de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.machado_duplo_obsidiana_ferro.nome": {
@@ -5851,7 +5851,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado Duplo de Obsidiana de Ferro"
   },
   "cat.item.machado_duplo_obsidiana_ferro__vampiro_anciao_mais_1.desc": {
-    "en": "Iron Obsidian Double-Headed Axe: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
+    "en": "Iron Obsidian Double-Headed Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Machado Duplo de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.machado_duplo_obsidiana_ferro__vampiro_anciao_mais_1.nome": {
@@ -5859,7 +5859,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado Duplo de Obsidiana de Ferro Mágico +1"
   },
   "cat.item.machado_duplo_obsidiana_ferro__vampiro_jovem_mais_1.desc": {
-    "en": "Iron Obsidian Double-Headed Axe: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon. Magic enchantment: +1 to attack and damage.",
+    "en": "Iron Obsidian Double-Headed Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon. Magic enchantment: +1 to attack and damage.",
     "pt": "Machado Duplo de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
   },
   "cat.item.machado_duplo_obsidiana_ferro__vampiro_jovem_mais_1.nome": {
@@ -5875,7 +5875,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado Duplo de Obsidiana de Ferro Mágica +1"
   },
   "cat.item.machado_duplo_prata.desc": {
-    "en": "Silver Double Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
+    "en": "Silver Double Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Machado Duplo de Prata: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.machado_duplo_prata.nome": {
@@ -5891,7 +5891,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado de Guerra Órquico"
   },
   "cat.item.machado_orc_aco_damasco.desc": {
-    "en": "Damascus Steel Orc War Axe: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Damascus Steel Orc War Axe: 1d12 slashing damage, using Strength. Requires both hands. Natural 20: damage multiplied by 3. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Machado de Guerra Órquico de Aço Damasco: 1d12 de dano cortante, usando Força. Requer as duas mãos. 20 natural: dano multiplicado por 3. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.machado_orc_aco_damasco.nome": {
@@ -5915,7 +5915,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado de Guerra Órquico de Cristal Actus"
   },
   "cat.item.machado_orc_liga_titanio.desc": {
-    "en": "Titanium Alloy Orc War Axe: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titanium Alloy Orc War Axe: 1d12 slashing damage, using Strength. Requires both hands. Natural 20: damage multiplied by 3. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Machado de Guerra Órquico de Liga de Titânio: 1d12 de dano cortante, usando Força. Requer as duas mãos. 20 natural: dano multiplicado por 3. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.machado_orc_liga_titanio.nome": {
@@ -5923,7 +5923,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado de Guerra Órquico de Liga de Titânio"
   },
   "cat.item.machado_orc_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Orc War Axe: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Iron Obsidian Orc War Axe: 1d12 slashing damage, using Strength. Requires both hands. Natural 20: damage multiplied by 3. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Machado de Guerra Órquico de Obsidiana de Ferro: 1d12 de dano cortante, usando Força. Requer as duas mãos. 20 natural: dano multiplicado por 3. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.machado_orc_obsidiana_ferro.nome": {
@@ -5931,7 +5931,7 @@ window.LANG_CATALOGO = {
     "pt": "Machado de Guerra Órquico de Obsidiana de Ferro"
   },
   "cat.item.machado_orc_prata.desc": {
-    "en": "Silver Orcish War Axe: 1d12 slashing damage, using Strength. Requires both hands. Natural 20: damage multiplied by 3. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
+    "en": "Silver Orcish War Axe: 1d12 slashing damage, using Strength. Requires both hands. Natural 20: damage multiplied by 3. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Machado de Guerra Órquico de Prata: 1d12 de dano cortante, usando Força. Requer as duas mãos. 20 natural: dano multiplicado por 3. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.machado_orc_prata.nome": {
@@ -5955,7 +5955,7 @@ window.LANG_CATALOGO = {
     "pt": "Mangual"
   },
   "cat.item.mangual_aco_damasco.desc": {
-    "en": "Damascus Steel Flail: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Damascus Steel Flail: 1d8 bludgeoning damage, using Strength. Range: any of the 8 adjacent squares, including diagonals. Natural 20: damage multiplied by 2.5. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Mangual de Aço Damasco: 1d8 de dano contundente, usando Força. Alcance: qualquer uma das 8 casas adjacentes, incluindo diagonais. 20 natural: dano multiplicado por 2.5. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.mangual_aco_damasco.nome": {
@@ -5979,7 +5979,7 @@ window.LANG_CATALOGO = {
     "pt": "Mangual do Elo Astral"
   },
   "cat.item.mangual_liga_titanio.desc": {
-    "en": "Titanium Alloy Flail: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titanium Alloy Flail: 1d8 bludgeoning damage, using Strength. Range: any of the 8 adjacent squares, including diagonals. Natural 20: damage multiplied by 2.5. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Mangual de Liga de Titânio: 1d8 de dano contundente, usando Força. Alcance: qualquer uma das 8 casas adjacentes, incluindo diagonais. 20 natural: dano multiplicado por 2.5. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.mangual_liga_titanio.nome": {
@@ -5987,7 +5987,7 @@ window.LANG_CATALOGO = {
     "pt": "Mangual de Liga de Titânio"
   },
   "cat.item.mangual_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Flail: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Iron Obsidian Flail: 1d8 bludgeoning damage, using Strength. Range: any of the 8 adjacent squares, including diagonals. Natural 20: damage multiplied by 2.5. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Mangual de Obsidiana de Ferro: 1d8 de dano contundente, usando Força. Alcance: qualquer uma das 8 casas adjacentes, incluindo diagonais. 20 natural: dano multiplicado por 2.5. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.mangual_obsidiana_ferro.nome": {
@@ -5995,7 +5995,7 @@ window.LANG_CATALOGO = {
     "pt": "Mangual de Obsidiana de Ferro"
   },
   "cat.item.mangual_prata.desc": {
-    "en": "Silver Flail: 1d8 bludgeoning damage, using Strength. Range: any of the 8 adjacent squares, including diagonals. Natural 20: damage multiplied by 2.5. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
+    "en": "Silver Flail: 1d8 bludgeoning damage, using Strength. Range: any of the 8 adjacent squares, including diagonals. Natural 20: damage multiplied by 2.5. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Mangual de Prata: 1d8 de dano contundente, usando Força. Alcance: qualquer uma das 8 casas adjacentes, incluindo diagonais. 20 natural: dano multiplicado por 2.5. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.mangual_prata.nome": {
@@ -6075,7 +6075,7 @@ window.LANG_CATALOGO = {
     "pt": "Marreta"
   },
   "cat.item.marreta_aco_damasco.desc": {
-    "en": "Damascus Steel Sledgehammer: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Damascus Steel Sledgehammer: 2d8 bludgeoning damage, using Strength. Requires both hands. Ignores 1 total point of damage reduction per hit. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Marreta de Aço Damasco: 2d8 de dano contundente, usando Força. Requer as duas mãos. Ignora 1 ponto total de redução de dano por golpe. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.marreta_aco_damasco.nome": {
@@ -6099,7 +6099,7 @@ window.LANG_CATALOGO = {
     "pt": "Marreta de Basalto Óxis"
   },
   "cat.item.marreta_liga_titanio.desc": {
-    "en": "Titanium Alloy Sledgehammer: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titanium Alloy Sledgehammer: 2d8 bludgeoning damage, using Strength. Requires both hands. Ignores 1 total point of damage reduction per hit. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Marreta de Liga de Titânio: 2d8 de dano contundente, usando Força. Requer as duas mãos. Ignora 1 ponto total de redução de dano por golpe. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.marreta_liga_titanio.nome": {
@@ -6123,7 +6123,7 @@ window.LANG_CATALOGO = {
     "pt": "Marreta Mágica +1"
   },
   "cat.item.marreta_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Sledgehammer: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Iron Obsidian Sledgehammer: 2d8 bludgeoning damage, using Strength. Requires both hands. Ignores 1 total point of damage reduction per hit. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Marreta de Obsidiana de Ferro: 2d8 de dano contundente, usando Força. Requer as duas mãos. Ignora 1 ponto total de redução de dano por golpe. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.marreta_obsidiana_ferro.nome": {
@@ -6139,7 +6139,7 @@ window.LANG_CATALOGO = {
     "pt": "Marreta de Obsidiana de Ferro Mágica +1"
   },
   "cat.item.marreta_prata.desc": {
-    "en": "Silver Sledgehammer: 2d8 bludgeoning damage, using Strength. Requires both hands. Ignores 1 total point of damage reduction per hit. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
+    "en": "Silver Sledgehammer: 2d8 bludgeoning damage, using Strength. Requires both hands. Ignores 1 total point of damage reduction per hit. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Marreta de Prata: 2d8 de dano contundente, usando Força. Requer as duas mãos. Ignora 1 ponto total de redução de dano por golpe. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.marreta_prata.nome": {
@@ -6423,7 +6423,7 @@ window.LANG_CATALOGO = {
     "pt": "Rapieira do Dueto"
   },
   "cat.item.rapieira_do_dueto_aco_damasco.desc": {
-    "en": "Mundane bard-exclusive rapier: 1d6 piercing using Dexterity. While a Lira is equipped off-hand and Martial Duet is active, the bard's first free counterattack each round deals +1d4 piercing damage. Damascus steel grants +1 attack and tolerates one corrosion level without penalty; the next two levels penalize it and the following level destroys it.",
+    "en": "Damascus Steel Duet Rapier: 1d6 piercing using Dexterity. While a Lira is equipped off-hand and Martial Duet is active, the bard's first free counterattack each round deals +1d4 piercing damage. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Rapieira do Dueto de Aço Damasco: rapieira de uma mão que causa 1d6 perfurante usando Destreza. Enquanto a Lira estiver equipada na mão secundária e o Dueto Marcial estiver ativo, o primeiro contra-ataque gratuito do Bardo em cada rodada causa +1d4 de dano perfurante. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.rapieira_do_dueto_aco_damasco.nome": {
@@ -6439,7 +6439,7 @@ window.LANG_CATALOGO = {
     "pt": "Rapieira do Dueto de Cristal Actus"
   },
   "cat.item.rapieira_do_dueto_liga_titanio.desc": {
-    "en": "Mundane bard-exclusive rapier: 1d6 piercing using Dexterity. While a Lira is equipped off-hand and Martial Duet is active, the bard's first free counterattack each round deals +1d4 piercing damage. Titanium grants no attack or damage bonus; the first two corrosion levels have no penalty, the next three penalize it, and the sixth destroys it.",
+    "en": "Titanium Alloy Duet Rapier: 1d6 piercing using Dexterity. While a Lira is equipped off-hand and Martial Duet is active, the bard's first free counterattack each round deals +1d4 piercing damage. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Rapieira do Dueto de Liga de Titânio: rapieira de uma mão que causa 1d6 perfurante usando Destreza. Enquanto a Lira estiver equipada na mão secundária e o Dueto Marcial estiver ativo, o primeiro contra-ataque gratuito do Bardo em cada rodada causa +1d4 de dano perfurante. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.rapieira_do_dueto_liga_titanio.nome": {
@@ -6547,7 +6547,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Curta"
   },
   "cat.item.shortsword_aco_damasco.desc": {
-    "en": "Damascus Steel Shortsword: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Damascus Steel Shortsword: 1d6 slashing damage, using Strength. Natural critical on 19–20. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Espada Curta de Aço Damasco: 1d6 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.shortsword_aco_damasco.nome": {
@@ -6579,7 +6579,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Curta de Cristal Actus Mágica +1"
   },
   "cat.item.shortsword_liga_titanio.desc": {
-    "en": "Titanium Alloy Shortsword: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titanium Alloy Shortsword: 1d6 slashing damage, using Strength. Natural critical on 19–20. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Espada Curta de Liga de Titânio: 1d6 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.shortsword_liga_titanio.nome": {
@@ -6603,7 +6603,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Curta Mágica +1"
   },
   "cat.item.shortsword_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Shortsword: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Iron Obsidian Shortsword: 1d6 slashing damage, using Strength. Natural critical on 19–20. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Espada Curta de Obsidiana de Ferro: 1d6 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.shortsword_obsidiana_ferro.nome": {
@@ -6619,7 +6619,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Curta de Obsidiana de Ferro Mágica +1"
   },
   "cat.item.shortsword_prata.desc": {
-    "en": "Silver Short Sword: 1d6 slashing damage, using Strength. Natural critical on 19–20. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
+    "en": "Silver Short Sword: 1d6 slashing damage, using Strength. Natural critical on 19–20. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Espada Curta de Prata: 1d6 de dano cortante, usando Força. Crítico natural com 19–20. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.shortsword_prata.nome": {
@@ -6627,7 +6627,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Curta de Prata"
   },
   "cat.item.shortsword_prata_magica.desc": {
-    "en": "Silver Short Sword: 1d6 slashing damage, using Strength. Natural critical on 19–20. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
+    "en": "Silver Short Sword: 1d6 slashing damage, using Strength. Natural critical on 19–20. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Espada Curta de Prata: 1d6 de dano cortante, usando Força. Crítico natural com 19–20. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.shortsword_prata_magica.nome": {
@@ -6663,7 +6663,7 @@ window.LANG_CATALOGO = {
     "pt": "Suco de Fruta"
   },
   "cat.item.sword.desc": {
-    "en": "Serrated Iron Shortsword: 1d6 slashing damage using Strength, with +2 damage. Nonmagical; tolerates 1 corrosion level without penalty, then follows the normal two penalty levels.",
+    "en": "Serrated Iron Shortsword: 1d6 slashing using Strength, +2 damage. Critical only on a natural 20. Tolerates 0 corrosion levels without penalty; at level 1 it suffers -2 to attack and damage; at level 2 it is destroyed.",
     "pt": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída."
   },
   "cat.item.sword.nome": {
@@ -6671,7 +6671,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Curta de Ferro Serrilhado"
   },
   "cat.item.sword_aco_damasco.desc": {
-    "en": "Damascus Serrated Shortsword: keeps the base weapon's +2 damage and gains +1 to attack rolls. Tolerates 1 corrosion level without penalty, then follows the normal two penalty levels.",
+    "en": "Damascus Steel Serrated Shortsword: 1d6 slashing using Strength, +2 damage. +1 to attack. Critical only on a natural 20. Tolerates 1 corrosion level without penalty; at level 2 it suffers -2 to attack and damage; at level 3 it is destroyed.",
     "pt": "Espada Curta Serrilhada de Aço Damasco: 1d6 cortante usando Força, +2 de dano. +1 no acerto. Crítico apenas no 20 natural. Tolera 1 níveis de corrosão sem penalidade; no nível 2 sofre -2 no acerto e no dano; no nível 3 é destruída."
   },
   "cat.item.sword_aco_damasco.nome": {
@@ -6687,7 +6687,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Curta Serrilhada de Aço Damasco Mágica +1"
   },
   "cat.item.sword_cristal_actus.desc": {
-    "en": "Actus Crystal Serrated Iron Shortsword: 1d6 slashing damage using Strength, with +2 damage. Nonmagical; tolerates 1 corrosion level without penalty, then follows the normal two penalty levels. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "en": "Actus Crystal Serrated Iron Shortsword: 1d6 slashing using Strength, +2 damage. Natural critical on 19–20. Tolerates 0 corrosion levels without penalty; at level 1 it suffers -2 to attack and damage; at level 2 it is destroyed. Actus Crystal: near-transparent crystal edges fused with the metal; widens the critical threat range by 1.",
     "pt": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico natural com 19–20. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
   },
   "cat.item.sword_cristal_actus.nome": {
@@ -6695,7 +6695,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Curta de Ferro Serrilhado de Cristal Actus"
   },
   "cat.item.sword_cristal_actus_magica.desc": {
-    "en": "Actus Crystal Serrated Iron Shortsword: 1d6 slashing damage using Strength, with +2 damage. Nonmagical; tolerates 1 corrosion level without penalty, then follows the normal two penalty levels. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1. Rare magical enchantment: +1 to attack rolls and damage.",
+    "en": "Actus Crystal Serrated Iron Shortsword: 1d6 slashing using Strength, +2 damage. Natural critical on 19–20. Tolerates 0 corrosion levels without penalty; at level 1 it suffers -2 to attack and damage; at level 2 it is destroyed. Actus Crystal: near-transparent crystal edges fused with the metal; widens the critical threat range by 1. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico natural com 19–20. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.sword_cristal_actus_magica.nome": {
@@ -6703,7 +6703,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Curta de Ferro Serrilhado de Cristal Actus Mágica +1"
   },
   "cat.item.sword_liga_titanio.desc": {
-    "en": "Titanium Alloy Serrated Shortsword: keeps the base weapon's +2 damage, tolerates 2 corrosion levels without penalty, then suffers three normal penalty levels before breaking.",
+    "en": "Titanium Alloy Serrated Shortsword: 1d6 slashing using Strength, +2 damage. Critical only on a natural 20. Tolerates 2 corrosion levels without penalty; at level 3 it suffers -2 to attack and damage; at level 4 it is destroyed.",
     "pt": "Espada Curta Serrilhada de Liga de Titânio: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 2 níveis de corrosão sem penalidade; no nível 3 sofre -2 no acerto e no dano; no nível 4 é destruída."
   },
   "cat.item.sword_liga_titanio.nome": {
@@ -6727,7 +6727,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Curta de Ferro Serrilhado Mágica +1"
   },
   "cat.item.sword_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Serrated Shortsword: keeps the base weapon's +2 damage and gains +1 damage, for +3 total. The first corrosive strike destroys it.",
+    "en": "Iron Obsidian Serrated Shortsword: 1d6 slashing using Strength, +3 damage. Critical only on a natural 20. Destroyed by the first corrosion.",
     "pt": "Espada Curta Serrilhada de Obsidiana de Ferro: 1d6 cortante usando Força, +3 de dano. Crítico apenas no 20 natural. Destruída na primeira corrosão."
   },
   "cat.item.sword_obsidiana_ferro.nome": {
@@ -6743,7 +6743,7 @@ window.LANG_CATALOGO = {
     "pt": "Espada Curta Serrilhada de Obsidiana de Ferro Mágica +1"
   },
   "cat.item.sword_prata.desc": {
-    "en": "Silver Serrated Shortsword: keeps +2 damage, can harm enemies resistant to normal weapons, suffers no penalty at corrosion level 1, and is destroyed at level 2.",
+    "en": "Silver Serrated Shortsword: 1d6 slashing using Strength, +2 damage. Critical only on a natural 20. The first corrosion causes no penalty; the second destroys the weapon. Silver: harms creatures resistant to common weapons.",
     "pt": "Espada Curta Serrilhada de Prata: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Primeira corrosão sem penalidade; a segunda destrói a arma. Prata: fere criaturas resistentes a armas comuns."
   },
   "cat.item.sword_prata.nome": {
@@ -7007,7 +7007,7 @@ window.LANG_CATALOGO = {
     "pt": "Martelo de Guerra"
   },
   "cat.item.warhammer_aco_damasco.desc": {
-    "en": "Damascus Steel Warhammer: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
+    "en": "Damascus Steel Warhammer: 1d8 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Martelo de Guerra de Aço Damasco: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.warhammer_aco_damasco.nome": {
@@ -7015,7 +7015,7 @@ window.LANG_CATALOGO = {
     "pt": "Martelo de Guerra de Aço Damasco"
   },
   "cat.item.warhammer_aco_damasco_magica.desc": {
-    "en": "Damascus Steel Warhammer: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
+    "en": "Damascus Steel Warhammer: 1d8 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Martelo de Guerra de Aço Damasco: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.warhammer_aco_damasco_magica.nome": {
@@ -7039,7 +7039,7 @@ window.LANG_CATALOGO = {
     "pt": "Martelo de Guerra de Basalto Óxis Mágica +1"
   },
   "cat.item.warhammer_liga_titanio.desc": {
-    "en": "Titanium Alloy Warhammer: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
+    "en": "Titanium Alloy Warhammer: 1d8 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Martelo de Guerra de Liga de Titânio: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.warhammer_liga_titanio.nome": {
@@ -7047,7 +7047,7 @@ window.LANG_CATALOGO = {
     "pt": "Martelo de Guerra de Liga de Titânio"
   },
   "cat.item.warhammer_liga_titanio_magica.desc": {
-    "en": "Titanium Alloy Warhammer: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
+    "en": "Titanium Alloy Warhammer: 1d8 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Martelo de Guerra de Liga de Titânio: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.warhammer_liga_titanio_magica.nome": {
@@ -7063,7 +7063,7 @@ window.LANG_CATALOGO = {
     "pt": "Martelo de Guerra Mágica +1"
   },
   "cat.item.warhammer_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Warhammer: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
+    "en": "Iron Obsidian Warhammer: 1d8 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Martelo de Guerra de Obsidiana de Ferro: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.warhammer_obsidiana_ferro.nome": {
@@ -7071,7 +7071,7 @@ window.LANG_CATALOGO = {
     "pt": "Martelo de Guerra de Obsidiana de Ferro"
   },
   "cat.item.warhammer_obsidiana_ferro_magica.desc": {
-    "en": "Iron Obsidian Warhammer: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
+    "en": "Iron Obsidian Warhammer: 1d8 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Martelo de Guerra de Obsidiana de Ferro: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.warhammer_obsidiana_ferro_magica.nome": {
@@ -7079,7 +7079,7 @@ window.LANG_CATALOGO = {
     "pt": "Martelo de Guerra de Obsidiana de Ferro Mágica +1"
   },
   "cat.item.warhammer_prata.desc": {
-    "en": "Silver Warhammer: 1d8 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
+    "en": "Silver Warhammer: 1d8 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Martelo de Guerra de Prata: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.warhammer_prata.nome": {
@@ -7087,7 +7087,7 @@ window.LANG_CATALOGO = {
     "pt": "Martelo de Guerra de Prata"
   },
   "cat.item.warhammer_prata_magica.desc": {
-    "en": "Silver Warhammer: 1d8 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
+    "en": "Silver Warhammer: 1d8 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons. Magic enchantment +1 to attack and damage, stacks with the material.",
     "pt": "Martelo de Guerra de Prata: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
   },
   "cat.item.warhammer_prata_magica.nome": {
