@@ -33,6 +33,18 @@ RE_PLACAR = re.compile(
     r"(?:passaram|passou|passed|OK|ok)\b[^\n]*?[,/]\s*([1-9]\d*)\s+(?:falharam|falhou|FALHAS|failed)\b")
 
 
+# Linhas que marcam uma falha nos formatos usados pelos testes daqui (check com ❌,
+# [FALHA], FALHOU do node, unittest e exceções). Ficam visíveis mesmo fora da cauda.
+RE_LINHA_FALHA = re.compile(r"❌|\[FALHA\]|^\s*FALHOU\b|^(?:FAIL|ERROR):|^Traceback|^\w*(?:Error|Exception)\b")
+
+
+def linhas_de_falha(saida, cauda=25, maximo=40):
+    """Linhas de falha que a cauda não mostra (para a CI não esconder a causa)."""
+    linhas = saida.rstrip().splitlines()
+    antes = linhas[:-cauda] if cauda else linhas
+    return [l for l in antes if RE_LINHA_FALHA.search(l)][:maximo]
+
+
 def descobrir():
     return sorted(f for f in os.listdir(TOOLS)
                   if f.startswith("test_") and f.endswith((".py", ".js")))
@@ -103,6 +115,9 @@ def main():
             if motivo:
                 falhas.append(nome)
                 print(f"FALHOU {nome} — {motivo} ({dur:.0f}s)")
+                fora = linhas_de_falha(saida, a.cauda)
+                if fora:
+                    print("   linhas de falha antes do fim da saída:\n   " + "\n   ".join(fora))
                 print("   " + "\n   ".join(saida.strip().splitlines()[-a.cauda:]) + "\n", flush=True)
             else:
                 if instavel:
