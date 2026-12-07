@@ -31,7 +31,7 @@ class BeltCatalogTests(unittest.TestCase):
                 self.assertIn(str(pockets), item["descricao"])
                 self.assertIn("4 unidades iguais", item["descricao"])
                 for word in ("arremessáveis", "frascos", "poções", "venenos", "equipado"):
-                    self.assertIn(word, item["descricao"])
+                    self.assertIn(word, item["descricao"].lower())
         self.assertTrue((ROOT / ICON).is_file())
 
     def test_dungeon_export_includes_both_belts(self):
@@ -88,7 +88,7 @@ console.log(JSON.stringify({catalog:context.catalog, lang:locales.window.LANG_CA
     def test_shared_icon_and_existing_fallbacks(self):
         script = r"""
 const fs = require('fs'), vm = require('vm');
-const context = {_assetURL: x => x};
+const context = {_assetURL: x => x, _imgURL: (p, w) => p + '?w=' + w};
 vm.createContext(context);
 vm.runInContext(fs.readFileSync('src/gameState.js', 'utf8'), context);
 const source = fs.readFileSync('game.js', 'utf8');

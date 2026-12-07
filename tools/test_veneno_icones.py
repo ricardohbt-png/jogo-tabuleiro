@@ -40,7 +40,7 @@ class VenomIconTests(unittest.TestCase):
         ]
         script = r"""
 const fs = require('fs'), vm = require('vm');
-const context = {_assetURL: x => x, GS: {CATALOGO_ITENS: {}}};
+const context = {_assetURL: x => x, _imgURL: (p, w) => p + '?w=' + w, GS: {CATALOGO_ITENS: {}}};
 vm.createContext(context);
 const source = fs.readFileSync('game.js', 'utf8');
 const start = source.indexOf('const ITEM_ICON_OVERRIDES');

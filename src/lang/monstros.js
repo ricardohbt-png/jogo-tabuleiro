@@ -447,7 +447,7 @@ window.LANG_MONSTROS = {
     "pt": "A mordida cura o dano causado."
   },
   "cat.texto.a_mordida_cura_o_vampiro_pelos_p_629cee": {
-    "en": "",
+    "en": "The Bite heals the vampire for the HP actually drained from the target.",
     "pt": "A Mordida cura o vampiro pelos PV efetivamente retirados do alvo."
   },
   "cat.texto.a_primeira_vez_que_errar_um_ataq_e3ecab": {
@@ -1627,11 +1627,11 @@ window.LANG_MONSTROS = {
     "pt": "Esconder-se nas Sombras"
   },
   "cat.texto.escravos_vampiricos_aliados_na_m_561654": {
-    "en": "",
+    "en": "Allied Vampire Thralls in the same room gain +1 to attack and damage. The bonus does not stack.",
     "pt": "Escravos Vampíricos aliados na mesma sala recebem +1 no ataque e no dano. O bônus não acumula."
   },
   "cat.texto.escravos_vampiricos_jovens_e_anc_10cef8": {
-    "en": "",
+    "en": "Allied Vampire Thralls, Young and Elder Vampires in the same room gain +1 to attack and damage. The bonus does not stack.",
     "pt": "Escravos Vampíricos, Jovens e Anciões aliados na mesma sala recebem +1 no ataque e no dano. O bônus não acumula."
   },
   "cat.texto.esmagar_172cdb": {
@@ -2003,11 +2003,11 @@ window.LANG_MONSTROS = {
     "pt": "Heróis não conseguem se esconder do minotauro com invisibilidade ou habilidades de furtividade do Ladino."
   },
   "cat.texto.herois_visiveis_em_ate_4_casas_d_84616b": {
-    "en": "",
+    "en": "Visible heroes within 4 squares of the vampire make a Will save (DC 13). Those who fail spend their next main action trying to attack an ally. Cooldown: 2 rounds.",
     "pt": "Heróis visíveis em até 4 casas do vampiro testam Vontade (CD 13). Quem falhar gasta a próxima ação principal tentando atacar um aliado. Recarga: 2 rodadas."
   },
   "cat.texto.herois_visiveis_em_ate_6_casas_d_0a89e5": {
-    "en": "",
+    "en": "Visible heroes within 6 squares of the vampire make a Will save (DC 14). Those who fail spend their next main action trying to attack an ally. Cooldown: 2 rounds.",
     "pt": "Heróis visíveis em até 6 casas do vampiro testam Vontade (CD 14). Quem falhar gasta a próxima ação principal tentando atacar um aliado. Recarga: 2 rodadas."
   },
   "cat.texto.ignora_a_ca_concedida_por_armadu_f78776": {
@@ -3019,7 +3019,7 @@ window.LANG_MONSTROS = {
     "pt": "Recupera 5 HP; sagrado/luz e fogo bloqueiam."
   },
   "cat.texto.recupera_5_pv_no_inicio_do_turno_6def09": {
-    "en": "",
+    "en": "Recovers 5 HP at the start of its turn. Taking fire or holy damage blocks the next healing.",
     "pt": "Recupera 5 PV no início do turno. Sofrer dano de fogo ou sagrado bloqueia a próxima cura."
   },
   "cat.texto.recupera_5_pv_por_turno_e_pode_v_e0f491": {
@@ -3039,7 +3039,7 @@ window.LANG_MONSTROS = {
     "pt": "Reduz em 2 todo dano recebido, exceto fogo."
   },
   "cat.texto.reduz_em_5_o_dano_fisico_de_arma_e57441": {
-    "en": "",
+    "en": "Reduces physical damage from common weapons by 5. Silver, magic weapons and non-weapon damage ignore the reduction.",
     "pt": "Reduz em 5 o dano físico de armas comuns. Prata, armas mágicas e dano sem arma ignoram a redução."
   },
   "cat.texto.reduz_todo_dano_fisico_em_3_fora_18a4a7": {
@@ -3391,7 +3391,7 @@ window.LANG_MONSTROS = {
     "pt": "Um herói adjacente sofre -2 de CA por 2 rodadas."
   },
   "cat.texto.um_heroi_visivel_em_ate_4_casas_b96a97": {
-    "en": "",
+    "en": "One visible hero within 4 squares makes a Will save (DC 12). On a failure, they spend their next main action trying to attack an ally. Cooldown: 3 rounds.",
     "pt": "Um herói visível em até 4 casas testa Vontade (CD 12). Se falhar, gasta a próxima ação principal tentando atacar um aliado. Recarga: 3 rodadas."
   },
   "cat.texto.uma_criatura_presa_acompanha_os_f3edb8": {
@@ -3463,7 +3463,7 @@ window.LANG_MONSTROS = {
     "pt": "Visão no Escuro"
   },
   "cat.texto.volta_uma_vez_com_metade_dos_pv_265363": {
-    "en": "",
+    "en": "Returns once with half its HP after 1d4 rounds. A lethal holy blow prevents the return.",
     "pt": "Volta uma vez com metade dos PV após 1d4 rodadas. Um golpe letal sagrado impede o retorno."
   },
   "cat.texto.voo_12163c": {

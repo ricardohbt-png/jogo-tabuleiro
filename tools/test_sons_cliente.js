@@ -257,7 +257,25 @@ check('tocarSomPasso sai pelo canal dos passos', /function tocarSomPasso\([\s\S]
 check('ganho de saída depois do compressor', /comp\.connect\(saida\)/.test(GAME));
 check('volume dos passos é salvo', /steps: _stepsVol/.test(GAME) && /o\.steps/.test(GAME));
 check('slider no painel de áudio', GAME.includes('id="aud-steps"') && /_setStepsVol\(pSl\.value \/ 100\)/.test(GAME));
-check('entity_step de monstro/servo agenda o passo', /function _onEntityStep[\s\S]{0,1200}msg\.kind !== 'player'[\s\S]{0,300}_somPassoEm\(to\)/.test(GAME));
+{
+  // Comportamento: roda o _onEntityStep real; o timer agendado deve tocar o passo na casa de chegada.
+  const { executar } = require('./js_teste_util');
+  const timers = [];
+  const ctxPasso = { GS: { myPid: 'eu', gameState: {} }, estadoMovimento: { emMovimento: false },
+    _serverStepAnim: new Map(), _serverStepRaf: 1, SERVER_STEP_DUR_MS: 100, DURACAO_PASSO_MS: 100,
+    performance: { now: () => 0 }, setTimeout: (fn) => timers.push(fn), console };
+  const { api, chamadas: ch } = executar(GAME, ['_onEntityStep'], ctxPasso);
+  api._onEntityStep({ kind: 'monster', id: 'm1', from: [1, 1], to: [2, 1] });
+  timers.forEach(fn => fn());
+  const sons = ch.filter(c => c.nome === '_somPassoEm');
+  check('entity_step de monstro/servo agenda o passo', sons.length === 1 && String(sons[0].args[0]) === '2,1');
+  const cams = ch.filter(c => c.nome === '_camSeguirPassoMonstro');
+  check('câmera segue o passo do monstro uma vez só', cams.length === 1);
+  timers.length = 0; ch.length = 0;
+  api._onEntityStep({ kind: 'player', id: 'p2', from: [1, 1], to: [2, 1] });
+  timers.forEach(fn => fn());
+  check('passo de herói não agenda som pelo entity_step', !ch.some(c => c.nome === '_somPassoEm'));
+}
 check('_capturarSonsDeEstado chama o diff de passos', /function _capturarSonsDeEstado\(state\)\{[\s\S]{0,80}_sonsPassosDeEstado\(state\)/.test(GAME));
 check('_sonsReset zera as posições', /function _sonsReset\(\)\{[^}]*_passosReset\(\)/.test(GAME));
 {

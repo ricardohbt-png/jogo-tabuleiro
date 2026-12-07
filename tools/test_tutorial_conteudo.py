@@ -207,6 +207,8 @@ class ConteudoTests(unittest.TestCase):
             _eh_jogador=lambda alvo: False,
             _marcar_contexto_dano_visual=lambda *args, **kwargs: None,
         )
+        # O caminho de dano usa outros métodos da sala (ex.: RD vampírica); empresta os reais.
+        sala._tem_habilidade = lambda alvo, hid: server.GameRoom._tem_habilidade(sala, alvo, hid)
         dano = server.GameRoom._apply_damage_types(sala, 5, [server.DMG_HOLY], esqueleto)
         self.assertEqual(dano, 10, "a fraqueza geral dos mortos-vivos já dobra o dano sagrado")
 
