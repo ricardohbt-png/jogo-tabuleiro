@@ -6163,6 +6163,8 @@ function handleGameState(msg){
   renderMap(msg);
   centerOnPlayer(msg);
   try{ _camAcompanharVez(msg); }catch(e){ console.warn('câmera da vez:', e); }
+  try{ _camJanelaMestre(msg); }catch(e){ console.warn('câmera do Mestre:', e); }
+  document.body.classList.toggle('modo-mestre', !!GS.isMaster());
   renderPlayers(msg);
   renderMyPanel(msg);
   _renderAtalhos();
@@ -6959,10 +6961,24 @@ function _start2DHighlightLoop(){
   _2dHighlightFrame = _scheduleVisualFrame(step);
 }
 
+// Selo do topo na mesa do editor: "teste livre" fora de combate; com combate, de quem é a vez.
+function _rotuloVezMesa(msg){
+  const tc = msg && msg.test_combat;
+  if(tc && !tc.active && tc.ended_reason) return {chave: 'ui.hud.badge_mesa_encerrado'};
+  if(!tc || !tc.active) return {chave: 'ui.hud.badge_teste_livre'};
+  const ator = (tc.queue || [])[tc.index || 0];
+  if(!ator) return {chave: 'ui.hud.badge_teste_livre'};
+  const lista = ator.kind === 'hero' ? (msg.players || []) : (msg.monsters || []);
+  const quem = lista.find(x => String(x.id) === String(ator.id));
+  if(!quem) return {chave: 'ui.hud.badge_teste_livre'};
+  return {chave: 'ui.hud.badge_mesa_vez', params: {emoji: quem.emoji || '', nome: quem.name || ''}};
+}
+
 function updateTurnBadge(msg){
   $('round-badge').textContent = t('ui.hud.badge_rodada', {n: msg.round});
   if(msg.test_mode){
-    $('turn-badge').textContent = t('ui.hud.badge_teste_livre');
+    const selo = _rotuloVezMesa(msg);
+    $('turn-badge').textContent = t(selo.chave, selo.params);
     $('turn-badge').style.background = '#237a4b';
     $('turn-badge').style.color = '#fff';
     updateTurnTimer(msg);
@@ -7076,6 +7092,23 @@ function _camIrPara(pos){
 }
 // Chamada a cada game_state: enquadra o monstro quando a vez dele começa e devolve
 // a câmera ao herói quando a vez volta a um herói meu.
+// Mestre: quando a janela de um monstro abre (mesa ou partida real), a câmera vai até ele
+// uma vez. O seguimento comum (_camAcompanharVez) deixa de fora o monstro sob controle humano.
+let _camJanelaMestreChave = '';
+function _camJanelaMestre(state){
+  if(!state || !GS.isMaster() || state.phase !== 'playing') return;
+  const mid = state.master_manual_mid;
+  if(mid == null){ _camJanelaMestreChave = ''; return; }
+  const tc = state.test_combat || {};
+  const chave = [tc.round ?? state.round, tc.index ?? state.initiative_index, mid].join(':');
+  if(chave === _camJanelaMestreChave) return;
+  const m = (state.monsters || []).find(x => String(x.id) === String(mid));
+  if(!m || !Array.isArray(m.pos)) return;
+  _camJanelaMestreChave = chave;
+  const [dx, dy] = _monsterVisualCenterOffset(m);
+  _camIrPara([m.pos[0] + dx, m.pos[1] + dy]);
+}
+
 function _camAcompanharVez(state){
   const cur = state && state.current_actor;
   if(!cur || state.phase !== 'playing'){ _camMonstroVez = ''; _camLevadaAoMonstro = false; return; }
@@ -26474,7 +26507,7 @@ function renderMasterPanel(state){
     ? `<div class="mp-abas"><button class="mp-aba on" data-aba="ativo">${t('ui.mestre.aba_comando')}</button></div>`
     : `<div class="mp-abas">
        <button class="mp-aba${aba==='ativo'?' on':''}"    data-aba="ativo" data-i18n="ui.mestre.ativo">🎯 Ativo</button>
-       <button class="mp-aba${aba==='monstros'?' on':''}" data-aba="monstros">${t('ui.mestre.aba_monstros')} <span style="opacity:.6">${nMon}</span></button>
+       <button class="mp-aba${aba==='monstros'?' on':''}" data-aba="monstros">${t('ui.mestre.aba_monstros')} <span style="opacity:.85">${nMon}</span></button>
        <button class="mp-aba${aba==='mestre'?' on':''}"   data-aba="mestre" data-i18n="ui.mestre.mestre">⚠️ Mestre</button>
        ${state.test_mode ? `<button class="mp-aba${aba==='cena'?' on':''}" data-aba="cena">${t('ui.mestre.cena.aba')}</button>` : ''}
      </div>`;
@@ -31208,7 +31241,7 @@ function _mpHistoricoAcoes(state){
   ).join('');
   return `<section class="mp-historico"><div class="mp-sec" data-i18n="ui.mestre.historico_recente">📜 HISTÓRICO RECENTE</div>
     <div class="mp-historico-list">${actionMarkup || log.length
-      ? actionMarkup + log.slice(-4).map(item => `<div>${_esc(String(item))}</div>`).join('')
+      ? actionMarkup + log.slice(-4).map(item => `<div>${formatGMText(_esc(String(item)))}</div>`).join('')
       : '<div class="mp-historico-vazio" data-i18n="ui.mestre.nenhuma_acao_registrada">Nenhuma ação registrada.</div>'}</div></section>`;
 }
 

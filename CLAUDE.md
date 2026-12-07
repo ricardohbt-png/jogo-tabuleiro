@@ -1,5 +1,9 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Mesa do Mestre: contraste, fila engajada, selo e câmera (2026-12-06)
+
+Os botões `.mp-linha` do painel do Mestre herdavam o preto padrão de `<button>` (contraste 1,25 sobre fundo escuro): agora declaram `color: var(--text)` e o estado `.off` fica a 0,65. Com a conexão no papel de Mestre o `body` ganha `modo-mestre` (em `handleGameState`), e o cartão da vez (`#turn-hero-hud`) e as abas da barra (`.tam-tab`) ficam opacos; translúcidos, sobre chão claro, "HP 9/9" e os rótulos sumiam. **Fila da mesa:** `_teste_combate_fila` só põe monstros engajados (`_mesa_monstro_engajado`): na sala de um herói de teste, à vista dele ou vendo-o, ferido, com pista de alvo ou sem posição; engajou, fica (`_mesa_engajado`). Antes todos os monstros do mapa abriam vez (39 atores no Calabouço da Morte). O selo do topo mostra de quem é a vez (`_rotuloVezMesa`, chaves `ui.hud.badge_mesa_*`), `_camJanelaMestre` leva a câmera ao monstro quando a janela Manual do Mestre abre (uma vez por janela, mesa e partida real) e o histórico do painel passa por `formatGMText` (o `**negrito**` saía cru). Testes: `python -X utf8 tools/test_mesa_fila_engajados.py` e `node tools/test_mesa_mestre_cliente.js`.
+
 ### Prévia de alcance dos ataques do monstro (2026-12-04)
 
 No menu ⚔️ Ações do Mestre, passar o mouse (ou o foco) num ATAQUE da criatura acende no mapa as casas que ele alcança, sem armar a mira. O cálculo saiu de `_iniciarMiraMestre` para `_alcanceMiraMestre(spec)` (pura sobre o estado: perímetro 2×2, fileira da frente, ataque traseiro, linha, ataque à distância), então a prévia e a mira usam a MESMA regra do clique e do servidor. A prévia reaproveita o marcador e o limpador da do herói (`_previaAlcanceAtiva`/`_previaAlcanceLimpar`) e some com uma mira armada (`_aimSessionState.current`). Habilidades e magias com área ficam sem prévia por ora. Teste: `node tools/test_mestre_previa_alcance_cliente.js`.
