@@ -7780,6 +7780,10 @@ window.LANG_INTERFACE = {
     "en": "<b>Target:</b> 1 enemy in line of sight (up to 4 bonds)<br>\n               <b>Save:</b> Will negates<br>\n               <b>Effect:</b> each bond transfers 25% of the damage the caster takes to the bound enemy; the rest stays on the caster<br>\n               <b>Duration:</b> 1d4 + caster level rounds<br>\n               <b>Penalty:</b> the enemy takes -1 on its next attack, without stacking<br>\n               <b>Cost:</b> 🍖-1 💧-1 + 1 2nd-circle slot",
     "pt": "<b>Alvo:</b> 1 inimigo em linha de visão (máximo 4 vínculos)<br>\n               <b>Resistência:</b> Vontade nega<br>\n               <b>Efeito:</b> cada vínculo transfere 25% do dano sofrido pelo conjurador ao inimigo ligado; o restante permanece no conjurador<br>\n               <b>Duração:</b> 1d4 + nível de conjurador rodadas<br>\n               <b>Penalidade:</b> o inimigo sofre -1 no próximo ataque, sem acumular<br>\n               <b>Custo:</b> 🍖-1 💧-1 + 1 slot de 2º círculo"
   },
+  "ui.mestre.retrato_alt": {
+    "pt": "Mestre do Jogo",
+    "en": "Game Master"
+  },
   "ui.magia.visao_escuro.desc": {
     "en": "<b>Effect:</b> see in darkness and reveal traps, hidden stashes, and hidden or invisible enemies within your sight. Revealed enemies lose concealment benefits against you. Traps can still trigger.<br>\n               <b>Duration:</b> until the end of the mission<br>\n               <b>Cost:</b> 🍖-1 💧-1 + 1 second-circle slot",
     "pt": "<b>Efeito:</b> vê no escuro e revela armadilhas, esconderijos e inimigos ocultos ou invisíveis dentro do raio e da linha de visão. Inimigos revelados perdem os benefícios da ocultação contra você. Armadilhas ainda podem disparar.<br>\n               <b>Duração:</b> até o fim da missão<br>\n               <b>Custo:</b> 🍖-1 💧-1 + 1 slot de segundo círculo"
