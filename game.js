@@ -144,7 +144,7 @@ function abilityIconHtml(ability, fallback = '') {
   // reconhecível. Quem decide o ícone é o `data-ability-id` do ELEMENTO pai,
   // emitido pelo render — ver replaceAbilityEmoji.
   // `?w=128`: o servidor devolve o ícone reduzido (o PNG original tem ~130 KB).
-  return src ? `<img class="ability-icon" src="${src}?w=128" data-ability-id="${id}" alt="" aria-hidden="true">` : fallback;
+  return src ? `<img class="ability-icon" src="${_imgURL(src,128)}" data-ability-id="${id}" alt="" aria-hidden="true">` : fallback;
 }
 
 // Alguns botões de classe têm estados próprios e montam seu texto diretamente.
@@ -638,7 +638,7 @@ const SPR_SCALE=CELL/48; // sprite scale factor (sprites designed for CELL=48)
 // no disco apareçam (uma busca fresca por sessão; cacheado dentro da sessão).
 // Com o jogo servido pelo server.py a versão vem carimbada no index.html
 // (window.LFH_VER): a URL fica estável e o navegador reaproveita o cache.
-const _ASSET_VER = window.LFH_VER || Date.now();
+const _ASSET_VER = window.LFH_ASSET_VER || window.LFH_VER || Date.now();
 // Arte binária pesada (modelos e texturas) NÃO leva o cache-buster: com um `?v`
 // novo a cada sessão a URL muda sempre e o navegador rebaixa dezenas de MB toda
 // vez — é essa rajada que derruba carregamentos no teste do editor, que revela o
@@ -654,15 +654,32 @@ const _ASSET_LARGURA = [[/^assets\/pawns\//, 512], [/^assets\/objetos\//, 768]];
 const _ASSET_IMAGEM = /\.(png|jpe?g|webp)$/i;
 function _imgURL(path, largura){
   if(!path || !_ASSET_IMAGEM.test(path)) return path;
+  const cdn = window.LFH_ASSET_BASE_URL;
+  if(cdn && /^assets\/(?!story\/)/.test(path))
+    return cdn.replace(/\/$/, '') + '/' + path + '.w' + largura + '.webp?v=' + encodeURIComponent(_ASSET_VER);
   return path + '?w=' + largura;
 }
 function _assetURL(path){
+  if(!path) return path;
+  if(typeof path === 'string' && /^https?:\/\//i.test(path)) return path;
+  if(typeof path === 'string' && window.LFH_ASSET_BASE_URL && /^assets\/(?!story\/)/.test(path)){
+    const cdn = window.LFH_ASSET_BASE_URL.replace(/\/$/, '');
+    const clean = path.split(/[?#]/, 1)[0];
+    const ext = clean.match(/\.(png|jpe?g|webp)$/i);
+    if(ext){
+      for(const [re, largura] of _ASSET_LARGURA) if(re.test(clean))
+        return cdn + '/' + clean + '.w' + largura + '.webp?v=' + encodeURIComponent(_ASSET_VER);
+      return cdn + '/' + clean + '.webp?v=' + encodeURIComponent(_ASSET_VER);
+    }
+    return cdn + '/' + path + (path.includes('?') ? '&' : '?') + 'v=' + encodeURIComponent(_ASSET_VER);
+  }
   if(_ASSET_SEM_BUSTER.test(path)){
     for(const [re, largura] of _ASSET_LARGURA) if(re.test(path)) return _imgURL(path, largura);
     return path;
   }
   return path + (path.includes('?') ? '&' : '?') + 'v=' + _ASSET_VER;
 }
+window._assetURL = _assetURL;
 
 // Tamanho da miniatura PNG extrudada por casa de footprint (maior = miniatura
 // maior/mais alta no 3D). 1 casa de árvore → ~1.8 unidades de largura.
@@ -1927,7 +1944,7 @@ function initCityImage(){
 
   const img = document.createElement('img');
   img.id = 'city-img';
-  img.src = 'assets/city/alva_e_luz.jpg?v=' + (window.ASSET_VER || '1');
+  img.src = _assetURL('assets/city/alva_e_luz.jpg');
   img.alt = t('ui.cidade.cidade_de_alva_e_luz');
   img.draggable = false;
   frame.appendChild(img);
@@ -2318,7 +2335,7 @@ function _refreshCityLocation(msg){
   _fecharEntradaMasmorra();
   const isAlva = location.id === 'alva_e_luz';
   if(_worldMapEl && _worldMapEl.dataset.location && _worldMapEl.dataset.location !== location.id) hideWorldMap();
-  _cityImg.img.src = location.imagem + '?v=' + (window.ASSET_VER || '1');
+  _cityImg.img.src = _assetURL(location.imagem);
   _cityImg.img.alt = location.nome;
   _cityImg.hotWrap.style.display = '';
   const localShops = (msg.city_shops || {})[location.id] || {};
@@ -2486,7 +2503,7 @@ function showWorldLocationPreview(world, loc){
   const preview = (world.travel_options || {})[loc.id] || route || {fome:0, sede:0, chance:10, tarifa:10};
   _worldMapEl.innerHTML = '';
   const frame = document.createElement('div'); frame.id = 'worldmap-location-frame';
-  const img = document.createElement('img'); img.src = loc.imagem; img.alt = loc.nome; frame.appendChild(img);
+  const img = document.createElement('img'); img.src = _assetURL(loc.imagem); img.alt = loc.nome; frame.appendChild(img);
   const title = document.createElement('div'); title.className = 'worldmap-location-title'; title.textContent = loc.nome; frame.appendChild(title);
   const back = document.createElement('button'); back.className = 'worldmap-back'; back.textContent = t('ui.mundo.voltar_mapa'); back.onclick = showWorldMap; frame.appendChild(back);
   const panel = document.createElement('div'); panel.className = 'worldmap-location-info';
@@ -2651,7 +2668,7 @@ function showWorldAdventurePreview(world, adventure){
   if(!_worldMapEl) return;
   _worldMapEl.innerHTML = '';
   const frame = document.createElement('div'); frame.id = 'worldmap-location-frame';
-  const img = document.createElement('img'); img.src = world.map_image; img.alt = t('ui.mundo.alt_mapa_simples'); frame.appendChild(img);
+  const img = document.createElement('img'); img.src = _assetURL(world.map_image); img.alt = t('ui.mundo.alt_mapa_simples'); frame.appendChild(img);
   const title = document.createElement('div'); title.className = 'worldmap-location-title'; title.textContent = '⚔ ' + adventure.nome; frame.appendChild(title);
   const back = document.createElement('button'); back.className = 'worldmap-back'; back.textContent = t('ui.mundo.voltar_mapa'); back.onclick = showWorldMap; frame.appendChild(back);
   const panel = document.createElement('div'); panel.className = 'worldmap-location-info';
@@ -2689,7 +2706,7 @@ function showWorldMap(){
   _worldMapEl.dataset.location = world.location;
   _worldMapEl.innerHTML = '';
   const frame = document.createElement('div'); frame.id = 'worldmap-frame';
-  const img = document.createElement('img'); img.src = world.map_image; img.alt = t('ui.mundo.alt_mapa');
+  const img = document.createElement('img'); img.src = _assetURL(world.map_image); img.alt = t('ui.mundo.alt_mapa');
   frame.appendChild(img);
   const title = document.createElement('div'); title.className = 'worldmap-title'; title.textContent = t('ui.mundo.titulo'); frame.appendChild(title);
   const back = document.createElement('button'); back.className = 'worldmap-back'; back.textContent = t('ui.mundo.voltar_cidade'); back.onclick = hideWorldMap; frame.appendChild(back);
@@ -2908,7 +2925,7 @@ function _storyPaint() {
   _storyCinePaint(ov, img, slide, beat.key + ':' + _storyIdx);
   _storyVideoPaint(ov, img, slide, beat.key + ':' + _storyIdx, beat.slides[_storyIdx + 1]);
   if (slide.image) {
-    img.style.backgroundImage = 'url("' + slide.image + '")';
+    img.style.backgroundImage = 'url("' + _assetURL(slide.image) + '")';
     img.style.backgroundSize = (slide.fit === 'contain') ? 'contain' : 'cover';
   } else {
     img.style.backgroundImage = 'none';
@@ -2998,7 +3015,7 @@ function renderStory() {
   if (ov.dataset.key !== beat.key) {
     ov.dataset.key = beat.key;
     _storyIdx = 0;
-    beat.slides.forEach(s => { if (s.image) { const im = new Image(); im.src = s.image; } });
+    beat.slides.forEach(s => { if (s.image) { const im = new Image(); im.src = _assetURL(s.image); } });
     _storyAudioStop();
     if (beat.audio && !_defeatMusicActive) {
       _storyAudioEl = new Audio(beat.audio);
@@ -3071,8 +3088,8 @@ function _scenePaint(){
   ov.innerHTML='<div class="cscene-bg"><img alt=""></div><div class="cscene-shade"></div><div class="cscene-slots"></div><div class="cscene-dialog"><div class="cscene-name"></div><div class="cscene-text"></div><div class="cscene-actions"></div></div><button class="cscene-skip" data-i18n="ui.hud.pular_cena">Pular cena</button>';
   // Imagem real, em vez de somente background-image: é mais confiável no
   // início da cena e torna falhas de carregamento visíveis no navegador.
-  const bg=ov.querySelector('.cscene-bg img'); if(_sceneRun.scene.background) bg.src=_sceneRun.scene.background;
-  const slots=ov.querySelector('.cscene-slots'); Object.entries(_sceneRun.chars).forEach(([slot,c])=>{const im=document.createElement('img');im.className='cscene-char '+slot+((c.x!=null||c.y!=null||c.w!=null||c.h!=null)?' manual':'');im.src=c.image||'';im.alt=c.name||'';const scale=Math.max(.2,Math.min(2,Number(c.scale)||100)/100);im.style.transform='scale('+scale+')'+(c.flipped?' scaleX(-1)':'');im.style.opacity=Math.max(0,Math.min(1,Number(c.opacity??100)/100));if(c.x!=null)im.style.left=Number(c.x)+'%';if(c.y!=null)im.style.top=Number(c.y)+'%';if(c.w!=null)im.style.width=Number(c.w)+'%';if(c.h!=null)im.style.height=Number(c.h)+'%';if(c.x!=null||c.y!=null){im.style.bottom='auto';im.style.right='auto';}slots.appendChild(im);});
+  const bg=ov.querySelector('.cscene-bg img'); if(_sceneRun.scene.background) bg.src=_assetURL(_sceneRun.scene.background);
+  const slots=ov.querySelector('.cscene-slots'); Object.entries(_sceneRun.chars).forEach(([slot,c])=>{const im=document.createElement('img');im.className='cscene-char '+slot+((c.x!=null||c.y!=null||c.w!=null||c.h!=null)?' manual':'');im.src=c.image?_assetURL(c.image):'';im.alt=c.name||'';const scale=Math.max(.2,Math.min(2,Number(c.scale)||100)/100);im.style.transform='scale('+scale+')'+(c.flipped?' scaleX(-1)':'');im.style.opacity=Math.max(0,Math.min(1,Number(c.opacity??100)/100));if(c.x!=null)im.style.left=Number(c.x)+'%';if(c.y!=null)im.style.top=Number(c.y)+'%';if(c.w!=null)im.style.width=Number(c.w)+'%';if(c.h!=null)im.style.height=Number(c.h)+'%';if(c.x!=null||c.y!=null){im.style.bottom='auto';im.style.right='auto';}slots.appendChild(im);});
   const name=ov.querySelector('.cscene-name'),text=ov.querySelector('.cscene-text'),actions=ov.querySelector('.cscene-actions');
   name.textContent=ev.speaker||(_sceneRun.scene.name||'Narrador'); text.textContent=ev.text||'';
   if(ev.type==='choice'){
@@ -3346,8 +3363,7 @@ function itemIconHTML(item, fallbackEmoji){
   const icon = ITEM_ICON_ATUALIZADO[item.id] || item.icon || GS.CATALOGO_ITENS[item.id]?.icon || ITEM_ICON_OVERRIDES[item.id];
   // Ícone reduzido (192 px cobre o slot e o zoom do hover) e carregado só
   // quando a linha aparece: a loja do ferreiro tem mais de 200 itens.
-  const original = _assetURL(icon || `assets/itens/${fileId}.png`);
-  const src = original + (original.includes('?') ? '&' : '?') + 'w=192';
+  const src = _imgURL(icon || `assets/itens/${fileId}.png`, 192);
   return `<img src="${src}" alt="" class="item-icon-img" loading="lazy" decoding="async" data-fallback="${emoji}" onerror="this.replaceWith(this.dataset.fallback)">`;
 }
 
@@ -4300,7 +4316,7 @@ function renderAbaMagiasPedro(heroi) {
           cursor:pointer;
         "
       >
-        <img src="assets/habilidades/animar_mortos_vivos.png" alt=""
+        <img src="${_assetURL('assets/habilidades/animar_mortos_vivos.png')}" alt=""
           style="width:38px;height:38px;object-fit:cover;border-radius:3px;flex:none;"
           onerror="this.replaceWith(document.createTextNode('💀'))">
         <div style="flex:1;">
@@ -23243,7 +23259,7 @@ function mostrarTooltipAnimarMortos(event) {
 
   tooltip.innerHTML = `
     <div class="menu-detail-tooltip-head" style="border-color:#9900cc66;">
-      <img src="assets/habilidades/animar_mortos_vivos.png" alt="" style="width:28px; height:28px; object-fit:cover;">
+      <img src="${_assetURL('assets/habilidades/animar_mortos_vivos.png')}" alt="" style="width:28px; height:28px; object-fit:cover;">
       <div>
         <div class="menu-detail-tooltip-title" style="color:#e4b8ff;" data-ability-id="animar_mortos">${t('ui.animar.nome_curto')}</div>
         <div class="menu-detail-tooltip-kind">${t('ui.ficha.habilidade_classe_curta')}</div>
@@ -33250,7 +33266,7 @@ function renderFichaCidadeBody(panel, player, editable){
   const invBtn = document.createElement('button');
   invBtn.className = 'section-title fc-section-button';
   invBtn.style.cssText = 'width:100%;text-align:left;cursor:pointer;background:none;border:none;color:var(--gold);';
-  invBtn.innerHTML = `<img class="menu-inventario-icone" src="assets/inventario.png" alt="" aria-hidden="true"> ${t('ui.ficha.ver_inventario')}`;
+  invBtn.innerHTML = `<img class="menu-inventario-icone" src="${_assetURL('assets/inventario.png')}" alt="" aria-hidden="true"> ${t('ui.ficha.ver_inventario')}`;
   invBtn.onclick = () => InventoryModal.open(player.id, { readOnly: !editable });
   body.appendChild(invBtn);
 
@@ -33264,7 +33280,7 @@ function renderFichaCidadeBody(panel, player, editable){
   const abilityBtn = document.createElement('button');
   abilityBtn.className = 'section-title fc-section-button';
   abilityBtn.style.cssText = 'width:100%;text-align:left;cursor:pointer;background:none;border:none;color:var(--gold);margin-top:5px;';
-  abilityBtn.innerHTML = `<img class="menu-habilidades-icone" src="assets/habilidades.png" alt="" aria-hidden="true"> ${t('ui.ficha.habilidades_botao')}`;
+  abilityBtn.innerHTML = `<img class="menu-habilidades-icone" src="${_assetURL('assets/habilidades.png')}" alt="" aria-hidden="true"> ${t('ui.ficha.habilidades_botao')}`;
   abilityBtn.dataset.guia = 'botao:habilidades';
   abilityBtn.dataset.guiaAcao = 'abrir-menu';
   abilityBtn.dataset.gamepadAction = 'activate';
@@ -33276,7 +33292,7 @@ function renderFichaCidadeBody(panel, player, editable){
     const magicBtn = document.createElement('button');
     magicBtn.className = 'section-title fc-section-button';
     magicBtn.style.cssText = 'width:100%;text-align:left;cursor:pointer;background:none;border:none;color:var(--gold);margin-top:5px;';
-    magicBtn.innerHTML = `<img class="menu-magias-icone" src="assets/magias.png" alt="" aria-hidden="true"> ${t('ui.ficha.ver_magias')}`;
+    magicBtn.innerHTML = `<img class="menu-magias-icone" src="${_assetURL('assets/magias.png')}" alt="" aria-hidden="true"> ${t('ui.ficha.ver_magias')}`;
     magicBtn.dataset.guia = 'botao:magias';
     magicBtn.dataset.guiaAcao = 'abrir-menu';
     magicBtn.dataset.gamepadAction = 'activate';
@@ -34094,7 +34110,7 @@ function abrirMenuMagias(pid){
     <div class="menu-magias-layout">
       ${renderSlotsMenuMagias(player)}
       <section class="menu-magias" role="dialog" aria-modal="true" aria-label="${t('ui.magia.menu_aria')}">
-        <header class="mm-header"><div><b><img class="menu-magias-icone" src="assets/magias.png" alt="" aria-hidden="true"> ${t('ui.magia.grimorio')}</b><small>${player.name || t('ui.tabuleiro.heroi')} · ${t('ui.magia.tecla_m')}</small><small class="gamepad-menu-hint">${t('ui.joystick.menu_navegacao')}</small></div><button onclick="fecharMenuMagias()" aria-label="${t('ui.geral.fechar')}">✕</button></header>
+        <header class="mm-header"><div><b><img class="menu-magias-icone" src="${_assetURL('assets/magias.png')}" alt="" aria-hidden="true"> ${t('ui.magia.grimorio')}</b><small>${player.name || t('ui.tabuleiro.heroi')} · ${t('ui.magia.tecla_m')}</small><small class="gamepad-menu-hint">${t('ui.joystick.menu_navegacao')}</small></div><button onclick="fecharMenuMagias()" aria-label="${t('ui.geral.fechar')}">✕</button></header>
         <div class="mm-body">
           ${_renderAcoesExplicacaoHTML()}
           ${_renderAcaoSenhorDasAguas(player)}
@@ -34858,7 +34874,7 @@ function abrirMenuHabilidades(pid){
 
   overlay.innerHTML = `
     <section class="menu-habilidades" role="dialog" aria-modal="true" aria-label="Menu de habilidades">
-      <header class="mh-header"><div><b><img class="menu-habilidades-icone" src="assets/habilidades.png" alt="" aria-hidden="true"> ${t('ui.mestre.habilidades')}</b><small>${comboAtivo ? t('ui.habilidade.escolha_n_habilidades', {n:comboAtivo.capacidade}) : tecelagemAtiva ? t('ui.habilidade.escolha_n_metamagias', {n:tecelagemAtiva.capacidade}) : `${player.name || t('ui.tabuleiro.heroi')} · ${t('ui.habilidade.tecla_h')}`}</small><small class="gamepad-menu-hint">${t('ui.joystick.menu_navegacao')}</small></div><button onclick="fecharMenuHabilidades()" aria-label="Fechar">✕</button></header>
+      <header class="mh-header"><div><b><img class="menu-habilidades-icone" src="${_assetURL('assets/habilidades.png')}" alt="" aria-hidden="true"> ${t('ui.mestre.habilidades')}</b><small>${comboAtivo ? t('ui.habilidade.escolha_n_habilidades', {n:comboAtivo.capacidade}) : tecelagemAtiva ? t('ui.habilidade.escolha_n_metamagias', {n:tecelagemAtiva.capacidade}) : `${player.name || t('ui.tabuleiro.heroi')} · ${t('ui.habilidade.tecla_h')}`}</small><small class="gamepad-menu-hint">${t('ui.joystick.menu_navegacao')}</small></div><button onclick="fecharMenuHabilidades()" aria-label="Fechar">✕</button></header>
       <div class="mh-layout">
         <div class="mh-body">
           ${_renderAcoesExplicacaoHTML()}
@@ -38068,7 +38084,7 @@ $('input-senha').addEventListener('keydown',e=>{ if(e.key==='Enter') entrarComCo
   // Só mostra a capa se a imagem carregar; senão, remove para não bloquear nada.
   const probe = new Image();
   probe.onerror = () => cover.remove();
-  probe.src = 'assets/capa.png';
+  probe.src = _assetURL('assets/capa.png');
   let dismissed = false;
   const dismiss = () => {
     if(dismissed) return;
@@ -39650,7 +39666,7 @@ function _efeitoIconImg2D(src){
     if(!mode3D && GS.gameState) renderMap(GS.gameState);
   };
   img.onerror = () => { img._lfhIconReady = false; img._lfhIconFailed = true; };
-  img.src = src;
+  img.src = _assetURL(src);
   _efeitoIconImgs2D.set(src, img);
   return img;
 }
@@ -39798,7 +39814,7 @@ function _efeitoIconTexture3D(T, efeito){
       if(mode3D && g3 && GS.gameState) renderMap3D(GS.gameState);
     };
     img.onerror = () => desenhar(null);
-    img.src = info.src;
+    img.src = _assetURL(info.src);
     if(img.complete){
       if(img.naturalWidth) desenhar(img);
       else desenhar(null);
@@ -59936,7 +59952,7 @@ function _csfShowPanel(classId, animate){
   const img   = document.getElementById('cs-portrait-img');
   if(frame && img){
     if(d.portrait){
-      img.src = d.portrait;
+      img.src = _assetURL(d.portrait);
       frame.classList.add('has-portrait');
       // Fade in on successful load; silently hide on error (file not saved yet)
       img.onload  = () => { frame.style.opacity = '1'; };
@@ -60219,7 +60235,7 @@ function _csApplyMasterMode(){
     mimg = document.createElement('div');
     mimg.id = 'cs-master-portrait';
     mimg.innerHTML =
-      '<img src="assets/portraits/mestre_do_jogo.jpeg" alt="Mestre do Jogo">' +
+      '<img src="' + _assetURL('assets/portraits/mestre_do_jogo.jpeg') + '" alt="Mestre do Jogo">' +
       '<div class="cs-master-cap" data-i18n="ui.mestre.mestre_do_jogo">📖 Mestre do Jogo</div>';
     // insere no mesmo container do canvas
     if(canvas && canvas.parentNode) canvas.parentNode.appendChild(mimg);

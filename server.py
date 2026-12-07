@@ -71194,7 +71194,13 @@ def _index_com_versao(body):
     """Carimba a versao do cliente no index.html: os scripts passam a usar uma
     URL estavel (`?v=<versao>`) em vez de `Date.now()`."""
     versao = _versao_cliente().encode("ascii")
-    body = body.replace(b"<head>", b'<head>\n<script>window.LFH_VER="' + versao + b'";</script>', 1)
+    asset_base = os.environ.get("LFH_ASSET_BASE_URL", "").strip().rstrip("/")
+    asset_base_js = json.dumps(asset_base, ensure_ascii=True).encode("ascii")
+    asset_ver_js = json.dumps(os.environ.get("RENDER_GIT_COMMIT") or _versao_cliente(), ensure_ascii=True).encode("ascii")
+    script = (b'<script>window.LFH_VER="' + versao
+              + b'";window.LFH_ASSET_BASE_URL=' + asset_base_js
+              + b';window.LFH_ASSET_VER=' + asset_ver_js + b';</script>')
+    body = body.replace(b"<head>", b"<head>\n" + script, 1)
     return re.sub(rb'game\.css\?v=[^"\']*', b"game.css?v=" + versao, body, count=1)
 
 

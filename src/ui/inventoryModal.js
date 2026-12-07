@@ -1044,7 +1044,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
             ${_statsPanelMarkup(player)}
             <div class="inv-main">
               <div class="inv-header">
-                <div class="inv-title"><img class="inv-title-icon" src="assets/inventario.png" alt="" aria-hidden="true"> ${t('ui.inv.titulo')} — ${player.name || ''}${_readOnly ? ' ' + t('ui.inv.somente_leitura') : ''}</div>
+                <div class="inv-title"><img class="inv-title-icon" src="${window._assetURL('assets/inventario.png')}" alt="" aria-hidden="true"> ${t('ui.inv.titulo')} — ${player.name || ''}${_readOnly ? ' ' + t('ui.inv.somente_leitura') : ''}</div>
                 <div class="inv-header-actions"><button type="button" class="inv-panel-toggle" data-inv-toggle="stats" title="${t('ui.inv.estatisticas')}">◀</button><button type="button" class="inv-panel-toggle" data-inv-toggle="shortcuts" title="${t('ui.inv.atalhos')}">▶</button><div class="inv-close" title="${t('ui.geral.fechar')}" role="button" tabindex="0">✕</div></div>
               </div>
               ${typeof window._renderAcoesExplicacaoHTML === 'function' ? window._renderAcoesExplicacaoHTML() : ''}
@@ -1058,7 +1058,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
             ${_shortcutPanelMarkup()}
           </div>
         </div>
-        <div class="inv-logo-wrap"><img src="assets/logotipo.png" alt="Legends for Hire"></div>
+        <div class="inv-logo-wrap"><img src="${window._assetURL('assets/logotipo.png')}" alt="Legends for Hire"></div>
       </div>`;
     overlay.querySelector('.inv-close').onclick = close;
     overlay.querySelector('.inv-gold span').textContent = player.gold ?? 0;

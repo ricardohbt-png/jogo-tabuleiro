@@ -43,4 +43,5 @@ assets/pawns/_tripo_tmp/
 
 # Miniaturas geradas pelo servidor (?w=)
 .cache/
+static-public/
 backup_nevoa/
