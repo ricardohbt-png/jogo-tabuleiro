@@ -2768,6 +2768,10 @@ window.LANG_INTERFACE = {
     "en": "The password must be at least 8 characters.",
     "pt": "A senha precisa ter pelo menos 8 caracteres."
   },
+  "ui.conta.salvamento_local_erro": {
+    "pt": "Não foi possível atualizar o salvamento local deste navegador. Mantenha o arquivo de backup original.",
+    "en": "Could not update this browser's local save. Keep the original backup file."
+  },
   "ui.conta.importar_backup": {
     "en": "Import local backup into this browser",
     "pt": "Importar backup local neste navegador"

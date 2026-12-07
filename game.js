@@ -61635,7 +61635,7 @@ GS.on('loginResult', (msg) => {
 });
 
 GS.on('localSaveError', () => {
-  toast('Não foi possível atualizar o salvamento local deste navegador. Mantenha o arquivo de backup original.', 'var(--orange)');
+  toast(t('ui.conta.salvamento_local_erro'), 'var(--orange)');
 });
 
 // "💾 Salvar e sair": o servidor confirmou a gravação. Fecha a sessão da sala e,
