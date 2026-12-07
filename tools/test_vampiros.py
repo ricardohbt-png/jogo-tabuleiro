@@ -11,8 +11,12 @@ async def main():
     alvo = hero(r, "alvo", (5, 6))
     aliado = hero(r, "aliado", (6, 6))
     longe = hero(r, "longe", (11, 11))
-    for weapon, esperado in [(None, 10), ({"id": "espada"}, 5),
-                               ({"silver": True}, 10), ({"magical": True}, 10)]:
+    # O Jovem sorteia armadura ao nascer, e a Liga de Titânio reduz 1 de todo dano físico:
+    # a RD vampírica (5) é medida em relação ao dano sem arma, que ela não reduz.
+    sem_arma = r._apply_damage_types(10, [S.DMG_PHYSICAL], jovem, None)
+    assert sem_arma in (9, 10)
+    for weapon, esperado in [({"id": "espada"}, sem_arma - 5),
+                             ({"silver": True}, sem_arma), ({"magical": True}, sem_arma)]:
         assert r._apply_damage_types(10, [S.DMG_PHYSICAL], jovem, weapon) == esperado
     assert r._apply_damage_types(10, [S.DMG_HOLY], jovem) == 20
     assert r._apply_damage_types(10, [S.DMG_FIRE], jovem) == 15
@@ -66,7 +70,9 @@ async def main():
         return True
 
     with patch.object(r, "_execute_one_monster_attack_impl", ferir):
-        await r._execute_one_monster_attack(jovem, jovem["attacks"][1], {"kind": "player", "obj": alvo})
+        # A Mordida vem depois da arma e, quando o Jovem sorteia Chicote, depois dele também.
+        mordida = next(a for a in jovem["attacks"] if a.get("name") == "Mordida")
+        await r._execute_one_monster_attack(jovem, mordida, {"kind": "player", "obj": alvo})
     assert jovem["hp"] == 19
 
     jovem["hp"] = 0
