@@ -7,10 +7,9 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const src = fs.readFileSync(path.join(__dirname, '..', 'game.js'), 'utf8');
-const ini = src.indexOf('function _gamepadUiScope(){');
-const fim = src.indexOf('\n}\n', ini) + 3;
-const codigo = src.slice(ini, fim);
+const { ler, funcao } = require('./js_teste_util');
+// Acha a função pelo nome: o game.js é CRLF e procurar '\n}\n' recortava o trecho errado.
+const codigo = funcao(ler('game.js'), '_gamepadUiScope');
 
 let falhas = 0;
 function check(cond, msg){ console.log((cond ? '  ok  ' : '  FALHOU  ') + msg); if(!cond) falhas++; }

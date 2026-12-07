@@ -41,6 +41,9 @@ def sala(n=2):
 def completo(r, pid):
     """O que o cliente veria se nada fosse omitido (mesmo json do idioma)."""
     base = r._game_state_payload(); base["cooperative_markers"] = []
+    # Campo do envio, por conexão (como em push_state): só os heróis desta conexão com alvo revelado.
+    vis = r._visao_do_oculto_por_heroi()
+    base["visao_do_oculto"] = {h: vis[h] for h in r._herois_da_conexao(pid) if vis.get(h)}
     return json.loads(json.dumps(base, default=lambda o: S._t_render(o, S._lang_de(pid))))
 
 def igual(r, pid, extra_ignorar=("diferidos",)):

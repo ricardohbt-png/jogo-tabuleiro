@@ -84,9 +84,9 @@ class BeltTests(unittest.IsolatedAsyncioTestCase):
 
     def test_eligibility_allow_and_deny(self):
         eligible = self.require('_is_utility_belt_eligible')
-        for iid in ['health_potion', 'health_potion_concentrated', 'regeneration_potion', 'elixir', 'antidote', 'oleo_dissolvente', 'elixir_depurativo', 'fogo_grego', 'frasco_acido', 'cola_alquimica', 'veneno_aranha_sombria']:
+        for iid in ['health_potion', 'health_potion_concentrated', 'regeneration_potion', 'elixir', 'antidote', 'oleo_dissolvente', 'elixir_depurativo', 'fogo_grego', 'frasco_acido', 'cola_alquimica', 'veneno_aranha_sombria', 'racao_viagem', 'cantil_agua', 'hidromel']:
             self.assertTrue(eligible(item(iid)), iid)
-        for iid in ['longsword', 'backpack', 'vela_escuridao', 'racao_viagem', 'cinto_utilidades', 'flechas']:
+        for iid in ['longsword', 'backpack', 'vela_escuridao', 'cinto_utilidades', 'flechas']:
             self.assertFalse(eligible(item(iid)), iid)
         for invalid in [None, [], {}, {'id': 'fake', 'effect': 'heal', 'item_slot': 'bag'}, {'id': 'fake', 'item_type': 'scroll', 'effect': 'throwable'}]:
             self.assertFalse(eligible(invalid))

@@ -6,6 +6,8 @@ import os
 import shutil
 import sys
 import tempfile
+import subprocess
+import json
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -153,9 +155,25 @@ class ClienteTests(unittest.TestCase):
         self.assertNotIn("var v=Date.now()", index)
         self.assertEqual(index.count("window.LFH_VER||Date.now()"), 2)
         jogo = open(os.path.join(raiz, "game.js"), encoding="utf-8").read()
-        self.assertIn("const _ASSET_VER = window.LFH_VER || Date.now();", jogo)
-        self.assertIn("'w=192'", jogo)
         self.assertNotIn(".glb?v=${Date.now()}", jogo)
+        # Comportamento, não texto: roda o _ASSET_VER e o _imgURL reais do game.js.
+        js = r"""
+const {ler, funcao} = require('./tools/js_teste_util');
+const src = ler('game.js'), NL = String.fromCharCode(10);
+const linhas = src.split(NL);
+const pega = ini => linhas.find(l => l.startsWith(ini));
+const corpo = [pega('const _ASSET_VER ='), pega('const _ASSET_IMAGEM ='), funcao(src, '_imgURL'),
+  'const icone = _imgURL("assets/itens/x.png", 192);',
+  'window.LFH_ASSET_BASE_URL = "https://cdn.x";',
+  'return {ver: _ASSET_VER, icone, cdn: _imgURL("assets/itens/x.png", 192)};'].join(NL);
+console.log(JSON.stringify(new Function('window', corpo)({LFH_VER: 'v123'})));
+"""
+        saida = subprocess.run(["node", "-e", js], cwd=raiz, capture_output=True, text=True,
+                               encoding="utf-8", check=True).stdout
+        r = json.loads(saida)
+        self.assertEqual(r["ver"], "v123")                       # versão carimbada pelo servidor
+        self.assertEqual(r["icone"], "assets/itens/x.png?w=192")  # ícone pedido reduzido
+        self.assertTrue(r["cdn"].startswith("https://cdn.x/assets/itens/x.png.w192.webp?v="))
 
 
 if __name__ == "__main__":
