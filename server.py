@@ -41940,10 +41940,16 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             save_ok, *_ = await self._save_mostrado(alvo, "vontade", self._dif_magia(caster, magia))
         if harpia:
             if not save_ok:
-                alvo["comando_harpia_por"] = caster["id"]
+                # Herói de verdade: o turno seguinte vai ao Mestre (ou à IA) pelo controle
+                # temporário. Herói de teste da mesa não aceita a marca: segue o ataque automático.
+                if self._tomar_controle_heroi(alvo, caster["id"]):
+                    efeito = T("quadro.comando_harpia_controle")
+                else:
+                    alvo["comando_harpia_por"] = caster["id"]
+                    efeito = T("quadro.comando_harpia_efeito")
                 await self._enviar_resultado_controle_mental(
                     alvo, T("quadro.comando"), 1, T("quadro.uma_ordem_magica_invade_sua_mente"),
-                    [T("quadro.comando_harpia_efeito")])
+                    [efeito])
             await self.broadcast({
                 "type": "spell_animation", "spell_id": "comando", "phase": "resolve",
                 "animation_id": animation_id, "success": not save_ok,
@@ -51711,6 +51717,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """Início da vez: se há marca, o Mestre vira o controlador (procuração) ou a IA joga."""
         marca = p.get("controle_inimigo")
         if not marca or marca.get("ativo") or not p.get("alive"):
+            return
+        fonte = self.monsters.get(marca.get("por"))
+        if marca.get("por") in self.monsters and not (fonte and fonte.get("hp", 0) > 0):
+            # Quem comandou morreu antes da vez do herói: a ordem se desfaz.
+            p.pop("controle_inimigo", None)
+            await self.gm_say(T("narracao.comando_se_desfaz", heroi=p["name"]))
             return
         marca["ativo"] = True
         if self._mestre_ativo():
@@ -61684,6 +61696,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         return (self._ativo(alvo) and self._eh_jogador(alvo)
                 and alvo.get("hp", 0) > 0 and not alvo.get("engolido")
                 and not alvo.get("comando_harpia_por") and not alvo.get("encanto_vampirico_por")
+                and not alvo.get("controle_inimigo")
                 and not self._fosso_protegido(alvo)
                 and not self._tem_imunidade(alvo, "encantamento")
                 and self._alcance_com_altura(harpia, alvo["pos"], magia.get("alcance", 4), destino=alvo)
@@ -63464,6 +63477,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         alvos = [p for p in self.players.values()
                  if self._ativo(p) and p.get("hp", 0) > 0 and not p.get("engolido")
                  and not p.get("encanto_vampirico_por") and not p.get("comando_harpia_por")
+                 and not p.get("controle_inimigo")
                  and not self._fosso_protegido(p) and not self._tem_imunidade(p, "encantamento")
                  and not self._ocultacao_impede_mira(m, p)
                  and self._alcance_com_altura(m, p["pos"], alcance, destino=p)

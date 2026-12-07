@@ -1,4 +1,8 @@
-"""Comando da Harpia no controle manual e na IA."""
+"""Comando da Harpia no controle manual e na IA: caminho do ataque automático.
+
+Herói de verdade que falha passa ao controle temporário (Mestre ou IA), coberto em
+test_comando_harpia_controle.py. O ataque automático no início da vez segue valendo para o
+herói de teste da mesa do editor, que não aceita o controle; por isso os heróis daqui são de teste."""
 import sys
 import unittest
 from copy import deepcopy
@@ -35,7 +39,7 @@ class ComandoHarpiaTests(unittest.IsolatedAsyncioTestCase):
 
     def jogador(self, pid, pos):
         p = S.make_player(pid, pid, "warrior", 0)
-        p.update(pos=pos, connected=True, hp=100, max_hp=100)
+        p.update(pos=pos, connected=True, hp=100, max_hp=100, test_hero=True)
         self.room.players[pid] = p
         return p
 
