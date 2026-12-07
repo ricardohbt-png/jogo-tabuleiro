@@ -32339,6 +32339,35 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self.master_manual_mid = None
         return True
 
+    def _mesa_monstro_engajado(self, m):
+        """Na mesa do editor, só entra na fila o monstro que já está na luta: na mesma
+        sala de um herói de teste, à vista dele (ou o vendo), ferido ou com pista de
+        alvo. Uma vez engajado, fica (`_mesa_engajado`). Sem isso todo monstro do mapa
+        abria vez e o Mestre encerrava dezenas por rodada."""
+        if m.get("_mesa_engajado"):
+            return True
+        herois = [p for p in self.players.values()
+                  if p.get("test_hero") and p.get("alive") and p.get("pos")]
+        mpos = m.get("pos")
+        # Sem posição não há como dizer que está longe: entra, como antes.
+        engajado = bool(not mpos or m.get("hp", 0) < m.get("max_hp", 0) or m.get("ai_last_seen"))
+        for p in herois:
+            if engajado or not mpos:
+                break
+            sala = player_room(self.rooms or [], p["pos"][0], p["pos"][1])
+            if sala and m.get("room_id") is not None and sala.get("id") == m.get("room_id"):
+                engajado = True
+            elif self._heroi_enxerga_monstro(p, m):
+                engajado = True
+            else:
+                hx, hy = p["pos"]; mx, my = mpos
+                if (max(abs(hx - mx), abs(hy - my)) <= self._get_raio_visao_monstro(m)
+                        and self._tem_linha_de_visao([mx, my], [hx, hy])):
+                    engajado = True
+        if engajado:
+            m["_mesa_engajado"] = True
+        return engajado
+
     def _teste_combate_fila(self, round_num):
         entries = []
         for seq, p in enumerate(self.players.values()):
@@ -32349,7 +32378,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                 "int": self._initiative_attribute(p, "int_")})
         offset = len(entries)
         for seq, m in enumerate(self.monsters.values()):
-            if self._teste_combate_monstro_vivo(m):
+            if self._teste_combate_monstro_vivo(m) and self._mesa_monstro_engajado(m):
                 entries.append({"kind": "monster", "id": m["id"], "seq": offset + seq,
                                 "initiative": self.initiative_value(m),
                                 "dex": self._initiative_attribute(m, "dex"),
