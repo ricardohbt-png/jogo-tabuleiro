@@ -22980,9 +22980,9 @@ const GRIMORIO_CLIENT = {
     circulo:'segundo', classe:['mage','cleric'],
     tipo:'buff_aliado', alcance:6,
     custo:'🍖-1 💧-1',
-    descricao:`<b>Efeito:</b> vê no escuro e revela armadilhas, esconderijos e criaturas ocultas ou invisíveis no raio e na linha de visão<br>
-               <b>Duração:</b> até sair da masmorra<br>
-               <b>Custo:</b> 🍖-1 💧-1 + 1 slot`
+    descricao:`<b>Efeito:</b> vê no escuro e revela armadilhas, esconderijos e inimigos ocultos ou invisíveis dentro do raio e da linha de visão. Inimigos revelados perdem os benefícios da ocultação contra você. Armadilhas ainda podem disparar.<br>
+               <b>Duração:</b> até o fim da missão<br>
+               <b>Custo:</b> 🍖-1 💧-1 + 1 slot de segundo círculo`
   },
   jato_ar: {
     id:'jato_ar', nome:'Jato de Ar', icone:'🌪️',
@@ -53789,9 +53789,6 @@ const SERVER_STEP_DUR_MS = 150;      // duração por casa (≥ STEP_ANIM_DELAY 
 
 function _onEntityStep(msg){
   const id = msg.id, frm = msg.from, to = msg.to;
-  if(msg.kind === 'monster' && Array.isArray(to)){
-    try{ _camSeguirPassoMonstro(msg); }catch(e){ console.warn('câmera do passo:', e); }
-  }
   if(msg.fire_trail && Array.isArray(frm) && Array.isArray(to)){
     const proprio = String(id) === String(GS.myPid);
     if(proprio || _combatFeedbackVisible({pos:to}, GS.gameState))
@@ -60235,7 +60232,7 @@ function _csApplyMasterMode(){
     mimg = document.createElement('div');
     mimg.id = 'cs-master-portrait';
     mimg.innerHTML =
-      '<img src="' + _assetURL('assets/portraits/mestre_do_jogo.jpeg') + '" alt="Mestre do Jogo">' +
+      '<img src="' + _assetURL('assets/portraits/mestre_do_jogo.jpeg') + '" alt="' + _esc(t('ui.mestre.retrato_alt')) + '">' +
       '<div class="cs-master-cap" data-i18n="ui.mestre.mestre_do_jogo">📖 Mestre do Jogo</div>';
     // insere no mesmo container do canvas
     if(canvas && canvas.parentNode) canvas.parentNode.appendChild(mimg);

@@ -14967,10 +14967,11 @@ def _ataque_da_arma_monstro(m, weapon, configured_attack):
     # Mantenha os metadados de combate do item equipável no ataque da
     # criatura. Materiais e encantamentos são cumulativos, e efeitos como
     # crítico/ataque extra devem continuar ligados à arma, não à Mordida.
+    # Multiplicador e atordoamento de crítico são regras do herói: o ataque de monstro
+    # não os lê e eles não entram (o Goblin Combatente mantém o crítico padrão).
     for key in (
         "material", "extra_damages", "extra_damage_once_per_turn",
-        "crit_nat20_multiplier", "crit_nat20_stuns", "fire_on_hit",
-        "fire_crit_damage", "freeze_on_crit", "causa_sangramento",
+        "fire_on_hit", "fire_crit_damage", "freeze_on_crit", "causa_sangramento",
     ):
         if key in weapon:
             weapon_attack[key] = deepcopy(weapon[key])
