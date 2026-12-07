@@ -11,7 +11,20 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "assets"
 OUTPUT = ROOT / "static-public" / "assets"
 RASTER_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
-RESPONSIVE_WIDTHS = (64, 128, 192, 384)
+
+def _responsive_widths(relative: Path) -> tuple[int, ...]:
+    parts = [part.lower() for part in relative.parts]
+    if parts[0] == "pawns":
+        return (64, 128, 384, 512)
+    if parts[0] == "objetos":
+        return (768,)
+    if parts[0] == "habilidades":
+        return (128,)
+    if parts[0] in {"itens", "itens magicos"}:
+        return (192,)
+    if parts[0] == "portraits":
+        return (64, 128, 384)
+    return ()
 
 
 def _skip_dir(relative: Path) -> bool:
@@ -30,11 +43,7 @@ def _convert_image(source: Path, relative: Path) -> None:
         image = ImageOps.exif_transpose(opened).convert("RGBA" if has_alpha else "RGB")
         _save_webp(image, OUTPUT / relative.parent / (relative.name + ".webp"))
 
-        width = 512 if relative.parts[0] == "pawns" else 768 if relative.parts[0] == "objetos" else None
-        widths = set(RESPONSIVE_WIDTHS)
-        if width:
-            widths.add(width)
-        for target_width in sorted(widths):
+        for target_width in _responsive_widths(relative):
             if target_width >= image.width:
                 resized = image
             else:
