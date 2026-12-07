@@ -2405,8 +2405,8 @@ async def _send_local_doc(username, collection, key, document):
                "document": deepcopy(document) if document is not None else None}
     for socket in list(_LOCAL_WS.get(username, ())):
         try:
-            if not socket.closed:
-                await socket.send_json(message)
+            # A conexão é o adaptador _WS: só oferece send (sem send_json nem closed).
+            await socket.send(json.dumps(message))
         except Exception:
             _LOCAL_WS.get(username, set()).discard(socket)
 
@@ -67775,8 +67775,8 @@ async def handler(ws):
                 if t == "local_restore":
                     restore_ok, restore_error = await _restore_local_bundle(
                         msg.get("username"), msg.get("password"), msg.get("bundle"))
-                    await ws.send_json({"type": "local_restore_result", "ok": restore_ok,
-                                        "error": restore_error})
+                    await ws.send(json.dumps({"type": "local_restore_result", "ok": restore_ok,
+                                              "error": restore_error}))
                     continue
 
                 if t == "create_account":
@@ -67795,7 +67795,7 @@ async def handler(ws):
                              "error_code": None if ok else code},
                             default=lambda o: _t_render(o, _lang_de(pid))))
                         if ok:
-                            await ws.send_json({"type": "local_snapshot", "bundle": _snapshot_local(pay["username"])})
+                            await ws.send(json.dumps({"type": "local_snapshot", "bundle": _snapshot_local(pay["username"])}))
                     else:
                         await ws.send(json.dumps(
                             {"type": "login_result", "ok": False, "error": e},
@@ -67829,7 +67829,7 @@ async def handler(ws):
                          "error_code": None if ok else code},
                         default=lambda o: _t_render(o, _lang_de(pid))))
                     if ok:
-                        await ws.send_json({"type": "local_snapshot", "bundle": _snapshot_local(pay["username"])})
+                        await ws.send(json.dumps({"type": "local_snapshot", "bundle": _snapshot_local(pay["username"])}))
                     continue
 
                 if t == "list_savegames":

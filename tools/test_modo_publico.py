@@ -258,7 +258,7 @@ def secao_protocolo():
     servidor = open(os.path.join(raiz, "server.py"), encoding="utf-8").read()
 
     enviados = set(re.findall(
-        r"send\(\{\s*type:\s*'(?:login|create_account)'[^}]*?,\s*(\w+)\s*\}", cliente))
+        r"send\(\{\s*type:[^}]*'(?:login|create_account)'[^}]*?,\s*(\w+)\s*(?::\s*[\w.]+\s*)?\}", cliente))
     check(f"o cliente envia um campo só, e é 'password' ({enviados or 'nenhum'})",
           enviados == {"password"},
           "se o cliente mandar outro nome, o servidor lê None e o login falha "
