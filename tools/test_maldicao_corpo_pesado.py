@@ -97,6 +97,47 @@ async def main():
     check("sucesso não aplica a maldição", "maldicao_corpo_pesado_rodadas" not in target2)
     check("sucesso mantém custo normal", room2._custo_fome_sede_efetivo(target2, 1, 1) == (1, 1))
 
+    print("\n[4] Cobranças que descontam direto da ficha (ação do herói)")
+    room3 = setup_room()
+    pal = make_player("pal", "Richard", "paladin", 0)
+    pal["pos"] = [1, 1]
+    room3.players["pal"] = pal
+    room3._is_turn = lambda pid: True
+    check("_corpo_pesado sem maldição devolve o custo", room3._corpo_pesado(pal, 3, 3) == (3, 3))
+    pal["fome"] = pal["sede"] = 40
+    await room3.handle_golpe_sagrado("pal", {"nivel": 1})
+    check("sem maldição o Golpe Sagrado custa 3/3", pal["fome"] == 37 and pal["sede"] == 37)
+    pal["golpe_sagrado_ativo"] = False
+    pal["bonus_action_used"] = False
+    pal["fome"] = pal["sede"] = 40
+    pal["maldicao_corpo_pesado_rodadas"] = 3
+    check("_corpo_pesado com maldição dobra", room3._corpo_pesado(pal, 3, 3) == (6, 6) and room3._corpo_pesado(pal, 1) == 2)
+    await room3.handle_golpe_sagrado("pal", {"nivel": 1})
+    check("com a maldição o Golpe Sagrado custa 6/6", pal["fome"] == 34 and pal["sede"] == 34)
+
+    print("\n[5] Manutenções por turno também dobram")
+    room4 = setup_room()
+    rog = make_player("rog", "Luccas", "rogue", 0)
+    rog["pos"] = [1, 1]
+    rog["invisivel_sombras"] = True
+    room4.players["rog"] = rog
+    rog["fome"] = rog["sede"] = 40
+    await room4._cobrar_manutencao_sombras(rog)
+    check("Esconder nas Sombras custa 1/1 sem a maldição", rog["fome"] == 39 and rog["sede"] == 39)
+    rog["maldicao_corpo_pesado_rodadas"] = 2
+    await room4._cobrar_manutencao_sombras(rog)
+    check("com a maldição custa 2/2", rog["fome"] == 37 and rog["sede"] == 37)
+    pal2 = make_player("pal2", "Richard", "paladin", 0)
+    pal2["pos"] = [1, 1]
+    pal2["regeneracao_ativa"] = True
+    pal2["hp"] = 1
+    pal2["max_hp"] = 10
+    room4.players["pal2"] = pal2
+    pal2["fome"] = pal2["sede"] = 40
+    pal2["maldicao_corpo_pesado_rodadas"] = 2
+    await room4._processar_manutencao_richard(pal2)
+    check("Regeneração Divina mantida custa 2/2 com a maldição", pal2["fome"] == 38 and pal2["sede"] == 38)
+
     print(f"\n{'=' * 40}\nPASS: {PASS}  FAIL: {FAIL}\n{'=' * 40}")
     raise SystemExit(1 if FAIL else 0)
 

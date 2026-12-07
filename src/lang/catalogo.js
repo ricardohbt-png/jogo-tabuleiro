@@ -290,6 +290,18 @@ window.LANG_CATALOGO = {
     "en": "Beer Barrel",
     "pt": "Barril de cerveja"
   },
+  "cat.decor.barril_destilado.nome": {
+    "en": "Distilled Spirits Barrel",
+    "pt": "Barril de Destilado"
+  },
+  "cat.decor.barril_piche.nome": {
+    "en": "Pitch Barrel",
+    "pt": "Barril de Piche"
+  },
+  "cat.decor.barril_polvora.nome": {
+    "en": "Gunpowder Barrel",
+    "pt": "Barril de Pólvora"
+  },
   "cat.decor.bola_corrente.nome": {
     "en": "Ball and Chain",
     "pt": "Bola de ferro com corrente"
@@ -393,6 +405,10 @@ window.LANG_CATALOGO = {
   "cat.decor.chao.nome": {
     "en": "Ground (Grass)",
     "pt": "Chão (grama)"
+  },
+  "cat.decor.chao_palha.nome": {
+    "en": "Straw Floor",
+    "pt": "Chão de Palha"
   },
   "cat.decor.choupana_palha_escura.nome": {
     "en": "Dark Thatch River Hut",
@@ -1004,7 +1020,7 @@ window.LANG_CATALOGO = {
   },
   "cat.guilda.ladino_furtivo_2.desc": {
     "en": "Sneak Attack also triggers when an ally is adjacent to the target.",
-    "pt": "Ataque Furtivo também dispara se há aliado adjacente ao alvo."
+    "pt": "Ataque Furtivo também dispara pelo flanco do alvo e se há aliado adjacente a ele."
   },
   "cat.guilda.ladino_furtivo_2.nome": {
     "en": "Sneak Attack II",
@@ -2406,6 +2422,14 @@ window.LANG_CATALOGO = {
     "en": "Colossal Halberd",
     "pt": "Alabarda Colossal"
   },
+  "cat.item.alabarda_cristal_actus.desc": {
+    "en": "Actus Crystal Halberd: 1d10 piercing damage, using Strength. Range: 2 squares in a straight line. Requires both hands. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Alabarda: 1d10 de dano perfurante, usando Força. Alcance: 2 casas em linha reta. Requer as duas mãos. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.alabarda_cristal_actus.nome": {
+    "en": "Actus Crystal Halberd",
+    "pt": "Alabarda de Cristal Actus"
+  },
   "cat.item.alabarda_do_eclipse.desc": {
     "en": "Very rare two-handed magical halberd: +2 to hit and damage, 1d10 piercing damage + Strength, range 2, and a natural critical range of 19–20. Paladin and Warrior only.",
     "pt": "Raridade: Muito rara. Alabarda mágica de duas mãos +2 no acerto e no dano; causa 1d10 perfurante + Força, tem alcance 2 e crítico natural com 19–20. Uso de Paladino e Guerreiro."
@@ -2447,24 +2471,24 @@ window.LANG_CATALOGO = {
     "pt": "Alabarda do Vendaval"
   },
   "cat.item.alforge_explorador.desc": {
-    "en": "While equipped, increases backpack capacity by 2 slots and provides 1 pocket for eligible throwables, potions, and poisons, holding up to 4 identical units. Its contents remain stored when unequipped.",
-    "pt": "Equipado, aumenta em 2 espaços a capacidade da mochila e oferece 1 bolso para arremessáveis, frascos de efeito, poções e venenos, com capacidade para até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo."
+    "en": "While equipped, increases backpack capacity by 2 slots and provides 1 pocket for throwables, bottled effects, potions, poisons, rations, water bottles or flasks, beer mugs, and selected bottled drinks, holding up to 4 identical units. Its contents remain stored when unequipped.",
+    "pt": "Equipado, aumenta em 2 espaços a mochila e oferece 1 bolso para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas, até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo."
   },
   "cat.item.alforge_explorador.nome": {
     "en": "Explorer's Pack",
     "pt": "Alforje de Explorador"
   },
   "cat.item.alforge_explorador_aprimorado.desc": {
-    "en": "While equipped, increases backpack capacity by 4 slots and provides 2 pockets for eligible throwables, potions, and poisons, each holding up to 4 identical units. Its contents remain stored when unequipped.",
-    "pt": "Equipado, aumenta em 4 espaços a capacidade da mochila e oferece 2 bolsos para arremessáveis, frascos de efeito, poções e venenos, cada um com capacidade para até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo."
+    "en": "While equipped, increases backpack capacity by 4 slots and provides 2 pockets for throwables, bottled effects, potions, poisons, rations, water bottles or flasks, beer mugs, and selected bottled drinks, holding up to 4 identical units each. Its contents remain stored when unequipped.",
+    "pt": "Equipado, aumenta em 4 espaços a mochila e oferece 2 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas, até 4 unidades iguais por bolso. O conteúdo permanece guardado ao desequipá-lo."
   },
   "cat.item.alforge_explorador_aprimorado.nome": {
     "en": "Improved Explorer's Pack",
     "pt": "Alforje de Explorador Aprimorado"
   },
   "cat.item.alforge_explorador_superior.desc": {
-    "en": "While equipped, increases backpack capacity by 6 slots and provides 3 pockets for eligible throwables, potions, and poisons, each holding up to 4 identical units. Its contents remain stored when unequipped.",
-    "pt": "Equipado, aumenta em 6 espaços a capacidade da mochila e oferece 3 bolsos para arremessáveis, frascos de efeito, poções e venenos, cada um com capacidade para até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo."
+    "en": "While equipped, increases backpack capacity by 6 slots and provides 3 pockets for throwables, bottled effects, potions, poisons, rations, water bottles or flasks, beer mugs, and selected bottled drinks, holding up to 4 identical units each. Its contents remain stored when unequipped.",
+    "pt": "Equipado, aumenta em 6 espaços a mochila e oferece 3 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas, até 4 unidades iguais por bolso. O conteúdo permanece guardado ao desequipá-lo."
   },
   "cat.item.alforge_explorador_superior.nome": {
     "en": "Superior Explorer's Pack",
@@ -2486,6 +2510,10 @@ window.LANG_CATALOGO = {
     "en": "Small Quiver",
     "pt": "Aljava Pequena"
   },
+  "cat.item.amulet.desc": {
+    "en": "+5 maximum HP while equipped.",
+    "pt": "+5 de vida máxima enquanto equipado."
+  },
   "cat.item.amulet.nome": {
     "en": "Amulet of Luck",
     "pt": "Amuleto da Sorte"
@@ -2497,6 +2525,30 @@ window.LANG_CATALOGO = {
   "cat.item.amulet_alcance_arcano.nome": {
     "en": "Amulet of Arcane Reach",
     "pt": "Amuleto do Alcance Arcano"
+  },
+  "cat.item.amuleto_jornada.desc": {
+    "en": "+1 Constitution and +5 to maximum hunger and thirst while equipped.",
+    "pt": "+1 de Constituição e +5 aos limites máximos de fome e sede enquanto equipado."
+  },
+  "cat.item.amuleto_jornada.nome": {
+    "en": "Journey Amulet",
+    "pt": "Amuleto da Jornada"
+  },
+  "cat.item.amuleto_jornada_infindavel.desc": {
+    "en": "+1 Constitution and +10 to maximum hunger and thirst while equipped.",
+    "pt": "+1 de Constituição e +10 aos limites máximos de fome e sede enquanto equipado."
+  },
+  "cat.item.amuleto_jornada_infindavel.nome": {
+    "en": "Endless Journey Amulet",
+    "pt": "Amuleto da Jornada Infindável"
+  },
+  "cat.item.amuleto_sorte_menor.desc": {
+    "en": "+2 maximum HP while equipped.",
+    "pt": "+2 de vida máxima enquanto equipado."
+  },
+  "cat.item.amuleto_sorte_menor.nome": {
+    "en": "Lesser Amulet of Luck",
+    "pt": "Amuleto da Sorte Menor"
   },
   "cat.item.anel_aguia.desc": {
     "en": "+2 Dexterity and +2 vision while equipped.",
@@ -2513,6 +2565,14 @@ window.LANG_CATALOGO = {
   "cat.item.anel_bastiao_basalto.nome": {
     "en": "Basalt Bastion Ring",
     "pt": "Anel do Bastião de Basalto"
+  },
+  "cat.item.anel_caminhante_incansavel.desc": {
+    "en": "+10 maximum hunger and thirst while equipped.",
+    "pt": "+10 aos máximos de fome e sede enquanto estiver equipado."
+  },
+  "cat.item.anel_caminhante_incansavel.nome": {
+    "en": "Tireless Wayfarer Ring",
+    "pt": "Anel do Caminhante Incansável"
   },
   "cat.item.anel_danca_vento.desc": {
     "en": "+4 Dexterity while equipped.",
@@ -2545,6 +2605,14 @@ window.LANG_CATALOGO = {
   "cat.item.anel_olho_esfinge.nome": {
     "en": "Eye of the Sphinx Ring",
     "pt": "Anel do Olho da Esfinge"
+  },
+  "cat.item.anel_peregrino_vigilante.desc": {
+    "en": "+2 vision, +1 to all saving throws, and +5 maximum hunger and thirst while equipped.",
+    "pt": "+2 de visão, +1 em todos os testes de resistência e +5 aos máximos de fome e sede enquanto estiver equipado."
+  },
+  "cat.item.anel_peregrino_vigilante.nome": {
+    "en": "Vigilant Pilgrim Ring",
+    "pt": "Anel do Peregrino Vigilante"
   },
   "cat.item.anel_protecao.desc": {
     "en": "+1 Armor Class while equipped.",
@@ -2594,6 +2662,14 @@ window.LANG_CATALOGO = {
     "en": "Watcher Ring",
     "pt": "Anel do Vigia"
   },
+  "cat.item.anel_vitalidade_menor.desc": {
+    "en": "+2 maximum HP while equipped.",
+    "pt": "+2 de vida máxima enquanto equipado."
+  },
+  "cat.item.anel_vitalidade_menor.nome": {
+    "en": "Lesser Ring of Vitality",
+    "pt": "Anel da Vitalidade Menor"
+  },
   "cat.item.antidote.desc": {
     "en": "Neutralizes poisons and protects against new ones for 1d4 rounds.",
     "pt": "Neutraliza venenos e protege contra novos por 1d4 rodadas."
@@ -2603,8 +2679,8 @@ window.LANG_CATALOGO = {
     "pt": "Antídoto"
   },
   "cat.item.arco_bruto_combatente.desc": {
-    "en": "Combatant’s Brutish Bow: a sturdy, nonmagical long composite bow with thick black wood and war carvings. Deals 1d10 piercing damage; uses Dexterity for attack rolls and adds both Dexterity and Strength modifiers to damage. Range: 10 squares in any direction, including diagonals. Requires two hands, accepts all arrow types, and is exclusive to Paladins and Warriors.",
-    "pt": "Arco Bruto do Combatente: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; exige duas mãos e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro."
+    "en": "Combatant’s Brutish Bow: a sturdy, nonmagical long composite bow with thick black wood and war carvings. Deals 1d10 piercing damage; uses Dexterity for attack rolls and adds both Dexterity and Strength modifiers to damage. Range: 10 squares in any direction, including diagonals. uses only the main hand (the arrows are equipped in the shield hand, so no shield), accepts all arrow types, and is exclusive to Paladins and Warriors.",
+    "pt": "Arco Bruto do Combatente: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro."
   },
   "cat.item.arco_bruto_combatente.nome": {
     "en": "Combatant’s Brutish Bow",
@@ -2612,7 +2688,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.arco_bruto_combatente_cedro_rubro.desc": {
     "en": "Red Cedar Combatant Bow: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
-    "pt": "Arco Bruto do Combatente de Cedro Rubro: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; exige duas mãos e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+    "pt": "Arco Bruto do Combatente de Cedro Rubro: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.arco_bruto_combatente_cedro_rubro.nome": {
     "en": "Red Cedar Combatant Bow",
@@ -2620,7 +2696,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.arco_bruto_combatente_cerne_tita.desc": {
     "en": "Titan Heartwood Combatant Bow: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
-    "pt": "Arco Bruto do Combatente de Cerne de Titã: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; exige duas mãos e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    "pt": "Arco Bruto do Combatente de Cerne de Titã: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.arco_bruto_combatente_cerne_tita.nome": {
     "en": "Titan Heartwood Combatant Bow",
@@ -2628,15 +2704,15 @@ window.LANG_CATALOGO = {
   },
   "cat.item.arco_bruto_combatente_freixo_negro.desc": {
     "en": "Black Ash Combatant Bow: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
-    "pt": "Arco Bruto do Combatente de Freixo Negro: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; exige duas mãos e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    "pt": "Arco Bruto do Combatente de Freixo Negro: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.arco_bruto_combatente_freixo_negro.nome": {
     "en": "Black Ash Combatant Bow",
     "pt": "Arco Bruto do Combatente de Freixo Negro"
   },
   "cat.item.arco_composto_curto.desc": {
-    "en": "Nonmagical short composite bow: 1d8 piercing damage, using Dexterity. Range: 6 squares in any direction, including diagonals. Requires two hands and accepts all arrow types.",
-    "pt": "Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, exige duas mãos e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro."
+    "en": "Nonmagical short composite bow: 1d8 piercing damage, using Dexterity. Range: 6 squares in any direction, including diagonals. uses only the main hand (the arrows are equipped in the shield hand, so no shield) and accepts all arrow types.",
+    "pt": "Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro."
   },
   "cat.item.arco_composto_curto.nome": {
     "en": "Short Composite Bow",
@@ -2644,7 +2720,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.arco_composto_curto_cedro_rubro.desc": {
     "en": "Red Cedar Composite Shortbow: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
-    "pt": "Arco Composto Curto de Cedro Rubro: Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, exige duas mãos e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+    "pt": "Arco Composto Curto de Cedro Rubro: Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.arco_composto_curto_cedro_rubro.nome": {
     "en": "Red Cedar Composite Shortbow",
@@ -2652,7 +2728,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.arco_composto_curto_cerne_tita.desc": {
     "en": "Titan Heartwood Composite Shortbow: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
-    "pt": "Arco Composto Curto de Cerne de Titã: Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, exige duas mãos e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    "pt": "Arco Composto Curto de Cerne de Titã: Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.arco_composto_curto_cerne_tita.nome": {
     "en": "Titan Heartwood Composite Shortbow",
@@ -2660,15 +2736,15 @@ window.LANG_CATALOGO = {
   },
   "cat.item.arco_composto_curto_freixo_negro.desc": {
     "en": "Black Ash Composite Shortbow: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
-    "pt": "Arco Composto Curto de Freixo Negro: Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, exige duas mãos e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    "pt": "Arco Composto Curto de Freixo Negro: Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.arco_composto_curto_freixo_negro.nome": {
     "en": "Black Ash Composite Shortbow",
     "pt": "Arco Composto Curto de Freixo Negro"
   },
   "cat.item.arco_composto_longo.desc": {
-    "en": "Nonmagical long composite bow: 1d10 piercing damage, using Dexterity. Range: 10 squares in any direction, including diagonals. Requires two hands and accepts all arrow types.",
-    "pt": "Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, exige duas mãos e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro."
+    "en": "Nonmagical long composite bow: 1d10 piercing damage, using Dexterity. Range: 10 squares in any direction, including diagonals. uses only the main hand (the arrows are equipped in the shield hand, so no shield) and accepts all arrow types.",
+    "pt": "Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro."
   },
   "cat.item.arco_composto_longo.nome": {
     "en": "Long Composite Bow",
@@ -2676,7 +2752,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.arco_composto_longo_cedro_rubro.desc": {
     "en": "Red Cedar Composite Longbow: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
-    "pt": "Arco Composto Longo de Cedro Rubro: Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, exige duas mãos e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+    "pt": "Arco Composto Longo de Cedro Rubro: Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.arco_composto_longo_cedro_rubro.nome": {
     "en": "Red Cedar Composite Longbow",
@@ -2684,7 +2760,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.arco_composto_longo_cerne_tita.desc": {
     "en": "Titan Heartwood Composite Longbow: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
-    "pt": "Arco Composto Longo de Cerne de Titã: Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, exige duas mãos e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    "pt": "Arco Composto Longo de Cerne de Titã: Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.arco_composto_longo_cerne_tita.nome": {
     "en": "Titan Heartwood Composite Longbow",
@@ -2692,7 +2768,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.arco_composto_longo_freixo_negro.desc": {
     "en": "Black Ash Composite Longbow: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
-    "pt": "Arco Composto Longo de Freixo Negro: Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, exige duas mãos e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    "pt": "Arco Composto Longo de Freixo Negro: Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.arco_composto_longo_freixo_negro.nome": {
     "en": "Black Ash Composite Longbow",
@@ -2729,6 +2805,30 @@ window.LANG_CATALOGO = {
   "cat.item.arco_curto_freixo_negro.nome": {
     "en": "Black Ash Shortbow",
     "pt": "Arco Curto de Freixo Negro"
+  },
+  "cat.item.armadura_bronze_bastiao_dourado.desc": {
+    "en": "Magical bronze armor: grants +5 AC and reduces each instance of physical damage received by 2 while equipped.",
+    "pt": "Armadura de bronze mágica: concede +5 CA e reduz em 2 cada instância de dano físico recebido enquanto equipada."
+  },
+  "cat.item.armadura_bronze_bastiao_dourado.nome": {
+    "en": "Golden Bastion Bronze Armor",
+    "pt": "Armadura de Bronze do Bastião Dourado"
+  },
+  "cat.item.armadura_bronze_brasa.desc": {
+    "en": "Magical bronze armor: grants +5 AC and reduces each instance of fire damage received by 3 while equipped.",
+    "pt": "Armadura de bronze mágica: concede +5 CA e reduz em 3 cada instância de dano de fogo recebido enquanto equipada."
+  },
+  "cat.item.armadura_bronze_brasa.nome": {
+    "en": "Ember Bronze Armor",
+    "pt": "Armadura de Bronze da Brasa"
+  },
+  "cat.item.armadura_bronze_olho_aguia.desc": {
+    "en": "Magical bronze armor: grants +5 AC, +1 Dexterity, +1 Perception, and +1 vision while equipped.",
+    "pt": "Armadura de bronze mágica: concede +5 CA, +1 em Destreza, +1 em Percepção e +1 de visão enquanto equipada."
+  },
+  "cat.item.armadura_bronze_olho_aguia.nome": {
+    "en": "Eagle Eye Bronze Armor",
+    "pt": "Armadura de Bronze do Olho de Águia"
   },
   "cat.item.armadura_pesada_gigante.desc": {
     "en": "Heavy armor of gigantic proportions.",
@@ -2771,8 +2871,8 @@ window.LANG_CATALOGO = {
     "pt": "Banquete"
   },
   "cat.item.banquete_comemoracao.desc": {
-    "en": "+40 hunger and +40 thirst for each hero • 5 coins per hero • once per city visit for the group",
-    "pt": "+40 de fome e +40 de sede para cada herói • 5 moedas por herói • uma vez por visita para o grupo"
+    "en": "+40 hunger and +40 thirst for each hero • 5 coins per hero",
+    "pt": "+40 de fome e +40 de sede para cada herói • 5 moedas por herói"
   },
   "cat.item.banquete_comemoracao.nome": {
     "en": "Celebration Banquet",
@@ -2790,6 +2890,22 @@ window.LANG_CATALOGO = {
     "en": "Bastard Sword",
     "pt": "Espada Bastarda"
   },
+  "cat.item.bastsword__vampiro_anciao_mais_1.desc": {
+    "en": "",
+    "pt": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.bastsword__vampiro_anciao_mais_1.nome": {
+    "en": "",
+    "pt": "Espada Bastarda Mágico +1"
+  },
+  "cat.item.bastsword__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.bastsword__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Espada Bastarda Mágico +1"
+  },
   "cat.item.bastsword_aco_damasco.desc": {
     "en": "Damascus Steel Bastard Sword: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
     "pt": "Espada Bastarda de Aço Damasco: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
@@ -2797,6 +2913,46 @@ window.LANG_CATALOGO = {
   "cat.item.bastsword_aco_damasco.nome": {
     "en": "Damascus Steel Bastard Sword",
     "pt": "Espada Bastarda de Aço Damasco"
+  },
+  "cat.item.bastsword_aco_damasco__vampiro_anciao_mais_1.desc": {
+    "en": "",
+    "pt": "Espada Bastarda de Aço Damasco: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.bastsword_aco_damasco__vampiro_anciao_mais_1.nome": {
+    "en": "",
+    "pt": "Espada Bastarda de Aço Damasco Mágico +1"
+  },
+  "cat.item.bastsword_aco_damasco__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Espada Bastarda de Aço Damasco: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.bastsword_aco_damasco__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Espada Bastarda de Aço Damasco Mágico +1"
+  },
+  "cat.item.bastsword_cristal_actus.desc": {
+    "en": "Actus Crystal Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 18–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.bastsword_cristal_actus.nome": {
+    "en": "Actus Crystal Bastard Sword",
+    "pt": "Espada Bastarda de Cristal Actus"
+  },
+  "cat.item.bastsword_cristal_actus__vampiro_anciao_mais_1.desc": {
+    "en": "",
+    "pt": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.bastsword_cristal_actus__vampiro_anciao_mais_1.nome": {
+    "en": "",
+    "pt": "Espada Bastarda de Cristal Actus Mágico +1"
+  },
+  "cat.item.bastsword_cristal_actus__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.bastsword_cristal_actus__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Espada Bastarda de Cristal Actus Mágico +1"
   },
   "cat.item.bastsword_liga_titanio.desc": {
     "en": "Titanium Alloy Bastard Sword: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
@@ -2806,6 +2962,22 @@ window.LANG_CATALOGO = {
     "en": "Titanium Alloy Bastard Sword",
     "pt": "Espada Bastarda de Liga de Titânio"
   },
+  "cat.item.bastsword_liga_titanio__vampiro_anciao_mais_1.desc": {
+    "en": "",
+    "pt": "Espada Bastarda de Liga de Titânio: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.bastsword_liga_titanio__vampiro_anciao_mais_1.nome": {
+    "en": "",
+    "pt": "Espada Bastarda de Liga de Titânio Mágico +1"
+  },
+  "cat.item.bastsword_liga_titanio__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Espada Bastarda de Liga de Titânio: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.bastsword_liga_titanio__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Espada Bastarda de Liga de Titânio Mágico +1"
+  },
   "cat.item.bastsword_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Bastard Sword: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
     "pt": "Espada Bastarda de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
@@ -2813,6 +2985,22 @@ window.LANG_CATALOGO = {
   "cat.item.bastsword_obsidiana_ferro.nome": {
     "en": "Iron Obsidian Bastard Sword",
     "pt": "Espada Bastarda de Obsidiana de Ferro"
+  },
+  "cat.item.bastsword_obsidiana_ferro__vampiro_anciao_mais_1.desc": {
+    "en": "",
+    "pt": "Espada Bastarda de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.bastsword_obsidiana_ferro__vampiro_anciao_mais_1.nome": {
+    "en": "",
+    "pt": "Espada Bastarda de Obsidiana de Ferro Mágico +1"
+  },
+  "cat.item.bastsword_obsidiana_ferro__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Espada Bastarda de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.bastsword_obsidiana_ferro__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Espada Bastarda de Obsidiana de Ferro Mágico +1"
   },
   "cat.item.bastsword_prata.desc": {
     "en": "Silver Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 19–20. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
@@ -2995,8 +3183,8 @@ window.LANG_CATALOGO = {
     "pt": "Boina do Alerta"
   },
   "cat.item.boina_batedor.desc": {
-    "en": "+1 vision while equipped.",
-    "pt": "+1 de visão enquanto equipada."
+    "en": "+1 vision and +1 Perception while equipped.",
+    "pt": "+1 de visão e +1 de Percepção enquanto equipada."
   },
   "cat.item.boina_batedor.nome": {
     "en": "Scout's Beret",
@@ -3042,6 +3230,22 @@ window.LANG_CATALOGO = {
     "en": "Quarterstaff",
     "pt": "Bordão"
   },
+  "cat.item.bordao_basalto_oxis.desc": {
+    "en": "Oxis Basalt Quarterstaff: 1d6 bludgeoning damage, using Strength or Dexterity. On a natural 20, the target makes a Fortitude save or is stunned. Natural critical on 19–20. Oxis Basalt is polished black stone with an onyx-like shine and widens the critical threat range by 1.",
+    "pt": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.bordao_basalto_oxis.nome": {
+    "en": "Oxis Basalt Quarterstaff",
+    "pt": "Bordão de Basalto Óxis"
+  },
+  "cat.item.bordao_basalto_oxis_magica.desc": {
+    "en": "Oxis Basalt Quarterstaff: 1d6 bludgeoning damage, using Strength or Dexterity. On a natural 20, the target makes a Fortitude save or is stunned. Natural critical on 19–20. Oxis Basalt is polished black stone with an onyx-like shine and widens the critical threat range by 1. Rare magical enchantment: +1 to attack rolls and damage.",
+    "pt": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.bordao_basalto_oxis_magica.nome": {
+    "en": "Oxis Basalt Quarterstaff +1",
+    "pt": "Bordão de Basalto Óxis Mágica +1"
+  },
   "cat.item.bordao_horizonte_despedacado.desc": {
     "en": "Legendary magical quarterstaff: +4 to hit and damage, 1d6 bludgeoning using Strength or Dexterity, and retains the standard staff's natural-20 stun. Once every 10 rounds, as a main action, releases a straight rupture wave up to 4 squares; creatures in its path take 4d6 magical damage (Reflex DC 16 halves it) and those who fail are pushed back 3 squares. Cleric, Bard, Rogue, Paladin, and Warrior.",
     "pt": "Raridade: Lendária. Bordão mágico +4 no acerto e no dano; causa 1d6 contundente usando Força ou Destreza e mantém o efeito de atordoamento em 20 natural. Uma vez a cada 10 rodadas, como ação principal, libera uma ruptura em linha reta de até 4 casas: criaturas no caminho sofrem 4d6 de dano mágico (Reflexos CD 16 reduz à metade). Quem falhar no teste é empurrado 3 casas. Uso de Clérigo, Bardo, Ladino, Paladino e Guerreiro."
@@ -3058,6 +3262,14 @@ window.LANG_CATALOGO = {
     "en": "Fractured Horizon Staff",
     "pt": "Bordão do Horizonte Partido"
   },
+  "cat.item.bordao_magica.desc": {
+    "en": "",
+    "pt": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.bordao_magica.nome": {
+    "en": "",
+    "pt": "Bordão Mágica +1"
+  },
   "cat.item.bordao_prata.desc": {
     "en": "Silver Quarterstaff: 1d6 bludgeoning damage, using Strength or Dexterity. On a natural 20, the target makes a Fortitude save or is stunned. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
     "pt": "Bordão de Prata: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
@@ -3065,6 +3277,14 @@ window.LANG_CATALOGO = {
   "cat.item.bordao_prata.nome": {
     "en": "Silver Quarterstaff",
     "pt": "Bordão de Prata"
+  },
+  "cat.item.bordao_prata_magica.desc": {
+    "en": "",
+    "pt": "Bordão de Prata: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.bordao_prata_magica.nome": {
+    "en": "",
+    "pt": "Bordão de Prata Mágica +1"
   },
   "cat.item.bordao_punho_ferro.desc": {
     "en": "Very rare magical quarterstaff: +1 to hit and damage and 1d6 bludgeoning using Strength or Dexterity. On a natural 20, the iron fist forces Fortitude DC 15; failure stuns the target and costs it its next turn. Cleric, Bard, Rogue, Paladin, and Warrior.",
@@ -3102,6 +3322,38 @@ window.LANG_CATALOGO = {
     "en": "Boots of the Long Stride",
     "pt": "Bota dos passos largos"
   },
+  "cat.item.botas_contratempo.desc": {
+    "en": "+1 to Reflex saves and +1 initiative while equipped.",
+    "pt": "+1 nos testes de Reflexos e +1 de iniciativa enquanto equipada."
+  },
+  "cat.item.botas_contratempo.nome": {
+    "en": "Offbeat Boots",
+    "pt": "Botas do Contratempo"
+  },
+  "cat.item.botas_guarda_pedra.desc": {
+    "en": "+1 Armor Class while equipped.",
+    "pt": "+1 de Classe de Armadura enquanto equipada."
+  },
+  "cat.item.botas_guarda_pedra.nome": {
+    "en": "Stoneguard Boots",
+    "pt": "Botas da Guarda de Pedra"
+  },
+  "cat.item.botas_passada_flamejante.desc": {
+    "en": "After moving on your turn, your first successful melee attack deals +1d4 fire damage. Misses do not consume the effect. 4-round cooldown; reactions do not trigger it. The movement trail is visual only.",
+    "pt": "Depois de se mover no seu turno, seu primeiro ataque corpo a corpo que acertar causa +1d4 de dano de fogo. Erros não consomem o efeito. Recarga de 4 rodadas; reações não ativam. O rastro de fogo durante o movimento é apenas visual."
+  },
+  "cat.item.botas_passada_flamejante.nome": {
+    "en": "Flamebound Stride Boots",
+    "pt": "Botas da Passada Flamejante"
+  },
+  "cat.item.botas_passo_espectral.desc": {
+    "en": "+1 movement while equipped. Grants Ghost Step: for 1d4 rounds, +2 movement and lets you move through object-occupied tiles (not walls or creatures). Costs 4 hunger/4 thirst; 5-round cooldown.",
+    "pt": "+1 de movimento enquanto equipadas. Concedem a técnica Passo Fantasma: por 1d4 rodadas, +2 de movimento e atravessa casas ocupadas por objetos (não paredes nem criaturas). Custo 4 de fome/4 de sede; recarga de 5 rodadas."
+  },
+  "cat.item.botas_passo_espectral.nome": {
+    "en": "Spectral Step Boots",
+    "pt": "Botas do Passo Espectral"
+  },
   "cat.item.botas_passo_felino.desc": {
     "en": "+2 Dexterity while equipped.",
     "pt": "+2 de Destreza enquanto equipada."
@@ -3109,6 +3361,22 @@ window.LANG_CATALOGO = {
   "cat.item.botas_passo_felino.nome": {
     "en": "Feline Step Boots",
     "pt": "Botas do Passo Felino"
+  },
+  "cat.item.botas_passo_silencioso.desc": {
+    "en": "+2 Stealth on the Hide in Shadows check while equipped.",
+    "pt": "+2 em Furtividade no teste de Esconder-se nas Sombras enquanto equipada."
+  },
+  "cat.item.botas_passo_silencioso.nome": {
+    "en": "Silent Step Boots",
+    "pt": "Botas do Passo Silencioso"
+  },
+  "cat.item.botas_vau_seguro.desc": {
+    "en": "While equipped, ignores movement penalties from shallow and deep water, desert sand, and swamps. Armor still affects movement cost in water.",
+    "pt": "Enquanto equipada, ignora as penalidades de movimento da água rasa e profunda, areia do deserto e pântano. Armaduras ainda afetam o custo de movimento na água."
+  },
+  "cat.item.botas_vau_seguro.nome": {
+    "en": "Safe Ford Boots",
+    "pt": "Botas do Vau Seguro"
   },
   "cat.item.bote_da_serpente.desc": {
     "en": "Bonus action. Increase Dexterity by 1d4+1 for 1d6+4 rounds, applying its normal modifiers to attacks, damage, AC, Reflex saves, initiative, vision radius, Dexterity checks, and Bard instrument ability DCs. Drinking another renews the duration without stacking the bonus.",
@@ -3169,6 +3437,14 @@ window.LANG_CATALOGO = {
   "cat.item.cajado_madeira.nome": {
     "en": "Wooden Staff",
     "pt": "Cajado de Madeira"
+  },
+  "cat.item.cajado_madeira_basalto_oxis.desc": {
+    "en": "Oxis Basalt Wooden Staff: 1d6 bludgeoning damage, using Strength or Dexterity. Range: any adjacent square. Natural critical on 19–20. Oxis Basalt is polished black stone with an onyx-like shine and widens the critical threat range by 1.",
+    "pt": "Cajado de Madeira: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.cajado_madeira_basalto_oxis.nome": {
+    "en": "Oxis Basalt Wooden Staff",
+    "pt": "Cajado de Madeira de Basalto Óxis"
   },
   "cat.item.caldo_revigorante.desc": {
     "en": "Portable nourishing broth. Restores 5 HP, 10 hunger, and 10 thirst.",
@@ -3263,8 +3539,8 @@ window.LANG_CATALOGO = {
     "pt": "Chapéu do Arquimago Superior"
   },
   "cat.item.chapeu_aventureiro.desc": {
-    "en": "+1 vision and +1 initiative while equipped.",
-    "pt": "+1 de visão e +1 de iniciativa enquanto equipado."
+    "en": "+1 vision, +1 initiative, and +5 maximum hunger and thirst while equipped.",
+    "pt": "+1 de visão, +1 de iniciativa e +5 aos máximos de fome e sede enquanto equipado."
   },
   "cat.item.chapeu_aventureiro.nome": {
     "en": "Adventurer's Hat",
@@ -3295,8 +3571,8 @@ window.LANG_CATALOGO = {
     "pt": "Chapéu do Conjurador"
   },
   "cat.item.chapeu_explorador.desc": {
-    "en": "+2 vision and +1 to attacks while equipped.",
-    "pt": "+2 de visão e +1 nos ataques enquanto equipado."
+    "en": "+2 vision, +1 to attacks, and +4 maximum hunger and thirst while equipped.",
+    "pt": "+2 de visão, +1 nos ataques e +4 aos máximos de fome e sede enquanto equipado."
   },
   "cat.item.chapeu_explorador.nome": {
     "en": "Explorer's Hat",
@@ -3304,11 +3580,59 @@ window.LANG_CATALOGO = {
   },
   "cat.item.chicote.desc": {
     "en": "Whip: 1d4 slashing damage, using Dexterity. Range: 2 squares in a straight line. Can be used in the off hand for an extra attack, replacing the shield.",
-    "pt": "Chicote: 1d4 de dano cortante, usando Destreza. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo."
+    "pt": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo."
   },
   "cat.item.chicote.nome": {
     "en": "Whip",
     "pt": "Chicote"
+  },
+  "cat.item.chicote__vampiro_anciao_mais_1.desc": {
+    "en": "",
+    "pt": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.chicote__vampiro_anciao_mais_1.nome": {
+    "en": "",
+    "pt": "Chicote Mágico +1"
+  },
+  "cat.item.chicote__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.chicote__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Chicote Mágico +1"
+  },
+  "cat.item.chicote_cristal_actus.desc": {
+    "en": "Actus Crystal Whip: 1d4 slashing damage, using Dexterity. Range: 2 squares in a straight line. Can be used in the off hand for an extra attack, replacing the shield. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.chicote_cristal_actus.nome": {
+    "en": "Actus Crystal Whip",
+    "pt": "Chicote de Cristal Actus"
+  },
+  "cat.item.chicote_cristal_actus__vampiro_anciao_mais_1.desc": {
+    "en": "",
+    "pt": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.chicote_cristal_actus__vampiro_anciao_mais_1.nome": {
+    "en": "",
+    "pt": "Chicote de Cristal Actus Mágico +1"
+  },
+  "cat.item.chicote_cristal_actus__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.chicote_cristal_actus__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Chicote de Cristal Actus Mágico +1"
+  },
+  "cat.item.chicote_cristal_actus_magica.desc": {
+    "en": "Actus Crystal Whip: 1d4 slashing damage, using Dexterity. Range: 2 squares in a straight line. Can be used in the off hand for an extra attack, replacing the shield. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1. Rare magical enchantment: +1 to attack rolls and damage.",
+    "pt": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.chicote_cristal_actus_magica.nome": {
+    "en": "Actus Crystal Whip +1",
+    "pt": "Chicote de Cristal Actus Mágica +1"
   },
   "cat.item.chicote_encore.desc": {
     "en": "Very rare magical Bard-only whip: 1d4 slashing damage using Dexterity, range 2, and usable in the off hand. When equipped with Bagpipes, once every 10 rounds after the initial Improvisation roll, the Bard may replace any result with an Encore and roll its two extra results normally, or turn a natural 12 into a Great Encore. Either choice starts the same 10-round cooldown. No flat attack or damage bonus.",
@@ -3326,13 +3650,29 @@ window.LANG_CATALOGO = {
     "en": "Fire Whip",
     "pt": "Chicote de Fogo"
   },
+  "cat.item.chicote_magica.desc": {
+    "en": "",
+    "pt": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.chicote_magica.nome": {
+    "en": "",
+    "pt": "Chicote Mágica +1"
+  },
   "cat.item.chicote_prata.desc": {
     "en": "Silver Whip: 1d4 slashing damage, using Dexterity. Range: 2 squares in a straight line. Can be used in the off hand for an extra attack, replacing the shield. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
-    "pt": "Chicote de Prata: 1d4 de dano cortante, usando Destreza. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
+    "pt": "Chicote de Prata: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.chicote_prata.nome": {
     "en": "Silver Whip",
     "pt": "Chicote de Prata"
+  },
+  "cat.item.chicote_prata_magica.desc": {
+    "en": "",
+    "pt": "Chicote de Prata: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.chicote_prata_magica.nome": {
+    "en": "",
+    "pt": "Chicote de Prata Mágica +1"
   },
   "cat.item.choque_do_trovao.desc": {
     "en": "Very rare magical warhammer: 1d8 bludgeoning + Strength, +1 to hit and damage, and +1d4 lightning damage on each hit. On a critical hit, a surviving target makes a Strength check (DC 13) or is pushed 1 square away. As a principal action, the wielder releases a pulse that hits all creatures in the eight adjacent squares, including allies but not the wielder, for 2d6 lightning damage (Reflex DC 13 halves). Recharge: 10 rounds. Cleric, Paladin, and Warrior only.",
@@ -3343,32 +3683,32 @@ window.LANG_CATALOGO = {
     "pt": "Choque do Trovão"
   },
   "cat.item.cinto_arsenal_encantado.desc": {
-    "en": "While equipped, provides 4 pockets for throwables, bottled effects, potions and poisons, each holding up to 8 identical units, plus 1 quiver slot for up to 40 arrows or bolts. Contents remain stored when unequipped.",
-    "pt": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções e venenos, cada um com até 8 unidades iguais, e 1 espaço de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo."
+    "en": "While equipped, provides 4 pockets for throwables, bottled effects, potions, poisons, rations, water bottles or flasks, beer mugs, wine, rum, absinthe, and mead, each holding up to 8 identical units, plus 1 quiver slot for up to 40 arrows or bolts. Contents remain stored when unequipped.",
+    "pt": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas, cada um com até 8 unidades iguais, e 1 espaço de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo."
   },
   "cat.item.cinto_arsenal_encantado.nome": {
     "en": "Enchanted Arsenal Belt",
     "pt": "Cinto-Arsenal Encantado"
   },
   "cat.item.cinto_com_bolsos.desc": {
-    "en": "While equipped, provides 2 pockets for throwables, bottled effects, potions and poisons. Each pocket holds up to 4 identical units. Items remain in the belt when it is unequipped and are inaccessible until it is equipped again.",
-    "pt": "Equipado, oferece 2 bolsos para arremessáveis, frascos de efeito, poções e venenos. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto quando ele é desequipado e ficam inacessíveis até ser equipado novamente."
+    "en": "While equipped, provides 2 pockets for throwables, bottled effects, potions, poisons, rations, water bottles or flasks, beer mugs, wine, rum, absinthe, and mead. Each pocket holds up to 4 identical units. Items remain in the belt and are inaccessible until it is equipped again.",
+    "pt": "Equipado, oferece 2 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto ao desequipar e ficam inacessíveis até equipá-lo novamente."
   },
   "cat.item.cinto_com_bolsos.nome": {
     "en": "Pocket Belt",
     "pt": "Cinto com Bolsos"
   },
   "cat.item.cinto_utilidades.desc": {
-    "en": "While equipped, provides 4 pockets for throwables, bottled effects, potions and poisons. Each pocket holds up to 4 identical units. Items remain in the belt when it is unequipped and are inaccessible until it is equipped again.",
-    "pt": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções e venenos. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto quando ele é desequipado e ficam inacessíveis até ser equipado novamente."
+    "en": "While equipped, provides 4 pockets for throwables, bottled effects, potions, poisons, rations, water bottles or flasks, beer mugs, wine, rum, absinthe, and mead. Each pocket holds up to 4 identical units. Items remain in the belt and are inaccessible until it is equipped again.",
+    "pt": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto ao desequipar e ficam inacessíveis até equipá-lo novamente."
   },
   "cat.item.cinto_utilidades.nome": {
     "en": "Utility Belt",
     "pt": "Cinto de Utilidades"
   },
   "cat.item.cinto_utilidades_aprimorado.desc": {
-    "en": "While equipped, provides 4 pockets for throwables, bottled effects, potions and poisons. Each pocket holds up to 8 identical units. Items remain in the belt when it is unequipped and are inaccessible until it is equipped again.",
-    "pt": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções e venenos. Cada bolso guarda até 8 unidades iguais. Os itens permanecem no cinto quando ele é desequipado e ficam inacessíveis até ser equipado novamente."
+    "en": "While equipped, provides 4 pockets for throwables, bottled effects, potions, poisons, rations, water bottles or flasks, beer mugs, wine, rum, absinthe, and mead. Each pocket holds up to 8 identical units. Items remain in the belt and are inaccessible until it is equipped again.",
+    "pt": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas. Cada bolso guarda até 8 unidades iguais. Os itens permanecem no cinto ao desequipar e ficam inacessíveis até equipá-lo novamente."
   },
   "cat.item.cinto_utilidades_aprimorado.nome": {
     "en": "Improved Utility Belt",
@@ -3381,6 +3721,14 @@ window.LANG_CATALOGO = {
   "cat.item.cinzas_ardentes.nome": {
     "en": "Burning Ashes",
     "pt": "Cinzas Ardentes"
+  },
+  "cat.item.cinzas_ardentes_mais_2.desc": {
+    "en": "",
+    "pt": "Raridade: Muito rara. Espada longa mágica +1 no acerto e no dano; cada acerto causa +1d4 de fogo e deixa o alvo queimando por 1d4 rodadas, sofrendo 1 de fogo por rodada. A duração não se soma: novos acertos mantêm o maior valor. Em crítico, causa mais 1d6 de fogo. Mantém crítico natural com 19–20. Uso de Bardo, Ladino, Paladino e Guerreiro. Encantamento +2: +2 no acerto e no dano."
+  },
+  "cat.item.cinzas_ardentes_mais_2.nome": {
+    "en": "",
+    "pt": "Cinzas Ardentes +2"
   },
   "cat.item.cinzas_ardentes_mais_3.desc": {
     "en": "Rarity: Legendary. Magic longsword, +3 to hit and damage; each hit deals +1d4 fire and sets the target ablaze for 1d4 rounds, taking 1 fire damage per round. The duration does not stack: new hits keep the highest value. On a critical hit, deals an extra 2d6 fire. Keeps a natural 19–20 critical range. Usable by Bard, Rogue, Paladin and Warrior.",
@@ -3414,6 +3762,62 @@ window.LANG_CATALOGO = {
     "en": "Superior Alchemical Glue",
     "pt": "Cola Alquímica Superior"
   },
+  "cat.item.cota_coracao_ferro.desc": {
+    "en": "Magical chainmail: retains +4 AC and grants +4 maximum HP and +1 to all saving throws while equipped.",
+    "pt": "Cota de malha mágica: mantém +4 CA e concede +4 de vida máxima e +1 em todos os testes de resistência enquanto equipada."
+  },
+  "cat.item.cota_coracao_ferro.nome": {
+    "en": "Ironheart Chainmail",
+    "pt": "Cota do Coração de Ferro"
+  },
+  "cat.item.cota_malha_mais_1.desc": {
+    "en": "Chainmail +1: grants +1 AC over ordinary chainmail (+5 AC total), +1 to all saving throws, and tolerates 1 corrosion level without penalty; the next two levels reduce AC and the following level destroys the armor.",
+    "pt": "Cota de Malha +1: concede +1 CA sobre a cota comum (+5 CA total), +1 em todos os testes de resistência e tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes reduzem a CA e o próximo nível destrói a peça."
+  },
+  "cat.item.cota_malha_mais_1.nome": {
+    "en": "Chainmail +1",
+    "pt": "Cota de Malha +1"
+  },
+  "cat.item.cota_ourico.desc": {
+    "en": "Magical chainmail covered in spikes. Once per round, the first attacker to hit the wearer with a melee attack automatically takes 1d4 piercing damage.",
+    "pt": "Cota de malha mágica coberta de espinhos. Uma vez por rodada, o primeiro atacante que acertar o usuário com um ataque corpo a corpo sofre automaticamente 1d4 de dano perfurante."
+  },
+  "cat.item.cota_ourico.nome": {
+    "en": "Hedgehog Chainmail",
+    "pt": "Cota do Ouriço"
+  },
+  "cat.item.cota_passo_ferro.desc": {
+    "en": "Magical chainmail: grants +4 AC and +1 square of movement while equipped.",
+    "pt": "Cota de malha mágica: concede +4 CA e +1 quadrado de movimento enquanto equipada."
+  },
+  "cat.item.cota_passo_ferro.nome": {
+    "en": "Ironstride Chainmail",
+    "pt": "Cota do Passo de Ferro"
+  },
+  "cat.item.couro_da_fera.desc": {
+    "en": "Magical light leather armor: +2 Armor Class and +1 melee attack damage while equipped. Can be corroded by the Organic Devourer.",
+    "pt": "Armadura de couro mágica leve: +2 de Classe de Armadura e +1 de dano em ataques corpo a corpo enquanto equipada. Pode ser corroída pelo Devorador Orgânico."
+  },
+  "cat.item.couro_da_fera.nome": {
+    "en": "Beast's Leather Armor",
+    "pt": "Couro da Fera"
+  },
+  "cat.item.couro_do_andarilho.desc": {
+    "en": "Magical light leather armor: +2 Armor Class and +5 to maximum hunger and thirst while equipped. Can be corroded by the Organic Devourer.",
+    "pt": "Armadura de couro mágica leve: +2 de Classe de Armadura e +5 aos máximos de fome e sede enquanto equipada. Pode ser corroída pelo Devorador Orgânico."
+  },
+  "cat.item.couro_do_andarilho.nome": {
+    "en": "Wanderer's Leather Armor",
+    "pt": "Couro do Andarilho"
+  },
+  "cat.item.couro_do_vigor.desc": {
+    "en": "Magical light leather armor: +2 Armor Class and +2 maximum HP while equipped. Can be corroded by the Organic Devourer.",
+    "pt": "Armadura de couro mágica leve: +2 de Classe de Armadura e +2 de vida máxima enquanto equipada. Pode ser corroída pelo Devorador Orgânico."
+  },
+  "cat.item.couro_do_vigor.nome": {
+    "en": "Leather Armor of Vigor",
+    "pt": "Couro do Vigor"
+  },
   "cat.item.dagger.desc": {
     "en": "Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield.",
     "pt": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo."
@@ -3430,6 +3834,30 @@ window.LANG_CATALOGO = {
     "en": "Damascus Steel Dagger",
     "pt": "Adaga de Aço Damasco"
   },
+  "cat.item.dagger_aco_damasco_magica.desc": {
+    "en": "",
+    "pt": "Adaga de Aço Damasco: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.dagger_aco_damasco_magica.nome": {
+    "en": "",
+    "pt": "Adaga de Aço Damasco Mágica +1"
+  },
+  "cat.item.dagger_cristal_actus.desc": {
+    "en": "Actus Crystal Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.dagger_cristal_actus.nome": {
+    "en": "Actus Crystal Dagger",
+    "pt": "Adaga de Cristal Actus"
+  },
+  "cat.item.dagger_cristal_actus_magica.desc": {
+    "en": "Actus Crystal Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1. Rare magical enchantment: +1 to attack rolls and damage.",
+    "pt": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.dagger_cristal_actus_magica.nome": {
+    "en": "Actus Crystal Dagger +1",
+    "pt": "Adaga de Cristal Actus Mágica +1"
+  },
   "cat.item.dagger_liga_titanio.desc": {
     "en": "Titanium Alloy Dagger: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
     "pt": "Adaga de Liga de Titânio: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
@@ -3437,6 +3865,22 @@ window.LANG_CATALOGO = {
   "cat.item.dagger_liga_titanio.nome": {
     "en": "Titanium Alloy Dagger",
     "pt": "Adaga de Liga de Titânio"
+  },
+  "cat.item.dagger_liga_titanio_magica.desc": {
+    "en": "",
+    "pt": "Adaga de Liga de Titânio: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.dagger_liga_titanio_magica.nome": {
+    "en": "",
+    "pt": "Adaga de Liga de Titânio Mágica +1"
+  },
+  "cat.item.dagger_magica.desc": {
+    "en": "",
+    "pt": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.dagger_magica.nome": {
+    "en": "",
+    "pt": "Adaga Mágica +1"
   },
   "cat.item.dagger_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Dagger: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
@@ -3446,6 +3890,14 @@ window.LANG_CATALOGO = {
     "en": "Iron Obsidian Dagger",
     "pt": "Adaga de Obsidiana de Ferro"
   },
+  "cat.item.dagger_obsidiana_ferro_magica.desc": {
+    "en": "",
+    "pt": "Adaga de Obsidiana de Ferro: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.dagger_obsidiana_ferro_magica.nome": {
+    "en": "",
+    "pt": "Adaga de Obsidiana de Ferro Mágica +1"
+  },
   "cat.item.dagger_prata.desc": {
     "en": "Silver Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
     "pt": "Adaga de Prata: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
@@ -3453,6 +3905,14 @@ window.LANG_CATALOGO = {
   "cat.item.dagger_prata.nome": {
     "en": "Silver Dagger",
     "pt": "Adaga de Prata"
+  },
+  "cat.item.dagger_prata_magica.desc": {
+    "en": "",
+    "pt": "Adaga de Prata: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.dagger_prata_magica.nome": {
+    "en": "",
+    "pt": "Adaga de Prata Mágica +1"
   },
   "cat.item.dente_da_fera.desc": {
     "en": "Beast Fang: 1d6 slashing damage, using Strength or Dexterity. Can also be thrown up to 3 squares.",
@@ -3481,6 +3941,22 @@ window.LANG_CATALOGO = {
   "cat.item.elixir_depurativo.nome": {
     "en": "Purifying Elixir",
     "pt": "Elixir Depurativo"
+  },
+  "cat.item.elmo_vanguarda.desc": {
+    "en": "+1 Armor Class and +2 initiative while equipped. For Warrior, Paladin, and Cleric only.",
+    "pt": "+1 de Classe de Armadura e +2 de iniciativa enquanto equipado. Uso exclusivo de Guerreiro, Paladino e Clérigo."
+  },
+  "cat.item.elmo_vanguarda.nome": {
+    "en": "Vanguard Helm",
+    "pt": "Elmo da Vanguarda"
+  },
+  "cat.item.elmo_vontade_ferro.desc": {
+    "en": "+1 Armor Class and +2 Will saves while equipped. For Warrior, Paladin, and Cleric only.",
+    "pt": "+1 de Classe de Armadura e +2 nos testes de Vontade enquanto equipado. Uso exclusivo de Guerreiro, Paladino e Clérigo."
+  },
+  "cat.item.elmo_vontade_ferro.nome": {
+    "en": "Iron Will Helm",
+    "pt": "Elmo da Vontade de Ferro"
   },
   "cat.item.ensaio_sobre_a_cegueira.desc": {
     "en": "Potent poison made from the milky sap of poisonous plants causes blindness.",
@@ -3698,6 +4174,14 @@ window.LANG_CATALOGO = {
     "en": "Magic Damascus Steel Two-Handed Sword +1",
     "pt": "Espada de 2 Mãos de Aço Damasco Mágica +1"
   },
+  "cat.item.espada2m_cristal_actus.desc": {
+    "en": "Actus Crystal Two-Handed Sword: 2d6 slashing damage, using Strength. Requires both hands. Natural critical on 18–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Espada de 2 Mãos: 2d6 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.espada2m_cristal_actus.nome": {
+    "en": "Actus Crystal Two-Handed Sword",
+    "pt": "Espada de 2 Mãos de Cristal Actus"
+  },
   "cat.item.espada2m_liga_titanio.desc": {
     "en": "Titanium Alloy Two-Handed Sword: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
     "pt": "Espada de 2 Mãos de Liga de Titânio: 2d6 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
@@ -3902,6 +4386,22 @@ window.LANG_CATALOGO = {
     "en": "Arrows (×10)",
     "pt": "Flechas (×10)"
   },
+  "cat.item.flechas_cristal_actus.desc": {
+    "en": "Pack of 10 arrows. A shot that hits on a natural 19 or 20 is a critical hit. If the bow already has a wider critical range, the wider range applies; the ranges do not stack. One arrow is consumed on every shot, even on a miss.",
+    "pt": "Pacote com 10 flechas. Cada disparo que acerta com resultado natural 19 ou 20 é crítico. Se a arma já tiver margem crítica mais ampla, prevalece a da arma; as faixas não se somam. Uma flecha é consumida a cada disparo, mesmo que erre."
+  },
+  "cat.item.flechas_cristal_actus.nome": {
+    "en": "Actus Crystal Arrows (×10)",
+    "pt": "Flechas de Cristal Actus (×10)"
+  },
+  "cat.item.flechas_cristal_fragmentacao.desc": {
+    "en": "Pack of 10 arrows. Does not widen the critical range. On a critical hit, uses a ×3 multiplier on the weapon die plus the attribute modifier, replacing the weapon's normal critical multiplier without stacking. Fixed bonuses and separate extra damage are added normally and are not multiplied. One arrow is consumed on every shot, even on a miss.",
+    "pt": "Pacote com 10 flechas. Não amplia a margem crítica. Em um acerto crítico, usa multiplicador ×3 no dado da arma + modificador do atributo, substituindo o multiplicador crítico normal da arma, sem acumular. Bônus fixos e danos adicionais são somados normalmente, sem multiplicação. Uma flecha é consumida a cada disparo, mesmo que erre."
+  },
+  "cat.item.flechas_cristal_fragmentacao.nome": {
+    "en": "Fragmentation Crystal Arrows (×10)",
+    "pt": "Flechas de Cristal de Fragmentação (×10)"
+  },
   "cat.item.flechas_explosivas.desc": {
     "en": "Pack of 5 arrows. On a hit, deals +1d6 physical damage to the target and 1d6 to other creatures within radius 1 (Reflex DC 12 halves the damage). The blast can hit allies.",
     "pt": "Pacote com 5 flechas. Ao acertar, causa +1d6 de dano físico ao alvo e 1d6 às outras criaturas em raio 1 (Reflexos CD 12 reduz à metade). A explosão pode atingir aliados."
@@ -4002,6 +4502,14 @@ window.LANG_CATALOGO = {
     "en": "Damascus Steel Chain Hook",
     "pt": "Gancho de Corrente de Aço Damasco"
   },
+  "cat.item.gancho_corrente_cristal_actus.desc": {
+    "en": "Actus Crystal Chain Hook: Mundane one-handed hook: 1d6 piercing using Dexterity, 3-square straight-line reach with line of sight. Once every 10 rounds, a hit forces Fortitude DC 13; on a failure, pull the target up to 2 squares toward you. Obstacles and creatures block the pull; a target pulled into an abyss suffers the normal fall rules. Usable by Bard, Rogue, Paladin, and Warrior. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Gancho de Corrente mundano: causa 1d6 perfurante usando Destreza, alcança 3 casas em linha reta e exige linha de visão. Uma vez a cada 10 rodadas, ao acertar, o alvo testa Fortitude CD 13; se falhar, é puxado até 2 casas em direção ao portador. Obstáculos e criaturas bloqueiam o deslocamento; um alvo puxado para um abismo sofre a queda normal. Usável por Bardo, Ladino, Paladino e Guerreiro. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.gancho_corrente_cristal_actus.nome": {
+    "en": "Actus Crystal Chain Hook",
+    "pt": "Gancho de Corrente de Cristal Actus"
+  },
   "cat.item.gancho_corrente_liga_titanio.desc": {
     "en": "Titanium Alloy Chain Hook: Deals 1d6 piercing using Dexterity, reaches 3 squares in a straight line and requires line of sight. Once every 10 rounds, on a hit, the target makes a DC 13 Fortitude save; on a failure, it is pulled up to 2 squares toward the wielder. Obstacles and creatures block the pull; a target pulled into an abyss suffers the normal fall. Usable by Bard, Rogue, Paladin, and Warrior. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply normal penalties and the following level destroys the weapon.",
     "pt": "Gancho de Corrente de Liga de Titânio: causa 1d6 perfurante usando Destreza, alcança 3 casas em linha reta e exige linha de visão. Uma vez a cada 10 rodadas, ao acertar, o alvo testa Fortitude CD 13; se falhar, é puxado até 2 casas em direção ao portador. Obstáculos e criaturas bloqueiam o deslocamento; um alvo puxado para um abismo sofre a queda normal. Usável por Bardo, Ladino, Paladino e Guerreiro. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
@@ -4041,6 +4549,14 @@ window.LANG_CATALOGO = {
   "cat.item.gancho_escorpiao_superior_aco_damasco.nome": {
     "en": "Damascus Steel Superior Scorpion Hook",
     "pt": "Gancho do Escorpião Superior de Aço Damasco"
+  },
+  "cat.item.gancho_escorpiao_superior_cristal_actus.desc": {
+    "en": "Actus Crystal Superior Scorpion Hook: Superior mundane one-handed hook: 1d6 piercing using Dexterity, 5-square straight-line reach with line of sight. Once every 10 rounds, a hit forces Fortitude DC 13; on a failure, pull the target up to 3 squares toward you. Obstacles and creatures block the pull; a target pulled into an abyss suffers the normal fall rules. Usable by Bard, Rogue, Paladin, and Warrior. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Gancho do Escorpião Superior mundano: causa 1d6 perfurante usando Destreza, alcança 5 casas em linha reta e exige linha de visão. Uma vez a cada 10 rodadas, ao acertar, o alvo testa Fortitude CD 13; se falhar, é puxado até 3 casas em direção ao portador. Obstáculos e criaturas bloqueiam o deslocamento; um alvo puxado para um abismo sofre a queda normal. Usável por Bardo, Ladino, Paladino e Guerreiro. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.gancho_escorpiao_superior_cristal_actus.nome": {
+    "en": "Actus Crystal Superior Scorpion Hook",
+    "pt": "Gancho do Escorpião Superior de Cristal Actus"
   },
   "cat.item.gancho_escorpiao_superior_liga_titanio.desc": {
     "en": "Titanium Alloy Superior Scorpion Hook: Deals 1d6 piercing using Dexterity, reaches 5 squares in a straight line and requires line of sight. Once every 10 rounds, on a hit, the target makes a DC 13 Fortitude save; on a failure, it is pulled up to 3 squares toward the wielder. Obstacles and creatures block the pull; a target pulled into an abyss suffers the normal fall. Usable by Bard, Rogue, Paladin, and Warrior. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply normal penalties and the following level destroys the weapon.",
@@ -4091,8 +4607,8 @@ window.LANG_CATALOGO = {
     "pt": "Granada Superior"
   },
   "cat.item.grande_celebracao.desc": {
-    "en": "+75 hunger and +75 thirst for each hero • 12 coins per hero • once per city visit for the group",
-    "pt": "+75 de fome e +75 de sede para cada herói • 12 moedas por herói • uma vez por visita para o grupo"
+    "en": "+75 hunger and +75 thirst for each hero • 12 coins per hero",
+    "pt": "+75 de fome e +75 de sede para cada herói • 12 moedas por herói"
   },
   "cat.item.grande_celebracao.nome": {
     "en": "Grand Celebration",
@@ -4256,7 +4772,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.instrumento.desc": {
     "en": "Musical Instrument: — physical damage, using Dexterity.",
-    "pt": "Instrumento Musical: — de dano físico, usando Destreza."
+    "pt": "Instrumento Musical: — de dano físico, usando Força."
   },
   "cat.item.instrumento.nome": {
     "en": "Musical Instrument",
@@ -4436,7 +4952,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.lamina_do_vento.desc": {
     "en": "Wind Blade: 1d8 slashing damage, using Strength. Can also be thrown up to 1 square.",
-    "pt": "Lamina do Vento: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional."
+    "pt": "Lamina do Vento: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Concede Ataque Giratório: ação principal, custo de 4 de fome e 4 de sede. Uma única jogada de ataque contra os inimigos nos quatro quadrados ortogonais adjacentes, com dano separado por acerto. Recarga de 10 rodadas quando a técnica é concedida pela arma; se equipada pela Guilda, mantém a recarga da técnica."
   },
   "cat.item.lamina_do_vento.nome": {
     "en": "Wind Blade",
@@ -4482,6 +4998,14 @@ window.LANG_CATALOGO = {
     "en": "Damascus Steel Spear",
     "pt": "Lança de Aço Damasco"
   },
+  "cat.item.lanca_cristal_actus.desc": {
+    "en": "Actus Crystal Spear: 1d8 piercing damage, using Strength. Range: 2 orthogonal squares ahead or 1 adjacent diagonal square. Can also be thrown up to 4 squares. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Lança: 1d8 de dano perfurante, usando Força. Alcance: 2 casas ortogonais à frente ou 1 casa diagonal adjacente. Também pode ser arremessada até 4 casas. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.lanca_cristal_actus.nome": {
+    "en": "Actus Crystal Spear",
+    "pt": "Lança de Cristal Actus"
+  },
   "cat.item.lanca_curta.desc": {
     "en": "Short Spear: 1d6 piercing damage, using Strength. Can also be thrown up to 4 squares.",
     "pt": "Lança Curta: 1d6 de dano perfurante, usando Força. Também pode ser arremessada até 4 casas."
@@ -4505,6 +5029,14 @@ window.LANG_CATALOGO = {
   "cat.item.lanca_curta_aco_damasco_magica.nome": {
     "en": "Magic Damascus Steel Short Spear +1",
     "pt": "Lança Curta de Aço Damasco Mágica +1"
+  },
+  "cat.item.lanca_curta_cristal_actus.desc": {
+    "en": "Actus Crystal Short Spear: 1d6 piercing damage, using Strength. Can also be thrown up to 4 squares. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Lança Curta: 1d6 de dano perfurante, usando Força. Também pode ser arremessada até 4 casas. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.lanca_curta_cristal_actus.nome": {
+    "en": "Actus Crystal Short Spear",
+    "pt": "Lança Curta de Cristal Actus"
   },
   "cat.item.lanca_curta_liga_titanio.desc": {
     "en": "Titanium Alloy Short Spear: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
@@ -4577,6 +5109,14 @@ window.LANG_CATALOGO = {
   "cat.item.lanca_enorme_aco_damasco_magica.nome": {
     "en": "Magic Damascus Steel Huge Spear +1",
     "pt": "Lança Enorme de Aço Damasco Mágica +1"
+  },
+  "cat.item.lanca_enorme_cristal_actus.desc": {
+    "en": "Actus Crystal Huge Spear: Deals 1d10 piercing + Strength, reaches 2 squares in an orthogonal line or 1 square diagonally, and can be thrown up to 3 squares. Heroes need both hands; ogres can wield it in one hand. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Lança Enorme: causa 1d10 perfurante + Força, alcança 2 casas em linha ortogonal ou 1 casa na diagonal e pode ser arremessada até 3 casas. Exige duas mãos de heróis; ogros conseguem empunhá-la com uma mão. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.lanca_enorme_cristal_actus.nome": {
+    "en": "Actus Crystal Huge Spear",
+    "pt": "Lança Enorme de Cristal Actus"
   },
   "cat.item.lanca_enorme_liga_titanio.desc": {
     "en": "Titanium Alloy Huge Spear: Deals 1d10 piercing + Strength, reaches 2 squares in an orthogonal line or 1 square diagonally, and can be thrown up to 3 squares. Heroes need both hands; ogres can wield it in one hand. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply normal penalties and the following level destroys the weapon.",
@@ -4774,6 +5314,14 @@ window.LANG_CATALOGO = {
     "en": "Long Sword",
     "pt": "Espada Longa"
   },
+  "cat.item.longsword__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.longsword__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Espada Longa Mágico +1"
+  },
   "cat.item.longsword_aco_damasco.desc": {
     "en": "Damascus Steel Longsword: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
     "pt": "Espada Longa de Aço Damasco: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
@@ -4781,6 +5329,14 @@ window.LANG_CATALOGO = {
   "cat.item.longsword_aco_damasco.nome": {
     "en": "Damascus Steel Longsword",
     "pt": "Espada Longa de Aço Damasco"
+  },
+  "cat.item.longsword_aco_damasco__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Espada Longa de Aço Damasco: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.longsword_aco_damasco__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Espada Longa de Aço Damasco Mágico +1"
   },
   "cat.item.longsword_aco_damasco_magica.desc": {
     "en": "Damascus Steel Longsword: 1d8 slashing damage, using Strength. Natural critical on 19–20. Nonmagical Damascus Steel variant; +1 to attack rolls, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply normal penalties and the following level destroys the weapon.",
@@ -4790,6 +5346,30 @@ window.LANG_CATALOGO = {
     "en": "Magic Damascus Steel Longsword +1",
     "pt": "Espada Longa de Aço Damasco Mágica +1"
   },
+  "cat.item.longsword_cristal_actus.desc": {
+    "en": "Actus Crystal Long Sword: 1d8 slashing damage, using Strength. Natural critical on 18–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.longsword_cristal_actus.nome": {
+    "en": "Actus Crystal Long Sword",
+    "pt": "Espada Longa de Cristal Actus"
+  },
+  "cat.item.longsword_cristal_actus__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.longsword_cristal_actus__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Espada Longa de Cristal Actus Mágico +1"
+  },
+  "cat.item.longsword_cristal_actus_magica.desc": {
+    "en": "Actus Crystal Long Sword: 1d8 slashing damage, using Strength. Natural critical on 18–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1. Rare magical enchantment: +1 to attack rolls and damage.",
+    "pt": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.longsword_cristal_actus_magica.nome": {
+    "en": "Actus Crystal Long Sword +1",
+    "pt": "Espada Longa de Cristal Actus Mágica +1"
+  },
   "cat.item.longsword_liga_titanio.desc": {
     "en": "Titanium Alloy Longsword: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
     "pt": "Espada Longa de Liga de Titânio: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
@@ -4797,6 +5377,14 @@ window.LANG_CATALOGO = {
   "cat.item.longsword_liga_titanio.nome": {
     "en": "Titanium Alloy Longsword",
     "pt": "Espada Longa de Liga de Titânio"
+  },
+  "cat.item.longsword_liga_titanio__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Espada Longa de Liga de Titânio: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.longsword_liga_titanio__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Espada Longa de Liga de Titânio Mágico +1"
   },
   "cat.item.longsword_liga_titanio_magica.desc": {
     "en": "Titanium Alloy Longsword: 1d8 slashing damage, using Strength. Natural critical on 19–20. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply normal penalties and the following level destroys the weapon.",
@@ -4822,6 +5410,14 @@ window.LANG_CATALOGO = {
     "en": "Iron Obsidian Longsword",
     "pt": "Espada Longa de Obsidiana de Ferro"
   },
+  "cat.item.longsword_obsidiana_ferro__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Espada Longa de Obsidiana de Ferro: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.longsword_obsidiana_ferro__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Espada Longa de Obsidiana de Ferro Mágico +1"
+  },
   "cat.item.longsword_obsidiana_ferro_magica.desc": {
     "en": "Iron Obsidian Longsword: 1d8 slashing damage, using Strength. Natural critical on 19–20. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive hit destroys the weapon.",
     "pt": "Espada Longa de Obsidiana de Ferro: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
@@ -4837,6 +5433,14 @@ window.LANG_CATALOGO = {
   "cat.item.longsword_prata.nome": {
     "en": "Silver Long Sword",
     "pt": "Espada Longa de Prata"
+  },
+  "cat.item.longsword_prata_magica.desc": {
+    "en": "",
+    "pt": "Espada Longa de Prata: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.longsword_prata_magica.nome": {
+    "en": "",
+    "pt": "Espada Longa de Prata Mágica +1"
   },
   "cat.item.maca.desc": {
     "en": "Mace: 1d6 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3.",
@@ -4854,6 +5458,30 @@ window.LANG_CATALOGO = {
     "en": "Damascus Steel Mace",
     "pt": "Maça de Aço Damasco"
   },
+  "cat.item.maca_aco_damasco_magica.desc": {
+    "en": "",
+    "pt": "Maça de Aço Damasco: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.maca_aco_damasco_magica.nome": {
+    "en": "",
+    "pt": "Maça de Aço Damasco Mágica +1"
+  },
+  "cat.item.maca_basalto_oxis.desc": {
+    "en": "Oxis Basalt Mace: 1d6 bludgeoning damage, using Strength. Natural critical on 19–20: damage multiplied by 3. Oxis Basalt is polished black stone with an onyx-like shine and widens the critical threat range by 1.",
+    "pt": "Maça: 1d6 de dano contundente, usando Força. Crítico natural com 19–20: dano multiplicado por 3. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.maca_basalto_oxis.nome": {
+    "en": "Oxis Basalt Mace",
+    "pt": "Maça de Basalto Óxis"
+  },
+  "cat.item.maca_basalto_oxis_magica.desc": {
+    "en": "Oxis Basalt Mace: 1d6 bludgeoning damage, using Strength. Natural critical on 19–20: damage multiplied by 3. Oxis Basalt is polished black stone with an onyx-like shine and widens the critical threat range by 1. Rare magical enchantment: +1 to attack rolls and damage.",
+    "pt": "Maça: 1d6 de dano contundente, usando Força. Crítico natural com 19–20: dano multiplicado por 3. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.maca_basalto_oxis_magica.nome": {
+    "en": "Oxis Basalt Mace +1",
+    "pt": "Maça de Basalto Óxis Mágica +1"
+  },
   "cat.item.maca_liga_titanio.desc": {
     "en": "Titanium Alloy Mace: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
     "pt": "Maça de Liga de Titânio: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
@@ -4861,6 +5489,22 @@ window.LANG_CATALOGO = {
   "cat.item.maca_liga_titanio.nome": {
     "en": "Titanium Alloy Mace",
     "pt": "Maça de Liga de Titânio"
+  },
+  "cat.item.maca_liga_titanio_magica.desc": {
+    "en": "",
+    "pt": "Maça de Liga de Titânio: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.maca_liga_titanio_magica.nome": {
+    "en": "",
+    "pt": "Maça de Liga de Titânio Mágica +1"
+  },
+  "cat.item.maca_magica.desc": {
+    "en": "",
+    "pt": "Maça: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.maca_magica.nome": {
+    "en": "",
+    "pt": "Maça Mágica +1"
   },
   "cat.item.maca_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Mace: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
@@ -4870,6 +5514,14 @@ window.LANG_CATALOGO = {
     "en": "Iron Obsidian Mace",
     "pt": "Maça de Obsidiana de Ferro"
   },
+  "cat.item.maca_obsidiana_ferro_magica.desc": {
+    "en": "",
+    "pt": "Maça de Obsidiana de Ferro: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.maca_obsidiana_ferro_magica.nome": {
+    "en": "",
+    "pt": "Maça de Obsidiana de Ferro Mágica +1"
+  },
   "cat.item.maca_prata.desc": {
     "en": "Silver Mace: 1d6 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
     "pt": "Maça de Prata: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
@@ -4877,6 +5529,14 @@ window.LANG_CATALOGO = {
   "cat.item.maca_prata.nome": {
     "en": "Silver Mace",
     "pt": "Maça de Prata"
+  },
+  "cat.item.maca_prata_magica.desc": {
+    "en": "",
+    "pt": "Maça de Prata: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.maca_prata_magica.nome": {
+    "en": "",
+    "pt": "Maça de Prata Mágica +1"
   },
   "cat.item.maca_voto_guardiao.desc": {
     "en": "Very rare magical mace exclusive to Clerics: 1d8 bludgeoning damage using Strength, natural 20 critical ×3, with no magical attack or damage bonus. Guardian Supplication: on a hit, once every 10 rounds, restore 1d6 HP to the Cleric or a living ally within 2 squares. Cannot revive characters.",
@@ -4928,7 +5588,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.machadinha_ana_prata.desc": {
     "en": "Silver Dwarven Throwing Hatchet: 1d6 slashing damage, using Strength. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. The attack uses Strength. Silver: withstands 5 levels of corrosion, the first 2 without penalty, and can hurt enemies resistant to normal weapons.",
-    "pt": "Machadinha de Arremesso Anã de Prata: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
+    "pt": "Machadinha de Arremesso Anã de Prata: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.machadinha_ana_prata.nome": {
     "en": "Silver Dwarven Throwing Hatchet",
@@ -4936,23 +5596,79 @@ window.LANG_CATALOGO = {
   },
   "cat.item.machadinha_arremesso_ana.desc": {
     "en": "Dwarven Throwing Hatchet: 1d6 slashing damage, using Strength. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. The attack uses Strength.",
-    "pt": "Machadinha de Arremesso Anã: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força."
+    "pt": "Machadinha de Arremesso Anã: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força."
   },
   "cat.item.machadinha_arremesso_ana.nome": {
     "en": "Dwarven Throwing Hatchet",
     "pt": "Machadinha de Arremesso Anã"
   },
+  "cat.item.machadinha_arremesso_ana_aco_damasco.desc": {
+    "en": "Dwarven Throwing Hatchet of Damascus Steel: 1d6 slashing, using Strength. Can be thrown up to 3 squares with Brute Throw and used for an extra off-hand attack. Mundane variant with +1 to hit and no damage bonus. Ignores 1 corrosion level; the next two levels apply normal penalties, and the following level destroys it.",
+    "pt": "Machadinha de Arremesso Anã de Aço Damasco: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+  },
+  "cat.item.machadinha_arremesso_ana_aco_damasco.nome": {
+    "en": "Dwarven Throwing Hatchet of Damascus Steel",
+    "pt": "Machadinha de Arremesso Anã de Aço Damasco"
+  },
+  "cat.item.machadinha_arremesso_ana_cristal_actus.desc": {
+    "en": "Actus Crystal Dwarven Throwing Hatchet: 1d6 slashing damage, using Strength. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. The attack uses Strength. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Machadinha de Arremesso Anã: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.machadinha_arremesso_ana_cristal_actus.nome": {
+    "en": "Actus Crystal Dwarven Throwing Hatchet",
+    "pt": "Machadinha de Arremesso Anã de Cristal Actus"
+  },
+  "cat.item.machadinha_arremesso_ana_liga_titanio.desc": {
+    "en": "Dwarven Throwing Hatchet of Titanium Alloy: 1d6 slashing, using Strength. Can be thrown up to 3 squares with Brute Throw and used for an extra off-hand attack. Mundane variant with no attack or damage bonus. Ignores 2 corrosion levels; the next three levels apply normal penalties, and the following level destroys it.",
+    "pt": "Machadinha de Arremesso Anã de Liga de Titânio: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+  },
+  "cat.item.machadinha_arremesso_ana_liga_titanio.nome": {
+    "en": "Dwarven Throwing Hatchet of Titanium Alloy",
+    "pt": "Machadinha de Arremesso Anã de Liga de Titânio"
+  },
+  "cat.item.machadinha_arremesso_ana_obsidiana_ferro.desc": {
+    "en": "Dwarven Throwing Hatchet of Iron Obsidian: 1d6 slashing, using Strength. Can be thrown up to 3 squares with Brute Throw and used for an extra off-hand attack. Mundane variant with +1 damage; the first corrosive hit destroys it.",
+    "pt": "Machadinha de Arremesso Anã de Obsidiana de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+  },
+  "cat.item.machadinha_arremesso_ana_obsidiana_ferro.nome": {
+    "en": "Dwarven Throwing Hatchet of Iron Obsidian",
+    "pt": "Machadinha de Arremesso Anã de Obsidiana de Ferro"
+  },
   "cat.item.machadinha_runica_vai_e_volta.desc": {
     "en": "Rare magical Dwarven Throwing Hatchet: 1d6 slashing + Strength, +1 to hit and damage. Keeps the extra off-hand attack using Strength. Brute Throw range 5; automatically returns to the thrower's hand after the throw, even on a miss.",
-    "pt": "Raridade: Rara. Machadinha mágica de 1d6 cortante + Força, +1 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Pode ser arremessada com Arremesso Bruto até 5 casas e retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro."
+    "pt": "Raridade: Rara. Machadinha mágica de 1d6 cortante + Força, +1 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Arremesso Bruto usa Força no acerto e no dano ao arremessar até 5 casas; retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro."
   },
   "cat.item.machadinha_runica_vai_e_volta.nome": {
     "en": "Runic Boomerang Hatchet",
     "pt": "Machadinha Rúnica Vai-e-Volta"
   },
+  "cat.item.machadinha_runica_vai_e_volta__material_machado_basico_aco_damasco.desc": {
+    "en": "",
+    "pt": "Raridade: Rara. Machadinha mágica de 1d6 cortante + Força, +1 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Arremesso Bruto usa Força no acerto e no dano ao arremessar até 5 casas; retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro. Material especial: Aço Damasco. Machado de Aço Damasco: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+  },
+  "cat.item.machadinha_runica_vai_e_volta__material_machado_basico_aco_damasco.nome": {
+    "en": "",
+    "pt": "Machadinha Rúnica Vai-e-Volta de Aço Damasco"
+  },
+  "cat.item.machadinha_runica_vai_e_volta__material_machado_basico_liga_titanio.desc": {
+    "en": "",
+    "pt": "Raridade: Rara. Machadinha mágica de 1d6 cortante + Força, +1 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Arremesso Bruto usa Força no acerto e no dano ao arremessar até 5 casas; retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro. Material especial: Liga de Titânio. Machado de Liga de Titânio: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+  },
+  "cat.item.machadinha_runica_vai_e_volta__material_machado_basico_liga_titanio.nome": {
+    "en": "",
+    "pt": "Machadinha Rúnica Vai-e-Volta de Liga de Titânio"
+  },
+  "cat.item.machadinha_runica_vai_e_volta__material_machado_basico_obsidiana_ferro.desc": {
+    "en": "",
+    "pt": "Raridade: Rara. Machadinha mágica de 1d6 cortante + Força, +1 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Arremesso Bruto usa Força no acerto e no dano ao arremessar até 5 casas; retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro. Material especial: Obsidiana de Ferro. Machado de Obsidiana de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+  },
+  "cat.item.machadinha_runica_vai_e_volta__material_machado_basico_obsidiana_ferro.nome": {
+    "en": "",
+    "pt": "Machadinha Rúnica Vai-e-Volta de Obsidiana de Ferro"
+  },
   "cat.item.machadinha_runica_vai_e_volta_maior.desc": {
     "en": "Very rare magical Dwarven Throwing Hatchet: 1d6 slashing + Strength, +2 to hit and damage. Keeps the extra off-hand attack using Strength. Brute Throw range 5; automatically returns to the thrower's hand after the throw, even on a miss.",
-    "pt": "Raridade: Muito rara. Machadinha mágica de 1d6 cortante + Força, +2 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Pode ser arremessada com Arremesso Bruto até 5 casas e retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro."
+    "pt": "Raridade: Muito rara. Machadinha mágica de 1d6 cortante + Força, +2 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Arremesso Bruto usa Força no acerto e no dano ao arremessar até 5 casas; retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro."
   },
   "cat.item.machadinha_runica_vai_e_volta_maior.nome": {
     "en": "Greater Runic Boomerang Hatchet",
@@ -4960,7 +5676,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.machado_basico.desc": {
     "en": "Iron Axe: 1d6 slashing damage, using Strength. Can also be thrown up to 2 squares.",
-    "pt": "Machado de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas."
+    "pt": "Machado de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano."
   },
   "cat.item.machado_basico.nome": {
     "en": "Iron Axe",
@@ -4968,15 +5684,23 @@ window.LANG_CATALOGO = {
   },
   "cat.item.machado_basico_aco_damasco.desc": {
     "en": "Damascus Steel Axe: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
-    "pt": "Machado de Aço Damasco: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    "pt": "Machado de Aço Damasco: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.machado_basico_aco_damasco.nome": {
     "en": "Damascus Steel Axe",
     "pt": "Machado de Aço Damasco"
   },
+  "cat.item.machado_basico_cristal_actus.desc": {
+    "en": "Actus Crystal Iron Axe: 1d6 slashing damage, using Strength. Can also be thrown up to 2 squares. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Machado de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.machado_basico_cristal_actus.nome": {
+    "en": "Actus Crystal Iron Axe",
+    "pt": "Machado de Ferro de Cristal Actus"
+  },
   "cat.item.machado_basico_liga_titanio.desc": {
     "en": "Titanium Alloy Axe: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
-    "pt": "Machado de Liga de Titânio: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    "pt": "Machado de Liga de Titânio: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.machado_basico_liga_titanio.nome": {
     "en": "Titanium Alloy Axe",
@@ -4984,7 +5708,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.machado_basico_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Axe: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
-    "pt": "Machado de Obsidiana de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+    "pt": "Machado de Obsidiana de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.machado_basico_obsidiana_ferro.nome": {
     "en": "Iron Obsidian Axe",
@@ -4992,7 +5716,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.machado_basico_prata.desc": {
     "en": "Silver Axe: 1d6 slashing damage, using Strength. Can also be thrown up to 2 squares. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
-    "pt": "Machado de Prata: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
+    "pt": "Machado de Prata: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
   },
   "cat.item.machado_basico_prata.nome": {
     "en": "Silver Axe",
@@ -5006,6 +5730,22 @@ window.LANG_CATALOGO = {
     "en": "Double Axe",
     "pt": "Machado Duplo"
   },
+  "cat.item.machado_duplo__vampiro_anciao_mais_1.desc": {
+    "en": "",
+    "pt": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.machado_duplo__vampiro_anciao_mais_1.nome": {
+    "en": "",
+    "pt": "Machado Duplo Mágico +1"
+  },
+  "cat.item.machado_duplo__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.machado_duplo__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Machado Duplo Mágico +1"
+  },
   "cat.item.machado_duplo_aco_damasco.desc": {
     "en": "Damascus Steel Double-Headed Axe: Keeps the base weapon's damage, range, class restrictions, and special traits. Nonmagical material: +1 to attack rolls, with no damage bonus. The first corrosion level causes no penalties; the next two apply normal penalties, and the fourth destroys the weapon.",
     "pt": "Machado Duplo de Aço Damasco: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
@@ -5013,6 +5753,22 @@ window.LANG_CATALOGO = {
   "cat.item.machado_duplo_aco_damasco.nome": {
     "en": "Damascus Steel Double-Headed Axe",
     "pt": "Machado Duplo de Aço Damasco"
+  },
+  "cat.item.machado_duplo_aco_damasco__vampiro_anciao_mais_1.desc": {
+    "en": "",
+    "pt": "Machado Duplo de Aço Damasco: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.machado_duplo_aco_damasco__vampiro_anciao_mais_1.nome": {
+    "en": "",
+    "pt": "Machado Duplo de Aço Damasco Mágico +1"
+  },
+  "cat.item.machado_duplo_aco_damasco__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Machado Duplo de Aço Damasco: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.machado_duplo_aco_damasco__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Machado Duplo de Aço Damasco Mágico +1"
   },
   "cat.item.machado_duplo_aco_damasco_magica.desc": {
     "en": "Damascus Steel Double Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Nonmagical Damascus Steel variant; +1 to attack rolls, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply normal penalties and the following level destroys the weapon.",
@@ -5022,6 +5778,30 @@ window.LANG_CATALOGO = {
     "en": "Magic Damascus Steel Double Axe +1",
     "pt": "Machado Duplo de Aço Damasco Mágica +1"
   },
+  "cat.item.machado_duplo_cristal_actus.desc": {
+    "en": "Actus Crystal Double Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.machado_duplo_cristal_actus.nome": {
+    "en": "Actus Crystal Double Axe",
+    "pt": "Machado Duplo de Cristal Actus"
+  },
+  "cat.item.machado_duplo_cristal_actus__vampiro_anciao_mais_1.desc": {
+    "en": "",
+    "pt": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.machado_duplo_cristal_actus__vampiro_anciao_mais_1.nome": {
+    "en": "",
+    "pt": "Machado Duplo de Cristal Actus Mágico +1"
+  },
+  "cat.item.machado_duplo_cristal_actus__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.machado_duplo_cristal_actus__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Machado Duplo de Cristal Actus Mágico +1"
+  },
   "cat.item.machado_duplo_liga_titanio.desc": {
     "en": "Titanium Alloy Double-Headed Axe: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
     "pt": "Machado Duplo de Liga de Titânio: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
@@ -5029,6 +5809,22 @@ window.LANG_CATALOGO = {
   "cat.item.machado_duplo_liga_titanio.nome": {
     "en": "Titanium Alloy Double-Headed Axe",
     "pt": "Machado Duplo de Liga de Titânio"
+  },
+  "cat.item.machado_duplo_liga_titanio__vampiro_anciao_mais_1.desc": {
+    "en": "",
+    "pt": "Machado Duplo de Liga de Titânio: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.machado_duplo_liga_titanio__vampiro_anciao_mais_1.nome": {
+    "en": "",
+    "pt": "Machado Duplo de Liga de Titânio Mágico +1"
+  },
+  "cat.item.machado_duplo_liga_titanio__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Machado Duplo de Liga de Titânio: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.machado_duplo_liga_titanio__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Machado Duplo de Liga de Titânio Mágico +1"
   },
   "cat.item.machado_duplo_liga_titanio_magica.desc": {
     "en": "Titanium Alloy Double Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Mundane Titanium Alloy variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply normal penalties and the following level destroys the weapon.",
@@ -5053,6 +5849,22 @@ window.LANG_CATALOGO = {
   "cat.item.machado_duplo_obsidiana_ferro.nome": {
     "en": "Iron Obsidian Double-Headed Axe",
     "pt": "Machado Duplo de Obsidiana de Ferro"
+  },
+  "cat.item.machado_duplo_obsidiana_ferro__vampiro_anciao_mais_1.desc": {
+    "en": "",
+    "pt": "Machado Duplo de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.machado_duplo_obsidiana_ferro__vampiro_anciao_mais_1.nome": {
+    "en": "",
+    "pt": "Machado Duplo de Obsidiana de Ferro Mágico +1"
+  },
+  "cat.item.machado_duplo_obsidiana_ferro__vampiro_jovem_mais_1.desc": {
+    "en": "",
+    "pt": "Machado Duplo de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+  },
+  "cat.item.machado_duplo_obsidiana_ferro__vampiro_jovem_mais_1.nome": {
+    "en": "",
+    "pt": "Machado Duplo de Obsidiana de Ferro Mágico +1"
   },
   "cat.item.machado_duplo_obsidiana_ferro_magica.desc": {
     "en": "Iron Obsidian Double Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive hit destroys the weapon.",
@@ -5093,6 +5905,14 @@ window.LANG_CATALOGO = {
   "cat.item.machado_orc_colossal.nome": {
     "en": "Colossal Orc Axe",
     "pt": "Machado Orc Colossal"
+  },
+  "cat.item.machado_orc_cristal_actus.desc": {
+    "en": "Actus Crystal Orcish War Axe: 1d12 slashing damage, using Strength. Requires both hands. Natural critical on 19–20: damage multiplied by 3. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Machado de Guerra Órquico: 1d12 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 19–20: dano multiplicado por 3. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.machado_orc_cristal_actus.nome": {
+    "en": "Actus Crystal Orcish War Axe",
+    "pt": "Machado de Guerra Órquico de Cristal Actus"
   },
   "cat.item.machado_orc_liga_titanio.desc": {
     "en": "Titanium Alloy Orc War Axe: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
@@ -5142,6 +5962,14 @@ window.LANG_CATALOGO = {
     "en": "Damascus Steel Flail",
     "pt": "Mangual de Aço Damasco"
   },
+  "cat.item.mangual_basalto_oxis.desc": {
+    "en": "Oxis Basalt Flail: 1d8 bludgeoning damage, using Strength. Range: any of the 8 adjacent squares, including diagonals. Natural critical on 19–20: damage multiplied by 2.5. Oxis Basalt is polished black stone with an onyx-like shine and widens the critical threat range by 1.",
+    "pt": "Mangual: 1d8 de dano contundente, usando Força. Alcance: qualquer uma das 8 casas adjacentes, incluindo diagonais. Crítico natural com 19–20: dano multiplicado por 2.5. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.mangual_basalto_oxis.nome": {
+    "en": "Oxis Basalt Flail",
+    "pt": "Mangual de Basalto Óxis"
+  },
   "cat.item.mangual_elo_astral.desc": {
     "en": "Very rare magic flail, +2 to hit and damage; deals 1d8 bludgeoning + Strength, with a natural-20 critical multiplier of ×2.5. Its passive astral chain reaches up to 4 squares in a straight orthogonal or diagonal line with line of sight, striking only the chosen target before returning immediately. No cooldown. Usable by Cleric, Paladin and Warrior.",
     "pt": "Raridade: Muito rara. Mangual mágico +2 no acerto e no dano; causa 1d8 contundente + Força e tem crítico natural ×2,5. Como poder passivo, a corrente astral alcança até 4 casas em linha reta ortogonal ou diagonal, desde que haja linha de visão; o ataque atinge apenas o alvo escolhido e a corrente retorna imediatamente. Sem recarga. Uso de Clérigo, Paladino e Guerreiro."
@@ -5182,6 +6010,14 @@ window.LANG_CATALOGO = {
     "en": "Flail of the Captive Sun",
     "pt": "Mangual do Sol Cativo"
   },
+  "cat.item.manto_coracao_rubro.desc": {
+    "en": "Light cloak: +1 Armor Class and +2 maximum HP while equipped. Can be corroded by the Organic Devourer.",
+    "pt": "Manto leve: +1 de Classe de Armadura e +2 de vida máxima enquanto equipado. Pode ser corroído pelo Devorador Orgânico."
+  },
+  "cat.item.manto_coracao_rubro.nome": {
+    "en": "Crimson Heart Cloak",
+    "pt": "Manto do Coração Rubro"
+  },
   "cat.item.manto_das_sombras.desc": {
     "en": "Rogue only. Grants +2 total AC and +2 to Hide in Shadows. As a main action, casts Cloak of Darkness without spending a spell slot. Recharge: 20 rounds.",
     "pt": "Exclusivo do Ladino. Concede +2 de CA total e +2 em Esconder nas Sombras. Como ação principal, conjura Manto da Escuridão sem gastar espaço de magia. Recarga: 20 rodadas."
@@ -5206,17 +6042,25 @@ window.LANG_CATALOGO = {
     "en": "Aracne Silk Cloak",
     "pt": "Manto de Seda de Aracne"
   },
+  "cat.item.manto_segunda_vida.desc": {
+    "en": "Light linen cloak: +2 Armor Class and +5 maximum HP while equipped. Can be corroded by the Organic Devourer.",
+    "pt": "Manto leve de linho: +2 de Classe de Armadura e +5 de vida máxima enquanto equipado. Pode ser corroído pelo Devorador Orgânico."
+  },
+  "cat.item.manto_segunda_vida.nome": {
+    "en": "Cloak of Second Life",
+    "pt": "Manto da Segunda Vida"
+  },
   "cat.item.maravilha_aventureiro_maior.desc": {
-    "en": "While equipped, increases backpack capacity by 12 slots, provides 4 utility pockets holding up to 8 identical units each, and 2 quiver slots for up to 40 arrows or bolts each. Contents remain stored when unequipped.",
-    "pt": "Equipado, aumenta em 12 espaços a capacidade da mochila, oferece 4 bolsos para até 8 unidades iguais cada e 2 slots de aljava para até 40 flechas ou virotes cada. Os conteúdos permanecem guardados ao desequipá-lo."
+    "en": "While equipped, increases backpack capacity by 12 slots, provides 4 utility pockets for throwables, potions, poisons, rations, water bottles or flasks, beer mugs, wine, rum, absinthe, and mead, holding up to 8 identical units each, and 2 quiver slots for up to 40 arrows or bolts each. Contents remain stored when unequipped.",
+    "pt": "Equipado, aumenta em 12 espaços a mochila, oferece 4 bolsos para consumíveis selecionados: rações, água engarrafada, cervejas e bebidas alcoólicas (até 8 unidades iguais por bolso) e 2 slots de aljava para até 40 flechas ou virotes cada. Os conteúdos permanecem guardados ao desequipá-lo."
   },
   "cat.item.maravilha_aventureiro_maior.nome": {
     "en": "Greater Adventurer's Wonder",
     "pt": "Maravilha do Aventureiro Maior"
   },
   "cat.item.maravilha_aventureiro_menor.desc": {
-    "en": "While equipped, increases backpack capacity by 9 slots, provides 4 utility pockets holding up to 4 identical units each, and 1 quiver slot for up to 40 arrows or bolts. Contents remain stored when unequipped.",
-    "pt": "Equipado, aumenta em 9 espaços a capacidade da mochila, oferece 4 bolsos para até 4 unidades iguais cada e 1 slot de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo."
+    "en": "While equipped, increases backpack capacity by 9 slots, provides 4 utility pockets for throwables, potions, poisons, rations, water bottles or flasks, beer mugs, wine, rum, absinthe, and mead, holding up to 4 identical units each, and 1 quiver slot for up to 40 arrows or bolts. Contents remain stored when unequipped.",
+    "pt": "Equipado, aumenta em 9 espaços a mochila, oferece 4 bolsos para consumíveis selecionados: rações, água engarrafada, cervejas e bebidas alcoólicas (até 4 unidades iguais por bolso) e 1 slot de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo."
   },
   "cat.item.maravilha_aventureiro_menor.nome": {
     "en": "Lesser Adventurer's Wonder (Simple)",
@@ -5245,6 +6089,14 @@ window.LANG_CATALOGO = {
   "cat.item.marreta_aco_damasco_magica.nome": {
     "en": "Magic Damascus Steel Sledgehammer +1",
     "pt": "Marreta de Aço Damasco Mágica +1"
+  },
+  "cat.item.marreta_basalto_oxis.desc": {
+    "en": "Oxis Basalt Sledgehammer: 2d8 bludgeoning damage, using Strength. Requires both hands. Ignores 1 total point of damage reduction per hit. Natural critical on 19–20. Oxis Basalt is polished black stone with an onyx-like shine and widens the critical threat range by 1.",
+    "pt": "Marreta: 2d8 de dano contundente, usando Força. Requer as duas mãos. Ignora 1 ponto total de redução de dano por golpe. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.marreta_basalto_oxis.nome": {
+    "en": "Oxis Basalt Sledgehammer",
+    "pt": "Marreta de Basalto Óxis"
   },
   "cat.item.marreta_liga_titanio.desc": {
     "en": "Titanium Alloy Sledgehammer: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
@@ -5385,6 +6237,14 @@ window.LANG_CATALOGO = {
   "cat.item.monster_leather_plate_obsidiana_ferro.nome": {
     "en": "Monster Leather and Plate Armor of Iron Obsidian",
     "pt": "Armadura de Couro de Monstro e Placas de Obsidiana de Ferro"
+  },
+  "cat.item.oculos_terceiro_olho.desc": {
+    "en": "+5 Perception while equipped.",
+    "pt": "+5 em Percepção enquanto equipado."
+  },
+  "cat.item.oculos_terceiro_olho.nome": {
+    "en": "Third Eye Glasses",
+    "pt": "Óculos do Terceiro Olho"
   },
   "cat.item.oleo_dissolvente.desc": {
     "en": "Dissolves stone: cures petrification and protects for 1d4 rounds.",
@@ -5570,6 +6430,14 @@ window.LANG_CATALOGO = {
     "en": "Damascus Steel Duet Rapier",
     "pt": "Rapieira do Dueto de Aço Damasco"
   },
+  "cat.item.rapieira_do_dueto_cristal_actus.desc": {
+    "en": "Actus Crystal Duet Rapier: Mundane bard-exclusive one-handed rapier: 1d6 piercing using Dexterity. While a Lira is equipped off-hand and Martial Duet is active, the bard's first free counterattack each round deals +1d4 piercing damage. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Arma mundana exclusiva do Bardo: rapieira de uma mão que causa 1d6 perfurante usando Destreza. Enquanto a Lira estiver equipada na mão secundária e o Dueto Marcial estiver ativo, o primeiro contra-ataque gratuito do Bardo em cada rodada causa +1d4 de dano perfurante. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.rapieira_do_dueto_cristal_actus.nome": {
+    "en": "Actus Crystal Duet Rapier",
+    "pt": "Rapieira do Dueto de Cristal Actus"
+  },
   "cat.item.rapieira_do_dueto_liga_titanio.desc": {
     "en": "Mundane bard-exclusive rapier: 1d6 piercing using Dexterity. While a Lira is equipped off-hand and Martial Duet is active, the bard's first free counterattack each round deals +1d4 piercing damage. Titanium grants no attack or damage bonus; the first two corrosion levels have no penalty, the next three penalize it, and the sixth destroys it.",
     "pt": "Rapieira do Dueto de Liga de Titânio: rapieira de uma mão que causa 1d6 perfurante usando Destreza. Enquanto a Lira estiver equipada na mão secundária e o Dueto Marcial estiver ativo, o primeiro contra-ataque gratuito do Bardo em cada rodada causa +1d4 de dano perfurante. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
@@ -5622,6 +6490,14 @@ window.LANG_CATALOGO = {
     "en": "Hand Lightning",
     "pt": "Relâmpago de Mão"
   },
+  "cat.item.relicario_jornada_eterna.desc": {
+    "en": "+2 Constitution and +20 to maximum hunger and thirst while equipped.",
+    "pt": "+2 de Constituição e +20 aos limites máximos de fome e sede enquanto equipado."
+  },
+  "cat.item.relicario_jornada_eterna.nome": {
+    "en": "Eternal Journey Reliquary",
+    "pt": "Relicário da Jornada Eterna"
+  },
   "cat.item.ring_str.desc": {
     "en": "+1 to attack rolls while equipped.",
     "pt": "+1 de acerto em ataques enquanto estiver equipado."
@@ -5629,6 +6505,10 @@ window.LANG_CATALOGO = {
   "cat.item.ring_str.nome": {
     "en": "Ring of Precision",
     "pt": "Anel da Precisão"
+  },
+  "cat.item.ring_vita.desc": {
+    "en": "+5 maximum HP while equipped.",
+    "pt": "+5 de vida máxima enquanto equipado."
   },
   "cat.item.ring_vita.nome": {
     "en": "Ring of Vitality",
@@ -5682,6 +6562,22 @@ window.LANG_CATALOGO = {
     "en": "Magic Damascus Steel Shortsword +1",
     "pt": "Espada Curta de Aço Damasco Mágica +1"
   },
+  "cat.item.shortsword_cristal_actus.desc": {
+    "en": "Actus Crystal Short Sword: 1d6 slashing damage, using Strength. Natural critical on 18–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Espada Curta: 1d6 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.shortsword_cristal_actus.nome": {
+    "en": "Actus Crystal Short Sword",
+    "pt": "Espada Curta de Cristal Actus"
+  },
+  "cat.item.shortsword_cristal_actus_magica.desc": {
+    "en": "Actus Crystal Short Sword: 1d6 slashing damage, using Strength. Natural critical on 18–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1. Rare magical enchantment: +1 to attack rolls and damage.",
+    "pt": "Espada Curta: 1d6 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.shortsword_cristal_actus_magica.nome": {
+    "en": "Actus Crystal Short Sword +1",
+    "pt": "Espada Curta de Cristal Actus Mágica +1"
+  },
   "cat.item.shortsword_liga_titanio.desc": {
     "en": "Titanium Alloy Shortsword: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
     "pt": "Espada Curta de Liga de Titânio: 1d6 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
@@ -5730,6 +6626,14 @@ window.LANG_CATALOGO = {
     "en": "Silver Short Sword",
     "pt": "Espada Curta de Prata"
   },
+  "cat.item.shortsword_prata_magica.desc": {
+    "en": "",
+    "pt": "Espada Curta de Prata: 1d6 de dano cortante, usando Força. Crítico natural com 19–20. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.shortsword_prata_magica.nome": {
+    "en": "",
+    "pt": "Espada Curta de Prata Mágica +1"
+  },
   "cat.item.solucao_mecanismo.desc": {
     "en": "Bonus action. Before confirming, shows a 3-square radius around the hero. Automatically disarms every active trap in the area, including hidden traps and traps inside chests or objects. Grants normal disarm XP, doubled for permanent traps; does not recover gold.",
     "pt": "Ação bônus. Antes de confirmar, mostra o raio de 3 casas ao redor do herói. Desarma sem teste todas as armadilhas ativas na área, inclusive ocultas e as embutidas em baús e objetos. Concede XP por armadilha desarmada, em dobro para as permanentes; não recupera ouro."
@@ -5746,13 +6650,21 @@ window.LANG_CATALOGO = {
     "en": "Arcane Staff",
     "pt": "Cajado Arcano"
   },
+  "cat.item.staff_basalto_oxis.desc": {
+    "en": "Oxis Basalt Arcane Staff: 1d6 bludgeoning damage, using Strength or Dexterity. Range: any adjacent square. Natural critical on 19–20. Oxis Basalt is polished black stone with an onyx-like shine and widens the critical threat range by 1.",
+    "pt": "Cajado Arcano: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.staff_basalto_oxis.nome": {
+    "en": "Oxis Basalt Arcane Staff",
+    "pt": "Cajado Arcano de Basalto Óxis"
+  },
   "cat.item.suco_fruta.nome": {
     "en": "Fruit Juice",
     "pt": "Suco de Fruta"
   },
   "cat.item.sword.desc": {
     "en": "Serrated Iron Shortsword: 1d6 slashing damage using Strength, with +2 damage. Nonmagical; tolerates 1 corrosion level without penalty, then follows the normal two penalty levels.",
-    "pt": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, com +2 de dano. Arma mundana que tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais."
+    "pt": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída."
   },
   "cat.item.sword.nome": {
     "en": "Serrated Iron Shortsword",
@@ -5760,35 +6672,91 @@ window.LANG_CATALOGO = {
   },
   "cat.item.sword_aco_damasco.desc": {
     "en": "Damascus Serrated Shortsword: keeps the base weapon's +2 damage and gains +1 to attack rolls. Tolerates 1 corrosion level without penalty, then follows the normal two penalty levels.",
-    "pt": "Espada Curta Serrilhada de Aço Damasco: 1d6 cortante usando Força, com +2 de dano. Arma mundana que tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    "pt": "Espada Curta Serrilhada de Aço Damasco: 1d6 cortante usando Força, +2 de dano. +1 no acerto. Crítico apenas no 20 natural. Tolera 1 níveis de corrosão sem penalidade; no nível 2 sofre -2 no acerto e no dano; no nível 3 é destruída."
   },
   "cat.item.sword_aco_damasco.nome": {
     "en": "Damascus Serrated Shortsword",
     "pt": "Espada Curta Serrilhada de Aço Damasco"
   },
+  "cat.item.sword_aco_damasco_magica.desc": {
+    "en": "",
+    "pt": "Espada Curta Serrilhada de Aço Damasco: 1d6 cortante usando Força, +2 de dano. +1 no acerto. Crítico apenas no 20 natural. Tolera 1 níveis de corrosão sem penalidade; no nível 2 sofre -2 no acerto e no dano; no nível 3 é destruída."
+  },
+  "cat.item.sword_aco_damasco_magica.nome": {
+    "en": "",
+    "pt": "Espada Curta Serrilhada de Aço Damasco Mágica +1"
+  },
+  "cat.item.sword_cristal_actus.desc": {
+    "en": "Actus Crystal Serrated Iron Shortsword: 1d6 slashing damage using Strength, with +2 damage. Nonmagical; tolerates 1 corrosion level without penalty, then follows the normal two penalty levels. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
+    "pt": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico natural com 19–20. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.sword_cristal_actus.nome": {
+    "en": "Actus Crystal Serrated Iron Shortsword",
+    "pt": "Espada Curta de Ferro Serrilhado de Cristal Actus"
+  },
+  "cat.item.sword_cristal_actus_magica.desc": {
+    "en": "Actus Crystal Serrated Iron Shortsword: 1d6 slashing damage using Strength, with +2 damage. Nonmagical; tolerates 1 corrosion level without penalty, then follows the normal two penalty levels. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1. Rare magical enchantment: +1 to attack rolls and damage.",
+    "pt": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico natural com 19–20. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.sword_cristal_actus_magica.nome": {
+    "en": "Actus Crystal Serrated Iron Shortsword +1",
+    "pt": "Espada Curta de Ferro Serrilhado de Cristal Actus Mágica +1"
+  },
   "cat.item.sword_liga_titanio.desc": {
     "en": "Titanium Alloy Serrated Shortsword: keeps the base weapon's +2 damage, tolerates 2 corrosion levels without penalty, then suffers three normal penalty levels before breaking.",
-    "pt": "Espada Curta Serrilhada de Liga de Titânio: 1d6 cortante usando Força, com +2 de dano. Arma mundana que tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    "pt": "Espada Curta Serrilhada de Liga de Titânio: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 2 níveis de corrosão sem penalidade; no nível 3 sofre -2 no acerto e no dano; no nível 4 é destruída."
   },
   "cat.item.sword_liga_titanio.nome": {
     "en": "Titanium Alloy Serrated Shortsword",
     "pt": "Espada Curta Serrilhada de Liga de Titânio"
   },
+  "cat.item.sword_liga_titanio_magica.desc": {
+    "en": "",
+    "pt": "Espada Curta Serrilhada de Liga de Titânio: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 2 níveis de corrosão sem penalidade; no nível 3 sofre -2 no acerto e no dano; no nível 4 é destruída."
+  },
+  "cat.item.sword_liga_titanio_magica.nome": {
+    "en": "",
+    "pt": "Espada Curta Serrilhada de Liga de Titânio Mágica +1"
+  },
+  "cat.item.sword_magica.desc": {
+    "en": "",
+    "pt": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída."
+  },
+  "cat.item.sword_magica.nome": {
+    "en": "",
+    "pt": "Espada Curta de Ferro Serrilhado Mágica +1"
+  },
   "cat.item.sword_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Serrated Shortsword: keeps the base weapon's +2 damage and gains +1 damage, for +3 total. The first corrosive strike destroys it.",
-    "pt": "Espada Curta Serrilhada de Obsidiana de Ferro: 1d6 cortante usando Força, com +2 de dano. Arma mundana que tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+    "pt": "Espada Curta Serrilhada de Obsidiana de Ferro: 1d6 cortante usando Força, +3 de dano. Crítico apenas no 20 natural. Destruída na primeira corrosão."
   },
   "cat.item.sword_obsidiana_ferro.nome": {
     "en": "Iron Obsidian Serrated Shortsword",
     "pt": "Espada Curta Serrilhada de Obsidiana de Ferro"
   },
+  "cat.item.sword_obsidiana_ferro_magica.desc": {
+    "en": "",
+    "pt": "Espada Curta Serrilhada de Obsidiana de Ferro: 1d6 cortante usando Força, +3 de dano. Crítico apenas no 20 natural. Destruída na primeira corrosão."
+  },
+  "cat.item.sword_obsidiana_ferro_magica.nome": {
+    "en": "",
+    "pt": "Espada Curta Serrilhada de Obsidiana de Ferro Mágica +1"
+  },
   "cat.item.sword_prata.desc": {
     "en": "Silver Serrated Shortsword: keeps +2 damage, can harm enemies resistant to normal weapons, suffers no penalty at corrosion level 1, and is destroyed at level 2.",
-    "pt": "Espada Curta Serrilhada de Prata: 1d6 cortante usando Força, com +2 de dano. Prata mundana: fere criaturas resistentes a armas comuns, não sofre penalidade no primeiro nível de corrosão e é destruída no segundo."
+    "pt": "Espada Curta Serrilhada de Prata: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Primeira corrosão sem penalidade; a segunda destrói a arma. Prata: fere criaturas resistentes a armas comuns."
   },
   "cat.item.sword_prata.nome": {
     "en": "Silver Serrated Shortsword",
     "pt": "Espada Curta Serrilhada de Prata"
+  },
+  "cat.item.sword_prata_magica.desc": {
+    "en": "",
+    "pt": "Espada Curta Serrilhada de Prata: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Primeira corrosão sem penalidade; a segunda destrói a arma. Prata: fere criaturas resistentes a armas comuns."
+  },
+  "cat.item.sword_prata_magica.nome": {
+    "en": "",
+    "pt": "Espada Curta Serrilhada de Prata Mágica +1"
   },
   "cat.item.talisma_ascensao_constituicao.desc": {
     "en": "+2 Constitution while equipped.",
@@ -5855,12 +6823,20 @@ window.LANG_CATALOGO = {
     "pt": "Talismã do Despertar: Inteligência"
   },
   "cat.item.tiara_expansao_arcana.desc": {
-    "en": "+1 square of radius to area spells while equipped. Stacks with the Arcane Staff.",
-    "pt": "+1 quadrado de raio nas magias de área enquanto equipada. Acumula com o Cajado Arcano."
+    "en": "+1 square of radius to area spells while equipped. Stacks with the Arcane Staff. Usable only by Mage and Cleric.",
+    "pt": "+1 quadrado de raio nas magias de área enquanto equipada. Acumula com o Cajado Arcano. Uso exclusivo do Mago e do Clérigo."
   },
   "cat.item.tiara_expansao_arcana.nome": {
     "en": "Circlet of Arcane Expansion",
     "pt": "Tiara da Expansão Arcana"
+  },
+  "cat.item.tiara_vigilia_arcana.desc": {
+    "en": "+1 vision and +1 Perception. While equipped, grants Sneaky, revealing the vision range circles of visible monsters. For Rogue, Ranger, Mage, and Cleric only.",
+    "pt": "+1 de visão e +1 de Percepção. Enquanto equipada, concede Sorrateiro, que revela o círculo do alcance de visão dos monstros visíveis. Uso exclusivo de Ladino, Patrulheiro, Mago e Clérigo."
+  },
+  "cat.item.tiara_vigilia_arcana.nome": {
+    "en": "Circlet of Arcane Vigilance",
+    "pt": "Tiara da Vigília Arcana"
   },
   "cat.item.ultimo_suspiro.desc": {
     "en": "While equipped, prevents one death: upon reaching 0 HP, the hero is left with 1 HP and this amulet is consumed. Two equipped copies grant two protections, one at a time.",
@@ -5978,6 +6954,22 @@ window.LANG_CATALOGO = {
     "en": "Bolts (×10)",
     "pt": "Virotes (×10)"
   },
+  "cat.item.virotes_cristal_actus.desc": {
+    "en": "Pack of 10 bolts. A shot that hits on a natural 19 or 20 is a critical hit. If the crossbow already has a wider critical range, the wider range applies; the ranges do not stack. One bolt is consumed on every shot, even on a miss.",
+    "pt": "Pacote com 10 virotes. Cada disparo que acerta com resultado natural 19 ou 20 é crítico. Se a arma já tiver margem crítica mais ampla, prevalece a da arma; as faixas não se somam. Um virote é consumido a cada disparo, mesmo que erre."
+  },
+  "cat.item.virotes_cristal_actus.nome": {
+    "en": "Actus Crystal Bolts (×10)",
+    "pt": "Virotes de Cristal Actus (×10)"
+  },
+  "cat.item.virotes_cristal_fragmentacao.desc": {
+    "en": "Pack of 10 bolts. Does not widen the critical range. On a critical hit, uses a ×3 multiplier on the weapon die plus the attribute modifier, replacing the weapon's normal critical multiplier without stacking. Fixed bonuses and separate extra damage are added normally and are not multiplied. One bolt is consumed on every shot, even on a miss.",
+    "pt": "Pacote com 10 virotes. Não amplia a margem crítica. Em um acerto crítico, usa multiplicador ×3 no dado da arma + modificador do atributo, substituindo o multiplicador crítico normal da arma, sem acumular. Bônus fixos e danos adicionais são somados normalmente, sem multiplicação. Um virote é consumido a cada disparo, mesmo que erre."
+  },
+  "cat.item.virotes_cristal_fragmentacao.nome": {
+    "en": "Fragmentation Crystal Bolts (×10)",
+    "pt": "Virotes de Cristal de Fragmentação (×10)"
+  },
   "cat.item.virotes_explosivos.desc": {
     "en": "Pack of 5 bolts. On a hit, deals +1d6 physical damage to the target and 1d6 to other creatures within radius 1 (Reflex DC 12 halves the damage). The blast can hit allies.",
     "pt": "Pacote com 5 virotes. Ao acertar, causa +1d6 de dano físico ao alvo e 1d6 às outras criaturas em raio 1 (Reflexos CD 12 reduz à metade). A explosão pode atingir aliados."
@@ -6022,6 +7014,30 @@ window.LANG_CATALOGO = {
     "en": "Damascus Steel Warhammer",
     "pt": "Martelo de Guerra de Aço Damasco"
   },
+  "cat.item.warhammer_aco_damasco_magica.desc": {
+    "en": "",
+    "pt": "Martelo de Guerra de Aço Damasco: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.warhammer_aco_damasco_magica.nome": {
+    "en": "",
+    "pt": "Martelo de Guerra de Aço Damasco Mágica +1"
+  },
+  "cat.item.warhammer_basalto_oxis.desc": {
+    "en": "Oxis Basalt Warhammer: 1d8 bludgeoning damage, using Strength. Natural critical on 19–20: damage multiplied by 3. Oxis Basalt is polished black stone with an onyx-like shine and widens the critical threat range by 1.",
+    "pt": "Martelo de Guerra: 1d8 de dano contundente, usando Força. Crítico natural com 19–20: dano multiplicado por 3. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+  },
+  "cat.item.warhammer_basalto_oxis.nome": {
+    "en": "Oxis Basalt Warhammer",
+    "pt": "Martelo de Guerra de Basalto Óxis"
+  },
+  "cat.item.warhammer_basalto_oxis_magica.desc": {
+    "en": "Oxis Basalt Warhammer: 1d8 bludgeoning damage, using Strength. Natural critical on 19–20: damage multiplied by 3. Oxis Basalt is polished black stone with an onyx-like shine and widens the critical threat range by 1. Rare magical enchantment: +1 to attack rolls and damage.",
+    "pt": "Martelo de Guerra: 1d8 de dano contundente, usando Força. Crítico natural com 19–20: dano multiplicado por 3. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.warhammer_basalto_oxis_magica.nome": {
+    "en": "Oxis Basalt Warhammer +1",
+    "pt": "Martelo de Guerra de Basalto Óxis Mágica +1"
+  },
   "cat.item.warhammer_liga_titanio.desc": {
     "en": "Titanium Alloy Warhammer: retains the base weapon's combat profile and class restrictions. Mundane material with no attack or damage bonus. Corrosion levels 1–2 cause no penalties; levels 3–5 apply normal penalties, and level 6 destroys the weapon.",
     "pt": "Martelo de Guerra de Liga de Titânio: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
@@ -6029,6 +7045,22 @@ window.LANG_CATALOGO = {
   "cat.item.warhammer_liga_titanio.nome": {
     "en": "Titanium Alloy Warhammer",
     "pt": "Martelo de Guerra de Liga de Titânio"
+  },
+  "cat.item.warhammer_liga_titanio_magica.desc": {
+    "en": "",
+    "pt": "Martelo de Guerra de Liga de Titânio: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.warhammer_liga_titanio_magica.nome": {
+    "en": "",
+    "pt": "Martelo de Guerra de Liga de Titânio Mágica +1"
+  },
+  "cat.item.warhammer_magica.desc": {
+    "en": "",
+    "pt": "Martelo de Guerra: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.warhammer_magica.nome": {
+    "en": "",
+    "pt": "Martelo de Guerra Mágica +1"
   },
   "cat.item.warhammer_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Warhammer: retains the base weapon's combat profile and class restrictions. Nonmagical material; +1 damage and one corrosion level without penalties. The next two levels apply normal penalties; the fourth destroys the weapon.",
@@ -6038,6 +7070,14 @@ window.LANG_CATALOGO = {
     "en": "Iron Obsidian Warhammer",
     "pt": "Martelo de Guerra de Obsidiana de Ferro"
   },
+  "cat.item.warhammer_obsidiana_ferro_magica.desc": {
+    "en": "",
+    "pt": "Martelo de Guerra de Obsidiana de Ferro: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.warhammer_obsidiana_ferro_magica.nome": {
+    "en": "",
+    "pt": "Martelo de Guerra de Obsidiana de Ferro Mágica +1"
+  },
   "cat.item.warhammer_prata.desc": {
     "en": "Silver Warhammer: 1d8 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Silver: suffers no penalty at corrosion level 1 and is destroyed at level 2; it can damage enemies resistant to normal weapons.",
     "pt": "Martelo de Guerra de Prata: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
@@ -6045,6 +7085,14 @@ window.LANG_CATALOGO = {
   "cat.item.warhammer_prata.nome": {
     "en": "Silver Warhammer",
     "pt": "Martelo de Guerra de Prata"
+  },
+  "cat.item.warhammer_prata_magica.desc": {
+    "en": "",
+    "pt": "Martelo de Guerra de Prata: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+  },
+  "cat.item.warhammer_prata_magica.nome": {
+    "en": "",
+    "pt": "Martelo de Guerra de Prata Mágica +1"
   },
   "cat.local.alva_e_luz.nome": {
     "en": "Alva e Luz",
@@ -6367,12 +7415,12 @@ window.LANG_CATALOGO = {
     "pt": "Vínculo Maldito da Dor"
   },
   "cat.magia.visao_escuro.desc": {
-    "en": "Ally completely ignores darkness until the end of the mission.",
-    "pt": "Aliado ignora escuridão completamente até o fim da missão."
+    "en": "Until the end of the mission, the target sees in darkness and reveals traps, hidden stashes, and hidden or invisible creatures within sight.",
+    "pt": "Até o fim da missão, o alvo vê no escuro e revela armadilhas, esconderijos e criaturas ocultas ou invisíveis dentro do raio e da linha de visão."
   },
   "cat.magia.visao_escuro.nome": {
-    "en": "Darkvision",
-    "pt": "Visão no Escuro"
+    "en": "Sight of the Hidden",
+    "pt": "Visão do Oculto"
   },
   "cat.magia.voo.desc": {
     "en": "Grants Flight to an ally: range 3 squares +1 every 3 caster levels; starting altitude 2, maximum 10.",

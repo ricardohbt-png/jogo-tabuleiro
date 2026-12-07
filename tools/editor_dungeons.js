@@ -19719,6 +19719,66 @@ window.EDITOR_DUNGEONS = [
           ]
         },
         {
+          "id": "fala_direcao",
+          "ordem": 34,
+          "pos": [
+            51,
+            15
+          ],
+          "falante": {
+            "nome": "Mestre de Armas",
+            "emoji": "🛡️",
+            "retrato": "assets/portraits/mestre_de_armas.png"
+          },
+          "texto": "Onde você fica em relação ao inimigo importa. Pelo flanco você acerta com +1, pelas costas com +2. Dê a volta no boneco, ataque por trás e depois escolha para onde olhar.",
+          "trigger": {
+            "tipo": "proximidade",
+            "raio": 1
+          },
+          "continua_sem": [
+            "fala_res",
+            "fala_vuln"
+          ],
+          "tarefa": {
+            "tipo": "escolher_direcao",
+            "vezes": 1,
+            "texto_curto": "Encerre o turno escolhendo para onde olhar"
+          },
+          "guia": [
+            {
+              "id": "olhar",
+              "texto": "ui.tutorial.guia.fala_direcao.olhar.texto",
+              "porque": "ui.tutorial.guia.fala_direcao.olhar.porque",
+              "ui": "monstro:boneco_treino"
+            },
+            {
+              "id": "costas",
+              "texto": "ui.tutorial.guia.fala_direcao.costas.texto",
+              "ui": "casa:[51,14]"
+            },
+            {
+              "id": "atacar",
+              "texto": "ui.tutorial.guia.fala_direcao.atacar.texto",
+              "porque": "ui.tutorial.guia.fala_direcao.atacar.porque",
+              "ui": "monstro:boneco_treino",
+              "dica": [
+                "ui.tutorial.guia.fala_direcao.atacar.dica.1"
+              ],
+              "conclui_com": {
+                "tipo": "atacar",
+                "alvo": "boneco_treino",
+                "requer_setor": "costas"
+              }
+            },
+            {
+              "id": "virar",
+              "texto": "ui.tutorial.guia.fala_direcao.virar.texto",
+              "porque": "ui.tutorial.guia.fala_direcao.virar.porque",
+              "ui": "botao:encerrar_turno"
+            }
+          ]
+        },
+        {
           "id": "fala_hostilidade",
           "pos": [
             32,
@@ -19870,7 +19930,8 @@ window.EDITOR_DUNGEONS = [
             "fala_vuln",
             "fala_atalhos",
             "fala_piche",
-            "fala_gargula"
+            "fala_gargula",
+            "fala_direcao"
           ],
           "ordem": 39,
           "tarefa": {
@@ -19913,7 +19974,8 @@ window.EDITOR_DUNGEONS = [
           "continua_sem": [
             "fala_res",
             "fala_vuln",
-            "fala_atalhos"
+            "fala_atalhos",
+            "fala_direcao"
           ],
           "ordem": 35,
           "tarefa": {
@@ -19971,7 +20033,8 @@ window.EDITOR_DUNGEONS = [
           "continua_sem": [
             "fala_res",
             "fala_vuln",
-            "fala_atalhos"
+            "fala_atalhos",
+            "fala_direcao"
           ],
           "tarefa": {
             "tipo": "explodir_gas",
@@ -20022,7 +20085,8 @@ window.EDITOR_DUNGEONS = [
           "continua_sem": [
             "fala_res",
             "fala_vuln",
-            "fala_atalhos"
+            "fala_atalhos",
+            "fala_direcao"
           ],
           "tarefa": {
             "tipo": "incendiar_piche",
@@ -20073,7 +20137,8 @@ window.EDITOR_DUNGEONS = [
             "fala_res",
             "fala_vuln",
             "fala_atalhos",
-            "fala_piche"
+            "fala_piche",
+            "fala_direcao"
           ],
           "tarefa": {
             "tipo": "desativar_armadilha",
@@ -20859,6 +20924,50 @@ window.EDITOR_DUNGEONS = [
           ]
         },
         {
+          "id": "treino_furtivo_costas",
+          "pos": [
+            9,
+            7
+          ],
+          "falante": {
+            "nome": "Mestre de Armas",
+            "emoji": "🎓",
+            "retrato": "assets/portraits/mestre_de_armas.png"
+          },
+          "texto": "Nem sempre é preciso se esconder: o Ataque Furtivo também acontece quando você golpeia pelas costas. Os bonecos olham para o sul. Sem se esconder, vá para a casa atrás de um deles e ataque.",
+          "trigger": {
+            "tipo": "sala"
+          },
+          "classe": "rogue",
+          "sala_exclusiva": true,
+          "tarefa": {
+            "tipo": "usar_habilidade",
+            "vezes": 1,
+            "texto_curto": "Acerte um Ataque Furtivo pelas costas, sem se esconder",
+            "alvo": "ataque_furtivo",
+            "requer_setor": "costas",
+            "requer_visivel": true
+          },
+          "ordem": 9,
+          "guia": [
+            {
+              "id": "olhar",
+              "texto": "ui.tutorial.guia.treino_furtivo_costas.olhar.texto",
+              "porque": "ui.tutorial.guia.treino_furtivo_costas.olhar.porque",
+              "ui": "monstro:boneco_treino"
+            },
+            {
+              "id": "costas",
+              "texto": "ui.tutorial.guia.treino_furtivo_costas.costas.texto",
+              "porque": "ui.tutorial.guia.treino_furtivo_costas.costas.porque",
+              "ui": "casa:[11,6]",
+              "dica": [
+                "ui.tutorial.guia.treino_furtivo_costas.costas.dica.1"
+              ]
+            }
+          ]
+        },
+        {
           "id": "treino_veneno",
           "pos": [
             9,
@@ -20875,7 +20984,7 @@ window.EDITOR_DUNGEONS = [
           },
           "classe": "rogue",
           "sala_exclusiva": true,
-          "ordem": 9,
+          "ordem": 10,
           "tarefa": {
             "tipo": "usar_habilidade",
             "vezes": 1,
@@ -20908,7 +21017,7 @@ window.EDITOR_DUNGEONS = [
           },
           "classe": "rogue",
           "sala_exclusiva": true,
-          "ordem": 10,
+          "ordem": 11,
           "tarefa": {
             "tipo": "atacar",
             "vezes": 1,
@@ -20942,7 +21051,7 @@ window.EDITOR_DUNGEONS = [
           },
           "classe": "rogue",
           "sala_exclusiva": true,
-          "ordem": 11,
+          "ordem": 12,
           "tarefa": {
             "tipo": "usar_habilidade",
             "vezes": 1,
@@ -22234,7 +22343,7 @@ window.EDITOR_DUNGEONS = [
             "tipo": "sala"
           },
           "classe": "rogue",
-          "ordem": 12,
+          "ordem": 13,
           "tarefa": {
             "tipo": "mover_ate",
             "alvo": [
@@ -22878,11 +22987,15 @@ window.EDITOR_DUNGEONS = [
             6
           ],
           "facing": [
-            1,
+            -1,
             0
           ],
           "loot": null,
-          "key_objective": true
+          "key_objective": true,
+          "vscale": [
+            1.5,
+            1.9
+          ]
         },
         {
           "id": "decor_1",
@@ -22901,6 +23014,10 @@ window.EDITOR_DUNGEONS = [
           "size": [
             1,
             1
+          ],
+          "voffset": [
+            0.4,
+            0
           ]
         },
         {
@@ -22914,7 +23031,20 @@ window.EDITOR_DUNGEONS = [
             -1,
             0
           ],
-          "loot": null,
+          "loot": {
+            "gold": 5,
+            "items": [
+              {
+                "id": "caldo_revigorante"
+              },
+              {
+                "id": "fermentado_raizes"
+              },
+              {
+                "id": "caneca_cerveja"
+              }
+            ]
+          },
           "key_objective": false,
           "disable_trap_ids": [
             "trap_4"
@@ -22930,7 +23060,9 @@ window.EDITOR_DUNGEONS = [
           "voffset": [
             -0.3,
             0
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_3",
@@ -22943,7 +23075,14 @@ window.EDITOR_DUNGEONS = [
             0,
             -1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "carne_bovina"
+              }
+            ]
+          },
           "key_objective": false,
           "size": [
             2,
@@ -22961,16 +23100,35 @@ window.EDITOR_DUNGEONS = [
             0,
             -1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 20,
+            "items": [
+              {
+                "id": "mira_do_falcao"
+              },
+              {
+                "id": "leite"
+              },
+              {
+                "id": "cantil_agua"
+              }
+            ]
+          },
           "key_objective": false,
           "size": [
             1,
             1
           ],
+          "vscale": [
+            1.4,
+            1.2
+          ],
           "voffset": [
             0,
             -0.4
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 11
         },
         {
           "id": "decor_5",
@@ -22983,8 +23141,20 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 15,
+            "items": [
+              {
+                "id": "pocao_invisibilidade"
+              },
+              {
+                "id": "moeda_da_sorte"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_6",
@@ -23064,8 +23234,12 @@ window.EDITOR_DUNGEONS = [
             1
           ],
           "loot": {
-            "gold": 0,
-            "items": []
+            "gold": 10,
+            "items": [
+              {
+                "id": "dagger_aco_damasco"
+              }
+            ]
           },
           "key_objective": false,
           "chest_trap_monster_type": "goblin_dual"
@@ -23108,8 +23282,8 @@ window.EDITOR_DUNGEONS = [
           "key_objective": false,
           "image": "cortina_vermelha.png",
           "vscale": [
-            1.6,
-            1.3
+            2,
+            1.8
           ]
         },
         {
@@ -23140,6 +23314,7 @@ window.EDITOR_DUNGEONS = [
             8,
             5
           ],
+          "wall_material": "madeira",
           "key_decor_ids": [
             "decor_1"
           ],
@@ -23152,6 +23327,7 @@ window.EDITOR_DUNGEONS = [
             9,
             5
           ],
+          "wall_material": "madeira",
           "key_decor_ids": [
             "decor_1"
           ],
@@ -28256,8 +28432,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "anel_vigia"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "bordas_arvore_49",
@@ -28435,13 +28620,22 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "carne_bovina"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "arvore_seca.png",
           "vscale": [
             1.5,
             1.9
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_5",
@@ -28511,13 +28705,22 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "pao"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "arvore_seca.png",
           "vscale": [
             1.5,
             1.9
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_9",
@@ -28587,13 +28790,25 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "fermentado_raizes"
+              },
+              {
+                "id": "caneca_cerveja"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "arvore_seca.png",
           "vscale": [
             1.5,
             1.9
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_13",
@@ -28644,13 +28859,22 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 25,
+            "items": [
+              {
+                "id": "suco_fruta"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "arvore_seca.png",
           "vscale": [
             1.5,
             1.9
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_16",
@@ -28701,13 +28925,25 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "flechas_magicas"
+              },
+              {
+                "id": "pocao_barreira_arcana"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "arvore_seca.png",
           "vscale": [
             1.5,
             1.9
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_19",
@@ -29032,12 +29268,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 25,
+            "items": [
+              {
+                "id": "cantil_agua"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.9,
             2.1
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_37",
@@ -29374,12 +29619,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 25,
+            "items": [
+              {
+                "id": "rum"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.9,
             2.1
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_56",
@@ -29446,12 +29700,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "caldo_revigorante"
+              },
+              {
+                "id": "hidromel"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.9,
             2.1
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_60",
@@ -34268,8 +34534,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "maca_zero_absoluto"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "palafitas_barril_26",
@@ -34296,8 +34571,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "chapeu_explorador"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "palafitas_juncos_28",
@@ -34600,13 +34884,22 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "pao"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "arvore_seca.png",
           "vscale": [
             1.7,
             2
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_12",
@@ -39722,7 +40015,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "boina_alerta"
+              },
+              {
+                "id": "flechas_explosivas"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "arvore_seca.png",
           "size": [
@@ -39732,7 +40035,9 @@ window.EDITOR_DUNGEONS = [
           "vscale": [
             1.2,
             1.5
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "travessia_arvore_seca_26",
@@ -39745,13 +40050,25 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "flechas_magicas_mais_2"
+              },
+              {
+                "id": "pocao_voo"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "arvore_seca.png",
           "vscale": [
             2,
             0.5
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "travessia_arvore_seca_27",
@@ -39847,7 +40164,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "fermentado_raizes"
+              },
+              {
+                "id": "garrafa_vinho"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "arvore_seca.png",
           "size": [
@@ -39857,7 +40184,9 @@ window.EDITOR_DUNGEONS = [
           "vscale": [
             1.4,
             1
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_2",
@@ -51951,7 +52280,14 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "caldo_revigorante"
+              }
+            ]
+          },
           "key_objective": false,
           "size": [
             2,
@@ -51960,7 +52296,9 @@ window.EDITOR_DUNGEONS = [
           "vscale": [
             1.6,
             2
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_247",
@@ -52025,12 +52363,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "chapeu_conjurador"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.4,
             1.7
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_251",
@@ -52043,12 +52390,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "anel_aguia"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.5,
             2
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_252",
@@ -55278,8 +55634,8 @@ window.EDITOR_DUNGEONS = [
         {
           "type": "goblin_combatente",
           "pos": [
-            25,
-            11
+            23,
+            10
           ],
           "room_id": 0,
           "boss": false,
@@ -55323,7 +55679,7 @@ window.EDITOR_DUNGEONS = [
           "type": "goblin_xama",
           "pos": [
             22,
-            11
+            9
           ],
           "room_id": 1,
           "boss": false,
@@ -55344,7 +55700,7 @@ window.EDITOR_DUNGEONS = [
           "type": "goblin_xama",
           "pos": [
             25,
-            12
+            11
           ],
           "room_id": 1,
           "boss": false,
@@ -55386,7 +55742,7 @@ window.EDITOR_DUNGEONS = [
           "type": "necromante",
           "pos": [
             23,
-            10
+            8
           ],
           "room_id": 1,
           "boss": false,
@@ -55406,8 +55762,8 @@ window.EDITOR_DUNGEONS = [
         {
           "type": "goblin_combatente",
           "pos": [
-            23,
-            13
+            35,
+            1
           ],
           "room_id": 1,
           "boss": false,
@@ -55527,8 +55883,8 @@ window.EDITOR_DUNGEONS = [
         {
           "type": "necromante",
           "pos": [
-            31,
-            11
+            35,
+            5
           ],
           "room_id": 1,
           "boss": false,
@@ -55539,7 +55895,7 @@ window.EDITOR_DUNGEONS = [
           "type": "dark_mage",
           "pos": [
             22,
-            12
+            11
           ],
           "room_id": 1,
           "boss": false,
@@ -55571,8 +55927,8 @@ window.EDITOR_DUNGEONS = [
         {
           "type": "goblin_assassino",
           "pos": [
-            25,
-            13
+            36,
+            2
           ],
           "room_id": 1,
           "boss": false,
@@ -55591,10 +55947,10 @@ window.EDITOR_DUNGEONS = [
           "source_id": "mob_25"
         },
         {
-          "type": "pombo",
+          "type": "esqueleto_animal_customizado",
           "pos": [
-            5,
-            18
+            30,
+            2
           ],
           "room_id": 0,
           "boss": false,
@@ -55624,7 +55980,7 @@ window.EDITOR_DUNGEONS = [
           "id": "aldeia_barril_2",
           "type": "barril",
           "pos": [
-            15,
+            18,
             5
           ],
           "facing": [
@@ -56043,8 +56399,8 @@ window.EDITOR_DUNGEONS = [
             11
           ],
           "facing": [
-            0,
-            -1
+            -1,
+            0
           ],
           "loot": null,
           "key_objective": false,
@@ -56055,11 +56411,11 @@ window.EDITOR_DUNGEONS = [
           "type": "cabana_palha_velha",
           "pos": [
             15,
-            2
+            3
           ],
           "facing": [
-            0,
-            1
+            -1,
+            0
           ],
           "loot": null,
           "key_objective": false,
@@ -56476,8 +56832,8 @@ window.EDITOR_DUNGEONS = [
           "id": "decor_28",
           "type": "estatua_soterrada",
           "pos": [
-            31,
-            6
+            33,
+            13
           ],
           "facing": [
             0,
@@ -59120,12 +59476,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "carne_bovina"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.8,
             2.4
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_169",
@@ -59732,12 +60097,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "espada_sangramento_longa"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.8,
             2.4
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_203",
@@ -59966,12 +60340,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "racao_completa"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.8,
             2.4
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_216",
@@ -59984,12 +60367,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "banquete_viagem"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.8,
             2.4
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_217",
@@ -60254,12 +60646,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "pao"
+              },
+              {
+                "id": "garrafa_vinho"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.8,
             2.4
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_232",
@@ -60398,12 +60802,27 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 5,
+            "items": [
+              {
+                "id": "leite"
+              },
+              {
+                "id": "caneca_cerveja"
+              },
+              {
+                "id": "health_potion_small"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.8,
             2.4
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_240",
@@ -60524,12 +60943,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "fruto_de_lumen"
+              },
+              {
+                "id": "cantil_agua"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.8,
             2.4
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_247",
@@ -60560,12 +60991,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 15,
+            "items": [
+              {
+                "id": "cerveja_ana"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.8,
             2.4
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_249",
@@ -60686,13 +61126,22 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 35,
+            "items": [
+              {
+                "id": "chapeu_arquimago"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "arvore_seca.png",
           "vscale": [
             2,
             2.6
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_256",
@@ -61267,6 +61716,7 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 2,
           "image": "menina_ruiva.png",
+          "model3d": "menina_cabelos_castanhos.glb",
           "nome": "Rosa"
         }
       ],
@@ -65258,13 +65708,21 @@ window.EDITOR_DUNGEONS = [
         "30,20": 3,
         "29,20": 8,
         "23,8": 8,
-        "22,8": 8
+        "22,8": 8,
+        "44,3": 1,
+        "45,3": 1,
+        "46,2": 1,
+        "46,3": 1,
+        "43,3": 1
       },
       "alturas_parede": {
         "44,1": 1,
         "44,2": 1,
         "45,2": 1,
-        "45,1": 1
+        "45,1": 1,
+        "43,17": 8,
+        "43,18": 8,
+        "43,19": 8
       },
       "transicao_altura": "rampa",
       "objectives": {
@@ -65281,49 +65739,49 @@ window.EDITOR_DUNGEONS = [
             {
               "de": 6,
               "ate": 6,
-              "renome": 8,
               "xp": 225,
               "gold": 90,
+              "renome": 8,
               "fato": "charcos_criancas_todas"
             },
             {
               "de": 4,
               "ate": 5,
-              "renome": 5,
               "xp": 150,
               "gold": 60,
+              "renome": 5,
               "fato": "charcos_criancas_salvas"
             },
             {
               "de": 3,
               "ate": 3,
-              "renome": 0,
               "xp": 90,
               "gold": 36,
+              "renome": 0,
               "fato": "charcos_criancas_perdidas"
             },
             {
               "de": 2,
               "ate": 2,
-              "renome": -2,
               "xp": 60,
               "gold": 24,
+              "renome": -2,
               "fato": "charcos_criancas_perdidas"
             },
             {
               "de": 1,
               "ate": 1,
-              "renome": -4,
               "xp": 30,
               "gold": 12,
+              "renome": -4,
               "fato": "charcos_criancas_perdidas"
             },
             {
               "de": 0,
               "ate": 0,
-              "renome": -8,
               "xp": 0,
               "gold": 0,
+              "renome": -8,
               "fato": "charcos_criancas_mortas"
             }
           ]
@@ -67033,6 +67491,16 @@ window.EDITOR_DUNGEONS = [
           "y": 11,
           "w": 3,
           "h": 3,
+          "role": "empty",
+          "locked": false,
+          "doors": []
+        },
+        {
+          "id": 2,
+          "x": 2,
+          "y": 29,
+          "w": 3,
+          "h": 3,
           "role": "entrance",
           "locked": false,
           "doors": []
@@ -68389,12 +68857,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "anel_tigre"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.3,
             1.9
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_62",
@@ -68713,8 +69190,23 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "caldo_revigorante"
+              },
+              {
+                "id": "racao_viagem"
+              },
+              {
+                "id": "cantil_agua"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_83",
@@ -68801,12 +69293,30 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 5,
+            "items": [
+              {
+                "id": "leite"
+              },
+              {
+                "id": "fermentado_raizes"
+              },
+              {
+                "id": "cerveja_ana"
+              },
+              {
+                "id": "health_potion_small"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.3,
             1.9
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_90",
@@ -69791,12 +70301,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 15,
+            "items": [
+              {
+                "id": "chapeu_aventureiro"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.3,
             1.9
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_145",
@@ -71957,12 +72476,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "manto_linho_engomado"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.6,
             2.6
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_271",
@@ -72125,8 +72653,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "alforge_explorador_aprimorado"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_281",
@@ -72473,12 +73010,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "pao"
+              },
+              {
+                "id": "hidromel"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.3,
             1.9
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_303",
@@ -72869,12 +73418,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "suco_fruta"
+              },
+              {
+                "id": "absinto"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.8,
             3
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_325",
@@ -72995,12 +73556,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 25,
+            "items": [
+              {
+                "id": "manto_seda_aracne"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.8,
             3
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_332",
@@ -78832,12 +79402,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "racao_viagem"
+              },
+              {
+                "id": "hidromel"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.3,
             2.2
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_123",
@@ -79210,8 +79792,20 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "fermentado_raizes"
+              },
+              {
+                "id": "caneca_cerveja"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_180",
@@ -79782,8 +80376,23 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "suco_fruta"
+              },
+              {
+                "id": "garrafa_vinho"
+              },
+              {
+                "id": "health_potion_small"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_243",
@@ -80020,12 +80629,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "anel_negro_corvo"
+              },
+              {
+                "id": "absinto"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.8,
             2.5
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_269",
@@ -81588,8 +82209,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "aljava_grande"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_438",
@@ -82925,9 +83555,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "amulet_alcance_arcano"
+              },
+              {
+                "id": "pocao_barreira_arcana"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "arvore_seca.png"
+          "image": "arvore_seca.png",
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_556",
@@ -83000,9 +83642,18 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "virotes_magicos_mais_2"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "arvore_seca.png"
+          "image": "arvore_seca.png",
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_561",
@@ -85120,12 +85771,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "amulet"
+              },
+              {
+                "id": "caldo_revigorante"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.9,
             2.9
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_680",
@@ -85858,12 +86521,27 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "anel_protecao"
+              },
+              {
+                "id": "leite"
+              },
+              {
+                "id": "rum"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.9,
             2.9
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_721",
@@ -94758,8 +95436,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "anel_bastiao_basalto"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "cacada_barril_6",
@@ -94800,13 +95487,28 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "suco_fruta"
+              },
+              {
+                "id": "caneca_cerveja"
+              },
+              {
+                "id": "health_potion_small"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "carroca.png",
           "vscale": [
             1.3,
             1.3
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "cacada_barril_9",
@@ -94996,9 +95698,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 5,
+            "items": [
+              {
+                "id": "caldo_revigorante"
+              },
+              {
+                "id": "cantil_agua"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "caixa_ferramentas.png"
+          "image": "caixa_ferramentas.png",
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_12",
@@ -95041,9 +95755,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "mochila_aljava_dimensional"
+              },
+              {
+                "id": "racao_completa"
+              },
+              {
+                "id": "absinto"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "saco_grao.png"
+          "image": "saco_grao.png",
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_15",
@@ -95512,12 +96241,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "lamina_trovejante"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.4,
             2.6
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_42",
@@ -99018,12 +99756,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "punhal_assassino"
+              }
+            ]
+          },
           "key_objective": false,
           "size": [
             2,
             1
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_7",
@@ -99055,8 +99802,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "anel_danca_vento"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_9",
@@ -99069,8 +99825,23 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 5,
+            "items": [
+              {
+                "id": "suco_fruta"
+              },
+              {
+                "id": "rum"
+              },
+              {
+                "id": "health_potion_small"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_10",
@@ -99083,8 +99854,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "anel_olho_esfinge"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_11",
@@ -100948,8 +101728,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "alabarda_vendaval"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_4",
@@ -101009,8 +101798,20 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 5,
+            "items": [
+              {
+                "id": "caldo_revigorante"
+              },
+              {
+                "id": "cantil_agua"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_9",
@@ -101359,12 +102160,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 25,
+            "items": [
+              {
+                "id": "pocao_resistencia_gelo"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.8,
             2
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_34",
@@ -101449,12 +102259,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "veste_egide_arcana"
+              },
+              {
+                "id": "pao"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.8,
             2
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_39",
@@ -101521,12 +102343,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "bracelete_guarda_reflexa"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.8,
             2
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_43",
@@ -106319,8 +107150,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "ring_str"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "cais_barril_10",
@@ -106333,8 +107173,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "chapeu_bruxo"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "cais_barril_11",
@@ -106654,9 +107503,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 5,
+            "items": [
+              {
+                "id": "pao"
+              },
+              {
+                "id": "racao_viagem"
+              },
+              {
+                "id": "caneca_cerveja"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "barril_cerveja.png"
+          "image": "barril_cerveja.png",
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_19",
@@ -106823,8 +107687,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "essencia_vento_favoravel"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_31",
@@ -107253,13 +108126,28 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 5,
+            "items": [
+              {
+                "id": "banquete_viagem"
+              },
+              {
+                "id": "leite"
+              },
+              {
+                "id": "cerveja_ana"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "saco_grao.png",
           "vscale": [
             0.7,
             0.7
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_59",
@@ -107302,9 +108190,18 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 15,
+            "items": [
+              {
+                "id": "solucao_mecanismo"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "caixa_ferramentas.png"
+          "image": "caixa_ferramentas.png",
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_62",
@@ -107377,9 +108274,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "pocao_resistencia_acido"
+              },
+              {
+                "id": "fruto_de_lumen"
+              },
+              {
+                "id": "cantil_agua"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "caixa_ferramentas.png"
+          "image": "caixa_ferramentas.png",
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_67",
@@ -108694,9 +109606,18 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "chicote_fogo"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "carroca.png"
+          "image": "carroca.png",
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_228",
@@ -113589,8 +114510,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "espada_magica_mais_2"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "pracam_barril_2",
@@ -113617,8 +114547,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "carne_bovina"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "pracam_carroca_4",
@@ -113631,9 +114570,18 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "fermentado_raizes"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "carroca.png"
+          "image": "carroca.png",
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "pracam_monte_ossos_5",
@@ -115344,9 +116292,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "pao"
+              },
+              {
+                "id": "absinto"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "barril_cerveja.png"
+          "image": "barril_cerveja.png",
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_172",
@@ -117697,8 +118657,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "espada_magica_mais_2"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "pracam_barril_2",
@@ -117725,8 +118694,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "carne_bovina"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "pracam_carroca_4",
@@ -117739,9 +118717,18 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "fermentado_raizes"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "carroca.png"
+          "image": "carroca.png",
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_1",
@@ -119437,9 +120424,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "pao"
+              },
+              {
+                "id": "absinto"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "barril_cerveja.png"
+          "image": "barril_cerveja.png",
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_172",
@@ -121608,8 +122607,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "espada_magica_mais_2"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "pracam_barril_2",
@@ -121636,8 +122644,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "carne_bovina"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "pracam_carroca_4",
@@ -121650,9 +122667,18 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "fermentado_raizes"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "carroca.png"
+          "image": "carroca.png",
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_1",
@@ -123348,9 +124374,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "pao"
+              },
+              {
+                "id": "absinto"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "barril_cerveja.png"
+          "image": "barril_cerveja.png",
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_172",
@@ -126558,8 +127596,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "tiara_expansao_arcana"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "casa_barril_2",
@@ -126572,8 +127619,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 25,
+            "items": [
+              {
+                "id": "pernil"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "casa_barril_6",
@@ -127624,7 +128680,23 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "leite"
+              },
+              {
+                "id": "suco_fruta"
+              },
+              {
+                "id": "cerveja_ana"
+              },
+              {
+                "id": "health_potion_small"
+              }
+            ]
+          },
           "key_objective": false,
           "size": [
             2,
@@ -127633,7 +128705,9 @@ window.EDITOR_DUNGEONS = [
           "vscale": [
             1.6,
             2.2
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_69",
@@ -131241,8 +132315,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "tiara_expansao_arcana"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "casa_barril_2",
@@ -131255,8 +132338,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 25,
+            "items": [
+              {
+                "id": "pernil"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "casa_barril_6",
@@ -132307,7 +133399,23 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "leite"
+              },
+              {
+                "id": "suco_fruta"
+              },
+              {
+                "id": "cerveja_ana"
+              },
+              {
+                "id": "health_potion_small"
+              }
+            ]
+          },
           "key_objective": false,
           "size": [
             2,
@@ -132316,7 +133424,9 @@ window.EDITOR_DUNGEONS = [
           "vscale": [
             1.6,
             2.2
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_69",
@@ -135760,7 +136870,7 @@ window.EDITOR_DUNGEONS = [
           "w": 13,
           "h": 10,
           "role": "monster",
-          "locked": true,
+          "locked": false,
           "doors": []
         },
         {
@@ -135779,8 +136889,8 @@ window.EDITOR_DUNGEONS = [
         "41,29": "portao_levadico"
       },
       "entrance": {
-        "x": 2,
-        "y": 7
+        "x": 27,
+        "y": 30
       },
       "hero_spawns": [],
       "exit": {
@@ -135948,6 +137058,19 @@ window.EDITOR_DUNGEONS = [
             }
           ],
           "key_objective": true
+        },
+        {
+          "pos": [
+            43,
+            5
+          ],
+          "gold": 300,
+          "items": [
+            {
+              "id": "fermentado_raizes"
+            }
+          ],
+          "key_objective": false
         }
       ],
       "traps": [
@@ -136012,7 +137135,14 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "anel_touro_ferro"
+              }
+            ]
+          },
           "key_objective": false,
           "size": [
             1,
@@ -136025,7 +137155,9 @@ window.EDITOR_DUNGEONS = [
           "voffset": [
             0,
             -0.25
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "mansao_sofa_luxo_2",
@@ -136179,7 +137311,17 @@ window.EDITOR_DUNGEONS = [
             0,
             -1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "racao_completa"
+              },
+              {
+                "id": "cantil_agua"
+              }
+            ]
+          },
           "key_objective": false,
           "size": [
             2,
@@ -136188,7 +137330,9 @@ window.EDITOR_DUNGEONS = [
           "vscale": [
             1.1,
             1.1
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "mansao_estante_armas_16",
@@ -137402,7 +138546,14 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "rum"
+              }
+            ]
+          },
           "key_objective": false
         },
         {
@@ -137416,7 +138567,14 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "hidromel"
+              }
+            ]
+          },
           "key_objective": false
         },
         {
@@ -137430,7 +138588,17 @@ window.EDITOR_DUNGEONS = [
             0,
             -1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 30,
+            "items": [
+              {
+                "id": "calice_eter"
+              },
+              {
+                "id": "ultimo_suspiro"
+              }
+            ]
+          },
           "key_objective": false,
           "size": [
             3,
@@ -137439,7 +138607,9 @@ window.EDITOR_DUNGEONS = [
           "vscale": [
             1.6,
             1
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_72",
@@ -137482,9 +138652,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "banquete_viagem"
+              },
+              {
+                "id": "fruto_de_lumen"
+              },
+              {
+                "id": "garrafa_vinho"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "barril_cerveja.png"
+          "image": "barril_cerveja.png",
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_75",
@@ -137542,7 +138727,14 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "absinto"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "barril_cerveja.png"
         },
@@ -137572,7 +138764,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "caneca_cerveja"
+              },
+              {
+                "id": "cerveja_ana"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "barril_cerveja.png"
         },
@@ -137770,13 +138972,20 @@ window.EDITOR_DUNGEONS = [
           "type": "saco_grao",
           "pos": [
             20,
-            31
+            25
           ],
           "facing": [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "pao"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "saco_grao.png"
         },
@@ -138877,8 +140086,8 @@ window.EDITOR_DUNGEONS = [
         {
           "id": "mansao_chegada",
           "pos": [
-            2,
-            4
+            21,
+            21
           ],
           "falante": {
             "nome": "Narrador",
@@ -143396,13 +144605,25 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "mochila_dimensional"
+              },
+              {
+                "id": "flechas_magicas_mais_2"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "arvore_seca.png",
           "vscale": [
             0.6,
             0.7
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "decor_27",
@@ -143430,9 +144651,18 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 25,
+            "items": [
+              {
+                "id": "racao_viagem"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "arvore_seca.png"
+          "image": "arvore_seca.png",
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_29",
@@ -143445,13 +144675,28 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 5,
+            "items": [
+              {
+                "id": "pao"
+              },
+              {
+                "id": "cerveja_ana"
+              },
+              {
+                "id": "health_potion_small"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "arvore_seca.png",
           "vscale": [
             0.6,
             0.7
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_77",
@@ -150879,13 +152124,28 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 5,
+            "items": [
+              {
+                "id": "racao_completa"
+              },
+              {
+                "id": "pao"
+              },
+              {
+                "id": "caneca_cerveja"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "arvore_seca.png",
           "vscale": [
             2,
             2
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_12",
@@ -150898,9 +152158,18 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "anel_urso_cinzento"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "arvore_seca.png"
+          "image": "arvore_seca.png",
+          "escondido": true,
+          "cd_busca": 16
         },
         {
           "id": "decor_13",
@@ -153797,9 +155066,18 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "caldo_revigorante"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "carroca.png"
+          "image": "carroca.png",
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "carav_barril_2",
@@ -153897,8 +155175,23 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "pernil"
+              },
+              {
+                "id": "fruto_de_lumen"
+              },
+              {
+                "id": "cantil_agua"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "carav_carroca_9",
@@ -153940,8 +155233,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "cinzas_ardentes"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 16
         },
         {
           "id": "decor_178",
@@ -158003,7 +159305,22 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "leite"
+              },
+              {
+                "id": "garrafa_vinho"
+              },
+              {
+                "id": "health_potion_small"
+              }
+            ]
+          },
+          "escondido": true,
+          "cd_busca": 15
         },
         {
           "id": "casa_barril_3",
@@ -158068,7 +159385,22 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null
+          "loot": {
+            "gold": 5,
+            "items": [
+              {
+                "id": "carne_bovina"
+              },
+              {
+                "id": "racao_completa"
+              },
+              {
+                "id": "caneca_cerveja"
+              }
+            ]
+          },
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "casa_cama_8",
@@ -158081,7 +159413,16 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null
+          "loot": {
+            "gold": 20,
+            "items": [
+              {
+                "id": "botas_passo_felino"
+              }
+            ]
+          },
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "casa_estante_9",
@@ -158133,7 +159474,22 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "pocao_resistencia_fogo"
+              },
+              {
+                "id": "fermentado_raizes"
+              },
+              {
+                "id": "cerveja_ana"
+              }
+            ]
+          },
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "casa_barril_13",
@@ -161436,8 +162792,20 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "gole_do_gigante"
+              },
+              {
+                "id": "hidromel"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_27",
@@ -161590,8 +162958,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "elixir_cavalo_ferro"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_38",
@@ -161632,8 +163009,23 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 5,
+            "items": [
+              {
+                "id": "banquete_viagem"
+              },
+              {
+                "id": "carne_bovina"
+              },
+              {
+                "id": "garrafa_vinho"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_41",
@@ -161828,8 +163220,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 15,
+            "items": [
+              {
+                "id": "sabedoria_liquida"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_55",
@@ -161969,13 +163370,28 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "flechas_magicas"
+              },
+              {
+                "id": "virotes_magicos"
+              },
+              {
+                "id": "pocao_velocidade"
+              }
+            ]
+          },
           "key_objective": false,
           "image": "estante_armas_cranios.png",
           "size": [
             3,
             2
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_66",
@@ -162174,9 +163590,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "lagrima_ultima_luz"
+              },
+              {
+                "id": "racao_viagem"
+              },
+              {
+                "id": "rum"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "saco_grao.png"
+          "image": "saco_grao.png",
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_80",
@@ -162219,9 +163650,18 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 25,
+            "items": [
+              {
+                "id": "ring_vita"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "saco_grao.png"
+          "image": "saco_grao.png",
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_83",
@@ -169357,12 +170797,27 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "bote_da_serpente"
+              },
+              {
+                "id": "banquete_viagem"
+              },
+              {
+                "id": "garrafa_vinho"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             2,
             3
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 11
         },
         {
           "id": "decor_91",
@@ -169375,12 +170830,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 15,
+            "items": [
+              {
+                "id": "kit_reparo_campo"
+              },
+              {
+                "id": "cantil_agua"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             0.6,
             0.6
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_92",
@@ -169393,9 +170860,18 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "espada_magica"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "carroca.png"
+          "image": "carroca.png",
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_93",
@@ -171348,12 +172824,27 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "carne_bovina"
+              },
+              {
+                "id": "cantil_agua"
+              },
+              {
+                "id": "health_potion_small"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.3,
             1.9
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 11
         },
         {
           "id": "decor_51",
@@ -172176,12 +173667,27 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "longsword_magica"
+              },
+              {
+                "id": "fruto_de_lumen"
+              },
+              {
+                "id": "absinto"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.3,
             1.9
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_101",
@@ -172803,12 +174309,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "sword_magica"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.3,
             1.9
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 11
         },
         {
           "id": "decor_134",
@@ -173235,12 +174750,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 15,
+            "items": [
+              {
+                "id": "shortsword_magica"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1.3,
             1.9
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_158",
@@ -176071,8 +177595,23 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "lanca_enorme_magica"
+              },
+              {
+                "id": "leite"
+              },
+              {
+                "id": "caneca_cerveja"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_4",
@@ -176449,8 +177988,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 15,
+            "items": [
+              {
+                "id": "machado_duplo_magica"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 11
         },
         {
           "id": "decor_31",
@@ -176771,8 +178319,23 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "banquete_viagem"
+              },
+              {
+                "id": "hidromel"
+              },
+              {
+                "id": "health_potion_small"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 11
         },
         {
           "id": "decor_54",
@@ -177867,8 +179430,23 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "escudo_p_retalhacao_trovejante"
+              },
+              {
+                "id": "racao_completa"
+              },
+              {
+                "id": "rum"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_132",
@@ -177951,8 +179529,20 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "pernil"
+              },
+              {
+                "id": "garrafa_vinho"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_138",
@@ -178315,8 +179905,20 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "racao_viagem"
+              },
+              {
+                "id": "cerveja_ana"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_164",
@@ -180023,8 +181625,23 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "suco_fruta"
+              },
+              {
+                "id": "pao"
+              },
+              {
+                "id": "cantil_agua"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_286",
@@ -182641,8 +184258,20 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "warhammer_magica"
+              },
+              {
+                "id": "absinto"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_471",
@@ -183980,9 +185609,18 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "marreta_quebra_couracas"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "arvore_seca.png"
+          "image": "arvore_seca.png",
+          "escondido": true,
+          "cd_busca": 11
         },
         {
           "id": "decor_562",
@@ -203517,9 +205155,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "lampada_vigilia_arcana"
+              },
+              {
+                "id": "pocao_voo"
+              }
+            ]
+          },
           "key_objective": false,
-          "image": "carroca.png"
+          "image": "carroca.png",
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "vau_arvore_1",
@@ -203546,8 +205196,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 15,
+            "items": [
+              {
+                "id": "banquete_viagem"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "vau_arvore_3",
@@ -204265,12 +205924,30 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 5,
+            "items": [
+              {
+                "id": "pao"
+              },
+              {
+                "id": "carne_bovina"
+              },
+              {
+                "id": "absinto"
+              },
+              {
+                "id": "health_potion_small"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1,
             1.8
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_38",
@@ -204625,12 +206302,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 20,
+            "items": [
+              {
+                "id": "boina_batedor"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1,
             1.8
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_58",
@@ -204841,12 +206527,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 25,
+            "items": [
+              {
+                "id": "suco_fruta"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1,
             1.8
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 11
         },
         {
           "id": "decor_70",
@@ -204931,12 +206626,21 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "fermentado_raizes"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1,
             1.8
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 12
         },
         {
           "id": "decor_75",
@@ -205345,12 +207049,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "leite"
+              },
+              {
+                "id": "rum"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1,
             1.8
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_98",
@@ -205543,12 +207259,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 20,
+            "items": [
+              {
+                "id": "pernil"
+              },
+              {
+                "id": "garrafa_vinho"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1,
             1.8
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_109",
@@ -205633,12 +207361,24 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
+          "loot": {
+            "gold": 5,
+            "items": [
+              {
+                "id": "racao_viagem"
+              },
+              {
+                "id": "hidromel"
+              }
+            ]
+          },
           "key_objective": false,
           "vscale": [
             1,
             1.8
-          ]
+          ],
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_114",
@@ -207005,7 +208745,58 @@ window.EDITOR_DUNGEONS = [
           ]
         }
       ],
-      "decorations": [],
+      "decorations": [
+        {
+          "id": "minas_barril_esconderijo",
+          "type": "barril",
+          "pos": [
+            29,
+            3
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": {
+            "gold": 25,
+            "items": [
+              {
+                "id": "anel_vigia"
+              },
+              {
+                "id": "pocao_velocidade"
+              }
+            ]
+          },
+          "escondido": true,
+          "cd_busca": 13
+        },
+        {
+          "id": "minas_barril_fundo",
+          "type": "barril",
+          "pos": [
+            18,
+            8
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "anel_impacto"
+              },
+              {
+                "id": "moeda_da_sorte"
+              }
+            ]
+          },
+          "escondido": true,
+          "cd_busca": 13
+        }
+      ],
       "secret_passages": [],
       "falas": [
         {
@@ -208419,8 +210210,20 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "chapeu_cacador"
+              },
+              {
+                "id": "pocao_velocidade"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_10",
@@ -208433,8 +210236,20 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 10,
+            "items": [
+              {
+                "id": "suco_fruta"
+              },
+              {
+                "id": "rum"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 13
         },
         {
           "id": "decor_11",
@@ -208475,8 +210290,17 @@ window.EDITOR_DUNGEONS = [
             0,
             1
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 25,
+            "items": [
+              {
+                "id": "racao_viagem"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_14",
@@ -208489,8 +210313,17 @@ window.EDITOR_DUNGEONS = [
             1,
             0
           ],
-          "loot": null,
-          "key_objective": false
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "ferroada"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 14
         },
         {
           "id": "decor_15",
@@ -209031,7 +210864,7 @@ window.EDITOR_DUNGEONS = [
       "start_mode": "entrance",
       "grid": {
         "w": 24,
-        "h": 18
+        "h": 19
       },
       "tiles": [
         [
@@ -209296,69 +211129,6 @@ window.EDITOR_DUNGEONS = [
         ],
         [
           0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0
-        ],
-        [
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
           0,
           0,
           0,
@@ -209368,86 +211138,19 @@ window.EDITOR_DUNGEONS = [
           0,
           0,
           0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          1,
-          1,
           1,
           1,
           1,
           1,
           1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          1,
           1,
           1,
           1,
           1,
           1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
           1,
           1,
           1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
           0
         ],
         [
@@ -209472,6 +211175,162 @@ window.EDITOR_DUNGEONS = [
           0,
           0,
           0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
           0,
           0,
           0
@@ -209536,8 +211395,8 @@ window.EDITOR_DUNGEONS = [
         },
         {
           "id": 2,
-          "x": 1,
-          "y": 10,
+          "x": 13,
+          "y": 12,
           "w": 8,
           "h": 6,
           "role": "monster",
@@ -209552,6 +211411,8 @@ window.EDITOR_DUNGEONS = [
       },
       "hero_spawns": [],
       "exit": null,
+      "routes": [],
+      "route_exits": [],
       "monsters": [
         {
           "type": "troll",
@@ -209561,7 +211422,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 1,
           "boss": true,
-          "target": true
+          "target": true,
+          "source_id": "mob_0"
         },
         {
           "type": "orc_guerreiro",
@@ -209571,7 +211433,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 1,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_1"
         },
         {
           "type": "goblin_arqueiro",
@@ -209581,7 +211444,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 1,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_2"
         },
         {
           "type": "goblin_arqueiro",
@@ -209591,57 +211455,48 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 1,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_3"
         },
         {
           "type": "bugbear_sombras",
           "pos": [
-            5,
-            14
+            17,
+            16
           ],
           "room_id": 2,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_4"
         },
         {
           "type": "aranha_sombria",
           "pos": [
-            2,
-            13
+            14,
+            15
           ],
           "room_id": 2,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_5"
         },
         {
           "type": "aranha_sombria",
           "pos": [
-            7,
-            13
+            19,
+            15
           ],
           "room_id": 2,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_6"
         }
       ],
       "chests": [
         {
           "pos": [
-            7,
-            11
-          ],
-          "gold": 30,
-          "items": [
-            {
-              "id": "anel_garra_negra"
-            }
-          ],
-          "key_objective": false
-        },
-        {
-          "pos": [
-            16,
-            14
+            4,
+            15
           ],
           "gold": 0,
           "items": [
@@ -209668,18 +211523,22 @@ window.EDITOR_DUNGEONS = [
             }
           ],
           "key_objective": false
-        }
-      ],
-      "traps": [
+        },
         {
-          "id": "trap_0",
-          "tipo": "teto_esmagador",
           "pos": [
-            14,
-            14
-          ]
+            19,
+            13
+          ],
+          "gold": 30,
+          "items": [
+            {
+              "id": "anel_garra_negra"
+            }
+          ],
+          "key_objective": false
         }
       ],
+      "traps": [],
       "decorations": [
         {
           "id": "trono_fonte",
@@ -209700,8 +211559,8 @@ window.EDITOR_DUNGEONS = [
           "id": "trono_estante",
           "type": "estante_livros",
           "pos": [
-            6,
-            8
+            18,
+            10
           ],
           "facing": [
             0,
@@ -209776,8 +211635,17 @@ window.EDITOR_DUNGEONS = [
             1,
             0
           ],
-          "loot": null,
+          "loot": {
+            "gold": 0,
+            "items": [
+              {
+                "id": "machadinha_runica_vai_e_volta"
+              }
+            ]
+          },
           "key_objective": false,
+          "escondido": true,
+          "cd_busca": 15,
           "vscale": [
             1.5,
             1.5
@@ -209822,23 +211690,6 @@ window.EDITOR_DUNGEONS = [
           ]
         },
         {
-          "id": "decor_4",
-          "type": "gaiola",
-          "pos": [
-            2,
-            11
-          ],
-          "facing": [
-            0,
-            1
-          ],
-          "loot": null,
-          "key_objective": false,
-          "disable_trap_ids": [
-            "trap_0"
-          ]
-        },
-        {
           "id": "decor_5",
           "type": "gaiola",
           "pos": [
@@ -209870,71 +211721,197 @@ window.EDITOR_DUNGEONS = [
             ]
           },
           "key_objective": false
+        },
+        {
+          "id": "decor_4",
+          "type": "gaiola",
+          "pos": [
+            14,
+            13
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false
+        },
+        {
+          "id": "trono_barril_esconderijo",
+          "type": "barril",
+          "pos": [
+            13,
+            17
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": {
+            "gold": 40,
+            "items": [
+              {
+                "id": "anel_supremacia"
+              }
+            ]
+          },
+          "key_objective": false,
+          "escondido": true,
+          "cd_busca": 15
         }
       ],
       "secret_passages": [
         {
-          "id": "trono_passagem",
+          "id": "passage_6",
           "type": "mechanism",
           "pos": [
-            4,
-            9
+            17,
+            11
           ],
+          "wall_material": "enegrecida",
           "key_decor_ids": [
             "trono_estante"
           ],
           "keys_mode": "any"
         },
         {
-          "id": "passage_1",
+          "id": "passage_7",
           "type": "illusion",
           "pos": [
-            13,
-            14
+            4,
+            9
           ],
           "wall_material": "enegrecida",
           "key_decor_ids": [],
           "keys_mode": "any"
         },
         {
-          "id": "passage_2",
+          "id": "passage_8",
           "type": "illusion",
           "pos": [
-            12,
-            14
+            4,
+            10
           ],
           "wall_material": "enegrecida",
           "key_decor_ids": [],
           "keys_mode": "any"
         },
         {
-          "id": "passage_3",
+          "id": "passage_9",
           "type": "illusion",
           "pos": [
-            11,
-            14
+            3,
+            10
           ],
           "wall_material": "enegrecida",
           "key_decor_ids": [],
           "keys_mode": "any"
         },
         {
-          "id": "passage_4",
+          "id": "passage_10",
           "type": "illusion",
           "pos": [
-            10,
-            14
+            5,
+            10
           ],
           "wall_material": "enegrecida",
           "key_decor_ids": [],
           "keys_mode": "any"
         },
         {
-          "id": "passage_5",
+          "id": "passage_11",
           "type": "illusion",
           "pos": [
-            9,
-            14
+            5,
+            11
+          ],
+          "wall_material": "enegrecida",
+          "key_decor_ids": [],
+          "keys_mode": "any"
+        },
+        {
+          "id": "passage_12",
+          "type": "illusion",
+          "pos": [
+            4,
+            11
+          ],
+          "wall_material": "enegrecida",
+          "key_decor_ids": [],
+          "keys_mode": "any"
+        },
+        {
+          "id": "passage_13",
+          "type": "illusion",
+          "pos": [
+            3,
+            11
+          ],
+          "wall_material": "enegrecida",
+          "key_decor_ids": [],
+          "keys_mode": "any"
+        },
+        {
+          "id": "passage_14",
+          "type": "illusion",
+          "pos": [
+            5,
+            12
+          ],
+          "wall_material": "enegrecida",
+          "key_decor_ids": [],
+          "keys_mode": "any"
+        },
+        {
+          "id": "passage_15",
+          "type": "illusion",
+          "pos": [
+            4,
+            12
+          ],
+          "wall_material": "enegrecida",
+          "key_decor_ids": [],
+          "keys_mode": "any"
+        },
+        {
+          "id": "passage_16",
+          "type": "illusion",
+          "pos": [
+            3,
+            12
+          ],
+          "wall_material": "enegrecida",
+          "key_decor_ids": [],
+          "keys_mode": "any"
+        },
+        {
+          "id": "passage_17",
+          "type": "illusion",
+          "pos": [
+            3,
+            13
+          ],
+          "wall_material": "enegrecida",
+          "key_decor_ids": [],
+          "keys_mode": "any"
+        },
+        {
+          "id": "passage_18",
+          "type": "illusion",
+          "pos": [
+            4,
+            13
+          ],
+          "wall_material": "enegrecida",
+          "key_decor_ids": [],
+          "keys_mode": "any"
+        },
+        {
+          "id": "passage_19",
+          "type": "illusion",
+          "pos": [
+            5,
+            13
           ],
           "wall_material": "enegrecida",
           "key_decor_ids": [],
@@ -209945,8 +211922,8 @@ window.EDITOR_DUNGEONS = [
         {
           "id": "trono_pista",
           "pos": [
-            4,
-            6
+            17,
+            8
           ],
           "falante": {
             "nome": "Vento",
@@ -210011,21 +211988,20 @@ window.EDITOR_DUNGEONS = [
         "23,17": "enegrecida",
         "22,17": "enegrecida",
         "21,17": "enegrecida",
-        "20,17": "enegrecida",
-        "19,17": "enegrecida",
-        "18,17": "enegrecida",
-        "17,17": "enegrecida",
-        "16,17": "enegrecida",
-        "15,17": "enegrecida",
-        "14,17": "enegrecida",
-        "13,17": "enegrecida",
+        "20,17": "pedra_negra",
+        "19,17": "pedra_negra",
+        "18,17": "pedra_negra",
+        "17,17": "pedra_negra",
+        "16,17": "pedra_negra",
+        "15,17": "pedra_negra",
+        "14,17": "pedra_negra",
+        "13,17": "pedra_negra",
         "12,17": "enegrecida",
         "11,17": "enegrecida",
         "10,17": "enegrecida",
         "9,17": "enegrecida",
         "9,16": "enegrecida",
         "9,15": "enegrecida",
-        "9,14": "enegrecida",
         "9,13": "enegrecida",
         "9,12": "enegrecida",
         "9,11": "enegrecida",
@@ -210081,7 +212057,6 @@ window.EDITOR_DUNGEONS = [
         "10,16": "enegrecida",
         "10,15": "enegrecida",
         "11,15": "enegrecida",
-        "11,14": "enegrecida",
         "11,13": "enegrecida",
         "10,13": "enegrecida",
         "10,11": "enegrecida",
@@ -210101,107 +212076,51 @@ window.EDITOR_DUNGEONS = [
         "22,13": "enegrecida",
         "23,15": "enegrecida",
         "21,16": "enegrecida",
-        "20,16": "enegrecida",
-        "19,16": "enegrecida",
-        "18,16": "enegrecida",
-        "17,16": "enegrecida",
-        "16,16": "enegrecida",
-        "15,16": "enegrecida",
-        "14,16": "enegrecida",
-        "13,16": "enegrecida",
+        "20,16": "pedra_negra",
+        "19,16": "pedra_negra",
+        "18,16": "pedra_negra",
+        "17,16": "pedra_negra",
+        "16,16": "pedra_negra",
+        "15,16": "pedra_negra",
+        "14,16": "pedra_negra",
+        "13,16": "pedra_negra",
         "12,16": "enegrecida",
         "11,16": "enegrecida",
-        "10,14": "enegrecida",
         "10,12": "enegrecida",
         "11,12": "enegrecida",
         "12,12": "enegrecida",
-        "13,12": "enegrecida",
-        "14,12": "enegrecida",
-        "15,12": "enegrecida",
-        "16,12": "enegrecida",
-        "17,12": "enegrecida",
-        "18,12": "enegrecida",
-        "19,12": "enegrecida",
-        "20,12": "enegrecida",
+        "13,12": "pedra_negra",
+        "14,12": "pedra_negra",
+        "15,12": "pedra_negra",
+        "16,12": "pedra_negra",
+        "17,12": "pedra_negra",
+        "18,12": "pedra_negra",
+        "19,12": "pedra_negra",
+        "20,12": "pedra_negra",
         "21,12": "enegrecida",
         "21,13": "enegrecida",
         "21,14": "enegrecida",
         "21,15": "enegrecida",
-        "20,15": "enegrecida",
-        "19,15": "enegrecida",
-        "18,15": "enegrecida",
-        "17,15": "enegrecida",
-        "16,15": "pedra_negra",
-        "15,15": "pedra_negra",
-        "14,15": "pedra_negra",
-        "13,15": "enegrecida",
+        "20,15": "pedra_negra",
+        "19,15": "pedra_negra",
+        "18,15": "pedra_negra",
+        "17,15": "pedra_negra",
+        "13,15": "pedra_negra",
         "12,15": "enegrecida",
         "12,13": "enegrecida",
-        "13,13": "enegrecida",
-        "14,13": "enegrecida",
-        "15,13": "enegrecida",
-        "16,13": "enegrecida",
-        "17,13": "enegrecida",
-        "18,13": "enegrecida",
-        "19,13": "enegrecida",
-        "20,13": "enegrecida",
-        "20,14": "enegrecida",
-        "19,14": "enegrecida",
-        "18,14": "enegrecida",
-        "17,14": "enegrecida",
+        "13,13": "pedra_negra",
+        "14,13": "pedra_negra",
+        "15,13": "pedra_negra",
+        "16,13": "pedra_negra",
+        "17,13": "pedra_negra",
+        "18,13": "pedra_negra",
+        "19,13": "pedra_negra",
+        "20,13": "pedra_negra",
+        "20,14": "pedra_negra",
+        "19,14": "pedra_negra",
+        "18,14": "pedra_negra",
+        "17,14": "pedra_negra",
         "16,14": "pedra_negra",
-        "15,14": "pedra_negra",
-        "14,14": "pedra_negra",
-        "13,14": "enegrecida",
-        "12,14": "enegrecida",
-        "1,10": "pedra_negra",
-        "2,10": "pedra_negra",
-        "3,10": "pedra_negra",
-        "4,10": "pedra_negra",
-        "5,10": "pedra_negra",
-        "6,10": "pedra_negra",
-        "7,10": "pedra_negra",
-        "8,10": "pedra_negra",
-        "8,11": "pedra_negra",
-        "8,12": "pedra_negra",
-        "8,13": "pedra_negra",
-        "8,14": "pedra_negra",
-        "8,15": "pedra_negra",
-        "7,15": "pedra_negra",
-        "6,15": "pedra_negra",
-        "5,15": "pedra_negra",
-        "4,15": "pedra_negra",
-        "3,15": "pedra_negra",
-        "2,15": "pedra_negra",
-        "1,15": "pedra_negra",
-        "1,14": "pedra_negra",
-        "1,13": "pedra_negra",
-        "1,12": "pedra_negra",
-        "1,11": "pedra_negra",
-        "2,11": "pedra_negra",
-        "3,11": "pedra_negra",
-        "4,11": "pedra_negra",
-        "5,11": "pedra_negra",
-        "6,11": "pedra_negra",
-        "7,11": "pedra_negra",
-        "7,12": "pedra_negra",
-        "7,13": "pedra_negra",
-        "7,14": "pedra_negra",
-        "6,14": "pedra_negra",
-        "5,14": "pedra_negra",
-        "4,14": "pedra_negra",
-        "3,14": "pedra_negra",
-        "2,14": "pedra_negra",
-        "2,13": "pedra_negra",
-        "2,12": "pedra_negra",
-        "3,12": "pedra_negra",
-        "4,12": "pedra_negra",
-        "5,12": "pedra_negra",
-        "6,12": "pedra_negra",
-        "6,13": "pedra_negra",
-        "5,13": "pedra_negra",
-        "4,13": "pedra_negra",
-        "3,13": "pedra_negra",
         "1,1": "madeira_escura",
         "1,2": "madeira_escura",
         "1,3": "madeira_escura",
@@ -210265,10 +212184,94 @@ window.EDITOR_DUNGEONS = [
         "4,4": "madeira_escura",
         "4,5": "madeira_escura",
         "5,5": "madeira_escura",
-        "5,4": "madeira_escura"
+        "5,4": "madeira_escura",
+        "13,14": "pedra_negra",
+        "14,14": "pedra_negra",
+        "15,14": "pedra_negra",
+        "14,15": "pedra_negra",
+        "15,15": "pedra_negra",
+        "16,15": "pedra_negra",
+        "6,10": "enegrecida",
+        "5,10": "enegrecida",
+        "4,10": "enegrecida",
+        "3,10": "enegrecida",
+        "2,10": "enegrecida",
+        "2,11": "enegrecida",
+        "1,10": "enegrecida",
+        "1,11": "enegrecida",
+        "1,12": "enegrecida",
+        "1,13": "enegrecida",
+        "2,13": "enegrecida",
+        "3,13": "enegrecida",
+        "3,12": "enegrecida",
+        "4,12": "enegrecida",
+        "5,12": "enegrecida",
+        "6,12": "enegrecida",
+        "8,12": "enegrecida",
+        "12,14": "enegrecida",
+        "11,14": "enegrecida",
+        "9,14": "enegrecida",
+        "10,14": "enegrecida",
+        "8,14": "enegrecida",
+        "8,15": "enegrecida",
+        "7,15": "enegrecida",
+        "6,15": "enegrecida",
+        "3,15": "pedra_negra",
+        "4,15": "pedra_negra",
+        "5,15": "pedra_negra",
+        "2,15": "enegrecida",
+        "1,15": "enegrecida",
+        "2,14": "enegrecida",
+        "1,14": "enegrecida",
+        "3,14": "pedra_negra",
+        "4,14": "pedra_negra",
+        "6,14": "enegrecida",
+        "7,14": "enegrecida",
+        "8,13": "enegrecida",
+        "7,13": "enegrecida",
+        "7,12": "enegrecida",
+        "7,11": "enegrecida",
+        "8,11": "enegrecida",
+        "7,10": "enegrecida",
+        "8,10": "enegrecida",
+        "6,11": "enegrecida",
+        "5,11": "enegrecida",
+        "4,11": "enegrecida",
+        "3,11": "enegrecida",
+        "2,12": "enegrecida",
+        "4,13": "enegrecida",
+        "5,14": "pedra_negra",
+        "5,13": "enegrecida",
+        "6,13": "enegrecida",
+        "4,9": "enegrecida",
+        "0,18": "enegrecida",
+        "1,18": "enegrecida",
+        "2,18": "enegrecida",
+        "3,18": "enegrecida",
+        "4,18": "enegrecida",
+        "5,18": "enegrecida",
+        "6,18": "enegrecida",
+        "7,18": "enegrecida",
+        "8,18": "enegrecida",
+        "9,18": "enegrecida",
+        "10,18": "enegrecida",
+        "11,18": "enegrecida",
+        "12,18": "enegrecida",
+        "13,18": "enegrecida",
+        "14,18": "enegrecida",
+        "15,18": "enegrecida",
+        "16,18": "enegrecida",
+        "17,18": "enegrecida",
+        "18,18": "enegrecida",
+        "19,18": "enegrecida",
+        "20,18": "enegrecida",
+        "21,18": "enegrecida",
+        "22,18": "enegrecida",
+        "23,18": "enegrecida"
       },
       "pontes": [],
       "elevacoes": {},
+      "alturas_parede": {},
       "transicao_altura": "rampa",
       "objectives": {
         "primary": {
@@ -212669,4 +214672,4 @@ window.EDITOR_DUNGEONS = [
     }
   }
 ];
-// GERADO ao salvar no editor (e por tools/export_catalog.py).
+// GERADO por tools/export_catalog.py — não editar à mão.

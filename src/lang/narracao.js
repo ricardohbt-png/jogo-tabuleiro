@@ -4,9 +4,29 @@
 // Mantido À MÃO: depois da migração o server.py não contém mais o texto
 // em português, só a chave. A chave é o slug do texto SEM as interpolações.
 window.LANG_NARRACAO = {
+  "narracao.encanto_vampirico_sem_alvo": {"pt": "{heroi} perde a ação principal sob o Encanto Vampírico.", "en": "{heroi} loses their main action to Vampiric Charm."},
+  "narracao.encanto_vampirico_ataque": {"pt": "Sob o Encanto Vampírico, {heroi} ataca {aliado}.", "en": "Under Vampiric Charm, {heroi} attacks {aliado}."},
+  "narracao.vampiro_retorna": {"pt": "{monstro} se ergue com metade dos PV.", "en": "{monstro} rises with half its HP."},
+  "narracao.vampiro_cai_e_pode_voltar": {"pt": "{monstro} cai, mas ainda pode se erguer.", "en": "{monstro} falls but may still rise."},
+  "narracao.botas_passada_flamejante_acerta": {
+    "pt": "🔥 A passada de **{heroi}** incendeia o golpe e causa **{dano}** de dano de fogo extra!",
+    "en": "🔥 **{heroi}**'s flaming stride ignites the strike for **{dano}** extra fire damage!"
+  },
+  "narracao.comando_harpia_ataque": {
+    "pt": "Sob o Comando da Harpia, **{heroi}** é forçado a atacar **{aliado}**.",
+    "en": "Under the Harpy's Command, **{heroi}** is forced to attack **{aliado}**."
+  },
+  "narracao.comando_harpia_sem_alvo": {
+    "pt": "**{heroi}** perde a ação principal sob o Comando da Harpia.",
+    "en": "**{heroi}** loses their main action under the Harpy's Command."
+  },
   "narracao.monstro_ataca_a_ilusao": {
     "en": "👻 **{monstro}** attacks the phantom image, and it vanishes.",
     "pt": "👻 **{monstro}** ataca a imagem fantasma, que desaparece."
+  },
+  "narracao.cota_ourico_retalha": {
+    "en": "🦔 The spikes of the Hedgehog Chainmail pierce **{atacante}** for **{dano}** damage!",
+    "pt": "🦔 Os espinhos da Cota do Ouriço ferem **{atacante}** e causam **{dano}** de dano!"
   },
   "narracao.chamas_apagadas_na_agua": {
     "en": "🌊 {nome} plunges into the water and the flames go out.",
@@ -631,6 +651,10 @@ window.LANG_NARRACAO = {
     "en": "🌊 **{nome_criatura_criatura}** falls into the deep whirlpool, is trapped and loses the turn!",
     "pt": "🌊 **{nome_criatura_criatura}** cai no rodamoinho profundo, fica preso e perde o turno!"
   },
+  "narracao.camara_gas_ativa_area": {
+    "en": "☠️ The Gas Chamber fills the area around it for **{duracao}** round(s). Fortitude DC 13 is required at the start of each turn.",
+    "pt": "☠️ A Câmara de Gás preenche a área ao redor por **{duracao}** rodada(s). É preciso testar Fortitude CD 13 no início de cada turno."
+  },
   "narracao.camara_gas_ativa": {
     "en": "☠️ The Gas Chamber fills room **{sala}** for **{duracao}** round(s). Fortitude DC 13 is required at the start of each turn.",
     "pt": "☠️ A Câmara de Gás preenche a sala **{sala}** por **{duracao}** rodada(s). É preciso testar Fortitude CD 13 no início de cada turno."
@@ -1218,6 +1242,14 @@ window.LANG_NARRACAO = {
   "narracao.esconderijo_detectado": {
     "en": "🔍 **{heroi}**'s trained eye spots something hidden in **{objeto}**!",
     "pt": "🔍 O olho treinado de **{heroi}** percebe algo escondido em **{objeto}**!"
+  },
+  "narracao.armadilha_suspeita": {
+    "en": "⚠️ **{heroi}** senses something wrong with the ground ahead!",
+    "pt": "⚠️ **{heroi}** desconfia do chão logo à frente!"
+  },
+  "narracao.armadilha_suspeita_objeto": {
+    "en": "⚠️ **{heroi}** distrusts **{objeto}** — it may be trapped!",
+    "pt": "⚠️ **{heroi}** desconfia de **{objeto}** — pode estar armadilhado!"
   },
   "narracao.esconderijo_achado": {
     "en": "🔎 **{heroi}** notices something hidden in **{objeto}**!",
@@ -2468,8 +2500,8 @@ window.LANG_NARRACAO = {
     "pt": "🏹 **{heroi}** recarregou **{item}** do baú (+{add} → {off_ammo_count} no slot)!"
   },
   "narracao.recebe_visao_no_escuro_ate_o_fim_da_miss": {
-    "en": "👁️ **{alvo}** gains Darkvision until the end of the mission.",
-    "pt": "👁️ **{alvo}** recebe Visão no Escuro até o fim da missão."
+    "en": "👁️ **{alvo}** gains Sight of the Hidden until the end of the mission.",
+    "pt": "👁️ **{alvo}** recebe Visão do Oculto até o fim da missão."
   },
   "narracao.recebe_visao_no_escuro_enquanto_o_manto": {
     "en": "👁️ **{caster}** gains Darkvision while Cloak of Darkness lasts.",
@@ -3244,6 +3276,22 @@ window.LANG_NARRACAO = {
     "en": "Gilo answers the attack with a Flash Bomb. The throw misses; {restam} left.",
     "pt": "Gilo reage ao ataque contra si com uma Bomba de Flash. O arremesso erra; restam {restam}."
   },
+  "narracao.leonel_fumaca_reacao": {
+    "en": "💨 **{monstro}** throws a Smoke Bomb, shrouding the attacker and disrupting the attack.",
+    "pt": "💨 **{monstro}** lança uma Bomba de Fumaça, encobrindo o atacante e atrapalhando o golpe."
+  },
+  "narracao.leonel_flash_acerta": {
+    "en": "✨ **{monstro}** answers **{alvo}** with a Flash Bomb. The attack has −2 and disadvantage.",
+    "pt": "✨ **{monstro}** reage a **{alvo}** com uma Bomba de Flash. O ataque sofre −2 e desvantagem."
+  },
+  "narracao.leonel_flash_erra": {
+    "en": "✨ **{monstro}** throws a Flash Bomb at **{alvo}**, but misses.",
+    "pt": "✨ **{monstro}** lança uma Bomba de Flash contra **{alvo}**, mas erra."
+  },
+  "narracao.ultimo_suspiro_salva_monstro": {
+    "en": "📿 The Last Breath Amulet shatters and keeps **{monstro}** alive with **1 HP**!",
+    "pt": "📿 O amuleto Último Suspiro se parte e mantém **{monstro}** vivo com **1 PV**!"
+  },
   "narracao.usa": {
     "en": "{item_emoji} **{heroi}** uses **{item}**: {txt}{extra}",
     "pt": "{item_emoji} **{heroi}** usa **{item}**: {txt}{extra}"
@@ -3384,6 +3432,18 @@ window.LANG_NARRACAO = {
     "en": "💥 The fire ignites the gas — it explodes!",
     "pt": "💥 O fogo incendeia o gás — ele explode!"
   },
+  "narracao.reacao.barril_piche_explode": {
+    "en": "💥 The pitch barrel explodes, splashing burning tar across the room!",
+    "pt": "💥 O barril de piche explode, espalhando piche em chamas pela área!"
+  },
+  "narracao.reacao.barril_destilado_explode": {
+    "en": "💥 The liquor barrel explodes in a burst of flame!",
+    "pt": "💥 O barril de destilado explode numa labareda!"
+  },
+  "narracao.reacao.barril_polvora_explode": {
+    "en": "💥 The gunpowder barrel explodes with a deafening blast!",
+    "pt": "💥 O barril de pólvora explode com um estrondo ensurdecedor!"
+  },
   "narracao.reacao.derreter": {
     "en": "🔥 The ice melts into water!",
     "pt": "🔥 O gelo derrete e vira água!"
@@ -3399,6 +3459,22 @@ window.LANG_NARRACAO = {
   "narracao.reacao.crosta_acabando": {
     "en": "⚠️ The lava crust is breaking apart!",
     "pt": "⚠️ A crosta de lava está se desfazendo!"
+  },
+  "narracao.reacao.chao_palha_pegou_fogo": {
+    "en": "🔥 The dry straw catches fire!",
+    "pt": "🔥 A palha seca pega fogo!"
+  },
+  "narracao.reacao.chao_palha_virou_cinzas": {
+    "en": "🌫️ The straw burns away, leaving ash on the ground.",
+    "pt": "🌫️ A palha se consome e deixa cinzas no chão."
+  },
+  "narracao.reacao.arvore_seca_pegando_fogo": {
+    "en": "🔥 The dry wood and thatch begin to smolder; small flames start to spread.",
+    "pt": "🔥 A madeira seca e a palha começam a arder devagar; pequenas chamas se espalham."
+  },
+  "narracao.reacao.arvore_seca_virou_carvao": {
+    "en": "🌫️ The dry structure burns away, leaving scorched ground and ash.",
+    "pt": "🌫️ A estrutura seca se consome, deixando o chão queimado e coberto de cinzas."
   },
   "narracao.reacao.feno_pegou_fogo": {
     "en": "🔥 The hay catches fire and burns fiercely!",
@@ -3537,6 +3613,60 @@ window.LANG_NARRACAO = {
   "narracao.refem_morreu": {"en":"💀 {refem} was killed.","pt":"💀 {refem} morreu."},
   "narracao.arma_retorna_a_mao": {"en":"{arma} returns to {heroi}'s hand.","pt":"{arma} retorna à mão de {heroi}."},
   "narracao.suplicia_vital_cura": {"en":"🙏 **{cleric}** calls on the Guardian Vow: {target} recovers {cura} HP.","pt":"🙏 **{cleric}** invoca a Súplica Vital: {target} recupera {cura} PV."},
-  "narracao.espada_juramento_reduz": {"en":"🛡️ **{paladino}** invokes the Unbroken Oath and reduces the damage to **{aliado}** by **{reducao}**.","pt":"🛡️ **{paladino}** invoca o Juramento Inquebrantável e reduz em **{reducao}** o dano sofrido por **{aliado}**."}
+  "narracao.espada_juramento_reduz": {"en":"🛡️ **{paladino}** invokes the Unbroken Oath and reduces the damage to **{aliado}** by **{reducao}**.","pt":"🛡️ **{paladino}** invoca o Juramento Inquebrantável e reduz em **{reducao}** o dano sofrido por **{aliado}**."},
+  "narracao.posicao_costas": {
+    "en": "🗡️ {alvo} is struck from behind: +{bonus} to hit.",
+    "pt": "🗡️ {alvo} é atingido pelas costas: +{bonus} no acerto."
+  },
+  "narracao.posicao_flanco": {
+    "en": "↔️ {alvo} is flanked: +{bonus} to hit.",
+    "pt": "↔️ {alvo} é atacado pelo flanco: +{bonus} no acerto."
+  },
+  "narracao.posicao_altura": {
+    "en": "⛰️ High ground: +{bonus} to hit.",
+    "pt": "⛰️ Vantagem de altura: +{bonus} no acerto."
+  },
+  "narracao.monstro_contorna": {
+    "en": "🐾 {monstro} circles around {alvo} looking for an opening.",
+    "pt": "🐾 {monstro} contorna {alvo} procurando uma brecha."
+  },
+  "narracao.desfaz_movimento": {"en": "↶ {heroi} takes the step back.", "pt": "↶ {heroi} desfaz o movimento."},
+  "narracao.espera_a_vez": {"en": "⏳ {heroi} waits for the others to act first.", "pt": "⏳ {heroi} espera para ver os outros agirem primeiro."},
+  "narracao.volta_a_vez": {"en": "⏳ {heroi}'s turn comes back.", "pt": "⏳ A vez de {heroi} volta."},
+  "narracao.mestre_equipa_item_monstro": {"en": "🛡️ **{monstro}** equips **{item}**.", "pt": "🛡️ **{monstro}** equipa **{item}**."},
+  "narracao.mestre_desequipa_item_monstro": {"en": "🎒 **{monstro}** takes off **{item}**.", "pt": "🎒 **{monstro}** tira **{item}**."},
+  "narracao.mestre_monstro_pega_item": {"en": "✋ **{monstro}** picks up **{item}**.", "pt": "✋ **{monstro}** pega **{item}**."},
+  "narracao.heroi_sob_comando_mestre": {"en": "🎭 **{heroi}** is under command: the Master plays this turn.", "pt": "🎭 **{heroi}** está sob comando: o Mestre joga este turno."},
+  "narracao.heroi_sob_comando_ia": {"en": "🎭 **{heroi}** is under command and turns on its allies.", "pt": "🎭 **{heroi}** está sob comando e se volta contra os aliados."},
+  "narracao.comandado_ataca_aliado_erra": {"en": "⚔️ **{heroi}**, commanded, attacks **{alvo}** and misses.", "pt": "⚔️ **{heroi}**, sob comando, ataca **{alvo}** e erra."},
+  "narracao.comandado_ataca_aliado_acerta": {"en": "⚔️ **{heroi}**, commanded, hits **{alvo}** for {dmg} damage.", "pt": "⚔️ **{heroi}**, sob comando, atinge **{alvo}** com {dmg} de dano."},
+  "narracao.mestre_cria_monstro_na_cena": {"en": "🎬 **{monstro}** appears on the scene.", "pt": "🎬 **{monstro}** surge na cena."},
+  "narracao.mestre_remove_monstro_da_cena": {"en": "🎬 **{monstro}** leaves the scene.", "pt": "🎬 **{monstro}** sai da cena."},
+  "narracao.premio_do_mestre_motivo": {"en": "from the Master", "pt": "do Mestre"},
+  "narracao.mestre_premia_ouro": {"en": "💰 The Master rewards {heroi} with {n} gold.", "pt": "💰 O Mestre premia {heroi} com {n} de ouro."},
+  "narracao.mestre_premia_xp": {"en": "✨ The Master rewards {heroi} with {n} XP.", "pt": "✨ O Mestre premia {heroi} com {n} XP."},
+  "narracao.mestre_premia_item": {"en": "🎁 The Master gives {item} to {heroi}.", "pt": "🎁 O Mestre entrega {item} a {heroi}."},
+  "narracao.mestre_premia_item_cheio": {"en": "🎒 {heroi} has no room for {item}.", "pt": "🎒 {heroi} não tem espaço para {item}."},
+  "narracao.mestre_rola": {"en": "🎲 The Master rolls {expr} ({rotulo}): {total}.", "pt": "🎲 O Mestre rola {expr} ({rotulo}): {total}."},
+  "narracao.mestre_desfaz_movimento": {"en": "↶ {monstro} takes the step back.", "pt": "↶ {monstro} desfaz o movimento."},
+  "narracao.mestre_fila_adia": {"en": "⏭ {monstro} is held back to the end of the round.", "pt": "⏭ {monstro} fica para o fim da rodada."},
+  "narracao.mestre_fila_pula": {"en": "⤼ {monstro} sits this round out.", "pt": "⤼ {monstro} fica de fora desta rodada."},
+  "narracao.mestre_fila_agrupa": {"en": "👥 {n} of the same kind act together, starting with {monstro}.", "pt": "👥 {n} do mesmo tipo agem em sequência, a começar por {monstro}."},
+  "narracao.lorde_vampiro_vendaval": {
+    "en": "🌬️ {monstro} unleashes a line of cutting wind across the room.",
+    "pt": "🌬️ {monstro} libera uma rajada cortante que atravessa a sala."
+  },
+  "narracao.lorde_vampiro_vinculo_aplica": {
+    "en": "⛓️ {monstro} binds {alvo} to the damage it suffers.",
+    "pt": "⛓️ {monstro} vincula {alvo} à dor que ele próprio sofrer."
+  },
+  "narracao.lorde_vampiro_vinculo_resiste": {
+    "en": "🛡️ {alvo} resists {monstro}'s thorny bond.",
+    "pt": "🛡️ {alvo} resiste ao Vínculo Espinhoso de {monstro}."
+  },
+  "narracao.lorde_vampiro_manto_raios": {
+    "en": "⚡ {monstro} raises a lightning mantle for {rodadas} rounds.",
+    "pt": "⚡ {monstro} ativa o Manto de Raios por {rodadas} rodadas."
+  }
 };
 Object.assign(window.LANG_STRINGS, window.LANG_NARRACAO);

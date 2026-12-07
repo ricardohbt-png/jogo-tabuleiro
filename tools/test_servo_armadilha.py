@@ -33,6 +33,9 @@ async def cena(tipo):
     r.animados_phase_pid = "p1"
     a = servo(r, "p1", [2, 1], vida_atual=30, vida_max=30)
     armar(r, tipo, [3, 1])
+    # O servo FALHA no teste da armadilha: o que se mede é o efeito, não o d20.
+    # Fixar só a semente quebrava quando outra parte do código passava a sortear antes.
+    r._testar_save = lambda *args, **kw: (False, 1, 0, 1)
     return r, a
 
 

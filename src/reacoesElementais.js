@@ -8,6 +8,7 @@
     explosao_gas: { cor: '#ffb347', duracaoMs: 1800 },
     derreter: { cor: '#a8e4ff', duracaoMs: 1000 },
     fuligem: { cor: '#3a3532', duracaoMs: 0 },
+    fuligem_estrutura: { cor: '#292522', duracaoMs: 0 },
   };
   function estilo(tipo) { return ESTILOS[tipo] ? Object.assign({}, ESTILOS[tipo]) : null; }
 
@@ -99,7 +100,7 @@
 
   // Casas cobertas por uma zona de gás ativa (Câmara = piso/porta da sala; Nuvem = casas próprias).
   function _casasDoGas(state, z) {
-    if (z.tipo === 'camara_gas') {
+    if (z.tipo === 'camara_gas' && z.room_id != null) {
       const sala = ((state && state.rooms) || []).find(r => String(r.id) === String(z.room_id));
       const out = [];
       if (!sala || !state.tiles) return out;

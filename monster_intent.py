@@ -22,10 +22,11 @@ _AUSENTE = object()
 # orçamento de movimento e memória de adaptação.
 INTENT_CAMPOS_ALVO = (
     "alive", "hp", "max_hp", "vida_atual", "vida_max",
-    "invisivel_sombras", "invisivel_magico", "oculto_vela", "fosso_oculto",
+    "invisivel_sombras", "invisivel_magico", "oculto_vela", "oculto_item", "fosso_oculto",
     "paralisado", "imobilizado", "enredado", "preso", "derrubado",
-    "engolido", "altura", "voo", "voo_magico", "visao_escuro", "cego",
+    "engolido", "altura", "voo", "voo_magico", "visao_escuro", "visao_escuro_missao", "cego",
     "fora_masmorra", "connected", "class_id", "requiem_alvo",
+    "facing",   # o setor (costas/flanco) depende da direção do alvo
 )
 INTENT_CAMPOS_MONSTRO = INTENT_CAMPOS_ALVO + (
     "alertado", "control_mode", "master_target_id",
@@ -35,7 +36,7 @@ INTENT_CAMPOS_MONSTRO = INTENT_CAMPOS_ALVO + (
     "perde_turno", "dormindo", "dormindo_rodadas", "comandado", "dominado",
     "dominado_rodadas", "dominado_permanente", "com_medo", "medo_rodadas",
     "lento", "lento_rodadas", "lento_pulou", "movement", "requiem_por",
-    "ai_adaptation", "attacks", "ai_type",
+    "ai_adaptation", "attacks", "ai_type", "flanqueia",
 )
 
 
@@ -68,10 +69,11 @@ class MonsterIntent:
                 saida.append(m)
         return saida
 
-    def _intent_monstro_elegivel(self, m):
+    def _intent_monstro_elegivel(self, m, observador=None):
         if m.get("hp", 0) <= 0:
             return False
-        if m.get("invisivel_sombras") or m.get("invisivel_magico") or m.get("oculto_vela"):
+        if self._ocultacao_completa(m) and not (
+                observador and self._visao_do_oculto_revela(observador, m)):
             return False
         if not self._monstro_ativo_em_combate(m):
             return False
@@ -197,6 +199,19 @@ class MonsterIntent:
         else:
             atk_usado = a_corpo or a_dist
 
+        # Esperto: vai contornar o alvo (mesmo plano da IA) — a seta mostra a casa
+        # de flanco/costas em vez da primeira casa adjacente.
+        if a_corpo is not None and a_dist is None:
+            plano = self._monster_flank_plan(m, escolhido)
+            if plano:
+                alcanca, casa, atk_usado = True, list(plano["tile"]), a_corpo
+        setor = None
+        if alcanca and casa:
+            try:
+                setor = self._setor_ataque({"pos": list(casa)}, obj)
+            except (KeyError, TypeError, IndexError):
+                setor = None
+
         if papel in {"controlador", "suporte"} or atk_usado is None:
             acao = "ameaca"
         elif atk_usado.get("range"):
@@ -217,6 +232,7 @@ class MonsterIntent:
             "acao": acao,
             "alcanca": bool(alcanca),
             "casa_ataque": casa if alcanca else None,
+            "setor": setor,
             "certeza": "firme" if firme else "provavel",
         }
 
@@ -235,7 +251,7 @@ class MonsterIntent:
             observadores = self._intent_observadores(p)
             itens = []
             for m in self._intent_monstros_em_ordem():
-                if not self._intent_monstro_elegivel(m):
+                if not self._intent_monstro_elegivel(m, p):
                     continue
                 if not any(self._heroi_enxerga_monstro(o, m) for o in observadores):
                     continue

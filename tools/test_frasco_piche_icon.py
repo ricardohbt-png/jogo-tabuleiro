@@ -21,7 +21,7 @@ class FrascoPicheIconTests(unittest.TestCase):
     def test_client_catalog_and_inventory_icon_use_the_same_png(self):
         script = r"""
 const fs = require('fs'), vm = require('vm');
-const context = {_assetURL: x => x};
+const context = {_assetURL: x => x, _imgURL: (p, w) => p + '?w=' + w};
 vm.createContext(context);
 vm.runInContext(fs.readFileSync('src/gameState.js', 'utf8') + '\nthis.GS = GS;', context);
 const source = fs.readFileSync('game.js', 'utf8');

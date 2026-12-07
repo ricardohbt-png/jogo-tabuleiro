@@ -161,6 +161,14 @@ window.LANG_ERROS = {
     "en": "Three spinning attacks require Berserker Fury III.",
     "pt": "Três ataques giratórios exigem Fúria Berserker III."
   },
+  "erro.rodar_tudo_sem_heroi": {
+    "pt": "Adicione um herói de teste antes de rodar tudo.",
+    "en": "Add a test hero before running everything."
+  },
+  "erro.ia_desliga_na_proxima_vez": {
+    "pt": "A IA está jogando a vez deste herói; ele volta ao seu controle na próxima vez.",
+    "en": "The AI is playing this hero's turn; they return to your control on their next turn."
+  },
   "erro.adicione_heroi_e_monstro_teste": {
     "en": "Add at least one test hero and one monster to start the combat.",
     "pt": "Adicione ao menos um herói de teste e um monstro para iniciar o combate."
@@ -945,6 +953,22 @@ window.LANG_ERROS = {
     "en": "Ability has no uses left or is on cooldown.",
     "pt": "Habilidade sem usos ou em recarga."
   },
+  "erro.heroi_ja_provocado": {
+    "en": "This hero is already taunted.",
+    "pt": "Este herói já está provocado."
+  },
+  "erro.ja_esta_escondido": {
+    "en": "This creature is already hidden.",
+    "pt": "Esta criatura já está escondida."
+  },
+  "erro.sem_instrumento_equipado": {
+    "en": "This creature has no instrument equipped.",
+    "pt": "Esta criatura não tem instrumento equipado."
+  },
+  "erro.instrumento_sem_alvo_ao_alcance": {
+    "en": "The instrument ability has no valid target in range (check the line, distance and sight).",
+    "pt": "A habilidade do instrumento não tem alvo válido ao alcance (confira a linha, a distância e a visão)."
+  },
   "erro.investida_exige_3_casas": {
     "en": "Brutal Charge requires moving at least 3 squares this turn first.",
     "pt": "A Investida Brutal exige mover ao menos 3 casas neste turno antes."
@@ -1028,10 +1052,6 @@ window.LANG_ERROS = {
   "erro.calice_eter_sem_slot_gasto": {
     "en": "You have no spent 1st-circle spell slot to restore.",
     "pt": "Você não tem um espaço gasto de magia de 1º círculo para recuperar."
-  },
-  "erro.item_ja_pedido_nesta_visita": {
-    "en": "You already ordered {item} on this visit to the city.",
-    "pt": "Você já pediu {item} nesta visita à cidade."
   },
   "erro.item_nao_arremessavel": {
     "en": "Item can't be thrown.",
@@ -2289,6 +2309,26 @@ window.LANG_ERROS = {
     "en": "The mechanism has already been activated.",
     "pt": "O mecanismo já foi ativado."
   },
-  "erro.alvo_fora_do_alcance_de_arremesso": {"en":"{alvo} is out of throwing range ({alcance} squares).","pt":"{alvo} está fora do alcance de arremesso ({alcance} casas)."}
+  "erro.alvo_fora_do_alcance_de_arremesso": {"en":"{alvo} is out of throwing range ({alcance} squares).","pt":"{alvo} está fora do alcance de arremesso ({alcance} casas)."},
+  "erro.nada_a_desfazer": {"en": "There is nothing to undo: something has changed since you moved.", "pt": "Não há o que desfazer: algo mudou desde que você andou."},
+  "erro.esperar_indisponivel_na_mesa": {"en": "Waiting is not available on the editor test table.", "pt": "Esperar não está disponível na mesa de teste do editor."},
+  "erro.nao_pode_esperar": {"en": "You can only wait at the start of your turn, once per round, and only if someone still acts after you.", "pt": "Você só pode esperar no começo da sua vez, uma vez por rodada, e só se alguém ainda agir depois de você."},
+  "erro.ia_so_antes_de_agir": {"en": "The AI can only play the turn before you act.", "pt": "A IA só pode jogar o turno antes de você agir."},
+  "erro.item_nao_e_equipamento": {"en": "This item is not equipment.", "pt": "Este item não é um equipamento."},
+  "erro.arma_de_duas_maos_ocupa_a_mao_do_escudo": {"en": "A two-handed weapon and a shield cannot be used together.", "pt": "Arma de duas mãos e escudo não podem ser usados juntos."},
+  "erro.item_nao_carregavel_por_monstro": {"en": "A monster cannot carry this.", "pt": "O monstro não pode carregar isto."},
+  "erro.bolsa_do_monstro_cheia": {"en": "The monster's bag is full.", "pt": "A bolsa do monstro está cheia."},
+  "erro.heroi_sob_comando": {"en": "Your hero is under another's command this turn.", "pt": "Seu herói está sob comando de outro neste turno."},
+  "erro.encerre_a_vez_do_monstro_antes": {"en": "End the monster's turn first.", "pt": "Encerre a vez do monstro antes."},
+  "erro.valor_invalido": {"en": "Invalid value.", "pt": "Valor inválido."},
+  "erro.premio_so_mestre": {"en": "Only the Master can hand out rewards.", "pt": "Só o Mestre pode dar prêmios."},
+  "erro.premio_invalido": {"en": "Invalid reward: give XP, gold (0 to 99999) or a valid item.", "pt": "Prêmio inválido: informe XP, ouro (0 a 99999) ou um item válido."},
+  "erro.premio_sem_heroi": {"en": "No living hero to receive the reward.", "pt": "Nenhum herói vivo para receber o prêmio."},
+  "erro.rolagem_so_mestre": {"en": "Only the Master can roll free dice.", "pt": "Só o Mestre pode rolar dados livres."},
+  "erro.rolagem_invalida": {"en": "Invalid roll. Use dice like 2d6+3 (d4, d6, d8, d10, d12, d20; up to 12 dice).", "pt": "Rolagem inválida. Use dados como 2d6+3 (d4, d6, d8, d10, d12, d20; até 12 dados)."},
+  "erro.fila_so_mestre": {"en": "Only the Master can change the turn order.", "pt": "Só o Mestre pode mudar a ordem dos turnos."},
+  "erro.fila_ator_invalido": {"en": "That monster is not in the fight.", "pt": "Esse monstro não está na luta."},
+  "erro.fila_ja_agiu": {"en": "Only monsters that have not acted yet this round can be moved.", "pt": "Só dá para mexer em monstros que ainda não agiram nesta rodada."},
+  "erro.fila_nada_a_fazer": {"en": "There is nothing to change in the order.", "pt": "Não há o que mudar na ordem."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_ERROS);

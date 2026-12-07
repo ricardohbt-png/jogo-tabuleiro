@@ -130,8 +130,9 @@ class FenoTests(unittest.IsolatedAsyncioTestCase):
 class ClienteTests(unittest.TestCase):
     def test_fuligem_do_feno_usa_a_marca_da_explosao_de_gas(self):
         js = (RAIZ / "game.js").read_text(encoding="utf-8")
+        # A fuligem entra na lista das marcas (junto da explosão de gás) e não vira clarão.
         self.assertIn("msg.tipo === 'explosao_gas' || msg.tipo === 'fuligem'", js)
-        self.assertIn("if(msg.tipo !== 'fuligem') _reacoesAnims.push", js)
+        self.assertRegex(js, r"if\(msg\.tipo !== 'fuligem'[^)]*\)\s*_reacoesAnims\.push")
         est = (RAIZ / "src" / "reacoesElementais.js").read_text(encoding="utf-8")
         self.assertIn("fuligem:", est)
 

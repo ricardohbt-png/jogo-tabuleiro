@@ -15,6 +15,7 @@ class SmokeReactionTests(unittest.IsolatedAsyncioTestCase):
         self.r.SMOKE_REACTION_TIMEOUT = .08
         self.p['bag'] = [{'id': 'bomba_fumaca', 'name': 'Bomba de Fumaça'}]
         self.p['pos'] = [2, 2]
+        self.p['facing'] = [1, 0]   # de frente para o monstro: sem bônus de flanco no ataque dele
         self.m = self.r.monsters['m1']
         self.m['pos'] = [3, 2]
         self.m.update(max_hp=999, atk_bonus=2, damage='1d4', str_=10, dex=10)
@@ -68,6 +69,29 @@ class SmokeReactionTests(unittest.IsolatedAsyncioTestCase):
         candidates = self.r._smoke_reaction_candidates(self.m, self.target)
         self.assertEqual([c['hero_id'] for c in candidates], ['p1'])
         self.assertEqual(candidates[0]['item_id'], 'bomba_flash')
+
+    async def test_glue_reaction_consumes_item_and_applies_its_save(self):
+        for item_id, cd in [('cola_alquimica', 15), ('cola_alquimica_superior', 18)]:
+            with self.subTest(item=item_id):
+                self.p['bag'] = [{'id': item_id, 'name': item_id}]
+                self.m.update(pos=[3, 2], movement=6)
+                self.m.pop('cola_sem_movimento', None)
+                self.m.pop('mov_reduzido_orig', None)
+                self.m.pop('mov_reduzido_rodadas', None)
+                self.opened.clear()
+                task, rid = await self.start()
+                self.assertTrue(any(c['item_id'] == item_id for c in self.r._smoke_reaction['candidates']))
+                await self.r.handle_smoke_reaction_choice('p1', {
+                    'request_id': rid, 'heroi': 'p1', 'usar': True, 'item_id': item_id})
+                result = await task
+                with patch.object(S.random, 'randint', return_value=20), patch.object(
+                        self.r, '_save_mostrado', return_value=(False, 1, 1)) as save:
+                    effect = await self.r._play_smoke_reaction(result)
+                self.assertEqual(self.p['bag'], [])
+                self.assertEqual(effect, {'disadvantage': False, 'attack_penalty': 0})
+                self.assertEqual(self.m['movement'], 0)
+                self.assertEqual(self.m['mov_reduzido_rodadas'], 2)
+                self.assertEqual(save.call_args.args[1:], ('reflexos', cd))
 
     async def test_flash_hit_debuffs_the_announced_attack(self):
         self.p['bag'] = [{'id': 'bomba_flash', 'name': 'Bomba de Flash'}]

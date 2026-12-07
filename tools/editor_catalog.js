@@ -17,6 +17,7 @@ window.EDITOR_CATALOG = {
         1
       ],
       "porte": "minusculo",
+      "portrait": "pombo_retrato",
       "str_": 2,
       "dex": 17,
       "con_": 10,
@@ -51,6 +52,7 @@ window.EDITOR_CATALOG = {
         1
       ],
       "porte": "minusculo",
+      "portrait": "rato_retrato",
       "str_": 2,
       "dex": 15,
       "con_": 10,
@@ -92,6 +94,7 @@ window.EDITOR_CATALOG = {
         1
       ],
       "porte": "pequeno",
+      "portrait": "gato_retrato",
       "str_": 3,
       "dex": 15,
       "con_": 10,
@@ -133,6 +136,7 @@ window.EDITOR_CATALOG = {
         1
       ],
       "porte": "medio",
+      "portrait": "ovelha_retrato",
       "str_": 11,
       "dex": 10,
       "con_": 15,
@@ -173,6 +177,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "vaca",
+      "portrait": "vaca_arisca_retrato",
       "str_": 14,
       "dex": 10,
       "con_": 14,
@@ -236,6 +241,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "cavalo_sela",
+      "portrait": "cavalo_sela_retrato",
       "str_": 16,
       "dex": 12,
       "con_": 14,
@@ -288,6 +294,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "esqueletoArmadurado",
+      "portrait": "esqueleto_armadurado",
       "model3d": "assets/models3d/monstros/esqueleto_armadurado.glb",
       "armor_only_ac": true,
       "atk_bonus": 5,
@@ -395,6 +402,7 @@ window.EDITOR_CATALOG = {
       "ac": 14,
       "movement": 6,
       "vision_base": 0,
+      "portrait": "orc_comum",
       "atk_bonus": 5,
       "damage": "1d8",
       "gold": 12,
@@ -420,6 +428,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "necromante",
+      "portrait": "mago_das_trevas",
       "base_attack_bonus": 0,
       "caster_level": 1,
       "spell_slots_per_combat": 3,
@@ -659,6 +668,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "troll",
+      "portrait": "troll",
       "str_": 20,
       "dex": 10,
       "con_": 18,
@@ -786,6 +796,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "aranhasombria",
+      "portrait": "aranha_sombria",
       "str_": 8,
       "dex": 16,
       "con_": 10,
@@ -858,6 +869,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "escorpiaodepedra",
+      "portrait": "escorpiao_pedra",
       "str_": 10,
       "dex": 12,
       "con_": 12,
@@ -936,6 +948,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "lacralion",
+      "portrait": "lacralion_retrato",
       "str_": 14,
       "dex": 14,
       "con_": 14,
@@ -1011,6 +1024,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "lacralion",
+      "portrait": "lacralion_retrato",
       "str_": 18,
       "dex": 14,
       "con_": 16,
@@ -1108,6 +1122,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "lacralion",
+      "portrait": "lacralion_retrato",
       "str_": 22,
       "dex": 16,
       "con_": 20,
@@ -1210,6 +1225,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "esqueletoHumano",
+      "portrait": "esqueleto_humano",
       "str_": 10,
       "dex": 12,
       "con_": 10,
@@ -1324,6 +1340,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "esqueletoAnimal",
+      "portrait": "esqueleto_animal",
       "str_": 12,
       "dex": 14,
       "con_": 10,
@@ -1516,6 +1533,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "cobraConstritora",
+      "portrait": "cobra_constritora",
       "str_": 14,
       "dex": 14,
       "con_": 12,
@@ -1589,6 +1607,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "cobraVenenosa",
+      "portrait": "cobra_venenosa",
       "str_": 10,
       "dex": 14,
       "con_": 12,
@@ -1674,6 +1693,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "devoradorOrganico",
+      "portrait": "devorador_organico",
       "str_": 12,
       "dex": 10,
       "con_": 12,
@@ -1764,6 +1784,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "ursoNegro",
+      "portrait": "urso_negro",
       "str_": 20,
       "dex": 12,
       "con_": 14,
@@ -1844,6 +1865,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "ursoNegro",
+      "portrait": "urso_pardo",
       "str_": 22,
       "dex": 12,
       "con_": 16,
@@ -1939,6 +1961,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "orcGuerreiro",
+      "portrait": "orc_guerreiro",
       "str_": 16,
       "dex": 12,
       "con_": 14,
@@ -2035,6 +2058,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "pequeno",
       "image": "goblinArqueiro",
+      "portrait": "goblin_arqueiro",
       "base_attack_bonus": 2,
       "str_": 10,
       "dex": 14,
@@ -2111,6 +2135,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "pequeno",
       "image": "goblinCombatente",
+      "portrait": "goblin_combatente",
       "base_attack_bonus": 2,
       "str_": 10,
       "dex": 14,
@@ -2218,6 +2243,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "goblinDual",
+      "portrait": "goblin_dual",
       "str_": 10,
       "dex": 14,
       "con_": 10,
@@ -2320,6 +2346,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "goblinDual",
+      "portrait": "goblin_assassino",
       "str_": 10,
       "dex": 14,
       "con_": 10,
@@ -2367,8 +2394,8 @@ window.EDITOR_CATALOG = {
         {
           "id": "hero_rogue_esconder_sombras",
           "name": "Esconder-se nas Sombras",
-          "action_type": "passiva",
-          "descricao": "A IA prioriza esconder-se; fica invisível aos jogadores até atacar."
+          "action_type": "acao_bonus",
+          "descricao": "Ação bônus: tenta esconder-se contra a Percepção dos observadores; sucesso o deixa invisível aos jogadores até atacar. A IA prioriza esconder-se."
         },
         {
           "id": "hero_rogue_ataque_furtivo",
@@ -2376,7 +2403,7 @@ window.EDITOR_CATALOG = {
           "action_type": "passiva",
           "hero_level": 1,
           "requires_hidden": true,
-          "descricao": "O primeiro ataque ao sair das sombras tem vantagem e causa +2d4 de dano."
+          "descricao": "Ao sair das sombras (com vantagem) ou ao atacar pelas costas, causa +2d4 de dano."
         },
         {
           "id": "vulnerabilidade",
@@ -2479,7 +2506,7 @@ window.EDITOR_CATALOG = {
           "action_type": "passiva",
           "hero_level": 1,
           "requires_hidden": true,
-          "descricao": "O primeiro ataque ao sair das sombras tem vantagem e causa +2d4 de dano."
+          "descricao": "Ao sair das sombras (com vantagem) ou ao atacar pelas costas, causa +2d4 de dano."
         },
         {
           "id": "bandido_esconder_se",
@@ -2620,6 +2647,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "pequeno",
       "image": "koboldlanceiro",
+      "portrait": "kobold_lanceiro",
       "str_": 8,
       "dex": 14,
       "con_": 10,
@@ -2695,6 +2723,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "pequeno",
       "image": "koboldbesteiro",
+      "portrait": "kobold_besteiro",
       "str_": 8,
       "dex": 14,
       "con_": 10,
@@ -2771,6 +2800,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "pequeno",
       "image": "kobold_mago",
+      "portrait": "kobold_mago",
       "caster_level": 1,
       "spell_slots_per_combat": 3,
       "str_": 8,
@@ -2849,6 +2879,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "necromante",
+      "portrait": "necromante",
       "caster_level": 2,
       "str_": 8,
       "dex": 12,
@@ -2952,6 +2983,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "zumbi",
+      "portrait": "zumbi_infectado",
       "str_": 14,
       "dex": 6,
       "con_": 16,
@@ -3035,6 +3067,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "devoradordemetal",
+      "portrait": "devorador_metal",
       "str_": 14,
       "dex": 10,
       "con_": 14,
@@ -3120,6 +3153,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "bugbear",
+      "portrait": "bugbear_das_sombras",
       "str_": 16,
       "dex": 16,
       "con_": 12,
@@ -3249,6 +3283,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "ogroClava",
+      "portrait": "ogro_clava",
       "str_": 20,
       "dex": 8,
       "con_": 17,
@@ -3344,6 +3379,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "ogroLanca",
+      "portrait": "ogro_lanca",
       "str_": 19,
       "dex": 8,
       "con_": 17,
@@ -3439,6 +3475,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "elemental_fogo",
+      "portrait": "elemental_fogo_retrato",
       "str_": 14,
       "dex": 14,
       "con_": 14,
@@ -3548,6 +3585,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "elemental_gelo",
+      "portrait": "elemental_gelo_retrato",
       "caster_level": 2,
       "str_": 16,
       "dex": 10,
@@ -3655,6 +3693,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "elemental_pedra",
+      "portrait": "elemental_pedra_retrato",
       "str_": 18,
       "dex": 8,
       "con_": 20,
@@ -3737,6 +3776,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "elemental_eletrico",
+      "portrait": "elemental_eletrico_retrato",
       "caster_level": 3,
       "str_": 10,
       "dex": 18,
@@ -3863,6 +3903,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "elemental_ar",
+      "portrait": "elemental_ar_retrato",
       "str_": 10,
       "dex": 20,
       "con_": 12,
@@ -3973,6 +4014,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "elemental_agua",
+      "portrait": "elemental_agua_retrato",
       "str_": 14,
       "dex": 12,
       "con_": 16,
@@ -4074,6 +4116,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "lobisomem",
+      "portrait": "lobisomem_retrato",
       "str_": 18,
       "dex": 16,
       "con_": 16,
@@ -4197,6 +4240,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "lobisomem_alfa",
+      "portrait": "lobisomem_alfa_retrato",
       "str_": 20,
       "dex": 16,
       "con_": 18,
@@ -4297,7 +4341,7 @@ window.EDITOR_CATALOG = {
       "tier": 3,
       "cr": 3,
       "hp": 18,
-      "ac": 15,
+      "ac": 12,
       "movement": 6,
       "vision_base": 0,
       "size": [
@@ -4306,6 +4350,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "cria_vampirica",
+      "portrait": "cria_vampirica_retrato",
       "str_": 14,
       "dex": 14,
       "con_": 10,
@@ -4338,25 +4383,25 @@ window.EDITOR_CATALOG = {
           "id": "reducao_vampirica",
           "name": "Redução de Dano 5",
           "action_type": "passiva",
-          "descricao": "Armas comuns sofrem –5; prata, magia e magias ignoram."
+          "descricao": "Reduz em 5 o dano físico de armas comuns. Prata, armas mágicas e dano sem arma ignoram a redução."
         },
         {
           "id": "cura_acelerada_vampirica",
           "name": "Cura Acelerada",
           "action_type": "passiva",
-          "descricao": "Recupera 5 HP; sagrado/luz e fogo bloqueiam."
+          "descricao": "Recupera 5 PV no início do turno. Sofrer dano de fogo ou sagrado bloqueia a próxima cura."
         },
         {
           "id": "drenar_vida",
           "name": "Drenar Vida",
           "action_type": "passiva",
-          "descricao": "A mordida cura o dano causado."
+          "descricao": "A Mordida cura o vampiro pelos PV efetivamente retirados do alvo."
         },
         {
           "id": "ressurreicao_vampirica",
           "name": "Ressurreição Vampírica",
           "action_type": "passiva",
-          "descricao": "Retorna uma vez após 1d4 rodadas, salvo dano sagrado/luz suficiente."
+          "descricao": "Volta uma vez com metade dos PV após 1d4 rodadas. Um golpe letal sagrado impede o retorno."
         }
       ],
       "immunities": [
@@ -4399,7 +4444,7 @@ window.EDITOR_CATALOG = {
       "tier": 5,
       "cr": 5,
       "hp": 28,
-      "ac": 17,
+      "ac": 14,
       "movement": 6,
       "vision_base": 0,
       "size": [
@@ -4408,6 +4453,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "vampiro",
+      "portrait": "vampiro_retrato",
       "str_": 16,
       "dex": 18,
       "con_": 10,
@@ -4439,29 +4485,34 @@ window.EDITOR_CATALOG = {
         {
           "id": "reducao_vampirica",
           "name": "Redução de Dano 5",
-          "action_type": "passiva"
+          "action_type": "passiva",
+          "descricao": "Reduz em 5 o dano físico de armas comuns. Prata, armas mágicas e dano sem arma ignoram a redução."
         },
         {
           "id": "cura_acelerada_vampirica",
           "name": "Cura Acelerada",
-          "action_type": "passiva"
+          "action_type": "passiva",
+          "descricao": "Recupera 5 PV no início do turno. Sofrer dano de fogo ou sagrado bloqueia a próxima cura."
         },
         {
           "id": "drenar_vida",
           "name": "Drenar Vida",
-          "action_type": "passiva"
+          "action_type": "passiva",
+          "descricao": "A Mordida cura o vampiro pelos PV efetivamente retirados do alvo."
         },
         {
           "id": "encantar_vampirico",
           "name": "Encantar",
           "action_type": "acao",
           "dc": 12,
-          "cooldown_turns": 3
+          "cooldown_turns": 3,
+          "descricao": "Um herói visível em até 4 casas testa Vontade (CD 12). Se falhar, gasta a próxima ação principal tentando atacar um aliado. Recarga: 3 rodadas."
         },
         {
           "id": "ressurreicao_vampirica",
           "name": "Ressurreição Vampírica",
-          "action_type": "passiva"
+          "action_type": "passiva",
+          "descricao": "Volta uma vez com metade dos PV após 1d4 rodadas. Um golpe letal sagrado impede o retorno."
         }
       ],
       "immunities": [
@@ -4497,7 +4548,7 @@ window.EDITOR_CATALOG = {
       "tier": 7,
       "cr": 7,
       "hp": 42,
-      "ac": 19,
+      "ac": 15,
       "movement": 6,
       "vision_base": 0,
       "size": [
@@ -4506,6 +4557,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "mestre_vampiro",
+      "portrait": "vampiro_anciao_retrato",
       "str_": 18,
       "dex": 20,
       "con_": 10,
@@ -4537,17 +4589,20 @@ window.EDITOR_CATALOG = {
         {
           "id": "reducao_vampirica",
           "name": "Redução de Dano 5",
-          "action_type": "passiva"
+          "action_type": "passiva",
+          "descricao": "Reduz em 5 o dano físico de armas comuns. Prata, armas mágicas e dano sem arma ignoram a redução."
         },
         {
           "id": "cura_acelerada_vampirica",
           "name": "Cura Acelerada",
-          "action_type": "passiva"
+          "action_type": "passiva",
+          "descricao": "Recupera 5 PV no início do turno. Sofrer dano de fogo ou sagrado bloqueia a próxima cura."
         },
         {
           "id": "drenar_vida",
           "name": "Drenar Vida",
-          "action_type": "passiva"
+          "action_type": "passiva",
+          "descricao": "A Mordida cura o vampiro pelos PV efetivamente retirados do alvo."
         },
         {
           "id": "encantar_area_vampirico",
@@ -4555,17 +4610,20 @@ window.EDITOR_CATALOG = {
           "action_type": "acao",
           "dc": 13,
           "range": 4,
-          "cooldown_turns": 2
+          "cooldown_turns": 2,
+          "descricao": "Heróis visíveis em até 4 casas do vampiro testam Vontade (CD 13). Quem falhar gasta a próxima ação principal tentando atacar um aliado. Recarga: 2 rodadas."
         },
         {
           "id": "comandar_escravos",
           "name": "Comandar Escravos",
-          "action_type": "passiva"
+          "action_type": "passiva",
+          "descricao": "Escravos Vampíricos aliados na mesma sala recebem +1 no ataque e no dano. O bônus não acumula."
         },
         {
           "id": "ressurreicao_vampirica",
           "name": "Ressurreição Vampírica",
-          "action_type": "passiva"
+          "action_type": "passiva",
+          "descricao": "Volta uma vez com metade dos PV após 1d4 rodadas. Um golpe letal sagrado impede o retorno."
         }
       ],
       "immunities": [
@@ -4601,7 +4659,7 @@ window.EDITOR_CATALOG = {
       "tier": 9,
       "cr": 9,
       "hp": 60,
-      "ac": 21,
+      "ac": 16,
       "movement": 6,
       "vision_base": 0,
       "size": [
@@ -4610,6 +4668,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "lorde_vampiro",
+      "portrait": "lorde_vampiro_retrato",
       "str_": 20,
       "dex": 22,
       "con_": 10,
@@ -4641,17 +4700,20 @@ window.EDITOR_CATALOG = {
         {
           "id": "reducao_vampirica",
           "name": "Redução de Dano 5",
-          "action_type": "passiva"
+          "action_type": "passiva",
+          "descricao": "Reduz em 5 o dano físico de armas comuns. Prata, armas mágicas e dano sem arma ignoram a redução."
         },
         {
           "id": "cura_acelerada_vampirica",
           "name": "Cura Acelerada",
-          "action_type": "passiva"
+          "action_type": "passiva",
+          "descricao": "Recupera 5 PV no início do turno. Sofrer dano de fogo ou sagrado bloqueia a próxima cura."
         },
         {
           "id": "drenar_vida",
           "name": "Drenar Vida",
-          "action_type": "passiva"
+          "action_type": "passiva",
+          "descricao": "A Mordida cura o vampiro pelos PV efetivamente retirados do alvo."
         },
         {
           "id": "encantar_supremo_vampirico",
@@ -4659,17 +4721,20 @@ window.EDITOR_CATALOG = {
           "action_type": "acao",
           "dc": 14,
           "range": 6,
-          "cooldown_turns": 2
+          "cooldown_turns": 2,
+          "descricao": "Heróis visíveis em até 6 casas do vampiro testam Vontade (CD 14). Quem falhar gasta a próxima ação principal tentando atacar um aliado. Recarga: 2 rodadas."
         },
         {
           "id": "comandar_vampiros",
           "name": "Comandar Vampiros",
-          "action_type": "passiva"
+          "action_type": "passiva",
+          "descricao": "Escravos Vampíricos, Jovens e Anciões aliados na mesma sala recebem +1 no ataque e no dano. O bônus não acumula."
         },
         {
           "id": "ressurreicao_vampirica",
           "name": "Ressurreição Vampírica",
-          "action_type": "passiva"
+          "action_type": "passiva",
+          "descricao": "Volta uma vez com metade dos PV após 1d4 rodadas. Um golpe letal sagrado impede o retorno."
         }
       ],
       "immunities": [
@@ -4716,7 +4781,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "bardo",
-      "portrait": "bardo",
+      "portrait": "bardo_da_caravana",
       "base_attack_bonus": 2,
       "str_": 10,
       "dex": 18,
@@ -4848,6 +4913,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "ferrao_do_lamacal",
+      "portrait": "ferrao_charcos_retrato",
       "str_": 16,
       "dex": 16,
       "con_": 16,
@@ -4938,6 +5004,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "ferrao_do_lamacal",
+      "portrait": "ferrao_charcos_retrato",
       "str_": 18,
       "dex": 16,
       "con_": 18,
@@ -5068,6 +5135,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "ferrao_do_lamacal",
+      "portrait": "ferrao_charcos_retrato",
       "str_": 22,
       "dex": 18,
       "con_": 22,
@@ -5207,6 +5275,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "enorme",
       "image": "tiranossauro_rex",
+      "portrait": "tiranossauro_rex_retrato",
       "str_": 25,
       "dex": 10,
       "con_": 19,
@@ -5319,6 +5388,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "tirano_da_mata",
+      "portrait": "tirano_da_mata_retrato",
       "str_": 24,
       "dex": 16,
       "con_": 22,
@@ -5459,6 +5529,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "tirano_da_mata",
+      "portrait": "tirano_da_mata_retrato",
       "str_": 28,
       "dex": 18,
       "con_": 26,
@@ -5632,7 +5703,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "enorme",
       "image": "ciclope",
-      "portrait": "ciclope",
+      "portrait": "ciclope_retrato",
       "str_": 24,
       "dex": 10,
       "con_": 18,
@@ -5820,7 +5891,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "enorme",
       "image": "gigante_guerreiro",
-      "portrait": "gigante_guerreiro",
+      "portrait": "gigante_guerreiro_retrato",
       "str_": 22,
       "dex": 14,
       "con_": 20,
@@ -6039,7 +6110,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "enorme",
       "image": "gigante_runas",
-      "portrait": "gigante_runas",
+      "portrait": "gigante_runas_retrato",
       "caster_level": 6,
       "str_": 20,
       "dex": 12,
@@ -6217,6 +6288,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "garaloux",
+      "portrait": "garaloux_retrato",
       "str_": 16,
       "dex": 16,
       "con_": 16,
@@ -6299,6 +6371,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "garaloux",
+      "portrait": "garaloux_retrato",
       "str_": 18,
       "dex": 16,
       "con_": 18,
@@ -6413,6 +6486,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "grande",
       "image": "garaloux",
+      "portrait": "garaloux_retrato",
       "str_": 22,
       "dex": 18,
       "con_": 22,
@@ -6545,6 +6619,7 @@ window.EDITOR_CATALOG = {
       "oriented": true,
       "porte": "grande",
       "image": "molochos",
+      "portrait": "molochos_retrato",
       "str_": 18,
       "dex": 16,
       "con_": 18,
@@ -6648,6 +6723,7 @@ window.EDITOR_CATALOG = {
       "oriented": true,
       "porte": "grande",
       "image": "molochos",
+      "portrait": "molochos_retrato",
       "str_": 20,
       "dex": 16,
       "con_": 20,
@@ -6795,6 +6871,7 @@ window.EDITOR_CATALOG = {
       "oriented": true,
       "porte": "grande",
       "image": "molochos",
+      "portrait": "molochos_retrato",
       "str_": 24,
       "dex": 18,
       "con_": 24,
@@ -6942,6 +7019,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "medusa",
+      "portrait": "medusa_retrato",
       "str_": 10,
       "dex": 15,
       "con_": 16,
@@ -7033,6 +7111,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "medusa",
+      "portrait": "medusa_retrato",
       "str_": 10,
       "dex": 15,
       "con_": 16,
@@ -7124,6 +7203,7 @@ window.EDITOR_CATALOG = {
       ],
       "porte": "medio",
       "image": "medusa",
+      "portrait": "medusa_retrato",
       "str_": 10,
       "dex": 15,
       "con_": 16,
@@ -7685,7 +7765,7 @@ window.EDITOR_CATALOG = {
           "requires": null,
           "name": "Ataque Furtivo II",
           "icon": "🗡️",
-          "description": "Ataque Furtivo também dispara se há aliado adjacente ao alvo."
+          "description": "Ataque Furtivo também dispara pelo flanco do alvo e se há aliado adjacente a ele."
         },
         {
           "id": "ladino_furtivo_3",
@@ -8126,28 +8206,28 @@ window.EDITOR_CATALOG = {
       "id": "reducao_vampirica",
       "name": "Redução de Dano 5",
       "action_type": "passiva",
-      "descricao": "Armas comuns sofrem –5; prata, magia e magias ignoram.",
+      "descricao": "Reduz em 5 o dano físico de armas comuns. Prata, armas mágicas e dano sem arma ignoram a redução.",
       "source": "monstro"
     },
     {
       "id": "cura_acelerada_vampirica",
       "name": "Cura Acelerada",
       "action_type": "passiva",
-      "descricao": "Recupera 5 HP; sagrado/luz e fogo bloqueiam.",
+      "descricao": "Recupera 5 PV no início do turno. Sofrer dano de fogo ou sagrado bloqueia a próxima cura.",
       "source": "monstro"
     },
     {
       "id": "drenar_vida",
       "name": "Drenar Vida",
       "action_type": "passiva",
-      "descricao": "A mordida cura o dano causado.",
+      "descricao": "A Mordida cura o vampiro pelos PV efetivamente retirados do alvo.",
       "source": "monstro"
     },
     {
       "id": "ressurreicao_vampirica",
       "name": "Ressurreição Vampírica",
       "action_type": "passiva",
-      "descricao": "Retorna uma vez após 1d4 rodadas, salvo dano sagrado/luz suficiente.",
+      "descricao": "Volta uma vez com metade dos PV após 1d4 rodadas. Um golpe letal sagrado impede o retorno.",
       "source": "monstro"
     },
     {
@@ -8156,6 +8236,7 @@ window.EDITOR_CATALOG = {
       "action_type": "acao",
       "dc": 12,
       "cooldown_turns": 3,
+      "descricao": "Um herói visível em até 4 casas testa Vontade (CD 12). Se falhar, gasta a próxima ação principal tentando atacar um aliado. Recarga: 3 rodadas.",
       "source": "monstro"
     },
     {
@@ -8165,12 +8246,14 @@ window.EDITOR_CATALOG = {
       "dc": 13,
       "range": 4,
       "cooldown_turns": 2,
+      "descricao": "Heróis visíveis em até 4 casas do vampiro testam Vontade (CD 13). Quem falhar gasta a próxima ação principal tentando atacar um aliado. Recarga: 2 rodadas.",
       "source": "monstro"
     },
     {
       "id": "comandar_escravos",
       "name": "Comandar Escravos",
       "action_type": "passiva",
+      "descricao": "Escravos Vampíricos aliados na mesma sala recebem +1 no ataque e no dano. O bônus não acumula.",
       "source": "monstro"
     },
     {
@@ -8180,12 +8263,14 @@ window.EDITOR_CATALOG = {
       "dc": 14,
       "range": 6,
       "cooldown_turns": 2,
+      "descricao": "Heróis visíveis em até 6 casas do vampiro testam Vontade (CD 14). Quem falhar gasta a próxima ação principal tentando atacar um aliado. Recarga: 2 rodadas.",
       "source": "monstro"
     },
     {
       "id": "comandar_vampiros",
       "name": "Comandar Vampiros",
       "action_type": "passiva",
+      "descricao": "Escravos Vampíricos, Jovens e Anciões aliados na mesma sala recebem +1 no ataque e no dano. O bônus não acumula.",
       "source": "monstro"
     },
     {
@@ -9101,7 +9186,7 @@ window.EDITOR_CATALOG = {
       "source_class": "rogue",
       "name": "Detectar Armadilhas",
       "icon": "🔍",
-      "descricao": "Ação bônus (alternável). Revela armadilhas próximas e não dispara as da masmorra. Manutenção 💧-1/turno.",
+      "descricao": "Ação bônus (alternável). Revela armadilhas e esconderijos próximos e não dispara as armadilhas da masmorra. Manutenção 💧-1/turno.",
       "action_type": "acao",
       "monster_effect": "vantagem_combate",
       "monster_maintenance": true
@@ -10095,7 +10180,7 @@ window.EDITOR_CATALOG = {
       "source_id": "ladino_furtivo_2",
       "name": "Ataque Furtivo II",
       "icon": "✦",
-      "descricao": "Ataque Furtivo também dispara se há aliado adjacente ao alvo.",
+      "descricao": "Ataque Furtivo também dispara pelo flanco do alvo e se há aliado adjacente a ele.",
       "action_type": "passiva",
       "monster_effect": "passiva_combate",
       "guild_category": "especializacao"
@@ -11659,7 +11744,7 @@ window.EDITOR_CATALOG = {
     },
     {
       "id": "visao_escuro",
-      "nome": "Visão no Escuro",
+      "nome": "Visão do Oculto",
       "circulo": "segundo",
       "classe": [
         "mage",
@@ -11667,7 +11752,7 @@ window.EDITOR_CATALOG = {
       ],
       "icone": "👁️",
       "tipo": "buff_aliado",
-      "descricao": "Aliado ignora escuridão completamente até o fim da missão.",
+      "descricao": "Até o fim da missão, o alvo vê no escuro e revela armadilhas, esconderijos e criaturas ocultas ou invisíveis dentro do raio e da linha de visão.",
       "alcance": 6
     },
     {
@@ -11829,9 +11914,11 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "icon": "assets/itens/sword.png",
-      "corrosao_resistente": 1,
+      "corrosion_max": 2,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
       "categoria": "cortante",
-      "descricao": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, com +2 de dano. Arma mundana que tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais."
+      "descricao": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída."
     },
     {
       "id": "espada_longa_colossal",
@@ -11942,7 +12029,7 @@ window.EDITOR_CATALOG = {
       "name": "Chicote",
       "emoji": "🪢",
       "die": "1d4",
-      "stat": "dex",
+      "stat": "str_",
       "off_hand_weapon": true,
       "allowed_classes": [
         "bard",
@@ -11952,7 +12039,7 @@ window.EDITOR_CATALOG = {
       ],
       "range": 2,
       "categoria": "cortante",
-      "descricao": "Chicote: 1d4 de dano cortante, usando Destreza. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo."
+      "descricao": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo."
     },
     {
       "id": "hand_crossbow",
@@ -12075,7 +12162,7 @@ window.EDITOR_CATALOG = {
       "name": "Rapieira do Dueto",
       "emoji": "🗡️",
       "die": "1d6",
-      "stat": "dex",
+      "stat": "str_",
       "icon": "assets/itens/rapieira_duelista.png",
       "allowed_classes": [
         "bard"
@@ -12100,7 +12187,7 @@ window.EDITOR_CATALOG = {
       "throw_range": 2,
       "categoria": "cortante",
       "granted_ability": "arremesso_bruto",
-      "descricao": "Machado de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas."
+      "descricao": "Machado de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano."
     },
     {
       "id": "machadinha_arremesso_ana",
@@ -12120,7 +12207,7 @@ window.EDITOR_CATALOG = {
       "throw_range": 3,
       "categoria": "cortante",
       "granted_ability": "arremesso_bruto",
-      "descricao": "Machadinha de Arremesso Anã: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força."
+      "descricao": "Machadinha de Arremesso Anã: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força."
     },
     {
       "id": "arco_curto",
@@ -12144,7 +12231,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "two_handed": true,
       "icon": "assets/itens/arco_composto_curto.png",
       "allowed_classes": [
         "bard",
@@ -12155,7 +12241,7 @@ window.EDITOR_CATALOG = {
       "range": 6,
       "range_all_directions": true,
       "categoria": "perfurante",
-      "descricao": "Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, exige duas mãos e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro."
+      "descricao": "Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro."
     },
     {
       "id": "lanca",
@@ -12219,7 +12305,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "two_handed": true,
       "icon": "assets/itens/arco_composto_longo.png",
       "allowed_classes": [
         "paladin",
@@ -12228,7 +12313,7 @@ window.EDITOR_CATALOG = {
       "range": 10,
       "range_all_directions": true,
       "categoria": "perfurante",
-      "descricao": "Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, exige duas mãos e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro."
+      "descricao": "Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro."
     },
     {
       "id": "arco_bruto_combatente",
@@ -12236,7 +12321,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "two_handed": true,
       "icon": "assets/itens/arco_bruto_do_combatente.png",
       "allowed_classes": [
         "paladin",
@@ -12246,7 +12330,7 @@ window.EDITOR_CATALOG = {
       "range_all_directions": true,
       "add_strength_to_damage": true,
       "categoria": "perfurante",
-      "descricao": "Arco Bruto do Combatente: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; exige duas mãos e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro."
+      "descricao": "Arco Bruto do Combatente: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro."
     },
     {
       "id": "warhammer",
@@ -12504,7 +12588,7 @@ window.EDITOR_CATALOG = {
       "name": "Chicote de Prata",
       "emoji": "🪢",
       "die": "1d4",
-      "stat": "dex",
+      "stat": "str_",
       "off_hand_weapon": true,
       "allowed_classes": [
         "bard",
@@ -12517,7 +12601,7 @@ window.EDITOR_CATALOG = {
       "categoria": "cortante",
       "corrosion_free_levels": 1,
       "silver": true,
-      "descricao": "Chicote de Prata: 1d4 de dano cortante, usando Destreza. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
+      "descricao": "Chicote de Prata: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
     },
     {
       "id": "lanca_curta_prata",
@@ -12605,17 +12689,18 @@ window.EDITOR_CATALOG = {
       "icon": "assets/itens/sword_prata.png",
       "corrosion_max": 2,
       "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 1,
       "categoria": "cortante",
       "corrosion_free_levels": 1,
       "silver": true,
-      "descricao": "Espada Curta Serrilhada de Prata: 1d6 cortante usando Força, com +2 de dano. Prata mundana: fere criaturas resistentes a armas comuns, não sofre penalidade no primeiro nível de corrosão e é destruída no segundo."
+      "descricao": "Espada Curta Serrilhada de Prata: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Primeira corrosão sem penalidade; a segunda destrói a arma. Prata: fere criaturas resistentes a armas comuns."
     },
     {
       "id": "rapieira_do_dueto_prata",
       "name": "Rapieira do Dueto de Prata",
       "emoji": "🗡️",
       "die": "1d6",
-      "stat": "dex",
+      "stat": "str_",
       "icon": "assets/itens/rapieira_duelista_prata.png",
       "allowed_classes": [
         "bard"
@@ -12646,7 +12731,7 @@ window.EDITOR_CATALOG = {
       "granted_ability": "arremesso_bruto",
       "corrosion_free_levels": 1,
       "silver": true,
-      "descricao": "Machado de Prata: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
+      "descricao": "Machado de Prata: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
     },
     {
       "id": "machadinha_ana_prata",
@@ -12668,7 +12753,7 @@ window.EDITOR_CATALOG = {
       "granted_ability": "arremesso_bruto",
       "corrosion_free_levels": 1,
       "silver": true,
-      "descricao": "Machadinha de Arremesso Anã de Prata: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
+      "descricao": "Machadinha de Arremesso Anã de Prata: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
     },
     {
       "id": "lanca_prata",
@@ -12935,7 +13020,7 @@ window.EDITOR_CATALOG = {
       "atk_bonus": 1,
       "damage_bonus": 1,
       "magical": true,
-      "descricao": "Raridade: Rara. Machadinha mágica de 1d6 cortante + Força, +1 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Pode ser arremessada com Arremesso Bruto até 5 casas e retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro."
+      "descricao": "Raridade: Rara. Machadinha mágica de 1d6 cortante + Força, +1 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Arremesso Bruto usa Força no acerto e no dano ao arremessar até 5 casas; retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro."
     },
     {
       "id": "machadinha_runica_vai_e_volta_maior",
@@ -12959,7 +13044,7 @@ window.EDITOR_CATALOG = {
       "atk_bonus": 2,
       "damage_bonus": 2,
       "magical": true,
-      "descricao": "Raridade: Muito rara. Machadinha mágica de 1d6 cortante + Força, +2 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Pode ser arremessada com Arremesso Bruto até 5 casas e retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro."
+      "descricao": "Raridade: Muito rara. Machadinha mágica de 1d6 cortante + Força, +2 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Arremesso Bruto usa Força no acerto e no dano ao arremessar até 5 casas; retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro."
     },
     {
       "id": "lamina_de_kriswoo",
@@ -13722,12 +13807,13 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "icon": "assets/itens/sword_aco_damasco.png",
+      "corrosion_max": 3,
       "corrosao_resistente": 1,
-      "corrosao_niveis_penalidade": 2,
+      "corrosao_niveis_penalidade": 1,
       "material": "metal",
       "categoria": "cortante",
       "atk_bonus": 1,
-      "descricao": "Espada Curta Serrilhada de Aço Damasco: 1d6 cortante usando Força, com +2 de dano. Arma mundana que tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+      "descricao": "Espada Curta Serrilhada de Aço Damasco: 1d6 cortante usando Força, +2 de dano. +1 no acerto. Crítico apenas no 20 natural. Tolera 1 níveis de corrosão sem penalidade; no nível 2 sofre -2 no acerto e no dano; no nível 3 é destruída."
     },
     {
       "id": "longsword_aco_damasco",
@@ -13808,7 +13894,31 @@ window.EDITOR_CATALOG = {
       "categoria": "cortante",
       "granted_ability": "arremesso_bruto",
       "atk_bonus": 1,
-      "descricao": "Machado de Aço Damasco: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+      "descricao": "Machado de Aço Damasco: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    },
+    {
+      "id": "machadinha_arremesso_ana_aco_damasco",
+      "name": "Machadinha de Arremesso Anã de Aço Damasco",
+      "emoji": "🪓",
+      "die": "1d6",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/machadinha_arremesso_ana_aco_damasco.png",
+      "allowed_classes": [
+        "warrior"
+      ],
+      "off_hand_forca": true,
+      "off_hand_stat": "str_",
+      "throw_nat1_damage_levels": 2,
+      "corrosion_max": 3,
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "material": "metal",
+      "throw_range": 3,
+      "categoria": "cortante",
+      "granted_ability": "arremesso_bruto",
+      "atk_bonus": 1,
+      "descricao": "Machadinha de Arremesso Anã de Aço Damasco: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
     },
     {
       "id": "machado_duplo_aco_damasco",
@@ -14058,7 +14168,7 @@ window.EDITOR_CATALOG = {
       "name": "Rapieira do Dueto de Aço Damasco",
       "emoji": "🗡️",
       "die": "1d6",
-      "stat": "dex",
+      "stat": "str_",
       "icon": "assets/itens/rapieira_duelista_aco_damasco.png",
       "allowed_classes": [
         "bard"
@@ -14148,7 +14258,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "two_handed": true,
       "icon": "assets/itens/arco_composto_curto_freixo_negro.png",
       "allowed_classes": [
         "bard",
@@ -14163,7 +14272,7 @@ window.EDITOR_CATALOG = {
       "range_all_directions": true,
       "categoria": "perfurante",
       "atk_bonus": 1,
-      "descricao": "Arco Composto Curto de Freixo Negro: Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, exige duas mãos e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+      "descricao": "Arco Composto Curto de Freixo Negro: Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
     },
     {
       "id": "longbow_freixo_negro",
@@ -14190,7 +14299,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "two_handed": true,
       "icon": "assets/itens/arco_composto_longo_freixo_negro.png",
       "allowed_classes": [
         "paladin",
@@ -14203,7 +14311,7 @@ window.EDITOR_CATALOG = {
       "range_all_directions": true,
       "categoria": "perfurante",
       "atk_bonus": 1,
-      "descricao": "Arco Composto Longo de Freixo Negro: Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, exige duas mãos e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+      "descricao": "Arco Composto Longo de Freixo Negro: Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
     },
     {
       "id": "arco_bruto_combatente_freixo_negro",
@@ -14211,7 +14319,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "two_handed": true,
       "icon": "assets/itens/arco_bruto_combatente_freixo_negro.png",
       "allowed_classes": [
         "paladin",
@@ -14225,7 +14332,7 @@ window.EDITOR_CATALOG = {
       "add_strength_to_damage": true,
       "categoria": "perfurante",
       "atk_bonus": 1,
-      "descricao": "Arco Bruto do Combatente de Freixo Negro: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; exige duas mãos e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+      "descricao": "Arco Bruto do Combatente de Freixo Negro: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
     },
     {
       "id": "hand_crossbow_freixo_negro",
@@ -14402,7 +14509,7 @@ window.EDITOR_CATALOG = {
       "material": "metal",
       "categoria": "cortante",
       "damage_bonus": 1,
-      "descricao": "Espada Curta Serrilhada de Obsidiana de Ferro: 1d6 cortante usando Força, com +2 de dano. Arma mundana que tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+      "descricao": "Espada Curta Serrilhada de Obsidiana de Ferro: 1d6 cortante usando Força, +3 de dano. Crítico apenas no 20 natural. Destruída na primeira corrosão."
     },
     {
       "id": "longsword_obsidiana_ferro",
@@ -14487,7 +14594,31 @@ window.EDITOR_CATALOG = {
       "categoria": "cortante",
       "granted_ability": "arremesso_bruto",
       "damage_bonus": 1,
-      "descricao": "Machado de Obsidiana de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+      "descricao": "Machado de Obsidiana de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+    },
+    {
+      "id": "machadinha_arremesso_ana_obsidiana_ferro",
+      "name": "Machadinha de Arremesso Anã de Obsidiana de Ferro",
+      "emoji": "🪓",
+      "die": "1d6",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/machadinha_arremesso_ana_obsidiana_ferro.png",
+      "allowed_classes": [
+        "warrior"
+      ],
+      "off_hand_forca": true,
+      "off_hand_stat": "str_",
+      "throw_nat1_damage_levels": 2,
+      "corrosion_max": 1,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "metal",
+      "throw_range": 3,
+      "categoria": "cortante",
+      "granted_ability": "arremesso_bruto",
+      "damage_bonus": 1,
+      "descricao": "Machadinha de Arremesso Anã de Obsidiana de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
     },
     {
       "id": "machado_duplo_obsidiana_ferro",
@@ -14749,7 +14880,7 @@ window.EDITOR_CATALOG = {
       "name": "Rapieira do Dueto de Obsidiana de Ferro",
       "emoji": "🗡️",
       "die": "1d6",
-      "stat": "dex",
+      "stat": "str_",
       "icon": "assets/itens/rapieira_duelista_obsidiana_ferro.png",
       "allowed_classes": [
         "bard"
@@ -14843,7 +14974,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "two_handed": true,
       "icon": "assets/itens/arco_composto_curto_cedro_rubro.png",
       "allowed_classes": [
         "bard",
@@ -14859,7 +14989,7 @@ window.EDITOR_CATALOG = {
       "range_all_directions": true,
       "categoria": "perfurante",
       "damage_bonus": 1,
-      "descricao": "Arco Composto Curto de Cedro Rubro: Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, exige duas mãos e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+      "descricao": "Arco Composto Curto de Cedro Rubro: Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
     },
     {
       "id": "longbow_cedro_rubro",
@@ -14887,7 +15017,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "two_handed": true,
       "icon": "assets/itens/arco_composto_longo_cedro_rubro.png",
       "allowed_classes": [
         "paladin",
@@ -14901,7 +15030,7 @@ window.EDITOR_CATALOG = {
       "range_all_directions": true,
       "categoria": "perfurante",
       "damage_bonus": 1,
-      "descricao": "Arco Composto Longo de Cedro Rubro: Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, exige duas mãos e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+      "descricao": "Arco Composto Longo de Cedro Rubro: Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
     },
     {
       "id": "arco_bruto_combatente_cedro_rubro",
@@ -14909,7 +15038,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "two_handed": true,
       "icon": "assets/itens/arco_bruto_combatente_cedro_rubro.png",
       "allowed_classes": [
         "paladin",
@@ -14924,7 +15052,7 @@ window.EDITOR_CATALOG = {
       "add_strength_to_damage": true,
       "categoria": "perfurante",
       "damage_bonus": 1,
-      "descricao": "Arco Bruto do Combatente de Cedro Rubro: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; exige duas mãos e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+      "descricao": "Arco Bruto do Combatente de Cedro Rubro: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
     },
     {
       "id": "hand_crossbow_cedro_rubro",
@@ -15097,11 +15225,12 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "icon": "assets/itens/sword_liga_titanio.png",
+      "corrosion_max": 4,
       "corrosao_resistente": 2,
-      "corrosao_niveis_penalidade": 3,
+      "corrosao_niveis_penalidade": 1,
       "material": "metal",
       "categoria": "cortante",
-      "descricao": "Espada Curta Serrilhada de Liga de Titânio: 1d6 cortante usando Força, com +2 de dano. Arma mundana que tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+      "descricao": "Espada Curta Serrilhada de Liga de Titânio: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 2 níveis de corrosão sem penalidade; no nível 3 sofre -2 no acerto e no dano; no nível 4 é destruída."
     },
     {
       "id": "longsword_liga_titanio",
@@ -15178,7 +15307,30 @@ window.EDITOR_CATALOG = {
       "throw_range": 2,
       "categoria": "cortante",
       "granted_ability": "arremesso_bruto",
-      "descricao": "Machado de Liga de Titânio: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+      "descricao": "Machado de Liga de Titânio: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    },
+    {
+      "id": "machadinha_arremesso_ana_liga_titanio",
+      "name": "Machadinha de Arremesso Anã de Liga de Titânio",
+      "emoji": "🪓",
+      "die": "1d6",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/machadinha_arremesso_ana_liga_titanio.png",
+      "allowed_classes": [
+        "warrior"
+      ],
+      "off_hand_forca": true,
+      "off_hand_stat": "str_",
+      "throw_nat1_damage_levels": 2,
+      "corrosion_max": 3,
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "material": "metal",
+      "throw_range": 3,
+      "categoria": "cortante",
+      "granted_ability": "arremesso_bruto",
+      "descricao": "Machadinha de Arremesso Anã de Liga de Titânio: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
     },
     {
       "id": "machado_duplo_liga_titanio",
@@ -15416,7 +15568,7 @@ window.EDITOR_CATALOG = {
       "name": "Rapieira do Dueto de Liga de Titânio",
       "emoji": "🗡️",
       "die": "1d6",
-      "stat": "dex",
+      "stat": "str_",
       "icon": "assets/itens/rapieira_duelista_liga_titanio.png",
       "allowed_classes": [
         "bard"
@@ -15502,7 +15654,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "two_handed": true,
       "icon": "assets/itens/arco_composto_curto_cerne_tita.png",
       "allowed_classes": [
         "bard",
@@ -15516,7 +15667,7 @@ window.EDITOR_CATALOG = {
       "range": 6,
       "range_all_directions": true,
       "categoria": "perfurante",
-      "descricao": "Arco Composto Curto de Cerne de Titã: Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, exige duas mãos e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+      "descricao": "Arco Composto Curto de Cerne de Titã: Arco composto curto não mágico, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d8 perfurante usando Destreza, alcança até 6 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Bardo, Ladino, Paladino e Guerreiro. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
     },
     {
       "id": "longbow_cerne_tita",
@@ -15542,7 +15693,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "two_handed": true,
       "icon": "assets/itens/arco_composto_longo_cerne_tita.png",
       "allowed_classes": [
         "paladin",
@@ -15554,7 +15704,7 @@ window.EDITOR_CATALOG = {
       "range": 10,
       "range_all_directions": true,
       "categoria": "perfurante",
-      "descricao": "Arco Composto Longo de Cerne de Titã: Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, exige duas mãos e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+      "descricao": "Arco Composto Longo de Cerne de Titã: Arco composto longo não mágico, de grande porte, feito com camadas reforçadas de madeira, chifre e tendão. Causa 1d10 perfurante usando Destreza, alcança até 10 casas em qualquer direção, inclusive diagonais, ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso de Paladino e Guerreiro. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
     },
     {
       "id": "arco_bruto_combatente_cerne_tita",
@@ -15562,7 +15712,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "two_handed": true,
       "icon": "assets/itens/arco_bruto_combatente_cerne_tita.png",
       "allowed_classes": [
         "paladin",
@@ -15575,7 +15724,7 @@ window.EDITOR_CATALOG = {
       "range_all_directions": true,
       "add_strength_to_damage": true,
       "categoria": "perfurante",
-      "descricao": "Arco Bruto do Combatente de Cerne de Titã: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; exige duas mãos e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+      "descricao": "Arco Bruto do Combatente de Cerne de Titã: arco longo composto mundano, de madeira negra grossa e entalhes de guerra. Causa 1d10 perfurante; usa apenas Destreza no acerto e soma os modificadores de Destreza e Força ao dano. Alcance de 10 casas em qualquer direção, inclusive diagonais; ocupa só a mão principal (as flechas ficam equipadas na mão do escudo, então não se usa escudo) e aceita todos os tipos de flecha. Uso exclusivo de Paladino e Guerreiro. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
     },
     {
       "id": "hand_crossbow_cerne_tita",
@@ -15807,6 +15956,463 @@ window.EDITOR_CATALOG = {
       "descricao": "Lança Enorme de Prata: 1d10 de dano perfurante, usando Força. Alcance: 2 casas ortogonais à frente ou 1 casa diagonal adjacente. Também pode ser arremessada até 3 casas. Requer as duas mãos. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Recebe um encantamento raro +1 no acerto e no dano."
     },
     {
+      "id": "dagger_cristal_actus",
+      "name": "Adaga de Cristal Actus",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "icon": "assets/itens/dagger_cristal_actus.png",
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "throw_range": 3,
+      "categoria": "perfurante",
+      "descricao": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "chicote_cristal_actus",
+      "name": "Chicote de Cristal Actus",
+      "emoji": "🪢",
+      "die": "1d4",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/chicote_cristal_actus.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "range": 2,
+      "categoria": "cortante",
+      "descricao": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "lanca_curta_cristal_actus",
+      "name": "Lança Curta de Cristal Actus",
+      "emoji": "🔱",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/lanca_curta_cristal_actus.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "throw_range": 4,
+      "categoria": "perfurante",
+      "descricao": "Lança Curta: 1d6 de dano perfurante, usando Força. Também pode ser arremessada até 4 casas. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "shortsword_cristal_actus",
+      "name": "Espada Curta de Cristal Actus",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/shortsword_cristal_actus.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 18,
+      "categoria": "cortante",
+      "descricao": "Espada Curta: 1d6 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "sword_cristal_actus",
+      "name": "Espada Curta de Ferro Serrilhado de Cristal Actus",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/sword_cristal_actus.png",
+      "corrosion_max": 2,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "descricao": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico natural com 19–20. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "rapieira_do_dueto_cristal_actus",
+      "name": "Rapieira do Dueto de Cristal Actus",
+      "emoji": "🗡️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/rapieira_do_dueto_cristal_actus.png",
+      "allowed_classes": [
+        "bard"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "categoria": "perfurante",
+      "bardo_lira_counter_d4": true,
+      "descricao": "Arma mundana exclusiva do Bardo: rapieira de uma mão que causa 1d6 perfurante usando Destreza. Enquanto a Lira estiver equipada na mão secundária e o Dueto Marcial estiver ativo, o primeiro contra-ataque gratuito do Bardo em cada rodada causa +1d4 de dano perfurante. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "machado_basico_cristal_actus",
+      "name": "Machado de Ferro de Cristal Actus",
+      "emoji": "🪓",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/machado_basico_cristal_actus.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "cleric",
+        "ranger",
+        "paladin"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "throw_range": 2,
+      "categoria": "cortante",
+      "granted_ability": "arremesso_bruto",
+      "descricao": "Machado de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "machadinha_arremesso_ana_cristal_actus",
+      "name": "Machadinha de Arremesso Anã de Cristal Actus",
+      "emoji": "🪓",
+      "die": "1d6",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/machadinha_arremesso_ana_cristal_actus.png",
+      "allowed_classes": [
+        "warrior"
+      ],
+      "off_hand_forca": true,
+      "off_hand_stat": "str_",
+      "throw_nat1_damage_levels": 2,
+      "corrosion_max": 3,
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "throw_range": 3,
+      "categoria": "cortante",
+      "granted_ability": "arremesso_bruto",
+      "descricao": "Machadinha de Arremesso Anã: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 3 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. O ataque usa Força. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "lanca_cristal_actus",
+      "name": "Lança de Cristal Actus",
+      "emoji": "🔱",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/lanca_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "reach": "lanca",
+      "throw_range": 4,
+      "categoria": "perfurante",
+      "descricao": "Lança: 1d8 de dano perfurante, usando Força. Alcance: 2 casas ortogonais à frente ou 1 casa diagonal adjacente. Também pode ser arremessada até 4 casas. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "lanca_enorme_cristal_actus",
+      "name": "Lança Enorme de Cristal Actus",
+      "emoji": "🔱",
+      "die": "1d10",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/lanca_enorme_cristal_actus.png",
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "reach": "lanca",
+      "throw_range": 3,
+      "categoria": "perfurante",
+      "descricao": "Lança Enorme: causa 1d10 perfurante + Força, alcança 2 casas em linha ortogonal ou 1 casa na diagonal e pode ser arremessada até 3 casas. Exige duas mãos de heróis; ogros conseguem empunhá-la com uma mão. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "longsword_cristal_actus",
+      "name": "Espada Longa de Cristal Actus",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/longsword_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 18,
+      "categoria": "cortante",
+      "descricao": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "gancho_corrente_cristal_actus",
+      "name": "Gancho de Corrente de Cristal Actus",
+      "emoji": "🪝",
+      "die": "1d6",
+      "stat": "dex",
+      "icon": "assets/itens/gancho_corrente_cristal_actus.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "range": 3,
+      "chain_hook_range": 3,
+      "chain_pull_distance": 2,
+      "chain_pull_cooldown": 10,
+      "chain_pull_save_dc": 13,
+      "categoria": "perfurante",
+      "descricao": "Gancho de Corrente mundano: causa 1d6 perfurante usando Destreza, alcança 3 casas em linha reta e exige linha de visão. Uma vez a cada 10 rodadas, ao acertar, o alvo testa Fortitude CD 13; se falhar, é puxado até 2 casas em direção ao portador. Obstáculos e criaturas bloqueiam o deslocamento; um alvo puxado para um abismo sofre a queda normal. Usável por Bardo, Ladino, Paladino e Guerreiro. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "gancho_escorpiao_superior_cristal_actus",
+      "name": "Gancho do Escorpião Superior de Cristal Actus",
+      "emoji": "🪝",
+      "die": "1d6",
+      "stat": "dex",
+      "icon": "assets/itens/gancho_escorpiao_superior_cristal_actus.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "range": 5,
+      "chain_hook_range": 5,
+      "chain_pull_distance": 3,
+      "chain_pull_cooldown": 10,
+      "chain_pull_save_dc": 13,
+      "categoria": "perfurante",
+      "descricao": "Gancho do Escorpião Superior mundano: causa 1d6 perfurante usando Destreza, alcança 5 casas em linha reta e exige linha de visão. Uma vez a cada 10 rodadas, ao acertar, o alvo testa Fortitude CD 13; se falhar, é puxado até 3 casas em direção ao portador. Obstáculos e criaturas bloqueiam o deslocamento; um alvo puxado para um abismo sofre a queda normal. Usável por Bardo, Ladino, Paladino e Guerreiro. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "machado_duplo_cristal_actus",
+      "name": "Machado Duplo de Cristal Actus",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/machado_duplo_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "extra_attack_on_crit_min_nat": 19,
+      "categoria": "cortante",
+      "descricao": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "bastsword_cristal_actus",
+      "name": "Espada Bastarda de Cristal Actus",
+      "emoji": "⚔️",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/bastsword_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 18,
+      "categoria": "cortante",
+      "descricao": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "machado_orc_cristal_actus",
+      "name": "Machado de Guerra Órquico de Cristal Actus",
+      "emoji": "🪓",
+      "die": "1d12",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/machado_orc_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_nat20_multiplier": 3,
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "descricao": "Machado de Guerra Órquico: 1d12 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 19–20: dano multiplicado por 3. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "alabarda_cristal_actus",
+      "name": "Alabarda de Cristal Actus",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/alabarda_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "range": 2,
+      "categoria": "perfurante",
+      "descricao": "Alabarda: 1d10 de dano perfurante, usando Força. Alcance: 2 casas em linha reta. Requer as duas mãos. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "espada2m_cristal_actus",
+      "name": "Espada de 2 Mãos de Cristal Actus",
+      "emoji": "⚔️",
+      "die": "2d6",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/espada2m_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 18,
+      "categoria": "cortante",
+      "descricao": "Espada de 2 Mãos: 2d6 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "bordao_basalto_oxis",
+      "name": "Bordão de Basalto Óxis",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/bordao_basalto_oxis.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_min_nat_roll": 19,
+      "categoria": "contundente",
+      "descricao": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "cajado_madeira_basalto_oxis",
+      "name": "Cajado de Madeira de Basalto Óxis",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/cajado_madeira_basalto_oxis.png",
+      "material": "basalto_oxis",
+      "crit_min_nat_roll": 19,
+      "reach": "cajado",
+      "categoria": "contundente",
+      "descricao": "Cajado de Madeira: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "staff_basalto_oxis",
+      "name": "Cajado Arcano de Basalto Óxis",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/staff_basalto_oxis.png",
+      "allowed_classes": [
+        "mage",
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_min_nat_roll": 19,
+      "reach": "cajado",
+      "categoria": "contundente",
+      "descricao": "Cajado Arcano: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "maca_basalto_oxis",
+      "name": "Maça de Basalto Óxis",
+      "emoji": "🔨",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/maca_basalto_oxis.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_nat20_multiplier": 3,
+      "crit_min_nat_roll": 19,
+      "categoria": "contundente",
+      "descricao": "Maça: 1d6 de dano contundente, usando Força. Crítico natural com 19–20: dano multiplicado por 3. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "warhammer_basalto_oxis",
+      "name": "Martelo de Guerra de Basalto Óxis",
+      "emoji": "🔨",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/warhammer_basalto_oxis.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_nat20_multiplier": 3,
+      "crit_min_nat_roll": 19,
+      "categoria": "contundente",
+      "descricao": "Martelo de Guerra: 1d8 de dano contundente, usando Força. Crítico natural com 19–20: dano multiplicado por 3. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "mangual_basalto_oxis",
+      "name": "Mangual de Basalto Óxis",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/mangual_basalto_oxis.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_nat20_multiplier": 2.5,
+      "crit_min_nat_roll": 19,
+      "reach": "mangual",
+      "categoria": "contundente",
+      "descricao": "Mangual: 1d8 de dano contundente, usando Força. Alcance: qualquer uma das 8 casas adjacentes, incluindo diagonais. Crítico natural com 19–20: dano multiplicado por 2.5. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
+      "id": "marreta_basalto_oxis",
+      "name": "Marreta de Basalto Óxis",
+      "emoji": "🔨",
+      "die": "2d8",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/marreta_basalto_oxis.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_min_nat_roll": 19,
+      "categoria": "contundente",
+      "ignora_reducao_dano": 1,
+      "descricao": "Marreta: 2d8 de dano contundente, usando Força. Requer as duas mãos. Ignora 1 ponto total de redução de dano por golpe. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
+    },
+    {
       "id": "escudo_p",
       "name": "Escudo Pequeno",
       "emoji": "🛡️",
@@ -16027,6 +16633,25 @@ window.EDITOR_CATALOG = {
       "ac_bonus": 1
     },
     {
+      "id": "manto_coracao_rubro",
+      "name": "Manto do Coração Rubro",
+      "emoji": "🧣",
+      "icon": "assets/itens/manto_coracao_rubro.png",
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 1,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 2
+        }
+      ],
+      "descricao": "Manto leve: +1 de Classe de Armadura e +2 de vida máxima enquanto equipado. Pode ser corroído pelo Devorador Orgânico."
+    },
+    {
       "id": "manto_linho_engomado",
       "name": "Manto de Linho Engomado",
       "emoji": "🧣",
@@ -16037,6 +16662,25 @@ window.EDITOR_CATALOG = {
       "kind": "armor",
       "ac_bonus": 2,
       "descricao": "Manto mundano de linho espesso e engomado, com capuz e bordados reforçados. Concede +2 CA total. Pode ser corroído pelo Devorador Orgânico."
+    },
+    {
+      "id": "manto_segunda_vida",
+      "name": "Manto da Segunda Vida",
+      "emoji": "🧣",
+      "icon": "assets/itens/manto_segunda_vida.png",
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 5
+        }
+      ],
+      "descricao": "Manto leve de linho: +2 de Classe de Armadura e +5 de vida máxima enquanto equipado. Pode ser corroído pelo Devorador Orgânico."
     },
     {
       "id": "manto_seda_aracne",
@@ -16073,6 +16717,7 @@ window.EDITOR_CATALOG = {
       ],
       "kind": "armor",
       "ac_bonus": 2,
+      "hide_bonus": 2,
       "descricao": "Exclusivo do Ladino. Concede +2 de CA total e +2 em Esconder nas Sombras. Como ação principal, conjura Manto da Escuridão sem gastar espaço de magia. Recarga: 20 rodadas."
     },
     {
@@ -16113,6 +16758,88 @@ window.EDITOR_CATALOG = {
       ],
       "kind": "armor",
       "ac_bonus": 2
+    },
+    {
+      "id": "couro_do_vigor",
+      "name": "Couro do Vigor",
+      "emoji": "🥋",
+      "icon": "assets/itens/couro_do_vigor.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 2
+        }
+      ],
+      "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +2 de vida máxima enquanto equipada. Pode ser corroída pelo Devorador Orgânico."
+    },
+    {
+      "id": "couro_do_andarilho",
+      "name": "Couro do Andarilho",
+      "emoji": "🥋",
+      "icon": "assets/itens/couro_do_andarilho.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "fome_max",
+          "value": 5
+        },
+        {
+          "effect": "sede_max",
+          "value": 5
+        }
+      ],
+      "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +5 aos máximos de fome e sede enquanto equipada. Pode ser corroída pelo Devorador Orgânico."
+    },
+    {
+      "id": "couro_da_fera",
+      "name": "Couro da Fera",
+      "emoji": "🥋",
+      "icon": "assets/itens/couro_da_fera.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "melee_damage_bonus",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +1 de dano em ataques corpo a corpo enquanto equipada. Pode ser corroída pelo Devorador Orgânico."
     },
     {
       "id": "leather_plate",
@@ -16250,6 +16977,106 @@ window.EDITOR_CATALOG = {
       "ac_bonus": 4
     },
     {
+      "id": "cota_coracao_ferro",
+      "name": "Cota do Coração de Ferro",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_coracao_ferro.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 4,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 4
+        },
+        {
+          "effect": "save_bonus",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de malha mágica: mantém +4 CA e concede +4 de vida máxima e +1 em todos os testes de resistência enquanto equipada."
+    },
+    {
+      "id": "cota_malha_mais_1",
+      "name": "Cota de Malha +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_malha_mais_1.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "save_bonus",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de Malha +1: concede +1 CA sobre a cota comum (+5 CA total), +1 em todos os testes de resistência e tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes reduzem a CA e o próximo nível destrói a peça."
+    },
+    {
+      "id": "cota_passo_ferro",
+      "name": "Cota do Passo de Ferro",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_passo_ferro.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 4,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "spd",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de malha mágica: concede +4 CA e +1 quadrado de movimento enquanto equipada."
+    },
+    {
+      "id": "cota_ourico",
+      "name": "Cota do Ouriço",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_ourico.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 4,
+      "magical": true,
+      "descricao": "Cota de malha mágica coberta de espinhos. Uma vez por rodada, o primeiro atacante que acertar o usuário com um ataque corpo a corpo sofre automaticamente 1d4 de dano perfurante."
+    },
+    {
       "id": "bronze_armor",
       "name": "Armadura de Bronze",
       "emoji": "🪖",
@@ -16262,6 +17089,85 @@ window.EDITOR_CATALOG = {
       ],
       "kind": "armor",
       "ac_bonus": 5
+    },
+    {
+      "id": "armadura_bronze_brasa",
+      "name": "Armadura de Bronze da Brasa",
+      "emoji": "🪖",
+      "icon": "assets/itens/armadura_bronze_brasa.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "fire",
+          "value": 3
+        }
+      ],
+      "descricao": "Armadura de bronze mágica: concede +5 CA e reduz em 3 cada instância de dano de fogo recebido enquanto equipada."
+    },
+    {
+      "id": "armadura_bronze_bastiao_dourado",
+      "name": "Armadura de Bronze do Bastião Dourado",
+      "emoji": "🪖",
+      "icon": "assets/itens/armadura_bronze_bastiao_dourado.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 2
+        }
+      ],
+      "descricao": "Armadura de bronze mágica: concede +5 CA e reduz em 2 cada instância de dano físico recebido enquanto equipada."
+    },
+    {
+      "id": "armadura_bronze_olho_aguia",
+      "name": "Armadura de Bronze do Olho de Águia",
+      "emoji": "🪖",
+      "icon": "assets/itens/armadura_bronze_olho_aguia.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "dex",
+          "value": 1
+        },
+        {
+          "effect": "percepcao",
+          "value": 1
+        },
+        {
+          "effect": "vision",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de bronze mágica: concede +5 CA, +1 em Destreza, +1 em Percepção e +1 de visão enquanto equipada."
     },
     {
       "id": "leather_mail",
@@ -17188,6 +18094,52 @@ window.EDITOR_CATALOG = {
       "descricao": "Pacote com 10 virotes mágicos. Cada disparo concede +2 no acerto e no dano."
     },
     {
+      "id": "flechas_cristal_actus",
+      "name": "Flechas de Cristal Actus (×10)",
+      "emoji": "🏹",
+      "icon": "assets/itens/flechas_cristal_actus.png",
+      "crit_min_nat_roll": 19,
+      "item_slot": "ammo",
+      "effect": "ammo",
+      "ammo_type": "flechas_cristal_actus",
+      "ammo_count": 10,
+      "descricao": "Pacote com 10 flechas. Cada disparo que acerta com resultado natural 19 ou 20 é crítico. Se a arma já tiver margem crítica mais ampla, prevalece a da arma; as faixas não se somam. Uma flecha é consumida a cada disparo, mesmo que erre."
+    },
+    {
+      "id": "virotes_cristal_actus",
+      "name": "Virotes de Cristal Actus (×10)",
+      "emoji": "🏹",
+      "icon": "assets/itens/virotes_cristal_actus.png",
+      "crit_min_nat_roll": 19,
+      "item_slot": "ammo",
+      "effect": "ammo",
+      "ammo_type": "virotes_cristal_actus",
+      "ammo_count": 10,
+      "descricao": "Pacote com 10 virotes. Cada disparo que acerta com resultado natural 19 ou 20 é crítico. Se a arma já tiver margem crítica mais ampla, prevalece a da arma; as faixas não se somam. Um virote é consumido a cada disparo, mesmo que erre."
+    },
+    {
+      "id": "flechas_cristal_fragmentacao",
+      "name": "Flechas de Cristal de Fragmentação (×10)",
+      "emoji": "🏹",
+      "icon": "assets/itens/flechas_cristal_fragmentacao.png",
+      "item_slot": "ammo",
+      "effect": "ammo",
+      "ammo_type": "flechas_cristal_fragmentacao",
+      "ammo_count": 10,
+      "descricao": "Pacote com 10 flechas. Não amplia a margem crítica. Em um acerto crítico, usa multiplicador ×3 no dado da arma + modificador do atributo, substituindo o multiplicador crítico normal da arma, sem acumular. Bônus fixos e danos adicionais são somados normalmente, sem multiplicação. Uma flecha é consumida a cada disparo, mesmo que erre."
+    },
+    {
+      "id": "virotes_cristal_fragmentacao",
+      "name": "Virotes de Cristal de Fragmentação (×10)",
+      "emoji": "🏹",
+      "icon": "assets/itens/virotes_cristal_fragmentacao.png",
+      "item_slot": "ammo",
+      "effect": "ammo",
+      "ammo_type": "virotes_cristal_fragmentacao",
+      "ammo_count": 10,
+      "descricao": "Pacote com 10 virotes. Não amplia a margem crítica. Em um acerto crítico, usa multiplicador ×3 no dado da arma + modificador do atributo, substituindo o multiplicador crítico normal da arma, sem acumular. Bônus fixos e danos adicionais são somados normalmente, sem multiplicação. Um virote é consumido a cada disparo, mesmo que erre."
+    },
+    {
       "id": "virote_incendiario",
       "name": "Virotes Incendiários (×5)",
       "emoji": "🔥",
@@ -17418,12 +18370,66 @@ window.EDITOR_CATALOG = {
       "descricao": "+1 de acerto e +1 de dano por acerto com armas corpo a corpo ou à distância."
     },
     {
+      "id": "anel_caminhante_incansavel",
+      "name": "Anel do Caminhante Incansável",
+      "emoji": "💍",
+      "icon": "assets/itens/anel_caminhante_incansavel.png",
+      "magical": true,
+      "item_slot": "ring",
+      "effect": "fome_max",
+      "value": 10,
+      "bonuses": [
+        {
+          "effect": "sede_max",
+          "value": 10
+        }
+      ],
+      "descricao": "+10 aos máximos de fome e sede enquanto estiver equipado."
+    },
+    {
+      "id": "anel_peregrino_vigilante",
+      "name": "Anel do Peregrino Vigilante",
+      "emoji": "💍",
+      "icon": "assets/itens/anel_peregrino_vigilante.png",
+      "magical": true,
+      "item_slot": "ring",
+      "effect": "vision",
+      "value": 2,
+      "bonuses": [
+        {
+          "effect": "save_bonus",
+          "value": 1
+        },
+        {
+          "effect": "fome_max",
+          "value": 5
+        },
+        {
+          "effect": "sede_max",
+          "value": 5
+        }
+      ],
+      "descricao": "+2 de visão, +1 em todos os testes de resistência e +5 aos máximos de fome e sede enquanto estiver equipado."
+    },
+    {
       "id": "ring_vita",
       "name": "Anel da Vitalidade",
       "emoji": "💍",
+      "icon": "assets/itens/anel_vitalidade_coracao.png",
       "item_slot": "ring",
       "effect": "maxhp",
-      "value": 5
+      "value": 5,
+      "descricao": "+5 de vida máxima enquanto equipado."
+    },
+    {
+      "id": "anel_vitalidade_menor",
+      "name": "Anel da Vitalidade Menor",
+      "emoji": "💍",
+      "icon": "assets/itens/anel_vitalidade_menor.png",
+      "item_slot": "ring",
+      "effect": "maxhp",
+      "value": 2,
+      "descricao": "+2 de vida máxima enquanto equipado."
     },
     {
       "id": "anel_touro_ferro",
@@ -17637,10 +18643,38 @@ window.EDITOR_CATALOG = {
       "name": "Tiara da Expansão Arcana",
       "emoji": "👑",
       "icon": "assets/itens/circlet.png",
+      "allowed_classes": [
+        "mage",
+        "cleric"
+      ],
       "item_slot": "head",
       "effect": "spell_area",
       "value": 1,
-      "descricao": "+1 quadrado de raio nas magias de área enquanto equipada. Acumula com o Cajado Arcano."
+      "descricao": "+1 quadrado de raio nas magias de área enquanto equipada. Acumula com o Cajado Arcano. Uso exclusivo do Mago e do Clérigo."
+    },
+    {
+      "id": "tiara_vigilia_arcana",
+      "name": "Tiara da Vigília Arcana",
+      "emoji": "👑",
+      "icon": "assets/itens/tiara_vigilia_arcana.png",
+      "allowed_classes": [
+        "rogue",
+        "ranger",
+        "mage",
+        "cleric"
+      ],
+      "granted_ability": "guild_sorrateiro",
+      "magical": true,
+      "item_slot": "head",
+      "effect": "vision",
+      "value": 1,
+      "bonuses": [
+        {
+          "effect": "percepcao",
+          "value": 1
+        }
+      ],
+      "descricao": "+1 de visão e +1 de Percepção. Enquanto equipada, concede Sorrateiro, que revela o círculo do alcance de visão dos monstros visíveis. Uso exclusivo de Ladino, Patrulheiro, Mago e Clérigo."
     },
     {
       "id": "boina_batedor",
@@ -17650,7 +18684,13 @@ window.EDITOR_CATALOG = {
       "item_slot": "head",
       "effect": "vision",
       "value": 1,
-      "descricao": "+1 de visão enquanto equipada."
+      "bonuses": [
+        {
+          "effect": "percepcao",
+          "value": 1
+        }
+      ],
+      "descricao": "+1 de visão e +1 de Percepção enquanto equipada."
     },
     {
       "id": "boina_alerta",
@@ -17674,6 +18714,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🧢",
       "icon": "assets/itens/chapeu1.png",
       "item_slot": "head",
+      "hide_bonus": 2,
       "descricao": "+2 nos testes de Esconder nas Sombras do Ladino enquanto equipada. Acumula com a especialização e com o Manto das Sombras."
     },
     {
@@ -17688,9 +18729,28 @@ window.EDITOR_CATALOG = {
         {
           "effect": "initiative",
           "value": 1
+        },
+        {
+          "effect": "fome_max",
+          "value": 5
+        },
+        {
+          "effect": "sede_max",
+          "value": 5
         }
       ],
-      "descricao": "+1 de visão e +1 de iniciativa enquanto equipado."
+      "descricao": "+1 de visão, +1 de iniciativa e +5 aos máximos de fome e sede enquanto equipado."
+    },
+    {
+      "id": "oculos_terceiro_olho",
+      "name": "Óculos do Terceiro Olho",
+      "emoji": "👓",
+      "icon": "assets/itens/oculos_olho_atento.png",
+      "magical": true,
+      "item_slot": "head",
+      "effect": "perception_bonus",
+      "value": 5,
+      "descricao": "+5 em Percepção enquanto equipado."
     },
     {
       "id": "chapeu_explorador",
@@ -17704,9 +18764,17 @@ window.EDITOR_CATALOG = {
         {
           "effect": "atk",
           "value": 1
+        },
+        {
+          "effect": "fome_max",
+          "value": 4
+        },
+        {
+          "effect": "sede_max",
+          "value": 4
         }
       ],
-      "descricao": "+2 de visão e +1 nos ataques enquanto equipado."
+      "descricao": "+2 de visão, +1 nos ataques e +4 aos máximos de fome e sede enquanto equipado."
     },
     {
       "id": "chapeu_cacador",
@@ -17803,12 +18871,136 @@ window.EDITOR_CATALOG = {
       "descricao": "+2 de Destreza enquanto equipada."
     },
     {
+      "id": "botas_passo_silencioso",
+      "name": "Botas do Passo Silencioso",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_passo_silencioso.png",
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "hide_bonus": 2,
+      "descricao": "+2 em Furtividade no teste de Esconder-se nas Sombras enquanto equipada."
+    },
+    {
+      "id": "botas_vau_seguro",
+      "name": "Botas do Vau Seguro",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_vau_seguro.png",
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "descricao": "Enquanto equipada, ignora as penalidades de movimento da água rasa e profunda, areia do deserto e pântano. Armaduras ainda afetam o custo de movimento na água."
+    },
+    {
+      "id": "botas_passada_flamejante",
+      "name": "Botas da Passada Flamejante",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_passada_flamejante.png",
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "descricao": "Depois de se mover no seu turno, seu primeiro ataque corpo a corpo que acertar causa +1d4 de dano de fogo. Erros não consomem o efeito. Recarga de 4 rodadas; reações não ativam. O rastro de fogo durante o movimento é apenas visual."
+    },
+    {
+      "id": "botas_passo_espectral",
+      "name": "Botas do Passo Espectral",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_passo_espectral.png",
+      "granted_ability": "guild_tecnica_passo_fantasma",
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "effect": "spd",
+      "value": 1,
+      "descricao": "+1 de movimento enquanto equipadas. Concedem a técnica Passo Fantasma: por 1d4 rodadas, +2 de movimento e atravessa casas ocupadas por objetos (não paredes nem criaturas). Custo 4 de fome/4 de sede; recarga de 5 rodadas."
+    },
+    {
+      "id": "botas_contratempo",
+      "name": "Botas do Contratempo",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_contratempo.png",
+      "kind": "boots",
+      "magical": true,
+      "reflex_save_bonus": 1,
+      "item_slot": "boots",
+      "bonuses": [
+        {
+          "effect": "initiative",
+          "value": 1
+        }
+      ],
+      "descricao": "+1 nos testes de Reflexos e +1 de iniciativa enquanto equipada."
+    },
+    {
+      "id": "botas_guarda_pedra",
+      "name": "Botas da Guarda de Pedra",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_guarda_pedra.png",
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "effect": "def_",
+      "value": 1,
+      "descricao": "+1 de Classe de Armadura enquanto equipada."
+    },
+    {
+      "id": "elmo_vontade_ferro",
+      "name": "Elmo da Vontade de Ferro",
+      "emoji": "🪖",
+      "icon": "assets/itens/elmo_vontade_ferro.png",
+      "allowed_classes": [
+        "warrior",
+        "paladin",
+        "cleric"
+      ],
+      "magical": true,
+      "will_save_bonus": 2,
+      "item_slot": "head",
+      "effect": "def_",
+      "value": 1,
+      "descricao": "+1 de Classe de Armadura e +2 nos testes de Vontade enquanto equipado. Uso exclusivo de Guerreiro, Paladino e Clérigo."
+    },
+    {
+      "id": "elmo_vanguarda",
+      "name": "Elmo da Vanguarda",
+      "emoji": "🪖",
+      "icon": "assets/itens/elmo_vanguarda.png",
+      "allowed_classes": [
+        "warrior",
+        "paladin",
+        "cleric"
+      ],
+      "magical": true,
+      "item_slot": "head",
+      "effect": "def_",
+      "value": 1,
+      "bonuses": [
+        {
+          "effect": "initiative",
+          "value": 2
+        }
+      ],
+      "descricao": "+1 de Classe de Armadura e +2 de iniciativa enquanto equipado. Uso exclusivo de Guerreiro, Paladino e Clérigo."
+    },
+    {
       "id": "amulet",
       "name": "Amuleto da Sorte",
       "emoji": "📿",
+      "icon": "assets/itens/amuleto_sorte_coracao.png",
       "item_slot": "item",
       "effect": "maxhp",
-      "value": 5
+      "value": 5,
+      "descricao": "+5 de vida máxima enquanto equipado."
+    },
+    {
+      "id": "amuleto_sorte_menor",
+      "name": "Amuleto da Sorte Menor",
+      "emoji": "📿",
+      "icon": "assets/itens/amuleto_sorte_menor.png",
+      "item_slot": "item",
+      "effect": "maxhp",
+      "value": 2,
+      "descricao": "+2 de vida máxima enquanto equipado."
     },
     {
       "id": "talisma_despertar_forca",
@@ -17891,6 +19083,66 @@ window.EDITOR_CATALOG = {
       "descricao": "+2 de Constituição enquanto equipado."
     },
     {
+      "id": "amuleto_jornada",
+      "name": "Amuleto da Jornada",
+      "emoji": "📿",
+      "icon": "assets/itens/amuleto_jornada.png",
+      "item_slot": "item",
+      "effect": "con_",
+      "value": 1,
+      "bonuses": [
+        {
+          "effect": "fome_max",
+          "value": 5
+        },
+        {
+          "effect": "sede_max",
+          "value": 5
+        }
+      ],
+      "descricao": "+1 de Constituição e +5 aos limites máximos de fome e sede enquanto equipado."
+    },
+    {
+      "id": "amuleto_jornada_infindavel",
+      "name": "Amuleto da Jornada Infindável",
+      "emoji": "📿",
+      "icon": "assets/itens/amuleto_jornada_infindavel.png",
+      "item_slot": "item",
+      "effect": "con_",
+      "value": 1,
+      "bonuses": [
+        {
+          "effect": "fome_max",
+          "value": 10
+        },
+        {
+          "effect": "sede_max",
+          "value": 10
+        }
+      ],
+      "descricao": "+1 de Constituição e +10 aos limites máximos de fome e sede enquanto equipado."
+    },
+    {
+      "id": "relicario_jornada_eterna",
+      "name": "Relicário da Jornada Eterna",
+      "emoji": "📿",
+      "icon": "assets/itens/relicario_jornada_eterna.png",
+      "item_slot": "item",
+      "effect": "con_",
+      "value": 2,
+      "bonuses": [
+        {
+          "effect": "fome_max",
+          "value": 20
+        },
+        {
+          "effect": "sede_max",
+          "value": 20
+        }
+      ],
+      "descricao": "+2 de Constituição e +20 aos limites máximos de fome e sede enquanto equipado."
+    },
+    {
       "id": "backpack",
       "name": "Mochila de Couro",
       "emoji": "🎒",
@@ -17937,7 +19189,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "item",
       "effect": "bagslots",
       "value": 2,
-      "descricao": "Equipado, aumenta em 2 espaços a capacidade da mochila e oferece 1 bolso para arremessáveis, frascos de efeito, poções e venenos, com capacidade para até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo."
+      "descricao": "Equipado, aumenta em 2 espaços a mochila e oferece 1 bolso para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas, até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo."
     },
     {
       "id": "alforge_explorador_aprimorado",
@@ -17947,7 +19199,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "item",
       "effect": "bagslots",
       "value": 4,
-      "descricao": "Equipado, aumenta em 4 espaços a capacidade da mochila e oferece 2 bolsos para arremessáveis, frascos de efeito, poções e venenos, cada um com capacidade para até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo."
+      "descricao": "Equipado, aumenta em 4 espaços a mochila e oferece 2 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas, até 4 unidades iguais por bolso. O conteúdo permanece guardado ao desequipá-lo."
     },
     {
       "id": "alforge_explorador_superior",
@@ -17957,7 +19209,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "item",
       "effect": "bagslots",
       "value": 6,
-      "descricao": "Equipado, aumenta em 6 espaços a capacidade da mochila e oferece 3 bolsos para arremessáveis, frascos de efeito, poções e venenos, cada um com capacidade para até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo."
+      "descricao": "Equipado, aumenta em 6 espaços a mochila e oferece 3 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas, até 4 unidades iguais por bolso. O conteúdo permanece guardado ao desequipá-lo."
     },
     {
       "id": "maravilha_aventureiro_menor",
@@ -17968,7 +19220,7 @@ window.EDITOR_CATALOG = {
       "effect": "bagslots",
       "value": 9,
       "quiver_slots_capacity": 1,
-      "descricao": "Equipado, aumenta em 9 espaços a capacidade da mochila, oferece 4 bolsos para até 4 unidades iguais cada e 1 slot de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo."
+      "descricao": "Equipado, aumenta em 9 espaços a mochila, oferece 4 bolsos para consumíveis selecionados: rações, água engarrafada, cervejas e bebidas alcoólicas (até 4 unidades iguais por bolso) e 1 slot de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo."
     },
     {
       "id": "maravilha_aventureiro_maior",
@@ -17979,7 +19231,7 @@ window.EDITOR_CATALOG = {
       "effect": "bagslots",
       "value": 12,
       "quiver_slots_capacity": 2,
-      "descricao": "Equipado, aumenta em 12 espaços a capacidade da mochila, oferece 4 bolsos para até 8 unidades iguais cada e 2 slots de aljava para até 40 flechas ou virotes cada. Os conteúdos permanecem guardados ao desequipá-lo."
+      "descricao": "Equipado, aumenta em 12 espaços a mochila, oferece 4 bolsos para consumíveis selecionados: rações, água engarrafada, cervejas e bebidas alcoólicas (até 8 unidades iguais por bolso) e 2 slots de aljava para até 40 flechas ou virotes cada. Os conteúdos permanecem guardados ao desequipá-lo."
     },
     {
       "id": "cinto_utilidades",
@@ -17989,7 +19241,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "item",
       "effect": "utility_belt",
       "value": 0,
-      "descricao": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções e venenos. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto quando ele é desequipado e ficam inacessíveis até ser equipado novamente."
+      "descricao": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto ao desequipar e ficam inacessíveis até equipá-lo novamente."
     },
     {
       "id": "cinto_utilidades_aprimorado",
@@ -17999,7 +19251,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "item",
       "effect": "utility_belt",
       "value": 0,
-      "descricao": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções e venenos. Cada bolso guarda até 8 unidades iguais. Os itens permanecem no cinto quando ele é desequipado e ficam inacessíveis até ser equipado novamente."
+      "descricao": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas. Cada bolso guarda até 8 unidades iguais. Os itens permanecem no cinto ao desequipar e ficam inacessíveis até equipá-lo novamente."
     },
     {
       "id": "cinto_arsenal_encantado",
@@ -18010,7 +19262,7 @@ window.EDITOR_CATALOG = {
       "effect": "utility_belt",
       "value": 0,
       "quiver_slots_capacity": 1,
-      "descricao": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções e venenos, cada um com até 8 unidades iguais, e 1 espaço de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo."
+      "descricao": "Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas, cada um com até 8 unidades iguais, e 1 espaço de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo."
     },
     {
       "id": "cinto_com_bolsos",
@@ -18020,7 +19272,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "item",
       "effect": "utility_belt",
       "value": 0,
-      "descricao": "Equipado, oferece 2 bolsos para arremessáveis, frascos de efeito, poções e venenos. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto quando ele é desequipado e ficam inacessíveis até ser equipado novamente."
+      "descricao": "Equipado, oferece 2 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto ao desequipar e ficam inacessíveis até equipá-lo novamente."
     },
     {
       "id": "veneno_aranha_sombria",
@@ -18909,6 +20161,2818 @@ window.EDITOR_CATALOG = {
       "descricao": "Ação bônus. Aumenta a Inteligência em 1d4+1 por 1d6+4 rodadas, aplicando os modificadores normais a Vontade, CD das magias, iniciativa na próxima recalculação, visão, curas que usam INT e slots de controle do Reviver quando aplicável. Não concede slots normais nem magias conhecidas. Beber outra renova a duração sem acumular o bônus."
     },
     {
+      "id": "longsword__vampiro_jovem_mais_1",
+      "name": "Espada Longa Mágico +1",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "longsword_aco_damasco__vampiro_jovem_mais_1",
+      "name": "Espada Longa de Aço Damasco Mágico +1",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/espada_longa_aco_damasco.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "material": "metal",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 2,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Longa de Aço Damasco: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "longsword_obsidiana_ferro__vampiro_jovem_mais_1",
+      "name": "Espada Longa de Obsidiana de Ferro Mágico +1",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/espada_longa_obsidiana_ferro.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "metal",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Espada Longa de Obsidiana de Ferro: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "longsword_liga_titanio__vampiro_jovem_mais_1",
+      "name": "Espada Longa de Liga de Titânio Mágico +1",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/espada_longa_liga_titanio.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "material": "metal",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Longa de Liga de Titânio: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "longsword_cristal_actus__vampiro_jovem_mais_1",
+      "name": "Espada Longa de Cristal Actus Mágico +1",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/longsword_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 18,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "bastsword__vampiro_jovem_mais_1",
+      "name": "Espada Bastarda Mágico +1",
+      "emoji": "⚔️",
+      "die": "1d10",
+      "stat": "str_",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "bastsword_aco_damasco__vampiro_jovem_mais_1",
+      "name": "Espada Bastarda de Aço Damasco Mágico +1",
+      "emoji": "⚔️",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/espada_bastarda_aco_damasco.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "material": "metal",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 2,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Bastarda de Aço Damasco: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "bastsword_obsidiana_ferro__vampiro_jovem_mais_1",
+      "name": "Espada Bastarda de Obsidiana de Ferro Mágico +1",
+      "emoji": "⚔️",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/espada_bastarda_obsidiana_ferro.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "metal",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Espada Bastarda de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "bastsword_liga_titanio__vampiro_jovem_mais_1",
+      "name": "Espada Bastarda de Liga de Titânio Mágico +1",
+      "emoji": "⚔️",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/espada_bastarda_liga_titanio.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "material": "metal",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Bastarda de Liga de Titânio: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "bastsword_cristal_actus__vampiro_jovem_mais_1",
+      "name": "Espada Bastarda de Cristal Actus Mágico +1",
+      "emoji": "⚔️",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/bastsword_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 18,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "machado_duplo__vampiro_jovem_mais_1",
+      "name": "Machado Duplo Mágico +1",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "extra_attack_on_crit_min_nat": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "machado_duplo_aco_damasco__vampiro_jovem_mais_1",
+      "name": "Machado Duplo de Aço Damasco Mágico +1",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/machado_duplo_aco_damasco.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "material": "metal",
+      "extra_attack_on_crit_min_nat": 19,
+      "categoria": "cortante",
+      "atk_bonus": 2,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Machado Duplo de Aço Damasco: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "machado_duplo_obsidiana_ferro__vampiro_jovem_mais_1",
+      "name": "Machado Duplo de Obsidiana de Ferro Mágico +1",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/machado_duplo_obsidiana_ferro.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "metal",
+      "extra_attack_on_crit_min_nat": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Machado Duplo de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "machado_duplo_liga_titanio__vampiro_jovem_mais_1",
+      "name": "Machado Duplo de Liga de Titânio Mágico +1",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/machado_duplo_liga_titanio.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "material": "metal",
+      "extra_attack_on_crit_min_nat": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Machado Duplo de Liga de Titânio: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "machado_duplo_cristal_actus__vampiro_jovem_mais_1",
+      "name": "Machado Duplo de Cristal Actus Mágico +1",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/machado_duplo_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "extra_attack_on_crit_min_nat": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "chicote__vampiro_jovem_mais_1",
+      "name": "Chicote Mágico +1",
+      "emoji": "🪢",
+      "die": "1d4",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "range": 2,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "chicote_cristal_actus__vampiro_jovem_mais_1",
+      "name": "Chicote de Cristal Actus Mágico +1",
+      "emoji": "🪢",
+      "die": "1d4",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/chicote_cristal_actus.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "range": 2,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "chainmail__vampiro_jovem_mais_1",
+      "name": "Cota de Malha Mágico +1",
+      "emoji": "🪖",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "descricao": "Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "chainmail_aco_damasco__vampiro_jovem_mais_1",
+      "name": "Cota de Malha de Aço Damasco Mágico +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/chainmail_aco_damasco.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "descricao": "Cota de Malha de Aço Damasco: armadura mundana com CA +4. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "chainmail_obsidiana_ferro__vampiro_jovem_mais_1",
+      "name": "Cota de Malha de Obsidiana de Ferro Mágico +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/chainmail_obsidiana_ferro.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 6,
+      "magical": true,
+      "descricao": "Cota de Malha de Obsidiana de Ferro: armadura mundana que concede +5 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "chainmail_liga_titanio__vampiro_jovem_mais_1",
+      "name": "Cota de Malha de Liga de Titânio Mágico +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/chainmail_liga_titanio.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de Malha de Liga de Titânio: armadura mundana com CA +4. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "bronze_armor__vampiro_jovem_mais_1",
+      "name": "Armadura de Bronze Mágico +1",
+      "emoji": "🪖",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 6,
+      "magical": true,
+      "descricao": "Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "bronze_armor_aco_damasco__vampiro_jovem_mais_1",
+      "name": "Armadura de Bronze de Aço Damasco Mágico +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/bronze_armor_aco_damasco.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 6,
+      "magical": true,
+      "descricao": "Armadura de Bronze de Aço Damasco: armadura mundana com CA +5. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "bronze_armor_obsidiana_ferro__vampiro_jovem_mais_1",
+      "name": "Armadura de Bronze de Obsidiana de Ferro Mágico +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/bronze_armor_obsidiana_ferro.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 7,
+      "magical": true,
+      "descricao": "Armadura de Bronze de Obsidiana de Ferro: armadura mundana que concede +6 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "bronze_armor_liga_titanio__vampiro_jovem_mais_1",
+      "name": "Armadura de Bronze de Liga de Titânio Mágico +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/bronze_armor_liga_titanio.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 6,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de Bronze de Liga de Titânio: armadura mundana com CA +5. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "leather_mail__vampiro_jovem_mais_1",
+      "name": "Armadura de Couro Revestido com Malha Mágico +1",
+      "emoji": "🪖",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 7,
+      "magical": true,
+      "descricao": "Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "leather_mail_aco_damasco__vampiro_jovem_mais_1",
+      "name": "Armadura de Couro Revestido com Malha de Aço Damasco Mágico +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/leather_mail_aco_damasco.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 7,
+      "magical": true,
+      "descricao": "Armadura de Couro Revestido com Malha de Aço Damasco: armadura mundana com CA +6. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "leather_mail_obsidiana_ferro__vampiro_jovem_mais_1",
+      "name": "Armadura de Couro Revestido com Malha de Obsidiana de Ferro Mágico +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/leather_mail_obsidiana_ferro.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 8,
+      "magical": true,
+      "descricao": "Armadura de Couro Revestido com Malha de Obsidiana de Ferro: armadura mundana que concede +7 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "leather_mail_liga_titanio__vampiro_jovem_mais_1",
+      "name": "Armadura de Couro Revestido com Malha de Liga de Titânio Mágico +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/leather_mail_liga_titanio.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 7,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de Couro Revestido com Malha de Liga de Titânio: armadura mundana com CA +6. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "bastsword__vampiro_anciao_mais_1",
+      "name": "Espada Bastarda Mágico +1",
+      "emoji": "⚔️",
+      "die": "1d10",
+      "stat": "str_",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "bastsword_aco_damasco__vampiro_anciao_mais_1",
+      "name": "Espada Bastarda de Aço Damasco Mágico +1",
+      "emoji": "⚔️",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/espada_bastarda_aco_damasco.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "material": "metal",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 2,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Bastarda de Aço Damasco: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "bastsword_obsidiana_ferro__vampiro_anciao_mais_1",
+      "name": "Espada Bastarda de Obsidiana de Ferro Mágico +1",
+      "emoji": "⚔️",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/espada_bastarda_obsidiana_ferro.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "metal",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Espada Bastarda de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "bastsword_liga_titanio__vampiro_anciao_mais_1",
+      "name": "Espada Bastarda de Liga de Titânio Mágico +1",
+      "emoji": "⚔️",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/espada_bastarda_liga_titanio.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "material": "metal",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Bastarda de Liga de Titânio: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "bastsword_cristal_actus__vampiro_anciao_mais_1",
+      "name": "Espada Bastarda de Cristal Actus Mágico +1",
+      "emoji": "⚔️",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/bastsword_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 18,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "machado_duplo__vampiro_anciao_mais_1",
+      "name": "Machado Duplo Mágico +1",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "extra_attack_on_crit_min_nat": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "machado_duplo_aco_damasco__vampiro_anciao_mais_1",
+      "name": "Machado Duplo de Aço Damasco Mágico +1",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/machado_duplo_aco_damasco.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "material": "metal",
+      "extra_attack_on_crit_min_nat": 19,
+      "categoria": "cortante",
+      "atk_bonus": 2,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Machado Duplo de Aço Damasco: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "machado_duplo_obsidiana_ferro__vampiro_anciao_mais_1",
+      "name": "Machado Duplo de Obsidiana de Ferro Mágico +1",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/machado_duplo_obsidiana_ferro.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "metal",
+      "extra_attack_on_crit_min_nat": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Machado Duplo de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "machado_duplo_liga_titanio__vampiro_anciao_mais_1",
+      "name": "Machado Duplo de Liga de Titânio Mágico +1",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/machado_duplo_liga_titanio.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "material": "metal",
+      "extra_attack_on_crit_min_nat": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Machado Duplo de Liga de Titânio: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "machado_duplo_cristal_actus__vampiro_anciao_mais_1",
+      "name": "Machado Duplo de Cristal Actus Mágico +1",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/machado_duplo_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "extra_attack_on_crit_min_nat": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "chicote__vampiro_anciao_mais_1",
+      "name": "Chicote Mágico +1",
+      "emoji": "🪢",
+      "die": "1d4",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "range": 2,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "chicote_cristal_actus__vampiro_anciao_mais_1",
+      "name": "Chicote de Cristal Actus Mágico +1",
+      "emoji": "🪢",
+      "die": "1d4",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/chicote_cristal_actus.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "range": 2,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico: +1 no acerto e no dano."
+    },
+    {
+      "id": "chainmail__vampiro_anciao_mais_1",
+      "name": "Cota de Malha Mágico +1",
+      "emoji": "🪖",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "descricao": "Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "chainmail_aco_damasco__vampiro_anciao_mais_1",
+      "name": "Cota de Malha de Aço Damasco Mágico +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/chainmail_aco_damasco.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "descricao": "Cota de Malha de Aço Damasco: armadura mundana com CA +4. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "chainmail_obsidiana_ferro__vampiro_anciao_mais_1",
+      "name": "Cota de Malha de Obsidiana de Ferro Mágico +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/chainmail_obsidiana_ferro.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 6,
+      "magical": true,
+      "descricao": "Cota de Malha de Obsidiana de Ferro: armadura mundana que concede +5 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "chainmail_liga_titanio__vampiro_anciao_mais_1",
+      "name": "Cota de Malha de Liga de Titânio Mágico +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/chainmail_liga_titanio.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de Malha de Liga de Titânio: armadura mundana com CA +4. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "bronze_armor__vampiro_anciao_mais_1",
+      "name": "Armadura de Bronze Mágico +1",
+      "emoji": "🪖",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 6,
+      "magical": true,
+      "descricao": "Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "bronze_armor_aco_damasco__vampiro_anciao_mais_1",
+      "name": "Armadura de Bronze de Aço Damasco Mágico +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/bronze_armor_aco_damasco.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 6,
+      "magical": true,
+      "descricao": "Armadura de Bronze de Aço Damasco: armadura mundana com CA +5. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "bronze_armor_obsidiana_ferro__vampiro_anciao_mais_1",
+      "name": "Armadura de Bronze de Obsidiana de Ferro Mágico +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/bronze_armor_obsidiana_ferro.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 7,
+      "magical": true,
+      "descricao": "Armadura de Bronze de Obsidiana de Ferro: armadura mundana que concede +6 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "bronze_armor_liga_titanio__vampiro_anciao_mais_1",
+      "name": "Armadura de Bronze de Liga de Titânio Mágico +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/bronze_armor_liga_titanio.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 6,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de Bronze de Liga de Titânio: armadura mundana com CA +5. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "leather_plate__vampiro_anciao_mais_1",
+      "name": "Armadura de Couro e Placas Mágico +1",
+      "emoji": "🥋",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 4,
+      "magical": true,
+      "descricao": "Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "leather_plate_aco_damasco__vampiro_anciao_mais_1",
+      "name": "Armadura de Couro e Placas de Aço Damasco Mágico +1",
+      "emoji": "🥋",
+      "icon": "assets/itens/leather_plate_aco_damasco.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 4,
+      "magical": true,
+      "descricao": "Armadura de Couro e Placas de Aço Damasco: armadura mundana com CA +3. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "leather_plate_obsidiana_ferro__vampiro_anciao_mais_1",
+      "name": "Armadura de Couro e Placas de Obsidiana de Ferro Mágico +1",
+      "emoji": "🥋",
+      "icon": "assets/itens/leather_plate_obsidiana_ferro.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "descricao": "Armadura de Couro e Placas de Obsidiana de Ferro: armadura mundana que concede +4 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "leather_plate_liga_titanio__vampiro_anciao_mais_1",
+      "name": "Armadura de Couro e Placas de Liga de Titânio Mágico +1",
+      "emoji": "🥋",
+      "icon": "assets/itens/leather_plate_liga_titanio.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 4,
+      "magical": true,
+      "bonuses": [],
+      "descricao": "Armadura de Couro e Placas de Liga de Titânio: armadura mundana com CA +3. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "escudo_p__vampiro_anciao_mais_1",
+      "name": "Escudo Pequeno Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/escudo_p.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "shield",
+      "ac_bonus": 2,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Bônus de CA +1. Reduz em 1 o dano de cada ataque ou efeito de dano recebido, sem limite por rodada. Também reduz dano de magias e armadilhas; quando um sucesso em Reflexos reduzir o dano à metade, aplique primeiro a metade e depois esta redução. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "escudo_p_freixo_negro__vampiro_anciao_mais_1",
+      "name": "Escudo Pequeno de Freixo Negro Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/escudo_p_freixo_negro.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "shield",
+      "ac_bonus": 2,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo Pequeno de Freixo Negro: escudo mundano que mantém CA +1 e redução base 1. Freixo Negro tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "escudo_p_cedro_rubro__vampiro_anciao_mais_1",
+      "name": "Escudo Pequeno de Cedro Rubro Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/escudo_p_cedro_rubro.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "shield",
+      "ac_bonus": 3,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo Pequeno de Cedro Rubro: escudo mundano que concede CA +2. Cedro Rubro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "escudo_p_cerne_tita__vampiro_anciao_mais_1",
+      "name": "Escudo Pequeno de Cerne de Titã Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/escudo_p_cerne_tita.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "shield",
+      "ac_bonus": 2,
+      "magical": true,
+      "damage_reduction": 1,
+      "bonuses": [],
+      "descricao": "Escudo Pequeno de Cerne de Titã: escudo mundano com CA +1 e redução base 1. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. O modelo pequeno não recebe redução física adicional. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "escudo_g__vampiro_anciao_mais_1",
+      "name": "Escudo Grande Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/escudo_g.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "shield",
+      "ac_bonus": 3,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Bônus de CA +2. Reduz em 2 o dano de cada ataque ou efeito de dano recebido, sem limite por rodada. Também reduz dano de magias e armadilhas; quando um sucesso em Reflexos reduzir o dano à metade, aplique primeiro a metade e depois esta redução. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "escudo_g_aco_damasco__vampiro_anciao_mais_1",
+      "name": "Escudo Grande de Aço Damasco Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/escudo_g_aco_damasco.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "shield",
+      "ac_bonus": 3,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo Grande de Aço Damasco: escudo mundano que mantém CA +2 e redução base 2. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "escudo_g_obsidiana_ferro__vampiro_anciao_mais_1",
+      "name": "Escudo Grande de Obsidiana de Ferro Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/escudo_g_obsidiana_ferro.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "shield",
+      "ac_bonus": 4,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo Grande de Obsidiana de Ferro: escudo mundano que concede CA +3. Obsidiana de Ferro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "escudo_g_liga_titanio__vampiro_anciao_mais_1",
+      "name": "Escudo Grande de Liga de Titânio Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/escudo_g_liga_titanio.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "shield",
+      "ac_bonus": 3,
+      "magical": true,
+      "damage_reduction": 2,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Escudo Grande de Liga de Titânio: escudo mundano com CA +2 e redução base 2. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico: +1 CA adicional."
+    },
+    {
+      "id": "cinzas_ardentes_mais_2",
+      "name": "Cinzas Ardentes +2",
+      "emoji": "🔥",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens magicos/espada_maligna_das_chamas.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "extra_damages": [
+        {
+          "die": "1d4",
+          "type": "fire"
+        }
+      ],
+      "fire_on_hit": true,
+      "fire_crit_damage": "1d6",
+      "descricao": "Raridade: Muito rara. Espada longa mágica +1 no acerto e no dano; cada acerto causa +1d4 de fogo e deixa o alvo queimando por 1d4 rodadas, sofrendo 1 de fogo por rodada. A duração não se soma: novos acertos mantêm o maior valor. Em crítico, causa mais 1d6 de fogo. Mantém crítico natural com 19–20. Uso de Bardo, Ladino, Paladino e Guerreiro. Encantamento +2: +2 no acerto e no dano."
+    },
+    {
+      "id": "machadinha_runica_vai_e_volta__material_machado_basico_aco_damasco",
+      "name": "Machadinha Rúnica Vai-e-Volta de Aço Damasco",
+      "emoji": "🪓",
+      "die": "1d6",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens magicos/vai_e_volta.png",
+      "allowed_classes": [
+        "warrior"
+      ],
+      "off_hand_forca": true,
+      "off_hand_stat": "str_",
+      "throw_nat1_damage_levels": 2,
+      "corrosion_max": 3,
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "throw_range": 5,
+      "return_on_throw": true,
+      "categoria": "cortante",
+      "granted_ability": "arremesso_bruto",
+      "atk_bonus": 2,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Raridade: Rara. Machadinha mágica de 1d6 cortante + Força, +1 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Arremesso Bruto usa Força no acerto e no dano ao arremessar até 5 casas; retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro. Material especial: Aço Damasco. Machado de Aço Damasco: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    },
+    {
+      "id": "machadinha_runica_vai_e_volta__material_machado_basico_obsidiana_ferro",
+      "name": "Machadinha Rúnica Vai-e-Volta de Obsidiana de Ferro",
+      "emoji": "🪓",
+      "die": "1d6",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens magicos/vai_e_volta.png",
+      "allowed_classes": [
+        "warrior"
+      ],
+      "off_hand_forca": true,
+      "off_hand_stat": "str_",
+      "throw_nat1_damage_levels": 2,
+      "corrosion_max": 3,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "throw_range": 5,
+      "return_on_throw": true,
+      "categoria": "cortante",
+      "granted_ability": "arremesso_bruto",
+      "atk_bonus": 1,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Raridade: Rara. Machadinha mágica de 1d6 cortante + Força, +1 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Arremesso Bruto usa Força no acerto e no dano ao arremessar até 5 casas; retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro. Material especial: Obsidiana de Ferro. Machado de Obsidiana de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+    },
+    {
+      "id": "machadinha_runica_vai_e_volta__material_machado_basico_liga_titanio",
+      "name": "Machadinha Rúnica Vai-e-Volta de Liga de Titânio",
+      "emoji": "🪓",
+      "die": "1d6",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens magicos/vai_e_volta.png",
+      "allowed_classes": [
+        "warrior"
+      ],
+      "off_hand_forca": true,
+      "off_hand_stat": "str_",
+      "throw_nat1_damage_levels": 2,
+      "corrosion_max": 3,
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "throw_range": 5,
+      "return_on_throw": true,
+      "categoria": "cortante",
+      "granted_ability": "arremesso_bruto",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Raridade: Rara. Machadinha mágica de 1d6 cortante + Força, +1 no acerto e no dano. Mantém o ataque extra da mão secundária usando Força. Arremesso Bruto usa Força no acerto e no dano ao arremessar até 5 casas; retorna automaticamente à mão de quem a arremessou, mesmo se errar. Uso exclusivo de Guerreiro. Material especial: Liga de Titânio. Machado de Liga de Titânio: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    },
+    {
+      "id": "manto_coracao_rubro__material_manto_linho_engomado",
+      "name": "Manto do Coração Rubro de Linho Engomado",
+      "emoji": "🧣",
+      "icon": "assets/itens/manto_coracao_rubro.png",
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 2
+        }
+      ],
+      "descricao": "Manto leve: +1 de Classe de Armadura e +2 de vida máxima enquanto equipado. Pode ser corroído pelo Devorador Orgânico. Material especial: Linho Engomado. Manto mundano de linho espesso e engomado, com capuz e bordados reforçados. Concede +2 CA total. Pode ser corroído pelo Devorador Orgânico."
+    },
+    {
+      "id": "manto_segunda_vida__material_manto_linho_engomado",
+      "name": "Manto da Segunda Vida de Linho Engomado",
+      "emoji": "🧣",
+      "icon": "assets/itens/manto_segunda_vida.png",
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 5
+        }
+      ],
+      "descricao": "Manto leve de linho: +2 de Classe de Armadura e +5 de vida máxima enquanto equipado. Pode ser corroído pelo Devorador Orgânico. Material especial: Linho Engomado. Manto mundano de linho espesso e engomado, com capuz e bordados reforçados. Concede +2 CA total. Pode ser corroído pelo Devorador Orgânico."
+    },
+    {
+      "id": "couro_do_vigor__material_leather_plate_aco_damasco",
+      "name": "Couro do Vigor de Couro e Placas de Aço Damasco",
+      "emoji": "🥋",
+      "icon": "assets/itens/couro_do_vigor.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 3,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 2
+        }
+      ],
+      "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +2 de vida máxima enquanto equipada. Pode ser corroída pelo Devorador Orgânico. Material especial: Couro e Placas de Aço Damasco. Armadura de Couro e Placas de Aço Damasco: armadura mundana com CA +3. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte."
+    },
+    {
+      "id": "couro_do_vigor__material_leather_plate_obsidiana_ferro",
+      "name": "Couro do Vigor de Couro e Placas de Obsidiana de Ferro",
+      "emoji": "🥋",
+      "icon": "assets/itens/couro_do_vigor.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 4,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 2
+        }
+      ],
+      "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +2 de vida máxima enquanto equipada. Pode ser corroída pelo Devorador Orgânico. Material especial: Couro e Placas de Obsidiana de Ferro. Armadura de Couro e Placas de Obsidiana de Ferro: armadura mundana que concede +4 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói."
+    },
+    {
+      "id": "couro_do_vigor__material_leather_plate_liga_titanio",
+      "name": "Couro do Vigor de Couro e Placas de Liga de Titânio",
+      "emoji": "🥋",
+      "icon": "assets/itens/couro_do_vigor.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 3,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 2
+        }
+      ],
+      "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +2 de vida máxima enquanto equipada. Pode ser corroída pelo Devorador Orgânico. Material especial: Couro e Placas de Liga de Titânio. Armadura de Couro e Placas de Liga de Titânio: armadura mundana com CA +3. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça."
+    },
+    {
+      "id": "couro_do_andarilho__material_leather_plate_aco_damasco",
+      "name": "Couro do Andarilho de Couro e Placas de Aço Damasco",
+      "emoji": "🥋",
+      "icon": "assets/itens/couro_do_andarilho.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 3,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "fome_max",
+          "value": 5
+        },
+        {
+          "effect": "sede_max",
+          "value": 5
+        }
+      ],
+      "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +5 aos máximos de fome e sede enquanto equipada. Pode ser corroída pelo Devorador Orgânico. Material especial: Couro e Placas de Aço Damasco. Armadura de Couro e Placas de Aço Damasco: armadura mundana com CA +3. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte."
+    },
+    {
+      "id": "couro_do_andarilho__material_leather_plate_obsidiana_ferro",
+      "name": "Couro do Andarilho de Couro e Placas de Obsidiana de Ferro",
+      "emoji": "🥋",
+      "icon": "assets/itens/couro_do_andarilho.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 4,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "fome_max",
+          "value": 5
+        },
+        {
+          "effect": "sede_max",
+          "value": 5
+        }
+      ],
+      "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +5 aos máximos de fome e sede enquanto equipada. Pode ser corroída pelo Devorador Orgânico. Material especial: Couro e Placas de Obsidiana de Ferro. Armadura de Couro e Placas de Obsidiana de Ferro: armadura mundana que concede +4 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói."
+    },
+    {
+      "id": "couro_do_andarilho__material_leather_plate_liga_titanio",
+      "name": "Couro do Andarilho de Couro e Placas de Liga de Titânio",
+      "emoji": "🥋",
+      "icon": "assets/itens/couro_do_andarilho.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 3,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "fome_max",
+          "value": 5
+        },
+        {
+          "effect": "sede_max",
+          "value": 5
+        }
+      ],
+      "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +5 aos máximos de fome e sede enquanto equipada. Pode ser corroída pelo Devorador Orgânico. Material especial: Couro e Placas de Liga de Titânio. Armadura de Couro e Placas de Liga de Titânio: armadura mundana com CA +3. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça."
+    },
+    {
+      "id": "couro_da_fera__material_leather_plate_aco_damasco",
+      "name": "Couro da Fera de Couro e Placas de Aço Damasco",
+      "emoji": "🥋",
+      "icon": "assets/itens/couro_da_fera.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 3,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "melee_damage_bonus",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +1 de dano em ataques corpo a corpo enquanto equipada. Pode ser corroída pelo Devorador Orgânico. Material especial: Couro e Placas de Aço Damasco. Armadura de Couro e Placas de Aço Damasco: armadura mundana com CA +3. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte."
+    },
+    {
+      "id": "couro_da_fera__material_leather_plate_obsidiana_ferro",
+      "name": "Couro da Fera de Couro e Placas de Obsidiana de Ferro",
+      "emoji": "🥋",
+      "icon": "assets/itens/couro_da_fera.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 4,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "melee_damage_bonus",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +1 de dano em ataques corpo a corpo enquanto equipada. Pode ser corroída pelo Devorador Orgânico. Material especial: Couro e Placas de Obsidiana de Ferro. Armadura de Couro e Placas de Obsidiana de Ferro: armadura mundana que concede +4 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói."
+    },
+    {
+      "id": "couro_da_fera__material_leather_plate_liga_titanio",
+      "name": "Couro da Fera de Couro e Placas de Liga de Titânio",
+      "emoji": "🥋",
+      "icon": "assets/itens/couro_da_fera.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 3,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "melee_damage_bonus",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de couro mágica leve: +2 de Classe de Armadura e +1 de dano em ataques corpo a corpo enquanto equipada. Pode ser corroída pelo Devorador Orgânico. Material especial: Couro e Placas de Liga de Titânio. Armadura de Couro e Placas de Liga de Titânio: armadura mundana com CA +3. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça."
+    },
+    {
+      "id": "cota_coracao_ferro__material_chainmail_aco_damasco",
+      "name": "Cota do Coração de Ferro de Malha de Aço Damasco",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_coracao_ferro.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 4,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 4
+        },
+        {
+          "effect": "save_bonus",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de malha mágica: mantém +4 CA e concede +4 de vida máxima e +1 em todos os testes de resistência enquanto equipada. Material especial: Malha de Aço Damasco. Cota de Malha de Aço Damasco: armadura mundana com CA +4. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte."
+    },
+    {
+      "id": "cota_coracao_ferro__material_chainmail_obsidiana_ferro",
+      "name": "Cota do Coração de Ferro de Malha de Obsidiana de Ferro",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_coracao_ferro.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 4
+        },
+        {
+          "effect": "save_bonus",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de malha mágica: mantém +4 CA e concede +4 de vida máxima e +1 em todos os testes de resistência enquanto equipada. Material especial: Malha de Obsidiana de Ferro. Cota de Malha de Obsidiana de Ferro: armadura mundana que concede +5 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói."
+    },
+    {
+      "id": "cota_coracao_ferro__material_chainmail_liga_titanio",
+      "name": "Cota do Coração de Ferro de Malha de Liga de Titânio",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_coracao_ferro.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 4,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 4
+        },
+        {
+          "effect": "save_bonus",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de malha mágica: mantém +4 CA e concede +4 de vida máxima e +1 em todos os testes de resistência enquanto equipada. Material especial: Malha de Liga de Titânio. Cota de Malha de Liga de Titânio: armadura mundana com CA +4. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada."
+    },
+    {
+      "id": "cota_malha_mais_1__material_chainmail_aco_damasco",
+      "name": "Cota de Malha +1 de Malha de Aço Damasco",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_malha_mais_1.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "save_bonus",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de Malha +1: concede +1 CA sobre a cota comum (+5 CA total), +1 em todos os testes de resistência e tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes reduzem a CA e o próximo nível destrói a peça. Material especial: Malha de Aço Damasco. Cota de Malha de Aço Damasco: armadura mundana com CA +4. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte."
+    },
+    {
+      "id": "cota_malha_mais_1__material_chainmail_obsidiana_ferro",
+      "name": "Cota de Malha +1 de Malha de Obsidiana de Ferro",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_malha_mais_1.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "save_bonus",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de Malha +1: concede +1 CA sobre a cota comum (+5 CA total), +1 em todos os testes de resistência e tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes reduzem a CA e o próximo nível destrói a peça. Material especial: Malha de Obsidiana de Ferro. Cota de Malha de Obsidiana de Ferro: armadura mundana que concede +5 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói."
+    },
+    {
+      "id": "cota_malha_mais_1__material_chainmail_liga_titanio",
+      "name": "Cota de Malha +1 de Malha de Liga de Titânio",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_malha_mais_1.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "save_bonus",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de Malha +1: concede +1 CA sobre a cota comum (+5 CA total), +1 em todos os testes de resistência e tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes reduzem a CA e o próximo nível destrói a peça. Material especial: Malha de Liga de Titânio. Cota de Malha de Liga de Titânio: armadura mundana com CA +4. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada."
+    },
+    {
+      "id": "cota_passo_ferro__material_chainmail_aco_damasco",
+      "name": "Cota do Passo de Ferro de Malha de Aço Damasco",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_passo_ferro.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 4,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "spd",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de malha mágica: concede +4 CA e +1 quadrado de movimento enquanto equipada. Material especial: Malha de Aço Damasco. Cota de Malha de Aço Damasco: armadura mundana com CA +4. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte."
+    },
+    {
+      "id": "cota_passo_ferro__material_chainmail_obsidiana_ferro",
+      "name": "Cota do Passo de Ferro de Malha de Obsidiana de Ferro",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_passo_ferro.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "spd",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de malha mágica: concede +4 CA e +1 quadrado de movimento enquanto equipada. Material especial: Malha de Obsidiana de Ferro. Cota de Malha de Obsidiana de Ferro: armadura mundana que concede +5 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói."
+    },
+    {
+      "id": "cota_passo_ferro__material_chainmail_liga_titanio",
+      "name": "Cota do Passo de Ferro de Malha de Liga de Titânio",
+      "emoji": "🪖",
+      "icon": "assets/itens/cota_passo_ferro.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 4,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "spd",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de malha mágica: concede +4 CA e +1 quadrado de movimento enquanto equipada. Material especial: Malha de Liga de Titânio. Cota de Malha de Liga de Titânio: armadura mundana com CA +4. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada."
+    },
+    {
+      "id": "sword_magica",
+      "name": "Espada Curta de Ferro Serrilhado Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/sword.png",
+      "corrosion_max": 2,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída."
+    },
+    {
+      "id": "dagger_magica",
+      "name": "Adaga Mágica +1",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "throw_range": 3,
+      "categoria": "perfurante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "chicote_magica",
+      "name": "Chicote Mágica +1",
+      "emoji": "🪢",
+      "die": "1d4",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "range": 2,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "bordao_magica",
+      "name": "Bordão Mágica +1",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "maca_magica",
+      "name": "Maça Mágica +1",
+      "emoji": "🔨",
+      "die": "1d6",
+      "stat": "str_",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "crit_nat20_multiplier": 3,
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Maça: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "shortsword_magica",
+      "name": "Espada Curta Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Curta: 1d6 de dano cortante, usando Força. Crítico natural com 19–20."
+    },
+    {
+      "id": "longsword_magica",
+      "name": "Espada Longa Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 19–20."
+    },
+    {
+      "id": "warhammer_magica",
+      "name": "Martelo de Guerra Mágica +1",
+      "emoji": "🔨",
+      "die": "1d8",
+      "stat": "str_",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "crit_nat20_multiplier": 3,
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Martelo de Guerra: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "dagger_prata_magica",
+      "name": "Adaga de Prata Mágica +1",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "corrosion_max": 2,
+      "throw_range": 3,
+      "categoria": "perfurante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "corrosion_free_levels": 1,
+      "silver": true,
+      "descricao": "Adaga de Prata: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "chicote_prata_magica",
+      "name": "Chicote de Prata Mágica +1",
+      "emoji": "🪢",
+      "die": "1d4",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 2,
+      "range": 2,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "corrosion_free_levels": 1,
+      "silver": true,
+      "descricao": "Chicote de Prata: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "bordao_prata_magica",
+      "name": "Bordão de Prata Mágica +1",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 2,
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "corrosion_free_levels": 1,
+      "silver": true,
+      "descricao": "Bordão de Prata: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "maca_prata_magica",
+      "name": "Maça de Prata Mágica +1",
+      "emoji": "🔨",
+      "die": "1d6",
+      "stat": "str_",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 2,
+      "crit_nat20_multiplier": 3,
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "corrosion_free_levels": 1,
+      "silver": true,
+      "descricao": "Maça de Prata: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "shortsword_prata_magica",
+      "name": "Espada Curta de Prata Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 2,
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "corrosion_free_levels": 1,
+      "silver": true,
+      "descricao": "Espada Curta de Prata: 1d6 de dano cortante, usando Força. Crítico natural com 19–20. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
+    },
+    {
+      "id": "sword_prata_magica",
+      "name": "Espada Curta Serrilhada de Prata Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/sword_prata.png",
+      "corrosion_max": 2,
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 1,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "corrosion_free_levels": 1,
+      "silver": true,
+      "descricao": "Espada Curta Serrilhada de Prata: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Primeira corrosão sem penalidade; a segunda destrói a arma. Prata: fere criaturas resistentes a armas comuns."
+    },
+    {
+      "id": "longsword_prata_magica",
+      "name": "Espada Longa de Prata Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 2,
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "corrosion_free_levels": 1,
+      "silver": true,
+      "descricao": "Espada Longa de Prata: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
+    },
+    {
+      "id": "warhammer_prata_magica",
+      "name": "Martelo de Guerra de Prata Mágica +1",
+      "emoji": "🔨",
+      "die": "1d8",
+      "stat": "str_",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 2,
+      "crit_nat20_multiplier": 3,
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "corrosion_free_levels": 1,
+      "silver": true,
+      "descricao": "Martelo de Guerra de Prata: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "dagger_aco_damasco_magica",
+      "name": "Adaga de Aço Damasco Mágica +1",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "icon": "assets/itens/adaga_aco_damasco.png",
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "material": "metal",
+      "throw_range": 3,
+      "categoria": "perfurante",
+      "atk_bonus": 2,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Adaga de Aço Damasco: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "shortsword_aco_damasco_magica",
+      "name": "Espada Curta de Aço Damasco Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/espada_curta_aco_damasco.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "material": "metal",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 2,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Curta de Aço Damasco: 1d6 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    },
+    {
+      "id": "sword_aco_damasco_magica",
+      "name": "Espada Curta Serrilhada de Aço Damasco Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/sword_aco_damasco.png",
+      "corrosion_max": 3,
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 1,
+      "material": "metal",
+      "categoria": "cortante",
+      "atk_bonus": 2,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Curta Serrilhada de Aço Damasco: 1d6 cortante usando Força, +2 de dano. +1 no acerto. Crítico apenas no 20 natural. Tolera 1 níveis de corrosão sem penalidade; no nível 2 sofre -2 no acerto e no dano; no nível 3 é destruída."
+    },
+    {
+      "id": "longsword_aco_damasco_magica",
+      "name": "Espada Longa de Aço Damasco Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/espada_longa_aco_damasco.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "material": "metal",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 2,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Longa de Aço Damasco: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    },
+    {
+      "id": "maca_aco_damasco_magica",
+      "name": "Maça de Aço Damasco Mágica +1",
+      "emoji": "🔨",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/maca_aco_damasco.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "material": "metal",
+      "crit_nat20_multiplier": 3,
+      "categoria": "contundente",
+      "atk_bonus": 2,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Maça de Aço Damasco: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "warhammer_aco_damasco_magica",
+      "name": "Martelo de Guerra de Aço Damasco Mágica +1",
+      "emoji": "🔨",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/martelo_guerra_aco_damasco.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "material": "metal",
+      "crit_nat20_multiplier": 3,
+      "categoria": "contundente",
+      "atk_bonus": 2,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Martelo de Guerra de Aço Damasco: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "dagger_obsidiana_ferro_magica",
+      "name": "Adaga de Obsidiana de Ferro Mágica +1",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "icon": "assets/itens/adaga_obsidiana_ferro.png",
+      "corrosion_max": 1,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "metal",
+      "throw_range": 3,
+      "categoria": "perfurante",
+      "atk_bonus": 1,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Adaga de Obsidiana de Ferro: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "shortsword_obsidiana_ferro_magica",
+      "name": "Espada Curta de Obsidiana de Ferro Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/espada_curta_obsidiana_ferro.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "metal",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Espada Curta de Obsidiana de Ferro: 1d6 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+    },
+    {
+      "id": "sword_obsidiana_ferro_magica",
+      "name": "Espada Curta Serrilhada de Obsidiana de Ferro Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/sword_obsidiana_ferro.png",
+      "corrosion_max": 1,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "metal",
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Espada Curta Serrilhada de Obsidiana de Ferro: 1d6 cortante usando Força, +3 de dano. Crítico apenas no 20 natural. Destruída na primeira corrosão."
+    },
+    {
+      "id": "longsword_obsidiana_ferro_magica",
+      "name": "Espada Longa de Obsidiana de Ferro Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/espada_longa_obsidiana_ferro.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "metal",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Espada Longa de Obsidiana de Ferro: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+    },
+    {
+      "id": "maca_obsidiana_ferro_magica",
+      "name": "Maça de Obsidiana de Ferro Mágica +1",
+      "emoji": "🔨",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/maca_obsidiana_ferro.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "metal",
+      "crit_nat20_multiplier": 3,
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Maça de Obsidiana de Ferro: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "warhammer_obsidiana_ferro_magica",
+      "name": "Martelo de Guerra de Obsidiana de Ferro Mágica +1",
+      "emoji": "🔨",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/martelo_guerra_obsidiana_ferro.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "metal",
+      "crit_nat20_multiplier": 3,
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Martelo de Guerra de Obsidiana de Ferro: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "dagger_liga_titanio_magica",
+      "name": "Adaga de Liga de Titânio Mágica +1",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "icon": "assets/itens/adaga_liga_titanio.png",
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "material": "metal",
+      "throw_range": 3,
+      "categoria": "perfurante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Adaga de Liga de Titânio: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "shortsword_liga_titanio_magica",
+      "name": "Espada Curta de Liga de Titânio Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/espada_curta_liga_titanio.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "material": "metal",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Curta de Liga de Titânio: 1d6 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    },
+    {
+      "id": "sword_liga_titanio_magica",
+      "name": "Espada Curta Serrilhada de Liga de Titânio Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/sword_liga_titanio.png",
+      "corrosion_max": 4,
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 1,
+      "material": "metal",
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Curta Serrilhada de Liga de Titânio: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 2 níveis de corrosão sem penalidade; no nível 3 sofre -2 no acerto e no dano; no nível 4 é destruída."
+    },
+    {
+      "id": "longsword_liga_titanio_magica",
+      "name": "Espada Longa de Liga de Titânio Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/espada_longa_liga_titanio.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "material": "metal",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Longa de Liga de Titânio: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    },
+    {
+      "id": "maca_liga_titanio_magica",
+      "name": "Maça de Liga de Titânio Mágica +1",
+      "emoji": "🔨",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/maca_liga_titanio.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "material": "metal",
+      "crit_nat20_multiplier": 3,
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Maça de Liga de Titânio: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "warhammer_liga_titanio_magica",
+      "name": "Martelo de Guerra de Liga de Titânio Mágica +1",
+      "emoji": "🔨",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/martelo_guerra_liga_titanio.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "material": "metal",
+      "crit_nat20_multiplier": 3,
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Martelo de Guerra de Liga de Titânio: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "dagger_cristal_actus_magica",
+      "name": "Adaga de Cristal Actus Mágica +1",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "icon": "assets/itens/dagger_cristal_actus.png",
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "throw_range": 3,
+      "categoria": "perfurante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "chicote_cristal_actus_magica",
+      "name": "Chicote de Cristal Actus Mágica +1",
+      "emoji": "🪢",
+      "die": "1d4",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/chicote_cristal_actus.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "range": 2,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Crítico natural com 19–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "shortsword_cristal_actus_magica",
+      "name": "Espada Curta de Cristal Actus Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/shortsword_cristal_actus.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 18,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Curta: 1d6 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "sword_cristal_actus_magica",
+      "name": "Espada Curta de Ferro Serrilhado de Cristal Actus Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/sword_cristal_actus.png",
+      "corrosion_max": 2,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico natural com 19–20. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "longsword_cristal_actus_magica",
+      "name": "Espada Longa de Cristal Actus Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/longsword_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 18,
+      "categoria": "cortante",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 18–20. Cristal Actus: bordas de cristal quase transparente integradas ao metal; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "bordao_basalto_oxis_magica",
+      "name": "Bordão de Basalto Óxis Mágica +1",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/bordao_basalto_oxis.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_min_nat_roll": 19,
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "maca_basalto_oxis_magica",
+      "name": "Maça de Basalto Óxis Mágica +1",
+      "emoji": "🔨",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/maca_basalto_oxis.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_nat20_multiplier": 3,
+      "crit_min_nat_roll": 19,
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Maça: 1d6 de dano contundente, usando Força. Crítico natural com 19–20: dano multiplicado por 3. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
+      "id": "warhammer_basalto_oxis_magica",
+      "name": "Martelo de Guerra de Basalto Óxis Mágica +1",
+      "emoji": "🔨",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/warhammer_basalto_oxis.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "material": "basalto_oxis",
+      "crit_nat20_multiplier": 3,
+      "crit_min_nat_roll": 19,
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Martelo de Guerra: 1d8 de dano contundente, usando Força. Crítico natural com 19–20: dano multiplicado por 3. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto. Encantamento mágico +1 no acerto e no dano, acumulável com o material."
+    },
+    {
       "id": "espada2m_magica",
       "name": "Espada de 2 Mãos Mágica +1",
       "emoji": "⚔️",
@@ -19126,107 +23190,6 @@ window.EDITOR_CATALOG = {
       "descricao": "Lança Curta de Prata: 1d6 de dano perfurante, usando Força. Também pode ser arremessada até 4 casas. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
     },
     {
-      "id": "longsword_magica",
-      "name": "Espada Longa Mágica +1",
-      "emoji": "⚔️",
-      "die": "1d8",
-      "stat": "str_",
-      "allowed_classes": [
-        "paladin",
-        "warrior"
-      ],
-      "crit_min_nat_roll": 19,
-      "categoria": "cortante",
-      "atk_bonus": 1,
-      "damage_bonus": 1,
-      "magical": true,
-      "descricao": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 19–20."
-    },
-    {
-      "id": "longsword_aco_damasco_magica",
-      "name": "Espada Longa de Aço Damasco Mágica +1",
-      "emoji": "⚔️",
-      "die": "1d8",
-      "stat": "str_",
-      "icon": "assets/itens/espada_longa_aco_damasco.png",
-      "allowed_classes": [
-        "paladin",
-        "warrior"
-      ],
-      "corrosao_resistente": 1,
-      "corrosao_niveis_penalidade": 2,
-      "material": "metal",
-      "crit_min_nat_roll": 19,
-      "categoria": "cortante",
-      "atk_bonus": 2,
-      "damage_bonus": 1,
-      "magical": true,
-      "descricao": "Espada Longa de Aço Damasco: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
-    },
-    {
-      "id": "longsword_liga_titanio_magica",
-      "name": "Espada Longa de Liga de Titânio Mágica +1",
-      "emoji": "⚔️",
-      "die": "1d8",
-      "stat": "str_",
-      "icon": "assets/itens/espada_longa_liga_titanio.png",
-      "allowed_classes": [
-        "paladin",
-        "warrior"
-      ],
-      "corrosao_resistente": 2,
-      "corrosao_niveis_penalidade": 3,
-      "material": "metal",
-      "crit_min_nat_roll": 19,
-      "categoria": "cortante",
-      "atk_bonus": 1,
-      "damage_bonus": 1,
-      "magical": true,
-      "descricao": "Espada Longa de Liga de Titânio: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
-    },
-    {
-      "id": "longsword_obsidiana_ferro_magica",
-      "name": "Espada Longa de Obsidiana de Ferro Mágica +1",
-      "emoji": "⚔️",
-      "die": "1d8",
-      "stat": "str_",
-      "icon": "assets/itens/espada_longa_obsidiana_ferro.png",
-      "allowed_classes": [
-        "paladin",
-        "warrior"
-      ],
-      "corrosion_max": 1,
-      "corrosao_resistente": 0,
-      "corrosao_niveis_penalidade": 1,
-      "material": "metal",
-      "crit_min_nat_roll": 19,
-      "categoria": "cortante",
-      "atk_bonus": 1,
-      "damage_bonus": 2,
-      "magical": true,
-      "descricao": "Espada Longa de Obsidiana de Ferro: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
-    },
-    {
-      "id": "longsword_prata_magica",
-      "name": "Espada Longa de Prata Mágica +1",
-      "emoji": "⚔️",
-      "die": "1d8",
-      "stat": "str_",
-      "allowed_classes": [
-        "paladin",
-        "warrior"
-      ],
-      "corrosion_max": 2,
-      "crit_min_nat_roll": 19,
-      "categoria": "cortante",
-      "atk_bonus": 1,
-      "damage_bonus": 1,
-      "magical": true,
-      "corrosion_free_levels": 1,
-      "silver": true,
-      "descricao": "Espada Longa de Prata: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
-    },
-    {
       "id": "machado_duplo_magica",
       "name": "Machado Duplo Mágica +1",
       "emoji": "🪓",
@@ -19432,117 +23395,6 @@ window.EDITOR_CATALOG = {
       "corrosion_free_levels": 1,
       "silver": true,
       "descricao": "Marreta de Prata: 2d8 de dano contundente, usando Força. Requer as duas mãos. Ignora 1 ponto total de redução de dano por golpe. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
-    },
-    {
-      "id": "shortsword_magica",
-      "name": "Espada Curta Mágica +1",
-      "emoji": "⚔️",
-      "die": "1d6",
-      "stat": "str_",
-      "allowed_classes": [
-        "bard",
-        "rogue",
-        "paladin",
-        "warrior"
-      ],
-      "crit_min_nat_roll": 19,
-      "categoria": "cortante",
-      "atk_bonus": 1,
-      "damage_bonus": 1,
-      "magical": true,
-      "descricao": "Espada Curta: 1d6 de dano cortante, usando Força. Crítico natural com 19–20."
-    },
-    {
-      "id": "shortsword_aco_damasco_magica",
-      "name": "Espada Curta de Aço Damasco Mágica +1",
-      "emoji": "⚔️",
-      "die": "1d6",
-      "stat": "str_",
-      "icon": "assets/itens/espada_curta_aco_damasco.png",
-      "allowed_classes": [
-        "bard",
-        "rogue",
-        "paladin",
-        "warrior"
-      ],
-      "corrosao_resistente": 1,
-      "corrosao_niveis_penalidade": 2,
-      "material": "metal",
-      "crit_min_nat_roll": 19,
-      "categoria": "cortante",
-      "atk_bonus": 2,
-      "damage_bonus": 1,
-      "magical": true,
-      "descricao": "Espada Curta de Aço Damasco: 1d6 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
-    },
-    {
-      "id": "shortsword_liga_titanio_magica",
-      "name": "Espada Curta de Liga de Titânio Mágica +1",
-      "emoji": "⚔️",
-      "die": "1d6",
-      "stat": "str_",
-      "icon": "assets/itens/espada_curta_liga_titanio.png",
-      "allowed_classes": [
-        "bard",
-        "rogue",
-        "paladin",
-        "warrior"
-      ],
-      "corrosao_resistente": 2,
-      "corrosao_niveis_penalidade": 3,
-      "material": "metal",
-      "crit_min_nat_roll": 19,
-      "categoria": "cortante",
-      "atk_bonus": 1,
-      "damage_bonus": 1,
-      "magical": true,
-      "descricao": "Espada Curta de Liga de Titânio: 1d6 de dano cortante, usando Força. Crítico natural com 19–20. Variante mundana de Liga de Titânio, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
-    },
-    {
-      "id": "shortsword_obsidiana_ferro_magica",
-      "name": "Espada Curta de Obsidiana de Ferro Mágica +1",
-      "emoji": "⚔️",
-      "die": "1d6",
-      "stat": "str_",
-      "icon": "assets/itens/espada_curta_obsidiana_ferro.png",
-      "allowed_classes": [
-        "bard",
-        "rogue",
-        "paladin",
-        "warrior"
-      ],
-      "corrosion_max": 1,
-      "corrosao_resistente": 0,
-      "corrosao_niveis_penalidade": 1,
-      "material": "metal",
-      "crit_min_nat_roll": 19,
-      "categoria": "cortante",
-      "atk_bonus": 1,
-      "damage_bonus": 2,
-      "magical": true,
-      "descricao": "Espada Curta de Obsidiana de Ferro: 1d6 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
-    },
-    {
-      "id": "shortsword_prata_magica",
-      "name": "Espada Curta de Prata Mágica +1",
-      "emoji": "⚔️",
-      "die": "1d6",
-      "stat": "str_",
-      "allowed_classes": [
-        "bard",
-        "rogue",
-        "paladin",
-        "warrior"
-      ],
-      "corrosion_max": 2,
-      "crit_min_nat_roll": 19,
-      "categoria": "cortante",
-      "atk_bonus": 1,
-      "damage_bonus": 1,
-      "magical": true,
-      "corrosion_free_levels": 1,
-      "silver": true,
-      "descricao": "Espada Curta de Prata: 1d6 de dano cortante, usando Força. Crítico natural com 19–20. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
     },
     {
       "id": "grimorio_bola_fogo",
@@ -19790,7 +23642,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "weapon",
       "effect": "atk",
       "value": 0,
-      "descricao": "Lamina do Vento: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional."
+      "descricao": "Lamina do Vento: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Concede Ataque Giratório: ação principal, custo de 4 de fome e 4 de sede. Uma única jogada de ataque contra os inimigos nos quatro quadrados ortogonais adjacentes, com dano separado por acerto. Recarga de 10 rodadas quando a técnica é concedida pela arma; se equipada pela Guilda, mantém a recarga da técnica."
     },
     {
       "id": "ferrao_do_brejo",
@@ -20808,7 +24660,7 @@ window.EDITOR_CATALOG = {
       "gira": false,
       "alto": false,
       "pisavel": false,
-      "loot_capaz": false,
+      "loot_capaz": true,
       "special": null,
       "image": "saco_grao.png"
     },
@@ -20823,7 +24675,7 @@ window.EDITOR_CATALOG = {
       "gira": true,
       "alto": false,
       "pisavel": false,
-      "loot_capaz": false,
+      "loot_capaz": true,
       "special": null,
       "image": "caixa_ferramentas.png"
     },
@@ -21109,7 +24961,7 @@ window.EDITOR_CATALOG = {
       "gira": true,
       "alto": true,
       "pisavel": false,
-      "loot_capaz": false,
+      "loot_capaz": true,
       "special": null,
       "image": "mesa_banquete_luxo.png"
     },
@@ -21189,6 +25041,51 @@ window.EDITOR_CATALOG = {
       "image": null
     },
     {
+      "type": "barril_destilado",
+      "nome": "Barril de Destilado",
+      "emoji": "🍶",
+      "size": [
+        1,
+        1
+      ],
+      "gira": false,
+      "alto": false,
+      "pisavel": false,
+      "loot_capaz": true,
+      "special": null,
+      "image": "barril.png"
+    },
+    {
+      "type": "barril_piche",
+      "nome": "Barril de Piche",
+      "emoji": "🛢️",
+      "size": [
+        1,
+        1
+      ],
+      "gira": false,
+      "alto": false,
+      "pisavel": false,
+      "loot_capaz": false,
+      "special": null,
+      "image": "barril_piche.png"
+    },
+    {
+      "type": "barril_polvora",
+      "nome": "Barril de Pólvora",
+      "emoji": "💣",
+      "size": [
+        1,
+        1
+      ],
+      "gira": false,
+      "alto": false,
+      "pisavel": false,
+      "loot_capaz": false,
+      "special": null,
+      "image": "barril_polvora.png"
+    },
+    {
       "type": "barril_cerveja",
       "nome": "Barril de cerveja",
       "emoji": "🍺",
@@ -21199,7 +25096,7 @@ window.EDITOR_CATALOG = {
       "gira": false,
       "alto": false,
       "pisavel": false,
-      "loot_capaz": false,
+      "loot_capaz": true,
       "special": null,
       "image": "barril_cerveja.png"
     },
@@ -21774,6 +25671,21 @@ window.EDITOR_CATALOG = {
       "image": null
     },
     {
+      "type": "chao_palha",
+      "nome": "Chão de Palha",
+      "emoji": "🌾",
+      "size": [
+        1,
+        1
+      ],
+      "gira": false,
+      "alto": false,
+      "pisavel": true,
+      "loot_capaz": false,
+      "special": null,
+      "image": "chao_palha.png"
+    },
+    {
       "type": "espantalho",
       "nome": "Espantalho",
       "emoji": "🧑‍🌾",
@@ -22190,7 +26102,7 @@ window.EDITOR_CATALOG = {
       "gira": true,
       "alto": true,
       "pisavel": false,
-      "loot_capaz": false,
+      "loot_capaz": true,
       "special": null,
       "image": "acampamento_abandonado.png"
     },

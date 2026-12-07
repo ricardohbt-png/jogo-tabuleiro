@@ -583,7 +583,7 @@ const GS = (() => {
     arco_composto_curto: { id:'arco_composto_curto', nome:'Arco Composto Curto', emoji:'🏹', icon:'assets/itens/arco_composto_curto.png', tipo:'armaDistancia', loja:'ferreiro', preco:35, dano:'1d8', atributo:'destreza', bonusDano:'destreza', alcance:6, range:6, range_all_directions:true, linhaVisao:true, slotSecundario:'flechas', duasMaos:true, allowed_classes:['bard','rogue','paladin','warrior'], permitidoPara:['victorCoiceBravo','richardCavaleiro','luccas'] },
     machado:         { id:'machado',         nome:'Machado',              tipo:'arma', loja:'ferreiro', preco:35, dano:'1d10', atributo:'forca', escudo:true,  arremesso:false, duasMaos:false, permitidoPara:['victorCoiceBravo','richardCavaleiro'] },
     besta_leve:      { id:'besta_leve',      nome:'Besta Leve',           tipo:'armaDistancia', loja:'ferreiro', preco:40, dano:'1d8', atributo:'destreza', bonusDano:'destreza', alcance:8, linhaVisao:true, slotSecundario:'livre',   duasMaos:true,  permitidoPara:['victorCoiceBravo','richardCavaleiro','luccas','henrique'] },
-    besta_pesada:    { id:'besta_pesada',    nome:'Besta Pesada',         emoji:'🏹', icon:'assets/itens/besta_pesada.png', tipo:'armaDistancia', loja:'ferreiro', preco:100, dano:'1d10', atributo:'destreza', bonusDano:'destreza', alcance:12, range:12, linhaVisao:true, slotSecundario:'livre', duasMaos:true, two_handed:true, allowed_classes:['warrior','paladin','cleric','rogue'], permitidoPara:['todos'] },
+    besta_pesada:    { id:'besta_pesada',    nome:'Besta Pesada',         emoji:'🏹', icon:'assets/itens/besta_pesada.png', tipo:'armaDistancia', loja:'ferreiro', preco:100, dano:'1d10', atributo:'destreza', bonusDano:'destreza', alcance:12, range:12, linhaVisao:true, slotSecundario:'livre', duasMaos:true, two_handed:true, allowed_classes:['warrior','paladin','cleric','rogue'], permitidoPara:['victorCoiceBravo','richardCavaleiro','lewis','luccas'] },
     besta_repetidora_patrulha: { id:'besta_repetidora_patrulha', nome:'Besta Repetidora de Patrulha', emoji:'🏹', icon:'assets/itens/besta_repetidora_media.png', tipo:'armaDistancia', loja:'ferreiro', preco:70, dano:'1d6', atributo:'destreza', bonusDano:'destreza', alcance:6, range:6, linhaVisao:true, slotSecundario:'livre', duasMaos:true, two_handed:true, allowed_classes:['warrior','paladin','bard','rogue'], repeating_crossbow:true, repeating_crossbow_cooldown:10, permitidoPara:['todos'] },
     besta_repetidora_guerra: { id:'besta_repetidora_guerra', nome:'Besta Repetidora de Guerra', emoji:'🏹', icon:'assets/itens/besta_repetidora_poderosa.png', tipo:'armaDistancia', loja:'ferreiro', preco:120, dano:'1d8', atributo:'destreza', bonusDano:'destreza', alcance:8, range:8, linhaVisao:true, slotSecundario:'livre', duasMaos:true, two_handed:true, allowed_classes:['warrior','paladin','bard','rogue'], repeating_crossbow:true, repeating_crossbow_cooldown:10, permitidoPara:['todos'] },
     lanca_longa:     { id:'lanca_longa',     nome:'Lança Longa',          tipo:'arma', loja:'ferreiro', preco:40, dano:'1d8', atributo:'forca', escudo:false, arremesso:false, duasMaos:true,  alcanceEspecial:{ descricao:'2 casas adjacentes + 1 diagonal adjacente' }, permitidoPara:['victorCoiceBravo','richardCavaleiro'] },
@@ -622,8 +622,12 @@ const GS = (() => {
     virotes_explosivos:    { id:'virotes_explosivos',    nome:'Virotes Explosivos (5)',      tipo:'municao', loja:'ferreiro', preco:60, quantidade:5, icon:'assets/itens magicos/municao_explosiva.png', danoExtra:'1d6', danoArea:'1d6', areaRaio:1, saveTipo:'reflexos', saveCD:12, paraArmas:['besta_mao','besta_duelista','besta_leve','besta_pesada','besta_repetidora_patrulha','besta_repetidora_guerra'], permitidoPara:['todos'] },
     flechas_magicas:       { id:'flechas_magicas',       nome:'Flechas Mágicas (10)',         tipo:'municao', loja:'ferreiro', preco:50, quantidade:10, icon:'assets/itens magicos/flechas_magicas.png', atk_bonus:1, danoExtra:1, damage_bonus:1, magical:true, paraArmas:['arco_curto','arco_longo','arco_composto_curto','arco_composto_longo','arco_bruto_combatente'], permitidoPara:['victorCoiceBravo','richardCavaleiro','luccas'] },
     flechas_magicas_mais_2:{ id:'flechas_magicas_mais_2',nome:'Flechas Mágicas +2 (10)',      tipo:'municao', loja:'ferreiro', preco:120,quantidade:10, icon:'assets/itens magicos/flechas_magicas.png', atk_bonus:2, danoExtra:2, damage_bonus:2, magical:true, paraArmas:['arco_curto','arco_longo','arco_composto_curto','arco_composto_longo','arco_bruto_combatente'], permitidoPara:['victorCoiceBravo','richardCavaleiro','luccas'] },
+    flechas_cristal_actus: { id:'flechas_cristal_actus', nome:'Flechas de Cristal Actus (10)', tipo:'municao', loja:'ferreiro', preco:60, quantidade:10, icon:'assets/itens/flechas_cristal_actus.png', crit_min_nat_roll:19, paraArmas:['arco_curto','arco_longo','arco_composto_curto','arco_composto_longo','arco_bruto_combatente'], permitidoPara:['victorCoiceBravo','richardCavaleiro','luccas'] },
+    flechas_cristal_fragmentacao: { id:'flechas_cristal_fragmentacao', nome:'Flechas de Cristal de Fragmentação (10)', tipo:'municao', loja:'ferreiro', preco:100, quantidade:10, icon:'assets/itens/flechas_cristal_fragmentacao.png', crit_damage_multiplier:3, paraArmas:['arco_curto','arco_longo','arco_composto_curto','arco_composto_longo','arco_bruto_combatente'], permitidoPara:['victorCoiceBravo','richardCavaleiro','luccas'] },
     virotes_magicos:       { id:'virotes_magicos',       nome:'Virotes Mágicos (10)',         tipo:'municao', loja:'ferreiro', preco:50, quantidade:10, icon:'assets/itens magicos/virotes_magicos.png', atk_bonus:1, danoExtra:1, damage_bonus:1, magical:true, paraArmas:['besta_mao','besta_duelista','besta_leve','besta_pesada','besta_repetidora_patrulha','besta_repetidora_guerra'], permitidoPara:['todos'] },
     virotes_magicos_mais_2:{ id:'virotes_magicos_mais_2',nome:'Virotes Mágicos +2 (10)',      tipo:'municao', loja:'ferreiro', preco:120,quantidade:10, icon:'assets/itens magicos/virotes_magicos.png', atk_bonus:2, danoExtra:2, damage_bonus:2, magical:true, paraArmas:['besta_mao','besta_duelista','besta_leve','besta_pesada','besta_repetidora_patrulha','besta_repetidora_guerra'], permitidoPara:['todos'] },
+    virotes_cristal_actus: { id:'virotes_cristal_actus', nome:'Virotes de Cristal Actus (10)', tipo:'municao', loja:'ferreiro', preco:60, quantidade:10, icon:'assets/itens/virotes_cristal_actus.png', crit_min_nat_roll:19, paraArmas:['besta_mao','besta_duelista','besta_leve','besta_pesada','besta_repetidora_patrulha','besta_repetidora_guerra'], permitidoPara:['todos'] },
+    virotes_cristal_fragmentacao: { id:'virotes_cristal_fragmentacao', nome:'Virotes de Cristal de Fragmentação (10)', tipo:'municao', loja:'ferreiro', preco:100, quantidade:10, icon:'assets/itens/virotes_cristal_fragmentacao.png', crit_damage_multiplier:3, paraArmas:['besta_mao','besta_duelista','besta_leve','besta_pesada','besta_repetidora_patrulha','besta_repetidora_guerra'], permitidoPara:['todos'] },
 
     // ── TAVERNA — Itens de sobrevivência ──
     carta:             { id:'carta',             nome:'Carta',               tipo:'carta',      loja:'masmorra', preco:0, item_slot:'bag', effect:'letter', value:0, texto:'Esta carta não contém nenhuma mensagem.', descricao:'Ao ler, abre a mensagem escrita sem consumir a carta.', permitidoPara:['todos'] },
@@ -647,7 +651,7 @@ const GS = (() => {
     mochila_encantada: { id:'mochila_encantada', nome:'Mochila de Couro Encantada', tipo:'itemMagico', loja:'mercado', preco:30,  slotsExtras:2, descricao:'+2 slots de inventário livre.', slot:'magico', permitidoPara:['todos'] },
     mochila_viajante:  { id:'mochila_viajante',  nome:'Mochila do Viajante',        tipo:'itemMagico', loja:'mercado', preco:80,  slotsExtras:4, descricao:'+4 slots de inventário livre.', slot:'magico', permitidoPara:['todos'] },
     bolsa_dimensao:    { id:'bolsa_dimensao',    nome:'Bolsa de Dimensão',          tipo:'itemMagico', loja:'mercado', preco:150, slotsExtras:6, descricao:'+6 slots de inventário livre.', slot:'magico', permitidoPara:['todos'] },
-    cinto_utilidades:  { id:'cinto_utilidades', nome:'Cinto de Utilidades', tipo:'itemMagico', loja:'mercado', preco:250, item_slot:'item', slot:'magico', icon:'assets/itens/cinto_e_bolsos.png', descricao:'Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções e venenos. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto quando ele é desequipado e ficam inacessíveis até ser equipado novamente.', permitidoPara:['todos'] },
+    cinto_utilidades:  { id:'cinto_utilidades', nome:'Cinto de Utilidades', tipo:'itemMagico', loja:'mercado', preco:250, item_slot:'item', slot:'magico', icon:'assets/itens/cinto_e_bolsos.png', descricao:'Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto ao desequipar e ficam inacessíveis até equipá-lo novamente.', permitidoPara:['todos'] },
     cinto_utilidades_aprimorado: { id:'cinto_utilidades_aprimorado', nome:'Cinto de Utilidades Aprimorado', tipo:'itemMagico', loja:'mercado', preco:750, item_slot:'item', slot:'magico', icon:'assets/itens/cinto_e_bolsos.png', descricao:'Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções e venenos. Cada bolso guarda até 8 unidades iguais. Os itens permanecem no cinto quando ele é desequipado e ficam inacessíveis até ser equipado novamente.', permitidoPara:['todos'] },
     cinto_arsenal_encantado: { id:'cinto_arsenal_encantado', nome:'Cinto-Arsenal Encantado', tipo:'itemMagico', loja:'mercado', preco:2000, item_slot:'item', slot:'magico', icon:'assets/itens magicos/cinto_arsenal_encantado.png', effect:'utility_belt', quiver_slots_capacity:1, descricao:'Equipado, oferece 4 bolsos para arremessáveis, frascos de efeito, poções e venenos, cada um com até 8 unidades iguais, e 1 espaço de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo.', permitidoPara:['todos'] },
     mochila_aljava_dimensional: { id:'mochila_aljava_dimensional', nome:'Mochila-Aljava Dimensional', tipo:'itemMagico', loja:'mercado', preco:1200, item_slot:'item', slot:'magico', icon:'assets/itens magicos/mochila_aljava_dimensional.png', effect:'bagslots', value:9, quiver_slots_capacity:1, descricao:'Equipado, aumenta em 9 espaços a capacidade da mochila e oferece 1 espaço de aljava para até 40 flechas ou virotes. O conteúdo da aljava permanece guardado ao desequipá-la.', permitidoPara:['todos'] },
@@ -656,7 +660,7 @@ const GS = (() => {
     alforge_explorador_superior: { id:'alforge_explorador_superior', nome:'Alforje de Explorador Superior', tipo:'itemMagico', loja:'mercado', preco:800, item_slot:'item', slot:'magico', icon:'assets/itens/alforje1.png', effect:'bagslots', value:6, descricao:'Equipado, aumenta em 6 espaços a capacidade da mochila e oferece 3 bolsos para arremessáveis, frascos de efeito, poções e venenos, cada um com capacidade para até 4 unidades iguais. O conteúdo permanece guardado ao desequipá-lo.', permitidoPara:['todos'] },
     maravilha_aventureiro_menor: { id:'maravilha_aventureiro_menor', nome:'Maravilha do Aventureiro Menor Simples', tipo:'itemMagico', loja:'mercado', preco:2500, item_slot:'item', slot:'magico', icon:'assets/itens/maravilha_do_aventureiro.png', effect:'bagslots', value:9, quiver_slots_capacity:1, descricao:'Equipado, aumenta em 9 espaços a capacidade da mochila, oferece 4 bolsos para até 4 unidades iguais cada e 1 slot de aljava para até 40 flechas ou virotes. Os conteúdos permanecem guardados ao desequipá-lo.', permitidoPara:['todos'] },
     maravilha_aventureiro_maior: { id:'maravilha_aventureiro_maior', nome:'Maravilha do Aventureiro Maior', tipo:'itemMagico', loja:'mercado', preco:6000, item_slot:'item', slot:'magico', icon:'assets/itens/maravilha_do_aventureiro.png', effect:'bagslots', value:12, quiver_slots_capacity:2, descricao:'Equipado, aumenta em 12 espaços a capacidade da mochila, oferece 4 bolsos para até 8 unidades iguais cada e 2 slots de aljava para até 40 flechas ou virotes cada. Os conteúdos permanecem guardados ao desequipá-lo.', permitidoPara:['todos'] },
-    cinto_com_bolsos:  { id:'cinto_com_bolsos', nome:'Cinto com Bolsos', tipo:'itemMagico', loja:'mercado', preco:120, item_slot:'item', slot:'magico', icon:'assets/itens/cinto_e_bolsos.png', descricao:'Equipado, oferece 2 bolsos para arremessáveis, frascos de efeito, poções e venenos. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto quando ele é desequipado e ficam inacessíveis até ser equipado novamente.', permitidoPara:['todos'] },
+    cinto_com_bolsos:  { id:'cinto_com_bolsos', nome:'Cinto com Bolsos', tipo:'itemMagico', loja:'mercado', preco:120, item_slot:'item', slot:'magico', icon:'assets/itens/cinto_e_bolsos.png', descricao:'Equipado, oferece 2 bolsos para arremessáveis, frascos de efeito, poções, venenos, rações, água engarrafada, cervejas e bebidas selecionadas. Cada bolso guarda até 4 unidades iguais. Os itens permanecem no cinto ao desequipar e ficam inacessíveis até equipá-lo novamente.', permitidoPara:['todos'] },
     bota_alada:        { id:'bota_alada',        nome:'Bota Alada',                 tipo:'itemMagico', loja:'mercado', preco:0, item_slot:'boots', kind:'boots', effect:'voo', descricao:'Enquanto equipada, permite Voo por tempo indeterminado, com altura máxima 10.', permitidoPara:['todos'] },
 
     // ── MERCADO — Venenos (consumíveis aplicados na arma) ──
@@ -1087,6 +1091,59 @@ const GS = (() => {
     return !(occupied && occupied.has(`${x},${y}`));
   }
 
+  // ── Prévia de quem a área atinge (spec 2026-11-26) ──────────────────────────
+  // Quem cada efeito de área atinge NO SERVIDOR: 'todos' (aliados também) ou
+  // 'aliados' (só beneficia o grupo). Efeito fora da tabela não marca ninguém
+  // (terreno, escuridão, silêncio). tools/test_previa_area_atingidos.py roda cada
+  // efeito no servidor e confere esta tabela: mudou um executor, mude aqui.
+  const AREA_ALCANCE = {
+    bola_fogo: 'todos', sono: 'todos', medo: 'todos', amaldicoar: 'todos', definhar: 'todos',
+    ira_rocha_ardente: 'todos', jato_ar: 'todos', lentidao: 'todos', relampago: 'todos',
+    prisao_chamas: 'todos', tempestade_ciclones: 'todos',
+    abencoar: 'aliados',
+    granada: 'todos', granada_superior: 'todos', bomba_incendiaria: 'todos', frasco_oleo: 'todos',
+  };
+
+  // Criaturas dentro de `casas` (Set ou lista de "x,y") que o efeito atinge.
+  // `visivel(x,y)` (opcional) filtra monstros que o jogador não enxerga.
+  // Devolve { alcance, inimigos:[{id,nome,tiles}], aliados:[...], beneficiados:[...] }.
+  function monstroOcultoParaHeroi(state, monstro, heroiId) {
+    const oculto = monstro?.invisivel_sombras || monstro?.invisivel_magico
+      || monstro?.oculto_vela || monstro?.oculto_item;
+    return !!(oculto && !monstro.revealed_by_arcane_vigilance
+      && !state?.visao_do_oculto?.[heroiId]?.includes(monstro.id));
+  }
+
+  function atingidosNaArea(state, casas, efeitoId, euId, visivel) {
+    const alcance = AREA_ALCANCE[efeitoId] || null;
+    const out = { alcance, inimigos: [], aliados: [], beneficiados: [] };
+    if (!state || !alcance || !casas) return out;
+    const dentro = casas instanceof Set ? casas : new Set(casas);
+    if (!dentro.size) return out;
+    const toca = (tiles) => tiles.some(t => dentro.has(`${t[0]},${t[1]}`));
+    const grupo = [];
+    for (const p of (state.players || [])) {
+      if (p && p.alive && Array.isArray(p.pos) && p.pos[0] >= 0 && !p.fora_masmorra && toca([p.pos]))
+        grupo.push({ id: p.id, nome: p.name, tiles: [p.pos] });
+      for (const a of ((p && p.animados) || [])) {
+        if (a && (a.vida_atual ?? 1) > 0 && Array.isArray(a.pos) && toca([a.pos]))
+          grupo.push({ id: a.id, nome: a.nome || a.name || '', tiles: [a.pos] });
+      }
+    }
+    for (const pr of (state.prisoners || [])) {
+      if (pr && pr.freed && !pr.salvo && Array.isArray(pr.pos) && toca([pr.pos]))
+        grupo.push({ id: pr.id, nome: pr.nome || pr.name || '', tiles: [pr.pos] });
+    }
+    if (alcance === 'aliados') { out.beneficiados = grupo; return out; }
+    out.aliados = grupo;
+    for (const m of (state.monsters || [])) {
+      if (!m || !(m.hp > 0) || !Array.isArray(m.pos) || monstroOcultoParaHeroi(state, m, euId)) continue;
+      const tiles = monsterTiles(m).filter(t => !visivel || visivel(t[0], t[1]));
+      if (toca(tiles)) out.inimigos.push({ id: m.id, nome: m.name, tiles: monsterTiles(m) });
+    }
+    return out;
+  }
+
   // Casas ocupadas por um monstro. Os orientados legados 2×1 continuam em linha;
   // os retangulares usam comprimento para trás e largura perpendicular ao facing.
   function monsterTiles(m) {
@@ -1296,6 +1353,61 @@ const GS = (() => {
     }
     return null;
   }
+  // Posição do atacante (espelho de `_setor_ataque`/`_bonus_posicional` do servidor,
+  // spec 2026-11-25): costas +2, flanco +1, altura +1/nível (máx +2), soma ≤ 4.
+  const BONUS_COSTAS = 2, BONUS_FLANCO = 1, BONUS_ALTURA_MAX = 2, BONUS_POSICIONAL_MAX = 4;
+  function facingDe(ent) {
+    const f = ent?.facing;
+    if (Array.isArray(f) && f.length === 2) {
+      const [x, y] = f;
+      if ((Math.abs(x) + Math.abs(y) === 1) && Number.isInteger(x) && Number.isInteger(y)) return [x, y];
+    }
+    return ent?.oriented ? [-1, 0] : [0, 1];
+  }
+  // Gira uma direção cardinal no anel N → L → S → O (sentido horário no mapa).
+  // Usada pela roda do mouse na bússola; direção inválida parte do sul.
+  const _ANEL_DIRECOES = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+  function girarDirecao(f, passo = 0) {
+    const base = facingDe({ facing: f });
+    const i = _ANEL_DIRECOES.findIndex(d => d[0] === base[0] && d[1] === base[1]);
+    const n = (((i + Math.trunc(Number(passo) || 0)) % 4) + 4) % 4;
+    return _ANEL_DIRECOES[n].slice();
+  }
+  function alvoIncapaz(a) {
+    if (!a) return false;
+    for (const k of ['paralisado', 'petrificado', 'enredado', 'perde_turno', 'bordao_atordoado'])
+      if (a[k]) return true;
+    if (a.dormindo && (a.dormindo_rodadas === undefined || a.dormindo_rodadas > 0)) return true;
+    return a.type !== undefined && a.initiative_engaged === false;   // monstro fora de combate
+  }
+  function _centroFootprint(ent) {
+    const casas = (ent && ent.type !== undefined && ent.hp !== undefined && ent.class_id === undefined)
+      ? monsterTiles(ent) : [ent.pos];
+    const n = casas.length || 1;
+    return [casas.reduce((s, c) => s + c[0], 0) / n, casas.reduce((s, c) => s + c[1], 0) / n];
+  }
+  function setorAtaque(state, atacante, alvo) {
+    if (!atacante?.pos || !alvo?.pos) return 'frente';
+    if (alvoIncapaz(alvo)) return 'costas';
+    const [ax, ay] = _centroFootprint(atacante), [tx, ty] = _centroFootprint(alvo);
+    const rx = ax - tx, ry = ay - ty;
+    const [fx, fy] = facingDe(alvo);
+    const dot = rx * fx + ry * fy, cruz = Math.abs(rx * fy - ry * fx);
+    if (dot < 0 && -dot >= cruz) return 'costas';
+    if (cruz > Math.abs(dot)) return 'flanco';
+    return 'frente';
+  }
+  function bonusPosicional(state, atacante, alvo) {
+    const zero = { setor: 'frente', costas: 0, flanco: 0, altura: 0, total: 0 };
+    if (!state || !atacante?.pos || !alvo?.pos) return zero;
+    const setor = setorAtaque(state, atacante, alvo);
+    const costas = setor === 'costas' ? BONUS_COSTAS : 0;
+    const flanco = setor === 'flanco' ? BONUS_FLANCO : 0;
+    const ctx = { state, elevacoes: state.elevacoes };
+    const dif = _elevacaoTerreno(atacante.pos[0], atacante.pos[1], ctx) - _elevacaoTerreno(alvo.pos[0], alvo.pos[1], ctx);
+    const altura = Math.max(0, Math.min(BONUS_ALTURA_MAX, dif));
+    return { setor, costas, flanco, altura, total: Math.min(BONUS_POSICIONAL_MAX, costas + flanco + altura) };
+  }
   // Meia cobertura (espelho de `_cobertura_baixa_bonus` do servidor): +2 de CA
   // quando a linha do ataque passa por cima de um objeto baixo e sólido numa
   // casa INTERMEDIÁRIA. Quem está no ar não dá nem recebe cobertura.
@@ -1377,6 +1489,8 @@ const GS = (() => {
     if (_ponteEm(x, y, moveCtx?.state || gameState)) return Math.max(1 + custoElevacao, vento);
     const kind = moveCtx?.materiais?.[`${x},${y}`];
     if (kind === 'piso_congelado') return Math.max(1 + custoElevacao, vento);
+    const botasVauSeguro = actor.gear?.boots?.id === 'botas_vau_seguro';
+    if (kind === 'areia_deserto' && botasVauSeguro) return Math.max(1 + custoElevacao, vento);
     if (kind === 'areia_deserto' || kind === 'lava' || kind === 'piche') return Math.max(2 + custoElevacao, vento);
     if (kind !== 'agua' && kind !== 'agua_profunda' && kind !== 'rodamoinho'
         && kind !== 'rodamoinho_profundo') return Math.max(1 + custoElevacao, vento);
@@ -1387,7 +1501,8 @@ const GS = (() => {
         || ignoraAguaSemRedemoinho
         || (actor.special_abilities || []).some(h => h &&
         ['movimento_erratico', 'movimento_aquatico', 'nadar', 'natacao', 'natação'].includes(h.id))) return Math.max(1, vento);
-    let cost = (kind === 'agua_profunda' || kind === 'rodamoinho_profundo') ? 3 : 2;
+    let cost = botasVauSeguro && (kind === 'agua' || kind === 'agua_profunda')
+      ? 1 : ((kind === 'agua_profunda' || kind === 'rodamoinho_profundo') ? 3 : 2);
     const armor = actor.gear?.armor || {};
     const category = armor.armor_category;
     if (category === 'media') cost += 1;
@@ -1399,6 +1514,7 @@ const GS = (() => {
   function _ignoraPenalidadePantano(moveCtx) {
     const actor = moveCtx?.actor || {};
     return !!(actor.voo && alturaDe(actor) > 0)
+      || actor.gear?.boots?.id === 'botas_vau_seguro'
       || (actor.special_abilities || []).some(h => h && h.ignora_pantano === true);
   }
 
@@ -1550,7 +1666,8 @@ const GS = (() => {
     if (!ws || ws.readyState !== 1) return false;
     // Solo com grupo: a ação é do herói em foco. O servidor ignora `heroi` nas
     // mensagens da conexão (lobby, conta, Mestre…).
-    if (meusHerois.length > 1 && myPid && obj && obj.heroi === undefined)
+    if ((meusHerois.length > 1 || (connPid && myPid && myPid !== connPid))
+        && myPid && obj && obj.heroi === undefined)
       obj = Object.assign({}, obj, { heroi: myPid });
     if (_voltaFoco && obj && _voltaFoco.para === myPid && _RESPOSTAS_DE_AVISO.has(obj.type))
       _voltaFoco.respondido = true;
@@ -1568,7 +1685,7 @@ const GS = (() => {
   let _previsoesPedidas = {};
   function _previsaoChave(targetId, targetPos) {
     const pos = Array.isArray(targetPos) ? targetPos.join(',') : '';
-    return `${targetId}|${pos}|${warriorSelected.join(',')}`;
+    return `${myPid}|${targetId}|${pos}|${warriorSelected.join(',')}`;
   }
   function previsaoAtaque(targetId, targetPos) {
     return _previsoes[_previsaoChave(targetId, targetPos)] || null;
@@ -1652,6 +1769,65 @@ const GS = (() => {
     const dado = _mediaDado(prev.dano_dado) * (Number(prev.golpe_mult) || 1);
     const furtivo = (Number(prev.furtivo_d4) || 0) * 2.5;
     return Math.max(1, Math.round(dado + (Number(prev.dano_fixo) || 0) + furtivo));
+  }
+
+  // A conta do dado: o servidor manda o acerto e a CA do ataque separados em
+  // parcelas nomeadas (`partes`, `ca_base`, `partes_ca`, `ca`), na prévia
+  // (previsao_ataque) e no dado do ataque (dice_roll). Aqui só se monta o texto:
+  //   acerto → "base +4 · costas +2 · Canção +1"
+  //   ca     → "CA 15 (13 · cobertura +2)"   ou "CA 13" sem parcelas
+  // Devolve null quando a mensagem não traz a conta (ataques que ainda não a enviam).
+  function _parcelaTexto(item) {
+    const v = Number(item && item.valor) || 0;
+    const nome = _t('ui.conta.' + item.id, String(item.id));
+    return `${nome} ${v >= 0 ? '+' : '−'}${Math.abs(v)}`;
+  }
+  function contaAtaque(msg) {
+    if (!msg || !Array.isArray(msg.partes) || msg.ca == null) return null;
+    const ca = Number(msg.ca);
+    const partesCa = Array.isArray(msg.partes_ca) ? msg.partes_ca.filter(p => Number(p.valor)) : [];
+    const rotuloCa = _t('ui.conta.ca', 'CA');
+    const caTexto = partesCa.length
+      ? `${rotuloCa} ${ca} (${Number(msg.ca_base)} · ${partesCa.map(_parcelaTexto).join(' · ')})`
+      : `${rotuloCa} ${ca}`;
+    return {
+      acerto: msg.partes.filter(p => Number(p.valor)).map(_parcelaTexto).join(' · '),
+      ca: caTexto,
+      caValor: ca,
+    };
+  }
+
+  // Resumo da missão (mission_summary / game_over.resumo): uma linha por herói,
+  // com o título de destaque e só os números que não são zero, na ordem fixa
+  // abaixo. O XP sempre aparece. Puro: o desenho fica no game.js.
+  const RESUMO_NUMEROS = ['xp', 'ouro', 'itens', 'dano', 'maior_golpe', 'abates', 'cura'];
+  function linhasResumoMissao(resumo) {
+    const herois = (resumo && Array.isArray(resumo.herois)) ? resumo.herois : [];
+    return herois.map(h => ({
+      pid: h.pid, nome: String(h.nome || ''), classId: h.class_id || null,
+      titulo: h.titulo || null,
+      tituloTipo: h.titulo ? (h.titulo_tipo === 'pessoal' ? 'pessoal' : 'lider') : null,
+      tituloValor: h.titulo ? (Number(h[h.titulo]) || 0) : 0,
+      numeros: RESUMO_NUMEROS
+        .filter(k => k === 'xp' || Number(h[k]))
+        .map(k => ({ id: k, valor: Number(h[k]) || 0 })),
+    }));
+  }
+
+  // Faixa de dano de um ACERTO comum (mínimo e máximo), antes de resistências.
+  // Mesma base de danoMedioPrevisao: dado × multiplicador + fixo + d4 do furtivo; piso de 1.
+  function faixaDanoPrevisao(prev) {
+    if (!prev) return {min: 0, max: 0};
+    const m = /^(\d+)d(\d+)$/.exec(String(prev.dano_dado || '').trim());
+    const dMin = m ? Number(m[1]) : (Number(prev.dano_dado) || 0);
+    const dMax = m ? Number(m[1]) * Number(m[2]) : (Number(prev.dano_dado) || 0);
+    const mult = Number(prev.golpe_mult) || 1;
+    const fixo = Number(prev.dano_fixo) || 0;
+    const f4 = Number(prev.furtivo_d4) || 0;
+    return {
+      min: Math.max(1, Math.floor(dMin * mult) + fixo + f4),
+      max: Math.max(1, Math.floor(dMax * mult) + fixo + f4 * 4),
+    };
   }
 
   // ── Idioma ────────────────────────────────────────────────────────────────
@@ -1874,11 +2050,18 @@ const GS = (() => {
       if (vez !== myPid) _limparPendentesDeFoco();
       _voltaFoco = null;   // a vez nova manda mais que a volta do aviso
       myPid = vez; _emit('focoHeroi', { pid: vez, auto: true });
+    } else if (!vez && msg.test_mode && connPid && myPid !== connPid) {
+      // Mesa do editor: na vez de um monstro (ou de um herói em IA) o foco volta ao Mestre,
+      // dono da conexão, para a barra e a ficha do monstro.
+      _limparPendentesDeFoco();
+      myPid = connPid; _emit('focoHeroi', { pid: connPid, auto: true });
     }
     _focoTurno = vez;
   }
   function _calcIsMyTurn(msg) {
-    if (msg.test_mode) return msg.master_pid === myPid;
+    // Mesa do editor: a vez é do Mestre (foco nele) ou do herói de teste em foco que está agindo.
+    if (msg.test_mode) return msg.master_pid === myPid || (myPid != null
+      && (msg.current_turn === myPid || msg.last_stand_pid === myPid || msg.animados_turn === myPid));
     // Subiu de nível e ainda escolhe a magia nova: o jogo espera (o servidor recusa
     // as ações) — a tela também não oferece nenhuma.
     const me = (msg.players || []).find(p => p && p.id === myPid);
@@ -2073,6 +2256,8 @@ const GS = (() => {
         // pede o estado completo em vez de renderizar um mapa vazio.
         if (!_completarDiferidos(msg, gameState)) { send({ type: 'pedir_estado_completo' }); break; }
         gameState = msg;
+        // O catálogo da Guilda também chega com o game_state (quem não passou pela cidade).
+        if (Array.isArray(msg.guild_catalog) && msg.guild_catalog.length) guildCatalogCache = msg.guild_catalog;
         _limparPrevisoes();
         _captarStory(msg);
         if (msg.active_scene) _emit('sceneStart', msg.active_scene);
@@ -2086,7 +2271,7 @@ const GS = (() => {
         }
         _aprenderConexao(msg.players);
         _devolverFocoAposAviso();
-        if (!msg.test_mode) _focarVez(msg);
+        _focarVez(msg);
         isMyTurn = _calcIsMyTurn(msg);
         // A prévia só permanece válida enquanto o herói continua na mesma
         // casa, com o mesmo orçamento de movimento e ainda no turno. Isso
@@ -2165,6 +2350,14 @@ const GS = (() => {
         _emit('gmNarration', msg.text);
         break;
 
+      case 'bot_relatorio':
+        _emit('botRelatorio', msg.relatorio);   // relatório do "rodar tudo" da mesa do editor
+        break;
+
+      case 'esconderijo_achado':
+        _emit('esconderijoAchado', msg);   // {decor_id, pos, heroi_id, texto}
+        break;
+
       case 'ability_activation':
         _emit('abilityActivation', msg);
         break;
@@ -2222,6 +2415,10 @@ const GS = (() => {
           if (_intencoesValem(r, gameState)) _intencoes = r;
           _emit('intencoesMonstros', r);
         }
+        break;
+
+      case 'mission_summary':
+        _emit('missionSummary', msg);
         break;
 
       case 'game_over':
@@ -2405,11 +2602,18 @@ const GS = (() => {
         _emit('entityStep', msg);
         break;
 
+      case 'flaming_boots_hit':
+        _emit('flamingBootsHit', msg);
+        break;
+
       case 'servos_viram_po':
         _emit('servosViramPo', msg);
         break;
       case 'explosion_area':
         _emit('explosionArea', msg);
+        break;
+      case 'barrel_fire_explosion':
+        _emit('barrelFireExplosion', msg);
         break;
 
       case 'spell_pick_prompt':
@@ -2440,6 +2644,9 @@ const GS = (() => {
         // Cascata 2d6 da Gaita (Fase 5) — quadro de resultado + fila de mira
         // dos passos que precisam de alvo (ver renderImprovisoQuadro em game.js).
         _emit('improvisoResultado', msg);
+        break;
+      case 'improviso_proximo':
+        _emit('improvisoProximo', msg);
         break;
 
       case 'improviso_encore_choice':
@@ -2494,6 +2701,12 @@ const GS = (() => {
       case 'resumo_inimigo_fechado':
         _turnoInimigo = { ..._turnoInimigo, resumo: null };
         _emit('resumoInimigo', null);
+        break;
+
+      case 'premio_catalogo':
+        _emit('premioCatalogo', msg);
+      case 'rolagem_mestre':
+        _emit('rolagemMestre', msg);   // rolagem secreta: só o Mestre recebe o total
         break;
 
       case 'saved':
@@ -2615,14 +2828,229 @@ const GS = (() => {
              moves_left: me.moves_left || 0, ref: me };
   }
 
-  function endTurn()       {
+  function endTurn(facing = null)       {
     // Consumo de fome/sede é 100% autoritativo do servidor (escala 0–100).
     // O antigo consumo cliente foi desativado.
     // Habilidades do guerreiro só valem para o ataque que as envia. Encerrar o
     // turno sem atacar as descarta localmente, sem custo e sem gastar a
     // especialização de combinação da Guilda.
     clearWarriorSelected();
-    return send({ type: 'end_turn' });
+    // `facing` (opcional): direção escolhida pelo jogador ao encerrar o turno.
+    const msg = { type: 'end_turn' };
+    if (Array.isArray(facing) && facing.length === 2) msg.facing = [facing[0], facing[1]];
+    return send(msg);
+  }
+  // Desfazer o último movimento e Esperar (adiar a vez); o servidor decide se vale
+  // (`pode_desfazer`/`pode_esperar` no jogador) e responde erro se não.
+  function desfazerMovimento() { return send({ type: 'desfazer_movimento' }); }
+  function esperarVez()        { return send({ type: 'esperar_vez' }); }
+
+  // ── Condições de um ator (puro) ───────────────────────────────────────────
+  // REGISTRO ÚNICO das condições negativas que o jogo mostra como ícone (card da vez e resumo
+  // antes do turno). Cada entrada diz como detectar a condição num ator (herói ou monstro) e
+  // devolve {valor, rodadas}: `valor` é o texto curto ao lado do ícone (nível, contagem) e
+  // `rodadas` a duração (0 = sem duração conhecida). `nome`, `efeito`, `remover` e `semDuracao`
+  // são CHAVES de idioma, nunca texto: este módulo não conhece o I18N, quem desenha traduz.
+  // `efeito` = o que a condição faz; `remover(ator, r)` = chave de como acabar (null = não mostrar:
+  // ação de herói não vale para monstro); `semDuracao` = o que dizer quando não há rodadas.
+  // `resumo:false` deixa a condição fora do resumo antes do turno (medo e lentidão só aparecem
+  // no card, como sempre). Condição nova = uma entrada aqui; todos os desenhos passam a mostrá-la.
+  // Só escreva em `efeito`/`remover` regra que o servidor realmente aplica.
+  const _numCond = v => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.ceil(n) : 0; };
+  const _TIP = 'ui.condicao.tip.';
+  const _fimDaDuracao = (a, r) => (r.rodadas ? _TIP + 'remover_fim' : null);
+  const _soHeroi = chave => a => (a.class_id ? _TIP + chave : null);
+  // `painel(ator, r)` (opcional) diz como a linha aparece no PAINEL DE STATUS completo: chaves e
+  // parâmetros do nome e do efeito (mais um prefixo de ícone), reproduzindo o texto que o painel já
+  // tinha. Sem `painel`, a linha usa ícone + `nome` e o `efeito` do tooltip. `rodadasArea` é a
+  // duração da ÁREA (silêncio), que o painel mostra mas o tooltip não (o efeito acaba ao sair).
+  const CONDICOES = [
+    { id: 'sangramento', icone: '🩸', nome: 'ui.condicao.sangramento', resumo: true,
+      efeito: _TIP + 'sangramento.efeito', remover: _soHeroi('sangramento.remover'), semDuracao: _TIP + 'sangramento.sem_duracao',
+      painel: (a, r) => { const n = Math.max(0, Math.min(3, Number(a.sangramento_nivel) || 0));
+        return { prefixo: '🩸 ', nome: ['ui.status.sangramento', { n }], efeito: ['ui.status.sangramento_ef', { n, r: Number(a.sangramento_rodadas) || 0 }] }; },
+      detecta: a => { const n = _numCond(a.sangramento_nivel); return n ? { valor: `N${n}`, rodadas: _numCond(a.sangramento_rodadas) } : null; } },
+    { id: 'ferida_aberta', icone: '🩹', nome: 'ui.condicao.ferida_aberta_titulo', resumo: true,
+      efeito: 'ui.status.ferida_aberta_ef', remover: () => _TIP + 'ferida_aberta.remover', semDuracao: _TIP + 'ferida_aberta.sem_duracao',
+      painel: () => ({ prefixo: '🩹 ', nome: ['ui.status.ferida_aberta'], efeito: ['ui.status.ferida_aberta_ef'] }),
+      detecta: a => a.ferida_aberta ? { valor: '', rodadas: 0 } : null },
+    { id: 'hemorragia', icone: '🩸', nome: 'ui.condicao.hemorragia', resumo: true,
+      efeito: 'ui.condicao.hemorragia_desc', remover: _soHeroi('hemorragia.remover'), semDuracao: _TIP + 'hemorragia.sem_duracao',
+      painel: () => ({ prefixo: '⚠️ ', nome: ['ui.status.hemorragia'], efeito: ['ui.status.hemorragia_ef'] }),
+      detecta: a => a.hemorragia ? { valor: '', rodadas: 0 } : null },
+    { id: 'em_chamas', icone: '🔥', nome: 'ui.hud.resumo_chamas', resumo: true,
+      efeito: _TIP + 'em_chamas.efeito',
+      // chamas_agua_apaga só é false no Fogo Grego (o servidor grava true nas demais fontes)
+      remover: a => _TIP + (a.chamas_agua_apaga === false ? 'em_chamas.remover_acao' : (a.class_id ? 'em_chamas.remover' : 'em_chamas.remover_agua')),
+      painel: (a, r) => ({ nome: ['ui.status.em_chamas'], efeito: ['ui.status.em_chamas_ef', { n: r.rodadas }] }),
+      detecta: a => { const n = _numCond(a.em_chamas_rodadas); return n ? { valor: '', rodadas: n } : null; } },
+    { id: 'acido_residual', icone: '🧪', nome: 'ui.hud.resumo_acido', resumo: true,
+      efeito: _TIP + 'acido_residual.efeito', remover: () => _TIP + 'acido_residual.remover', semDuracao: _TIP + 'acido_residual.sem_duracao',
+      painel: (a) => ({ nome: ['ui.status.acido_residual'], efeito: ['ui.status.acido_dano_proximo_turno', { n: a.acido_residual }] }),
+      detecta: a => { const n = _numCond(a.acido_residual); return n ? { valor: String(n), rodadas: 0 } : null; } },
+    // Veneno e petrificação têm linhas próprias e mais ricas no painel (um veneno por linha, marcas):
+    // o painel as consome do registro sem desenhá-las.
+    { id: 'veneno', icone: '☠️', nome: 'ui.hud.resumo_veneno', resumo: true,
+      efeito: _TIP + 'veneno.efeito',
+      remover: a => _TIP + (a.class_id ? 'veneno.remover' : 'remover_fim'),
+      detecta: a => {
+        if (!Array.isArray(a.efeitos_veneno) || !a.efeitos_veneno.length) return null;
+        const maior = Math.max(0, ...a.efeitos_veneno.map(e => _numCond(e && e.duracao)));
+        return { valor: a.efeitos_veneno.length > 1 ? `×${a.efeitos_veneno.length}` : '', rodadas: maior };
+      } },
+    { id: 'sono', icone: '💤', nome: 'ui.hud.resumo_sono', resumo: true,
+      efeito: _TIP + 'sono.efeito', remover: () => _TIP + 'sono.remover',
+      painel: (a) => ({ nome: ['ui.status.sono'], efeito: ['ui.status.perde_o_turno_acorda_ao_sofrer_dano'], rodadas: a.dormindo_rodadas }),
+      detecta: a => { const n = _numCond(a.dormindo_rodadas); return (n || a.dormindo) ? { valor: '', rodadas: n } : null; } },
+    { id: 'paralisia', icone: '🧊', nome: 'ui.hud.resumo_paralisia', resumo: true,
+      efeito: 'ui.status.paralisado_ef', remover: () => _TIP + 'paralisia.remover',
+      painel: (a) => ({ nome: ['ui.status.paralisado'], efeito: ['ui.status.paralisado_ef'], rodadas: a.paralisado_rodadas }),
+      detecta: a => { const n = _numCond(a.paralisado_rodadas); return (n || a.paralisado) ? { valor: '', rodadas: n } : null; } },
+    { id: 'cegueira', icone: '🙈', nome: 'ui.hud.resumo_cegueira', resumo: true,
+      efeito: _TIP + 'cegueira.efeito', remover: _fimDaDuracao,
+      painel: (a) => ({ nome: ['ui.status.cego'], efeito: ['ui.status.cego_ef'], rodadas: a.cego_rodadas }),
+      detecta: a => { const n = _numCond(a.cego_rodadas); return (n || a.cego) ? { valor: '', rodadas: n } : null; } },
+    { id: 'petrificacao', icone: '🪨', nome: 'ui.condicao.petrificacao', resumo: true,
+      efeito: _TIP + 'petrificacao.efeito', remover: () => 'ui.condicao.petrificacao_purificacao', semDuracao: _TIP + 'petrificacao.sem_duracao',
+      detecta: a => { const n = _numCond(a.petrificacao_marcas); return n ? { valor: String(n), rodadas: 0 } : null; } },
+    { id: 'medo', icone: '😨', nome: 'ui.status.card.medo', resumo: false,
+      efeito: 'ui.status.medo_ef', remover: _fimDaDuracao,
+      painel: (a) => ({ nome: ['ui.status.medo'], efeito: ['ui.status.medo_ef'], rodadas: a.medo_rodadas }),
+      detecta: a => (a.com_medo || _numCond(a.medo_rodadas)) ? { valor: '', rodadas: _numCond(a.medo_rodadas) } : null },
+    { id: 'lento', icone: '🐌', nome: 'ui.status.card.lento', resumo: false,
+      efeito: 'ui.status.lentidao_ef', remover: _fimDaDuracao,
+      painel: (a) => ({ nome: ['ui.status.lentidao'], efeito: ['ui.status.lentidao_ef'], rodadas: a.lento_rodadas }),
+      detecta: a => (a.lento || _numCond(a.lento_rodadas)) ? { valor: '', rodadas: _numCond(a.lento_rodadas) } : null },
+    // Condições que dependem do estado do jogo ou de campos do herói (só heróis têm class_id).
+    // Silêncio: o servidor (_em_silencio) olha a zona `silencio` ativa, quadrada (lado padrão 4,
+    // canto central cx,cy) que contém a casa do herói, salvo imunidade até a rodada atual.
+    { id: 'silencio', icone: '🔇', nome: _TIP + 'silencio.nome', resumo: true,
+      efeito: _TIP + 'silencio.efeito', remover: () => 'ui.silencio.sair', semDuracao: 'ui.silencio.duracao',
+      painel: (a, r) => ({ nome: ['ui.status.silencio'], efeito: ['ui.status.nao_pode_lancar_magias_bonus_musicais_sao'], rodadas: r.rodadasArea }),
+      detecta: (a, estado) => {
+        if (!a.class_id || !estado || !Array.isArray(a.pos)) return null;
+        const rodada = Number(estado.round != null ? estado.round : estado.round_num) || 0;
+        if (Number(a.imune_silencio_ate || 0) >= rodada && a.imune_silencio_ate != null) return null;
+        const dentro = z => {
+          if (!z || !z.ativa || z.tipo !== 'silencio') return false;
+          const h = Math.floor((Number(z.lado) || 4) / 2);
+          return a.pos[0] >= z.cx - h + 1 && a.pos[0] <= z.cx + h && a.pos[1] >= z.cy - h + 1 && a.pos[1] <= z.cy + h;
+        };
+        const zonas = (estado.zonas_especiais || []).filter(dentro);
+        return zonas.length ? { valor: '', rodadas: 0, rodadasArea: Math.max(...zonas.map(z => Number(z.duracao) || 0)) } : null;
+      } },
+    // Agarrado: `preso` + `preso_por` (o servidor solta quem estiver preso quando o captor morre).
+    // A fonte é o nome do monstro que segura, quando ele está na lista do estado.
+    { id: 'agarrado', icone: '🐊', nome: _TIP + 'agarrado.nome', resumo: true,
+      efeito: _TIP + 'agarrado.efeito', remover: () => _TIP + 'agarrado.remover', semDuracao: 'ui.agarrado.duracao',
+      detecta: (a, estado) => {
+        if (!a.class_id || !a.preso || a.preso_por == null || a.engolido || a.bau_engolido) return null;
+        const captor = estado && (estado.monsters || []).find(m => String(m.id) === String(a.preso_por));
+        return { valor: '', rodadas: 0, fonte: captor ? (captor.name || captor.nome || null) : null };
+      } },
+    // Derrubado: o aviso diz "sem movimento no próximo turno" enquanto o campo existir.
+    { id: 'derrubado', icone: '💥', nome: _TIP + 'derrubado.nome', resumo: true,
+      efeito: _TIP + 'derrubado.efeito', remover: () => _TIP + 'derrubado.remover', semDuracao: 'ui.derrubado.duracao_proximo',
+      detecta: a => (a.class_id && a.derrubado_sem_movimento) ? { valor: '', rodadas: 0 } : null },
+    { id: 'cola', icone: '🍯', nome: _TIP + 'cola.nome', resumo: true,
+      efeito: _TIP + 'cola.efeito', remover: _fimDaDuracao,
+      detecta: a => (a.class_id && a.cola_sem_movimento) ? { valor: '', rodadas: _numCond(a.mov_reduzido_rodadas) } : null },
+    // Perde o turno (teia, rede, atordoamento): o servidor consome a marca ao encerrar o turno perdido.
+    { id: 'imobilizado', icone: '🕸️', nome: _TIP + 'imobilizado.nome', resumo: true,
+      efeito: _TIP + 'imobilizado.efeito', remover: () => _TIP + 'imobilizado.remover',
+      painel: (a, r) => ({ nome: ['ui.status.imobilizado'], efeito: ['ui.status.perde_o_turno_e_nao_pode_agir'], rodadas: a.perde_turno_rodadas || 1 }),
+      detecta: a => a.perde_turno ? { valor: '', rodadas: _numCond(a.perde_turno_rodadas) || 1 } : null },
+  ];
+  // ── Avisos de condição: janela completa só na 1ª vez (puro) ───────────────
+  // Os avisos de condição repetem a mesma janela a cada ocorrência. Aqui se decide, por TIPO de
+  // aviso, se vale a janela completa ou só um aviso curto. `chaveAvisoCondicao` devolve a chave do
+  // tipo ou null: null = SEMPRE janela (armadilhas, dano, morte, sobrevivência, petrificação,
+  // maldição, atordoamento... — o que muda uma decisão ou pode matar não é abreviado).
+  const _PRISOES_AVISO = ['teia', 'cola', 'piche'];
+  function chaveAvisoCondicao(msg) {
+    if (!msg) return null;
+    if (msg._condition) {
+      return msg.condition_id === 'sangramento' || msg.condition_id === 'hemorragia' ? 'condicao:' + msg.condition_id : null;
+    }
+    if (msg.tipo === 'silencio' || msg.tipo === 'agarrado' || msg.tipo === 'derrubado' || msg.tipo === 'presenca_aterradora') return msg.tipo;
+    if (msg.tipo === 'prisao' && _PRISOES_AVISO.includes(msg.prisao_id)) return 'prisao:' + msg.prisao_id;
+    return null;
+  }
+  // modo: 'primeira' (padrão) | 'sempre' | 'curto'. `vistas` = Set das chaves já explicadas.
+  // Devolve 'janela' ou 'toast'.
+  function decidirAviso(chave, modo, vistas) {
+    if (!chave || modo === 'sempre') return 'janela';
+    if (modo === 'curto') return 'toast';
+    return vistas && vistas.has(chave) ? 'toast' : 'janela';
+  }
+
+  // Condições ativas do ator, na ordem do registro:
+  // [{id, icone, nome, valor, rodadas, efeito, remover, semDuracao, fonte}] (chaves de idioma; `fonte` é
+  // o NOME de quem causou, quando se sabe). `soResumo` mantém só as que entram no resumo antes do turno.
+  // `estado` (o game_state) é opcional: só as condições que dependem dele (silêncio, fonte do agarrão) o usam.
+  function condicoesDe(ator, soResumo, estado) {
+    const out = [];
+    if (!ator) return out;
+    for (const c of CONDICOES) {
+      if (soResumo && !c.resumo) continue;
+      const r = c.detecta(ator, estado);
+      if (r) out.push({ id: c.id, icone: c.icone, nome: c.nome, valor: r.valor, rodadas: r.rodadas,
+        efeito: c.efeito, remover: c.remover ? c.remover(ator, r) : null, semDuracao: c.semDuracao || null,
+        fonte: r.fonte || null, rodadasArea: r.rodadasArea == null ? null : r.rodadasArea,
+        painel: c.painel ? c.painel(ator, r) : null });
+    }
+    return out;
+  }
+
+  // ── Fichas dos servos (puro) ─────────────────────────────────────────────────
+  // Quem aparece na fileira junto ao painel do herói `owner`: os servos na ordem em
+  // que agem (servos_ordem, a mesma do servidor ao abrir a vez deles) e, depois, os
+  // reféns que ele GUIA (Seguir anda sozinho e não abre vez). Cada entrada:
+  // {kind:'servo'|'refem', id, ent, atual, feito}. `atual`/`feito` só valem na vez
+  // dos servos DESTE herói.
+  function fichasDosServos(state, owner) {
+    if (!state || owner == null) return [];
+    const heroi = (state.players || []).find(p => String(p.id) === String(owner));
+    const vivos = ((heroi && heroi.animados) || [])
+      .filter(a => a && (a.vida_atual || 0) > 0 && !a.dominado_por_monstro);
+    const ordem = state.servos_ordem && state.servos_ordem[owner];
+    const porId = new Map(vivos.map(a => [String(a.id), a]));
+    const servos = Array.isArray(ordem)
+      ? ordem.map(id => porId.get(String(id))).filter(Boolean)
+      : vivos;
+    const refens = (state.prisoners || []).filter(pr => pr && pr.freed && pr.alive !== false && !pr.salvo
+      && String(pr.rescuer_pid) === String(owner) && (pr.modo || 'guiar') === 'guiar');
+    const naVez = String(state.animados_turn) === String(owner);
+    const atual = naVez ? (state.animados_atual || {})[owner] : null;
+    const feitos = new Set(naVez ? (state.animados_done || []).map(String) : []);
+    return [...servos.map(a => ({ kind: 'servo', ent: a })), ...refens.map(pr => ({ kind: 'refem', ent: pr }))]
+      .map(x => ({ ...x, id: x.ent.id,
+                   atual: atual != null && String(atual) === String(x.ent.id),
+                   feito: feitos.has(String(x.ent.id)) }));
+  }
+
+  // Ataques que o servo pode usar, como o servidor resolve (handle_atacar_animado):
+  // Animar Mortos básico faz UM golpe com o primeiro ataque (bônus do ataque ou o nível
+  // do servo; dano do ataque ou o do servo); Senhor da Morte e elementais usam o motor
+  // completo da criatura (todos os ataques, com o número de golpes). Refém não ataca.
+  function ataquesDoServo(ent, kind) {
+    if (!ent || kind === 'refem') return [];
+    const atks = Array.isArray(ent.attacks) ? ent.attacks : [];
+    const completo = !!ent.senhor_da_morte || (ent.tipo === 'elemental' && !!ent.tipo_elemental);
+    if (completo) {
+      return atks.map(a => ({ nome: a.name || ent.nome, bonus: Number(a.atk_bonus) || 0,
+                              dano: a.damage || ent.dano || '1d4', vezes: Math.max(1, Number(a.num_attacks) || 1) }));
+    }
+    const a = atks[0] || {};
+    return [{ nome: a.name || ent.nome, bonus: a.atk_bonus != null ? Number(a.atk_bonus) : Number(ent.nivel || 1),
+              dano: a.damage || ent.dano || '1d4', vezes: 1 }];
+  }
+  // Prévia do Esperar (puro): espelho de handle_esperar_vez, que tira a entrada da
+  // vez e a põe no FIM da fila da rodada. Devolve o que resta da rodada a partir de
+  // quem agiria a seguir, com quem esperou por último. Não muda `order`.
+  function filaAposEsperar(order, currentIndex) {
+    if (!Array.isArray(order) || !(currentIndex >= 0) || currentIndex >= order.length) return [];
+    return [...order.slice(currentIndex + 1), order[currentIndex]];
   }
   function sceneChoice(sceneId, eventId, optionId) { send({ type:'scene_choice', scene_id:sceneId, event_id:eventId, option_id:optionId }); }
   function sceneTest(sceneId, eventId) { send({ type:'scene_test', scene_id:sceneId, event_id:eventId }); }
@@ -2789,10 +3217,10 @@ const GS = (() => {
   function juntarMunicao(origem, destino) { send({ type: 'juntar_municao', origem, destino }); }
   // Espelho de `_ammo_stack_key` do servidor: mesmo item, tipo, propriedades do
   // disparo e a mesma combinação de venenos. Mudou lá, mude aqui.
-  const _CAMPOS_PILHA_MUNICAO = ['ammo_type', 'atk_bonus', 'damage_bonus', 'magical', 'silver',
+  const _CAMPOS_PILHA_MUNICAO = ['ammo_type', 'atk_bonus', 'damage_bonus', 'magical', 'silver', 'crit_min_nat_roll', 'crit_damage_multiplier',
     'extra_damage', 'extra_damage_types', 'damage_type', 'ammo_bonus', 'special_effect'];
-  const _TIPOS_FLECHA = new Set(['flechas', 'flechas_prata', 'flechas_incendiarias', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2']);
-  const _TIPOS_VIROTE = new Set(['virotes', 'virotes_prata', 'virotes_incendiarios', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2']);
+  const _TIPOS_FLECHA = new Set(['flechas', 'flechas_prata', 'flechas_incendiarias', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2', 'flechas_cristal_actus', 'flechas_cristal_fragmentacao']);
+  const _TIPOS_VIROTE = new Set(['virotes', 'virotes_prata', 'virotes_incendiarios', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2', 'virotes_cristal_actus', 'virotes_cristal_fragmentacao']);
   function _ehMunicao(it) { return !!it && (it.effect === 'ammo' || it.item_slot === 'ammo'); }
   function mesmaPilhaMunicao(a, b) {
     if (!_ehMunicao(a) || !_ehMunicao(b) || a.id !== b.id) return false;
@@ -2802,6 +3230,8 @@ const GS = (() => {
       && JSON.stringify(a[c]) === JSON.stringify(b[c]));
   }
   function maxAmmoStackFor(player, item) {
+    if (['flechas','flechas_prata','flechas_incendiarias','flechas_explosivas','flechas_magicas','flechas_magicas_mais_2','flechas_cristal_actus','flechas_cristal_fragmentacao',
+         'virotes','virotes_prata','virotes_incendiarios','virotes_explosivos','virotes_magicos','virotes_magicos_mais_2','virotes_cristal_actus','virotes_cristal_fragmentacao'].includes(item?.ammo_type)) return 20;
     return 10;
   }
   function moveQuiverAmmo(direction, gearSlot, slotIndex, bagIndex, token) {
@@ -2819,7 +3249,7 @@ const GS = (() => {
     // Mesa de teste do editor: o herói-teste não tem conexão; o Mestre escolhe
     // por ele numa mensagem própria (o `heroi` comum recusaria herói alheio).
     if (heroi && !meusHerois.includes(heroi) && gameState && gameState.test_mode
-        && gameState.master_pid === myPid) {
+        && gameState.master_pid === (connPid || myPid)) {
       send({ type: 'teste_escolher_magia_nivel', hero_id: heroi, magia_id: id });
       return;
     }
@@ -2916,6 +3346,69 @@ const GS = (() => {
     if (Array.isArray(dir)) msg.dir = dir;
     send(msg);
   }
+  // ── Montar cena na mesa (test_mode): catálogo e filtros puros, senders ─────
+  function _semAcento(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function cenaMonstros(state, filtro) {
+    const cat = state && state.cena_catalogo; if (!cat) return [];
+    const q = _semAcento(filtro);
+    return (cat.monstros || []).filter(m => !q || _semAcento(m.name).includes(q) || _semAcento(m.type).includes(q));
+  }
+  function cenaItens(state, filtro, tipo) {
+    const cat = state && state.cena_catalogo; if (!cat) return [];
+    const q = _semAcento(filtro);
+    return (cat.itens || []).filter(i => (!tipo || i.t === tipo) && (!q || _semAcento(i.name).includes(q) || _semAcento(i.id).includes(q)));
+  }
+  function mestreCenaCriarMonstro(type, tx, ty) { send({ type: 'mestre_cena_criar_monstro', monster_type: type, tx, ty }); }
+  function mestrePremioCatalogo() { return send({ type: 'mestre_premio_catalogo' }); }
+  function mestrePremio(alvo, xp, ouro, itemId) { return send({ type: 'mestre_premio', alvo, xp: Number(xp) || 0, ouro: Number(ouro) || 0, item_id: itemId || null }); }
+  // Filtro puro do seletor de item do prêmio (sem acento, sem caixa).
+  function premioItens(itens, q) {
+    const n = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const f = n(q);
+    return (itens || []).filter(i => !f || n(i.name).includes(f));
+  }
+  function mestreRolar(expr, rotulo, secreto) { return send({ type: 'mestre_rolar', expr, rotulo, secreto: !!secreto }); }
+  // Filtro puro da lista de monstros do Mestre: texto (nome/tipo, sem acento), modo de controle e "só acordados".
+  function filtrarMonstros(monstros, f) {
+    const n = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const q = n(f && f.q).trim(), modo = (f && f.modo) || '', so = !!(f && f.acordados);
+    return (monstros || []).filter(m => {
+      if (so && !m.alertado) return false;
+      if (modo && (m.control_mode || 'auto') !== modo) return false;
+      return !q || n(m.name).includes(q) || n(m.type).includes(q);
+    });
+  }
+  function mestreDesfazerMovimento(monsterId) { return send({ type: 'mestre_desfazer_movimento', monster_id: monsterId }); }
+  // Fila de iniciativa conduzida pelo Mestre (acao: adiar | pular | agrupar | esconder).
+  function mestreFila(acao, monsterId, ligado) { send({ type: 'mestre_fila', acao, monster_id: monsterId, ligado }); }
+  // Monstros do mesmo tipo em sequência na coluna: devolve, para cada entrada, o tamanho do grupo na
+  // primeira do trecho (>= 2) e 0 nas demais. Entradas: [{monster:boolean, tipo:string}].
+  function filaAgrupada(entradas) {
+    const out = entradas.map(() => 0);
+    let i = 0;
+    while (i < entradas.length) {
+      let j = i + 1;
+      if (entradas[i].monster) while (j < entradas.length && entradas[j].monster && entradas[j].tipo === entradas[i].tipo) j++;
+      if (j - i >= 2) out[i] = j - i;
+      i = j;
+    }
+    return out;
+  }
+  function mestreCenaRemoverMonstro(id) { send({ type: 'mestre_cena_remover_monstro', monster_id: id }); }
+  function mestreCenaMoverMonstro(id, tx, ty) { send({ type: 'mestre_cena_mover_monstro', monster_id: id, tx, ty }); }
+  function mestreCenaSetPv(id, hp) { send({ type: 'mestre_cena_set_pv', monster_id: id, hp }); }
+  function mestreCenaDarItem(id, itemId, onde) { send({ type: 'mestre_cena_dar_item', monster_id: id, item_id: itemId, onde }); }
+  function mestreCenaLargarItem(itemId, tx, ty) { send({ type: 'mestre_cena_largar_item', item_id: itemId, tx, ty }); }
+  function mestrePegarItem(monsterId, groundId) { send({ type: 'mestre_pegar_item', monster_id: monsterId, ground_id: groundId }); }
+  // Item (não ouro) numa casa adjacente à pegada do monstro; null se não há ou está longe. Espelha handle_mestre_pegar_item.
+  function itemDoChaoAoAlcanceDoMonstro(state, m, tx, ty) {
+    if (!state || !m || !m.pos) return null;
+    const gi = (state.ground_items || []).find(g => g.pos && g.pos[0] === tx && g.pos[1] === ty && g.item && g.kind !== 'gold');
+    if (!gi) return null;
+    return monsterTiles(m).some(([x, y]) => Math.max(Math.abs(x - tx), Math.abs(y - ty)) <= 1) ? gi : null;
+  }
+  function mestreEquiparItem(monsterId, itemId) { send({ type: 'mestre_equipar_item', monster_id: monsterId, item_id: itemId }); }
+  function mestreDesequiparItem(monsterId, itemId) { send({ type: 'mestre_desequipar_item', monster_id: monsterId, item_id: itemId }); }
   function mestreUsarItem(monsterId, itemId, targetId, tx, ty, attackIndex) { send({ type: 'mestre_usar_item', monster_id: monsterId, item_id: itemId, target_id: targetId, tx, ty, attack_index: attackIndex }); }
   // Janela Manual: o monstro ataca um herói.
   function mestreAtacarMonstro(monsterId, targetId, attackIndex) {
@@ -2924,6 +3417,7 @@ const GS = (() => {
   }
   // Janela Manual: encerra a vez do monstro.
   function mestreEncerrarMonstro(monsterId) { send({ type: 'mestre_encerrar_monstro', monster_id: monsterId }); }
+  function mestreIaJoga(monsterId, opts) { send({ type: 'mestre_ia_joga', monster_id: monsterId, auto: !!(opts && opts.auto) }); }
   function mestreSelecionarTeste(monsterId) { send({ type: 'mestre_selecionar_teste', monster_id: monsterId }); }
   // Mesa livre do editor: posiciona um herói temporário, controlado pelo Mestre.
   function mestrePedirOpcoesHeroiTeste(classId) {
@@ -2935,6 +3429,39 @@ const GS = (() => {
   // Simulador descartável do editor. Estas mensagens são recusadas pelo
   // servidor fora de uma sala test_mode comandada pelo próprio Mestre.
   function testeIniciarCombate() { send({ type: 'teste_iniciar_combate' }); }
+  function testeBotLigar(heroId, ligado) { send({ type: 'teste_bot_ligar', hero_id: heroId, ligado: !!ligado }); }
+  // Bloco da IA dos heróis da mesa do editor ({herois, velocidade, rodando, relatorio}); vazio fora dela.
+  function bot() { return (gameState && gameState.bot) || { herois: [], velocidade: 'normal', rodando: false, relatorio: null }; }
+  function testeBotRodar() { send({ type: 'teste_bot_rodar' }); }
+  function testeBotParar() { send({ type: 'teste_bot_parar' }); }
+  function testeBotGrupo(ligado) { send({ type: 'teste_bot_grupo', ligado: !!ligado }); }
+  function testeMesaParar() { send({ type: 'teste_mesa_parar' }); }
+  // Linhas do relatório do "rodar tudo" ({chave, params}, sem texto fixo; o game.js traduz). Puro.
+  const BOT_ACOES = ['atacou', 'curou', 'moveu', 'recuou', 'abriu', 'invalida', 'erro'];
+  function linhasRelatorioBot(rel) {
+    if (!rel || typeof rel !== 'object' || !rel.resultado) return [];
+    const out = [{ chave: 'ui.bot.resultado.' + rel.resultado, params: {} }];
+    out.push({ chave: 'ui.bot.linha.rodadas', params: { n: Number(rel.rodadas) || 0 } });
+    out.push({ chave: 'ui.bot.linha.pv_final', params: { n: Number(rel.pv_final) || 0 } });
+    out.push({ chave: 'ui.bot.linha.mortes', params: { n: Number(rel.mortes) || 0 } });
+    for (const h of (Array.isArray(rel.herois) ? rel.herois : [])) {
+      if (h && h.vivo) out.push({ chave: 'ui.bot.linha.heroi_vivo', params: { nome: h.nome, pv: Number(h.pv_final) || 0 } });
+      else if (h) out.push({ chave: 'ui.bot.linha.heroi_caiu', params: { nome: h.nome } });
+    }
+    for (const o of (Array.isArray(rel.objetivos) ? rel.objetivos : [])) {
+      const m = /^secundario_(\d+)$/.exec(String(o.id));
+      out.push({ chave: 'ui.bot.linha.objetivo_' + (m ? 'secundario' : 'principal') + (o.feito ? '_feito' : '_pendente'),
+                 params: m ? { n: Number(m[1]) } : {} });
+    }
+    if (rel.travou_em) {
+      const [x, y] = Array.isArray(rel.travou_em.onde) ? rel.travou_em.onde : [];
+      out.push({ chave: 'ui.bot.linha.travou_em', params: { x, y } });
+      if (rel.travou_em.causa) out.push({ chave: 'ui.bot.causa.' + rel.travou_em.causa, params: {} });
+    }
+    const acoes = rel.acoes || {};
+    for (const k of BOT_ACOES) if (Number(acoes[k]) > 0) out.push({ chave: 'ui.bot.acao.' + k, params: { n: Number(acoes[k]) } });
+    return out;
+  }
   function testeEncerrarVez() { send({ type: 'teste_encerrar_vez' }); }
   function testeEncerrarCombate() { send({ type: 'teste_encerrar_combate' }); }
   function testeAcaoHeroi(heroId, action, data = {}) {
@@ -2948,7 +3475,9 @@ const GS = (() => {
   // aparece em players[] durante city/dungeon, só master_pid identifica).
   function isMaster() {
     const st = lobbyState || cityState || gameState;
-    return !!(st && st.master_pid && st.master_pid === myPid);
+    // Pela CONEXÃO: na mesa do editor o foco (myPid) vai ao herói de teste da vez e o Mestre
+    // continua Mestre. Sem connPid ainda (prévia, 1º estado), vale o myPid.
+    return !!(st && st.master_pid && st.master_pid === (connPid || myPid));
   }
   // O controle é do herói que lançou; no Solo com grupo vale para a conexão
   // inteira (o servidor aceita as ordens mestre_* vindas dela).
@@ -2957,6 +3486,17 @@ const GS = (() => {
       (gameState.command_control && ehMeuHeroi(gameState.command_control_pid)) ||
       (gameState.mind_control && ehMeuHeroi(gameState.mind_control_pid))
     ));
+  }
+  // Herói que o Mestre joga agora (Comando sobre herói); null se não há.
+  function heroiSobMeuControle(state) {
+    if (!state || !isMaster()) return null;
+    return (state.players || []).find(p => p && p.alive && p.controle_inimigo
+      && p.controle_inimigo.ativo && p.controle_inimigo.modo === 'mestre') || null;
+  }
+  // O dono deste herói está sob comando nesta vez (faixa "sob comando").
+  function heroiSobComando(state, pid) {
+    const p = state && (state.players || []).find(q => q && q.id === pid);
+    return !!(p && p.alive && p.controle_inimigo && p.controle_inimigo.ativo);
   }
   function canControlMonster() { return isMaster() || isCommandController(); }
   // Prévia do editor: injeta um game_state pelo MESMO caminho de um estado
@@ -2992,6 +3532,333 @@ const GS = (() => {
     const mm = masterManual();
     if (!mm) return false;
     return mm.acao == null || mm.acao === 'ataque';
+  }
+
+  // ── Ações do monstro na janela do Mestre (barra de ações) ──────────────────
+  // Decide, SEM tocar em DOM, o que o Mestre pode usar agora: ataques, habilidades e itens, com custo,
+  // recarga, cargas e o motivo de não poder. É o espelho do cliente de `_habilidade_ativavel_manual`
+  // (servidor, a autoridade): só decide o que fica clicável. As tabelas abaixo são as mesmas de
+  // `_MP_*` em game.js (a aba Ativo antiga) — `tools/test_acoes_monstro_cliente.js` prova que
+  // decidem igual; regra nova de ação do Mestre entra nas DUAS pontas (aqui e no servidor).
+  const _AM_HAB_EXTRAIDAS = ['mestre_dos_mortos', 'sopro_dragao', 'amaldicoar_monstro',
+    'golpe_brutal', 'desaparecer_nas_sombras', 'soltar_presa',
+    'golpe_devastador_troll', 'pressao_constante_troll',
+    'investida_brutal_troll', 'arremesso', 'dominar_morto_vivo', 'kobold_disparo_duplo',
+    'bardo_habilidade_instrumento',
+    'encantar_vampirico', 'encantar_area_vampirico', 'encantar_supremo_vampirico',
+    'hero_rogue_esconder_sombras', 'bandido_esconder_se', 'assassino_veneno_rapido', 'bardo_provocacao'];
+  const _AM_HAB_GIGANTE_TESTE = ['mira_certeira', 'investida_heroica', 'furia_berserker', 'arremesso_colossal'];
+  const _AM_ESMAGAR_PRESO = ['atq_mandibula', 'esmagar'];
+  const _AM_SACUDIDA_PRESA = ['sacudida_brutal'];
+  const _AM_TIRANO_TYPES = ['tiranossauro_rex', 'tirano_da_mata', 'tirano_ancestral'];
+  const _AM_NAO_IMPLEMENTADAS = [];
+
+  function _amCusto(a) {
+    if (a && a.source === 'heroi' && a.source_id === 'golpe_devastador') return 'bonus';
+    if (a && a.id === 'investida_brutal_troll') return 'livre';
+    const at = a && a.action_type;
+    if (at === 'acao_bonus') return 'bonus';
+    if (at === 'acao_livre') return 'livre';
+    return 'principal';
+  }
+  function _amAtivavel(a, monster, testMode) {
+    if (!a) return false;
+    if (_AM_NAO_IMPLEMENTADAS.includes(a.id)) return false;
+    if ((monster?.type === 'gigante_guerra' || monster?.type === 'ciclope')
+        && testMode && _AM_HAB_GIGANTE_TESTE.includes(a.id)) return true;
+    if (_AM_TIRANO_TYPES.includes(monster?.type)
+        && _AM_SACUDIDA_PRESA.includes(a.id)) return true;
+    if (_AM_HAB_EXTRAIDAS.includes(a.id) || _AM_ESMAGAR_PRESO.includes(a.id)) return true;
+    if (a.action_type === 'passiva') return false;
+    if (a.action_type === 'magia') return true;
+    if (a.save != null && a.dc != null) return true;
+    return a.source === 'heroi' || a.source === 'guilda';
+  }
+  function _amRecarga(monstro, id, estado) {
+    if (!monstro || !id) return 0;
+    const direto = Number(monstro.ability_cooldowns?.[id] || monstro.monster_ability_cooldowns?.[id] || 0);
+    if (direto > 0) return direto;
+    const prontoEm = Number(monstro.spell_cooldowns?.[id] || 0);
+    return prontoEm > 0 ? Math.max(0, prontoEm - Number(estado?.round || 0)) : 0;
+  }
+  // Estável: quem pode vem antes de quem não pode, sem reordenar o resto.
+  function _amOrdenar(lista) {
+    return lista.map((x, i) => [x, i]).sort((a, b) => (Number(b[0].pode) - Number(a[0].pode)) || (a[1] - b[1])).map(p => p[0]);
+  }
+  // m: monstro de state.monsters; mm: GS.masterManual() ou null; estado: game_state (lê test_mode e round).
+  // opcoes (opcional): {grimorio: {id: {tipo, nome, desc}}, implementadas: Set} — o catálogo de magias
+  // que o renderer conhece; sem ele as magias aparecem pelo id e nenhuma é recusada por "não implementada".
+  function acoesDoMonstro(m, mm, estado, opcoes) {
+    const testMode = !!estado?.test_mode;
+    const manual = !!(mm && mm.mid === m.id);
+    const principalGasta = !!(mm && mm.acao), bonusGasto = !!(mm && mm.bonus);
+    const out = { ataques: [], habilidades: [], itens: [], indisponiveis: [], magias: [] };
+    const cfgsMagia = Array.isArray(m.monster_spells) ? m.monster_spells.filter(c => c && c.id) : [];
+    const idsMagia = new Set(cfgsMagia.map(c => c.id));
+
+    const ataques = (m.attacks && m.attacks.length) ? m.attacks
+      : (m.atk_bonus != null ? [{ name: null, atk_bonus: m.atk_bonus, damage: m.damage, num_attacks: 1 }] : []);
+    ataques.forEach((a, i) => {
+      const total = Number(a.num_attacks || 1);
+      const cargas = manual ? ((mm.attack_charges || {})[String(i)] || 0) : total;
+      out.ataques.push({
+        id: 'ataque:' + i, indice: i, tipo: 'ataque', nome: a.name || '', nomeChave: a.name ? null : 'ui.mestre.ataque',
+        custo: 'principal', cargas, totalCargas: Math.max(cargas, total), recarga: 0, ativavel: true,
+        pode: manual && cargas > 0 && (mm.acao == null || mm.acao === 'ataque'), motivo: null, motivoParams: null,
+        descricao: '', alcance: a.range ?? null, areaRaio: null, emoji: a.range ? '🎯' : '⚔️', atkBonus: a.atk_bonus ?? null,
+      });
+    });
+
+    (m.special_abilities || []).forEach(a => {
+      if (!(_AM_ESMAGAR_PRESO.includes(a.id) || (a.action_type && a.action_type !== 'passiva'))) return;
+      // Magia como habilidade (Necromante): vai para a aba Magias; repetida na ficha de magias
+      // (Gigante Rúnico), fica só a entrada da ficha de magias.
+      const ehMagia = a.action_type === 'magia';
+      if (ehMagia && idsMagia.has(a.id)) return;
+      const naoImpl = _AM_NAO_IMPLEMENTADAS.includes(a.id);
+      const ativavel = _amAtivavel(a, m, testMode);
+      const custo = _amCusto(a);
+      const bloqueado = custo === 'principal' ? principalGasta : custo === 'bonus' ? bonusGasto : false;
+      const recarga = _amRecarga(m, a.id, estado);
+      const pode = manual && ativavel && !bloqueado && recarga <= 0;
+      const motivo = naoImpl ? 'ui.mestre.nao_implementada' : !ativavel ? 'ui.mestre.ia_apenas'
+        : recarga > 0 ? 'ui.mestre.recarga_n_rodadas' : bloqueado ? 'ui.mestre.acao_gasta' : null;
+      const e = {
+        id: a.id, tipo: 'habilidade', nome: a.name || a.id, nomeChave: null, custo, cargas: null, totalCargas: null,
+        recarga, ativavel, pode, motivo, motivoParams: motivo === 'ui.mestre.recarga_n_rodadas' ? { n: recarga } : null,
+        descricao: a.descricao || a.desc || '', alcance: a.range ?? null, areaRaio: a.area_raio ?? null, emoji: '✦',
+      };
+      if (ehMagia) { e.emoji = '✨'; out.magias.push(e); return; }
+      (naoImpl || !ativavel ? out.indisponiveis : out.habilidades).push(e);
+    });
+
+    // Magias da ficha (monster_spells): mesmos limites de _magia_monstro_disponivel e de
+    // handle_mestre_usar_magia no servidor (ação principal, recarga, usos, espaço de magia).
+    const grim = (opcoes && opcoes.grimorio) || {};
+    const impl = opcoes && opcoes.implementadas && typeof opcoes.implementadas.has === 'function' ? opcoes.implementadas : null;
+    const rodada = Number(estado?.round) || 0;
+    const espacoOk = m.spell_slots_per_combat == null || Number(m.spell_slots_remaining || 0) > 0
+      || ((m.equipped_items || []).includes('chapeu_arquimago') && rodada >= Number(m.kobold_mago_slot_arquimago_pronto_em || 0));
+    const magiasFicha = cfgsMagia.map(cfg => {
+      const g = grim[cfg.id] || {};
+      const naoImpl = !!(impl && !impl.has(cfg.id));
+      const semUso = ['utilidade', 'reacao'].includes(g.tipo);
+      const cooldown = cfg.limit_mode === 'cooldown';
+      const recarga = cooldown ? Math.max(0, Number((m.spell_cooldowns || {})[cfg.id] || 0) - rodada) : 0;
+      const usosMax = Math.max(1, Number(cfg.uses_per_combat || 1));
+      const usos = cooldown ? null : ((m.spell_uses || {})[cfg.id] ?? usosMax);
+      const semEspaco = cfg.source !== 'scroll' && !espacoOk;
+      const motivo = naoImpl ? 'ui.mestre.nao_implementada' : semUso ? 'ui.mestre.magia_sem_uso_manual'
+        : recarga > 0 ? 'ui.mestre.recarga_n_rodadas' : (usos != null && usos <= 0) ? 'ui.mestre.magia_sem_usos'
+        : semEspaco ? 'ui.mestre.magia_sem_espaco' : principalGasta ? 'ui.mestre.acao_gasta' : null;
+      return {
+        id: cfg.id, tipo: 'magia', nome: g.nome || cfg.id, nomeChave: null, custo: 'principal',
+        cargas: usos, totalCargas: usos == null ? null : usosMax, recarga, ativavel: !naoImpl && !semUso,
+        pode: manual && motivo == null, motivo, motivoParams: motivo === 'ui.mestre.recarga_n_rodadas' ? { n: recarga } : null,
+        descricao: g.desc || g.descricao || '', alcance: null, areaRaio: null, emoji: g.icone || '✨',
+      };
+    });
+    out.magias = [...magiasFicha, ...out.magias];
+
+    (m.equipment_consumables || []).forEach(it => {
+      const principal = it.effect === 'throwable' || it.effect === 'scroll';
+      const inutil = !efeitoItemMonstroUsavel(it.effect);
+      const venenoLivre = it.effect === 'coat_poison' && (m.special_abilities || []).some(a => a.id === 'envenenar_arma');
+      const bloqueado = principal ? principalGasta : (bonusGasto && !venenoLivre);
+      const e = {
+        id: it.id, tipo: 'item', nome: it.name || it.id, nomeChave: null,
+        custo: principal ? 'principal' : venenoLivre ? 'livre' : 'bonus', cargas: null, totalCargas: null, recarga: 0,
+        ativavel: !inutil, pode: manual && !inutil && !bloqueado,
+        motivo: inutil ? 'ui.mestre.sem_efeito_em_monstros' : (bloqueado ? 'ui.mestre.acao_gasta' : null), motivoParams: null,
+        descricao: it.descricao || it.desc || '', alcance: null, areaRaio: null, emoji: it.emoji || '🎒',
+      };
+      (inutil ? out.indisponiveis : out.itens).push(e);
+    });
+
+    out.ataques = _amOrdenar(out.ataques);
+    out.habilidades = _amOrdenar(out.habilidades);
+    out.itens = _amOrdenar(out.itens);
+    return out;
+  }
+
+  // Espelho de GameRoom.MONSTRO_EFEITOS_ITEM (server.py): o que o monstro do Mestre sabe aplicar.
+  // Mudou a tabela no servidor, mude aqui.
+  const _EFEITOS_ITEM_MONSTRO = new Set(['heal', 'regeneration', 'atk_bonus', 'antidote', 'coat_poison',
+    'veil_shadow', 'invisibility', 'darkness_mantle', 'arcane_barrier_potion', 'elemental_resistance_potion',
+    'throwable', 'scroll']);
+  // Cartões do painel "Envenenar" do monstro: um por ataque com dado; quem já tem veneno fica bloqueado.
+  function venenoAlvosMonstro(m) {
+    return ((m && m.attacks) || []).map((a, attackIndex) => ({ a, attackIndex }))
+      .filter(({ a }) => a && (a.damage || a.damage_dice))
+      .map(({ a, attackIndex }) => {
+        const cargas = Array.isArray(a.poison_slots) ? a.poison_slots.length : 0;
+        return { attackIndex, nome: a.name || '', cargas, bloqueado: cargas > 0, motivo: cargas > 0 ? 'ui.mestre.veneno_ativo' : null };
+      });
+  }
+  function efeitoItemMonstroUsavel(effect) { return _EFEITOS_ITEM_MONSTRO.has(effect); }
+
+  // Monstro que a barra do Mestre mostra: o da janela Manual do Mestre (master_manual). Comando e
+  // Dominar Mente chegam em outras chaves (command_control/mind_control) e não entram aqui.
+  function monstroDaBarraMestre(state) {
+    if (!state || !isMaster()) return null;
+    const mm = state.master_manual;
+    if (!mm || !mm.mid) return null;
+    const m = (state.monsters || []).find(x => x.id === mm.mid);
+    return m && m.hp > 0 ? m : null;
+  }
+
+  // Opções da aba IA da barra do Mestre. m: monstro; mm: master_manual (ou null).
+  //  jogaEste: "A IA joga este turno" (só antes de o Mestre agir no monstro);
+  //  depoisAuto: "Deixar com a IA daqui para frente" (vale a qualquer momento da janela;
+  //  tambemJogaAgora diz se a IA já joga este turno ou só a partir do próximo).
+  function opcoesIa(m, mm) {
+    const daJanela = !!(mm && m && mm.mid === m.id);
+    return {
+      jogaEste: { habilitado: daJanela && !mm.tocou, motivo: daJanela && mm.tocou ? 'ui.mestre.ia.ja_agiu' : null },
+      depoisAuto: { habilitado: daJanela, tambemJogaAgora: daJanela && !mm.tocou },
+    };
+  }
+
+  // Inventário do monstro em slots, como o do herói (ficha e menu Itens do Mestre). Só organiza o que o
+  // monstro já carrega: equipamento (equipment_items/equipped_weapon) nos slots do herói, consumíveis
+  // na bolsa e munição em pilhas de até 20, como a mão do escudo do herói. null = nada a mostrar.
+  const MUNICAO_PILHA_MAX_MONSTRO = 20;
+  // Status temporários do monstro (poções, magias de item, venenos nas armas): uma entrada por efeito.
+  // `bonus_pocao` = o que o bônus de ataque tem além do que o equipamento concede (_equip_aplicado).
+  function statusTemporariosMonstro(m, rodada) {
+    if (!m) return [];
+    const out = [];
+    const add = (id, icone, rodadas, params) => out.push({ id, icone, nomeChave: 'ui.mestre.status.' + ((params && params.chave) || id), rodadas: rodadas == null ? null : rodadas, params: params || {} });
+    if (Number(m.invisivel_magico_rodadas) > 0) add('invisivel', '🫥', Number(m.invisivel_magico_rodadas));
+    if (m.oculto_vela) add('oculto_vela', '🕯️', m.oculto_item_expira_em != null ? Math.max(0, Number(m.oculto_item_expira_em) - Number(rodada || 0)) : null);
+    if (Number(m.barreira_arcana_rodadas) > 0) add('barreira', '🛡️', Number(m.barreira_arcana_rodadas), { n: Number(m.barreira_arcana_reducao) || 0 });
+    const prot = m.protecao_pocoes_elementais || {};
+    Object.keys(prot).forEach(el => { const p = prot[el] || {}; if (Number(p.rodadas) > 0) add('resistencia_' + el, '🧪', Number(p.rodadas), { chave: 'resistencia', elemento: el, restante: p.restante, max: p.max }); });
+    if (Number(m.visao_escuro_rodadas) > 0) add('visao_escuro', '👁️', Number(m.visao_escuro_rodadas));
+    if (Number(m.potion_regen_pool) > 0) add('regeneracao', '🌿', null, { n: Number(m.potion_regen_pool) });
+    const extraAtk = Number(m.equipment_attack_bonus || 0) - Number((m._equip_aplicado || {}).atk || 0);
+    if (extraAtk > 0) add('bonus_pocao', '🍷', null, { n: extraAtk });
+    (m.attacks || []).forEach((a, i) => { const n = Array.isArray(a && a.poison_slots) ? a.poison_slots.length : 0; if (n > 0) add('veneno_' + i, '☠️', null, { chave: 'veneno', ataque: a.name || '', n }); });
+    return out;
+  }
+
+  const _SLOTS_VESTIVEIS_MONSTRO = new Set(['weapon', 'off_hand', 'armor', 'head', 'boots', 'ring']);
+  function inventarioMonstro(m) {
+    if (!m) return null;
+    const equip = Array.isArray(m.equipment_items) ? m.equipment_items.filter(Boolean) : [];
+    if (m.equipped_weapon && !equip.some(i => i.id === m.equipped_weapon.id)) equip.unshift(m.equipped_weapon);
+    // Instrumento do Bardo/Xamã: vive na mão do escudo, como o do herói.
+    if (m.bardo_instrumento && m.bardo_instrumento.base && !equip.some(i => i.id === m.bardo_instrumento.id)) equip.push(m.bardo_instrumento);
+    const bolsa = Array.isArray(m.equipment_consumables) ? m.equipment_consumables.filter(Boolean) : [];
+    // Equipamento carregado e não vestido (o Mestre veste pelo gesto; ver mestre_equipar_item).
+    if (Array.isArray(m.equipment_bag_gear)) m.equipment_bag_gear.filter(Boolean).forEach(it => bolsa.push({ ...it, equipavel: true }));
+    const municao = [];
+    const empilhar = (nome, emoji, total, especial, tipo, nomeChave) => {
+      let resta = Math.max(0, Math.trunc(Number(total)) || 0);
+      while (resta > 0) {
+        const n = Math.min(MUNICAO_PILHA_MAX_MONSTRO, resta);
+        municao.push({ tipo, nome, nomeChave, emoji, count: n, max: MUNICAO_PILHA_MAX_MONSTRO, especial });
+        resta -= n;
+      }
+    };
+    if (m.municao_arqueiro && Number(m.flechas) > 0) {
+      empilhar(m.municao_arqueiro.name || m.municao_arqueiro.id, m.municao_arqueiro.emoji || '🏹', m.flechas,
+        m.municao_arqueiro.id !== 'flechas', m.municao_arqueiro.ammo_type || m.municao_arqueiro.id);
+    } else if (Number(m.flechas) > 0) {
+      empilhar('flechas', '🏹', m.flechas, false, 'flechas', 'ui.mestre.inv.mun.flechas');
+    }
+    // Gilo guarda a munição em contadores próprios (30 incendiários e 10 alquímicos no começo).
+    empilhar('Virotes Incendiários', '🔥', m.gilo_virotes_incendiarios, true, 'virote_incendiario', 'ui.mestre.inv.mun.incendiarios');
+    empilhar('Virotes Alquímicos', '🧪', m.gilo_virotes_alquimicos, true, 'virote_alquimico', 'ui.mestre.inv.mun.alquimicos');
+    const virotes = Math.max(0, Math.trunc(Number(m.virotes)) || 0);
+    if (virotes > 0) {
+      const esp = Math.min(virotes, Math.max(0, Math.trunc(Number(m.virotes_especiais_count)) || 0));
+      empilhar('virotes', '🏹', virotes - esp, false, 'virotes', 'ui.mestre.inv.mun.virotes');
+      if (esp > 0) empilhar(String(m.virotes_especiais_tipo || 'virotes'), '✨', esp, true, m.virotes_especiais_tipo || 'virotes');
+    }
+    const slots = ['weapon', 'off_hand', 'armor', 'head', 'boots'].map(id => ({ id, item: null }));
+    const extras = [];
+    const porId = id => slots.find(s => s.id === id);
+    for (const it of equip) {
+      const cat = _slotCategoryForItem(it);
+      const alvo = cat === 'weapon' && porId('weapon').item ? 'off_hand' : cat;
+      const s = porId(alvo);
+      if (s && !s.item) { s.item = it; if (_SLOTS_VESTIVEIS_MONSTRO.has(cat) && !it.tipo_item) s.desequipavel = true; } else extras.push(it);
+    }
+    if (!equip.length && !bolsa.length && !municao.length) return null;
+    const mostrarExtras = extras.map((item, i) => ({ id: 'extra' + (i + 1), item }));
+    return { slots: slots.concat(mostrarExtras), bolsa, municao, pilhaMax: MUNICAO_PILHA_MAX_MONSTRO };
+  }
+
+  // Resumo dos espaços de magia de um monstro conjurador (cartão e ficha do Mestre), como o cartão do
+  // Mago/Clérigo mostra os slots. Espelha _debitar_magia_monstro / _monster_spell_slot_available:
+  //  - reserva (spell_slots_per_combat): um conjunto de espaços do combate, dividido por todas as magias;
+  //    o Chapéu do Arquimago dá um espaço extra que volta 20 rodadas depois de usado;
+  //  - por magia: usos por combate (spell_uses) ou recarga (spell_cooldowns); pergaminho não gasta nada.
+  // null = monstro sem magia e sem reserva. Puro: recebe a rodada de quem chama.
+  function espacosMagiaMonstro(m, rodada) {
+    if (!m) return null;
+    const cfgs = Array.isArray(m.monster_spells) ? m.monster_spells.filter(c => c && c.id) : [];
+    const temReserva = m.spell_slots_per_combat != null;
+    if (!cfgs.length && !temReserva) return null;
+    const agora = Number(rodada) || 0;
+    let pool = null;
+    if (temReserva) {
+      const total = Math.max(0, Math.trunc(Number(m.spell_slots_per_combat)) || 0);
+      const bruto = m.spell_slots_remaining == null ? total : Math.trunc(Number(m.spell_slots_remaining)) || 0;
+      pool = { total, restantes: Math.max(0, Math.min(total, bruto)) };
+    }
+    let chapeu = null;
+    if (Array.isArray(m.equipped_items) && m.equipped_items.includes('chapeu_arquimago')) {
+      const prontoEm = Number(m.kobold_mago_slot_arquimago_pronto_em) || 0;
+      chapeu = { pronto: agora >= prontoEm, voltaEm: Math.max(0, prontoEm - agora) };
+    }
+    const magias = cfgs.map(cfg => {
+      if (cfg.source === 'scroll') return { id: cfg.id, modo: 'pergaminho', usos: null, usosMax: null, recarga: 0 };
+      if (cfg.limit_mode === 'cooldown') {
+        const ate = Number((m.spell_cooldowns || {})[cfg.id]) || 0;
+        return { id: cfg.id, modo: 'recarga', usos: null, usosMax: null, recarga: Math.max(0, ate - agora) };
+      }
+      const usosMax = Math.max(1, Number(cfg.uses_per_combat) || 1);
+      const restante = (m.spell_uses || {})[cfg.id];
+      return { id: cfg.id, modo: 'usos', usos: restante == null ? usosMax : Math.max(0, Number(restante) || 0), usosMax, recarga: 0 };
+    });
+    return { pool, chapeu, magias };
+  }
+
+  // Controle de altura do monstro voador na barra do Mestre (espelho de handle_alterar_altura com
+  // monster_id). null quando o monstro não voa ou não é o da janela Manual. Puro.
+  function opcoesAlturaMonstro(m, mm) {
+    if (!m || !m.voo || !mm || mm.mid !== m.id) return null;
+    const lim = v => Math.max(0, Math.min(10, Math.trunc(Number(v) || 0)));
+    const altura = lim(m.altura);
+    const max = m.altura_max == null ? 10 : lim(m.altura_max);
+    const custo = Math.max(1, Math.min(10, Math.trunc(Number(m.custo_mov_altura) || 1)));
+    const fixa = m.pode_alterar_altura === false;
+    const preso = !!(m.perde_turno || m.preso);
+    const semMov = Math.max(0, Number(mm.moves_left) || 0) < custo;
+    const motivo = (noLimite, chaveLimite) => fixa ? 'ui.mestre.a_altura_desta_criatura_e_fixa'
+      : preso ? 'ui.mestre.altura_imobilizado' : noLimite ? chaveLimite : semMov ? 'ui.mestre.altura_sem_movimento' : null;
+    const motivoSubir = motivo(altura >= max, 'ui.mestre.altura_no_teto');
+    const motivoDescer = motivo(altura <= 0, 'ui.mestre.altura_no_chao');
+    const faixa = faixaAlturaQueda(altura);
+    return {
+      altura, max, custo, fixa,
+      podeSubir: motivoSubir == null, podeDescer: motivoDescer == null, motivoSubir, motivoDescer,
+      risco: faixa ? { faixa, expressao: expressaoDanoQueda(altura, m) } : null,
+    };
+  }
+
+  // Fila de iniciativa da MESA DO EDITOR ("Testar como Mestre"): o servidor mantém uma fila própria em
+  // test_combat (heróis-teste e monstros, kind 'hero'|'monster'); a coluna de iniciativa lê o mesmo
+  // formato da partida real ({kind:'player'|'monster', id}). null quando não há combate de teste ativo.
+  function filaIniciativaMesa(state) {
+    const tc = state && state.test_mode ? state.test_combat : null;
+    if (!tc || !tc.active || !Array.isArray(tc.queue)) return null;
+    const idx = Number(tc.index);
+    if (!Number.isInteger(idx) || idx < 0 || idx >= tc.queue.length) return null;
+    const conv = e => ({ kind: e.kind === 'hero' ? 'player' : e.kind, id: e.id });
+    return { order: tc.queue.map(conv), current: conv(tc.queue[idx]) };
   }
 
   // ── Tutorial ── Lição pendente do MEU herói, ou null. Leitura pura: o bloco
@@ -3127,7 +3994,9 @@ const GS = (() => {
     return out;
   }
   function sorrateiroAtivo() {
-    return guildEquipOf(myPid).tecnicas.includes('sorrateiro');
+    const player = (gameState?.players || []).find(p => p?.id === myPid);
+    return guildEquipOf(myPid).tecnicas.includes('sorrateiro')
+      || tecnicasConcedidasPorItem(player).includes('sorrateiro');
   }
 
   // ── Instrumentos do Bardo (Fase 1/2) ─────────────────────────────────────
@@ -3188,10 +4057,10 @@ const GS = (() => {
   // Fase 5 (Gaita/Improviso) — mira, em sequência, os passos pendentes da
   // cascata (res 7/9/11: Nota Cortante/Réquiem/Chamado do General
   // improvisados). O servidor resolve o 1º da fila (FIFO) a cada chamada.
-  function improvisoAlvo(targetId, dir) {
+  function improvisoAlvo(targetId, dir, skip = false) {
     send({ type: 'improviso_alvo',
            target_id: targetId != null ? targetId : null,
-           dir: dir || null });
+           dir: dir || null, skip });
   }
   function improvisoEncoreChoice(requestId, choice) {
     send({ type: 'improviso_encore_choice', request_id: requestId, choice });
@@ -3968,23 +4837,53 @@ const GS = (() => {
   // munição que o servidor aceita preparar. Puro (só lê `me` e `opts`); o servidor
   // continua sendo quem valida. opts: {metodo:'frasco'|'veneno_rapido', venenoId,
   // doisVenenos, maxPorFrasco}.
+  // ── Abas do Mercador ────────────────────────────────────────────────────────
+  // A ORDEM é índice de lógica (shopTabIdx): trocar a ordem aqui já reordena as abas na
+  // tela e as comparações do render, que usam o id e não o número. "vender" é sempre a última.
+  const ABAS_MERCADOR = ['elmos', 'aneis', 'botas', 'talismas_amuletos', 'mochila_carga',
+    'grimorios', 'outros_equipamentos', 'consumiveis', 'instrumentos', 'arremessaveis', 'venenos',
+    'pergaminhos', 'vender'];
+  // Em qual aba do Mercador um item é vendido. Toda a lista cai em alguma aba (o que não
+  // tem regra própria vai para "outros_equipamentos" se se equipa, ou "consumiveis" se não).
+  function abaMercadorDoItem(item) {
+    if (!item) return 'consumiveis';
+    if (item.tipo_item === 'instrumento') return 'instrumentos';
+    if (item.effect === 'throwable') return 'arremessaveis';
+    if (item.effect === 'coat_poison') return 'venenos';
+    if (item.effect === 'scroll') return 'pergaminhos';
+    const slot = item.item_slot;
+    if (slot === 'head') return 'elmos';
+    if (slot === 'ring') return 'aneis';
+    if (slot === 'boots') return 'botas';
+    if (slot === 'item') {
+      if (item.effect === 'bagslots' || item.effect === 'utility_belt') return 'mochila_carga';
+      const id = String(item.id || '');
+      if (/^(talisma_|amulet|relicario_)/.test(id)) return 'talismas_amuletos';
+      return 'outros_equipamentos';
+    }
+    // Grimórios (efeito grimoire) e a Bola de Cristal ocupam a mão do escudo e ficam juntos.
+    if (item.effect === 'grimoire' || item.effect === 'crystal_ball_clairvoyance') return 'grimorios';
+    if (slot && slot !== 'bag') return 'outros_equipamentos';
+    return 'consumiveis';
+  }
+
   function venenoAlvos(me, opts) {
     opts = opts || {};
     const metodo = opts.metodo || 'frasco';
     const maxFrasco = Number(opts.maxPorFrasco) || 10;
     const limiteDistintos = opts.doisVenenos ? 2 : 1;
     const MUNICAO = {
-      arco_curto: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2'],
-      arco_composto_curto: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2'],
-      longbow: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2'],
-      arco_composto_longo: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2'],
-      arco_bruto_combatente: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2'],
-      besta: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2'],
-      besta_pesada: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2'],
-      besta_repetidora_patrulha: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2'],
-      besta_repetidora_guerra: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2'],
-      hand_crossbow: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2'],
-      besta_duelista: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2'],
+      arco_curto: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2', 'flechas_cristal_actus', 'flechas_cristal_fragmentacao'],
+      arco_composto_curto: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2', 'flechas_cristal_actus', 'flechas_cristal_fragmentacao'],
+      longbow: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2', 'flechas_cristal_actus', 'flechas_cristal_fragmentacao'],
+      arco_composto_longo: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2', 'flechas_cristal_actus', 'flechas_cristal_fragmentacao'],
+      arco_bruto_combatente: ['flechas', 'flechas_incendiarias', 'flechas_prata', 'flechas_explosivas', 'flechas_magicas', 'flechas_magicas_mais_2', 'flechas_cristal_actus', 'flechas_cristal_fragmentacao'],
+      besta: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2', 'virotes_cristal_actus', 'virotes_cristal_fragmentacao'],
+      besta_pesada: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2', 'virotes_cristal_actus', 'virotes_cristal_fragmentacao'],
+      besta_repetidora_patrulha: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2', 'virotes_cristal_actus', 'virotes_cristal_fragmentacao'],
+      besta_repetidora_guerra: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2', 'virotes_cristal_actus', 'virotes_cristal_fragmentacao'],
+      hand_crossbow: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2', 'virotes_cristal_actus', 'virotes_cristal_fragmentacao'],
+      besta_duelista: ['virotes', 'virotes_incendiarios', 'virotes_prata', 'virotes_explosivos', 'virotes_magicos', 'virotes_magicos_mais_2', 'virotes_cristal_actus', 'virotes_cristal_fragmentacao'],
     };
     const gear = (me && me.gear) || {};
     // O item inicial da mão principal pode vir reduzido em gear.weapon (sem dado de dano): completa
@@ -4155,12 +5054,28 @@ const GS = (() => {
     if (gameState.animados_turn != null && gameState.animados_turn === myPid) return null;
     const myP = gameState.players.find(p => p.id === myPid && p.alive);
     if (!myP) return null;
+    const monstroNaCasa = () => gameState.monsters.find(m => m.hp > 0
+      && !monstroOcultoParaHeroi(gameState, m, myPid)
+      && monsterTiles(m).some(([bx, by]) => bx === tx && by === ty));
+
+    // Herói sob controle inimigo (Comando): clicar num aliado vivo ao alcance da arma é um ataque a ele.
+    if (myP.controle_inimigo && myP.controle_inimigo.ativo && !myP.action_done
+        && !pendingInstrumento && !pendingSkill && !pendingThrow) {
+      const aliado = gameState.players.find(q => q.id !== myP.id && q.alive && q.pos
+        && q.pos[0] === tx && q.pos[1] === ty);
+      if (aliado) {
+        const w = myP.weapon || {};
+        const alcance = Number(w.range) || (w.reach === 'lanca' || w.reach === 'cajado' ? 2 : 1);
+        const dist = Math.max(Math.abs(myP.pos[0] - tx), Math.abs(myP.pos[1] - ty));
+        if (dist <= alcance && (dist <= 1 || hasLineOfSight(gameState, myP.pos[0], myP.pos[1], tx, ty)))
+          return { type: 'attack', targetId: aliado.id, targetPos: [tx, ty] };
+      }
+    }
 
     // ── Pending-skill targeting ──────────────────────────────────────────────
     if (pendingInstrumento) {
       const inst = pendingInstrumento;
-      const m = gameState.monsters.find(mm => mm.hp > 0 &&
-        monsterTiles(mm).some(([bx, by]) => bx === tx && by === ty));
+      const m = monstroNaCasa();
       if (m) {
         const distancia = Math.max(Math.abs(myP.pos[0] - tx), Math.abs(myP.pos[1] - ty));
         const alcance = (inst.alcance || 0) - custoVerticalTerreno(
@@ -4192,8 +5107,7 @@ const GS = (() => {
       const ddx  = Math.abs(myP.pos[0] - tx);
       const ddy  = Math.abs(myP.pos[1] - ty);
       const alvoAltura = alvo === 'area' ? 0 : (() => {
-        const alvoMonstro = gameState.monsters.find(mm => mm.hp > 0 &&
-          monsterTiles(mm).some(([bx, by]) => bx === tx && by === ty));
+        const alvoMonstro = monstroNaCasa();
         return alvoMonstro ? alturaDe(alvoMonstro) : 0;
       })();
       const alcance = Number(th.alcance || 0) - custoVerticalTerreno(
@@ -4206,8 +5120,7 @@ const GS = (() => {
         return { type: 'throw_blocked' };
       }
       // ataque_alvo (Sub-projeto A): precisa de um monstro na casa.
-      const m = gameState.monsters.find(m => m.hp > 0 &&
-        monsterTiles(m).some(([bx, by]) => bx === tx && by === ty));
+      const m = monstroNaCasa();
       if (m) {
         if (inRange && losOk) return { type: 'throw', itemId: th.id, targetId: m.id, targetPos: [tx, ty] };
         return { type: 'throw_blocked' };   // fora de alcance / parede
@@ -4244,8 +5157,7 @@ const GS = (() => {
     }
 
     // ── Attack monster in range ──────────────────────────────────────────────
-    const monster = gameState.monsters.find(m => m.hp > 0 &&
-      monsterTiles(m).some(([bx, by]) => bx === tx && by === ty));
+    const monster = monstroNaCasa();
     if (monster && !myP.action_done) {
       if (myP.engolido && monster.id === myP.engolido_por)
         return { type: 'attack', targetId: monster.id, targetPos: [tx, ty] };
@@ -4286,6 +5198,7 @@ const GS = (() => {
     if (!hero) return null;
 
     const monster = (gameState.monsters || []).find(m => m && m.hp > 0 &&
+      !monstroOcultoParaHeroi(gameState, m, heroId) &&
       monsterTiles(m).some(([bx, by]) => bx === tx && by === ty));
     if (monster && !hero.action_done) {
       if (hero.engolido && monster.id === hero.engolido_por)
@@ -4387,7 +5300,13 @@ const GS = (() => {
     // ── Linha de visão (paredes/portas barram ataques/magias à distância) ──
     hasLineOfSight,
     sombraDeObjetos,
+    AREA_ALCANCE,
+    atingidosNaArea, monstroOcultoParaHeroi,
     coberturaBaixa,
+    setorAtaque,
+    bonusPosicional,
+    facingDe,
+    girarDirecao,
     custoVerticalTerreno,
     diferencaVerticalTerreno,
     degrausCorpoACorpo,
@@ -4529,6 +5448,14 @@ const GS = (() => {
     animadoAtual,
     animadoPendenteParaEncerrar,
     endTurn,
+    desfazerMovimento,
+    esperarVez,
+    fichasDosServos,
+    ataquesDoServo,
+    condicoesDe,
+    chaveAvisoCondicao,
+    decidirAviso,
+    filaAposEsperar,
     sceneChoice,
     sceneTest,
     sceneEnd,
@@ -4631,12 +5558,43 @@ const GS = (() => {
     mestreUsarHabilidade,
     mestreUsarMagia,
     mestreUsarItem,
+    mestreEquiparItem,
+    heroiSobMeuControle,
+    heroiSobComando,
+    mestrePegarItem,
+    cenaMonstros,
+    cenaItens,
+    mestreCenaCriarMonstro,
+    mestrePremioCatalogo,
+    mestrePremio,
+    premioItens,
+    mestreRolar,
+    filtrarMonstros,
+    mestreDesfazerMovimento,
+    mestreFila,
+    filaAgrupada,
+    mestreCenaRemoverMonstro,
+    mestreCenaMoverMonstro,
+    mestreCenaSetPv,
+    mestreCenaDarItem,
+    mestreCenaLargarItem,
+    itemDoChaoAoAlcanceDoMonstro,
+    statusTemporariosMonstro,
+    mestreDesequiparItem,
     mestreAtacarMonstro,
     mestreEncerrarMonstro,
+    mestreIaJoga,
     mestreSelecionarTeste,
     mestrePedirOpcoesHeroiTeste,
     mestreAdicionarHeroiTeste,
     testeIniciarCombate,
+    testeBotLigar,
+    testeBotRodar,
+    testeBotParar,
+    testeBotGrupo,
+    testeMesaParar,
+    linhasRelatorioBot,
+    bot,
     testeEncerrarVez,
     testeEncerrarCombate,
     testeAcaoHeroi,
@@ -4647,9 +5605,18 @@ const GS = (() => {
     canControlMonster,
     masterManualMid,
     masterManual,
+    monstroDaBarraMestre,
+    opcoesIa,
     masterManualMovePaths,
     masterAttackCharges,
     masterPodeAtacar,
+    acoesDoMonstro,
+    efeitoItemMonstroUsavel,
+    venenoAlvosMonstro,
+    opcoesAlturaMonstro,
+    espacosMagiaMonstro,
+    inventarioMonstro,
+    filaIniciativaMesa,
     licaoAtual, repetirTutorial, podeRepetirTutorial, avancarPasso,
 
     // ── Prévia do editor (index.html?preview=1) ──
@@ -4736,6 +5703,9 @@ const GS = (() => {
     pedirIntencoes,
     intencoes,
     danoMedioPrevisao,
+    faixaDanoPrevisao,
+    contaAtaque,
+    linhasResumoMissao,
     getWarriorFuriaAttacks,
     setWarriorFuriaAttacks,
     clearWarriorSelected,
@@ -4760,6 +5730,8 @@ const GS = (() => {
     ladinoVenenoMaxHits,
     ladinoVeneno2Slots,
     venenoAlvos,
+    ABAS_MERCADOR,
+    abaMercadorDoItem,
     ladinoEsconderBonus,
     ladinoEsconderLivre,
     ladinoEsconderRevelaCA,

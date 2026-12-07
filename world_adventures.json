@@ -423,10 +423,12 @@
           "slides": [
             {
               "text": "A Estrada do Vau atravessa o bosque a leste de Alva e Luz. Há três luas nenhuma caravana chega do outro lado.",
+              "image": "assets/story/sombras_estrada_vau_herois.png",
               "fit": "contain"
             },
             {
               "text": "Na curva do rio, uma carroça tombada. Cordas cortadas. E, entre as árvores, o brilho de olhos pequenos e amarelos.",
+              "image": "assets/story/sombras_vau_carroca_dia.png",
               "fit": "contain"
             }
           ],
@@ -436,7 +438,8 @@
           "slides": [
             {
               "text": "— Não era só roubo — diz Tomé, esfregando os pulsos. — Eles levavam a carga para as velhas minas de Pedra-Funda. Falavam de uma garra negra.",
-              "fit": "contain"
+              "fit": "contain",
+              "image": "assets/story/sombras_vau_tome_nao_era_roubo.webp"
             }
           ]
         }
@@ -448,7 +451,7 @@
       "dados": ""
     },
     "oculto_ate_liberar": true,
-    "ocultar_apos_concluir": false,
+    "ocultar_apos_concluir": true,
     "revisitavel": false,
     "so_na_cidade": false,
     "outro_rota": "",
@@ -476,10 +479,12 @@
           "slides": [
             {
               "text": "As minas de Pedra-Funda foram abandonadas quando a veia de prata secou. Agora, dizem os mineiros, a montanha voltou a ranger à noite.",
+              "image": "assets/story/sombras_minas_chegada_noite.png",
               "fit": "contain"
             },
             {
               "text": "Pegadas miúdas e rastros de carga arrastada descem para o escuro.",
+              "image": "assets/story/sombras_minas_rastros_tocha.png",
               "fit": "contain"
             }
           ],
@@ -489,6 +494,7 @@
           "slides": [
             {
               "text": "No cofre, frascos que os kobolds nunca entenderam — ácido e óleo — e um bilhete com o sinal de uma garra negra: o Covil, e um guardião que não morre.",
+              "image": "assets/story/sombras_minas_cofre_bilhete.png",
               "fit": "contain"
             }
           ]
@@ -529,10 +535,12 @@
           "slides": [
             {
               "text": "O Covil da Garra Negra fica numa fortaleza em ruínas, na encosta sobre as minas.",
+              "image": "assets/story/sombras_covil_fortaleza_noite.png",
               "fit": "contain"
             },
             {
               "text": "Daqui não há volta até o fim: os andares se emendam, e o que for gasto lá dentro não se recupera.",
+              "image": "assets/story/sombras_covil_entrada.png",
               "fit": "contain"
             }
           ],
@@ -542,6 +550,7 @@
           "slides": [
             {
               "text": "A escadaria desce para o calor. Cheiro de fumaça e de carne podre. Algo enorme respira lá embaixo.",
+              "image": "assets/story/sombras_covil_escadaria.png",
               "fit": "contain"
             }
           ]
@@ -554,10 +563,12 @@
           "slides": [
             {
               "text": "No Trono de Pedra, entre braseiros, o guardião se levanta: um troll. As feridas que os heróis abrem se fecham diante dos olhos.",
+              "image": "assets/story/sombras_trono_troll.png",
               "fit": "contain"
             },
             {
               "text": "Ácido e fogo. É o que diz o bilhete. É o que sobrou do cofre.",
+              "image": "assets/story/sombras_trono_acido_fogo.png",
               "fit": "contain"
             }
           ],
@@ -567,6 +578,7 @@
           "slides": [
             {
               "text": "O troll tomba de vez. O bando da Garra Negra se desfaz na noite.",
+              "image": "assets/story/sombras_trono_vitoria.png",
               "fit": "contain"
             }
           ]
@@ -586,10 +598,12 @@
       "slides": [
         {
           "text": "Parabéns, heróis! A Garra Negra caiu, e as estradas de Alva e Luz estão seguras outra vez. Missão cumprida.",
+          "image": "assets/story/sombras_final_garra_negra.png",
           "fit": "contain"
         },
         {
           "text": "Semanas depois, as caravanas voltam a cruzar o Vau. Em Alva e Luz, o nome do grupo corre de mesa em mesa na taverna.",
+          "image": "assets/story/sombras_caravanas_volta_alva.png",
           "fit": "contain"
         },
         {
@@ -602,10 +616,12 @@
             "fato": "",
             "aventura_id": ""
           },
-          "negar": true
+          "negar": true,
+          "image": "assets/story/sombras_covil_estante_segredo.webp"
         },
         {
           "text": "Outras estradas esperam por vocês no mapa.",
+          "image": "assets/story/sombras_fim_novas_estradas_taverna.png",
           "fit": "contain"
         }
       ]
@@ -900,8 +916,24 @@
       {
         "file": "casa_secreta.json",
         "encadear": true,
-        "intro": "A casa fica numa viela de Alva e Luz. As janelas estão fechadas e o ar cheira a poeira e a algo pior.",
-        "outro": "Com a carta no bolso, vocês deixam a viela e tomam a estrada leste, até onde as muralhas de Alva e Luz ficam para trás. Os campos se abrem, o vento traz cheiro de feno e de cinza fria, e ao longe surge uma cerca torta, um celeiro e uma casa sem luz: a Fazenda do Leste."
+        "intro": {
+          "slides": [
+            {
+              "text": "A casa fica numa viela de Alva e Luz. As janelas estão fechadas e o ar cheira a poeira e a algo pior.",
+              "image": "assets/story/casa_da_viela_herois.png",
+              "fit": "cover"
+            }
+          ]
+        },
+        "outro": {
+          "slides": [
+            {
+              "text": "Com a carta no bolso, vocês deixam a viela e tomam a estrada leste, até onde as muralhas de Alva e Luz ficam para trás. Os campos se abrem, o vento traz cheiro de feno e de cinza fria, e ao longe surge uma cerca torta, um celeiro e uma casa sem luz: a Fazenda do Leste.",
+              "image": "assets/story/elara_fazenda_celeiro_avistamento.png",
+              "fit": "cover"
+            }
+          ]
+        }
       },
       {
         "file": "fazenda.json",
@@ -1047,7 +1079,20 @@
         "file": "elara_adhadal_2.json",
         "encadear": false,
         "intro": "",
-        "outro": ""
+        "outro": {
+          "slides": [
+            {
+              "image": "assets/story/elara_adhadal_fim_estrada_corvin.webp",
+              "fit": "cover",
+              "text": "A mata finalmente se abre. Lama até os joelhos, vocês pisam na estrada de terra e, lá embaixo, entre os campos e o rio, avistam a paliçada de Corvin. Sobreviveram à Floresta de Adhadal."
+            },
+            {
+              "image": "assets/story/elara_corvin_taverna_barman.webp",
+              "fit": "cover",
+              "text": "Cansados e famintos, vocês cruzam o portão atrás de uma taverna e de um prato quente. Da porta ouvem o barman comentar com um freguês: “Um sujeito de botas atoladas de lama pagou um quarto que nem usou e perguntou pela estrada de Graciero...”"
+            }
+          ]
+        }
       }
     ],
     "espera_retorno": {
@@ -1067,7 +1112,8 @@
       "sem_fato": "",
       "aventura_id": ""
     },
-    "renome_recompensa": 1
+    "renome_recompensa": 1,
+    "chegada_em": "vila_corvin"
   },
   "elara_corvin": {
     "id": "elara_corvin",

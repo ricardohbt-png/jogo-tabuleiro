@@ -144,7 +144,7 @@ function abilityIconHtml(ability, fallback = '') {
   // reconhecível. Quem decide o ícone é o `data-ability-id` do ELEMENTO pai,
   // emitido pelo render — ver replaceAbilityEmoji.
   // `?w=128`: o servidor devolve o ícone reduzido (o PNG original tem ~130 KB).
-  return src ? `<img class="ability-icon" src="${src}?w=128" data-ability-id="${id}" alt="" aria-hidden="true">` : fallback;
+  return src ? `<img class="ability-icon" src="${_imgURL(src,128)}" data-ability-id="${id}" alt="" aria-hidden="true">` : fallback;
 }
 
 // Alguns botões de classe têm estados próprios e montam seu texto diretamente.
@@ -388,12 +388,16 @@ document.body.innerHTML = `
     <div id="gamepad-context-hud" aria-live="polite" hidden></div>
     <div id="gamepad-shortcuts-tray" aria-label="Atalhos do controle" hidden></div>
     <div id="gamepad-shortcuts-hud" aria-label="Atalhos do controle" hidden></div>
-    <div id="map-wrap" data-guia="hud:tabuleiro">
-      <canvas id="dungeon-canvas"></canvas>
-      <!-- Fase 3: HUD de objetivos + botão Libertar (só em masmorra autorada) -->
-      <div id="objectives-hud" data-guia="hud:objetivos" style="display:none"></div>
-      <button id="objectives-toggle" type="button" data-gamepad-action="activate" tabindex="0"
-              aria-controls="objectives-hud" aria-keyshortcuts="O" aria-expanded="false" style="display:none"></button>
+    <div id="battlefield-layout">
+      <div id="battlefield-left-hud">
+        <div id="initiative-track" role="group" hidden>
+          <div id="initiative-track-actors" role="list" tabindex="0"></div>
+        </div>
+        <div id="battlefield-turn-tools">
+        <div id="turn-actions-bar" hidden></div>
+        <section id="turn-hero-hud" hidden></section>
+        <div id="servos-fichas" role="group" hidden></div>
+        <div id="servos-hab-pop" class="tam-pop" hidden></div>
       <div id="cooperative-marker-control" hidden>
         <button id="cooperative-marker-toggle" type="button" data-gamepad-action="activate" tabindex="0"
                 aria-expanded="false" aria-controls="cooperative-marker-options" onclick="_toggleCooperativeMarkerMenu()">📍 <span data-i18n="ui.marker.title">Marcar</span></button>
@@ -405,17 +409,24 @@ document.body.innerHTML = `
         </div>
         <span id="cooperative-marker-prompt" role="status" aria-live="polite" hidden></span>
       </div>
+        </div>
+      </div>
+    <div id="map-wrap" data-guia="hud:tabuleiro">
+      <canvas id="dungeon-canvas"></canvas>
+      <!-- Fase 3: HUD de objetivos + botão Libertar (só em masmorra autorada) -->
+      <div id="objectives-hud" data-guia="hud:objetivos" style="display:none"></div>
+      <button id="objectives-toggle" type="button" data-gamepad-action="activate" tabindex="0"
+              aria-controls="objectives-hud" aria-keyshortcuts="O" aria-expanded="false" style="display:none"></button>
       <button id="btn-libertar" style="display:none" onclick="libertarRefem()" data-i18n="ui.hud.libertar_prisioneiro">🔓 Libertar prisioneiro</button>
     </div>
-    <canvas id="dice-canvas"></canvas>
-    <div id="initiative-track" role="group" hidden>
-      <span id="initiative-track-title"></span>
-      <div id="initiative-track-actors" role="list"></div>
+      <div id="player-fabs">
+        <button id="actions-fab" onclick="toggleFichaDrawer(true)" data-i18n-title="ui.hud.personagem_title" title="Personagem (ações e habilidades)">⚔️</button>
+        <button id="fab-inventario" data-guia="botao:inventario" onclick="if(GS.myPid) InventoryModal.toggle(GS.myPid)" data-i18n-title="ui.hud.inventario_title" title="Inventário">🎒</button>
+        <button id="fab-habilidades" data-guia="botao:habilidades" data-guia-acao="abrir-menu" data-gamepad-action="activate" data-i18n-title="ui.hud.habilidades" onclick="if(GS.myPid) abrirMenuHabilidades(GS.myPid)" title="Habilidades">📖</button>
+        <button id="fab-magias" data-guia="botao:magias" data-guia-acao="abrir-menu" data-gamepad-action="activate" data-i18n-title="ui.ficha.magias_title" onclick="if(GS.myPid) abrirMenuMagias(GS.myPid)" title="Magias" style="display:none">✨</button>
+      </div>
     </div>
-    <section id="turn-brief" aria-live="polite" hidden>
-      <div class="turn-brief-heading"><span id="turn-brief-title"></span><span id="turn-brief-round"></span></div>
-      <div id="turn-brief-content"></div>
-    </section>
+    <canvas id="dice-canvas"></canvas>
     <div id="gm-log">
       <div id="gm-log-header">
         <span data-i18n="ui.hud.mestre_do_jogo">📖 MESTRE DO JOGO</span>
@@ -457,12 +468,18 @@ document.body.innerHTML = `
         </div>
         <div class="section-title" data-i18n="ui.hud.meu_personagem">Meu Personagem</div>
         <div id="my-stats"></div>
-        <div class="section-title" data-i18n="ui.hud.acoes">Ações</div>
-        <div class="actions-grid" id="action-btns"></div>
+        <section id="turn-brief" aria-live="polite" hidden>
+          <div class="turn-brief-heading"><span id="turn-brief-title"></span><span id="turn-brief-round"></span></div>
+          <div id="turn-brief-content"></div>
+        </section>
+        <div id="side-actions">
+          <div class="section-title" data-i18n="ui.hud.acoes">Ações</div>
+          <div class="actions-grid" id="action-btns"></div>
+        </div>
         <div class="section-title" data-i18n="ui.hud.habilidades">Habilidades</div>
         <div class="skills-list" id="skills-list"></div>
       </div>
-      <div style="padding:6px 8px;border-top:1px solid var(--border);flex-shrink:0;">
+      <div id="side-end-turn">
         <button type="button" class="btn-end-turn" id="btn-end-turn" data-guia="botao:encerrar_turno" disabled>
           <span data-i18n="ui.hud.encerrar_turno">⏭ Encerrar Turno</span>
         </button>
@@ -474,13 +491,6 @@ document.body.innerHTML = `
   <button type="button" id="side-panel-edge" data-gamepad-action="activate" tabindex="0" aria-controls="side-panel" aria-expanded="false" hidden>‹</button>
   <!-- Celular: fundo escuro + botão flutuante que abre/fecha Ações/Habilidades (gaveta) -->
   <div id="ficha-backdrop" onclick="toggleFichaDrawer(false)"></div>
-  <!-- Celular: fileira de menus do jogador (Personagem, Inventário, Habilidades, Magias) -->
-  <div id="player-fabs">
-    <button id="actions-fab" onclick="toggleFichaDrawer(true)" data-i18n-title="ui.hud.personagem_title" title="Personagem (ações e habilidades)">⚔️</button>
-    <button id="fab-inventario" data-guia="botao:inventario" onclick="if(GS.myPid) InventoryModal.toggle(GS.myPid)" data-i18n-title="ui.hud.inventario_title" title="Inventário">🎒</button>
-    <button id="fab-habilidades" data-guia="botao:habilidades" data-guia-acao="abrir-menu" data-gamepad-action="activate" data-i18n-title="ui.hud.habilidades" onclick="if(GS.myPid) abrirMenuHabilidades(GS.myPid)" title="Habilidades">📖</button>
-    <button id="fab-magias" data-guia="botao:magias" data-guia-acao="abrir-menu" data-gamepad-action="activate" data-i18n-title="ui.ficha.magias_title" onclick="if(GS.myPid) abrirMenuMagias(GS.myPid)" title="Magias" style="display:none">✨</button>
-  </div>
   <!-- Atalho exclusivo do mestre para o Mapa de CR; heróis usam o menu de personagem. -->
   <button id="ficha-fab" data-i18n-title="ui.hud.mapa_cr_title" title="Mapa de CR (mestre)">🗺️</button>
 </div>
@@ -628,7 +638,7 @@ const SPR_SCALE=CELL/48; // sprite scale factor (sprites designed for CELL=48)
 // no disco apareçam (uma busca fresca por sessão; cacheado dentro da sessão).
 // Com o jogo servido pelo server.py a versão vem carimbada no index.html
 // (window.LFH_VER): a URL fica estável e o navegador reaproveita o cache.
-const _ASSET_VER = window.LFH_VER || Date.now();
+const _ASSET_VER = window.LFH_ASSET_VER || window.LFH_VER || Date.now();
 // Arte binária pesada (modelos e texturas) NÃO leva o cache-buster: com um `?v`
 // novo a cada sessão a URL muda sempre e o navegador rebaixa dezenas de MB toda
 // vez — é essa rajada que derruba carregamentos no teste do editor, que revela o
@@ -644,15 +654,32 @@ const _ASSET_LARGURA = [[/^assets\/pawns\//, 512], [/^assets\/objetos\//, 768]];
 const _ASSET_IMAGEM = /\.(png|jpe?g|webp)$/i;
 function _imgURL(path, largura){
   if(!path || !_ASSET_IMAGEM.test(path)) return path;
+  const cdn = window.LFH_ASSET_BASE_URL;
+  if(cdn && /^assets\/(?!story\/)/.test(path))
+    return cdn.replace(/\/$/, '') + '/' + path + '.w' + largura + '.webp?v=' + encodeURIComponent(_ASSET_VER);
   return path + '?w=' + largura;
 }
 function _assetURL(path){
+  if(!path) return path;
+  if(typeof path === 'string' && /^https?:\/\//i.test(path)) return path;
+  if(typeof path === 'string' && window.LFH_ASSET_BASE_URL && /^assets\/(?!story\/)/.test(path)){
+    const cdn = window.LFH_ASSET_BASE_URL.replace(/\/$/, '');
+    const clean = path.split(/[?#]/, 1)[0];
+    const ext = clean.match(/\.(png|jpe?g|webp)$/i);
+    if(ext){
+      for(const [re, largura] of _ASSET_LARGURA) if(re.test(clean))
+        return cdn + '/' + clean + '.w' + largura + '.webp?v=' + encodeURIComponent(_ASSET_VER);
+      return cdn + '/' + clean + '.webp?v=' + encodeURIComponent(_ASSET_VER);
+    }
+    return cdn + '/' + path + (path.includes('?') ? '&' : '?') + 'v=' + encodeURIComponent(_ASSET_VER);
+  }
   if(_ASSET_SEM_BUSTER.test(path)){
     for(const [re, largura] of _ASSET_LARGURA) if(re.test(path)) return _imgURL(path, largura);
     return path;
   }
   return path + (path.includes('?') ? '&' : '?') + 'v=' + _ASSET_VER;
 }
+window._assetURL = _assetURL;
 
 // Tamanho da miniatura PNG extrudada por casa de footprint (maior = miniatura
 // maior/mais alta no 3D). 1 casa de árvore → ~1.8 unidades de largura.
@@ -755,6 +782,7 @@ const DECOR_GLB_TYPES = {
   // A fonte usa o modelo GLB próprio; o PNG permanece somente como fallback
   // caso o arquivo não possa ser carregado.
   fonte: 'assets/objetos/fonte.glb',
+  chao_palha: 'assets/objetos/chao_palha.glb',
   poco_balde: 'assets/objetos/poco_balde.glb',
   cerca_reta: 'assets/objetos/cerca_reta.glb',
   cerca_curva: 'assets/objetos/cerca_curva.glb',
@@ -804,6 +832,9 @@ const DECOR_GLB_TYPES = {
   carrinho_entregas: 'assets/objetos/carrinho_entregas.glb',
   trono: 'assets/objetos/trono.glb',
   barril: 'assets/objetos/barril.glb',
+  barril_destilado: 'assets/objetos/barril.glb',
+  barril_piche: 'assets/objetos/barril_piche.glb',
+  barril_polvora: 'assets/objetos/barril_polvora.glb',
   barril_cerveja: 'assets/objetos/barril_cerveja.glb',
   // Toda decoração do tipo coluna usa o mesmo modelo, mesmo sem PNG próprio.
   coluna: 'assets/objetos/coluna.glb',
@@ -1046,15 +1077,14 @@ function formatGMText(text){
 }
 
 // Endereço do servidor inferido de ONDE a página foi aberta:
-//  • localhost / arquivo local → servidor local na porta 8765 (host jogando no PC)
-//  • domínio real (túnel https) → MESMO domínio via wss (amigos pelo link único).
-// Assim ninguém precisa digitar endereço: o cliente fala com quem o serviu.
+//  • arquivo local → servidor local na porta 8765 (host jogando no PC)
+//  • localhost / domínio real → MESMA origem (host e PORTA) via ws/wss: o servidor que serviu a página.
+// Assim ninguém precisa digitar endereço: o cliente fala com quem o serviu. A porta importa: um servidor
+// subido com LFH_PORT=8791 não pode mandar o jogo para a 8765 (outro código, outra sala).
 function defaultServerUrl(){
   const loc = window.location;
   const host = loc.hostname;
-  if(loc.protocol==='file:' || !host || host==='localhost' || host==='127.0.0.1'){
-    return 'ws://localhost:8765';
-  }
+  if(loc.protocol==='file:' || !host) return 'ws://localhost:8765';
   return (loc.protocol==='https:' ? 'wss:' : 'ws:') + '//' + loc.host;
 }
 // Página aberta via link de túnel (domínio real) → amigo entrando: o endereço é
@@ -1765,26 +1795,36 @@ function _cityHideTooltip(){
   const tip=document.getElementById('city-bldg-tooltip'); if(tip) tip.style.display='none';
 }
 
+const CITY_HERO_CARD_OFFSETS = (() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('cityHeroCardOffsets') || '{}');
+    return new Map(Object.entries(saved).filter(([, pos]) =>
+      Number.isFinite(pos?.x) && Number.isFinite(pos?.y)));
+  } catch { return new Map(); }
+})();
+
 function _updateCityHeroBar(msg){
   const bar=document.getElementById('city-hero-bar'); if(!bar||!msg) return;
   const gold=msg.players.reduce((s,p)=>s+(p.gold||0),0);
   bar.innerHTML=msg.players.map(p=>{
     const isMe=p.id===GS.myPid;
     const hpPct=p.max_hp>0?p.hp/p.max_hp*100:0;
-    const st=p.hp<=0?'dead':(hpPct<40?'wounded':'');
-    const foto=HERO_PORTRAIT_PATHS[p.class_id]||'';
+    const morto=p.alive === false;
+    const st=morto?'dead':(hpPct<40?'wounded':'');
+    const foto=morto ? 'assets/portraits/heroi_morto_caveira.png' : (HERO_PORTRAIT_PATHS[p.class_id]||'');
     // Foto 3:4 recortada no rosto; cai para emoji se faltar/erro de carregamento.
     const face = foto
       ? `<img class="city-hcard-face" src="${foto}" alt=""
             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-         <span class="city-hcard-face-fallback" style="display:none">${p.emoji}</span>`
-      : `<span class="city-hcard-face-fallback">${p.emoji}</span>`;
+         <span class="city-hcard-face-fallback" style="display:none">${morto?'💀':p.emoji}</span>`
+      : `<span class="city-hcard-face-fallback">${morto?'💀':p.emoji}</span>`;
     return `<div class="city-hcard${isMe?' me':''}" data-pid="${p.id}"
                  title="Clique para ver a ficha" style="cursor:pointer">
       ${face}
       <div><div class="city-hcard-name">${p.name}</div>
            <div class="city-hcard-hp ${st}">${p.hp}/${p.max_hp} HP</div>
-           ${p.class_id&&!p.is_master&&!p.test_hero?`<div class="city-hcard-gold">💰 ${Number(p.gold||0)} ${t('ui.cidade.ouro_individual')}</div>`:''}</div>
+           ${p.class_id&&!p.is_master&&!p.test_hero
+             ? `<div class="city-hcard-survival">${renderBarrasSobrevivencia(p, {mostrarDoenca:false})}</div>` : ''}</div>
     </div>`;
   }).join('')+(msg.solo_grupo
     ? `<div class="city-gold-badge">${t('ui.cidade.ouro_total_grupo', {n: gold})}</div>
@@ -1795,6 +1835,42 @@ function _updateCityHeroBar(msg){
     : `<div class="city-gold-badge">${t('ui.cidade.badge_ouro', {n: gold})}</div>`);
   bar.querySelectorAll('.city-hcard[data-pid]').forEach(card => {
     const pid0 = card.getAttribute('data-pid');
+    const offset = CITY_HERO_CARD_OFFSETS.get(pid0) || {x:0,y:0};
+    if(offset.x || offset.y) card.style.transform=`translate(${offset.x}px, ${offset.y}px)`;
+    card.style.touchAction='none';
+    card.style.cursor='grab';
+    card.title=t('ui.cidade.card_reposicionar');
+    card.onpointerdown = e => {
+      if(e.button!==0) return;
+      const startX=e.clientX,startY=e.clientY;
+      const startOffset=CITY_HERO_CARD_OFFSETS.get(pid0)||{x:0,y:0};
+      let moved=false;
+      card.setPointerCapture(e.pointerId);
+      card.onpointermove = ev => {
+        if(!moved && Math.hypot(ev.clientX-startX,ev.clientY-startY)>5){
+          moved=true; card.style.zIndex='20'; card.style.cursor='grabbing';
+        }
+        if(!moved) return;
+        const next={x:startOffset.x+ev.clientX-startX,y:startOffset.y+ev.clientY-startY};
+        CITY_HERO_CARD_OFFSETS.set(pid0,next);
+        card.style.transform=`translate(${next.x}px, ${next.y}px)`;
+      };
+      card.onpointerup = () => {
+        card.onpointermove=null; card.onpointerup=null;
+        card.style.zIndex=''; card.style.cursor='grab';
+        if(moved){
+          card.dataset.layoutDragged='1';
+          try { localStorage.setItem('cityHeroCardOffsets', JSON.stringify(Object.fromEntries(CITY_HERO_CARD_OFFSETS))); }
+          catch(err) { console.warn('Não foi possível salvar a posição dos cartões da cidade.', err); }
+        }
+      };
+    };
+    card.addEventListener('click', e => {
+      if(card.dataset.layoutDragged){
+        delete card.dataset.layoutDragged;
+        e.preventDefault(); e.stopImmediatePropagation();
+      }
+    }, true);
     // Item arrastado no inventário pode ser solto sobre o retrato de outro herói meu.
     card.ondragover = e => {
       if(typeof InventoryModal !== 'undefined' && InventoryModal.temItemSelecionado?.() && GS.ehMeuHeroi(pid0)){
@@ -1868,7 +1944,7 @@ function initCityImage(){
 
   const img = document.createElement('img');
   img.id = 'city-img';
-  img.src = 'assets/city/alva_e_luz.jpg?v=' + (window.ASSET_VER || '1');
+  img.src = _assetURL('assets/city/alva_e_luz.jpg');
   img.alt = t('ui.cidade.cidade_de_alva_e_luz');
   img.draggable = false;
   frame.appendChild(img);
@@ -1999,12 +2075,12 @@ function _ammoStackKeyClient(it){
   if(!it || (it.effect!=='ammo' && it.item_slot!=='ammo')) return null;
   const poisons=it.poison_ids??[];
   if(!Array.isArray(poisons)||poisons.length>2||poisons.some((v,i)=>typeof v!=='string'||poisons.indexOf(v)!==i)) return null;
-  const fields=['ammo_type','damage_bonus','silver','extra_damage','extra_damage_types','damage_type','ammo_bonus','special_effect'];
+  const fields=['ammo_type','damage_bonus','silver','crit_min_nat_roll','crit_damage_multiplier','extra_damage','extra_damage_types','damage_type','ammo_bonus','special_effect'];
   const stats=Object.fromEntries(fields.filter(k=>Object.prototype.hasOwnProperty.call(it,k)).map(k=>[k,it[k]]));
   return JSON.stringify([it.id,it.ammo_type||it.id,stats,[...poisons].sort()]);
 }
 function _nomeMuncaoEnvenenada(it){
-  const keys={flechas_prata:'cat.item.flechas_prata_envenenadas.nome',flechas_incendiarias:'cat.item.flechas_incendiarias_envenenadas.nome',flechas_explosivas:'cat.item.flechas_explosivas_envenenadas.nome',flechas_magicas:'cat.item.flechas_magicas_envenenadas.nome',flechas_magicas_mais_2:'cat.item.flechas_magicas_mais_2_envenenadas.nome',virotes_prata:'cat.item.virotes_prata_envenenados.nome',virotes_incendiarios:'cat.item.virotes_incendiarios_envenenados.nome',virotes_explosivos:'cat.item.virotes_explosivos_envenenados.nome',virotes_magicos:'cat.item.virotes_magicos_envenenados.nome',virotes_magicos_mais_2:'cat.item.virotes_magicos_mais_2_envenenados.nome'};
+  const keys={flechas_prata:'cat.item.flechas_prata_envenenadas.nome',flechas_incendiarias:'cat.item.flechas_incendiarias_envenenadas.nome',flechas_explosivas:'cat.item.flechas_explosivas_envenenadas.nome',flechas_magicas:'cat.item.flechas_magicas_envenenadas.nome',flechas_magicas_mais_2:'cat.item.flechas_magicas_mais_2_envenenadas.nome',flechas_cristal_actus:'cat.item.flechas_cristal_actus_envenenadas.nome',flechas_cristal_fragmentacao:'cat.item.flechas_cristal_fragmentacao_envenenadas.nome',virotes_prata:'cat.item.virotes_prata_envenenados.nome',virotes_incendiarios:'cat.item.virotes_incendiarios_envenenados.nome',virotes_explosivos:'cat.item.virotes_explosivos_envenenados.nome',virotes_magicos:'cat.item.virotes_magicos_envenenados.nome',virotes_magicos_mais_2:'cat.item.virotes_magicos_mais_2_envenenados.nome',virotes_cristal_actus:'cat.item.virotes_cristal_actus_envenenados.nome',virotes_cristal_fragmentacao:'cat.item.virotes_cristal_fragmentacao_envenenados.nome'};
   return t(keys[it?.ammo_type]||(String(it?.ammo_type||'').includes('virote')?'cat.item.virote_envenenado.nome':'cat.item.flecha_envenenada.nome'));
 }
 window._nomeMuncaoEnvenenada = _nomeMuncaoEnvenenada;
@@ -2259,7 +2335,7 @@ function _refreshCityLocation(msg){
   _fecharEntradaMasmorra();
   const isAlva = location.id === 'alva_e_luz';
   if(_worldMapEl && _worldMapEl.dataset.location && _worldMapEl.dataset.location !== location.id) hideWorldMap();
-  _cityImg.img.src = location.imagem + '?v=' + (window.ASSET_VER || '1');
+  _cityImg.img.src = _assetURL(location.imagem);
   _cityImg.img.alt = location.nome;
   _cityImg.hotWrap.style.display = '';
   const localShops = (msg.city_shops || {})[location.id] || {};
@@ -2427,7 +2503,7 @@ function showWorldLocationPreview(world, loc){
   const preview = (world.travel_options || {})[loc.id] || route || {fome:0, sede:0, chance:10, tarifa:10};
   _worldMapEl.innerHTML = '';
   const frame = document.createElement('div'); frame.id = 'worldmap-location-frame';
-  const img = document.createElement('img'); img.src = loc.imagem; img.alt = loc.nome; frame.appendChild(img);
+  const img = document.createElement('img'); img.src = _assetURL(loc.imagem); img.alt = loc.nome; frame.appendChild(img);
   const title = document.createElement('div'); title.className = 'worldmap-location-title'; title.textContent = loc.nome; frame.appendChild(title);
   const back = document.createElement('button'); back.className = 'worldmap-back'; back.textContent = t('ui.mundo.voltar_mapa'); back.onclick = showWorldMap; frame.appendChild(back);
   const panel = document.createElement('div'); panel.className = 'worldmap-location-info';
@@ -2592,7 +2668,7 @@ function showWorldAdventurePreview(world, adventure){
   if(!_worldMapEl) return;
   _worldMapEl.innerHTML = '';
   const frame = document.createElement('div'); frame.id = 'worldmap-location-frame';
-  const img = document.createElement('img'); img.src = world.map_image; img.alt = t('ui.mundo.alt_mapa_simples'); frame.appendChild(img);
+  const img = document.createElement('img'); img.src = _assetURL(world.map_image); img.alt = t('ui.mundo.alt_mapa_simples'); frame.appendChild(img);
   const title = document.createElement('div'); title.className = 'worldmap-location-title'; title.textContent = '⚔ ' + adventure.nome; frame.appendChild(title);
   const back = document.createElement('button'); back.className = 'worldmap-back'; back.textContent = t('ui.mundo.voltar_mapa'); back.onclick = showWorldMap; frame.appendChild(back);
   const panel = document.createElement('div'); panel.className = 'worldmap-location-info';
@@ -2630,7 +2706,7 @@ function showWorldMap(){
   _worldMapEl.dataset.location = world.location;
   _worldMapEl.innerHTML = '';
   const frame = document.createElement('div'); frame.id = 'worldmap-frame';
-  const img = document.createElement('img'); img.src = world.map_image; img.alt = t('ui.mundo.alt_mapa');
+  const img = document.createElement('img'); img.src = _assetURL(world.map_image); img.alt = t('ui.mundo.alt_mapa');
   frame.appendChild(img);
   const title = document.createElement('div'); title.className = 'worldmap-title'; title.textContent = t('ui.mundo.titulo'); frame.appendChild(title);
   const back = document.createElement('button'); back.className = 'worldmap-back'; back.textContent = t('ui.mundo.voltar_cidade'); back.onclick = hideWorldMap; frame.appendChild(back);
@@ -2849,7 +2925,7 @@ function _storyPaint() {
   _storyCinePaint(ov, img, slide, beat.key + ':' + _storyIdx);
   _storyVideoPaint(ov, img, slide, beat.key + ':' + _storyIdx, beat.slides[_storyIdx + 1]);
   if (slide.image) {
-    img.style.backgroundImage = 'url("' + slide.image + '")';
+    img.style.backgroundImage = 'url("' + _assetURL(slide.image) + '")';
     img.style.backgroundSize = (slide.fit === 'contain') ? 'contain' : 'cover';
   } else {
     img.style.backgroundImage = 'none';
@@ -2879,6 +2955,7 @@ function _storyComplete(msg){
   _storyVideoParar();
   _cidadeTourTentarMostrar();
   _refugioTourRender();
+  _resumoAposHistoria();
 }
 
 function renderStory() {
@@ -2923,6 +3000,7 @@ function renderStory() {
         ov.style.display = 'none';
         _cidadeTourTentarMostrar();
         _refugioTourRender();
+        _resumoAposHistoria();
       }
     };
     ov.querySelector('#story-mute').onclick = () => {
@@ -2937,7 +3015,7 @@ function renderStory() {
   if (ov.dataset.key !== beat.key) {
     ov.dataset.key = beat.key;
     _storyIdx = 0;
-    beat.slides.forEach(s => { if (s.image) { const im = new Image(); im.src = s.image; } });
+    beat.slides.forEach(s => { if (s.image) { const im = new Image(); im.src = _assetURL(s.image); } });
     _storyAudioStop();
     if (beat.audio && !_defeatMusicActive) {
       _storyAudioEl = new Audio(beat.audio);
@@ -3010,8 +3088,8 @@ function _scenePaint(){
   ov.innerHTML='<div class="cscene-bg"><img alt=""></div><div class="cscene-shade"></div><div class="cscene-slots"></div><div class="cscene-dialog"><div class="cscene-name"></div><div class="cscene-text"></div><div class="cscene-actions"></div></div><button class="cscene-skip" data-i18n="ui.hud.pular_cena">Pular cena</button>';
   // Imagem real, em vez de somente background-image: é mais confiável no
   // início da cena e torna falhas de carregamento visíveis no navegador.
-  const bg=ov.querySelector('.cscene-bg img'); if(_sceneRun.scene.background) bg.src=_sceneRun.scene.background;
-  const slots=ov.querySelector('.cscene-slots'); Object.entries(_sceneRun.chars).forEach(([slot,c])=>{const im=document.createElement('img');im.className='cscene-char '+slot+((c.x!=null||c.y!=null||c.w!=null||c.h!=null)?' manual':'');im.src=c.image||'';im.alt=c.name||'';const scale=Math.max(.2,Math.min(2,Number(c.scale)||100)/100);im.style.transform='scale('+scale+')'+(c.flipped?' scaleX(-1)':'');im.style.opacity=Math.max(0,Math.min(1,Number(c.opacity??100)/100));if(c.x!=null)im.style.left=Number(c.x)+'%';if(c.y!=null)im.style.top=Number(c.y)+'%';if(c.w!=null)im.style.width=Number(c.w)+'%';if(c.h!=null)im.style.height=Number(c.h)+'%';if(c.x!=null||c.y!=null){im.style.bottom='auto';im.style.right='auto';}slots.appendChild(im);});
+  const bg=ov.querySelector('.cscene-bg img'); if(_sceneRun.scene.background) bg.src=_assetURL(_sceneRun.scene.background);
+  const slots=ov.querySelector('.cscene-slots'); Object.entries(_sceneRun.chars).forEach(([slot,c])=>{const im=document.createElement('img');im.className='cscene-char '+slot+((c.x!=null||c.y!=null||c.w!=null||c.h!=null)?' manual':'');im.src=c.image?_assetURL(c.image):'';im.alt=c.name||'';const scale=Math.max(.2,Math.min(2,Number(c.scale)||100)/100);im.style.transform='scale('+scale+')'+(c.flipped?' scaleX(-1)':'');im.style.opacity=Math.max(0,Math.min(1,Number(c.opacity??100)/100));if(c.x!=null)im.style.left=Number(c.x)+'%';if(c.y!=null)im.style.top=Number(c.y)+'%';if(c.w!=null)im.style.width=Number(c.w)+'%';if(c.h!=null)im.style.height=Number(c.h)+'%';if(c.x!=null||c.y!=null){im.style.bottom='auto';im.style.right='auto';}slots.appendChild(im);});
   const name=ov.querySelector('.cscene-name'),text=ov.querySelector('.cscene-text'),actions=ov.querySelector('.cscene-actions');
   name.textContent=ev.speaker||(_sceneRun.scene.name||'Narrador'); text.textContent=ev.text||'';
   if(ev.type==='choice'){
@@ -3096,7 +3174,7 @@ function openShop(pointId, type, sceneOverride){
   const shopTabs = (shopId==='ferreiro'
     ? ['armas','arcos_bestas','armaduras','escudos','municao','reparar','vender']
     : shopId==='mercador'
-    ? ['equipamentos','consumiveis','instrumentos','arremessaveis','venenos','pergaminhos','vender']
+    ? GS.ABAS_MERCADOR
     : shopId==='templo'
     ? ['comprar','servicos']
     : shopId==='taverna'
@@ -3264,6 +3342,10 @@ const ITEM_ICON_OVERRIDES = Object.freeze({
   marreta: 'assets/itens/marreta.png',
   marreta_prata: 'assets/itens/marreta_prata.png',
 });
+const ITEM_ICON_ATUALIZADO = Object.freeze({
+  ring_vita: 'assets/itens/anel_vitalidade_coracao.png',
+  amulet: 'assets/itens/amuleto_sorte_coracao.png',
+});
 
 function itemIconHTML(item, fallbackEmoji){
   const emoji = (item && item.emoji) || fallbackEmoji || '📦';
@@ -3278,11 +3360,10 @@ function itemIconHTML(item, fallbackEmoji){
     : (item.tipo_item === 'instrumento' && item.base) ? item.base
     : (item.effect === 'coat_poison' || itemId.startsWith('veneno_')) ? baseItemId
     : item.id;
-  const icon = item.icon || GS.CATALOGO_ITENS[item.id]?.icon || ITEM_ICON_OVERRIDES[item.id];
+  const icon = ITEM_ICON_ATUALIZADO[item.id] || item.icon || GS.CATALOGO_ITENS[item.id]?.icon || ITEM_ICON_OVERRIDES[item.id];
   // Ícone reduzido (192 px cobre o slot e o zoom do hover) e carregado só
   // quando a linha aparece: a loja do ferreiro tem mais de 200 itens.
-  const original = _assetURL(icon || `assets/itens/${fileId}.png`);
-  const src = original + (original.includes('?') ? '&' : '?') + 'w=192';
+  const src = _imgURL(icon || `assets/itens/${fileId}.png`, 192);
   return `<img src="${src}" alt="" class="item-icon-img" loading="lazy" decoding="async" data-fallback="${emoji}" onerror="this.replaceWith(this.dataset.fallback)">`;
 }
 
@@ -3379,7 +3460,7 @@ function _renderShopItems(){
   // Todas as abas de venda exibem o inventário completo: equipamento e bolsa.
   // A venda continua autoritativa no servidor, independentemente da loja.
   if(GS.activeShop==='ferreiro'&&aba===6){ _renderSellItems('all'); return; }
-  if(GS.activeShop==='mercador'&&aba===6){ _renderSellItems('all'); return; }
+  if(GS.activeShop==='mercador'&&GS.ABAS_MERCADOR[aba]==='vender'){ _renderSellItems('all'); return; }
 
   const myP=GS.cityState.players.find(p=>p.id===GS.myPid);
   const gold=_ouroDisponivelCidade(myP);
@@ -3404,23 +3485,9 @@ function _renderShopItems(){
       items=shops.ferreiro.ammo; shopKey='ferreiro_ammo';
     }
   } else if(GS.activeShop==='mercador') {
-    const mercadorItems=shops.mercador||[];
-    if(aba===2) {
-      items=mercadorItems.filter(item=>item.tipo_item==='instrumento');
-    } else if(aba===3) {
-      items=mercadorItems.filter(item=>item.effect==='throwable');
-    } else if(aba===4) {
-      items=mercadorItems.filter(item=>item.effect==='coat_poison');
-    } else if(aba===5) {
-      items=mercadorItems.filter(item=>item.effect==='scroll');
-    } else {
-      // Itens gerais, sem duplicar as categorias próprias: o que se equipa (efeito
-      // enquanto equipado) vai em Equipamentos; o resto da bolsa, em Consumíveis.
-      const geral=mercadorItems.filter(item=>item.tipo_item!=='instrumento'
-        && item.effect!=='throwable' && item.effect!=='coat_poison' && item.effect!=='scroll');
-      const equipavel=item=>!!item.item_slot && item.item_slot!=='bag';
-      items=geral.filter(item=>aba===0 ? equipavel(item) : !equipavel(item));
-    }
+    // Cada item pertence a uma aba só (GS.abaMercadorDoItem): nada aparece em duas nem some.
+    const idAba=GS.ABAS_MERCADOR[aba];
+    items=(shops.mercador||[]).filter(item=>GS.abaMercadorDoItem(item)===idAba);
   } else if(GS.activeShop==='templo') {
     const temploItems=shops.templo||[];
     const servicos=new Set(['full_heal','bless','cleanse']);
@@ -3436,6 +3503,11 @@ function _renderShopItems(){
   const list=$('shop-items-list'); if(!list) return;
   // Cura Completa do Templo é serviço de GRUPO: o preço vem dos PV que faltam (plano puro do GS).
   const planoCura=GS.planoCuraGrupoTemplo(GS.cityState, GS.myPid);
+  if(!items.length && GS.activeShop==='mercador'){
+    // Cada cidade vende um conjunto: uma aba pode ficar sem itens ali.
+    list.innerHTML=`<div class="shop-vazio" style="padding:18px 6px;text-align:center;color:var(--text2);font-size:.8rem;">${t('ui.loja.aba_vazia')}</div>`;
+    return;
+  }
   list.innerHTML=items.map(item=>{
     const precoCompra=item.refeicao_grupo
       ? Number(item.price||0)*heroisGrupo.length
@@ -3445,16 +3517,11 @@ function _renderShopItems(){
     const nomeItem=item.refeicao_grupo ? t(`cat.item.${item.id}.nome`) : item.name;
     // Restrição de classe: allowed_classes ausente = todas as classes.
     const classRestrita = item.allowed_classes && myClass && !item.allowed_classes.includes(myClass);
-    // Refeição de balcão (1×/visita): bloqueia se o herói já a pediu nesta visita.
-    const jaUsada = item.refeicao_grupo
-      ? heroisGrupo.some(p=>(p.taverna_refeicoes||[]).includes(item.id))
-      : item.effect==='meal_survival' && item.item_slot!=='bag'
-        && myP && (myP.taverna_refeicoes||[]).includes(item.id);
     const jaConhecida = item.effect==='learn_spell'
       && myP && (myP.magias_conhecidas||[]).includes(item.magia_id);
     const canBuy=item.cura_grupo
       ? planoCura.faltando>0 && planoCura.moedas>0 && !!myP?.alive
-      : gold>=precoCompra && !classRestrita && !jaUsada && !jaConhecida;
+      : gold>=precoCompra && !classRestrita && !jaConhecida;
     const desc=_itemDesc(item) + (item.cura_grupo
       ? `<br><b>${planoCura.faltando
           ? t('ui.templo.cura_grupo_status',{pv:planoCura.faltando,custo:planoCura.custo})
@@ -3467,19 +3534,18 @@ function _renderShopItems(){
     </div>`:'';
     const kindTag=item.kind==='shield'?`<span style="color:var(--blue);font-size:.68rem;"> [${t('ui.loja.escudo')}]</span>`:'';
     const restritaTag=classRestrita?`<span style="color:var(--danger,#ff4136);font-size:.68rem;"> 🚫 ${t('ui.loja.classe_restrita')}</span>`:'';
-    const usadaTag=jaUsada?`<span style="color:var(--muted,#888);font-size:.68rem;"> ✔ ${t('ui.loja.ja_usada')}</span>`:'';
     const conhecidaTag=jaConhecida?`<span style="color:var(--muted,#888);font-size:.68rem;"> ✔ ${t('ui.loja.ja_conhecida')}</span>`:'';
-    return `<div class="shop-item" data-shop-item-id="${item.id}" data-poison-base-price="${item.price}"${(classRestrita||jaUsada||jaConhecida)?' style="opacity:.5;"':''}>
+    return `<div class="shop-item" data-shop-item-id="${item.id}" data-poison-base-price="${item.price}"${(classRestrita||jaConhecida)?' style="opacity:.5;"':''}>
       <span class="shop-item-emoji">${itemIconHTML(item)}</span>
       <div class="shop-item-info">
-        <div class="shop-item-name"><span class="poison-preview-name" data-base-name="${nomeItem}">${nomeItem}</span>${kindTag}${restritaTag}${usadaTag}${conhecidaTag}</div>
+        <div class="shop-item-name"><span class="poison-preview-name" data-base-name="${nomeItem}">${nomeItem}</span>${kindTag}${restritaTag}${conhecidaTag}</div>
         <div class="shop-item-desc">${desc}</div>
         ${poisonControls}
       </div>
       <span class="shop-item-price poison-preview-price">💰 ${precoCompra}</span>
       <button class="btn-buy" ${canBuy?'':'disabled'}
-        title="${classRestrita?t('ui.loja.title_classe_restrita'):jaUsada?t('ui.loja.title_ja_usada'):jaConhecida?t('ui.loja.title_ja_conhecida'):''}"
-        onclick="${item.effect==='coat_poison'?`buyPoisonItem('${item.id}')`:item.cura_grupo?`curarGrupoNoTemplo()`:`buyItem('${shopKey}','${item.id}')`}">${classRestrita?'🚫 '+t('ui.loja.restrito'):jaUsada?'✔ '+t('ui.loja.usada'):jaConhecida?'✔ '+t('ui.loja.conhecida'):t('ui.loja.comprar')}</button>
+        title="${classRestrita?t('ui.loja.title_classe_restrita'):jaConhecida?t('ui.loja.title_ja_conhecida'):''}"
+        onclick="${item.effect==='coat_poison'?`buyPoisonItem('${item.id}')`:item.cura_grupo?`curarGrupoNoTemplo()`:`buyItem('${shopKey}','${item.id}')`}">${classRestrita?'🚫 '+t('ui.loja.restrito'):jaConhecida?'✔ '+t('ui.loja.conhecida'):t('ui.loja.comprar')}</button>
     </div>`;
   }).join('');
   // Tooltip de pergaminho (hover) — a loja usa innerHTML, então anexa por índice.
@@ -3696,7 +3762,6 @@ function _itemDesc(item){
     if(item.fome) partes.push(t('ui.item.desc.mais_fome', {n: item.fome}));
     if(item.sede) partes.push(t('ui.item.desc.mais_sede', {n: item.sede}));
     let txt=partes.join(' / ');
-    if(item.effect==='meal_survival' && item.item_slot!=='bag' && !item.tutorial_banquete) txt+=' • '+t('ui.item.desc.uma_por_visita');
     return txt;
   }
   if(item.effect==='ale')
@@ -4251,7 +4316,7 @@ function renderAbaMagiasPedro(heroi) {
           cursor:pointer;
         "
       >
-        <img src="assets/habilidades/animar_mortos_vivos.png" alt=""
+        <img src="${_assetURL('assets/habilidades/animar_mortos_vivos.png')}" alt=""
           style="width:38px;height:38px;object-fit:cover;border-radius:3px;flex:none;"
           onerror="this.replaceWith(document.createTextNode('💀'))">
         <div style="flex:1;">
@@ -5340,7 +5405,7 @@ function _converterBagParaInventario(bag, bagSize){
     // catálogo do cliente descartava o item do servidor inteiro e o nome
     // voltava ao português. Só o nome é sobreposto de propósito: `tipo`,
     // `preco` e os demais campos do catálogo do cliente seguem valendo.
-    inv[i] = cat ? { ...cat, nome: it.name || cat.nome }
+    inv[i] = cat ? { ...cat, ...(it.effect === 'ammo' ? it : {}), nome: it.name || cat.nome }
                  : { id: it.id, nome: it.name || it.id, tipo: it.tipo || it.type || 'item', ...it };
   });
   return inv;
@@ -5560,6 +5625,10 @@ function normalizarItemTooltip(item){
       : (bruto.nome || bruto.name || catalogado.nome || catalogado.name || 'Item'),
     preco: bruto.preco ?? bruto.price ?? catalogado.preco ?? catalogado.price ?? 0,
     dano: bruto.dano || bruto.die || catalogado.dano,
+    atributo: tipo === 'arma'
+      ? ((bruto.finesse || catalogado.finesse) ? 'forcaOuDestreza'
+        : (_weaponAttributeKey({}, {...catalogado, ...bruto}) === 'dex' ? 'destreza' : 'forca'))
+      : (bruto.atributo || catalogado.atributo),
     tipoDano: bruto.tipoDano || bruto.elemento || (bruto.extra_damage_types || []).join(', ') || catalogado.tipoDano,
     categoria: bruto.categoria || catalogado.categoria,
     bonusDanoArma: bruto.dmg_bonus ?? bruto.damage_bonus
@@ -5569,7 +5638,9 @@ function normalizarItemTooltip(item){
     bonusCA: bruto.bonusCA ?? bruto.ac_bonus ?? (bruto.effect === 'def_' ? bruto.value : catalogado.bonusCA),
     reducaoDano: bruto.reducaoDano ?? bruto.damage_reduction ?? catalogado.reducaoDano,
     quantidade: bruto.ammo_count ?? bruto.quantidade ?? catalogado.quantidade,
-    danoExtra: bruto.danoExtra ?? bruto.damage_bonus ?? bruto.extra_damage ?? catalogado.danoExtra,
+    // `damage_bonus` is a flat weapon/ammunition bonus, not the separate
+    // incendiary-style extra damage dice shown as `danoExtra`.
+    danoExtra: bruto.danoExtra ?? bruto.extra_damage ?? catalogado.danoExtra,
     arremesso: bruto.arremesso ?? catalogado.arremesso ?? (bruto.throw_range != null),
     arremessavel: bruto.arremessavel ?? catalogado.arremessavel ?? bruto.effect === 'throwable',
     alcanceArremesso: bruto.alcanceArremesso ?? bruto.throw_range ?? catalogado.alcanceArremesso,
@@ -5653,8 +5724,8 @@ function gerarConteudoTooltip(item){
   const vitalidadeArma = Math.max(0, Number(item.corrosion_max || 0));
   if(vitalidadeArma > 0){
     linhas.push(renderLinhaTooltip('🛠️',t('ui.tooltip.vitalidade_arma'),`${Math.max(0, vitalidadeArma - nivelDesgasteArma)}/${vitalidadeArma}`));
-    if(nivelDesgasteArma > 0)
-      linhas.push(renderLinhaTooltip('⚠️',t('ui.tooltip.penalidade_desgaste'),`-${Math.min(nivelDesgasteArma, 2)}`));
+    if(nivelDesgasteArma > Number(item.corrosao_resistente || 0) && !item.silver)
+      linhas.push(renderLinhaTooltip('⚠️',t('ui.tooltip.penalidade_desgaste'),`-${Math.min(Math.max(0, nivelDesgasteArma - Number(item.corrosao_resistente || 0)), Number(item.corrosao_niveis_penalidade || 2)) * Number(item.corrosion_penalty_step || 1)}`));
   }
   if(item.throw_nat1_damage_levels > 0)
     linhas.push(renderLinhaTooltip('⚠️',t('ui.tooltip.risco'),t('ui.tooltip.risco_arremesso_desgaste',{n:item.throw_nat1_damage_levels})));
@@ -5913,7 +5984,7 @@ function _tooltipInstrumentoHTML(inst){
   if(b.efeito?.save) linhas.push(renderLinhaTooltip('🛡️', t('ui.tooltip.resistencia'), String(b.efeito.save).replace(/^./, c => c.toUpperCase())));
   const custoLinha = passiva
     ? renderLinhaTooltip('🎼', t('ui.instrumento.custo'), t('ui.instrumento.custo_cancao'))
-    : renderLinhaTooltip('🍖', t('ui.instrumento.custo'), `🍖${(st && st.custo_fome) ?? 0}  💧${(st && st.custo_sede) ?? 0}`);
+    : renderLinhaTooltip('🍖', t('ui.instrumento.custo'), _custoRecursosTextoVisivel(GS.me, `🍖${(st && st.custo_fome) ?? 0}  💧${(st && st.custo_sede) ?? 0}`));
   const qualidade = inst.qualidade ? _rotulo(inst.qualidade, 'ui.item.qualidade', inst.qualidade) : '';
   const origem = inst.origem && inst.origem !== 'humana' ? _rotulo(inst.origem, 'ui.item.origem', inst.origem) : '';
   const encantamento = inst.encantamento === 'runico' ? t('ui.tooltip.runico') : '';
@@ -5979,24 +6050,30 @@ function _atualizarBotaoEncerrarTurno(state){
   // acompanha o idioma sozinho, sem entrar na lista do _setLang.
   const span = btn.querySelector('span');
   if(!span) return;
-  // Dict por pid: cada jogador lê a própria entrada.
-  const atual = state?.animados_atual?.[GS.myPid] ?? null;
-  const naFila = state?.animados_turn === GS.myPid && atual !== null;
-  if(naFila){
-    const ordem = state.animados_order || [];
-    const total = ordem.length + _refensGuiadosNaFila(state);
-    // A posição é o índice do servo da vez na ordem de iniciativa. Os reféns
-    // não estão em `animados_order`: vêm depois dos servos.
-    const idx = ordem.indexOf(atual);
-    const pos = (idx >= 0) ? idx + 1 : total;
+  const rotuloServo = _rotuloEncerrarServo(state);
+  if(rotuloServo){
     span.removeAttribute('data-i18n');
-    span.textContent = GS.ehRefemId(atual)
-      ? t('ui.hud.encerrar_prisioneiro')
-      : t('ui.hud.encerrar_servo', {pos, total});
+    span.textContent = rotuloServo;
   } else if(!span.hasAttribute('data-i18n')){
     span.setAttribute('data-i18n', 'ui.hud.encerrar_turno');
     span.textContent = t('ui.hud.encerrar_turno');
   }
+}
+
+// Rótulo do Encerrar na vez dos servos ("⏭ Encerrar servo (2/3)" ou "Encerrar
+// prisioneiro"); null fora dela. Usado pelo botão do painel lateral e pela barrinha
+// acima da ficha do servo, para os dois mostrarem sempre o mesmo texto.
+function _rotuloEncerrarServo(state){
+  // Dict por pid: cada jogador lê a própria entrada.
+  const atual = state?.animados_atual?.[GS.myPid] ?? null;
+  if(state?.animados_turn !== GS.myPid || atual === null) return null;
+  const ordem = state.animados_order || [];
+  const total = ordem.length + _refensGuiadosNaFila(state);
+  // A posição é o índice do servo da vez na ordem de iniciativa. Os reféns
+  // não estão em `animados_order`: vêm depois dos servos.
+  const idx = ordem.indexOf(atual);
+  const pos = (idx >= 0) ? idx + 1 : total;
+  return GS.ehRefemId(atual) ? t('ui.hud.encerrar_prisioneiro') : t('ui.hud.encerrar_servo', {pos, total});
 }
 
 // Os reféns que eu guio ocupam o fim da fila da janela pós-turno.
@@ -6078,10 +6155,16 @@ function handleGameState(msg){
   if(markerControl?.hidden) _cancelCooperativeMarkerTarget();
   if(Array.isArray(msg?.tiles) && typeof GS.setCooperativeVisionPreference === 'function')
     GS.setCooperativeVisionPreference(!!(GS.temGrupo || (_visaoCompPref && visaoCompartilhadaPermitida(msg))));
+  updateInitiativeTrack(msg);
+  renderTurnHeroHud(msg);
   _atualizarBotaoEncerrarTurno(msg);
+  _barraSincronizar();
   syncDiceCanvas();
   renderMap(msg);
   centerOnPlayer(msg);
+  try{ _camAcompanharVez(msg); }catch(e){ console.warn('câmera da vez:', e); }
+  try{ _camJanelaMestre(msg); }catch(e){ console.warn('câmera do Mestre:', e); }
+  document.body.classList.toggle('modo-mestre', !!GS.isMaster());
   renderPlayers(msg);
   renderMyPanel(msg);
   _renderAtalhos();
@@ -6878,10 +6961,24 @@ function _start2DHighlightLoop(){
   _2dHighlightFrame = _scheduleVisualFrame(step);
 }
 
+// Selo do topo na mesa do editor: "teste livre" fora de combate; com combate, de quem é a vez.
+function _rotuloVezMesa(msg){
+  const tc = msg && msg.test_combat;
+  if(tc && !tc.active && tc.ended_reason) return {chave: 'ui.hud.badge_mesa_encerrado'};
+  if(!tc || !tc.active) return {chave: 'ui.hud.badge_teste_livre'};
+  const ator = (tc.queue || [])[tc.index || 0];
+  if(!ator) return {chave: 'ui.hud.badge_teste_livre'};
+  const lista = ator.kind === 'hero' ? (msg.players || []) : (msg.monsters || []);
+  const quem = lista.find(x => String(x.id) === String(ator.id));
+  if(!quem) return {chave: 'ui.hud.badge_teste_livre'};
+  return {chave: 'ui.hud.badge_mesa_vez', params: {emoji: quem.emoji || '', nome: quem.name || ''}};
+}
+
 function updateTurnBadge(msg){
   $('round-badge').textContent = t('ui.hud.badge_rodada', {n: msg.round});
   if(msg.test_mode){
-    $('turn-badge').textContent = t('ui.hud.badge_teste_livre');
+    const selo = _rotuloVezMesa(msg);
+    $('turn-badge').textContent = t(selo.chave, selo.params);
     $('turn-badge').style.background = '#237a4b';
     $('turn-badge').style.color = '#fff';
     updateTurnTimer(msg);
@@ -6932,241 +7029,562 @@ function buyPoisonItem(baseId){
   send({type:'shop_buy',shop:'mercador',item_id:baseId,poison_upgrades:upgrades});
 }
 
-// A faixa mostra a ordem autoritativa recebida do servidor. O combate de teste
-// usa uma fila própria e fica fora desta iniciativa multiplayer.
-let _initiativeTrackFocusKey = '';
-function updateInitiativeTrack(msg){
-  const track = document.getElementById('initiative-track');
-  const actorsEl = document.getElementById('initiative-track-actors');
-  if(!track || !actorsEl) return;
-  const order = Array.isArray(msg?.initiative_order) ? msg.initiative_order : [];
-  if(msg?.test_mode || !order.length){
+// A fila do servidor inclui atores que o jogador ainda não pode ver.
+let _initiativeTrackKey = '';
+let _initiativeCameraTurn = '';
+let _initiativeCameraRequest = 0;
+function _initiativeTurnKey(state){
+  return `${state.round}:${_initiativeActorKey(state.current_actor)}:${GS.myPid}`;
+}
+
+function _centerInitiativeActor(id, monster){
+  const state = GS.gameState;
+  if(state?.phase !== 'playing') return;
+  const actor = (monster ? state.monsters : state.players)?.find(entity => String(entity.id) === id);
+  if(!actor?.pos || !(actor.hp > 0) || actor.fora_masmorra || actor.fosso_oculto) return;
+  const [x, y] = actor.pos;
+  if(!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0) return;
+  const [dx, dy] = monster ? _monsterVisualCenterOffset(actor) : [0, 0];
+  const pos = [x + dx, y + dy];
+  _initiativeCameraTurn = _initiativeTurnKey(state);
+  _initiativeCameraRequest++;
+  if(mode3D) centralizarCamera3DNoPeao(pos);
+  else _scrollMapToTile(pos);
+}
+
+// ── Câmera acompanha o monstro da vez ────────────────────────────────────────
+// Na vez de um monstro a câmera vai até ele, o segue passo a passo e, quando a
+// vez volta a um herói meu, retorna a esse herói. Só segue o que o jogador já
+// enxerga (o mesmo filtro da coluna de iniciativa), então a câmera nunca revela
+// um monstro escondido ou na névoa. Quando o controle do monstro é de uma pessoa
+// (janela Manual do Mestre, Comando, Dominar Mente) a câmera fica com ela.
+let _camMonstroVez = '';          // vez de monstro já enquadrada: rodada:ator
+let _camLevadaAoMonstro = false;  // a câmera saiu do herói por causa de um monstro
+let _camVisaoCache = {state: null, chave: '', set: null};
+function _camVisaoDe(state){
+  const me = (state.players || []).find(p => String(p.id) === String(GS.myPid));
+  if(GS.isMaster() || !me?.pos || !state.explored) return null;   // mestre/sem névoa: tudo visível
+  const chave = `${me.pos.join(',')}:${state.round}`;
+  if(_camVisaoCache.state === state && _camVisaoCache.chave === chave) return _camVisaoCache.set;
+  const set = computeVisionSet(state, me);
+  _camVisaoCache = {state, chave, set};
+  return set;
+}
+function _camMonstroSeguivel(state, m){
+  if(!state || !m || GS.isPreview || state.phase !== 'playing' || state.test_mode) return false;
+  if(!(m.hp > 0) || !m.initiative_engaged || _monstroOcultadoParaJogador(m)) return false;
+  if(state.master_manual_mid != null && String(state.master_manual_mid) === String(m.id)) return false;
+  return true;
+}
+function _camVeCasa(state, pos){
+  if(!Array.isArray(pos)) return false;
+  const vis = _camVisaoDe(state);
+  return !vis || vis.has(pos.join(','));
+}
+function _camIrPara(pos){
+  if(!Array.isArray(pos) || !Number.isFinite(pos[0]) || !Number.isFinite(pos[1]) || pos[0] < 0 || pos[1] < 0) return;
+  if(mode3D && g3){ centralizarCamera3DNoPeao(pos); return; }
+  // No 2D o centerOnPlayer reenquadra o próprio herói a cada estado; a mesma
+  // trava do clique na coluna de iniciativa o impede de desfazer este enquadramento.
+  const st = GS.gameState;
+  if(st){ _initiativeCameraTurn = _initiativeTurnKey(st); _initiativeCameraRequest++; }
+  _scrollMapToTile(pos);
+}
+// Chamada a cada game_state: enquadra o monstro quando a vez dele começa e devolve
+// a câmera ao herói quando a vez volta a um herói meu.
+// Mestre: quando a janela de um monstro abre (mesa ou partida real), a câmera vai até ele
+// uma vez. O seguimento comum (_camAcompanharVez) deixa de fora o monstro sob controle humano.
+let _camJanelaMestreChave = '';
+function _camJanelaMestre(state){
+  if(!state || !GS.isMaster() || state.phase !== 'playing') return;
+  const mid = state.master_manual_mid;
+  if(mid == null){ _camJanelaMestreChave = ''; return; }
+  const tc = state.test_combat || {};
+  const chave = [tc.round ?? state.round, tc.index ?? state.initiative_index, mid].join(':');
+  if(chave === _camJanelaMestreChave) return;
+  const m = (state.monsters || []).find(x => String(x.id) === String(mid));
+  if(!m || !Array.isArray(m.pos)) return;
+  _camJanelaMestreChave = chave;
+  const [dx, dy] = _monsterVisualCenterOffset(m);
+  _camIrPara([m.pos[0] + dx, m.pos[1] + dy]);
+}
+
+function _camAcompanharVez(state){
+  const cur = state && state.current_actor;
+  if(!cur || state.phase !== 'playing'){ _camMonstroVez = ''; _camLevadaAoMonstro = false; return; }
+  if(cur.kind === 'monster'){
+    const chave = `${state.round}:${cur.id}`;
+    if(chave === _camMonstroVez) return;           // já enquadrado nesta vez
+    const m = (state.monsters || []).find(x => String(x.id) === String(cur.id));
+    if(!_camMonstroSeguivel(state, m) || !_camVeCasa(state, m.pos)) return;
+    _camMonstroVez = chave;
+    _camLevadaAoMonstro = true;
+    const [dx, dy] = _monsterVisualCenterOffset(m);
+    _camIrPara([m.pos[0] + dx, m.pos[1] + dy]);
+    return;
+  }
+  _camMonstroVez = '';
+  if(cur.kind === 'player' && _camLevadaAoMonstro && GS.ehMeuHeroi(cur.id)){
+    _camLevadaAoMonstro = false;
+    const h = (state.players || []).find(p => String(p.id) === String(cur.id));
+    if(h?.alive !== false && Array.isArray(h?.pos) && h.pos[0] >= 0) _camIrPara(h.pos);
+  }
+}
+// Cada passo do monstro da vez: a câmera anda junto (entity_step chega antes do
+// game_state final, então o seguimento não depende dele).
+function _camSeguirPassoMonstro(msg){
+  const state = GS.gameState;
+  const cur = state && state.current_actor;
+  if(!cur || cur.kind !== 'monster' || String(cur.id) !== String(msg.id)) return;
+  const m = (state.monsters || []).find(x => String(x.id) === String(msg.id));
+  if(!_camMonstroSeguivel(state, m)) return;
+  if(!_camVeCasa(state, msg.to) && !_camVeCasa(state, msg.from)) return;
+  _camLevadaAoMonstro = true;
+  const [dx, dy] = _monsterVisualCenterOffset({...m, pos: msg.to});
+  _camIrPara([msg.to[0] + dx, msg.to[1] + dy]);
+}
+
+// Retrato do ator (herói ou monstro) usado na ordem de iniciativa e no card da vez.
+function _retratoDoAtor(actor, monster){
+  const sprite = monster ? _monsterImageName(actor) : null;
+  return monster
+      ? (actor.type === 'lobo_cinzento'
+        ? 'assets/retratos/monstros/lobo_cinzento.png'
+        : actor.type === 'lobo_cinzento_customizado'
+          ? 'assets/retratos/monstros/lobo_alfa.png'
+        : actor.type === 'urso_pardo'
+          ? 'assets/retratos/monstros/urso_pardo.png'
+        : ['urso_negro', 'urso_negro_customizado'].includes(actor.type)
+          ? 'assets/retratos/monstros/urso_negro.png'
+        : actor.type === 'goblin_combatente'
+          ? 'assets/retratos/monstros/goblin_combatente.png'
+        : actor.type === 'goblin_arqueiro'
+          ? 'assets/retratos/monstros/goblin_arqueiro.png'
+        : actor.type === 'goblin_assassino'
+          ? 'assets/retratos/monstros/goblin_assassino.png'
+        : actor.type === 'goblin_dual'
+          ? 'assets/retratos/monstros/goblin_dual.png'
+        : ['goblin_xama', 'xama_goblin_customizado'].includes(actor.type)
+          ? 'assets/retratos/monstros/goblin_xama.png'
+        : actor.type === 'orc_guerreiro'
+          ? 'assets/retratos/monstros/orc_guerreiro.png'
+        : actor.type === 'orc'
+          ? 'assets/retratos/monstros/orc_comum.png'
+        : actor.type === 'kobold_lanceiro'
+          ? 'assets/retratos/monstros/kobold_lanceiro.png'
+        : actor.type === 'kobold_besteiro'
+          ? 'assets/retratos/monstros/kobold_besteiro.png'
+        : actor.type === 'kobold_mago'
+          ? 'assets/retratos/monstros/kobold_mago.png'
+        : actor.type === 'esqueleto_humano'
+          ? 'assets/retratos/monstros/esqueleto_humano.png'
+        : actor.type === 'esqueleto_animal'
+          ? 'assets/retratos/monstros/esqueleto_animal.png'
+        : actor.type === 'esqueleto_animal_customizado'
+          ? 'assets/retratos/monstros/esqueleto_animal_grande.png'
+        : actor.type === 'esqueleto_humano_customizado'
+          ? 'assets/retratos/monstros/esqueleto_besteiro.png'
+        : actor.type === 'skeleton'
+          ? 'assets/retratos/monstros/esqueleto_armadurado.png'
+        : actor.type === 'escorpiao_gigante'
+          ? 'assets/retratos/monstros/escorpiao_negro_gigante.png'
+        : actor.type === 'aranha_sombria'
+          ? 'assets/retratos/monstros/aranha_sombria.png'
+        : actor.type === 'crocodilo_jovem'
+          ? 'assets/retratos/monstros/crocodilo_jovem.png'
+        : actor.type === 'jacare'
+          ? 'assets/retratos/monstros/jacare.png'
+        : actor.type === 'lagarto_carniceiro'
+          ? 'assets/retratos/monstros/lagarto_carniceiro.png'
+        : actor.type === 'cobra_constritora'
+          ? 'assets/retratos/monstros/cobra_constritora.png'
+        : actor.type === 'cobra_venenosa'
+          ? 'assets/retratos/monstros/cobra_venenosa.png'
+        : actor.type === 'devorador_organico'
+          ? 'assets/retratos/monstros/devorador_organico.png'
+        : actor.type === 'devorador_metal'
+          ? 'assets/retratos/monstros/devorador_metal.png'
+        : actor.type === 'bandido'
+          ? 'assets/retratos/monstros/bandido.png'
+        : actor.type === 'boneco_palha'
+          ? 'assets/retratos/monstros/boneco_palha_retrato.png'
+        : ['boneco_treino', 'boneco_treino_veneno'].includes(actor.type)
+          ? 'assets/retratos/monstros/boneco_treino_retrato.png'
+        : actor.type === 'cavalo_sela'
+          ? 'assets/retratos/monstros/cavalo_sela_retrato.png'
+        : actor.type === 'vaca'
+          ? 'assets/retratos/monstros/vaca_arisca_retrato.png'
+        : actor.type === 'gato'
+          ? 'assets/retratos/monstros/gato_retrato.png'
+        : actor.type === 'ovelha'
+          ? 'assets/retratos/monstros/ovelha_retrato.png'
+        : actor.type === 'pombo'
+          ? 'assets/retratos/monstros/pombo_retrato.png'
+        : actor.type === 'rato'
+          ? 'assets/retratos/monstros/rato_retrato.png'
+        : actor.type === 'leonel'
+          ? 'assets/retratos/monstros/leonel_retrato.png'
+        : actor.type === 'soldado'
+          ? 'assets/retratos/monstros/soldado.png'
+        : ['rato_gigante', 'rato_gicante'].includes(actor.type)
+          ? 'assets/retratos/monstros/rato_gigante_retrato.png'
+        : ['minotauro', 'minotauro_elite'].includes(actor.type)
+          ? 'assets/retratos/monstros/minotauro_retrato.png'
+        : actor.type === 'lobisomem'
+          ? 'assets/retratos/monstros/lobisomem_retrato.png'
+        : actor.type === 'lobisomem_alfa'
+          ? 'assets/retratos/monstros/lobisomem_alfa_retrato.png'
+        : ['medusa', 'grande_medusa', 'grande_gorgona'].includes(actor.type)
+          ? 'assets/retratos/monstros/medusa_retrato.png'
+        : actor.type === 'elemental_fogo'
+          ? 'assets/retratos/monstros/elemental_fogo_retrato.png'
+        : actor.type === 'elemental_pedra'
+          ? 'assets/retratos/monstros/elemental_pedra_retrato.png'
+        : actor.type === 'elemental_gelo'
+          ? 'assets/retratos/monstros/elemental_gelo_retrato.png'
+        : actor.type === 'elemental_ar'
+          ? 'assets/retratos/monstros/elemental_ar_retrato.png'
+        : actor.type === 'elemental_agua'
+          ? 'assets/retratos/monstros/elemental_agua_retrato.png'
+        : actor.type === 'elemental_eletrico'
+          ? 'assets/retratos/monstros/elemental_eletrico_retrato.png'
+        : actor.type === 'ciclope'
+          ? 'assets/retratos/monstros/ciclope_retrato.png'
+        : ['gigante_guerreiro', 'gigante_guerra'].includes(actor.type)
+          ? 'assets/retratos/monstros/gigante_guerreiro_retrato.png'
+        : ['gigante_runico', 'gigante_runas'].includes(actor.type)
+          ? 'assets/retratos/monstros/gigante_runas_retrato.png'
+        : ['tirano_da_mata', 'tirano_ancestral'].includes(actor.type)
+          ? 'assets/retratos/monstros/tirano_da_mata_retrato.png'
+        : actor.type === 'tiranossauro_rex'
+          ? 'assets/retratos/monstros/tiranossauro_rex_retrato.png'
+        : ['assassino_da_caravana', 'assassino_da_serra'].includes(actor.type)
+          ? 'assets/retratos/monstros/assassino_da_serra_retrato.png'
+        : ['vela_de_fogo', 'vela_fogo'].includes(actor.type)
+          ? 'assets/retratos/monstros/vela_fogo_retrato.png'
+        : actor.type === 'bardo'
+          ? 'assets/retratos/monstros/bardo.png'
+        : actor.type === 'bardo_da_caravana'
+          ? 'assets/retratos/monstros/bardo_da_caravana.png'
+        : actor.type === 'capanga'
+          ? 'assets/retratos/monstros/capanga.png'
+        : actor.type === 'gilo_dedos_sujos'
+          ? 'assets/retratos/monstros/gilo_dedos_sujos.png'
+        : actor.type === 'necromante'
+          ? 'assets/retratos/monstros/necromante.png'
+        : actor.type === 'dark_mage'
+          ? 'assets/retratos/monstros/mago_das_trevas.png'
+        : actor.type === 'zumbi_infectado'
+          ? 'assets/retratos/monstros/zumbi_infectado.png'
+        : ['escravo_vampirico', 'cria_vampirica'].includes(actor.type)
+          ? 'assets/retratos/monstros/cria_vampirica_retrato.png'
+        : ['vampiro', 'vampiro_jovem'].includes(actor.type)
+          ? 'assets/retratos/monstros/vampiro_retrato.png'
+        : ['mestre_vampiro', 'vampiro_anciao'].includes(actor.type)
+          ? 'assets/retratos/monstros/vampiro_anciao_retrato.png'
+        : actor.type === 'lorde_vampiro'
+          ? 'assets/retratos/monstros/lorde_vampiro_retrato.png'
+        : actor.type === 'harpia'
+          ? 'assets/retratos/monstros/harpia.png'
+        : ['grotao', 'grotao_customizado'].includes(actor.type)
+          ? 'assets/retratos/monstros/grotao.png'
+        : actor.type === 'bugbear_sombras'
+          ? 'assets/retratos/monstros/bugbear_das_sombras.png'
+        : ['molochos', 'molochus_jovem', 'molochus_adulto', 'molochus_anciao'].includes(actor.type)
+          ? 'assets/retratos/monstros/molochos_retrato.png'
+        : ['garaloux', 'garaloux_jovem', 'garaloux_adulto', 'garaloux_alfa'].includes(actor.type)
+          ? 'assets/retratos/monstros/garaloux_retrato.png'
+        : ['lacralion_filhote', 'lacralion_adulto', 'lacralion_anciao'].includes(actor.type)
+          ? 'assets/retratos/monstros/lacralion_retrato.png'
+        : ['ferrao_dos_charcos', 'ferrao_do_lamacal', 'ferrao_charcos_jovem', 'ferrao_charcos_adulto', 'ferrao_charcos_anciao'].includes(actor.type)
+          ? 'assets/retratos/monstros/ferrao_charcos_retrato.png'
+        : actor.type === 'ogro_clava'
+          ? 'assets/retratos/monstros/ogro_clava.png'
+        : actor.type === 'ogro_lanca'
+          ? 'assets/retratos/monstros/ogro_lanca.png'
+        : actor.type === 'troll'
+          ? 'assets/retratos/monstros/troll.png'
+        : actor.type === 'escorpiao_pequeno'
+          ? 'assets/retratos/monstros/escorpiao_pequeno_amarelo.png'
+        : ['escorpiao_pedra', 'escorpiao_de_pedra_customizado'].includes(actor.type)
+          ? 'assets/retratos/monstros/escorpiao_pedra.png'
+        : sprite && `assets/pawns/monstros/${sprite}/${sprite}.png`)
+    : HERO_PORTRAIT_PATHS[actor.class_id];
+}
+
+// Prévia do Esperar: vale enquanto o botão ⏳ Esperar (habilitado) está sob o mouse ou com
+// foco, na minha vez e com o servidor permitindo esperar. Lida a cada desenho, então não
+// fica presa ligada se a barra for refeita no meio do caminho.
+function _esperarPreviaAtiva(state){
+  if(!state || state.phase !== 'playing') return false;
+  const ator = state.current_actor;
+  if(!ator || ator.kind !== 'player' || String(ator.id) !== String(GS.myPid)) return false;
+  const me = (state.players || []).find(p => String(p.id) === String(GS.myPid));
+  if(!me?.pode_esperar || !GS.isMyTurn) return false;
+  return !!document.querySelector('#turn-actions-bar .tam-esperar:hover:not(:disabled), #turn-actions-bar .tam-esperar:focus:not(:disabled)');
+}
+// Nomes, na ordem, de quem a coluna mostra agindo antes de eu voltar se eu esperar.
+function _nomesAntesDeVoltar(state){
+  const lista = $('initiative-track-actors');
+  if(!state || !lista) return [];
+  const minha = `player:${String(GS.myPid)}`;
+  return [...lista.querySelectorAll('.initiative-focus')]
+    .filter(b => b.dataset.actorKey !== minha)
+    .map(b => b.querySelector('.initiative-actor-name')?.textContent || '')
+    .filter(Boolean);
+}
+// Ícones de condição sobre o retrato: no máximo 3 chips visíveis, CONTANDO o "+N" (a coluna é estreita:
+// 3 chips de 14 px cabem na altura do retrato). Até 3 condições: 3 ícones; mais que isso: 2 ícones e
+// "+N". O tooltip é o mesmo do card da vez.
+const _INICIATIVA_CONDS_MAX = 3;
+function _chipCondIniciativa(c){
+  const chip = document.createElement('span');
+  chip.className = 'initiative-cond';
+  chip.tabIndex = 0;
+  chip.dataset.cond = encodeURIComponent(JSON.stringify(c));
+  chip.textContent = c.icone;
+  chip.setAttribute('aria-label', `${c.nome}${c.valor ? ' ' + c.valor : ''}${c.rodadas ? ` · ${t('ui.status.card.rodadas', {n: c.rodadas})}` : ''}`);
+  return chip;
+}
+function _condsIniciativaEl(conds){
+  const lista = _condsTraduzidas(conds);
+  const box = document.createElement('span');
+  box.className = 'initiative-conds';
+  const cabem = lista.length <= _INICIATIVA_CONDS_MAX ? lista.length : _INICIATIVA_CONDS_MAX - 1;
+  lista.slice(0, cabem).forEach(c => box.appendChild(_chipCondIniciativa(c)));
+  if(lista.length > cabem){
+    const resto = lista.slice(cabem);
+    const mais = document.createElement('span');
+    mais.className = 'initiative-cond initiative-cond-more';
+    mais.tabIndex = 0;
+    mais.textContent = `+${resto.length}`;
+    mais.dataset.condLista = encodeURIComponent(JSON.stringify(resto.map(c => ({icone: c.icone, nome: c.nome, valor: c.valor, rodadas: c.rodadas}))));
+    mais.setAttribute('aria-label', `${t('ui.condicao.tip.mais', {n: resto.length})}: ${resto.map(c => c.nome).join(', ')}`);
+    box.appendChild(mais);
+  }
+  return box;
+}
+// Controles do Mestre sobre um monstro ainda por agir: adiar, pular, agrupar os iguais, esconder.
+function _filaMestreControles(id){
+  const box = document.createElement('span');
+  box.className = 'initiative-mestre';
+  for(const [acao, icone] of [['adiar', '⏭'], ['pular', '⤼'], ['agrupar', '👥'], ['esconder', '🙈']]){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'initiative-mestre-btn';
+    b.textContent = icone;
+    b.title = t(`ui.mestre.fila.${acao}`);
+    b.setAttribute('aria-label', b.title);
+    b.onclick = e => { e.stopPropagation(); GS.mestreFila(acao, Number.isNaN(Number(id)) ? id : Number(id)); };
+    box.appendChild(b);
+  }
+  return box;
+}
+function updateInitiativeTrack(state){
+  const track = $('initiative-track'), list = $('initiative-track-actors');
+  if(!track || !list) return;
+  // Mesa do editor: a fila de teste (test_combat) alimenta a mesma coluna; sem combate de teste ativo ela some.
+  const filaMesa = state.test_mode ? GS.filaIniciativaMesa(state) : null;
+  const order = filaMesa ? filaMesa.order : (state.initiative_order || []);
+  const currentKey = _initiativeActorKey(filaMesa ? filaMesa.current : state.current_actor);
+  const currentIndex = order.findIndex(entry => _initiativeActorKey(entry) === currentKey);
+  if(state.phase !== 'playing' || (state.test_mode && !filaMesa) || currentIndex < 0){
     track.hidden = true;
-    _initiativeTrackFocusKey = '';
+    list.replaceChildren();
+    _initiativeTrackKey = '';
+    return;
+  }
+  const players = new Map((state.players || []).map(actor => [String(actor.id), actor]));
+  const monsters = new Map((state.monsters || []).map(actor => [String(actor.id), actor]));
+  const me = players.get(String(GS.myPid));
+  const master = GS.isMaster();
+  const vision = !master && me?.pos && state.explored ? computeVisionSet(state, me) : new Set();
+  const previa = _esperarPreviaAtiva(state);
+  const filaVisivel = previa ? GS.filaAposEsperar(order, currentIndex) : order.slice(currentIndex);
+  const entries = [];
+  for(const entry of filaVisivel){
+    const monster = entry.kind === 'monster';
+    const actor = (monster ? monsters : players).get(String(entry.id));
+    if(!actor || !(actor.hp > 0)) continue;
+    if(monster){
+      if(!actor.initiative_engaged || _monstroOcultadoParaJogador(actor)
+        || (!master && (actor.fila_oculta || !vision.has(actor.pos?.join(','))))) continue;
+    } else if(entry.kind !== 'player' || actor.alive === false || (actor.connected === false && !actor.test_hero)
+      || actor.fora_masmorra || actor.fosso_oculto) continue;
+    const portrait = _retratoDoAtor(actor, monster);
+    entries.push({
+      key: _initiativeActorKey(entry),
+      id: String(entry.id),
+      monster,
+      tipo: monster ? String(actor.type || '') : '',
+      oculto: !!(monster && actor.fila_oculta),
+      // Controles do Mestre só em monstro que ainda vai agir nesta rodada (não o atual, não na prévia).
+      mexivel: !!(master && monster && _initiativeActorKey(entry) !== currentKey && !previa),
+      portrait,
+      name: String(actor.name || actor.class_id || actor.type || actor.id),
+      icon: actor.emoji || (monster ? '👹' : '🛡️'),
+      // As condições vêm do registro (o mesmo do card e do painel); quem já passou pelos filtros de
+      // visão acima é quem o jogador pode ver, então os ícones não revelam nada a mais.
+      conds: GS.condicoesDe(actor, false, state).map(c => ({id: c.id, icone: c.icone, nome: c.nome, valor: c.valor,
+        rodadas: c.rodadas, efeito: c.efeito, remover: c.remover, semDuracao: c.semDuracao, fonte: c.fonte}))
+    });
+  }
+  track.hidden = !entries.length;
+  if(!entries.length){
+    list.replaceChildren();
+    _initiativeTrackKey = '';
     return;
   }
 
-  const players = new Map((msg.players || []).map(p => [String(p.id), p]));
-  const monsters = new Map((msg.monsters || []).map(m => [String(m.id), m]));
-  const current = msg.current_actor;
-  const currentKey = current ? `${current.kind}:${String(current.id)}` : '';
-  const visibleActors = order.map(entry => {
-    if(!entry || !entry.kind) return null;
-    const actor = entry.kind === 'player' ? players.get(String(entry.id))
-      : entry.kind === 'monster' ? monsters.get(String(entry.id)) : null;
-    if(!actor || Number(actor.hp) <= 0 || actor.fora_masmorra) return null;
-    return {entry, actor};
-  }).filter(Boolean);
-
-  if(!visibleActors.length){
-    track.hidden = true;
-    _initiativeTrackFocusKey = '';
-    return;
-  }
-
-  track.hidden = false;
-  track.setAttribute('aria-label', t('ui.hud.ordem_iniciativa'));
-  const title = document.getElementById('initiative-track-title');
-  if(title) title.textContent = t('ui.hud.ordem_iniciativa');
-  actorsEl.replaceChildren();
-
-  let currentNode = null;
-  visibleActors.forEach(({entry, actor}, index) => {
-    const actorKey = `${entry.kind}:${String(entry.id)}`;
-    const isCurrent = actorKey === currentKey;
-    const name = String(actor.name || actor.class_id || actor.type || actor.id || '');
+  const title = t('ui.hud.ordem_iniciativa');
+  const now = t('ui.hud.agora');
+  const voltaAqui = t('ui.hud.volta_aqui');
+  const renderKey = JSON.stringify([state.round, currentKey, entries, title, now, previa, voltaAqui]);
+  if(renderKey === _initiativeTrackKey) return;
+  _initiativeTrackKey = renderKey;
+  track.setAttribute('aria-label', title);
+  const focusedKey = list.contains(document.activeElement) ? document.activeElement.dataset.actorKey : null;
+  let focusTarget = null;
+  const grupos = GS.filaAgrupada(entries.map(e => ({monster: e.monster, tipo: e.tipo})));
+  list.replaceChildren(...entries.map(({key, id, monster, oculto, mexivel, portrait, name, icon, conds}, index) => {
+    // Na prévia do Esperar ninguém está "agora": quem esperou aparece no fim, tracejado.
+    const esperando = previa && key === currentKey;
+    const active = !previa && key === currentKey;
     const item = document.createElement('div');
-    item.className = `initiative-actor${isCurrent ? ' is-current' : ''}`;
+    item.className = `initiative-actor ${monster ? 'is-monster' : 'is-hero'}${active ? ' is-current' : ''}${esperando ? ' is-esperando' : ''}`;
     item.setAttribute('role', 'listitem');
-    item.setAttribute('aria-current', isCurrent ? 'step' : 'false');
-    item.title = `${index + 1}. ${name}${isCurrent ? ` — ${t('ui.hud.agora')}` : ''}`;
+    if(oculto) item.classList.add('is-oculto');
+    if(active) item.setAttribute('aria-current', 'step');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'initiative-focus';
+    button.dataset.actorKey = key;
+    button.dataset.gamepadAction = 'activate';
+    button.title = active ? `${name} · ${now}` : (esperando ? `⏳ ${name} · ${voltaAqui}` : name);
+    button.onclick = () => _centerInitiativeActor(id, monster);
+    if(focusedKey === key) focusTarget = button;
 
+    const frame = document.createElement('span');
+    frame.className = 'initiative-portrait';
+    frame.setAttribute('aria-hidden', 'true');
+    frame.textContent = icon;
+    if(portrait){
+      const img = document.createElement('img');
+      img.alt = '';
+      img.addEventListener('error', () => img.remove(), {once:true});
+      img.src = _assetURL(portrait);
+      frame.appendChild(img);
+    }
     const position = document.createElement('span');
     position.className = 'initiative-order-index';
     position.textContent = String(index + 1);
-    item.appendChild(position);
-
-    const emoji = document.createElement('span');
-    emoji.className = 'initiative-actor-emoji';
-    emoji.setAttribute('aria-hidden', 'true');
-    emoji.textContent = actor.emoji || (entry.kind === 'player' ? '🛡️' : '👹');
-    item.appendChild(emoji);
-
     const label = document.createElement('span');
     label.className = 'initiative-actor-name';
     label.textContent = name;
-    item.appendChild(label);
-
-    if(isCurrent){
-      const now = document.createElement('span');
-      now.className = 'initiative-current-tag';
-      now.textContent = t('ui.hud.agora');
-      item.appendChild(now);
-      currentNode = item;
+    button.append(frame, position, label);
+    item.appendChild(button);
+    if(grupos[index] > 1){
+      const g = document.createElement('span');
+      g.className = 'initiative-grupo';
+      g.textContent = `×${grupos[index]}`;
+      item.appendChild(g);
     }
-    actorsEl.appendChild(item);
-  });
-
-  const orderKey = order.map(entry => `${entry?.kind}:${String(entry?.id)}`).join(',');
-  const focusKey = currentKey ? `${msg.round ?? ''}:${currentKey}:${orderKey}` : '';
-  if(focusKey && focusKey !== _initiativeTrackFocusKey && currentNode){
-    requestAnimationFrame(() => {
-      const activeNode = actorsEl.querySelector('.initiative-actor.is-current');
-      if(!activeNode) return;
-      const viewport = actorsEl.getBoundingClientRect();
-      const actorRect = activeNode.getBoundingClientRect();
-      if(actorRect.left < viewport.left || actorRect.right > viewport.right){
-        actorsEl.scrollBy({
-          left: actorRect.left - viewport.left - (actorsEl.clientWidth - activeNode.offsetWidth) / 2,
-          behavior: 'smooth'
-        });
-      }
-    });
-  }
-  _initiativeTrackFocusKey = focusKey;
+    if(mexivel) item.appendChild(_filaMestreControles(id));
+    else if(oculto && master){
+      const o = document.createElement('span');
+      o.className = 'initiative-oculto-marca';
+      o.textContent = '🙈';
+      item.appendChild(o);
+    }
+    if(conds && conds.length) item.appendChild(_condsIniciativaEl(conds));
+    return item;
+  }));
+  list.scrollTop = 0;
+  if(focusedKey) (focusTarget || list).focus({preventScroll:true});
 }
 
-// Briefing pessoal: acumula o que mudou no herói enquanto os outros agem e o
-// apresenta quando ele é o próximo da fila. A informação vem do game_state;
-// nada aqui altera regras ou habilita ações fora da vez.
-const _turnBriefState = { pid: null, actorKey: '', wasMyTurn: false, snapshot: null,
-  damage: 0, healing: 0, conditionChanges: [], seenConditions: new Set() };
-const _turnBriefConditions = [
-  ['sangramento_nivel', 'ui.condicao.sangramento', '🩸'], ['ferida_aberta', 'ui.condicao.ferida_aberta_titulo', '🩹'],
-  ['hemorragia', 'ui.condicao.hemorragia', '🩸'], ['em_chamas_rodadas', 'ui.hud.resumo_chamas', '🔥'],
-  ['acido_residual', 'ui.hud.resumo_acido', '🧪'], ['efeitos_veneno', 'ui.hud.resumo_veneno', '☠️'],
-  ['dormindo_rodadas', 'ui.hud.resumo_sono', '💤'], ['paralisado_rodadas', 'ui.hud.resumo_paralisia', '🧊'],
-  ['cego_rodadas', 'ui.hud.resumo_cegueira', '🙈'], ['petrificacao_marcas', 'ui.condicao.petrificacao', '🪨']
-];
-function _turnBriefActorKey(actor){
+// Acumula as mudanças separadamente para cada herói controlado pela conexão.
+const _turnBriefByHero = new Map();
+function _initiativeActorKey(actor){
   return actor?.kind && actor?.id != null ? `${actor.kind}:${String(actor.id)}` : '';
 }
-function _turnBriefAlive(entry, players, monsters){
-  const actor = entry?.kind === 'player' ? players.get(String(entry.id))
-    : entry?.kind === 'monster' ? monsters.get(String(entry.id)) : null;
-  if(!actor || Number(actor.hp) <= 0 || actor.fora_masmorra) return false;
-  if(entry.kind === 'player' && actor.connected === false) return false;
-  return true;
+// Rótulos das condições do resumo: a lista e as regras moram em GS.condicoesDe (registro único).
+function _turnBriefConditionLabels(player, estado){
+  return GS.condicoesDe(player, true, estado).map(c => `${c.icone} ${t(c.nome)}`);
 }
-function _turnBriefNextIsMe(msg, myKey){
-  const order = msg?.initiative_order || [];
-  if(!order.length || !msg.current_actor) return false;
-  const currentKey = _turnBriefActorKey(msg.current_actor);
-  const at = order.findIndex(actor => _turnBriefActorKey(actor) === currentKey);
-  if(at < 0) return false;
-  const players = new Map((msg.players || []).map(p => [String(p.id), p]));
-  const monsters = new Map((msg.monsters || []).map(m => [String(m.id), m]));
-  for(let step = 1; step <= order.length; step++){
-    const candidate = order[(at + step) % order.length];
-    if(!_turnBriefAlive(candidate, players, monsters)) continue;
-    return _turnBriefActorKey(candidate) === myKey;
-  }
-  return false;
-}
-function _turnBriefConditionValue(player, key){
-  const value = player?.[key];
-  if(Array.isArray(value)) return value.length > 0;
-  if(typeof value === 'number') return value > 0;
-  return !!value;
-}
-function _turnBriefCollect(msg, me){
-  const eventKey = `p:${GS.myPid}`;
+function _turnBriefCollect(msg, me, brief){
+  const eventKey = `p:${me.id}`;
   for(const event of msg?.combat_damage_events || [])
-    if(String(event?.entity_key || '') === eventKey) _turnBriefState.damage += Math.max(0, Number(event.amount) || 0);
+    if(String(event?.entity_key || '') === eventKey) brief.damage += Math.max(0, Number(event.amount) || 0);
   for(const event of msg?.positive_effect_events || [])
-    if(String(event?.entity_key || '') === eventKey) _turnBriefState.healing += Math.max(0, Number(event.amount) || 0);
-  const active = new Set();
-  for(const [key, labelKey, icon] of _turnBriefConditions)
-    if(_turnBriefConditionValue(me, key)) active.add(`${icon} ${t(labelKey)}`);
-  if(_turnBriefState.snapshot){
-    for(const label of active) if(!_turnBriefState.seenConditions.has(label))
-      _turnBriefState.conditionChanges.push({label, gained:true});
-    for(const label of _turnBriefState.seenConditions) if(!active.has(label))
-      _turnBriefState.conditionChanges.push({label, gained:false});
+    if(String(event?.entity_key || '') === eventKey) brief.healing += Math.max(0, Number(event.amount) || 0);
+  const active = new Set(_turnBriefConditionLabels(me, msg));
+  if(brief.snapshot){
+    for(const label of active) if(!brief.seenConditions.has(label))
+      brief.conditionChanges.push({label, gained:true});
+    for(const label of brief.seenConditions) if(!active.has(label))
+      brief.conditionChanges.push({label, gained:false});
   }
-  _turnBriefState.seenConditions = active;
-  _turnBriefState.snapshot = {hp:Number(me.hp) || 0, pos:Array.isArray(me.pos) ? [...me.pos] : null};
+  brief.seenConditions = active;
+  brief.snapshot = {hp:Number(me.hp) || 0, pos:Array.isArray(me.pos) ? [...me.pos] : null};
 }
-function _turnBriefReset(pid){
-  Object.assign(_turnBriefState, {pid, actorKey:'', wasMyTurn:false, snapshot:null,
-    damage:0, healing:0, conditionChanges:[], seenConditions:new Set()});
+function _newTurnBrief(){
+  return {wasMyTurn:false, snapshot:null, damage:0, healing:0,
+    conditionChanges:[], seenConditions:new Set()};
 }
 function _turnBriefListSection(title, lines){
   if(!lines.length) return '';
   return {title, lines};
 }
-function updateTurnBrief(msg){
-  const panel = document.getElementById('turn-brief');
-  const titleEl = document.getElementById('turn-brief-title');
-  const roundEl = document.getElementById('turn-brief-round');
-  const content = document.getElementById('turn-brief-content');
+function updateTurnBrief(msg, collect = true){
+  const panel = $('turn-brief'), content = $('turn-brief-content');
   if(!panel || !content) return;
-  const myKey = `player:${String(GS.myPid)}`;
-  const me = (msg?.players || []).find(player => String(player.id) === String(GS.myPid) && Number(player.hp) > 0);
-  if(msg?.test_mode || !me || !Array.isArray(msg?.initiative_order) || !msg.current_actor){
-    panel.hidden = true;
-    _turnBriefReset(GS.myPid);
+  panel.hidden = true;
+  if(msg.test_mode || msg.phase !== 'playing' || GS.isMaster()){
+    _turnBriefByHero.clear();
     return;
   }
-  if(_turnBriefState.pid !== GS.myPid) _turnBriefReset(GS.myPid);
-  const currentKey = _turnBriefActorKey(msg.current_actor);
-  const myTurn = currentKey === myKey || String(msg.animados_turn || '') === String(GS.myPid);
-  const nextIsMe = _turnBriefNextIsMe(msg, myKey);
-  const visible = myTurn || nextIsMe;
-  const enteredMyTurn = myTurn && !_turnBriefState.wasMyTurn;
-
-  // Ao terminar a própria vez, começa um novo resumo vazio para o próximo ciclo.
-  if(_turnBriefState.wasMyTurn && !myTurn){
-    _turnBriefState.damage = 0; _turnBriefState.healing = 0;
-    _turnBriefState.conditionChanges = [];
-    _turnBriefState.snapshot = null;
-    _turnBriefState.seenConditions = new Set();
+  const heroes = (msg.players || []).filter(player => GS.ehMeuHeroi(player.id));
+  if(collect){
+    for(const pid of _turnBriefByHero.keys()){
+      if(!heroes.some(hero => hero.id === pid)) _turnBriefByHero.delete(pid);
+    }
+    for(const hero of heroes){
+      const acting = msg.current_turn === hero.id || msg.animados_turn === hero.id
+        || msg.last_stand_pid === hero.id;
+      let brief = _turnBriefByHero.get(hero.id);
+      if(!brief || (brief.wasMyTurn && !acting)) brief = _newTurnBrief();
+      if(!acting || !brief.wasMyTurn || !brief.snapshot) _turnBriefCollect(msg, hero, brief);
+      brief.wasMyTurn = acting;
+      _turnBriefByHero.set(hero.id, brief);
+    }
   }
-  // Atualizações emitidas durante a vez de outro ator registram os efeitos que
-  // o herói sofreu antes de agir; no início da vez dele, congelamos esse resumo.
-  if(!myTurn || enteredMyTurn || !_turnBriefState.snapshot) _turnBriefCollect(msg, me);
-  _turnBriefState.wasMyTurn = myTurn;
-  _turnBriefState.actorKey = currentKey;
+  const me = heroes.find(hero => hero.id === GS.myPid);
+  const brief = me && _turnBriefByHero.get(me.id);
+  if(!brief?.wasMyTurn || !GS.isMyTurn || me.fora_masmorra || !me.pos) return;
 
-  panel.hidden = !visible;
-  if(!visible) return;
-  panel.setAttribute('aria-label', t('ui.hud.resumo_pre_turno'));
-  if(titleEl) titleEl.textContent = myTurn ? t('ui.hud.seu_turno_resumo') : t('ui.hud.prepare_seu_turno');
-  if(roundEl) roundEl.textContent = t('ui.hud.badge_rodada', {n:msg.round ?? msg.round_num ?? 1});
+  panel.hidden = false;
+  panel.setAttribute('aria-label', t('ui.hud.seu_turno_resumo'));
+  $('turn-brief-title').textContent = `${t('ui.hud.seu_turno_resumo')} · ${me.name || me.class_id}`;
+  $('turn-brief-round').textContent = t('ui.hud.badge_rodada', {n:msg.round ?? 1});
 
   const changes = [];
-  if(_turnBriefState.damage) changes.push(`−${_turnBriefState.damage} PV ${t('ui.hud.resumo_dano_recebido')}`);
-  if(_turnBriefState.healing) changes.push(`+${_turnBriefState.healing} PV ${t('ui.hud.resumo_cura_recebida')}`);
-  for(const change of _turnBriefState.conditionChanges.slice(-4))
+  if(brief.damage) changes.push(`−${brief.damage} PV ${t('ui.hud.resumo_dano_recebido')}`);
+  if(brief.healing) changes.push(`+${brief.healing} PV ${t('ui.hud.resumo_cura_recebida')}`);
+  for(const change of brief.conditionChanges.slice(-4))
     changes.push(`${change.gained ? '+' : '−'} ${change.label}`);
   if(!changes.length) changes.push(t('ui.hud.resumo_sem_mudancas'));
-  const now = [`❤️ ${Math.max(0, Number(me.hp) || 0)} / ${Number(me.max_hp) || Number(me.hp) || 0} PV`];
-  const activeConditions = _turnBriefConditions.filter(([key]) => _turnBriefConditionValue(me, key))
-    .map(([,labelKey,icon]) => `${icon} ${t(labelKey)}`);
+  const now = [];
+  const activeConditions = _turnBriefConditionLabels(me, msg);
   if(me.moeda_sorte_ativa) activeConditions.push(`🪙 ${t('ui.hud.moeda_da_sorte_ativa')}`);
   if(activeConditions.length) now.push(`${t('ui.hud.resumo_condicoes')}: ${activeConditions.join(', ')}`);
-
-  const slots = me.slots_max || {};
-  const spent = me.slots_remaining || {};
-  const slotNames = {primeiro:'I', segundo:'II', terceiro:'III', quarto:'IV', quinto:'V'};
-  const extraSlotsPorCirculo = {
-    primeiro:['cajado_arcano','chapeu_arquimago'],
-    segundo:['chapeu_arquimago_superior']
-  };
-  const slotLines = Object.entries(slotNames).filter(([circle]) => Number(slots[circle] || 0) > 0
-    || (extraSlotsPorCirculo[circle] || []).some(id => spent[id]?.ativo)).map(([circle, roman]) => {
-    const remaining = Array.isArray(spent[circle]) ? spent[circle].length : 0;
-    const extrasProntos = (extraSlotsPorCirculo[circle] || [])
-      .filter(id => spent[id]?.ativo && spent[id]?.pronto).length;
-    return `${t('ui.hud.resumo_circulo', {n:roman})}: ${Math.max(0, Number(slots[circle] || 0) - remaining) + extrasProntos} ${t('ui.hud.resumo_livres')}`;
-  });
 
   const vision = computeVisionSet(msg, me);
   const attack = GS.resolveAttack?.();
   const visibleTargets = (attack?.type === 'direct' ? [attack.targetId]
       : attack?.type === 'modal' ? attack.targets.map(target => target.id) : [])
     .map(id => (msg.monsters || []).find(monster => String(monster.id) === String(id)))
-    .filter(monster => monster && monster.pos && vision.has(`${monster.pos[0]},${monster.pos[1]}`))
+    .filter(monster => monster && !_monstroOcultadoParaJogador(monster) && monster.pos && vision.has(`${monster.pos[0]},${monster.pos[1]}`))
     .map(monster => `⚔️ ${monster.name || monster.type || t('ui.hud.resumo_inimigo')} (${monster.hp} PV)`);
 
   const allies = (msg.players || []).filter(player => String(player.id) !== String(me.id)
@@ -7177,7 +7595,6 @@ function updateTurnBrief(msg){
     _turnBriefListSection(t('ui.hud.resumo_desde_ultima_vez'), changes),
     _turnBriefListSection(t('ui.hud.resumo_agora'), now),
     _turnBriefListSection(t('ui.hud.resumo_alvos_ao_alcance'), visibleTargets),
-    _turnBriefListSection(t('ui.hud.resumo_magias_disponiveis'), slotLines),
     _turnBriefListSection(t('ui.hud.resumo_aliados_feridos'), allies)
   ].filter(Boolean);
   content.replaceChildren();
@@ -7246,6 +7663,8 @@ const findPath     = (...a) => GS.findPath(...a);
 
 // Center the map wrap on the player — runs inside rAF so canvas resize never beats it
 function centerOnPlayer(state){
+  if(_initiativeCameraTurn && _initiativeCameraTurn === _initiativeTurnKey(state)) return;
+  _initiativeCameraTurn = '';
   const me=state.players.find(p=>p.id===GS.myPid&&p.alive);
   if(!me) return;
   if(mode3D){
@@ -7254,10 +7673,17 @@ function centerOnPlayer(state){
       centralizarCamera3DNoPeao(me.pos);
     return;
   }
-  const wrap=$('map-wrap');
-  const tl=Math.max(0, me.pos[0]*CELL+CELL/2 - wrap.clientWidth/2);
-  const tt=Math.max(0, me.pos[1]*CELL+CELL/2 - wrap.clientHeight/2);
-  requestAnimationFrame(()=>{ wrap.scrollLeft=tl; wrap.scrollTop=tt; });
+  const request = _initiativeCameraRequest;
+  requestAnimationFrame(() => {
+    if(request === _initiativeCameraRequest && !mode3D) _scrollMapToTile(me.pos);
+  });
+}
+
+function _scrollMapToTile(pos){
+  const wrap = $('map-wrap'), canvas = $('dungeon-canvas');
+  if(!wrap || !canvas || !pos) return;
+  wrap.scrollLeft = canvas.offsetLeft + (pos[0] + .5) * CELL - wrap.clientWidth / 2;
+  wrap.scrollTop = canvas.offsetTop + (pos[1] + .5) * CELL - wrap.clientHeight / 2;
 }
 
 // ══ SPRITE ENGINE ══════════════════════════════════════════════════════════
@@ -9306,6 +9732,93 @@ function _anelInimigo3D(){
   }
 }
 
+// ── Marca de frente (spec 2026-11-25) ────────────────────────────────────────
+// Cunha no chão, do lado para onde o peão olha: a frente protege; flanco e costas
+// dão bônus a quem ataca. Heróis em verde-água, o seu em dourado, monstros em vermelho.
+let _facingPreview = null;   // {pid, f}: direção em escolha na bússola (só visual)
+const _MARCA_COR = { eu: '#f0c867', heroi: '#5fd0c4', monstro: '#e5484d' };
+function _marcasFrenteEntidades(state, visionSet){
+  const out = [];
+  const pode = (x, y) => !visionSet || visionSet.has(`${x},${y}`);
+  const add = (id, tipo, tiles, f, cor) => {
+    const n = tiles.length;
+    const cx = tiles.reduce((s, t) => s + t[0], 0) / n, cy = tiles.reduce((s, t) => s + t[1], 0) / n;
+    const frente = Math.max(...tiles.map(t => (t[0] - cx) * f[0] + (t[1] - cy) * f[1])) + 0.5;
+    out.push({ id, tipo, cx, cy, f, frente, cor });
+  };
+  for(const p of (state.players || [])){
+    if(!p || !p.alive || p.fora_masmorra || !Array.isArray(p.pos) || p.pos[0] < 0 || !pode(p.pos[0], p.pos[1])) continue;
+    const f = (_facingPreview && _facingPreview.pid === p.id) ? _facingPreview.f : GS.facingDe(p);
+    add(p.id, 'heroi', [p.pos], f, p.id === GS.myPid ? _MARCA_COR.eu : _MARCA_COR.heroi);
+  }
+  for(const m of (state.monsters || [])){
+    if(!m || !(m.hp > 0) || !Array.isArray(m.pos) || _monstroOcultadoParaJogador(m) || !pode(m.pos[0], m.pos[1])) continue;
+    add(m.id, 'monstro', GS.monsterTiles(m), GS.facingDe(m), _MARCA_COR.monstro);
+  }
+  return out;
+}
+function _desenharMarcasFrente2D(ctx, state, visionSet){
+  const marcas = _marcasFrenteEntidades(state, visionSet);
+  if(!marcas.length) return;
+  ctx.save();
+  for(const e of marcas){
+    const [fx, fy] = e.f, px = -fy, py = fx;
+    const bx = (e.cx + 0.5 + fx * (e.frente - 0.03)) * CELL, by = (e.cy + 0.5 + fy * (e.frente - 0.03)) * CELL;
+    const tx = bx + fx * CELL * 0.22, ty = by + fy * CELL * 0.22, w = CELL * 0.13;
+    ctx.globalAlpha = .88; ctx.fillStyle = e.cor; ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(bx + px * w, by + py * w); ctx.lineTo(bx - px * w, by - py * w); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+}
+const MARCAS_FRENTE_MAX = 40;
+function _marcasFrentePool3D(){
+  if(g3.marcasFrentePool) return g3.marcasFrentePool;
+  const T = g3.T, grupo = new T.Group(), slots = [];
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.BufferAttribute(new Float32Array([-0.13, 0, 0, 0.13, 0, 0, 0, 0, 0.27]), 3));
+  geo.computeVertexNormals();
+  for(let i = 0; i < MARCAS_FRENTE_MAX; i++){
+    const mat = new T.MeshBasicMaterial({ color: 0xe5484d, transparent: true, opacity: .9, side: T.DoubleSide,
+      depthTest: false, depthWrite: false, toneMapped: false });
+    const mesh = new T.Mesh(geo, mat); mesh.renderOrder = 70; mesh.raycast = () => {}; mesh.visible = false; mesh.frustumCulled = false;
+    grupo.add(mesh); slots.push(mesh);
+  }
+  g3.scene.add(grupo);
+  g3.marcasFrentePool = { grupo, slots, geo };
+  return g3.marcasFrentePool;
+}
+function _marcasFrenteEsconder3D(){
+  if(g3 && g3.marcasFrentePool) for(const m of g3.marcasFrentePool.slots) m.visible = false;
+}
+function _marcasFrenteDispose3D(){
+  if(!g3 || !g3.marcasFrentePool) return;
+  const { grupo, slots, geo } = g3.marcasFrentePool;
+  for(const m of slots) m.material.dispose();
+  geo.dispose(); g3.scene.remove(grupo); g3.marcasFrentePool = null;
+}
+function _marcasFrenteAtualizar3D(){
+  if(!g3) return;
+  const st = GS.gameState;
+  if(!st || st.test_mode){ _marcasFrenteEsconder3D(); return; }
+  const marcas = _marcasFrenteEntidades(st, _guiaVisao3D(st)).slice(0, MARCAS_FRENTE_MAX);
+  if(!marcas.length){ _marcasFrenteEsconder3D(); return; }
+  const pool = _marcasFrentePool3D();
+  marcas.forEach((e, i) => {
+    const s = pool.slots[i];
+    // Herói 1×1 acompanha a miniatura durante o deslize; o resto usa a casa do estado.
+    const fig = e.tipo === 'heroi' ? getPeaoMesh(e.id) : null;
+    const gx = fig ? fig.position.x : e.cx;
+    const gz = fig ? fig.position.z : e.cy;
+    const [fx, fy] = e.f;
+    s.position.set(gx + fx * (e.frente - 0.03), topoSuperficie3D(st, Math.round(e.cx), Math.round(e.cy)) + 0.07, gz + fy * (e.frente - 0.03));
+    s.rotation.y = Math.atan2(fx, fy);
+    s.material.color.set(e.cor);
+    s.visible = true;
+  });
+  for(let i = marcas.length; i < pool.slots.length; i++) pool.slots[i].visible = false;
+}
+
 function _intencoesDesenhar2D(ctx, state, visionSet){
   const itens = _intencoesVisiveis(state, visionSet);
   if(!itens.length) return;
@@ -9364,7 +9877,10 @@ function _intencaoLinhaTooltip(monster){
   const chave = it.acao === 'distancia' ? 'ui.intencao.tooltip.distancia'
               : it.acao === 'ameaca' ? 'ui.intencao.tooltip.ameaca' : 'ui.intencao.tooltip.corpo';
   const cert = it.certeza === 'firme' ? '' : ` <span style="color:#c8b89a">(${t('ui.intencao.provavel')})</span>`;
-  return `<div style="margin-top:4px;font-size:11px;color:${IntencaoMonstros.estilo(it).cor}">${t(chave, {alvo: nome})}${cert}</div>`;
+  // De onde vem o golpe: costas +2 / flanco +1 (a seta já mostra a casa de ataque).
+  const setor = (it.setor === 'costas' || it.setor === 'flanco') && it.acao !== 'distancia'
+    ? ` <b>${t('ui.intencao.setor_' + it.setor, {bonus: it.setor === 'costas' ? 2 : 1})}</b>` : '';
+  return `<div style="margin-top:4px;font-size:11px;color:${IntencaoMonstros.estilo(it).cor}">${t(chave, {alvo: nome})}${setor}${cert}</div>`;
 }
 GS.on('intencoesMonstros', msg => {
   if(IntencaoMonstros.descartar(msg, GS.gameState)) return;   // outra rodada ou outra vez
@@ -9405,6 +9921,18 @@ function _coberturaTooltipHTML(me, alvo, tx, ty){
   if(!me || !alvo || !GS.gameState) return '';
   const bonus = GS.coberturaBaixa(GS.gameState, me, alvo, [tx, ty]);
   return bonus ? `<br><span style="color:#9fc7ff">${t('ui.tabuleiro.cobertura_baixa', {bonus})}</span>` : '';
+}
+
+// Posição do atacante (spec 2026-11-25): costas/flanco/altura somam ao acerto.
+function _posicionalTooltipHTML(me, alvo){
+  if(!me || !alvo || !GS.gameState) return '';
+  const b = GS.bonusPosicional(GS.gameState, me, alvo);
+  if(!b.total) return '';
+  const partes = [];
+  if(b.costas) partes.push(t('ui.direcao.dica_costas', {bonus: b.costas}));
+  if(b.flanco) partes.push(t('ui.direcao.dica_flanco', {bonus: b.flanco}));
+  if(b.altura) partes.push(t('ui.direcao.dica_altura', {bonus: b.altura}));
+  return `<br><span style="color:#ffcf7a">${partes.join(' · ')}</span>`;
 }
 
 function _sombraTooltipHTML(tx, ty){
@@ -10587,8 +11115,8 @@ function _armadilhaDraw2D(ctx, state, anim, now){
     // O som de explosão toca aos 240 ms; o clarão começa nesse mesmo instante.
     const blast=Math.max(0,Math.min(1,(p-.20)/.16));
     const fadeOut=p>.60?Math.max(0,1-(p-.60)/.40):1;
-    const area=Math.max(1,Math.min(3,Number(anim.area)||1));
-    const wave=CELL*(.12+blast*(area+1.12));
+    const area=Math.max(1,Math.min(4,Number(anim.area)||1));
+    const wave=CELL*(.12+blast*(area+.12));
     const tileFlash=Math.max(0,Math.min(1,(p-.24)/.12))*(p>.54?Math.max(0,1-(p-.54)/.28):1);
     ctx.save(); ctx.globalCompositeOperation='screen';
     for(let dy=-area;dy<=area;dy++) for(let dx=-area;dx<=area;dx++){
@@ -10613,7 +11141,7 @@ function _armadilhaDraw2D(ctx, state, anim, now){
     ctx.beginPath(); ctx.arc(0,0,CELL*(.95+blast*.35),0,Math.PI*2); ctx.fill();
     for(let i=0;i<12;i++){
       const a=i*Math.PI/6+anim.seed*.1, travel=Math.max(0,Math.min(1,(p-.22-i*.006)/.42));
-      const dist=CELL*(.16+travel*(area+.60)), x=Math.cos(a)*dist, y=Math.sin(a)*dist;
+      const dist=CELL*(.16+travel*(area+.15)), x=Math.cos(a)*dist, y=Math.sin(a)*dist;
       ctx.save(); ctx.translate(x,y); ctx.rotate(a);
       ctx.globalAlpha=Math.max(0,1-travel)*fadeOut;
       ctx.fillStyle=i%3===0?'#fff0ae':(i%2?'#ff9c35':'#d85b25');
@@ -10622,7 +11150,7 @@ function _armadilhaDraw2D(ctx, state, anim, now){
       ctx.restore();
     }
     for(let i=0;i<7;i++){
-      const a=i*2.399+anim.seed, spread=CELL*(.2+blast*(area+.35));
+      const a=i*2.399+anim.seed, spread=CELL*(.2+blast*(area+.15));
       const x=Math.cos(a)*spread*.55, y=Math.sin(a)*spread*.55-CELL*(.10+blast*.28);
       ctx.globalAlpha=Math.max(0,.22*(1-blast))*fadeOut;
       ctx.fillStyle='#9a7965'; ctx.beginPath();
@@ -11059,7 +11587,7 @@ function _buildArmadilha3D(anim){
     flash.userData.trapBlast=1; group.add(flash);
     const wave = new T.Mesh(new T.TorusGeometry(.5,.025,8,40), mat(0xffedaa,.95));
     wave.rotation.x=Math.PI/2; wave.userData.trapWave=1; group.add(wave);
-    const area=Math.max(1,Math.min(3,Number(anim.area)||1));
+    const area=Math.max(1,Math.min(4,Number(anim.area)||1));
     for(let z=-area;z<=area;z++) for(let x=-area;x<=area;x++){
       const tile=new T.Mesh(new T.PlaneGeometry(1,1),mat(0xff7828,0));
       tile.rotation.x=-Math.PI/2; tile.position.set(x,.035,z);
@@ -11375,13 +11903,13 @@ function _updateArmadilhas3D(now){
       if(u.trapBlast){
         const rise=Math.max(0,Math.min(1,(p-.20)/.15));
         const fade=p>.50?Math.max(0,1-(p-.50)/.50):1;
-        obj.scale.setScalar(.08+rise*4.15);
+        obj.scale.setScalar(.08+rise*(Math.max(1,anim.area||1)*2));
         obj.material.opacity=(.68*(1-rise*.42)+.18*Math.sin(now/45))*fade;
       }
       if(u.trapWave){
         const wave=Math.max(0,Math.min(1,(p-.20)/.53));
         const fade=p>.48?Math.max(0,1-(p-.48)/.52):1;
-        obj.scale.setScalar(.12+wave*4.10);
+        obj.scale.setScalar(.12+wave*(Math.max(1,anim.area||1)*2));
         obj.material.opacity=.95*fade;
       }
       if(u.trapBlastTile){
@@ -11484,6 +12012,12 @@ function _fumacaTilesSala(state, roomId){
   return tiles;
 }
 
+// Casas da Câmara de Gás: o piso da sala ou, sem sala desenhada, as casas que o servidor gravou.
+function _fumacaTilesGas(state, z){
+  if(z.room_id == null) return Array.isArray(z.tiles) ? z.tiles : [];
+  return _fumacaTilesSala(state, z.room_id);
+}
+
 function _fumacaCriarNuvem({id,cx,cy,raio=1,now=performance.now(),gas=false,tiles=null,
   nova=false,persistente=true,expiraEm=null}){
   const pontos=Array.isArray(tiles)&&tiles.length?tiles:null;
@@ -11532,7 +12066,7 @@ function _fumacaSync(state){
     vivas.add(id);
     let n = _fumacaNuvens.get(id);
     if(!n){
-      const roomTiles=z.tipo==='nuvem_gas'?(Array.isArray(z.tiles)?z.tiles:null):isGas?_fumacaTilesSala(state,z.room_id):null;
+      const roomTiles=z.tipo==='nuvem_gas'?(Array.isArray(z.tiles)?z.tiles:null):isGas?_fumacaTilesGas(state,z):null;
       const xs=roomTiles?.length?roomTiles.map(t=>t[0]):null, ys=roomTiles?.length?roomTiles.map(t=>t[1]):null;
       const cx=isGas&&xs?(Math.min(...xs)+Math.max(...xs))/2:Number(z.cx);
       const cy=isGas&&ys?(Math.min(...ys)+Math.max(...ys))/2:Number(z.cy);
@@ -12632,8 +13166,7 @@ function _tickProtetorVisual(now){
 }
 
 function _monstroOcultadoParaJogador(monstro){
-  return !!(monstro?.invisivel_sombras && !monstro?.revealed_by_arcane_vigilance
-    && !GS.isMaster());
+  return !GS.isMaster() && GS.monstroOcultoParaHeroi(GS.gameState, monstro, GS.myPid);
 }
 
 function _velaTrapRevealPositions(state){
@@ -12827,6 +13360,7 @@ function renderMap(state){
   // ── PASS 1.5: Realce de mira — alcance (azul), zona (laranja), alvo/área (verde)
   _desenharSpellHL2D(ctx, exploredSet);
   _desenharSpellTargetPreview2D(ctx, state, exploredSet);
+  _desenharAtingidos2D(ctx, exploredSet);
   _desenharSpellDirection2D(ctx, state);
   for(const _animSenhorAguas of _senhorAguasAnims)
     _senhorAguasDraw2D(ctx, state, _animSenhorAguas, performance.now());
@@ -13281,6 +13815,19 @@ function renderMap(state){
         ctx.font = `bold ${Math.round(CELL * 0.22)}px monospace`;
         ctx.fillStyle = '#ff6b52';
         ctx.fillText('⚠', ecx - CELL * 0.30, ecy - CELL * 0.29);
+      }
+      // Esconderijo recém-notado: moldura dourada pulsando por alguns segundos.
+      if (_achadosAtivos.has(d.id)) {
+        const _ate = _achadosAtivos.get(d.id), _agora = performance.now();
+        if (_agora >= _ate) { _achadosAtivos.delete(d.id); }
+        else {
+          const _f = (_agora % 900) / 900;
+          ctx.save(); ctx.strokeStyle = `rgba(255,210,74,${(0.95 * (1 - _f)).toFixed(3)})`; ctx.lineWidth = 3;
+          const _g = 2 + _f * 6;
+          for (const [tx2, ty2] of tiles) ctx.strokeRect(tx2 * CELL - _g, ty2 * CELL - _g, CELL + _g * 2, CELL + _g * 2);
+          ctx.restore();
+          _agendarChamas2D();
+        }
       }
       // Loot indicator badge
       if (d.tem_loot) {
@@ -13818,6 +14365,8 @@ function renderMap(state){
   _drawDefeatVisuals2D(ctx, state, _agoraRelampago);
   _drawCooperativeMarkers2D(ctx, state, visionSet);
   _guiaDesenhar2D(ctx, state, visionSet);
+  _desenharMarcasFrente2D(ctx, state, visionSet);
+  _desenharSetoresDirecao2D(ctx, state);
   _intencoesDesenhar2D(ctx, state, visionSet);
   _reacoesDesenhar2D(ctx, state, visionSet);
 }
@@ -17171,6 +17720,22 @@ function _tickCombatScene(now){
 
 function _receiveAttackFeedback(msg){
   if(!msg || !msg.attack_id) return;
+  if(msg.phase === 'start' && Array.isArray(msg.attacker_pos)){
+    const state = GS.gameState;
+    const monster = (state?.monsters || []).find(m => String(m.id) === String(msg.attacker_id));
+    const [x, y] = msg.attacker_pos;
+    if(monster && !_monstroOcultadoParaJogador(monster)
+        && _senhorAguasTileVisible(state, x, y)){
+      if(mode3D) centralizarCamera3DNoPeao([x, y]);
+      else {
+        const wrap = $('map-wrap');
+        if(wrap){
+          wrap.scrollLeft = Math.max(0, x * CELL + CELL / 2 - wrap.clientWidth / 2);
+          wrap.scrollTop = Math.max(0, y * CELL + CELL / 2 - wrap.clientHeight / 2);
+        }
+      }
+    }
+  }
   _registrarHistoricoAtaque(msg);
   const id=String(msg.attack_id), now=performance.now();
   if(_cenaAtiva()){
@@ -17185,7 +17750,7 @@ function _receiveAttackFeedback(msg){
     if(msg.spin_id) _registrarGiroAtaque(msg, now);
     _playCombatCue('attack', {repeatKey:'attack', volume:.9});
     try{ _somRugidoAoAgir(msg.attacker_id); }catch(e){}
-    const f={id, attackerName:msg.attacker_name||'Atacante', targetName:_attackFeedbackTargetName(msg),
+    const f={id, attackerName:msg.attacker_name||t('ui.combate.atacante'), targetName:_attackFeedbackTargetName(msg),
       attackerId:msg.attacker_id, targetId:msg.target_id, attackName:msg.attack_name||t('ui.hud.ataque'), attackerPos:(msg.attacker_pos||[0,0]).map(Number),
       targetPos:(msg.target_pos||[0,0]).map(Number), advantageMode:msg.advantage_mode||'normal',
       holyStrike:!!msg.holy_strike, holyLevel:Math.max(1,Math.min(3,Number(msg.holy_level)||1)), holyType:msg.holy_type||'holy', holyStrikeAt:msg.holy_strike&&!_cenaAtiva()?now+_animationProgressDuration(ATTACK_FEEDBACK_PREP_MS):null,
@@ -17763,15 +18328,18 @@ function _positiveEffectColor(kind){
     : kind === 'regeneration' ? '#91ffbd'
     : kind === 'shield' ? '#76d8ff'
     : kind === 'armor' ? '#ffd76b'
-    : kind === 'flash' ? '#fff2a6' : '#f4d98b';
+    : kind === 'flash' ? '#fff2a6'
+    : kind === 'fire' || kind === 'fire_trail' ? '#ff6a24' : '#f4d98b';
 }
 
 function _spawnPositiveBurst(entry, kind='heal', amount=0, source=''){
   if(!entry || !Array.isArray(entry.pos)) return;
   const burst = {
     pos:[Number(entry.pos[0]), Number(entry.pos[1])], kind, amount:Number(amount)||0,
-    source:String(source || ''), start:performance.now(), duration:_animationProgressDuration(kind === 'flash' ? 680 : 920),
-    group:null, ring:null, core:null, particles:[],
+    from:Array.isArray(entry.from) ? [Number(entry.from[0]), Number(entry.from[1])] : null,
+    source:String(source || ''), start:performance.now(),
+    duration:_animationProgressDuration(kind === 'flash' ? 680 : kind === 'fire_trail' ? 620 : kind === 'fire' ? 720 : 920),
+    group:null, ring:null, core:null, trailMesh:null, particles:[],
   };
   _positiveBursts.push(burst);
   if(mode3D && g3) _buildPositiveBurst3D(burst);
@@ -17786,13 +18354,26 @@ function _buildPositiveBurst3D(b){
   const color = po ? 0x5a4570 : Number(`0x${_positiveEffectColor(b.kind).slice(1)}`);
   const blending = po ? T.NormalBlending : T.AdditiveBlending;
   const mat = new T.MeshBasicMaterial({color, transparent:true, opacity:0, depthWrite:false, depthTest:false, blending});
+  if(b.kind === 'fire_trail' && b.from){
+    const dx=b.pos[0]-b.from[0], dz=b.pos[1]-b.from[1], len=Math.hypot(dx,dz)||1;
+    const nx=-dz/len*.20, nz=dx/len*.20;
+    const x0=b.from[0]+.5, z0=b.from[1]+.5, x1=b.pos[0]+.5, z1=b.pos[1]+.5;
+    const geom=new T.BufferGeometry();
+    geom.setAttribute('position',new T.Float32BufferAttribute([
+      x0+nx,.025,z0+nz, x0-nx,.025,z0-nz, x1-nx,.025,z1-nz,
+      x0+nx,.025,z0+nz, x1-nx,.025,z1-nz, x1+nx,.025,z1+nz,
+    ],3));
+    geom.computeVertexNormals();
+    b.trailMesh=new T.Mesh(geom,mat); b.trailMesh.renderOrder=126; group.add(b.trailMesh);
+    g3.scene.add(group); b.group=group; return;
+  }
   b.ring = new T.Mesh(new T.TorusGeometry(.22, .025, 8, 28), mat);
   b.ring.rotation.x = Math.PI / 2; b.ring.renderOrder = 126; group.add(b.ring);
-  if(b.kind === 'flash'){
-    const coreMat = new T.MeshBasicMaterial({color:0xfffbe8, transparent:true, opacity:0,
+  if(b.kind === 'flash' || b.kind === 'fire'){
+    const coreMat = new T.MeshBasicMaterial({color:b.kind === 'fire' ? 0xff9a35 : 0xfffbe8, transparent:true, opacity:0,
       depthWrite:false, depthTest:false, blending:T.AdditiveBlending});
-    b.core = new T.Mesh(new T.SphereGeometry(.20, 12, 10), coreMat);
-    b.core.position.y = .88; b.core.renderOrder = 127; group.add(b.core);
+    b.core = new T.Mesh(new T.SphereGeometry(b.kind === 'fire' ? .24 : .20, 12, 10), coreMat);
+    b.core.position.y = b.kind === 'fire' ? .46 : .88; b.core.renderOrder = 127; group.add(b.core);
   }
   for(let i=0;i<11;i++){
     const pm = new T.MeshBasicMaterial({color, transparent:true, opacity:0, depthWrite:false, depthTest:false, blending});
@@ -17816,13 +18397,17 @@ function _updatePositiveBursts3D(now){
     if(!b.group) continue;
     const q = Math.max(0, Math.min(1, (now - b.start) / b.duration));
     const fade = q < .55 ? 1 : Math.max(0, 1 - (q - .55) / .45);
+    if(b.kind === 'fire_trail'){
+      if(b.trailMesh) b.trailMesh.material.opacity=.88*fade;
+      continue;
+    }
     const x = b.pos[0], z = b.pos[1];
     b.ring.position.set(x, .34 + q * .12, z);
     b.ring.scale.setScalar(b.kind === 'flash' ? .35 + q * 2.0 : .7 + q * 1.45);
     b.ring.material.opacity = (b.kind === 'flash' ? .94 : .72) * fade;
     if(b.core){
       const pulse = q < .22 ? .68 + q * 2.4 : Math.max(.12, 1.2 - q * 1.35);
-      b.core.position.set(x, .88, z); b.core.scale.setScalar(pulse);
+      b.core.position.set(x, b.kind === 'fire' ? .46 : .88, z); b.core.scale.setScalar(pulse);
       b.core.material.opacity = .92 * fade;
     }
     for(const mote of b.particles){
@@ -17843,6 +18428,20 @@ function _drawPositiveBursts2D(ctx, state, now){
     const x = b.pos[0] * CELL + CELL/2, y = b.pos[1] * CELL + CELL/2;
     const color = _positiveEffectColor(b.kind);
     ctx.save(); ctx.globalAlpha = fade; ctx.globalCompositeOperation = 'lighter';
+    if(b.kind === 'fire_trail' && b.from){
+      const x0=b.from[0]*CELL+CELL/2, y0=b.from[1]*CELL+CELL/2;
+      const grad=ctx.createLinearGradient(x0,y0,x,y);
+      grad.addColorStop(0,'rgba(255,72,18,0)'); grad.addColorStop(.45,'rgba(255,115,30,.88)');
+      grad.addColorStop(1,'rgba(255,213,86,.72)');
+      ctx.strokeStyle=grad; ctx.lineCap='round'; ctx.shadowColor='#ff5b16'; ctx.shadowBlur=CELL*.22;
+      ctx.lineWidth=Math.max(4,CELL*.12); ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x,y); ctx.stroke();
+      for(let i=0;i<4;i++){
+        const qf=(i+1)/5, px=x0+(x-x0)*qf, py=y0+(y-y0)*qf;
+        ctx.fillStyle=i%2?'#ffb33f':'#fff0a0'; ctx.beginPath();
+        ctx.arc(px+(i%2?2:-2),py-CELL*(.04+(i%3)*.025),Math.max(1.5,CELL*.025),0,Math.PI*2); ctx.fill();
+      }
+      ctx.restore(); continue;
+    }
     if(b.kind === 'flash'){
       const radius = CELL * (.12 + q * .58);
       const core = Math.max(0, 1 - q * 3.2);
@@ -17871,6 +18470,22 @@ function _drawPositiveBursts2D(ctx, state, now){
       }
       ctx.restore();
       continue;
+    }
+    if(b.kind === 'fire'){
+      const radius=CELL*(.20+q*.42), core=Math.max(0,1-q*1.8);
+      const glow=ctx.createRadialGradient(x,y,0,x,y,radius);
+      glow.addColorStop(0,`rgba(255,220,118,${(.95*core).toFixed(3)})`);
+      glow.addColorStop(.32,`rgba(255,108,28,${(.78*fade).toFixed(3)})`);
+      glow.addColorStop(1,'rgba(255,55,12,0)');
+      ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(x,y,radius,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle='#ffc44d'; ctx.shadowColor='#ff641f'; ctx.shadowBlur=CELL*.24;
+      ctx.lineWidth=Math.max(2,CELL*.045); ctx.beginPath(); ctx.arc(x,y,CELL*(.13+q*.35),0,Math.PI*2); ctx.stroke();
+      for(let i=0;i<7;i++){
+        const a=i*Math.PI*2/7, travel=CELL*(.14+q*.28), fx=x+Math.cos(a)*travel, fy=y+Math.sin(a)*travel;
+        ctx.fillStyle=i%2?'#ff7b24':'#ffe58a'; ctx.beginPath();
+        ctx.ellipse(fx,fy-CELL*(.10+q*.10),Math.max(2,CELL*.035),Math.max(3,CELL*.075),a*.35,0,Math.PI*2); ctx.fill();
+      }
+      ctx.restore(); continue;
     }
     ctx.strokeStyle = color; ctx.shadowColor = color; ctx.shadowBlur = CELL * .16;
     ctx.lineWidth = Math.max(2, CELL * .035); ctx.beginPath();
@@ -17943,7 +18558,7 @@ function syncDiceCanvas(){
   const wrap=$('map-wrap'), panel=$('map-panel'), dc=$('dice-canvas');
   if(!wrap||!panel||!dc) return;
   const wr=wrap.getBoundingClientRect(), pr=panel.getBoundingClientRect();
-  dc.style.top=(wr.top-pr.top)+'px'; dc.style.left='0px';
+  dc.style.top=(wr.top-pr.top)+'px'; dc.style.left=(wr.left-pr.left)+'px';
   const cssW=Math.floor(wr.width), cssH=Math.floor(wr.height);
   dc._cssW=cssW; dc._cssH=cssH;
   applyDPR(dc, cssW, cssH);
@@ -18498,7 +19113,8 @@ function _diceFormula(msg, dieType){
   const total = Number(msg?.total);
   if(!Number.isFinite(value) || !Number.isFinite(modifier) || !Number.isFinite(total)) return '';
   const sign = modifier >= 0 ? '+' : '−';
-  return `${msg?.expression || msg?.die || dieType} ${value} ${sign} ${Math.abs(modifier)} = ${total}`;
+  const contra = msg?.ca != null ? ` ${t('ui.conta.contra_ca', {ca: Number(msg.ca)})}` : '';
+  return `${msg?.expression || msg?.die || dieType} ${value} ${sign} ${Math.abs(modifier)} = ${total}${contra}`;
 }
 
 function _diceRollMeta(msg, dieType, label, flags){
@@ -18507,7 +19123,9 @@ function _diceRollMeta(msg, dieType, label, flags){
     : flags.kept ? t('ui.hud.escolhido')
     : flags.offhand ? t('ui.hud.mao_secundaria') : '';
   const context = [label, status].filter(Boolean).join(' • ');
-  return { formula, status, context,
+  // A conta do dado: de onde vem o modificador (linha pequena sob a fórmula).
+  const conta = GS.contaAtaque(msg);
+  return { formula, status, context, conta: conta ? conta.acerto : '',
     modifier: Number.isFinite(Number(msg?.modifier)) ? Number(msg.modifier) : null,
     total: Number.isFinite(Number(msg?.total)) ? Number(msg.total) : null };
 }
@@ -18801,18 +19419,37 @@ function _drawDie2D(ctx, d){
     const context = d.meta?.context || d.label;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
+    // Com a conta do dado, a linha das parcelas fica logo acima do dado e a
+    // fórmula e o rótulo sobem uma linha (embaixo, o dado perto da borda a cortava).
+    const sobe = d.meta?.conta ? 14 : 0;
     ctx.font = `bold ${VC.dice.formulaFontSize || 14}px 'Cinzel', serif`;
     ctx.fillStyle = 'rgba(0,0,0,0.85)';
-    ctx.fillText(formula, d.x + 1, d.y - d.R - 7 + 1);
+    ctx.fillText(formula, d.x + 1, d.y - d.R - 7 - sobe + 1);
     ctx.fillStyle = color;
-    ctx.fillText(formula, d.x, d.y - d.R - 7);
+    ctx.fillText(formula, d.x, d.y - d.R - 7 - sobe);
     if(context){
       ctx.font = `bold ${VC.dice.statusFontSize || 10}px 'Cinzel', serif`;
       ctx.fillStyle = d.flags?.discarded ? '#ff9b91' : d.flags?.kept ? '#8dffb1' : '#f0d58b';
-      ctx.fillText(context, d.x, d.y - d.R - 21);
+      ctx.fillText(context, d.x, d.y - d.R - 21 - sobe);
     }
+    if(d.meta?.conta) _desenharContaDado(ctx, d.meta.conta, d.x, d.y - d.R - 6);
     ctx.restore();
   }
+}
+
+// A conta do dado: linha pequena com as parcelas do modificador do ataque
+// ("base +4 · costas +2 · Canção +1"). Mesma tinta escura por trás das outras
+// linhas do dado, para ler sobre qualquer piso. Usada pelo dado 2D e pelo 3D.
+function _desenharContaDado(ctx, texto, x, y){
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'bottom';
+  ctx.font = `bold ${VC.dice.statusFontSize || 10}px 'Cinzel', serif`;
+  ctx.fillStyle = 'rgba(0,0,0,0.85)';
+  ctx.fillText(texto, x + 1, y + 1);
+  ctx.fillStyle = '#e6dcc3';
+  ctx.fillText(texto, x, y);
+  ctx.restore();
 }
 
 function _startDiceLoop2D(){
@@ -19054,6 +19691,7 @@ function _drawDiceLabels(){
       ctx.fillStyle = obj.discarded ? '#ff9b91' : obj.kept ? '#8dffb1' : '#f0d58b';
       ctx.fillText(context, sx, sy + 14);
     }
+    if(obj.meta?.conta) _desenharContaDado(ctx, obj.meta.conta, sx, sy + (context ? 28 : 14));
   }
   ctx.restore();
 }
@@ -19129,10 +19767,10 @@ function _updateDiceLoop3D(now){
 }
 
 // ── Barras de Fome e Sede (sistema de sobrevivência) ───────────────────────
-// Barras de Fome/Sede do HUD — refletem o recurso AUTORITATIVO do servidor
+// Barras de Fome/Sede — refletem o recurso AUTORITATIVO do servidor
 // (player.fome / player.sede, escala 0–100), que é o que as habilidades do warrior,
 // o ataque básico, o caminhar e as ações bônus consomem. `p` = jogador do game_state.
-function renderBarrasSobrevivencia(p){
+function renderBarrasSobrevivencia(p, {mostrarSede = true, mostrarDoenca = mostrarSede} = {}){
   if(!p) return '';
   const fomeMax = Math.max(1, Math.round(p.fome_max ?? 100));
   const sedeMax = Math.max(1, Math.round(p.sede_max ?? 100));
@@ -19151,7 +19789,7 @@ function renderBarrasSobrevivencia(p){
 
   // Bloco de DOENÇA (sistema de doenças) — só aparece se o herói estiver doente.
   let doencaHTML = '';
-  if(p.doente && p.doenca){
+  if(mostrarDoenca && p.doente && p.doenca){
     const sevNome = {leve:t('ui.hud.leve'), pesada:t('ui.hud.pesada'), grave:t('ui.hud.grave')}[p.doenca.severidade] || t('ui.hud.leve');
     const descs = {
       leve:  t('ui.hud.1_reflexos_1_fortitude_1_movimento'),
@@ -19169,26 +19807,26 @@ function renderBarrasSobrevivencia(p){
 
   return doencaHTML + `
     <!-- FOME -->
-    <div style="width:100%; margin-bottom:5px;">
-      <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
-        <span style="color:#8a7a5a; font-family:'Cinzel',serif; font-size:9px; letter-spacing:2px;">🍖 ${t('ui.sobrevivencia.fome_caixa')}</span>
-        <span style="color:${corBarra(pctFome)}; font-family:'Cinzel',serif; font-size:9px;">${fome}/${fomeMax}</span>
+    <div class="survival-meter">
+      <div class="survival-meter-heading">
+        <span class="survival-label">🍖 ${t('ui.sobrevivencia.fome_caixa')}</span>
+        <span class="survival-value" style="--survival-status:${corBarra(pctFome)};">${fome}/${fomeMax}</span>
       </div>
       <div style="width:100%; height:5px; background:#1a1a1a; border:1px solid #2a2a2a;">
         <div style="width:${pctFome}%; height:100%; background:${corBarra(pctFome)}; transition:width 0.5s ease, background 0.5s ease;"></div>
       </div>
     </div>
 
-    <!-- SEDE -->
-    <div style="width:100%; margin-bottom:5px;">
-      <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
-        <span style="color:#8a7a5a; font-family:'Cinzel',serif; font-size:9px; letter-spacing:2px;">💧 ${t('ui.sobrevivencia.sede_caixa')}</span>
-        <span style="color:${corBarra(pctSede)}; font-family:'Cinzel',serif; font-size:9px;">${sede}/${sedeMax}</span>
+    ${mostrarSede ? `
+    <div class="survival-meter">
+      <div class="survival-meter-heading">
+        <span class="survival-label">💧 ${t('ui.sobrevivencia.sede_caixa')}</span>
+        <span class="survival-value" style="--survival-status:${corBarra(pctSede)};">${sede}/${sedeMax}</span>
       </div>
       <div style="width:100%; height:5px; background:#1a1a1a; border:1px solid #2a2a2a;">
         <div style="width:${pctSede}%; height:100%; background:${corBarra(pctSede)}; transition:width 0.5s ease, background 0.5s ease;"></div>
       </div>
-    </div>
+    </div>` : ''}
   `;
 }
 
@@ -19238,13 +19876,12 @@ function renderPlayers(state){
       };
     }
     if(disc||fora) div.style.opacity='0.45';
-    const hpPct=Math.max(0,p.hp/p.max_hp*100);
-    // MP foi removido do jogo — nenhuma classe usa mana (magias custam slots + fome/sede).
-    const mpRowHTML = '';
     const _csong = p.buffs_cancao && Object.keys(p.buffs_cancao).length;
     div.innerHTML=`
       <div class="pcard-top">
-        <span class="pcard-emoji">${p.emoji}</span>
+        ${_heroiMorto(p)
+          ? `<img class="pcard-caveira" src="${_imgURL(HERO_MORTO_CAVEIRA, 64)}" alt="" title="${_esc(t('ui.hud.heroi_morto'))}" onerror="this.replaceWith(document.createTextNode('💀'))">`
+          : `<span class="pcard-emoji">${p.emoji}</span>`}
         <span class="pcard-name" style="color:${p.color}">${p.name}</span>
         ${_csong ? `<span title="${t('ui.hud.inspirado_cancao')}" style="color:#4db8ff;font-size:11px;">🎵</span>` : ''}
         <span class="pcard-lvl">Lv${p.level}</span>
@@ -19252,14 +19889,7 @@ function renderPlayers(state){
       ${fora ? `<div class="pcard-fora" style="font-size:11px;color:#8fc6ff;">${GS.faseForaDe(p) === 'cidade' ? t('ui.hud.na_cidade_comprando') : t('ui.hud.voltando_chega_em', {n: fora.rodadas_restantes|0})}</div>` : ''}
       ${disc && !fora ? `<div class="pcard-ausente" style="font-size:11px;color:#c8b98a;">${t('ui.hud.aguardando_jogador', {nome: p.name})}</div>` : ''}
       ${meu && (isCur || p.id === state.animados_turn || p.id === state.last_stand_pid) ? `<div class="pcard-vez">${t('ui.hud.na_vez')}</div>` : ''}
-      <div class="bars">
-          <div class="bar-row"${isMe ? ' data-guia="hud:vida"' : ''}>
-          <span class="bar-label">HP</span>
-          <div class="bar-bg"><div class="bar-fill hp" style="width:${hpPct}%"></div></div>
-          <span class="bar-val">${p.hp}/${p.max_hp}</span>
-        </div>${mpRowHTML}
-        <div class="survival-bars">${renderBarrasSobrevivencia(p)}</div>
-      </div>`;
+      ${renderHeroVitals(p, {guide:!!state.test_mode && isMe, completa:!!state.test_mode})}`;
     // Clique no mini-card abre a ficha do herói correspondente.
     div.style.cursor = 'pointer';
     div.title        = t(meu && !isMe ? 'ui.hud.clique_para_focar' : 'ui.hud.clique_para_ver_a_ficha');
@@ -19294,8 +19924,9 @@ function renderFlagsWarrior(me) {
   // Caso armadas (fase de seleção, antes do ataque)
   if (armadas.length) {
     const skills = (me.skills || []).filter(s => armadas.includes(s.id))
-    const fome = skills.reduce((a, s) => a + (s.fome_cost || 0), 0)
-    const sede = skills.reduce((a, s) => a + (s.sede_cost || 0), 0)
+    const custoBase = {fome:skills.reduce((a, s) => a + (s.fome_cost || 0), 0),
+      sede:skills.reduce((a, s) => a + (s.sede_cost || 0), 0)};
+    const {fome, sede} = _custoFomeSedeVisivel(me, custoBase.fome, custoBase.sede);
     const chips = skills.map(s => EFEITO[s.id] || `<span>${s.name}</span>`)
     return `
       <div style="margin-top:6px; padding:6px 8px; background:rgba(200,169,81,0.10);
@@ -19341,6 +19972,14 @@ const HERO_PORTRAIT_PATHS = {
   bard:    'assets/portraits/henrique.jpeg',
   mage:    'assets/portraits/pedro.jpeg',
 };
+
+// Herói morto: a caveira substitui o retrato; ao reviver (alive volta a true) o original
+// reaparece sozinho, porque tudo é redesenhado a partir do estado a cada game_state.
+const HERO_MORTO_CAVEIRA = 'assets/portraits/heroi_morto_caveira.png';
+function _heroiMorto(p){ return !!p && p.alive === false; }
+function _retratoDoHeroi(p){
+  return _heroiMorto(p) ? HERO_MORTO_CAVEIRA : (HERO_PORTRAIT_PATHS[p?.class_id] || null);
+}
 
 // Estado de UI: aba ativa do painel principal do Pedro e animado selecionado.
 let _painelAbaPedro = 'atributos';
@@ -19692,6 +20331,8 @@ function _htmlPrevisaoAtaque(prev){
   const tags = [];
   if(prev.vantagem)    tags.push(t('ui.previsao.vantagem'));
   if(prev.desvantagem) tags.push(t('ui.previsao.desvantagem'));
+  const critMin = Math.max(2, Math.min(20, Number(prev.crit_min_nat_roll) || 20));
+  const critMultiplier = Math.max(0, Math.min(10, Number(prev.crit_damage_multiplier) || 0));
   const fixo = Number(prev.dano_fixo) || 0;
   let expr = String(prev.dano_dado || '1');
   if(Number(prev.golpe_mult) > 1){
@@ -19701,8 +20342,27 @@ function _htmlPrevisaoAtaque(prev){
   if(fixo) expr += (fixo > 0 ? '+' : '') + fixo;
   if(prev.furtivo_d4) expr += ` +${prev.furtivo_d4}d4🗡️`;
   const tagsHTML = tags.length ? ` <span style="color:#c8b89a">(${tags.join(', ')})</span>` : '';
-  return `🎯 <b style="color:${cor}">${t('ui.previsao.chance', {pct})}</b>${tagsHTML}`
+  const faixa = GS.faixaDanoPrevisao(prev);
+  const resumo = `<div class="previsao-resumo" style="font-size:15px;font-weight:700;letter-spacing:.02em">`
+    + `<span style="color:${cor}">🎯 ${pct}%</span> <span style="color:#e8dcc2">·</span> `
+    + `<span style="color:#ffd9a0">⚔ ${faixa.min === faixa.max ? faixa.min : faixa.min + '–' + faixa.max}</span></div>`;
+  return resumo + `<span style="color:${cor};font-size:10px">${t('ui.previsao.chance', {pct})}</span>`
+       + `<span style="color:#bfe8ff;font-size:10px;margin-left:6px">${t('ui.previsao.critico', {min:critMin})}${critMultiplier ? ` ×${critMultiplier}` : ''}</span>${tagsHTML}`
+       + _htmlContaPrevisao(prev)
        + `<br><span style="color:#c8b89a" title="${t('ui.previsao.dica')}">⚔ ${t('ui.previsao.dano', {media: GS.danoMedioPrevisao(prev), expr})}</span>`;
+}
+// A conta do dado na prévia: "🎲 d20 +7 contra CA 15" e, menor, de onde vêm os
+// +7 e a CA. Vazio quando o servidor não mandou as parcelas.
+function _htmlContaPrevisao(prev){
+  const conta = GS.contaAtaque(prev);
+  if(!conta) return '';
+  const mod = (prev.partes || []).reduce((s, p) => s + (Number(p.valor) || 0), 0);
+  const modTxt = (mod >= 0 ? '+' : '−') + Math.abs(mod);
+  const linhaCa = (prev.partes_ca || []).some(p => Number(p.valor))
+    ? `<br><span style="color:#a99c80">${_esc(conta.ca)}</span>` : '';
+  return `<div class="previsao-conta" style="margin-top:3px;font-size:10px;line-height:1.35">`
+    + `<span style="color:#e6dcc3">${_esc(t('ui.conta.previa', {mod: modTxt, ca: conta.caValor}))}</span>`
+    + `<br><span style="color:#a99c80">${_esc(conta.acerto)}</span>${linhaCa}</div>`;
 }
 function _linhaPrevisaoAtaque(monster, tx, ty, myP){
   if(!myP || !monster || !GS.gameState || GS.gameState.phase !== 'playing' || GS.isMaster?.()){
@@ -20015,7 +20675,8 @@ function _bardSkillBtn(me, sk){
       btn.onclick = () => abrirPainelCancao();
     }
   } else if(sk.id === 'provocacao'){
-    const fc = sk.fome_cost ?? 3, sc = sk.sede_cost ?? 3;
+    const base = _custoFomeSedeVisivel(me, sk.fome_cost ?? 3, sk.sede_cost ?? 3);
+    const fc = base.fome, sc = base.sede;
     const temRec = me.fome >= fc && me.sede >= sc;
     const pode   = myTurnPlay && !me.bonus_action_used && temRec;
     btn.disabled = !pode;
@@ -20060,14 +20721,15 @@ function _bardInstrumentoBtn(me){
   btn.className = 'skill-btn';
   btn.dataset.guia = 'botao:instrumento';   // halo do tutorial guiado (lição da Nota Cortante)
   btn.disabled = !disponivel;
-  btn.title = `${b.habilidade_nome} — 🍖${st.custo_fome ?? 0} 💧${st.custo_sede ?? 0}`
+  const custo = _custoFomeSedeVisivel(me, st.custo_fome ?? 0, st.custo_sede ?? 0);
+  btn.title = `${b.habilidade_nome} — 🍖${custo.fome} 💧${custo.sede}`
     + (detalhes.length ? ` — ${detalhes.join(' · ')}` : '');
   btn.innerHTML = `
     <div class="skill-info">
       <div class="skill-name">${b.icon} ${b.habilidade_nome}</div>
       <div class="skill-desc">${detalhes.join(' · ') || '—'}</div>
     </div>
-    <div class="skill-cost">🍖${st.custo_fome ?? 0} 💧${st.custo_sede ?? 0}</div>`;
+    <div class="skill-cost">🍖${custo.fome} 💧${custo.sede}</div>`;
   btn.onclick = () => acionarInstrumento(me, inst, b);
   if(b.efeito?.tipo === 'acorde_trovejante'){
     btn.addEventListener('mouseenter', () => _iniciarPreviaAcordeTrovejante(me, inst));
@@ -20078,8 +20740,9 @@ function _bardInstrumentoBtn(me){
   return btn;
 }
 
-function _iniciarPreviaAcordeTrovejante(me, inst){
-  const state = GS.gameState, raio = Number(GS.instrumentoStatsClient(inst)?.raio) || 0;
+function _iniciarPreviaAcordeTrovejante(me, inst, casas = null, raioEfetivo = null){
+  const state = GS.gameState;
+  const raio = raioEfetivo ?? (Number(GS.instrumentoStatsClient(inst)?.raio) || 0);
   if(!state?.tiles || !me?.pos || raio <= 0 || _aimAlgumModoAtivo()) return;
   _limparPreviaAcordeTrovejante(false);
   const oldRange = window._spellHL.range, oldArea = window._spellHL.area;
@@ -20087,10 +20750,12 @@ function _iniciarPreviaAcordeTrovejante(me, inst){
   for(const bridge of (state.pontes || []))
     for(const [x,y] of _bridgeTiles2D(bridge)) bridges.add(`${x},${y}`);
   const [px,py] = me.pos;
+  const areaServidor = casas && new Set(casas.map(tile => tile.join(',')));
   for(let y=Math.max(0,py-raio);y<=Math.min(state.tiles.length-1,py+raio);y++)
     for(let x=Math.max(0,px-raio);x<=Math.min((state.tiles[y]||[]).length-1,px+raio);x++){
       if(x===px && y===py) continue;
       const tile=state.tiles[y]?.[x], key=`${x},${y}`;
+      if(areaServidor && !areaServidor.has(key)) continue;
       if(tile===TILE_FLOOR || tile===TILE_DOOR || bridges.has(key)) tiles.add(key);
     }
   const preview = {tiles, oldRange, oldArea};
@@ -20098,6 +20763,7 @@ function _iniciarPreviaAcordeTrovejante(me, inst){
   window._spellHL.range = tiles;
   window._spellHL.area = new Set();
   _aplicarSpellHL();
+  return preview;
 }
 
 function _limparPreviaAcordeTrovejante(render=true){
@@ -20306,7 +20972,7 @@ window.acionarInstrumento = acionarInstrumento;
 // Convenção dx,dy (mesma da Relâmpago/movimento — ver _facingToRotY,
 // GS.move): +y = Sul, -y = Norte, +x = Leste, -x = Oeste.
 
-function escolherDirecaoInstrumento(b, onEscolher, ortogonal=false, alcanceOverride=null){
+function escolherDirecaoInstrumento(b, onEscolher, ortogonal=false, alcanceOverride=null, areasServidor=null){
   const me = GS.me;
   if(!me?.pos) return;
   const directions = new Set();
@@ -20317,11 +20983,17 @@ function escolherDirecaoInstrumento(b, onEscolher, ortogonal=false, alcanceOverr
     directions.delete(`${me.pos[0]},${me.pos[1]}`);
   }
   const alcanceNota = Math.max(0, Math.floor(Number(alcanceOverride) || 0));
-  const modo = { onEscolher, directions, ortogonal,
-    previewNota: ortogonal && alcanceNota > 0, alcanceNota };
+  const areas = areasServidor && Object.fromEntries(Object.entries(areasServidor)
+    .map(([dir, tiles]) => [dir, new Set(tiles.map(tile => tile.join(',')))]));
+  const modo = { onEscolher, directions, ortogonal, areas,
+    previewNota: ortogonal && (alcanceNota > 0 || !!areas), alcanceNota };
   window._modoDirecaoInstrumento = modo;
   const area = modo.previewNota ? new Set() : directions;
-  if(modo.previewNota) modo.possibleArea = _notaCortantePreviewTiles(me, alcanceNota);
+  if(modo.previewNota){
+    modo.possibleArea = areas
+      ? new Set(Object.values(areas).flatMap(tiles => [...tiles]))
+      : _notaCortantePreviewTiles(me, alcanceNota);
+  }
   _aimStart({
     kind:'instrumento_direcao',
     title:`${b.icon || '📯'} ${(b.habilidade_nome || t('ui.instrumento.escolher_direcao')).toUpperCase()}`,
@@ -20413,6 +21085,7 @@ function renderImprovisoQuadro(msg){
                background:var(--bg3); border-radius:var(--radius); text-align:left;">
       <div>🎲 ${c.res} — ${c.nome}${c.precisa_alvo ? ' <span style="color:var(--orange);">'+t('ui.hud.aguardando_alvo_parens')+'</span>' : ''}</div>
       <div style="color:var(--text2);font-size:.76rem;line-height:1.4;margin:3px 0 0 25px;">${t(`ui.instrumento.improviso_resultado_${c.res}`)}</div>
+      <div style="margin-left:25px;">${_esc(_improvisoResumo(c))}</div>
     </li>`).join('');
 
   const destaques = [];
@@ -20443,7 +21116,17 @@ function renderImprovisoQuadro(msg){
     if(fechado) return;
     fechado = true;
     overlay.remove();
-    if(pendentes.length) aimNextImprovisoAlvo(pendentes, 0);
+    if(pendentes.length){
+      aimNextImprovisoAlvo(pendentes[0]);
+    }else{
+      const acorde = (msg.cascata || []).find(c => c.res === 8 && c.casas);
+      if(acorde){
+        const preview = _iniciarPreviaAcordeTrovejante(GS.me, null, acorde.casas, acorde.raio);
+        if(preview) setTimeout(() => {
+          if(window._acordeTrovejantePreview === preview) _limparPreviaAcordeTrovejante();
+        }, 1800);
+      }
+    }
   }
   painel.querySelector('#improviso-ok-btn').onclick = fechar;
   overlay.onclick = e => { if(e.target === overlay) fechar(); };
@@ -20553,27 +21236,37 @@ function renderVereditoRadiantePrompt(msg){
   document.addEventListener('keydown', onKey);
 }
 
-// Mira, em sequência, os passos pendentes da cascata do Improviso (FIFO —
-// mesma ordem de msg.pendentes, que é a ordem que o servidor consome da fila
-// `improviso_pendente`). Cancelar um passo (Cancelar do target-modal, ou Esc
-// no seletor de direção) interrompe a fila: os passos restantes não são
-// enviados e expiram sozinhos no fim do turno (_limpar_improviso_pendente no
-// servidor) — nenhuma limpeza extra é necessária aqui.
-function aimNextImprovisoAlvo(pendentes, i){
-  if(i >= pendentes.length) return;
-  const step = pendentes[i];
+// Cada mira usa o passo que o servidor envia após atualizar o tabuleiro.
+// Cancelar a mira interrompe a sequência até os passos expirarem no fim do turno.
+function _improvisoResumo(step){
+  return ['alcance', 'raio', 'cone', 'dano', 'fracao']
+    .filter(key => step[key] != null)
+    .map(key => t(`ui.instrumento.improviso_stat_${key}`, {n:step[key]}))
+    .join(' · ');
+}
+
+function aimNextImprovisoAlvo(step){
+  if(!step || !GS.me?.pos) return;
+  const habilidade_nome = [t(`ui.instrumento.improviso_nome_${step.res}`), _improvisoResumo(step)]
+    .filter(Boolean).join(' · ');
   if(step.alvo_tipo === 'monstro'){
-    const gs = GS.gameState;
-    const alvos = (gs && gs.monsters || []).filter(m => m && m.hp > 0);
-    if(!alvos.length){ toast(t('ui.hud.nenhum_inimigo_vivo_para_o_improviso'), 'var(--orange)'); return; }
-    _iniciarMiraInstrumentoAlvo(GS.me, { icon:'🪗', habilidade_nome:t('ui.hud.improviso') }, 0,
-      id => { GS.improvisoAlvo(id, null); aimNextImprovisoAlvo(pendentes, i + 1); }, alvos);
+    const ids = new Set(step.alvos || []);
+    const alvos = (GS.gameState?.monsters || []).filter(m => m.hp > 0 && ids.has(m.id));
+    if(!alvos.length){
+      toast(t('ui.instrumento.sem_inimigo_raio', {n:step.alcance}), 'var(--orange)');
+      GS.improvisoAlvo(null, null, true);
+      return;
+    }
+    _iniciarMiraInstrumentoAlvo(GS.me, {icon:'🪗', habilidade_nome}, step.alcance,
+      id => GS.improvisoAlvo(id, null), alvos);
   } else if(step.alvo_tipo === 'direcao' || step.alvo_tipo === 'direcao_ortogonal'){
-    const harpaBase = step.alvo_tipo === 'direcao_ortogonal' ? GS.instrumentoBase('harpa') : null;
-    const alcanceNota = harpaBase?.stats?.[step.tier]?.alcance || 0;
-    escolherDirecaoInstrumento({ icon: '🪗', habilidade_nome: t('ui.instrumento.improviso_direcao') },
-      (dx, dy) => { GS.improvisoAlvo(null, [dx, dy]); aimNextImprovisoAlvo(pendentes, i + 1); },
-      step.alvo_tipo === 'direcao_ortogonal', alcanceNota);
+    if(step.areas && !Object.values(step.areas).some(tiles => tiles.length)){
+      GS.improvisoAlvo(null, null, true);
+      return;
+    }
+    escolherDirecaoInstrumento({icon:'🪗', habilidade_nome},
+      (dx, dy) => GS.improvisoAlvo(null, [dx, dy]),
+      step.alvo_tipo === 'direcao_ortogonal', step.alcance, step.areas);
   }
 }
 
@@ -20948,8 +21641,9 @@ function _paladinSkillBtn(me, sk){
   const btn = document.createElement('button');
   const myTurnPlay = GS.isMyTurn && me.alive && GS.gameState && GS.gameState.phase === 'playing';
   const fc = sk.fome_cost ?? 0, scst = sk.sede_cost ?? 0;
+  const custoEfetivo = _custoFomeSedeVisivel(me, fc, scst);
   const costStr = [fc?`🍖${fc}`:'', scst?`💧${scst}`:''].filter(Boolean).join(' ') || '—';
-  const temRec  = me.fome >= fc && me.sede >= scst;
+  const temRec  = me.fome >= custoEfetivo.fome && me.sede >= custoEfetivo.sede;
 
   const setBtn = (name, desc, cost, disabled, onclick, active) => {
     btn.className = 'skill-btn' + (active ? ' skill-active' : '');
@@ -20959,7 +21653,7 @@ function _paladinSkillBtn(me, sk){
         <div class="skill-name" data-ability-id="${sk.id || ''}">${name}</div>
         <div class="skill-desc">${desc}</div>
       </div>
-      <div class="skill-cost">${cost}</div>`;
+      <div class="skill-cost">${_custoRecursosTextoVisivel(me, cost)}</div>`;
     if(onclick) btn.onclick = onclick;
   };
 
@@ -21155,6 +21849,12 @@ function abrirPainelCriarArmadilha(){
       ${selecionada && ((ARMADILHAS_LUCCAS.find(a=>a.id===selecionada)?.requer_veneno) || (ARMADILHAS_LUCCAS.find(a=>a.id===selecionada)?.permite_veneno)) ? `
         <div style="margin-top:10px;">
           <div style="color:#9900cc; font-size:9px; letter-spacing:2px; margin-bottom:6px;" data-i18n="ui.armadilha.escolha_o_veneno">ESCOLHA O VENENO:</div>
+          ${ARMADILHAS_LUCCAS.find(a=>a.id===selecionada)?.permite_veneno ? `
+            <div onclick="selecionarVenenoPara('')" style="
+              padding:6px 10px; margin-bottom:3px; background:rgba(255,255,255,0.02);
+              border:1px solid #2a2a2a; cursor:pointer;">
+              <span style="color:#c8b89a; font-size:10px;">🚫 ${t('ui.armadilha.sem_veneno')}</span>
+            </div>` : ''}
           ${venenos.map(v => `
             <div onclick="selecionarVenenoPara('${v.id}')" style="
               padding:6px 10px; margin-bottom:3px;
@@ -21165,24 +21865,29 @@ function abrirPainelCriarArmadilha(){
         </div>` : ''}
       <div style="display:flex; gap:6px; margin-top:12px;">
         <button onclick="document.getElementById('painel-armadilha').remove()" style="flex:1; padding:8px; background:transparent; border:1px solid #4a4a4a; color:#8a7a5a; font-family:'Cinzel',serif; font-size:10px; letter-spacing:2px; cursor:pointer;" data-i18n="ui.geral.cancelar_caixa">CANCELAR</button>
-        <button onclick="confirmarCriarArmadilha()" ${!selecionada ? 'disabled' : ''} style="flex:2; padding:8px;
-          background:${selecionada?'rgba(200,169,81,0.15)':'transparent'};
-          border:1px solid ${selecionada?'#c8a951':'#4a4a4a'};
-          color:${selecionada?'#c8a951':'#4a4a4a'}; font-family:'Cinzel',serif; font-size:10px; letter-spacing:2px; cursor:pointer;" data-i18n="ui.armadilha.posicionar">🪤 POSICIONAR</button>
       </div>`;
   }
 
   renderPainel();
   document.body.appendChild(painel);
 
-  window.selecionarArmadilha = function(id){ selecionada = (selecionada === id ? null : id); veneno_id = null; renderPainel(); };
-  window.selecionarVenenoPara = function(vid){ veneno_id = vid; renderPainel(); };
-  window.confirmarCriarArmadilha = function(){
+  // Um clique: fecha o quadro e liga a mira no mapa. Armadilha de veneno (obrigatório
+  // ou opcional) abre antes a lista de venenos, e o clique no veneno (ou em "Sem
+  // veneno") é que posiciona.
+  function posicionar(tipoId, vid){
+    document.getElementById('painel-armadilha')?.remove();
+    _ativarModoPlacementArmadilha(tipoId, vid || null);
+  }
+  window.selecionarArmadilha = function(id){
+    const arm = ARMADILHAS_LUCCAS.find(a => a.id === id);
+    if(!(arm?.requer_veneno || arm?.permite_veneno)){ posicionar(id, null); return; }
+    selecionada = (selecionada === id ? null : id); veneno_id = null; renderPainel();
+  };
+  window.selecionarVenenoPara = function(vid){
     if(!selecionada) return;
     const arm = ARMADILHAS_LUCCAS.find(a => a.id === selecionada);
-    if(arm?.requer_veneno && !veneno_id){ GS.adicionarLog(t('ui.armadilha.escolha_um_veneno_para_a_armadilha')); return; }
-    document.getElementById('painel-armadilha')?.remove();
-    _ativarModoPlacementArmadilha(selecionada, veneno_id);
+    if(arm?.requer_veneno && !vid){ GS.adicionarLog(t('ui.armadilha.escolha_um_veneno_para_a_armadilha')); return; }
+    posicionar(selecionada, vid);
   };
 }
 
@@ -21297,7 +22002,7 @@ function _descricaoVenenoPorId(id){
   return [desc,partes.length?t('ui.veneno.melhorias_resumo',{partes:partes.join(', ')}):''].filter(Boolean).join(' ');
 }
 
-function abrirPainelEnvenenar({metodo='veneno_rapido',venenoId=null,vialSource=null}={}){
+function abrirPainelEnvenenar({metodo='veneno_rapido',venenoId=null,vialSource=null,alvoFixo=null}={}){
   const existente=document.getElementById('painel-veneno-rapido');
   if(existente){
     const mesmo=existente.dataset.metodo===metodo&&!venenoId;
@@ -21306,7 +22011,8 @@ function abrirPainelEnvenenar({metodo='veneno_rapido',venenoId=null,vialSource=n
   }
   const me=GS.me;
   if(!me||(metodo==='veneno_rapido'&&me.class_id!=='rogue'))return;
-  if(!_rogueMyTurn(me)){toast(t('ui.hud.so_no_seu_turno'),'var(--orange)');return;}
+  const preparoCidade = metodo === 'frasco' && !GS.gameState && !!GS.cityState;
+  if(!preparoCidade && !_rogueMyTurn(me)){toast(t('ui.hud.so_no_seu_turno'),'var(--orange)');return;}
   const venenos=_venenosNaBolsa(me);
   if(metodo==='frasco'&&vialSource?.source==='utility_belt'){
     const beltVial=me.gear?.[vialSource.gearSlot]?.utility_belt_slots?.[vialSource.pocketIndex]?.item;
@@ -21354,8 +22060,10 @@ function abrirPainelEnvenenar({metodo='veneno_rapido',venenoId=null,vialSource=n
     font-family:inherit;font-size:11px;line-height:1.35`;
 
   const desenhar=()=>{
-    const alvos=GS.venenoAlvos(me,{metodo,venenoId:escolhidos[0],doisVenenos:podeDois,maxPorFrasco:maxFrasco});
-    const bonusUsado=metodo==='frasco'&&!!me.bonus_action_used;
+    const todos=GS.venenoAlvos(me,{metodo,venenoId:escolhidos[0],doisVenenos:podeDois,maxPorFrasco:maxFrasco});
+    // Frasco arrastado sobre uma arma ou pilha: só esse alvo, como confirmação rápida.
+    const alvos=alvoFixo?_filtrarAlvoFixoVeneno(todos,alvoFixo):todos;
+    const bonusUsado=!preparoCidade&&metodo==='frasco'&&!!me.bonus_action_used;
     const semSedeArma=metodo==='veneno_rapido'&&(me.sede||0)<1;
     const semSedeMunicao=metodo==='veneno_rapido'&&(me.sede||0)<escolhidos.length;
     const nomesEscolhidos=escolhidos.map(_nomeVenenoPorId).join(' + ');
@@ -21367,10 +22075,10 @@ function abrirPainelEnvenenar({metodo='veneno_rapido',venenoId=null,vialSource=n
         border:1px solid ${on?'#cc44ff':'#66502c'};font-family:inherit;font-size:10px;cursor:${travado?'not-allowed':'pointer'}">${on?'✔ ':''}${_esc(v.icone)} ${_esc(v.nome)}</button>`;
     }).join('');
     const dica=podeDois?`<div style="color:#8a7a5a;font-size:9px;margin-top:3px">${t('ui.veneno.dica_dois')}</div>`:'';
-    const custo=metodo==='frasco'?t('ui.veneno.custo_frasco'):t('ui.veneno.custo_rapido');
+    const custo=preparoCidade?t('ui.veneno.custo_cidade'):metodo==='frasco'?t('ui.veneno.custo_frasco'):t('ui.veneno.custo_rapido');
     const aviso=bonusUsado?`<div style="color:var(--red);font-size:10px;margin:6px 0">${t('ui.veneno.bonus_usado')}</div>`:'';
     painel.innerHTML=`
-      <div style="color:#cc44ff;text-align:center;font-family:'Cinzel Decorative',serif;font-size:13px">${t('ui.veneno.titulo')}</div>
+      <div style="color:#cc44ff;text-align:center;font-family:'Cinzel Decorative',serif;font-size:13px">${t(alvoFixo?'ui.veneno.titulo_confirmar':'ui.veneno.titulo')}</div>
       <div style="color:#8a7a5a;font-size:9px;text-align:center;margin:3px 0 8px">${custo}</div>
       <div style="color:#c8b89a;font-size:10px;margin-bottom:3px">${t('ui.veneno.passo_veneno')}</div>
       <div>${chips}</div>${dica}${aviso}
@@ -21442,10 +22150,43 @@ function abrirPainelEnvenenar({metodo='veneno_rapido',venenoId=null,vialSource=n
       });
     }
     if(!alvos.armas.length&&!alvos.municoes.length&&!(alvos.laminas||[]).length){
-      lista.innerHTML=`<div style="color:#b8704a;font-size:11px;padding:6px 0">${t('ui.veneno.sem_alvo')}</div>`;
+      const motivo=alvoFixo?_motivoSemAlvoVeneno(me,alvoFixo):t('ui.veneno.sem_alvo');
+      lista.innerHTML=`<div style="color:#b8704a;font-size:11px;padding:6px 0">${motivo}</div>`;
     }
   };
   desenhar();
+}
+
+// Alvo que o jogador escolheu ao soltar o frasco no inventário:
+//   {tipo:'arma', slot:'weapon'|'off_hand'}  ou  {tipo:'municao', source:'bag'|'off_hand', index}
+function _filtrarAlvoFixoVeneno(alvos, fixo){
+  const vazio={armas:[],municoes:[],laminas:[]};
+  if(!fixo) return alvos;
+  if(fixo.tipo==='arma') return {...vazio, armas:(alvos.armas||[]).filter(a=>a.slot===fixo.slot)};
+  if(fixo.tipo==='municao'){
+    const achadas=(alvos.municoes||[]).filter(m=>m.source===fixo.source&&(fixo.source==='off_hand'||m.index===fixo.index));
+    // A mesma pilha pode aparecer para as duas mãos; uma opção basta.
+    return {...vazio, municoes:achadas.slice(0,1)};
+  }
+  return vazio;
+}
+
+// Por que o frasco solto ali não tem o que fazer (mensagem no lugar do cartão).
+function _motivoSemAlvoVeneno(me, fixo){
+  const gear=me?.gear||{};
+  let item=null;
+  if(fixo?.tipo==='municao') item=fixo.source==='off_hand'?gear.off_hand:(me?.bag||[])[fixo.index];
+  else if(fixo?.tipo==='arma') item=fixo.slot==='off_hand'?gear.off_hand:(gear.weapon||me?.weapon);
+  if(item && Array.isArray(item.poison_ids) && item.poison_ids.length) return t('ui.veneno.arrastar_ja_envenenada');
+  if(fixo?.tipo==='municao') return t('ui.veneno.arrastar_sem_arma');
+  if(item && (item.ammo_type||item.effect==='ammo')) return t('ui.veneno.arrastar_sem_arma');
+  return t('ui.veneno.arrastar_arma_distancia');
+}
+
+// Entrada para o inventário: frasco (da bolsa ou do cinto) solto sobre uma arma ou pilha.
+function abrirPainelEnvenenarArrastado(itemId, sourceInfo, alvoFixo){
+  abrirPainelEnvenenar({metodo:'frasco',venenoId:itemId,alvoFixo,
+    vialSource:sourceInfo?.source==='utility_belt'?{...sourceInfo,itemId}:sourceInfo});
 }
 
 // ── Botões de habilidade do ladino (padrão skill-btn, como _paladinSkillBtn) ──
@@ -21453,8 +22194,9 @@ function _rogueSkillBtn(me, sk){
   const btn = document.createElement('button');
   const myTurnPlay = _rogueMyTurn(me);
   const fc = sk.fome_cost ?? 0, scst = sk.sede_cost ?? 0;
+  const custoEfetivo = _custoFomeSedeVisivel(me, fc, scst);
   const costStr = [fc?`🍖${fc}`:'', scst?`💧${scst}`:''].filter(Boolean).join(' ') || '—';
-  const temRec  = (me.fome ?? 0) >= fc && (me.sede ?? 0) >= scst;
+  const temRec  = (me.fome ?? 0) >= custoEfetivo.fome && (me.sede ?? 0) >= custoEfetivo.sede;
 
   const setBtn = (name, desc, cost, disabled, onclick, active) => {
     btn.className = 'skill-btn' + (active ? ' skill-active' : '');
@@ -21464,7 +22206,7 @@ function _rogueSkillBtn(me, sk){
         <div class="skill-name" data-ability-id="${sk.id || ''}">${name}</div>
         <div class="skill-desc">${desc}</div>
       </div>
-      <div class="skill-cost">${cost}</div>`;
+      <div class="skill-cost">${_custoRecursosTextoVisivel(me, cost)}</div>`;
     if(onclick) btn.onclick = onclick;
   };
 
@@ -21814,6 +22556,7 @@ function _clericSkillBtn(me, sk){
   const btn = document.createElement('button');
   const myTurnPlay = GS.isMyTurn && me.alive && GS.gameState && GS.gameState.phase === 'playing';
   const fc = sk.fome_cost ?? 0, scst = sk.sede_cost ?? 0;
+  const custoEfetivo = _custoFomeSedeVisivel(me, fc, scst);
   const costStr = [fc?`🍖${fc}`:'', scst?`💧${scst}`:''].filter(Boolean).join(' ') || '—';
   const acaoUsada = me.action_done;
   const podePrincipal = myTurnPlay && !acaoUsada;
@@ -21827,7 +22570,7 @@ function _clericSkillBtn(me, sk){
         <div class="skill-name" data-ability-id="${sk.id || ''}">${name}</div>
         <div class="skill-desc">${desc}</div>
       </div>
-      <div class="skill-cost">${cost}</div>`;
+      <div class="skill-cost">${_custoRecursosTextoVisivel(me, cost)}</div>`;
     if(onclick) btn.onclick = onclick;
   };
 
@@ -21839,7 +22582,7 @@ function _clericSkillBtn(me, sk){
   } else if(sk.id === 'purificacao'){
     setBtn(`✨ ${sk.name}${avisoAcao}`, desc, '🍖1 a 5', !podePrincipal, () => iniciarModoPurificacao());
   } else if(sk.id === 'ressurreicao'){
-    const temRec = (me.fome||0) >= 10 && (me.sede||0) >= 10;
+    const temRec = (me.fome||0) >= custoEfetivo.fome && (me.sede||0) >= custoEfetivo.sede;
     const aviso  = acaoUsada ? avisoAcao
                  : !temRec ? ' <small style="color:var(--red);font-size:.62rem;">'+t('ui.hud.sem_recursos')+'</small>' : '';
     setBtn(`💫 ${sk.name}${aviso}`, desc, costStr, !podePrincipal || !temRec, () => iniciarModoRessurreicao());
@@ -21896,7 +22639,7 @@ function _mageSkillBtn(me, sk){
       <div class="skill-name">${cfg.icon} ${sk.name}${ativo ? ` <small style="color:var(--gold);font-size:.65rem;">● ${t('ui.hud.armada')}</small>` : ''}</div>
       <div class="skill-desc">${desc}</div>
     </div>
-    <div class="skill-cost">${ativo ? 'parar' : cfg.custo}</div>`;
+    <div class="skill-cost">${ativo ? 'parar' : _custoRecursosTextoVisivel(me, cfg.custo)}</div>`;
   btn.onclick = () => send({ type: sk.id });   // toggle: o servidor arma/desarma
   return btn;
 }
@@ -22266,13 +23009,13 @@ const GRIMORIO_CLIENT = {
                <b>Duração:</b> 1d6+1 rodadas`
   },
   visao_escuro: {
-    id:'visao_escuro', nome:'Visão no Escuro', icone:'👁️',
+    id:'visao_escuro', nome:'Visão do Oculto', icone:'👁️',
     circulo:'segundo', classe:['mage','cleric'],
     tipo:'buff_aliado', alcance:6,
     custo:'🍖-1 💧-1',
-    descricao:`<b>Efeito:</b> ignora completamente o sistema de escuridão<br>
-               <b>Duração:</b> até sair da masmorra<br>
-               <b>Custo:</b> 🍖-1 💧-1 + 1 slot`
+    descricao:`<b>Efeito:</b> vê no escuro e revela armadilhas, esconderijos e inimigos ocultos ou invisíveis dentro do raio e da linha de visão. Inimigos revelados perdem os benefícios da ocultação contra você. Armadilhas ainda podem disparar.<br>
+               <b>Duração:</b> até o fim da missão<br>
+               <b>Custo:</b> 🍖-1 💧-1 + 1 slot de segundo círculo`
   },
   jato_ar: {
     id:'jato_ar', nome:'Jato de Ar', icone:'🌪️',
@@ -22451,7 +23194,7 @@ function _prepararTooltipDetalhes(tooltip){
 
 // Tooltip da carta — aceita (magiaId, event) [novo] OU (event, magiaId) [chamadas
 // antigas de renderAbaMagiasPedro], detectando qual argumento é o id (string).
-function mostrarTooltipMagia(a, b) {
+function mostrarTooltipMagia(a, b, descricao) {
   const magiaId = (typeof a === 'string') ? a : b;
   const event   = (typeof a === 'string') ? b : a;
   const m = GRIMORIO_CLIENT[magiaId];
@@ -22476,9 +23219,9 @@ function mostrarTooltipMagia(a, b) {
         <div class="menu-detail-tooltip-kind">${labelCirculo}</div>
       </div>
     </div>
-    <div class="menu-detail-tooltip-body">${m.descricao}</div>
+    <div class="menu-detail-tooltip-body">${descricao ? _esc(t(descricao)) : m.descricao}</div>
     <div class="menu-detail-tooltip-meta" style="border-color:${corCirculo}33;color:#e0c6f3;">${_magiaAcaoEtiquetaHTML(m)}</div>
-    <div class="menu-detail-tooltip-meta" style="border-color:${corCirculo}33;">${m.custo}</div>
+    <div class="menu-detail-tooltip-meta" style="border-color:${corCirculo}33;">${_custoRecursosTextoVisivel(GS.me, m.custo)}</div>
   `;
   tooltip.style.display = 'block';
   // Ancora o quadro ACIMA do ícone da magia (centralizado), sem seguir o cursor.
@@ -22549,7 +23292,7 @@ function mostrarTooltipAnimarMortos(event) {
 
   tooltip.innerHTML = `
     <div class="menu-detail-tooltip-head" style="border-color:#9900cc66;">
-      <img src="assets/habilidades/animar_mortos_vivos.png" alt="" style="width:28px; height:28px; object-fit:cover;">
+      <img src="${_assetURL('assets/habilidades/animar_mortos_vivos.png')}" alt="" style="width:28px; height:28px; object-fit:cover;">
       <div>
         <div class="menu-detail-tooltip-title" style="color:#e4b8ff;" data-ability-id="animar_mortos">${t('ui.animar.nome_curto')}</div>
         <div class="menu-detail-tooltip-kind">${t('ui.ficha.habilidade_classe_curta')}</div>
@@ -23403,7 +24146,8 @@ function _equipamentoAreaMagiaBonus(heroi, m, scroll = false) {
   const arma = heroi.gear?.weapon || heroi.weapon || {};
   if (!['area', 'area_persistente', 'area_fixa', 'area_centrada'].includes(m.tipo)) return 0;
   const bonusCajado = arma.id === 'staff' ? 1 : 0;
-  const bonusTiara = heroi.gear?.head?.id === 'tiara_expansao_arcana' ? 2 : 0;
+  const bonusTiara = heroi.gear?.head?.id === 'tiara_expansao_arcana'
+    && ['mage', 'cleric'].includes(heroi.class_id) ? 2 : 0;
   return bonusCajado + bonusTiara;
 }
 
@@ -23527,10 +24271,10 @@ function _specAlvoMagia(alvoTipo, tx, ty) {
     return { ok: true, fields: { target_id: alvoJogador.id } };
   }
   const alvo = (alvoTipo === 'foe')
-    ? (gs.monsters || []).find(mm => mm.hp > 0 &&
+    ? (gs.monsters || []).find(mm => mm.hp > 0 && !_monstroOcultadoParaJogador(mm) &&
         GS.monsterTiles(mm).some(([bx, by]) => bx === tx && by === ty))
     : (alvoTipo === 'foe_or_player')
-      ? (gs.monsters || []).find(mm => mm.hp > 0 &&
+      ? (gs.monsters || []).find(mm => mm.hp > 0 && !_monstroOcultadoParaJogador(mm) &&
           GS.monsterTiles(mm).some(([bx, by]) => bx === tx && by === ty))
         || (gs.players || []).find(pp => pp.alive && pp.id !== me?.id
           && pp.pos[0] === tx && pp.pos[1] === ty)
@@ -23594,6 +24338,10 @@ function _clickTileMagia(tx, ty) {
     }
   }
 
+  if (['tile', 'linha', 'cone', 'self_area'].includes(mode.alvoTipo)) {
+    _recomputarAreaMagia(tx, ty);              // a área do clique (toque sem hover)
+    if (!_confirmaAtingirAliado()) return;
+  }
   const fields = Object.assign({}, spec.fields);
   if (magiaId === 'chamado_inverno') {
     fields.terreno = _chamadoInvernoTerreno;
@@ -24137,6 +24885,8 @@ function _clickTileThrow(tx, ty){
     GS.throwItem(r.itemId, r.targetId, r.targetPos, window._modoThrowItem.sourceInfo);
     _encerrarMiraArremesso();
   } else if(r && r.type === 'throw_area'){
+    _recomputarAreaThrow(r.tx, r.ty);
+    if(!_confirmaAtingirAliado()) return;
     GS.throwItemArea(r.itemId, r.tx, r.ty, window._modoThrowItem.sourceInfo);
     _encerrarMiraArremesso();
   } else if(r && r.type === 'throw_blocked'){
@@ -24243,7 +24993,7 @@ window._spellHL = { range: new Set(), area: new Set(), double: new Set(), hover:
 // (`op` alimenta os planos 3D em _mkSpell; `fill` alimenta o canvas 2D), entao
 // esta e a fonte unica da intensidade da mira -- nao repita numero solto.
 const AIM_COLORS = {
-  range:   { hex: 0x2f7dff, op: .52, fill: 'rgba(47,125,255,.40)' },   // alcance  (delta ~66)
+  range:   { hex: 0xe23b3b, op: .46, fill: 'rgba(226,59,59,.38)' },    // alcance (vermelho)
   valid:   { hex: 0x22c96f, op: .62, fill: 'rgba(34,201,111,.52)' },   // confirma (delta ~83 somado ao alcance)
   blocked: { hex: 0xff4d57, op: .46, fill: 'rgba(255,77,87,.40)' },
   preview: { hex: 0xffc857, op: .48, fill: 'rgba(255,200,87,.40)' },
@@ -24296,7 +25046,7 @@ function _aimRenderLegend(session) {
     item.style.color = color;
     guide.appendChild(item);
   };
-  chip('#78abff', t('ui.mira.alcance'));
+  chip('#ff7a7a', t('ui.mira.alcance'));
   chip('#72e5a5', session.targetLabel || t('ui.mira.valido'));
   chip('#ff8b92', t('ui.mira.bloqueado'));
   copy.append(title, instruction, guide, status);
@@ -24396,7 +25146,7 @@ function _aimHoverMagic(tx, ty) {
     || mode.alvoTipo === 'self_area' || mode.validTiles?.has(key) || window._spellHL.range?.has(key);
   const valid = !!spec.ok && !!inRange;
   _aimSetHover(tx, ty, valid ? 'valid' : 'blocked');
-  _aimSetStatus(valid ? t('ui.mira.mira_valida_confirme_para_lancar') + _reageSufixo(true) : (spec.msg || t('ui.mira.escolha_uma_casa_destacada_dentro_do_alcan')), valid ? '#94dfb0' : '#ff9aa2');
+  _aimSetStatus(valid ? t('ui.mira.mira_valida_confirme_para_lancar') + _reageSufixo(true) + _atingidosSufixo(true) : (spec.msg || t('ui.mira.escolha_uma_casa_destacada_dentro_do_alcan')), valid ? '#94dfb0' : '#ff9aa2');
 }
 
 function _aimHoverThrow(tx, ty) {
@@ -24407,7 +25157,7 @@ function _aimHoverThrow(tx, ty) {
     _aplicarSpellHL();
   }
   _aimSetHover(tx, ty, valid ? 'valid' : 'blocked');
-  _aimSetStatus((valid ? t('ui.arremesso.mira_valida_confirme_para_arremessar') : t('ui.arremesso.escolha_um_alvo_ou_casa_valida_sem_parede')) + _reageSufixo(valid), valid ? '#94dfb0' : '#ff9aa2');
+  _aimSetStatus((valid ? t('ui.arremesso.mira_valida_confirme_para_arremessar') : t('ui.arremesso.escolha_um_alvo_ou_casa_valida_sem_parede')) + _reageSufixo(valid) + _atingidosSufixo(valid), valid ? '#94dfb0' : '#ff9aa2');
 }
 
 function _aimHoverHabilidadeTeste(tx, ty) {
@@ -24433,8 +25183,10 @@ function _aimAlgumModoAtivo() {
 function _aimPreviewNone() {
   if (window._modoMagia) _recomputarAreaMagia(null, null);
   else if (window._modoThrowItem?.area != null) _recomputarAreaThrow(null, null);
-  else if (window._modoDirecaoInstrumento?.previewNota)
-    _aimSetHighlights({range:window._modoDirecaoInstrumento.possibleArea,area:new Set()});
+  else if (window._modoDirecaoInstrumento?.previewNota || window._modoDirecaoInstrumento?.areas){
+    const mode = window._modoDirecaoInstrumento;
+    _aimSetHighlights({range:mode.possibleArea || mode.directions,area:new Set()});
+  }
   if (window._modoInstrumento) { const tip = document.getElementById('tooltip'); if (tip) tip.style.display = 'none'; }
   _aimSetHover(null, null);
 }
@@ -24457,13 +25209,15 @@ function _aimPreviewAt(tx, ty, { event = null, tip = null } = {}) {
   }
   if (window._modoDirecaoInstrumento) {
     const mode=window._modoDirecaoInstrumento;
-    _aimSetHoverFromSets(tx, ty);
-    if(mode.previewNota){
-      const dx=tx-GS.me.pos[0],dy=ty-GS.me.pos[1],key=`${tx},${ty}`;
-      const dir=mode.possibleArea?.has(key)&&Math.abs(Math.sign(dx))+Math.abs(Math.sign(dy))===1
-        ? [Math.sign(dx),Math.sign(dy)] : null;
-      _aimSetHighlights({range:mode.possibleArea,
-        area:_notaCortantePreviewTiles(GS.me,mode.alcanceNota,dir)});
+    const range = mode.possibleArea || mode.directions;
+    const valid = range.has(`${tx},${ty}`);
+    _aimSetHoverFromSets(tx, ty, valid ? 'valid' : 'blocked');
+    if(mode.previewNota || mode.areas){
+      const dir = [Math.sign(tx-GS.me.pos[0]), Math.sign(ty-GS.me.pos[1])];
+      const area = !valid ? new Set() : mode.areas
+        ? mode.areas[dir.join(',')] || new Set()
+        : _notaCortantePreviewTiles(GS.me, mode.alcanceNota, dir);
+      _aimSetHighlights({range, area});
     }
     return true;
   }
@@ -24916,6 +25670,84 @@ function _reageSufixo(valido) {
   return valido && r && r.texto ? ' · ' + r.texto : '';
 }
 
+// ── Prévia de quem a área atinge (spec 2026-11-26) ───────────────────────────
+// Quem o EFEITO atinge (não as reações de terreno): inimigos em laranja, aliados
+// feridos em vermelho com ⚠, aliados beneficiados em verde. A regra de quem cada
+// efeito atinge é GS.AREA_ALCANCE (conferida contra o servidor por teste).
+let _confirmaAliadoChave = null, _confirmaAliadoModo = null;
+function _efeitoAreaMira(){
+  if (window._modoMagia && window._modoMagia.testHeroId == null) return window._modoMagia.magiaId;
+  if (window._modoThrowItem) return window._modoThrowItem.id;
+  return null;
+}
+function _atingidosPrever(area) {
+  const hl = window._spellHL;
+  hl.atingidos = null;
+  const st = GS.gameState, me = GS.me, efeito = _efeitoAreaMira();
+  if (!st || !me || !efeito || !area || !area.size) return;
+  let visao = null;
+  try { visao = computeVisionSet(st, me); } catch (e) { visao = null; }
+  const casas = [...area, ...(hl.double || [])];
+  const r = GS.atingidosNaArea(st, casas, efeito, me.id, visao ? (x, y) => visao.has(`${x},${y}`) : null);
+  if (!r.alcance) return;
+  const chaves = lista => new Set(lista.flatMap(x => x.tiles.map(c => `${c[0]},${c[1]}`)));
+  hl.atingidos = { inimigos: chaves(r.inimigos), aliadosCasas: chaves(r.aliados),
+    beneficiadosCasas: chaves(r.beneficiados), aliados: r.aliados, beneficiados: r.beneficiados,
+    nInimigos: r.inimigos.length };
+}
+function _atingidosSufixo(valido) {
+  const at = window._spellHL && window._spellHL.atingidos;
+  if (!valido || !at) return '';
+  const partes = [];
+  if (at.nInimigos) partes.push(t('ui.mira.atinge_inimigos', {n: at.nInimigos}));
+  if (at.beneficiados.length) partes.push(t('ui.mira.beneficia_aliados', {n: at.beneficiados.length}));
+  if (at.aliados.length) partes.push(t('ui.mira.atinge_aliados', {nomes: at.aliados.map(a => a.nome).filter(Boolean).join(', ')}));
+  const item = window._modoThrowItem && GS.CATALOGO_ITENS && GS.CATALOGO_ITENS[window._modoThrowItem.id];
+  if (item && item.dano) partes.push(item.saveTipo
+    ? t('ui.mira.dano_com_save', {dano: item.dano, save: t('dado.save.' + item.saveTipo)})
+    : String(item.dano));
+  return partes.length ? ' · ' + partes.join(' · ') : '';
+}
+// Lançar sobre o próprio grupo pede um segundo clique na mesma área.
+function _confirmaAtingirAliado() {
+  const hl = window._spellHL || {};
+  const at = hl.atingidos;
+  if (!at || !at.aliados || !at.aliados.length) { _confirmaAliadoChave = null; return true; }
+  const chave = [...(hl.area || [])].sort().join('|');
+  const modo = window._modoMagia || window._modoThrowItem || null;
+  if (_confirmaAliadoChave === chave && _confirmaAliadoModo === modo) { _confirmaAliadoChave = null; return true; }
+  _confirmaAliadoChave = chave; _confirmaAliadoModo = modo;
+  const msg = t('ui.mira.confirma_aliado', {nomes: at.aliados.map(a => a.nome).filter(Boolean).join(', ')});
+  _aimSetStatus(msg, '#ff9a5c');
+  toast(msg, 'var(--orange)');
+  return false;
+}
+function _desenharAtingidos2D(ctx, exploredSet) {
+  const at = window._spellHL && window._spellHL.atingidos;
+  if (!at) return;
+  const anel = (set, cor, icone) => {
+    for (const k of set) {
+      if (exploredSet && !exploredSet.has(k)) continue;
+      const [x, y] = k.split(',').map(Number);
+      const cx = x * CELL + CELL / 2, cy = y * CELL + CELL / 2;
+      ctx.save();
+      ctx.lineWidth = Math.max(4, CELL * 0.1); ctx.strokeStyle = 'rgba(0,0,0,0.5)';
+      ctx.beginPath(); ctx.arc(cx, cy, CELL * 0.4, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = Math.max(2, CELL * 0.06); ctx.strokeStyle = cor;
+      ctx.beginPath(); ctx.arc(cx, cy, CELL * 0.4, 0, Math.PI * 2); ctx.stroke();
+      if (icone) {
+        ctx.font = `${Math.round(CELL * 0.34)}px sans-serif`;
+        ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+        ctx.fillText(icone, x * CELL + CELL * 0.96, y * CELL + CELL * 0.02);
+      }
+      ctx.restore();
+    }
+  };
+  anel(at.inimigos, '#ff8c1a', '🎯');
+  anel(at.beneficiadosCasas, '#5fe08a', '');
+  anel(at.aliadosCasas, '#ff2d55', '⚠');
+}
+
 function _recomputarAreaMagia(hx, hy) {
   const mode = window._modoMagia; if (!mode) return;
   if (mode.alvoTipo === 'adjacent_tile') {
@@ -24960,6 +25792,7 @@ function _recomputarAreaMagia(hx, hy) {
   window._spellHL.area   = area;
   window._spellHL.double = dbl;
   _reagePrever(area);
+  _atingidosPrever(area);
   _aplicarSpellHL();
 }
 
@@ -24984,6 +25817,7 @@ function _recomputarAreaThrow(hx, hy) {
   window._spellHL.area   = area;
   window._spellHL.double = new Set();
   _reagePrever(area);
+  _atingidosPrever(area);
   _aplicarSpellHL();
 }
 
@@ -24994,12 +25828,38 @@ function _atualizarZonasMagia(state) {
                                 .map(z => ({ cx: z.cx, cy: z.cy, raio: z.raio || 2, lado: z.area_lado || 0,
                                   tiles: z.flame_tiles || z.tiles || [], tipo: z.tipo,
                                   visualId: z.animation_id || z.visual_id || z.id || null }));
+  window._spellHL.arvoreSecaFogos = ((state && state.decorations) || [])
+    .filter(d => d && ['arvore_seca', 'choupana_palha_escura', 'cabana_palha_velha', 'espantalho'].includes(d.type) && Number(d.fire_stage) > 0)
+    .map(d => {
+      const size = Array.isArray(d.size) ? d.size : [1, 1];
+      const facing = Array.isArray(d.facing) ? d.facing : null;
+      const rotated = !!(facing && facing[0] !== 0);
+      const sx = Math.max(0.2, Number(d.vscale?.[0]) || 1);
+      const sy = Math.max(0.2, Number(d.vscale?.[1]) || 1);
+      const choupanaPalhaEscura = d.type === 'choupana_palha_escura';
+      const cabanaPalhaVelha = d.type === 'cabana_palha_velha';
+      const baseWidth = Math.max(1, Number(size[rotated ? 1 : 0]) || 1);
+      const baseHeight = Math.max(1, Number(size[rotated ? 0 : 1]) || 1);
+      return {
+        x: Number(d.pos?.[0]), y: Number(d.pos?.[1]),
+        centerX: Number(d.pos?.[0]) + (baseWidth - 1) / 2,
+        centerY: Number(d.pos?.[1]) + (baseHeight - 1) / 2,
+        stage: Math.max(1, Math.min(3, Number(d.fire_stage) || 1)),
+        baseWidth, baseHeight, width: baseWidth * sx, height: baseHeight * sy, sx, sy,
+        fireScaleX: cabanaPalhaVelha ? 0.95625 : choupanaPalhaEscura ? 1.125 : 1,
+        fireScaleY: choupanaPalhaEscura ? 1.8515 : cabanaPalhaVelha ? 1.61 : 1,
+      };
+    });
   window._spellHL.tempestades = zz.filter(z => z.ativa && z.tipo === 'tempestade_ciclones')
     .map(z => ({id:z.id, cx:z.cx, cy:z.cy, lado:z.lado, tiles:z.tiles||[], ciclones:z.ciclones||[], expira_em:z.expira_em}));
   window._spellHL.nuvensAcidas = zz.filter(z => z.ativa && z.tipo === 'nuvem_acida')
                                   .map(z => ({ cx: z.cx, cy: z.cy, raio: z.raio || 1 }));
   const gasTiles = new Set();
   for (const z of zz.filter(z => z.ativa && z.tipo === 'camara_gas')) {
+    if (z.room_id == null) {   // sem sala desenhada: casas gravadas pelo servidor
+      for (const c of (z.tiles || [])) gasTiles.add(`${c[0]},${c[1]}`);
+      continue;
+    }
     const room = (state.rooms || []).find(r => String(r.id) === String(z.room_id));
     if (!room) continue;
     for (let y = room.y; y < room.y + room.h; y++) {
@@ -25030,6 +25890,22 @@ function _aplicarSpellHL3D() {
   const fogoSet = new Set();
   const chamasVivasSet = new Set();
   const chamasBaixasSet = new Set();
+  const arvoreFogoStages = new Map();
+  const arvoreFogoScale = new Map();
+  for (const tree of (hl.arvoreSecaFogos || [])) {
+    if (!Number.isFinite(tree.centerX) || !Number.isFinite(tree.centerY)) continue;
+    // Pools 3D são indexados por casa inteira (_ehChao lê state.tiles[y][x]).
+    // Em footprints pares, o centro real cai entre casas; usa a casa inferior
+    // esquerda como chave válida e reposiciona o grupo no centro depois de criado.
+    const poolX = Math.floor(tree.centerX), poolY = Math.floor(tree.centerY);
+    const key = `${poolX},${poolY}`;
+    chamasVivasSet.add(key);
+    arvoreFogoStages.set(key, tree.stage);
+    arvoreFogoScale.set(key, [(tree.width || 1) * (tree.fireScaleX || 1),
+      (tree.sy || 1) * (tree.fireScaleY || 1),
+      (tree.height || 1) * (tree.fireScaleX || 1),
+      tree.centerX, tree.centerY]);
+  }
   const adicionarZona = (z, destino) => {
     if (Array.isArray(z.tiles) && z.tiles.length) {
       for (const [x, y] of z.tiles) destino.add(`${x},${y}`);
@@ -25078,12 +25954,28 @@ function _aplicarSpellHL3D() {
   // persistente já fazia, para a parede continuar visível enquanto ativa.
   _overlayShowOnly(g3.spellLivingFlameFx, chamasVivasSet);
   _overlayShowOnly(g3.spellLivingFlameBaixoFx, chamasBaixasSet);
+  for (const [key, fx] of Object.entries(g3.spellLivingFlameFx || {})) {
+    const stage = arvoreFogoStages.get(key);
+    const scale = arvoreFogoScale.get(key) || [1, 1, 1];
+    if (fx.group) {
+      fx.group.position.x = scale[3] ?? Number(key.split(',')[0]);
+      fx.group.position.z = scale[4] ?? Number(key.split(',')[1]);
+      fx.group.scale.set(scale[0], scale[1], scale[2]);
+    }
+    fx.alturaMul = stage === 1 ? 0.38 : stage === 2 ? 0.82 : stage === 3 ? 2.05 : 1;
+  }
   toggle(g3.spellDoubleMeshes, hl.double || []);          // verde escuro (atingido 2x)
   toggle(g3.spellAreaMeshes,   hl.area);                 // verde claro por último (por cima)
   // Destaque das reações elementais: cor por tipo de reação + anel em quem sofreria dano.
   if (g3.spellReageMeshes) {
     for (const tp of Object.keys(g3.spellReageMeshes)) toggle(g3.spellReageMeshes[tp], hl.reage?.tipos?.[tp] || []);
     toggle(g3.spellReageAlvoMeshes, hl.reage?.alvos || []);
+  }
+  if (g3.spellAtingidoMeshes) {
+    const at = hl.atingidos;
+    toggle(g3.spellAtingidoMeshes.inimigo, at ? at.inimigos : []);
+    toggle(g3.spellAtingidoMeshes.aliado, at ? at.aliadosCasas : []);
+    toggle(g3.spellAtingidoMeshes.beneficiado, at ? at.beneficiadosCasas : []);
   }
   if(g3.spellTargetMeshes){
     const targets = _spellPreviewTargetSets(GS.gameState, hl.area);
@@ -25304,7 +26196,8 @@ function _desenharAimHover2D(ctx) {
 function _desenharFogoPersistente2D(ctx, exploredSet, now) {
   const hl = window._spellHL || { zonas: [] };
   const zonas = (hl.zonas || []);
-  if (!zonas.length) return;
+  const arvores = hl.arvoreSecaFogos || [];
+  if (!zonas.length && !arvores.length) return;
   const tiles = new Set();
   for (const z of zonas)
     if (_zonaFogoLiberada(z)) {
@@ -25369,6 +26262,32 @@ function _desenharFogoPersistente2D(ctx, exploredSet, now) {
     flame(x + CELL * .87, CELL * (.21 + .06 * Math.sin(now / 105 + tx + 3)), 2.8, 'rgba(218,38,0,.78)', 'rgba(255,169,32,.90)');
   }
   ctx.restore();
+  for (const tree of arvores) {
+    const tx = tree.x, ty = tree.y, stage = tree.stage;
+    if (!Number.isInteger(tx) || !Number.isInteger(ty)
+        || (exploredSet && !exploredSet.has(`${tx},${ty}`))) continue;
+    const x = tx * CELL, y = ty * CELL;
+    const baseWidth = Math.max(1, Number(tree.baseWidth) || 1);
+    const baseHeight = Math.max(1, Number(tree.baseHeight) || 1);
+    const cx = x + baseWidth * CELL / 2;
+    const layers = stage === 1 ? 1 : stage === 2 ? 3 : 6;
+    const width = CELL * (stage === 1 ? 0.38 : stage === 2 ? 0.57 : 0.90);
+    const baseY = y + baseHeight * CELL * 0.96;
+    const scaleX = Math.max(0.2, Number(tree.sx) || 1);
+    const scaleY = Math.max(0.2, Number(tree.sy) || 1);
+    ctx.save();
+    ctx.translate(cx, baseY);
+    ctx.scale(baseWidth * scaleX * (Number(tree.fireScaleX) || 1),
+      baseHeight * scaleY * (Number(tree.fireScaleY) || 1));
+    for (let i = 0; i < layers; i++) {
+      const level = stage === 1 ? 0 : i / (layers - 1);
+      const flameBaseY = -level * CELL * (stage === 1 ? 0 : stage === 2 ? 0.26 : 0.62);
+      const offsetX = Math.sin(now / 210 + i * 1.9 + tx * 0.8) * CELL * (stage === 3 ? 0.10 : 0.05);
+      _desenharChamasPeao2D(ctx, offsetX, flameBaseY, width * (0.82 + 0.18 * Math.sin(now / 190 + i)), now,
+        tx * 31 + ty * 17 + i * 13);
+    }
+    ctx.restore();
+  }
 }
 
 // Lewis (cleric): aba de magias = cartas do grimório por círculo.
@@ -25472,7 +26391,7 @@ let _masterHistorySeq = 0;
 // gameState para jogadores/test-heroes; misturar o monstro nele faria a
 // reconciliação autoritativa tratar o monstro como um jogador.
 let _masterMonsterMovePreview = null;
-function _esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function _esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').split('"').join('&quot;').split("'").join('&#39;'); }
 
 function _masterActionResultLabel(msg){
   if(msg.natural_critical || msg.crit) return t('ui.hud.critico_2');
@@ -25490,7 +26409,7 @@ function _registrarHistoricoAtaque(msg){
       targetId:msg.target_id == null ? null : String(msg.target_id),
       attackerPos:Array.isArray(msg.attacker_pos) ? msg.attacker_pos.slice(0,2) : null,
       targetPos:Array.isArray(msg.target_pos) ? msg.target_pos.slice(0,2) : null,
-      attackerName:String(msg.attacker_name || 'Atacante'), targetName:String(_attackFeedbackTargetName(msg)),
+      attackerName:String(msg.attacker_name || t('ui.combate.atacante')), targetName:String(_attackFeedbackTargetName(msg)),
       attackName:String(msg.attack_name || t('ui.hud.ataque')), mode:String(msg.advantage_mode || 'normal'),
       area:!!(msg.projectile && msg.projectile.area),
       text:'', updatedAt:Date.now(), seq:_masterHistorySeq++, result:null,
@@ -25581,14 +26500,16 @@ function renderMasterPanel(state){
   const nMon = (state.monsters || []).length;
   const corpo = aba === 'ativo'    ? _mpAbaAtivo(state)
               : aba === 'monstros' ? _mpAbaMonstros(state)
+              : (aba === 'cena' && state.test_mode) ? _mpAbaCena(state)
               :                      _mpAbaMestre(state);
 
   const abas = commandControl
     ? `<div class="mp-abas"><button class="mp-aba on" data-aba="ativo">${t('ui.mestre.aba_comando')}</button></div>`
     : `<div class="mp-abas">
        <button class="mp-aba${aba==='ativo'?' on':''}"    data-aba="ativo" data-i18n="ui.mestre.ativo">🎯 Ativo</button>
-       <button class="mp-aba${aba==='monstros'?' on':''}" data-aba="monstros">${t('ui.mestre.aba_monstros')} <span style="opacity:.6">${nMon}</span></button>
+       <button class="mp-aba${aba==='monstros'?' on':''}" data-aba="monstros">${t('ui.mestre.aba_monstros')} <span style="opacity:.85">${nMon}</span></button>
        <button class="mp-aba${aba==='mestre'?' on':''}"   data-aba="mestre" data-i18n="ui.mestre.mestre">⚠️ Mestre</button>
+       ${state.test_mode ? `<button class="mp-aba${aba==='cena'?' on':''}" data-aba="cena">${t('ui.mestre.cena.aba')}</button>` : ''}
      </div>`;
   host.innerHTML =
     abas +
@@ -25612,6 +26533,7 @@ function renderMasterPanel(state){
   }
   if(aba === 'monstros') _mpWireMonstros(host, state);
   if(aba === 'mestre')   _mpWireMestre(host, state);
+  if(aba === 'cena' && state.test_mode) _mpWireCena(host, state);
   host.querySelectorAll('[data-master-history]').forEach(b => {
     b.onclick = () => _focarHistoricoAcao(b.dataset.masterHistory);
   });
@@ -25960,11 +26882,15 @@ const _MP_HAB_EXTRAIDAS = ['mestre_dos_mortos','sopro_dragao','amaldicoar_monstr
                            // Técnicas que só a IA disparava; o servidor agora as
                            // aceita no controle manual (troll, goblin, necromante).
                            'golpe_devastador_troll','pressao_constante_troll',
-                           'investida_brutal_troll','arremesso','dominar_morto_vivo'];
+                           'investida_brutal_troll','arremesso','dominar_morto_vivo','kobold_disparo_duplo',
+                           'bardo_habilidade_instrumento',
+                           'encantar_vampirico','encantar_area_vampirico','encantar_supremo_vampirico',
+                           'hero_rogue_esconder_sombras','bandido_esconder_se','assassino_veneno_rapido','bardo_provocacao'];
 // Ativações manuais sem mira: o servidor resolve sozinho (self-buff ou
 // escolha automática do alvo).
 const _MP_HAB_SEM_MIRA = new Set(['golpe_devastador_troll','investida_brutal_troll',
-                                  'dominar_morto_vivo']);
+                                  'dominar_morto_vivo','hero_rogue_esconder_sombras',
+                                  'bandido_esconder_se','assassino_veneno_rapido']);
 // Habilidades nativas do Gigante da Guerra e do Ciclope que o servidor aceita
 // no controle manual. A exceção fica separada e só é usada no modo de teste,
 // para não abrir ações novas no modo Mestre-jogador.
@@ -25973,21 +26899,17 @@ const _MP_HAB_GIGANTE_TESTE = new Set(['mira_certeira','investida_heroica','furi
 // Dano automático em quem já está agarrado. A ficha as declara 'passiva', mas
 // são A ação do turno da criatura — por isso passam na frente do corte abaixo.
 const _MP_ESMAGAR_PRESO = ['atq_mandibula','esmagar'];
-// A Sacudida Brutal também resolve automaticamente a presa agarrada, mas fica
-// liberada somente no simulador do Mestre. O modo Mestre-jogador permanece com
-// o comportamento visual anterior.
-const _MP_SACUDIDA_PRESA_TESTE = new Set(['sacudida_brutal']);
-const _MP_TIRANO_TYPES_TESTE = new Set(['tiranossauro_rex','tirano_da_mata','tirano_ancestral']);
-const _MP_NAO_IMPLEMENTADAS = ['encantar_vampirico','encantar_area_vampirico',
-                               'encantar_supremo_vampirico'];
+// Sacudida Brutal resolve automaticamente a presa agarrada; não precisa de mira.
+const _MP_SACUDIDA_PRESA = new Set(['sacudida_brutal']);
+const _MP_TIRANO_TYPES = new Set(['tiranossauro_rex','tirano_da_mata','tirano_ancestral']);
+const _MP_NAO_IMPLEMENTADAS = [];
 function _mpAtivavel(a, monster = null){
   if(!a) return false;
   if(_MP_NAO_IMPLEMENTADAS.includes(a.id)) return false;
   if((monster?.type === 'gigante_guerra' || monster?.type === 'ciclope')
       && GS.gameState?.test_mode
       && _MP_HAB_GIGANTE_TESTE.has(a.id)) return true;
-  if(GS.gameState?.test_mode && _MP_TIRANO_TYPES_TESTE.has(monster?.type)
-      && _MP_SACUDIDA_PRESA_TESTE.has(a.id)) return true;
+  if(_MP_TIRANO_TYPES.has(monster?.type) && _MP_SACUDIDA_PRESA.has(a.id)) return true;
   if(_MP_HAB_EXTRAIDAS.includes(a.id) || _MP_ESMAGAR_PRESO.includes(a.id)) return true;
   if(a.action_type === 'passiva') return false;
   if(a.action_type === 'magia') return true;   // servidor recusa as não implementadas
@@ -25995,15 +26917,14 @@ function _mpAtivavel(a, monster = null){
   return a.source === 'heroi' || a.source === 'guilda';
 }
 
+// Condições do monstro para a ficha do Mestre: o que o registro (GS.condicoesDe) reconhece vira chip
+// com o tooltip padrão; o que o registro não cobre (movimento reduzido, oculto) segue como texto.
 function _mpCondicoes(m){
-  const c = [];
-  if(m.com_medo || m.medo_rodadas > 0) c.push('😰 amedrontado');
-  if(m.perde_turno)                    c.push('💫 atordoado');
-  if((m.efeitos_veneno || []).length)  c.push('🧪 envenenado');
-  if(m.mov_reduzido_rodadas > 0)       c.push(t('ui.mestre.movimento_reduzido'));
-  if(m.oculto_sombras)                 c.push('🌫️ oculto');
-  if(m.em_chamas_rodadas > 0)          c.push('🔥 em chamas');
-  return c;
+  const chips = _condsTraduzidas(GS.condicoesDe(m, false, GS.gameState));
+  const extras = [];
+  if(m.mov_reduzido_rodadas > 0) extras.push(t('ui.mestre.movimento_reduzido'));
+  if(m.oculto_sombras)           extras.push('🌫️ ' + t('ui.mestre.oculto'));
+  return {chips, extras};
 }
 
 // Efeitos temporários do monstro para a ficha aberta com C no modo de teste.
@@ -26194,7 +27115,9 @@ function _mpAbaAtivo(state){
   }
 
   const cond = _mpCondicoes(m);
-  if(cond.length) h += `<div class="mp-cond">${cond.map(c=>`<span>${c}</span>`).join('')}</div>`;
+  if(cond.chips.length || cond.extras.length){
+    h += `<div class="mp-cond">${cond.chips.map(c => `<span tabindex="0" data-cond="${encodeURIComponent(JSON.stringify(c))}">${c.icone} ${_esc(c.nome)}${c.rodadas ? ' · ' + c.rodadas : ''}</span>`).join('')}${cond.extras.map(c => `<span>${_esc(c)}</span>`).join('')}</div>`;
+  }
 
   h += `<div class="mp-attrs">${t('ui.atributo.sigla.str_')} ${m.str_ ?? '—'} · ${t('ui.atributo.sigla.dex')} ${m.dex ?? '—'} · ${t('ui.atributo.sigla.con_')} ${m.con_ ?? '—'} · ${t('ui.atributo.sigla.int_')} ${m.int_ ?? '—'}
         &nbsp;|&nbsp; ${t('ui.save.abrev.fort')} ${m.fort ?? '—'} · ${t('ui.save.abrev.ref')} ${m.ref_ ?? '—'} · ${t('ui.save.abrev.von')} ${m.will ?? '—'}</div>`;
@@ -26250,7 +27173,7 @@ function _mpAbaAtivo(state){
     h += `<div class="mp-sec">${t('ui.mestre.itens_bolsa')}</div>`;
     cons.forEach(it => {
       const principal = it.effect === 'throwable' || it.effect === 'scroll';
-      const inutil = ['food','ration','wine','ale'].includes(it.effect);
+      const inutil = !GS.efeitoItemMonstroUsavel(it.effect);
       const venenoLivre = it.effect === 'coat_poison' && (m.special_abilities||[]).some(a=>a.id==='envenenar_arma');
       const bloqueado = principal ? !!(mm && mm.acao) : !!(mm && mm.bonus && !venenoLivre);
       const pode = manual && !inutil && !bloqueado;
@@ -26300,7 +27223,7 @@ function _mpWireAtivo(host, state){
     el.onclick = () => _mestreAtivarHabilidade(m, el.dataset.hab);
   });
   host.querySelectorAll('.mp-linha.item').forEach(el => {
-    el.onclick = () => _mestreUsarItemFicha(m, el.dataset.item);
+    _ligarGestosItemMonstro(el, () => _mestreUsarItemFicha(m, el.dataset.item));
   });
 }
 
@@ -26323,7 +27246,10 @@ function _mpTickRelogio(host){
 // mudança de modo (auto/semi/manual) + alvo do Semi.
 function _mpAbaMonstros(state){
   const mm = GS.masterManual();
-  const rows = (state.monsters || []).map(m => {
+  const fl = window._mfiltro;
+  const todos = state.monsters || [];
+  const visiveis = GS.filtrarMonstros(todos, fl);
+  const rows = visiveis.map(m => {
     const dormente = !m.alertado;
     const sel = _masterSel.has(m.id) ? ' sel' : '';
     const foco = String(window._mpFocoMid || '') === String(m.id) ? ' foco' : '';
@@ -26343,7 +27269,16 @@ function _mpAbaMonstros(state){
   }).join('');
   const heroOpts = (state.players || []).filter(p => p.alive)
     .map(p => `<option value="${_esc(p.id)}">${_esc(p.name)}</option>`).join('');
-  return `<div class="mestre-lista">${rows || '<div class="mestre-vazio">'+t('ui.mestre.nenhum_monstro_na_masmorra')+'</div>'}</div>
+  const filtrando = !!(fl.q || fl.modo || fl.acordados);
+  const op = (v, nome) => `<option value="${v}"${fl.modo === v ? ' selected' : ''}>${_esc(nome)}</option>`;
+  const filtro = todos.length > 3 ? `<div class="mestre-filtro" style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px">
+      <input data-mfiltro="q" placeholder="${_esc(t('ui.mestre.filtro.buscar'))}" value="${_esc(fl.q)}" style="flex:1 1 90px;min-width:0">
+      <select data-mfiltro="modo">${op('', t('ui.mestre.filtro.todos_modos'))}${op('auto', 'Auto')}${op('semi', 'Semi')}${op('manual', 'Manual')}</select>
+      <label style="font-size:.6rem"><input type="checkbox" data-mfiltro="acordados"${fl.acordados ? ' checked' : ''}> ${t('ui.mestre.filtro.acordados')}</label>
+      <button data-mfiltro-ato="selecionar" style="font-size:.6rem">${t('ui.mestre.filtro.selecionar')} (${visiveis.length}/${todos.length})</button>
+    </div>` : '';
+  const vazioTxt = filtrando && todos.length ? t('ui.mestre.filtro.nenhum') : t('ui.mestre.nenhum_monstro_na_masmorra');
+  return `${filtro}<div class="mestre-lista">${rows || '<div class="mestre-vazio">'+vazioTxt+'</div>'}</div>
     <div style="font-size:.6rem;color:var(--text2);margin-bottom:3px">${t('ui.mestre.selecionados_aplicar_todos', {n: _masterSel.size})}</div>
     <div class="mestre-modos" style="display:flex;gap:4px;margin-bottom:6px">
       <button data-modo="auto" style="flex:1" data-i18n="ui.mestre.auto">Auto</button>
@@ -26356,6 +27291,20 @@ function _mpAbaMonstros(state){
 }
 
 function _mpWireMonstros(host, state){
+  const fl = window._mfiltro;
+  host.querySelectorAll('[data-mfiltro]').forEach(el => {
+    const k = el.dataset.mfiltro;
+    el.addEventListener(el.tagName === 'INPUT' && el.type !== 'checkbox' ? 'input' : 'change', () => {
+      fl[k] = el.type === 'checkbox' ? el.checked : el.value;
+      renderMasterPanel(GS.gameState);
+      if(k === 'q'){ const n = document.querySelector('[data-mfiltro="q"]'); if(n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
+    });
+  });
+  const bSel = host.querySelector('[data-mfiltro-ato="selecionar"]');
+  if(bSel) bSel.onclick = () => {
+    for(const m of GS.filtrarMonstros(state.monsters || [], fl)) if(m.alertado) _masterSel.add(m.id);
+    renderMasterPanel(GS.gameState);
+  };
   host.querySelectorAll('.mestre-row[data-mid]').forEach(row => {
     row.onclick = () => {
       const mid = row.dataset.mid;
@@ -26393,10 +27342,177 @@ function _mpWireMonstros(host, state){
 }
 
 // Aba Mestre: reforços da reserva (implantar em casa livre) + falas de NPC manuais.
+// Para valores que entram DENTRO de um atributo entre aspas: escapa o `"` com replace por expressão
+// regular (o que o CodeQL reconhece como saneamento de atributo; o split/join do _esc ele não vê).
+function _escAttr(s){
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+// IA dos heróis da mesa do editor: um interruptor 🤖 por herói de teste (vários ao mesmo tempo),
+// "Grupo todo em IA" / "Grupo todo manual", "Rodar tudo" / "Parar" e o "Parar" da mesa quando ela
+// anda sozinha. O estado vem de GS.bot() e de state.test_combat; o servidor decide tudo.
+function _mpSecaoBot(state){
+  const bot = GS.bot();
+  const marcados = Array.isArray(bot.herois) ? bot.herois : [];
+  const herois = (state.players || []).filter(p => p.test_hero);
+  let h = `<div class="mp-sec">${t('ui.bot.secao')}</div>`;
+  if(!herois.length)
+    return h + `<div style="font-size:.6rem;color:var(--text2);margin:3px 0 8px">${t('ui.bot.sem_heroi')}</div>`;
+  const dis = bot.rodando ? 'disabled' : '';
+  h += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">` + herois.map(p =>
+    `<button class="mestre-bot-btn mp-linha ${marcados.includes(p.id) ? 'atk armado' : 'hab'}" data-hero-id="${_escAttr(p.id)}" ${dis} data-i18n-title="ui.bot.automatico_dica">
+       <span class="txt">🤖 ${_esc(p.name || p.class_id)}</span>
+     </button>`).join('') + `</div>`;
+  h += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px">
+      <button class="mestre-bot-grupo mp-linha hab" data-ligado="1" ${dis}><span class="txt">${t('ui.bot.grupo_ia')}</span></button>
+      <button class="mestre-bot-grupo mp-linha hab" data-ligado="0" ${dis}><span class="txt">${t('ui.bot.grupo_manual')}</span></button>
+    </div>`;
+  if(bot.rodando)
+    h += `<div style="font-size:.62rem;color:var(--orange);margin:5px 0 3px">${t('ui.bot.rodando')}</div>
+      <button class="mestre-bot-parar mp-linha atk"><span class="txt">${t('ui.bot.parar')}</span></button>`;
+  else {
+    if(state.test_combat && state.test_combat.auto)
+      h += `<div style="font-size:.62rem;color:var(--orange);margin:5px 0 3px">${t('ui.mesa.andando')}</div>
+        <button class="mestre-mesa-parar mp-linha atk"><span class="txt">${t('ui.mesa.parar')}</span></button>`;
+    if(herois.some(p => p.alive !== false))
+      h += `<button class="mestre-bot-rodar mp-linha hab" style="margin-top:5px"><span class="txt">${t('ui.bot.rodar_tudo')}</span></button>`;
+  }
+  return h;
+}
+function _mpWireBot(host){
+  host.querySelectorAll('.mestre-bot-btn').forEach(btn => {
+    btn.onclick = () => {
+      const marcados = GS.bot().herois || [];
+      GS.testeBotLigar(btn.dataset.heroId, !marcados.includes(btn.dataset.heroId));
+    };
+  });
+  host.querySelectorAll('.mestre-bot-grupo').forEach(btn => {
+    btn.onclick = () => GS.testeBotGrupo(btn.dataset.ligado === '1');
+  });
+  const rodar = host.querySelector('.mestre-bot-rodar');
+  if(rodar) rodar.onclick = () => GS.testeBotRodar();
+  const parar = host.querySelector('.mestre-bot-parar');
+  if(parar) parar.onclick = () => GS.testeBotParar();
+  const mesa = host.querySelector('.mestre-mesa-parar');
+  if(mesa) mesa.onclick = () => GS.testeMesaParar();
+}
+// Relatório do "rodar tudo": quadro com o resultado e os números. Fecha pelo botão ou por Esc.
+function _mostrarRelatorioBot(rel){
+  const linhas = GS.linhasRelatorioBot(rel);
+  if(!linhas.length) return;
+  document.getElementById('bot-relatorio')?.remove();
+  const [titulo, ...resto] = linhas;
+  const ov = document.createElement('div');
+  ov.id = 'bot-relatorio';
+  ov.className = 'is-' + String(rel.resultado || '');
+  ov.innerHTML = `<div class="bot-caixa" role="dialog" aria-modal="true">`
+    + `<h2>${_esc(t('ui.bot.relatorio_titulo'))}</h2>`
+    + `<div class="bot-resultado">${_esc(t(titulo.chave))}</div>`
+    + `<ul class="bot-linhas">${resto.map(l => `<li>${_esc(t(l.chave, l.params))}</li>`).join('')}</ul>`
+    + `<button type="button" class="bot-fechar" data-gamepad-action="activate">${_esc(t('ui.bot.fechar'))}</button></div>`;
+  ov.querySelector('.bot-fechar').onclick = () => ov.remove();
+  document.body.appendChild(ov);
+}
+GS.on('botRelatorio', rel => _mostrarRelatorioBot(rel));
+document.addEventListener('keydown', e => {
+  // Em captura, como o quadro do resumo: sem isso o mesmo Esc ainda abriria o menu ⚙️ por cima.
+  if(e.key !== 'Escape') return;
+  const o = document.getElementById('bot-relatorio');
+  if(o){ o.remove(); e.preventDefault(); e.stopPropagation(); }
+}, true);
+
+// ── Aba 🎬 Cena (só na mesa do editor): criar/remover/mover monstro, PV e itens ──
+window._premio = window._premio || { alvo: 'todos', xp: '', ouro: '', q: '', item: null };
+window._premioCat = window._premioCat || null;
+window._rolagem = window._rolagem || { expr: '', rotulo: '', secreto: false };
+window._mfiltro = window._mfiltro || { q: '', modo: '', acordados: false };
+window._cena = window._cena || { mq: '', monster_type: null, iq: '', itipo: 'e', item_id: null };
+function _mpAbaCena(state){
+  const c = window._cena, alvo = _mpMonstroAtivo(state);
+  const monstros = GS.cenaMonstros(state, c.mq).slice(0, 60);
+  const itens = GS.cenaItens(state, c.iq, c.itipo).slice(0, 80);
+  const op = (v, nome, sel) => `<option value="${_esc(v)}"${sel ? ' selected' : ''}>${_esc(nome)}</option>`;
+  const armado = window._modoCena ? `<div style="font-size:.6rem;color:var(--gold)">${t('ui.mestre.cena.clique_mapa')}</div>` : '';
+  return `<div class="mp-sec">${t('ui.mestre.cena.monstro')}</div>
+    <input class="cena-q" data-cena="mq" placeholder="${_esc(t('ui.mestre.cena.buscar'))}" value="${_esc(c.mq)}" style="width:100%">
+    <select class="cena-lista" data-cena="monster_type" size="5" style="width:100%">${monstros.map(m => op(m.type, `${m.emoji || ''} ${m.name}`, m.type === c.monster_type)).join('')}</select>
+    <button class="mp-linha atk" data-cena-ato="criar"${c.monster_type ? '' : ' disabled'}>${t('ui.mestre.cena.criar')}</button>
+    <div class="mp-sec">${t('ui.mestre.cena.selecionado')}: ${alvo ? _esc(alvo.name || alvo.type) : '—'}</div>
+    ${alvo ? `<div><input type="number" data-cena="pv" min="1" max="${alvo.max_hp}" value="${alvo.hp}" style="width:70px"> / ${alvo.max_hp}
+      <button class="mp-linha atk" data-cena-ato="pv">${t('ui.mestre.cena.aplicar_pv')}</button>
+      <button class="mp-linha atk" data-cena-ato="mover">${t('ui.mestre.cena.teleportar')}</button>
+      <button class="mp-linha atk" data-cena-ato="remover">${t('ui.mestre.cena.remover')}</button></div>` : ''}
+    <div class="mp-sec">${t('ui.mestre.cena.item')}</div>
+    <select data-cena="itipo">${op('e', t('ui.mestre.cena.equipamento'), c.itipo === 'e')}${op('c', t('ui.mestre.cena.consumivel'), c.itipo === 'c')}</select>
+    <input class="cena-q" data-cena="iq" placeholder="${_esc(t('ui.mestre.cena.buscar'))}" value="${_esc(c.iq)}" style="width:100%">
+    <select class="cena-lista" data-cena="item_id" size="6" style="width:100%">${itens.map(i => op(i.id, i.name, i.id === c.item_id)).join('')}</select>
+    ${alvo ? `<button class="mp-linha atk" data-cena-ato="dar_bolsa"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.dar_bolsa')}</button>
+      ${c.itipo === 'e' ? `<button class="mp-linha atk" data-cena-ato="dar_vestido"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.dar_vestido')}</button>` : ''}` : ''}
+    <button class="mp-linha atk" data-cena-ato="largar"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.largar')}</button>
+    ${armado}`;
+}
+function _mpWireCena(host, state){
+  const c = window._cena, alvo = _mpMonstroAtivo(state);
+  host.querySelectorAll('[data-cena]').forEach(el => {
+    const k = el.dataset.cena;
+    if(k === 'pv') return;
+    const busca = (k === 'mq' || k === 'iq');
+    el.addEventListener(busca ? 'input' : 'change', () => {
+      c[k] = el.value;
+      if(k === 'itipo') c.item_id = null;
+      renderMasterPanel(GS.gameState);
+      if(busca){   // o painel é redesenhado: devolve o foco e o cursor ao campo de busca
+        const novo = document.querySelector(`[data-cena="${k}"]`);
+        if(novo){ novo.focus(); const n = novo.value.length; novo.setSelectionRange(n, n); }
+      }
+    });
+  });
+  host.querySelectorAll('[data-cena-ato]').forEach(b => b.onclick = () => {
+    const ato = b.dataset.cenaAto;
+    if(ato === 'criar') window._modoCena = { tipo: 'criar', monster_type: c.monster_type };
+    else if(ato === 'largar') window._modoCena = { tipo: 'largar', item_id: c.item_id };
+    else if(ato === 'mover' && alvo) window._modoCena = { tipo: 'mover', monster_id: alvo.id };
+    else if(ato === 'remover' && alvo) GS.mestreCenaRemoverMonstro(alvo.id);
+    else if(ato === 'pv' && alvo) GS.mestreCenaSetPv(alvo.id, Number(host.querySelector('[data-cena="pv"]')?.value));
+    else if(ato === 'dar_bolsa' && alvo) GS.mestreCenaDarItem(alvo.id, c.item_id, 'bolsa');
+    else if(ato === 'dar_vestido' && alvo) GS.mestreCenaDarItem(alvo.id, c.item_id, 'vestido');
+    renderMasterPanel(GS.gameState);
+  });
+}
+function _clickTileCena(tx, ty){
+  const m = window._modoCena; window._modoCena = null;
+  if(!m) return;
+  if(m.tipo === 'criar') GS.mestreCenaCriarMonstro(m.monster_type, tx, ty);
+  else if(m.tipo === 'largar') GS.mestreCenaLargarItem(m.item_id, tx, ty);
+  else if(m.tipo === 'mover') GS.mestreCenaMoverMonstro(m.monster_id, tx, ty);
+  renderMasterPanel(GS.gameState);
+}
+
+function _mpSecaoPremio(state){
+  const pr = window._premio;
+  if(!window._premioCat){ window._premioCat = []; GS.mestrePremioCatalogo(); }
+  const herois = (state.players || []).filter(p => p.class_id && p.alive !== false);
+  const itens = GS.premioItens(window._premioCat, pr.q).slice(0, 60);
+  const op = (v, nome, sel) => `<option value="${_esc(v)}"${sel ? ' selected' : ''}>${_esc(nome)}</option>`;
+  return `<div class="mp-sec">${t('ui.mestre.premio.titulo')}</div>
+    <select data-premio="alvo" style="width:100%">${op('todos', t('ui.mestre.premio.todos'), pr.alvo === 'todos')}${herois.map(p => op(p.id, p.name, String(p.id) === String(pr.alvo))).join('')}</select>
+    <input type="number" min="0" max="99999" data-premio="xp" placeholder="XP" value="${_esc(pr.xp)}" style="width:80px">
+    <input type="number" min="0" max="99999" data-premio="ouro" placeholder="${_esc(t('ui.mestre.premio.ouro'))}" value="${_esc(pr.ouro)}" style="width:80px">
+    <input data-premio="q" placeholder="${_esc(t('ui.mestre.premio.buscar_item'))}" value="${_esc(pr.q)}" style="width:100%">
+    <select data-premio="item" size="4" style="width:100%">${op('', t('ui.mestre.premio.sem_item'), !pr.item)}${itens.map(i => op(i.id, i.name, i.id === pr.item)).join('')}</select>
+    <button class="mp-linha atk" data-premio-ato="dar">${t('ui.mestre.premio.dar')}</button>`;
+}
 function _mpAbaMestre(state){
   const reserva = state.master_reserve || [];
   const falas = state.falas || [];
-  let h = '';
+  const ro = window._rolagem;
+  let h = `<div class="mp-sec">${t('ui.mestre.rolagem.titulo')}</div>
+    <input data-rolagem="expr" placeholder="${_esc(t('ui.mestre.rolagem.expr'))}" value="${_esc(ro.expr)}" maxlength="40" style="width:100%">
+    <input data-rolagem="rotulo" placeholder="${_esc(t('ui.mestre.rolagem.rotulo'))}" value="${_esc(ro.rotulo)}" maxlength="40" style="width:100%">
+    <label style="font-size:.65rem"><input type="checkbox" data-rolagem="secreto"${ro.secreto ? ' checked' : ''}> ${t('ui.mestre.rolagem.secreta')}</label>
+    <div>${['1d20', '1d20+5', '2d6', '1d8+3', '3d6'].map(x => `<button class="mp-linha hab" data-rolagem-atalho="${x}" style="display:inline-block;width:auto;padding:2px 6px">${x}</button>`).join('')}</div>
+    <button class="mp-linha atk" data-rolagem-ato="rolar">${t('ui.mestre.rolagem.rolar')}</button>`;
+  h += _mpSecaoPremio(state);
   if(reserva.length){
     h += `<div class="mp-sec">${t('ui.mestre.reforcos')}</div>` + reserva.map(r =>
       `<button class="mestre-reforco-btn mp-linha ${window._modoImplantarReforco === r.type ? 'atk armado' : 'atk'}" data-rtype="${_esc(r.type)}">
@@ -26443,6 +27559,7 @@ function _mpAbaMestre(state){
       <div style="font-size:.6rem;color:var(--text2);margin:5px 0 8px">${window._modoAdicionarHeroiTeste
         ? t('ui.mestre.clique_em_uma_casa_livre_para_posicionar_o')
         : t('ui.mestre.escolha_um_heroi_e_clique_em_uma_casa_livr')}</div>`;
+    h += _mpSecaoBot(state);
     h += `<div class="mp-sec">${t('ui.mestre.diagnostico')}</div>
       <button class="mestre-diag-btn mp-linha hab">
         <span class="txt">${t('ui.mestre.arte_3d')}</span>
@@ -26567,6 +27684,27 @@ function abrirConfiguracaoHeroiTeste(meta){
 GS.on('mestreHeroiTesteOpcoes', abrirConfiguracaoHeroiTeste);
 
 function _mpWireMestre(host, state){
+  const pr = window._premio;
+  host.querySelectorAll('[data-premio]').forEach(el => {
+    const k = el.dataset.premio, busca = (k === 'q');
+    el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', () => {
+      pr[k] = k === 'item' ? (el.value || null) : el.value;
+      if(busca){ renderMasterPanel(GS.gameState); const n = document.querySelector('[data-premio="q"]'); if(n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
+    });
+  });
+  const bDar = host.querySelector('[data-premio-ato="dar"]');
+  if(bDar) bDar.onclick = () => GS.mestrePremio(pr.alvo, pr.xp, pr.ouro, pr.item);
+  const ro = window._rolagem;
+  const rolar = () => { if(ro.expr.trim()) GS.mestreRolar(ro.expr, ro.rotulo, ro.secreto); };
+  host.querySelectorAll('[data-rolagem]').forEach(el => {
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
+      ro[el.dataset.rolagem] = el.type === 'checkbox' ? el.checked : el.value;
+    });
+    if(el.dataset.rolagem === 'expr') el.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); rolar(); } });
+  });
+  host.querySelectorAll('[data-rolagem-atalho]').forEach(b => b.onclick = () => { ro.expr = b.dataset.rolagemAtalho; rolar(); renderMasterPanel(GS.gameState); });
+  const bRolar = host.querySelector('[data-rolagem-ato="rolar"]');
+  if(bRolar) bRolar.onclick = rolar;
   const diag = host.querySelector('.mestre-diag-btn');
   if(diag) diag.onclick = () => abrirDiagnosticoArte3D();
   host.querySelectorAll('.mestre-heroi-teste-btn:not([disabled])').forEach(btn => {
@@ -26577,6 +27715,7 @@ function _mpWireMestre(host, state){
       GS.mestrePedirOpcoesHeroiTeste(classId);
     };
   });
+  _mpWireBot(host);
   const sim = host.querySelector('.mestre-test-combat-btn');
   if(sim) sim.onclick = () => sim.dataset.testCombat === 'start' ? GS.testeIniciarCombate() : GS.testeEncerrarCombate();
   host.querySelectorAll('.mestre-reforco-btn').forEach(btn => {
@@ -27077,12 +28216,11 @@ function _drawMasterMonsterAttackPreview2D(ctx, state, terrainSet){
   ctx.restore();
 }
 
-function _iniciarMiraMestre(spec){
-  _limparMiraMestre();
+// Casas que o ataque/habilidade da criatura alcança (a mesma regra da mira e do servidor).
+function _alcanceMiraMestre(spec){
   const [x,y]=spec.caster.pos;
   const rawRange=Math.max(0, Number(spec.range ?? 1));
   const range=Math.max(0, _alcanceComAlturaCli(spec.caster, rawRange));
-  window._modoMestreMira=Object.assign({},spec,{range, rawRange});
   const alcance=spec.rearAttack
     ? new Set(_monsterRearAttackTilesClient(spec.caster, 1))
     : (spec.kind==='attack' && spec.attackDef && !spec.attackDef.range && _isEnemyMonster2x2Client(spec.caster))
@@ -27117,10 +28255,17 @@ function _iniciarMiraMestre(spec){
         alcance.add(`${tx},${ty}`);
     }
   }
+  return {alcance, range};
+}
+function _iniciarMiraMestre(spec){
+  _limparMiraMestre();
+  const [x,y]=spec.caster.pos;
+  const {alcance, range}=_alcanceMiraMestre(spec);
+  window._modoMestreMira=Object.assign({},spec,{range, rawRange:Math.max(0, Number(spec.range ?? 1))});
   _aimStart({
     kind:'mestre',
     title:`${spec.icon || '🎯'} ${spec.label || t('ui.mestre.custo.principal')}`,
-    instruction:t('ui.mestre.escolha_uma_casa_ou_criatura_dentro_da_are'),
+    instruction:t(spec.heroisApenas ? 'ui.mestre.clique_em_um_heroi_dentro_das_casas_vermel' : 'ui.mestre.escolha_uma_casa_ou_criatura_dentro_da_are'),
     color:'#ff8c66', targetLabel: spec.kind === 'attack' ? t('ui.mestre.heroi') : t('ui.mestre.alvo'),
     range:alcance,
     cleanup:()=>{ window._modoMestreMira = null; },
@@ -27175,7 +28320,7 @@ function _clickMiraMestre(tx,ty){
   const mode=window._modoMestreMira, st=GS.gameState; if(!mode||!st) return;
   const targetMonster = _masterMonsterAtTileClient(st, tx, ty);
   const targetHero = (st.players||[]).find(p=>p.alive&&p.pos[0]===tx&&p.pos[1]===ty);
-  const targetEntity = targetMonster || targetHero;
+  const targetEntity = mode.heroisApenas ? targetHero : (targetMonster || targetHero);
   const d=Math.max(Math.abs(mode.caster.pos[0]-tx),Math.abs(mode.caster.pos[1]-ty));
   let dir = mode.dir;
   let spellPath = null;
@@ -27213,7 +28358,7 @@ function _clickMiraMestre(tx,ty){
     _mestreMiraErro(t('ui.mestre.este_ataque_so_pode_ser_usado_em_linha_ret')); return;
   }
   const alvo=targetHero
-    || ((st.test_mode || GS.isCommandController()) && targetMonster && targetMonster.id !== mode.caster.id
+    || (!mode.heroisApenas && (st.test_mode || GS.isCommandController()) && targetMonster && targetMonster.id !== mode.caster.id
         ? targetMonster : null)
     || (mode.allowEmpty ? {id:null} : null);
   if(!alvo){
@@ -27234,6 +28379,14 @@ function _mestreAtivarHabilidade(m, abid){
   const st = GS.gameState; if(!st) return;
   const ab = (m.special_abilities||[]).find(a=>a.id===abid);
   if(!ab) return;
+  if(['encantar_vampirico','encantar_area_vampirico','encantar_supremo_vampirico'].includes(abid)){
+    const area = abid !== 'encantar_vampirico';
+    const alcance = Number(ab.range) || 4;
+    _iniciarMiraMestre({kind:'ability', caster:m, id:abid, range:alcance,
+      heroisApenas:!area, allowEmpty:area, centerArea:area, areaRadius:area ? alcance : 0,
+      icon:ab.icon||ab.icone, label:ab.name||abid});
+    return;
+  }
   // O Gigante da Guerra e o Ciclope têm ações manuais implementadas no servidor,
   // mas elas não seguem o formato genérico de habilidade com save/CD. No
   // simulador, encaminhe cada uma para o fluxo que já existe no backend.
@@ -27286,6 +28439,26 @@ function _mestreAtivarHabilidade(m, abid){
     GS.mestreUsarHabilidade(m.id, abid, null);
     return;
   }
+  // Provocação do Bardo: um herói a até 3 casas (PROVOCACAO_RAIO no servidor).
+  if(abid === 'bardo_provocacao'){
+    _iniciarMiraMestre({kind:'ability', caster:m, id:abid, range:3,
+      icon:ab.icon||ab.icone, label:ab.name||abid});
+    return;
+  }
+  // Instrumento equipado (Bardo, Xamã Goblin): as habilidades de área ou sem alvo
+  // saem direto; Harpa, Trompa e Violino pedem um herói como mira.
+  if(abid === 'bardo_habilidade_instrumento'){
+    const inst = m.bardo_instrumento || {};
+    if(!['harpa','trompa','violino'].includes(inst.base)){
+      GS.mestreUsarHabilidade(m.id, abid, null);
+      return;
+    }
+    const sts = GS.instrumentoStatsClient(inst) || {};
+    _iniciarMiraMestre({kind:'ability', caster:m, id:abid, lineRange: inst.base === 'harpa',
+      range: Math.max(1, Number(inst.base === 'trompa' ? sts.cone : sts.alcance) || 3),
+      icon:ab.icon||ab.icone, label:ab.name||abid});
+    return;
+  }
   if(abid === 'arremesso'){
     // Adaga do goblin: até 3 casas com linha de visão, ação bônus.
     _iniciarMiraMestre({kind:'ability', caster:m, id:abid, range:3,
@@ -27295,8 +28468,7 @@ function _mestreAtivarHabilidade(m, abid){
   // Esmagar/Mandíbula: o alvo é sempre quem já está agarrado — o servidor o
   // resolve sozinho, então não há mira a fazer aqui.
   if(_MP_ESMAGAR_PRESO.includes(abid)
-      || (st.test_mode && _MP_TIRANO_TYPES_TESTE.has(m.type)
-          && _MP_SACUDIDA_PRESA_TESTE.has(abid))){
+      || (_MP_TIRANO_TYPES.has(m.type) && _MP_SACUDIDA_PRESA.has(abid))){
     GS.mestreUsarHabilidade(m.id, abid, null); return;
   }
   if(abid === 'hero_bard_cancao_heroica' || ab.source_id === 'cancao_heroica'){
@@ -27341,6 +28513,37 @@ function _fmtFichaMonstroLista(lista){
   }).join(', ');
 }
 
+// Espaços de magia do monstro conjurador (cartão e ficha do Mestre), no mesmo papel dos slots do cartão do
+// Mago/Clérigo. A regra está em GS.espacosMagiaMonstro; aqui só se desenha.
+function _nomeMagiaMonstro(id){ return (GRIMORIO_CLIENT[id] && GRIMORIO_CLIENT[id].nome) || id; }
+function _textoChapeuArquimagoMonstro(chapeu){
+  return `🎩 ${t(chapeu.pronto ? 'ui.mestre.espacos.chapeu_pronto' : 'ui.mestre.espacos.chapeu_volta', {n: chapeu.voltaEm})}`;
+}
+function _chipsEspacosMagiaMonstro(r){
+  if(r.pool){
+    const chips = [`<span class="turn-mon-slot${r.pool.restantes ? '' : ' is-vazio'}"><b>${r.pool.restantes}/${r.pool.total}</b></span>`];
+    if(r.chapeu) chips.push(`<span class="turn-mon-slot${r.chapeu.pronto ? '' : ' is-vazio'}">${_esc(_textoChapeuArquimagoMonstro(r.chapeu))}</span>`);
+    return chips.join('');
+  }
+  return r.magias.map(mg => {
+    const nome = _esc(_nomeMagiaMonstro(mg.id));
+    if(mg.modo === 'pergaminho') return `<span class="turn-mon-slot">${nome} <b>📜</b></span>`;
+    if(mg.modo === 'recarga') return `<span class="turn-mon-slot${mg.recarga ? ' is-vazio' : ''}">${nome} <b>${mg.recarga ? '⏳ ' + mg.recarga : _esc(t('ui.mestre.espacos.pronta'))}</b></span>`;
+    return `<span class="turn-mon-slot${mg.usos ? '' : ' is-vazio'}">${nome} <b>${mg.usos}/${mg.usosMax}</b></span>`;
+  }).join('');
+}
+function _espacosMagiaMonstroCartao(m, estado){
+  const r = GS.espacosMagiaMonstro(m, estado && estado.round);
+  const chips = r ? _chipsEspacosMagiaMonstro(r) : '';
+  return chips ? `<div class="turn-hero-slots turn-mon-slots"><strong>${_esc(t('ui.magia.slots_titulo'))}</strong>${chips}</div>` : '';
+}
+// Detalhe vivo de uma magia na ficha: usos que restam ou recarga que falta.
+function _detalheVivoMagiaMonstro(mg){
+  if(!mg || mg.modo === 'pergaminho') return '';
+  if(mg.modo === 'recarga') return mg.recarga ? t('ui.mestre.recarga_n_rodadas', {n: mg.recarga}) : t('ui.mestre.espacos.pronta');
+  return t('ui.mestre.espacos.restam_usos', {n: mg.usos, max: mg.usosMax});
+}
+
 function fecharFichaMonstro(){
   document.getElementById('ficha-monstro-overlay')?.remove();
 }
@@ -27355,6 +28558,7 @@ function abrirFichaMonstro(m){
   const ataques = (m.attacks && m.attacks.length) ? m.attacks
     : (m.atk_bonus != null ? [{name:t('ui.ficha.ataque'), atk_bonus:m.atk_bonus, damage:m.damage}] : []);
   const habilidades = m.special_abilities || [];
+  const espacos = GS.espacosMagiaMonstro(m, GS.gameState && GS.gameState.round);
   const magias = (m.monster_spells || []).map(cfg => {
     const magia = GRIMORIO_CLIENT[cfg.id] || {nome:cfg.id};
     const detalhes = [];
@@ -27363,6 +28567,8 @@ function abrirFichaMonstro(m){
       detalhes.push(t('ui.mestre.recarga_rodadas_curta', {n: cfg.cooldown_turns}));
     else if(cfg.uses_per_combat != null)
       detalhes.push(t('ui.mestre.usos_por_combate', {n: cfg.uses_per_combat}));
+    const vivo = _detalheVivoMagiaMonstro(espacos && espacos.magias.find(x => x.id === cfg.id));
+    if(vivo) detalhes.push(vivo);
     return `${magia.icone || '✦'} ${magia.nome || cfg.id}${detalhes.length ? ` — ${detalhes.join(' · ')}` : ''}`;
   });
   const imageName = _monsterImageName(m);
@@ -27384,7 +28590,8 @@ function abrirFichaMonstro(m){
       <section><h3>${t('ui.mestre.ataques')}</h3>${ataques.length ? ataques.map(a => `<div class="fm-linha"><b>${_esc(a.name||t('ui.mestre.ataque'))}</b><span>${a.atk_bonus>=0?'+':''}${a.atk_bonus ?? '—'} · ${_esc(a.damage||'—')} · ${a.range ? t('ui.mestre.alcance_n', {n:a.range}) : a.reach ? t('ui.mestre.corpo_a_corpo') + ' · ' + t('ui.mestre.alcance_n', {n:a.reach}) : t('ui.mestre.corpo_a_corpo')} · ${a.num_attacks||1}×</span></div>`).join('') : `<p>${t('ui.mestre.sem_ataque')}</p>`}</section>
       <section><h3>${t('ui.mestre.habilidades')}</h3>${habilidades.length ? habilidades.map(a => `<div class="fm-linha"><b>${_esc(a.name||a.id)}</b><span>${_esc(a.descricao||a.description||a.desc||a.action_type||'')}</span></div>`).join('') : `<p>${t('ui.mestre.sem_habilidade')}</p>`}</section>
       <section><h3>${t('ui.status.modificadores_temp')}</h3><div class="fm-status-effects">${_modificadoresTemporariosMarkup(efeitosTemporarios)}</div></section>
-      <section><h3>${t('ui.mestre.magias')}</h3><p>${magias.length ? _esc(magias.join(' · ')) : t('ui.mestre.sem_magia')}</p></section>
+      <section><h3>${t('ui.mestre.magias')}</h3>${espacos && espacos.pool ? `<p class="fm-espacos"><b>${t('ui.magia.slots_titulo')}</b> ${_esc(t('ui.mestre.espacos.reserva', {n: espacos.pool.restantes, total: espacos.pool.total}))}${espacos.chapeu ? ' · ' + _esc(_textoChapeuArquimagoMonstro(espacos.chapeu)) : ''}</p>` : ''}<p>${magias.length ? _esc(magias.join(' · ')) : t('ui.mestre.sem_magia')}</p></section>
+      ${_inventarioMonstroHTML(m) ? `<section><h3>${t('ui.mestre.inv.titulo')}</h3>${_inventarioMonstroHTML(m)}</section>` : ''}
       <section><h3>${t('ui.mestre.defesas')}</h3><div class="fm-linha"><b>${t('ui.mestre.imunidades')}</b><span>${_esc(_fmtFichaMonstroLista(m.immunities))}</span></div><div class="fm-linha"><b>${t('ui.mestre.resistencias')}</b><span>${_esc(_fmtFichaMonstroLista(m.resistances))}</span></div><div class="fm-linha"><b>${t('ui.mestre.fraquezas')}</b><span>${_esc(_fmtFichaMonstroLista(m.weaknesses))}</span></div></section>
       <section><h3>${t('ui.mestre.caracteristicas')}</h3><p>${t('ui.mestre.caract_linha', {ia:_esc(m.ai_type||m.ai_profile||t('ui.mestre.ia_padrao')), tam:_esc((m.size||[1,1]).join('×')), xp:m.xp ?? '—', ouro:m.gold ?? '—'})}${m.armor_description ? `<br><b data-i18n="ui.ficha.protecao">Proteção:</b> ${_esc(m.armor_description)}` : ''}</p></section>
     </div>
@@ -27430,13 +28637,16 @@ function abrirMenuHabilidadesMonstro(m){
 function _mestreAtivarMagia(m, sid){
   const magia = GRIMORIO_CLIENT[sid] || {};
   const tipo = magia.tipo;
-  if(['buff_self','area_centrada'].includes(tipo)) return GS.mestreUsarMagia(m.id,sid,m.id);
+  const abencoarXama = sid === 'abencoar'
+    && (['goblin_xama','xama_goblin_customizado'].includes(m.type) || m.ai_type === 'goblin_xama');
+  if(abencoarXama || ['buff_self','area_centrada'].includes(tipo)) return GS.mestreUsarMagia(m.id,sid,m.id);
   const nivel = _nivelConjuradorMonstroCli(m);
   const ehLinha = tipo === 'linha_reflexiva';
   const ehCone = tipo === 'cone';
   const tiposArea = ['area','area_persistente','area_fixa'];
   const alcance = ehCone ? 0 : _alcanceMagiaCli(magia, nivel);
   _iniciarMiraMestre({kind:'spell',caster:m,id:sid,range:alcance,
+    heroisApenas:m.type === 'harpia' && sid === 'comando',
     lineRange:ehLinha, lineSpell:ehLinha, cone:ehCone,
     allowEmpty:tiposArea.includes(tipo),
     // Quando a ficha define lado, a área é quadrada (não um raio Chebyshev).
@@ -27462,7 +28672,8 @@ function abrirMenuMagiasMonstro(m){
     const usosMax=Math.max(1,Number(cfg.uses_per_combat||1));
     const usos=cfg.limit_mode==='cooldown' ? null : (m.spell_uses?.[cfg.id]??usosMax);
     const bloqueada=!manual||!!mm?.acao||restante>0||(usos!=null&&usos<=0)||['utilidade','reacao'].includes(magia.tipo);
-    return `<div class="mm-magia${bloqueada?'':' mm-acionavel'}" data-monster-spell="${_esc(cfg.id)}" onmouseenter="mostrarTooltipMagia('${_esc(cfg.id)}', event)" onmouseleave="ocultarTooltipMagia()"><span class="mm-magia-icon">${magiaIconHTML(magia,34)}</span><span><b>${_esc(magia.nome||cfg.id)}</b><small>${_labelCirculo(magia.circulo)||''}${usos!=null?` · ${usos}/${usosMax} usos`:''}${restante?` · recarga ${restante}r`:''}</small></span></div>`;
+    const dicaHarpia = m.type === 'harpia' && cfg.id === 'comando' ? ", 'quadro.comando_harpia_descricao'" : '';
+    return `<div class="mm-magia${bloqueada?'':' mm-acionavel'}" data-monster-spell="${_esc(cfg.id)}" onmouseenter="mostrarTooltipMagia('${_esc(cfg.id)}', event${dicaHarpia})" onmouseleave="ocultarTooltipMagia()"><span class="mm-magia-icon">${magiaIconHTML(magia,34)}</span><span><b>${_esc(magia.nome||cfg.id)}</b><small>${_labelCirculo(magia.circulo)||''}${usos!=null?` · ${usos}/${usosMax} usos`:''}${restante?` · recarga ${restante}r`:''}</small></span></div>`;
   }).join('');
   overlay.innerHTML=`<section class="menu-magias" role="dialog" aria-modal="true"><header class="mm-header"><div><b>${t('ui.mestre.magias_monstro')}</b><small>${_esc(m.name||m.type)} · ${t('ui.magia.tecla_m')}</small></div><button onclick="fecharMenuMagias()">✕</button></header><div class="mm-body"><section><h3>${t('ui.mestre.magias_disponiveis')}</h3><div class="mm-list">${cards}</div></section></div></section>`;
   overlay.querySelectorAll('.mm-magia.mm-acionavel[data-monster-spell]').forEach(el=>el.onclick=()=>{fecharMenuMagias();_mestreAtivarMagia(m,el.dataset.monsterSpell);});
@@ -27470,25 +28681,31 @@ function abrirMenuMagiasMonstro(m){
 }
 
 window.fecharFichaMonstro=fecharFichaMonstro;
+// Painel "Envenenar" do monstro: mesmo visual do painel do jogador; um clique no cartão aplica.
+function _abrirPainelEnvenenarMonstro(m, it, alvos){
+  document.getElementById('painel-veneno-ataque-mestre')?.remove();
+  const painel=document.createElement('div');painel.id='painel-veneno-ataque-mestre';
+  painel.style.cssText="position:fixed;bottom:150px;left:50%;transform:translateX(-50%);background:rgba(10,8,5,.97);border:1px solid #9900cc;width:min(380px,92vw);max-height:70vh;overflow:auto;z-index:12000;padding:14px;font-family:'Cinzel',serif;";
+  painel.innerHTML=`<div style="color:#cc44ff;text-align:center;font-family:'Cinzel Decorative',serif;font-size:13px">${t('ui.mestre.escolha_ataque_envenenar')}</div><div style="color:#8a7a5a;font-size:9px;text-align:center;margin:3px 0 8px">${_esc(it.name||it.id)} · ${t((m.special_abilities||[]).some(x=>x.id==='envenenar_arma')?'ui.mestre.custo.livre':'ui.mestre.custo.bonus')}</div><div data-lista></div><button type="button" data-fechar style="width:100%;margin-top:8px;padding:7px;background:transparent;border:1px solid #4a4a4a;color:#8a7a5a;font-family:inherit;font-size:10px;cursor:pointer">${t('ui.geral.cancelar_caixa')}</button>`;
+  const lista=painel.querySelector('[data-lista]');
+  alvos.forEach(a=>{
+    const b=document.createElement('button');b.type='button';b.disabled=a.bloqueado;
+    b.style.cssText=`display:block;width:100%;text-align:left;margin:5px 0;padding:8px 10px;background:${a.bloqueado?'#100d09':'#17120d'};color:${a.bloqueado?'#6c6252':'#e6dcc6'};border:1px solid ${a.bloqueado?'#3a3226':'#66502c'};cursor:${a.bloqueado?'not-allowed':'pointer'};font-family:inherit;font-size:11px;line-height:1.35`;
+    b.innerHTML=`<b>⚔️ ${_esc(a.nome||t('ui.mestre.golpe'))}</b><div style="font-size:10px;color:${a.bloqueado?'#b8704a':'#9fc48a'}">${t('ui.ladino.cargas_veneno',{n:a.cargas})}${a.motivo?' · '+t(a.motivo):''}</div>`;
+    if(!a.bloqueado)b.onclick=()=>{GS.mestreUsarItem(m.id,it.id,null,null,null,a.attackIndex);painel.remove();};
+    lista.appendChild(b);
+  });
+  painel.querySelector('[data-fechar]').onclick=()=>painel.remove();
+  document.body.appendChild(painel);
+}
 function _mestreUsarItemFicha(m, iid){
   const st = GS.gameState; if(!st) return;
   const it = (m.equipment_consumables||[]).find(i=>i.id===iid);
   if(!it) return;
   if(it.effect==='coat_poison'){
-    const attacks=(m.attacks||[]).map((a,index)=>({a,index}))
-      .filter(({a})=>(a.damage||a.damage_dice));
-    if(!attacks.some(({a})=>!(Array.isArray(a.poison_slots)&&a.poison_slots.length))){toast(t('ui.mestre.sem_ataque_elegivel_veneno'),'var(--orange)');return;}
-    document.getElementById('painel-veneno-ataque-mestre')?.remove();
-    const panel=document.createElement('div');panel.id='painel-veneno-ataque-mestre';
-    panel.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72);z-index:12000';
-    panel.innerHTML=`<section style="background:#17120d;border:1px solid #9a6a2a;padding:18px;width:min(360px,92vw);font-family:Cinzel,serif"><b style="display:block;text-align:center;margin-bottom:10px">${t('ui.mestre.escolha_ataque_envenenar')}</b><select style="width:100%;padding:8px;background:#0d0b08;color:#eee;border:1px solid #66502c">${attacks.map(({a,index})=>{const n=Array.isArray(a.poison_slots)?a.poison_slots.length:0;return `<option value="${index}" ${n?'disabled':''}>${_esc(a.name||t('ui.mestre.golpe'))} — ${t('ui.ladino.cargas_veneno',{n})}${n?' · '+t('ui.mestre.veneno_ativo'):''}</option>`;}).join('')}</select><button data-confirm style="width:100%;margin-top:10px;padding:8px">${t('ui.mestre.aplicar_veneno_ataque')}</button><button data-cancel style="width:100%;margin-top:6px;padding:8px">${t('ui.geral.cancelar_caixa')}</button></section>`;
-    panel.querySelector('[data-confirm]').onclick=()=>{
-      const index=Number(panel.querySelector('select')?.value);
-      GS.mestreUsarItem(m.id,iid,null,null,null,index);panel.remove();
-    };
-    panel.querySelector('[data-cancel]').onclick=()=>panel.remove();
-    panel.addEventListener('click',e=>{if(e.target===panel)panel.remove();});
-    document.body.appendChild(panel);return;
+    const alvos=GS.venenoAlvosMonstro(m);
+    if(!alvos.some(a=>!a.bloqueado)){toast(t('ui.mestre.sem_ataque_elegivel_veneno'),'var(--orange)');return;}
+    _abrirPainelEnvenenarMonstro(m,it,alvos);return;
   }
   // Arremessável / pergaminho de alvo: mira um herói.
   if(it.effect === 'throwable' || it.effect === 'scroll'){
@@ -27876,9 +29093,967 @@ function _renderAcoesExplicacaoHTML(){
 }
 window._renderAcoesExplicacaoHTML = _renderAcoesExplicacaoHTML;
 
-function _renderRecursosRodada(me, state){
-  const jogando = state?.phase === 'playing';
-  const emTurno = !!(jogando && GS.isMyTurn && me?.alive);
+function renderHeroVitals(hero, {guide = false, completa = true} = {}){
+  const hp = Math.max(0, Number(hero.hp) || 0);
+  const max = Math.max(1, Number(hero.max_hp) || 1);
+  return `<div class="bars">
+    <div class="bar-row"${guide ? ' data-guia="hud:vida"' : ''}>
+      <span class="bar-label">HP</span>
+      <div class="bar-bg"><div class="bar-fill hp" style="width:${Math.min(100, hp / max * 100)}%"></div></div>
+      <span class="bar-val">${hp}/${max}</span>
+    </div>
+    <div class="survival-bars">${renderBarrasSobrevivencia(hero, {mostrarSede:completa})}</div>
+  </div>`;
+}
+
+// ── Barra de ações do turno: Magias | Habilidades | Encerrar turno ──────────
+// As habilidades vêm do mesmo painel que já existe (#skills-list): a barra só as
+// espelha como ícones e repassa o clique ao botão original, então as regras de
+// cada habilidade continuam num lugar só.
+let _barraMenuAberto = null;      // 'habilidades' | 'magias' | null
+let _barraTipTimer = null;
+const _BARRA_TIP_MS = 1500;
+
+function _barraEsconderTip(){
+  clearTimeout(_barraTipTimer); _barraTipTimer = null;
+  document.getElementById('tam-tip')?.remove();
+  ocultarTooltipMagia?.();
+}
+// Prévia de alcance ao passar o mouse: acende o anel de alcance sem iniciar a mira.
+// Só vale enquanto nenhuma mira está ativa (a mira tem o próprio realce).
+let _previaAlcanceAtiva = false;
+function _previaAlcanceMostrar(alcance, areaRaio = 0, areaLado = 0){
+  if(_aimSessionState.current) return;
+  const me = GS.me;
+  if(!me?.pos || !(alcance > 0 || areaRaio > 0 || areaLado > 0)) return;
+  // Alcance em vermelho; o que age numa área (centrada em quem usa) em verde.
+  const range = new Set(), area = new Set();
+  if(alcance > 0) _addCheb(me.pos[0], me.pos[1], _alcanceComAlturaCli(me, alcance), range);
+  if(areaLado > 0) _addQuadrado(me.pos[0], me.pos[1], areaLado, area);
+  else if(areaRaio > 0) _addCheb(me.pos[0], me.pos[1], areaRaio, area);
+  window._spellHL.range = range;
+  window._spellHL.area = area;
+  _previaAlcanceAtiva = true;
+  _aplicarSpellHL();
+}
+function _previaAlcanceLimpar(){
+  if(!_previaAlcanceAtiva) return;
+  _previaAlcanceAtiva = false;
+  if(_aimSessionState.current) return;
+  window._spellHL.range = new Set();
+  window._spellHL.area = new Set();
+  _aplicarSpellHL();
+}
+// Alcance (em casas) que a magia teria ao mirar; 0 quando o anel não se aplica
+// (auto-lançada, linha, cone, área centrada ou mira livre).
+// Área (em verde) de uma magia que age ao redor de quem a lança: {raio, lado}.
+function _areaCentradaPreviaMagia(m, me){
+  if(!m || !me) return {raio: 0, lado: 0};
+  const centrada = m.tipo === 'area_centrada'
+    || (['area', 'area_fixa', 'area_persistente'].includes(m.tipo) && _alcanceMagiaCli(m, me.level, me) <= 0);
+  if(!centrada) return {raio: 0, lado: 0};
+  const lado = _areaLadoMiraMagia(m.id, m, me, false);
+  return lado ? {raio: 0, lado} : {raio: _areaRaioMagiaCli(m) || 0, lado: 0};
+}
+function _alcancePreviaMagia(m, me){
+  if(!m || !me || m.alcance_los || m.alvoLivre) return 0;
+  if(['buff_self', 'utilidade', 'reacao', 'invocacao', 'area_centrada', 'linha_reflexiva', 'cone'].includes(m.tipo)) return 0;
+  if(_areaCentradaPreviaMagia(m, me).raio || _areaCentradaPreviaMagia(m, me).lado) return 0;
+  return Math.max(0, _alcanceMagiaCli(m, me.level, me, false));
+}
+
+function _barraFechar(){
+  _barraMenuAberto = null;
+  _previaAlcanceLimpar();
+  _barraEsconderTip();
+  document.querySelectorAll('#turn-actions-bar .tam-pop').forEach(p => p.hidden = true);
+  document.querySelectorAll('#turn-actions-bar .tam-tab').forEach(b => b.setAttribute('aria-expanded', 'false'));
+}
+// Etiqueta junto do ícone: o nome sai na hora; a descrição, depois de 1,5 s.
+function _barraMostrarTip(el, titulo, corpoHTML){
+  _barraEsconderTip();
+  const tip = document.createElement('div');
+  tip.id = 'tam-tip';
+  tip.innerHTML = `<b>${titulo}</b>`;
+  document.body.appendChild(tip);
+  const r = el.getBoundingClientRect();
+  const posicionar = () => {
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px';
+    tip.style.top = Math.max(6, r.top - h - 8) + 'px';
+  };
+  posicionar();
+  _barraTipTimer = setTimeout(() => {
+    if(!tip.isConnected) return;
+    if(corpoHTML) tip.innerHTML = `<b>${titulo}</b><div class="tam-tip-corpo">${corpoHTML}</div>`;
+    tip.classList.add('is-full');
+    posicionar();
+  }, _BARRA_TIP_MS);
+}
+function _barraLigarTip(el, titulo, corpoHTML){
+  el.addEventListener('mouseenter', () => _barraMostrarTip(el, titulo, corpoHTML));
+  el.addEventListener('focus', () => _barraMostrarTip(el, titulo, corpoHTML));
+  el.addEventListener('mouseleave', _barraEsconderTip);
+  el.addEventListener('blur', _barraEsconderTip);
+}
+
+function _habilidadesEspelhadas(){
+  const lista = document.getElementById('skills-list');
+  if(!lista) return [];
+  const passivaTxt = [t('ui.hud.passiva'), t('ui.hud.passiva_2')].map(x => String(x).toLowerCase());
+  const out = [];
+  for(const orig of lista.querySelectorAll(':scope > button.skill-btn')){
+    const nomeEl = orig.querySelector('.skill-name');
+    if(!nomeEl) continue;
+    const limpo = nomeEl.cloneNode(true);
+    const marcas = [...limpo.querySelectorAll('small')].map(x => x.textContent.trim().toLowerCase());
+    // Passivas não são clicáveis: ficam fora da lista.
+    if(marcas.some(m => passivaTxt.includes(m))) continue;
+    limpo.querySelectorAll('small, img').forEach(x => x.remove());
+    let nome = limpo.textContent.replace(/\s+/g, ' ').trim();
+    let emoji = '';
+    const m = nome.match(/^(\S+)\s+(.*)$/);
+    if(m && !/[\p{L}\p{N}]/u.test(m[1])){ emoji = m[1]; nome = m[2]; }
+    const img = nomeEl.querySelector('img.ability-icon');
+    const idAb = nomeEl.dataset.abilityId;
+    const icone = img ? img.outerHTML
+      : (idAb && ABILITY_ICON_ASSETS[idAb]) ? abilityIconHtml(idAb, emoji || '✦')
+      : (emoji || '✦');
+    const custo = (orig.querySelector('.skill-cost')?.textContent || '').replace(/\s+/g, ' ').trim();
+    const rec = orig.classList.contains('skill-cooldown') ? (custo.match(/(\d+)\s*r/) || [])[1] : null;
+    out.push({orig, nome, icone, custo, alcance: Number(orig.dataset.alcance) || 0, areaRaio: Number(orig.dataset.areaRaio) || 0, desc: (orig.querySelector('.skill-desc')?.textContent || '').trim(),
+      off: orig.disabled, ativa: orig.classList.contains('skill-active'), rec});
+  }
+  // Habilidade de CLASSE do Pedro: não mora na lista do painel (só na ficha, no H e nos
+  // atalhos), então entra aqui direto. Ação principal: esmaecida fora da vez ou já gasta.
+  const me = GS.me;
+  if(me && me.class_id === 'mage'){
+    const off = !GS.isMyTurn || me.alive === false || !!me.action_done;
+    const extra = (nome, desc, versao) => ({
+      orig: { click: () => (versao ? usarAnimarMortos(versao) : usarAnimarMortos()) },
+      nome, desc, custo: t('ui.animar.custo_por_uso', {n:20}),
+      icone: abilityIconHtml('animar_mortos', '💀'), alcance: 3, areaRaio: 0, off, ativa: false, rec: null,
+    });
+    out.push(extra(t('ui.animar.nome_curto'), t('ui.animar.classe_acao'), null));
+    const especs = (GS.guildOwnedOf?.(GS.myPid) || {}).especializacoes || [];
+    if(especs.includes('mago_reviver_4'))
+      out.push(extra(t('ui.animar.senhor_da_morte'), t('ui.magia.versao_alternativa_ficha_completa_nd_2_slo'), 'senhor_da_morte'));
+  }
+  return out;
+}
+
+function _barraPopHabilidades(pop){
+  const itens = _habilidadesEspelhadas();
+  if(!itens.length){ pop.innerHTML = `<p class="tam-vazio">${_esc(t('ui.menuacoes.sem_habilidades'))}</p>`; return; }
+  pop.replaceChildren(...itens.map(h => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tam-icon' + (h.off ? ' is-off' : '') + (h.ativa ? ' is-active' : '') + (h.rec ? ' is-cd' : '');
+    b.dataset.gamepadAction = 'activate';
+    b.setAttribute('aria-label', h.nome);
+    b.setAttribute('aria-disabled', h.off ? 'true' : 'false');
+    b.innerHTML = `<span class="tam-glyph">${h.icone}</span>${h.rec ? `<i class="tam-badge">${_esc(h.rec)}</i>` : ''}`;
+    let motivo = '';
+    if(h.rec) motivo = `<div class="tam-motivo">⏱️ ${_esc(t('ui.menuacoes.em_recarga', {n:h.rec}))}</div>`;
+    else if(h.off) motivo = `<div class="tam-motivo">${_esc(t('ui.menuacoes.indisponivel'))}</div>`;
+    const corpo = `${_esc(h.desc)}${h.custo && h.custo !== '—' && !h.rec ? `<div class="tam-custo">${_esc(h.custo)}</div>` : ''}${motivo}`;
+    _barraLigarTip(b, _esc(h.nome), corpo);
+    if(h.alcance || h.areaRaio){
+      b.addEventListener('mouseenter', () => _previaAlcanceMostrar(h.alcance, h.areaRaio));
+      b.addEventListener('focus', () => _previaAlcanceMostrar(h.alcance, h.areaRaio));
+      b.addEventListener('mouseleave', _previaAlcanceLimpar);
+      b.addEventListener('blur', _previaAlcanceLimpar);
+    }
+    b.onclick = () => {
+      if(h.off){ toast(h.rec ? t('ui.menuacoes.em_recarga', {n:h.rec}) : t('ui.menuacoes.indisponivel'), 'var(--orange)'); return; }
+      _barraFechar();
+      h.orig.click();
+    };
+    return b;
+  }));
+}
+
+function _barraPopMagias(pop, hero){
+  const magias = _magiasConhecidasIds(hero).map(id => GRIMORIO_CLIENT[id]).filter(Boolean);
+  if(!magias.length){ pop.innerHTML = `<p class="tam-vazio">${_esc(t('ui.magia.nenhuma_conhecida'))}</p>`; return; }
+  const slots = _slotsMenuMagias(hero);
+  const podeAgir = !!GS.isMyTurn;
+  const partes = [];
+  for(const c of ['primeiro', 'segundo', 'terceiro', 'quarto']){
+    const doCirculo = magias.filter(m => m.circulo === c);
+    if(!doCirculo.length) continue;
+    const grupo = document.createElement('div');
+    grupo.className = 'tam-grupo';
+    grupo.innerHTML = `<span class="tam-grupo-rotulo">${_esc(_labelCirculo(c) || c)}</span>`;
+    for(const m of doCirculo){
+      const livre = podeAgir && (slots[m.circulo]?.livres || 0) > 0;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tam-icon' + (livre ? '' : ' is-off');
+      b.dataset.gamepadAction = 'activate';
+      b.setAttribute('aria-label', m.nome);
+      b.innerHTML = `<span class="tam-glyph">${magiaIconHTML(m, 34)}</span>`;
+      const motivo = !livre ? `<div class="tam-motivo">${_esc(t('ui.magia.sem_slot'))}</div>` : '';
+      _barraLigarTip(b, _esc(m.nome), `${m.custo ? `<div class="tam-custo">${_esc(_custoRecursosTextoVisivel(hero, m.custo))}</div>` : ''}${motivo}`);
+      const alc = _alcancePreviaMagia(m, hero);
+      const areaC = _areaCentradaPreviaMagia(m, hero);
+      if(alc || areaC.raio || areaC.lado){
+        b.addEventListener('mouseenter', () => _previaAlcanceMostrar(alc, areaC.raio, areaC.lado));
+        b.addEventListener('focus', () => _previaAlcanceMostrar(alc, areaC.raio, areaC.lado));
+        b.addEventListener('mouseleave', _previaAlcanceLimpar);
+        b.addEventListener('blur', _previaAlcanceLimpar);
+      }
+      // A descrição completa da magia usa o quadro que já existe, depois dos 1,5 s.
+      b.addEventListener('mouseenter', () => {
+        clearTimeout(_barraTipTimer);
+        _barraTipTimer = setTimeout(() => {
+          document.getElementById('tam-tip')?.remove();
+          const r = b.getBoundingClientRect();
+          mostrarTooltipMagia(m.id, {currentTarget:b, target:b, clientX:r.left, clientY:r.top});
+        }, _BARRA_TIP_MS);
+      });
+      b.onclick = () => {
+        if(!livre){ toast(t('ui.magia.sem_slot'), 'var(--orange)'); return; }
+        _barraFechar();
+        ativarMagiaDoMenu(m.id);
+      };
+      grupo.appendChild(b);
+    }
+    partes.push(grupo);
+  }
+  pop.replaceChildren(...partes);
+}
+
+function _renderBarraAcoes(state, hero){
+  const bar = document.getElementById('turn-actions-bar');
+  if(!bar) return;
+  if(!hero){
+    _barraFechar(); bar.hidden = true; bar.replaceChildren(); delete bar.dataset.pronta; delete bar.dataset.modo;
+    return;
+  }
+  if(bar.dataset.modo === 'mestre'){ delete bar.dataset.modo; delete bar.dataset.pronta; bar.replaceChildren(); }
+  bar.hidden = false;
+  const temMagias = hero.class_id === 'mage' || hero.class_id === 'cleric';
+  if(!bar.dataset.pronta || bar.dataset.magias !== String(temMagias)){
+    bar.dataset.pronta = '1'; bar.dataset.magias = String(temMagias);
+    bar.innerHTML = `${temMagias ? `<div class="tam-slot"><button type="button" class="tam-tab" data-menu="magias" data-gamepad-action="activate" aria-expanded="false">✨ <span>${_esc(t('ui.menuacoes.magias'))}</span></button><div class="tam-pop" data-menu="magias" hidden></div></div>` : ''}
+      <div class="tam-slot"><button type="button" class="tam-tab" data-menu="habilidades" data-gamepad-action="activate" aria-expanded="false">⚔️ <span>${_esc(t('ui.menuacoes.habilidades'))}</span></button><div class="tam-pop" data-menu="habilidades" hidden></div></div>
+      <button type="button" class="tam-tab tam-itens" data-gamepad-action="activate" title="${_esc(t('ui.menuacoes.itens_dica'))}">🎒 <span>${_esc(t('ui.menuacoes.itens'))}</span></button>
+      <button type="button" class="tam-tab tam-desfazer" data-gamepad-action="activate" title="${_esc(t('ui.menuacoes.desfazer_dica'))}">↶ <span>${_esc(t('ui.menuacoes.desfazer'))}</span></button>
+      <button type="button" class="tam-tab tam-esperar" data-gamepad-action="activate" title="${_esc(t('ui.menuacoes.esperar_dica'))}">⏳ <span>${_esc(t('ui.menuacoes.esperar'))}</span></button>
+      <button type="button" class="tam-tab tam-end" data-gamepad-action="activate">⏭ <span>${_esc(t('ui.menuacoes.encerrar'))}</span></button>`;
+    bar.querySelectorAll('.tam-tab[data-menu]').forEach(b => b.onclick = () => {
+      const qual = b.dataset.menu;
+      if(_barraMenuAberto === qual){ _barraFechar(); return; }
+      _barraFechar();
+      _barraMenuAberto = qual;
+      b.setAttribute('aria-expanded', 'true');
+      _barraSincronizar();
+    });
+    bar.querySelector('.tam-end').onclick = () => { _barraFechar(); document.getElementById('btn-end-turn')?.click(); };
+    // Atalho para o inventário completo (o mesmo do I); clicar de novo com ele aberto fecha.
+    bar.querySelector('.tam-itens').onclick = () => { _barraFechar(); if(typeof InventoryModal !== 'undefined') InventoryModal.toggle(GS.myPid); };
+    bar.querySelector('.tam-desfazer').onclick = () => { _barraFechar(); if(!GS.desfazerMovimento()) toast(t('ui.conexao.sem_servidor'), 'var(--red)'); };
+    bar.querySelector('.tam-esperar').onclick = () => { _barraFechar(); if(!GS.esperarVez()) toast(t('ui.conexao.sem_servidor'), 'var(--red)'); };
+    const espBtn = bar.querySelector('.tam-esperar');
+    for(const ev of ['mouseenter', 'mouseleave', 'focus', 'blur'])
+      espBtn.addEventListener(ev, () => { if(GS.gameState) updateInitiativeTrack(GS.gameState); });
+  }
+  bar.querySelector('.tam-end').disabled = !!document.getElementById('btn-end-turn')?.disabled;
+  _barraSincronizar();
+}
+function _barraSincronizar(){
+  const bar = document.getElementById('turn-actions-bar');
+  if(!bar || bar.hidden || bar.dataset.modo === 'mestre') return;
+  const fim = bar.querySelector('.tam-end');
+  if(fim) fim.disabled = !!document.getElementById('btn-end-turn')?.disabled;
+  const st = GS.gameState;
+  const hero = st && (st.players || []).find(p => p.id === GS.myPid);
+  // Verde mais forte quando a ação principal já foi usada: dica de que dá para encerrar.
+  if(fim) fim.classList.toggle('is-pronto', !!hero?.action_done);
+  // Desfazer/Esperar: o servidor diz quando valem (nada mudou desde o passo / começo da vez).
+  const desf = bar.querySelector('.tam-desfazer'), esp = bar.querySelector('.tam-esperar');
+  if(desf) desf.disabled = !hero?.pode_desfazer || !GS.isMyTurn;
+  if(esp) esp.disabled = !hero?.pode_esperar || !GS.isMyTurn;
+  if(esp){
+    const antes = esp.disabled ? [] : _nomesAntesDeVoltar(st);
+    esp.title = antes.length ? t('ui.menuacoes.esperar_dica_fila', {nomes: antes}) : t('ui.menuacoes.esperar_dica');
+  }
+  for(const pop of bar.querySelectorAll('.tam-pop')){
+    const aberto = _barraMenuAberto === pop.dataset.menu;
+    pop.hidden = !aberto;
+    if(!aberto || !hero) continue;
+    _previaAlcanceLimpar();
+    if(pop.dataset.menu === 'habilidades') _barraPopHabilidades(pop);
+    else _barraPopMagias(pop, hero);
+  }
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && _barraMenuAberto) _barraFechar(); });
+document.addEventListener('mousedown', e => {
+  if(_barraMenuAberto && !e.target.closest?.('#turn-actions-bar')) _barraFechar();
+});
+
+// Quem está agindo agora, quando não sou eu: herói de outro jogador ou monstro
+// que eu enxergo. O mestre tem HUD próprio e não entra aqui.
+function _atorDaVezParaCard(state){
+  const cur = state.current_actor;
+  if(!cur || GS.isMaster() || state.phase !== 'playing' || state.test_mode) return null;
+  if(cur.kind === 'player'){
+    const p = (state.players || []).find(x => String(x.id) === String(cur.id));
+    if(!p || p.alive === false || p.connected === false || p.fora_masmorra || p.fosso_oculto) return null;
+    return {monster:false, actor:p};
+  }
+  if(cur.kind === 'monster'){
+    const m = (state.monsters || []).find(x => String(x.id) === String(cur.id));
+    if(!m || !(m.hp > 0) || !m.initiative_engaged || _monstroOcultadoParaJogador(m)) return null;
+    const me = (state.players || []).find(x => x.id === GS.myPid);
+    if(me?.pos && state.explored){
+      const vis = computeVisionSet(state, me);
+      if(!vis.has(m.pos?.join(','))) return null;
+    }
+    return {monster:true, actor:m};
+  }
+  return null;
+}
+
+// Condições negativas de um ator (herói ou monstro) para o card da vez:
+// cada uma vira um ícone com a duração (rodadas) ou o nível, em vez de só no log.
+// A lista e as regras de detecção moram em GS.condicoesDe (registro único); aqui só se traduz o nome.
+// Forma única das condições que viram ícone (card da vez e coluna de iniciativa): o registro entrega
+// CHAVES de idioma; aqui só se traduz o nome.
+function _condsTraduzidas(lista){
+  return lista.map(c => ({id: c.id, icone: c.icone, nome: t(c.nome), valor: c.valor, rodadas: c.rodadas,
+    efeito: c.efeito, remover: c.remover, semDuracao: c.semDuracao, fonte: c.fonte}));
+}
+function _condicoesDoCard(a){
+  return _condsTraduzidas(GS.condicoesDe(a, false, GS.gameState));
+}
+// Tooltip padrão de uma condição: o que faz, quanto dura e como acabar. As regras (e as chaves de
+// texto) vêm do registro GS.condicoesDe; aqui só se monta o quadro. Aparece na hora, sem o atraso
+// de 2 s dos itens: é consulta rápida no meio do combate.
+function _condTooltipHTML(c){
+  const linha = (rotulo, texto) => `<div class="cond-tip-linha"><b>${_esc(t(rotulo))}</b><span>${_esc(texto)}</span></div>`;
+  const duracao = c.rodadas ? t('ui.condicao.tip.duracao_n', {n: c.rodadas}) : t(c.semDuracao || 'ui.condicao.tip.duracao_indef');
+  return `<div class="cond-tip-titulo">${c.icone} ${_esc(c.nome)}${c.valor ? ' ' + _esc(c.valor) : ''}</div>`
+    + linha('ui.condicao.tip.rotulo_efeito', t(c.efeito))
+    + (c.fonte ? linha('ui.condicao.tip.rotulo_fonte', c.fonte) : '')
+    + linha('ui.condicao.tip.rotulo_duracao', duracao)
+    + (c.remover ? linha('ui.condicao.tip.rotulo_remover', t(c.remover)) : '');
+}
+// Quadro do "+N" da coluna de iniciativa: as condições que não couberam nos ícones.
+function _condTooltipListaHTML(lista){
+  const itens = lista.map(c => `<div class="cond-tip-linha"><span>${c.icone} ${_esc(c.nome)}${c.valor ? ' ' + _esc(c.valor) : ''}${c.rodadas ? ` · ${_esc(t('ui.status.card.rodadas', {n: c.rodadas}))}` : ''}</span></div>`).join('');
+  return `<div class="cond-tip-titulo">${_esc(t('ui.condicao.tip.mais', {n: lista.length}))}</div>${itens}`;
+}
+const _CHIP_COND = '[data-cond], [data-cond-lista]';
+let _condTipEl = null;
+function _condTipEsconder(){ if(_condTipEl) _condTipEl.hidden = true; }
+function _condTipMostrar(chip){
+  let html;
+  try {
+    html = chip.dataset.condLista
+      ? _condTooltipListaHTML(JSON.parse(decodeURIComponent(chip.dataset.condLista)))
+      : _condTooltipHTML(JSON.parse(decodeURIComponent(chip.dataset.cond)));
+  } catch(e){ return; }
+  if(!_condTipEl){
+    _condTipEl = document.createElement('div');
+    _condTipEl.id = 'cond-tooltip';
+    _condTipEl.className = 'cond-tooltip';
+    _condTipEl.setAttribute('role', 'tooltip');
+    document.body.appendChild(_condTipEl);
+  }
+  _condTipEl.innerHTML = html;
+  _condTipEl.hidden = false;
+  const ancora = chip.getBoundingClientRect(), caixa = _condTipEl.getBoundingClientRect(), m = 8;
+  let x, y;
+  if(chip.closest && chip.closest('.initiative-actor')){
+    // Coluna de iniciativa (borda esquerda): ao lado do ícone, sem cobrir o retrato nem a fila.
+    x = ancora.right + 10;
+    if(x + caixa.width > window.innerWidth - m) x = ancora.left - caixa.width - 10;
+    y = ancora.top;
+  } else {
+    // Card da vez (canto inferior): em cima do ícone; se não couber, embaixo.
+    y = ancora.top - caixa.height - 6;
+    if(y < m) y = ancora.bottom + 6;
+    x = ancora.left;
+  }
+  x = Math.max(m, Math.min(x, window.innerWidth - caixa.width - m));
+  _condTipEl.style.left = x + 'px';
+  _condTipEl.style.top = Math.max(m, Math.min(y, window.innerHeight - caixa.height - m)) + 'px';
+}
+// Delegado no documento: o HUD é redesenhado por innerHTML e apagaria ouvintes presos aos ícones.
+document.addEventListener('mouseover', ev => { const chip = ev.target.closest && ev.target.closest(_CHIP_COND); if(chip) _condTipMostrar(chip); });
+document.addEventListener('mouseout', ev => {
+  const chip = ev.target.closest && ev.target.closest(_CHIP_COND);
+  if(chip && !chip.contains(ev.relatedTarget)) _condTipEsconder();
+});
+document.addEventListener('focusin', ev => { const chip = ev.target.closest && ev.target.closest(_CHIP_COND); if(chip) _condTipMostrar(chip); });
+document.addEventListener('focusout', ev => { if(ev.target.closest && ev.target.closest(_CHIP_COND)) _condTipEsconder(); });
+document.addEventListener('keydown', ev => { if(ev.key === 'Escape') _condTipEsconder(); });
+function _statusCardHTML(a){
+  const lista = _condicoesDoCard(a);
+  if(!lista.length) return '';
+  const chips = lista.map(c => {
+    const dur = c.rodadas ? `${c.rodadas}r` : '';
+    const rotulo = [c.valor, dur].filter(Boolean).join(' · ');
+    const titulo = `${c.nome}${c.valor ? ' ' + c.valor : ''}${c.rodadas ? ` · ${t('ui.status.card.rodadas', {n:c.rodadas})}` : ''}`;
+    // O quadro de detalhes (_condTooltipHTML) substitui o balão nativo; aria-label e foco por teclado ficam.
+    return `<span class="turn-status-chip" tabindex="0" data-cond="${encodeURIComponent(JSON.stringify(c))}" aria-label="${_esc(titulo)}"><span class="turn-status-icon">${c.icone}</span>${rotulo ? `<b>${_esc(rotulo)}</b>` : ''}</span>`;
+  }).join('');
+  return `<div class="turn-status" role="list" aria-label="${_esc(t('ui.status.card.titulo'))}">${chips}</div>`;
+}
+
+// ── Fichas dos servos junto ao painel do herói ───────────────────────────────
+// Na vez do herói: fichas pequenas (retrato + PV) à direita do painel, na ordem em
+// que os servos agem. Na vez dos servos: a ficha do servo da vez cresce e mostra PV,
+// CA, movimento, ação e os ataques que ele pode usar (GS.ataquesDoServo). Quem já
+// agiu fica no lugar, esmaecido com ✓. Reféns guiados vêm no fim. Só para quem
+// controla o herói; o clique centraliza a câmera no servo.
+function _retratoServoFicha(f){
+  const e = f.ent;
+  if(f.kind === 'refem') return e.image ? `assets/pawns/prisioneiros/${e.image}` : null;
+  return _retratoDoAtor({...e, type: e.type || e.tipo_original || e.tipo}, true);
+}
+// A fileira não pode passar por baixo do painel lateral: a largura livre é a da área
+// do tabuleiro menos a coluna do herói (o CSS não sabe quanto o painel ocupa).
+function _ajustarLarguraServosFichas(){
+  const box = $('servos-fichas'), area = $('battlefield-left-hud'), coluna = $('battlefield-turn-tools');
+  if(!box || box.hidden || !area || !coluna) return;
+  if(window.matchMedia && window.matchMedia('(max-width: 820px)').matches){ box.style.maxWidth = ''; return; }
+  box.style.maxWidth = Math.max(80, area.clientWidth - coluna.offsetWidth - 8) + 'px';
+}
+window.addEventListener('resize', _ajustarLarguraServosFichas);
+// Barrinha acima da ficha do servo da vez, no visual da barra do Pedro: ⏭ Encerrar
+// servo (a MESMA ação do botão do painel lateral) e, para servos do Senhor da Morte e
+// elementais (a mesma regra do painel), ⚔️ Habilidades.
+function _servoBarraAcoes(f, state){
+  const barra = document.createElement('div');
+  barra.className = 'servo-barra';
+  const e = f.ent;
+  if(f.kind === 'servo' && (e.senhor_da_morte || (e.tipo === 'elemental' && e.tipo_elemental))){
+    const hab = document.createElement('button');
+    hab.type = 'button';
+    hab.classList.add('tam-tab', 'servo-hab');
+    hab.dataset.gamepadAction = 'activate';
+    hab.setAttribute('aria-expanded', 'false');
+    hab.innerHTML = `⚔️ <span>${_esc(t('ui.menuacoes.habilidades'))}</span>`;
+    hab.onclick = ev => { ev.stopPropagation(); _servoHabilidadesAbrir(hab, e); };
+    barra.appendChild(hab);
+  }
+  const fim = document.createElement('button');
+  fim.type = 'button';
+  fim.classList.add('tam-tab', 'tam-end', 'servo-encerrar');
+  fim.dataset.gamepadAction = 'activate';
+  const rotulo = _rotuloEncerrarServo(state);
+  fim.textContent = rotulo || t('ui.hud.encerrar_turno');
+  // Pelo estado, não pelo botão do painel (a ordem de desenho dos dois não é garantida).
+  fim.disabled = !rotulo;
+  fim.onclick = () => { _servoHabilidadesFechar(); document.getElementById('btn-end-turn')?.click(); };
+  barra.appendChild(fim);
+  return barra;
+}
+// Lista de habilidades do servo, aberta para cima. Mora fora da fileira (que rola
+// na horizontal e cortaria um menu aberto para cima), presa à coluna do herói.
+function _servoHabilidadesAbrir(btn, ent){
+  const pop = $('servos-hab-pop'), coluna = $('battlefield-turn-tools');
+  if(!pop || !coluna) return;
+  if(!pop.hidden && pop.dataset.servo === String(ent.id)){ _servoHabilidadesFechar(); return; }
+  const lista = _animadoManualAbilityList(ent);
+  pop.dataset.servo = String(ent.id);
+  if(!lista.length){
+    pop.innerHTML = `<p class="tam-vazio">${_esc(t('ui.animar.esta_ficha_nao_possui_habilidades_ativas_d'))}</p>`;
+  } else {
+    const pend = window._animadoAbilityPending;
+    pop.replaceChildren(...lista.map(ab => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      const sel = pend && String(pend.animadoId) === String(ent.id) && pend.abilityId === ab.id;
+      b.className = 'tam-icon' + (sel ? ' is-active' : '');
+      b.dataset.gamepadAction = 'activate';
+      const nome = ab.nome || ab.name || ab.id;
+      b.setAttribute('aria-label', nome);
+      b.innerHTML = `<span class="tam-glyph">${_esc(ab.icone || '☠️')}</span>`;
+      const custo = ab.action_type === 'acao_bonus' ? t('ui.animar.bonus') : (ab.action_type === 'acao_livre' ? t('ui.animar.livre') : t('ui.animar.acao'));
+      _barraLigarTip(b, _esc(nome), `${_esc(ab.descricao || ab.description || t('ui.animar.habilidade_da_ficha_original'))}<div class="tam-custo">${_esc(custo)}</div>`);
+      b.onclick = () => { _servoHabilidadesFechar(); selecionarHabilidadeAnimado(ent.id, ab.id); };
+      return b;
+    }));
+  }
+  pop.hidden = false;
+  const rc = coluna.getBoundingClientRect(), rb = btn.getBoundingClientRect();
+  pop.style.left = Math.max(0, rb.left - rc.left) + 'px';
+  pop.style.bottom = Math.max(0, rc.bottom - rb.top + 6) + 'px';
+  btn.setAttribute('aria-expanded', 'true');
+}
+function _servoHabilidadesFechar(){
+  const pop = $('servos-hab-pop');
+  if(pop && !pop.hidden){ pop.hidden = true; pop.replaceChildren(); delete pop.dataset.servo; }
+  document.querySelectorAll('#servos-fichas .servo-hab').forEach(b => b.setAttribute('aria-expanded', 'false'));
+}
+document.addEventListener('mousedown', e => {
+  if(!e.target.closest?.('#servos-hab-pop') && !e.target.closest?.('.servo-hab')) _servoHabilidadesFechar();
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape') _servoHabilidadesFechar(); });
+function _centrarServoFicha(ent){
+  const pos = Array.isArray(ent && ent.pos) ? [ent.pos[0], ent.pos[1]] : null;
+  if(!pos || !Number.isFinite(pos[0]) || !Number.isFinite(pos[1]) || pos[0] < 0 || pos[1] < 0) return;
+  if(mode3D) centralizarCamera3DNoPeao(pos);
+  else _scrollMapToTile(pos);
+}
+function _renderServosFichas(state){
+  const box = $('servos-fichas');
+  if(!box) return;
+  const esconder = () => { box.hidden = true; box.replaceChildren(); box.dataset.chave = ''; };
+  if(!state || state.phase !== 'playing' || state.test_mode || GS.isMaster()) return esconder();
+  // Dono: o herói meu cujos servos estão agindo, ou o herói meu que está na vez.
+  let dono = null;
+  if(state.animados_turn != null && GS.ehMeuHeroi(state.animados_turn)) dono = state.animados_turn;
+  else {
+    const pid = state.last_stand_pid || state.current_turn;
+    if(pid != null && GS.ehMeuHeroi(pid)) dono = pid;
+  }
+  const fichas = dono == null ? [] : GS.fichasDosServos(state, dono);
+  if(!fichas.length) return esconder();
+  const dados = fichas.map(f => {
+    const e = f.ent, refem = f.kind === 'refem';
+    return {
+      f, id: String(f.id), refem, atual: f.atual, feito: f.feito,
+      nome: String(e.name || e.nome || ''),
+      hp: Math.max(0, Number(refem ? e.hp : e.vida_atual) || 0),
+      hpMax: Math.max(1, Number(refem ? e.max_hp : e.vida_max) || 1),
+      ca: refem ? e.ac : (e.ca ?? e.ac),
+      mov: Number(e.moves_left) || 0, movMax: Number(refem ? e.move : e.movimento) || 0,
+      acted: !!e.acted, retrato: _retratoServoFicha(f), icone: e.icone || (refem ? '🧍' : '💀'),
+      ataques: GS.ataquesDoServo(e, f.kind),
+    };
+  });
+  const rotuloEncerrar = _rotuloEncerrarServo(state);
+  const chave = JSON.stringify([dono, dados.map(d => [d.id, d.nome, d.hp, d.hpMax, d.ca, d.mov, d.movMax, d.acted,
+    d.atual, d.feito, d.retrato, d.ataques]), I18N.lang, rotuloEncerrar,
+    (window._animadoAbilityPending || {}).abilityId || null]);
+  box.hidden = false;
+  _ajustarLarguraServosFichas();
+  if(box.dataset.chave === chave) return;
+  box.dataset.chave = chave;
+  box.setAttribute('aria-label', t('ui.servos.titulo'));
+  box.replaceChildren(...dados.map(d => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'servo-ficha' + (d.atual ? ' is-atual' : '') + (d.feito ? ' is-feito' : '') + (d.refem ? ' is-refem' : '');
+    b.dataset.gamepadAction = 'activate';
+    b.title = d.nome;
+    const pct = Math.max(0, Math.min(100, d.hp / d.hpMax * 100));
+    const retrato = `<span class="servo-ficha-retrato" aria-hidden="true">${_esc(d.icone)}${d.retrato
+      ? `<img src="${_esc(_assetURL(d.retrato))}" alt="" onerror="this.remove()">` : ''}</span>`;
+    const barra = `<span class="servo-ficha-pv"><span class="servo-ficha-pv-bar"><i style="width:${pct}%"></i></span>`
+      + `<b>${d.hp}/${d.hpMax}</b></span>`;
+    if(!d.atual){
+      b.innerHTML = `${retrato}${barra}${d.feito ? '<span class="servo-ficha-ok" aria-hidden="true">✓</span>' : ''}`;
+    } else {
+      const ataques = d.refem
+        ? `<div class="servo-ficha-atk">${_esc(t('ui.servos.so_move'))}</div>`
+        : d.ataques.map(a => `<div class="servo-ficha-atk">⚔️ ${_esc(a.nome)} <b>${a.bonus >= 0 ? '+' : ''}${a.bonus}</b> · ${_esc(a.dano)}${a.vezes > 1 ? ` ×${a.vezes}` : ''}</div>`).join('');
+      const acao = d.refem ? '' : `<span class="${d.acted ? 'is-usada' : ''}">${_esc(t(d.acted ? 'ui.servos.acao_usada' : 'ui.servos.acao_livre'))}</span>`;
+      b.innerHTML = `<div class="servo-ficha-topo">${retrato}<div class="servo-ficha-info"><strong>${_esc(d.nome)}</strong>`
+        + `<span class="servo-ficha-vez">${_esc(t('ui.servos.na_vez'))}</span>${barra}</div></div>`
+        + `<div class="servo-ficha-stats"><span>🛡️ ${_esc(t('ui.servos.ca'))} <b>${d.ca ?? '—'}</b></span>`
+        + `<span>👣 ${_esc(t('ui.servos.mov'))} <b>${d.mov}/${d.movMax}</b></span>${acao}</div>${ataques}`;
+    }
+    b.onclick = () => _centrarServoFicha(d.f.ent);
+    if(!d.atual) return b;
+    // Servo da vez: a barrinha (Encerrar + Habilidades) fica logo acima da ficha.
+    const coluna = document.createElement('div');
+    coluna.className = 'servo-ficha-col';
+    coluna.append(_servoBarraAcoes(d.f, state), b);
+    return coluna;
+  }));
+  if(!box.querySelector('.servo-ficha.is-atual')) _servoHabilidadesFechar();
+  // Tela estreita: a fileira rola, e a ficha da vez nunca pode ficar fora de vista.
+  const atual = box.querySelector('.servo-ficha-col') || box.querySelector('.servo-ficha.is-atual');
+  if(atual){
+    const fim = atual.offsetLeft + atual.offsetWidth;
+    if(atual.offsetLeft < box.scrollLeft) box.scrollLeft = atual.offsetLeft;
+    else if(fim > box.scrollLeft + box.clientWidth) box.scrollLeft = fim - box.clientWidth;
+  }
+}
+
+// ── Barra e cartão do Mestre (monstro da janela Manual) ─────────────────────
+// O que entra em cada menu vem de GS.acoesDoMonstro (regra pura); aqui só se agrupa e se desenha.
+function _barraMestreModelo(estado, m, mm){
+  const a = GS.acoesDoMonstro(m, mm, estado, {
+    grimorio: typeof GRIMORIO_CLIENT !== 'undefined' ? GRIMORIO_CLIENT : null,
+    implementadas: typeof GRIMORIO_IMPLEMENTADAS_CLIENT !== 'undefined' ? GRIMORIO_IMPLEMENTADAS_CLIENT : null,
+  });
+  if(m?.type === 'harpia'){
+    const comando = a.magias?.find(e => e.id === 'comando');
+    if(comando) comando.descricao = t('quadro.comando_harpia_descricao');
+  }
+  const dividir = lista => ({
+    pode: lista.filter(e => e.pode),
+    ind: lista.filter(e => !e.pode),
+  });
+  const acoes = dividir([...a.ataques, ...a.habilidades]);
+  const itens = dividir(a.itens);
+  for(const e of a.indisponiveis) (e.tipo === 'item' ? itens : acoes).ind.push(e);
+  const magias = dividir(a.magias || []);
+  return {acoes, itens, magias};
+}
+function _barraMestreNome(e){ return e.nomeChave ? t(e.nomeChave) : (e.nome || e.id); }
+function _barraMestreMotivo(e){ return e.motivo ? t(e.motivo, e.motivoParams || {}) : ''; }
+// Aciona uma entrada do menu pelos MESMOS caminhos do painel do Mestre.
+function _barraMestreAcionar(e, m){
+  if(e.tipo === 'ataque'){
+    const atk = (m.attacks || [{}])[e.indice] || {};
+    window._mpGolpeArmado = e.indice;
+    _iniciarMiraMestre({kind:'attack', caster:m, attackIndex:e.indice, attackDef:atk,
+      range:atk.range ?? 1, icon:'⚔️', label:_barraMestreNome(e)});
+    toast(t('ui.mestre.golpe_armado_clique_numa_casa_vermelha'), 'var(--gold)');
+  } else if(e.tipo === 'habilidade') _mestreAtivarHabilidade(m, e.id);
+  else if(e.tipo === 'magia') _mestreAtivarMagia(m, e.id);
+  else if(e.tipo === 'item') _mestreUsarItemFicha(m, e.id);
+}
+// Atalho 1–9: a n-ésima entrada HABILITADA do menu aberto (por posição, não por nome).
+function _barraMestreAtalho(n, menu, modelo, m){
+  const grupo = modelo && modelo[menu];
+  const e = grupo && grupo.pode[n - 1];
+  if(!e) return false;
+  _barraMestreAcionar(e, m);
+  return true;
+}
+let _barraMestreUltimo = null;   // {m, modelo} da última barra desenhada (para os atalhos)
+// Aba IA: duas opções, com o texto certo para antes e depois de o Mestre agir.
+function _barraMestrePopIa(pop, m, mm){
+  const o = GS.opcoesIa(m, mm);
+  const linha = (chaveTitulo, chaveSub, habilitado, motivoChave, acao) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tam-linha' + (habilitado ? '' : ' is-off');
+    b.dataset.gamepadAction = 'activate';
+    b.innerHTML = `<i class="tam-n">🤖</i><span class="tam-nome">${_esc(t(chaveTitulo))}</span>`
+      + `<small>${_esc(!habilitado && motivoChave ? t(motivoChave) : t(chaveSub))}</small>`;
+    b.onclick = () => {
+      if(!habilitado){ toast(t(motivoChave || 'ui.menuacoes.indisponivel'), 'var(--orange)'); return; }
+      _barraFechar();
+      acao();
+    };
+    return b;
+  };
+  pop.replaceChildren(
+    linha('ui.mestre.ia.joga_este', 'ui.mestre.ia.joga_este_dica', o.jogaEste.habilitado, o.jogaEste.motivo,
+      () => GS.mestreIaJoga(m.id)),
+    linha('ui.mestre.ia.depois_auto', o.depoisAuto.tambemJogaAgora ? 'ui.mestre.ia.depois_auto_agora' : 'ui.mestre.ia.depois_auto_depois',
+      o.depoisAuto.habilitado, null, () => GS.mestreIaJoga(m.id, {auto: true})));
+}
+// Inventário do monstro em slots, como o do herói (ficha e menu Itens da barra). O que há em cada
+// slot vem de GS.inventarioMonstro (puro); `usaveis` (id → entrada da barra) torna clicáveis as células
+// da bolsa no menu Itens.
+const _INV_MON_ROTULO = {weapon:'ui.mestre.inv.mao_principal', off_hand:'ui.mestre.inv.mao_secundaria', armor:'ui.mestre.inv.armadura',
+  head:'ui.mestre.inv.cabeca', boots:'ui.mestre.inv.botas'};
+// Gestos do inventário do herói, também no do monstro: clique direito ou duplo clique USAM;
+// o clique esquerdo só seleciona (não dispara nada por engano).
+function _ligarGestosItemMonstro(el, usar){
+  el.addEventListener('click', () => { el.classList.add('selecionado'); });
+  el.addEventListener('contextmenu', e => { e.preventDefault(); usar(); });
+  el.addEventListener('dblclick', () => usar());
+}
+function _invMonCelula(rotulo, item, classe, extra){
+  const nome = item ? _esc(item.name || item.id) : '';
+  return `<div class="inv-mon-cel ${item ? 'cheio' : 'vazio'} ${classe || ''}" ${extra || ''} title="${nome}">`
+    + `<span class="inv-mon-rot">${_esc(rotulo)}</span><span class="inv-mon-ico">${item ? itemIconHTML(item, item.emoji) : ''}</span>`
+    + `<span class="inv-mon-nome">${nome}</span></div>`;
+}
+// Chips dos efeitos temporários do monstro (poções, magias de item, venenos): ver GS.statusTemporariosMonstro.
+function _statusTempMonstroHTML(m){
+  const lista = GS.statusTemporariosMonstro(m, GS.gameState?.round || 0);
+  if(!lista.length) return '';
+  const chips = lista.map(s => {
+    const params = {...s.params};
+    if(params.elemento) params.elemento = _esc(params.elemento);
+    const nome = _esc(t(s.nomeChave, params));
+    const rod = s.rodadas != null ? ` <b>${_esc(t('ui.mestre.status.rodadas', {n: s.rodadas}))}</b>` : '';
+    return `<span class="mm-status-chip" title="${nome}">${s.icone} ${nome}${rod}</span>`;
+  }).join('');
+  return `<div class="mm-status"><div class="inv-mon-sub">${t('ui.mestre.status.titulo')}</div>${chips}</div>`;
+}
+function _inventarioMonstroHTML(m, usaveis){
+  const inv = GS.inventarioMonstro(m);
+  if(!inv) return '';
+  const slots = inv.slots.map(sl => _invMonCelula(_INV_MON_ROTULO[sl.id] ? t(_INV_MON_ROTULO[sl.id]) : t('ui.mestre.inv.extra'), sl.item,
+    'slot' + (usaveis && sl.desequipavel ? ' usavel' : ''), usaveis && sl.desequipavel && sl.item ? ` data-desequipar="${_esc(sl.item.id)}"` : '')).join('');
+  const bolsa = inv.bolsa.map(it => {
+    const e = usaveis && usaveis[it.id];
+    const equip = it.equipavel && usaveis;
+    const clic = equip ? ` data-equipar="${_esc(it.id)}"` : (e && e.pode ? ` data-usar="${_esc(it.id)}"` : '');
+    const num = e && e.pode && e._n && e._n <= 9 ? `<i class="inv-mon-n">${e._n}</i>` : '';
+    return _invMonCelula(t('ui.mestre.inv.bolsa'), it, 'bolsa' + (usaveis ? ((equip || (e && e.pode)) ? ' usavel' : ' off') : ''), clic).replace('</div>', num + '</div>');
+  }).join('');
+  const mun = inv.municao.map(p => { const nm = p.nomeChave ? t(p.nomeChave) : p.nome; return `<div class="inv-mon-cel cheio municao${p.especial ? ' especial' : ''}" title="${_esc(nm)}">`
+    + `<span class="inv-mon-rot">${t('ui.mestre.inv.municao')}</span><span class="inv-mon-ico">${p.emoji}</span>`
+    + `<span class="inv-mon-nome">${_esc(nm)}</span><b class="inv-mon-qtd">${p.count}/${p.max}</b></div>`; }).join('');
+  return `<div class="inv-mon">`
+    + _statusTempMonstroHTML(m)
+    + `<div class="inv-mon-grupo">${slots}</div>`
+    + (bolsa ? `<div class="inv-mon-sub">${t('ui.mestre.inv.bolsa')}</div><div class="inv-mon-grupo">${bolsa}</div>` : '')
+    + (mun ? `<div class="inv-mon-sub">${t('ui.mestre.inv.municao')}</div><div class="inv-mon-grupo">${mun}</div>` : '')
+    + `</div>`;
+}
+
+function _previaAlcanceMestre(e, m){
+  if(_aimSessionState.current || !m?.pos) return;   // com uma mira armada, ela manda nos realces
+  const atk = (m.attacks || [{}])[e.indice] || {};
+  try{
+    const {alcance} = _alcanceMiraMestre({kind:'attack', caster:m, attackIndex:e.indice, attackDef:atk, range:atk.range ?? 1});
+    window._spellHL.range = alcance;
+    window._spellHL.area = new Set();
+    _previaAlcanceAtiva = true;   // o mesmo marcador da prévia do herói: _previaAlcanceLimpar desfaz
+    _aplicarSpellHL();
+  }catch(err){ console.warn('prévia de alcance:', err); }
+}
+function _barraMestreLinha(e, m, ordem){
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'tam-linha' + (e.pode ? '' : ' is-off');
+  b.dataset.gamepadAction = 'activate';
+  const custo = e.custo ? t('ui.mestre.barra.custo_' + e.custo) : '';
+  const cargas = e.totalCargas != null && e.totalCargas > 1 ? ` ${e.cargas}/${e.totalCargas}` : '';
+  const motivo = _barraMestreMotivo(e);
+  b.innerHTML = `<i class="tam-n">${e.pode && ordem <= 9 ? ordem : ''}</i><span class="tam-nome">${_esc(_barraMestreNome(e))}</span>`
+    + `<small>${_esc(custo)}${_esc(cargas)}${!e.pode && motivo ? ' · ' + _esc(motivo) : ''}</small>`;
+  const corpo = `${_esc(e.descricao || '')}${e.recarga ? `<div class="tam-motivo">${_esc(motivo)}</div>` : ''}`;
+  if(typeof _barraLigarTip === 'function') _barraLigarTip(b, _esc(_barraMestreNome(e)), corpo);
+  if(e.tipo === 'ataque'){
+    // Prévia: passar o mouse (ou o foco) num ataque mostra o alcance dele no mapa, sem armar a mira.
+    const mostrar = () => _previaAlcanceMestre(e, m);
+    b.addEventListener('mouseenter', mostrar); b.addEventListener('focus', mostrar);
+    b.addEventListener('mouseleave', _previaAlcanceLimpar); b.addEventListener('blur', _previaAlcanceLimpar);
+  }
+  b.onclick = () => {
+    _previaAlcanceLimpar();
+    if(!e.pode){ toast(motivo || t('ui.menuacoes.indisponivel'), 'var(--orange)'); return; }
+    _barraFechar();
+    _barraMestreAcionar(e, m);
+  };
+  return b;
+}
+function _barraMestrePop(pop, grupo, m, menu){
+  const partes = [];
+  if(menu === 'itens'){
+    // Os itens da bolsa viram células clicáveis do inventário em slots; a lista só guarda o que sobra.
+    const naGrade = new Set(((GS.inventarioMonstro(m) || {}).bolsa || []).map(i => i.id));
+    grupo = {pode: grupo.pode.filter(e => !naGrade.has(e.id)), ind: grupo.ind.filter(e => !naGrade.has(e.id)),
+      todos: grupo};
+  }
+  if(menu === 'itens'){
+    const orig = grupo.todos || grupo;
+    const usaveis = Object.fromEntries([...orig.pode.map((e, i) => [e.id, {...e, _n: i + 1}]), ...orig.ind.map(e => [e.id, e])]);
+    const html = _inventarioMonstroHTML(m, usaveis);
+    if(html){
+      const box = document.createElement('div'); box.innerHTML = html;
+      box.querySelectorAll('[data-equipar]').forEach(el => _ligarGestosItemMonstro(el, () => GS.mestreEquiparItem(m.id, el.dataset.equipar)));
+      box.querySelectorAll('[data-desequipar]').forEach(el => _ligarGestosItemMonstro(el, () => GS.mestreDesequiparItem(m.id, el.dataset.desequipar)));
+      box.querySelectorAll('[data-usar]').forEach(el => _ligarGestosItemMonstro(el, () => {
+        const e = usaveis[el.dataset.usar]; if(!e) return;
+        _barraFechar(); _barraMestreAcionar(e, m);
+      }));
+      partes.push(box);
+    }
+  }
+  if(!grupo.pode.length && !partes.length){
+    const p = document.createElement('p'); p.className = 'tam-vazio'; p.textContent = t('ui.mestre.barra.nada'); partes.push(p);
+  }
+  grupo.pode.forEach((e, i) => partes.push(_barraMestreLinha(e, m, i + 1)));
+  if(grupo.ind.length){
+    const det = document.createElement('details'); det.className = 'tam-indisp';
+    const sum = document.createElement('summary'); sum.textContent = t('ui.mestre.barra.indisponiveis', {n: grupo.ind.length});
+    det.append(sum, ...grupo.ind.map(e => _barraMestreLinha(e, m, 0)));
+    partes.push(det);
+  }
+  pop.replaceChildren(...partes);
+}
+function _renderBarraMestre(estado, m){
+  const bar = document.getElementById('turn-actions-bar');
+  if(!bar) return;
+  const mm = estado.master_manual;
+  const modelo = _barraMestreModelo(estado, m, mm);
+  _barraMestreUltimo = {m, modelo, mm};
+  bar.hidden = false;
+  bar.dataset.modo = 'mestre'; delete bar.dataset.pronta;
+  const aba = (id, icone, chave) => `<div class="tam-slot"><button type="button" class="tam-tab" data-menu="${id}" data-gamepad-action="activate" aria-expanded="${_barraMenuAberto === id}">${icone} <span>${_esc(t(chave))}</span></button><div class="tam-pop tam-pop-mestre" data-menu="${id}" ${_barraMenuAberto === id ? '' : 'hidden'}></div></div>`;
+  const temMagias = modelo.magias && (modelo.magias.pode.length + modelo.magias.ind.length) > 0;
+  const alt = GS.opcoesAlturaMonstro(m, mm);
+  const controleAltura = alt ? `<div class="tam-altura${alt.risco ? ' risco-' + alt.risco.faixa : ''}" role="group" aria-label="${_esc(t('ui.mestre.barra.altura'))}">`
+    + `<span class="tam-altura-valor">🪽 <span>${_esc(t('ui.mestre.barra.altura'))}</span> <b>${alt.altura}</b>/${alt.max}</span>`
+    + `<button type="button" class="tam-altura-btn${alt.podeDescer ? '' : ' is-off'}" data-altura="-1" data-gamepad-action="activate" aria-label="${_esc(t('ui.mestre.descer'))}">▼</button>`
+    + `<button type="button" class="tam-altura-btn${alt.podeSubir ? '' : ' is-off'}" data-altura="1" data-gamepad-action="activate" aria-label="${_esc(t('ui.mestre.subir'))}">▲</button></div>` : '';
+  bar.innerHTML = aba('acoes', '⚔️', 'ui.mestre.barra.acoes')
+    + (temMagias ? aba('magias', '✨', 'ui.mestre.barra.magias') : '')
+    + aba('itens', '🎒', 'ui.mestre.barra.itens')
+    + controleAltura
+    + (mm.pode_desfazer ? `<button type="button" class="tam-tab tam-desfazer" data-gamepad-action="activate" title="${_esc(t('ui.mestre.barra.desfazer_dica'))}">↶ <span>${_esc(t('ui.mestre.barra.desfazer'))}</span></button>` : '')
+    + aba('ia', '🤖', 'ui.mestre.barra.ia')
+    + `<button type="button" class="tam-tab tam-end" data-gamepad-action="activate">⏭ <span>${_esc(t('ui.mestre.barra.encerrar'))}</span></button>`;
+  bar.querySelectorAll('.tam-tab[data-menu]').forEach(b => b.onclick = () => {
+    const qual = b.dataset.menu;
+    if(_barraMenuAberto === qual){ _barraFechar(); return; }
+    _barraFechar();
+    _barraMenuAberto = qual;
+    _renderBarraMestre(GS.gameState, m);
+  });
+  bar.querySelectorAll('.tam-pop').forEach(pop => {
+    if(pop.hidden) return;
+    if(pop.dataset.menu === 'ia') _barraMestrePopIa(pop, m, mm);
+    else _barraMestrePop(pop, modelo[pop.dataset.menu], m, pop.dataset.menu);
+  });
+  const bDesf = bar.querySelector('.tam-desfazer');
+  if(bDesf) bDesf.onclick = () => { _barraFechar(); GS.mestreDesfazerMovimento(m.id); };
+  bar.querySelector('.tam-end').onclick = () => { _barraFechar(); GS.mestreEncerrarMonstro(m.id); };
+  if(alt){
+    const dica = (delta) => {
+      const motivo = delta > 0 ? alt.motivoSubir : alt.motivoDescer;
+      const custo = t('ui.mestre.custa_movimento_ponto', {n: alt.custo});
+      const risco = alt.risco ? `<div>${_esc(t('ui.voo.risco_queda', {faixa: t('ui.voo.faixa_' + alt.risco.faixa), expressao: alt.risco.expressao}))}</div>` : '';
+      return `${_esc(custo)}${risco}${motivo ? `<div class="tam-motivo">${_esc(t(motivo))}</div>` : ''}<div>${_esc(t('ui.mestre.barra.altura_teclas'))}</div>`;
+    };
+    bar.querySelectorAll('.tam-altura-btn').forEach(b => {
+      const delta = Number(b.dataset.altura);
+      if(typeof _barraLigarTip === 'function') _barraLigarTip(b, _esc(t(delta > 0 ? 'ui.mestre.subir' : 'ui.mestre.descer')), dica(delta));
+      b.onclick = () => _barraMestreAltura(delta);
+    });
+  }
+}
+// Sobe (+1) ou desce (-1) o monstro voador da janela Manual: botões da barra, PageUp/PageDown e
+// botão direito + rodinha. Recusa com o motivo, sem enviar. Devolve true se havia monstro voador.
+function _barraMestreAltura(delta){
+  const st = GS.gameState;
+  const m = st && GS.monstroDaBarraMestre(st);
+  const alt = m && GS.opcoesAlturaMonstro(m, st.master_manual);
+  if(!alt) return false;
+  const pode = delta > 0 ? alt.podeSubir : alt.podeDescer;
+  if(!pode){ toast(t((delta > 0 ? alt.motivoSubir : alt.motivoDescer) || 'ui.menuacoes.indisponivel'), 'var(--orange)'); return true; }
+  GS.alterarAltura(delta, m.id);
+  return true;
+}
+function _renderCartaoMestre(hud, m, mm, estado){
+  hud.hidden = false;
+  hud.classList.remove('is-other');
+  hud.classList.add('is-monster', 'is-master');
+  const nome = _esc(m.name || m.type);
+  const caminho = _retratoDoAtor(m, m);
+  // Sem arte (monstro de teste, criatura do editor sem retrato): a imagem quebrada vira o emoji, como nos outros cartões.
+  const retrato = caminho ? `<img src="${_escAttr(_assetURL(caminho))}" alt="" data-fallback="${_escAttr(m.emoji || '👹')}" onerror="this.replaceWith(this.dataset.fallback)">` : _esc(m.emoji || '👹');
+  const hp = Math.max(0, Number(m.hp) || 0), max = Math.max(1, Number(m.max_hp) || hp || 1);
+  const livre = v => `<span class="round-resource-state ${v ? 'is-ready' : 'is-used'}">${_esc(t(v ? 'ui.recursos.disponivel' : 'ui.recursos.usada'))}</span>`;
+  const recursos = `<div class="turn-mon-recursos">
+    <span>↝ ${_esc(t('ui.recursos.movimento'))} <b>${mm.moves_left}/${mm.moves_max}</b></span>
+    <span>⚔️ ${livre(!mm.acao)}</span><span>🧪 ${livre(!mm.bonus)}</span></div>`;
+  hud.setAttribute('aria-label', `${t('ui.menuacoes.vez_de')} ${m.name || m.type}`);
+  hud.innerHTML = `<div class="turn-hero-main">
+    <div class="turn-hero-portrait" role="button" tabindex="0" title="${_esc(t('ui.mestre.barra.ver_ficha'))}">${retrato}</div>
+    <div class="turn-hero-vitals"><strong>${nome}</strong>
+      <div class="bars"><div class="bar-row"><span class="bar-label">HP</span>
+        <div class="bar-bg"><div class="bar-fill hp" style="width:${Math.min(100, hp / max * 100)}%"></div></div>
+        <span class="bar-val">${hp}/${max}</span></div></div>
+      <div class="turn-mon-stats"><span>🛡️ ${_esc(t('ui.hud.sigla_ca'))} <b>${m.ac ?? '—'}</b></span>
+        <span class="turn-mon-modo">${_esc(t('ui.mestre.barra.modo_' + (m.control_mode || 'manual')))}</span>
+        ${Number(mm.restante) > 0 ? `<span class="turn-mon-relogio" title="${_esc(t('ui.mestre.barra.relogio'))}">⏱ ${Math.round(mm.restante)}s</span>` : ''}</div>
+    </div></div>${_statusCardHTML(m)}${_statusTempMonstroHTML(m)}${recursos}${_espacosMagiaMonstroCartao(m, estado)}`;
+  const ret = hud.querySelector('.turn-hero-portrait');
+  if(ret){ ret.onclick = () => abrirFichaMonstro(m); ret.onkeydown = e => { if(e.key === 'Enter') abrirFichaMonstro(m); }; }
+}
+function _barraMestreTecla(e){
+  if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '')) return;
+  if((e.key === 'z' || e.key === 'Z') && e.ctrlKey && !e.altKey && !e.metaKey && !e.repeat
+      && _barraMestreUltimo?.mm?.pode_desfazer){
+    GS.mestreDesfazerMovimento(_barraMestreUltimo.m.id); e.preventDefault(); return;
+  }
+  if(e.key === 'PageUp' || e.key === 'PageDown'){
+    if(_barraMestreAltura(e.key === 'PageUp' ? 1 : -1)) e.preventDefault();
+    return;
+  }
+  if(!/^[1-9]$/.test(e.key) || !_barraMenuAberto || !_barraMestreUltimo) return;
+  if(_barraMestreAtalho(Number(e.key), _barraMenuAberto, _barraMestreUltimo.modelo, _barraMestreUltimo.m)){
+    e.preventDefault(); _barraFechar();
+  }
+}
+document.addEventListener('keydown', _barraMestreTecla);
+
+function renderTurnHeroHud(state){
+  _renderServosFichas(state);
+  const hud = $('turn-hero-hud');
+  if(!hud) return;
+  const mMestre = GS.monstroDaBarraMestre(state);
+  if(mMestre){ _renderCartaoMestre(hud, mMestre, state.master_manual, state); _renderBarraMestre(state, mMestre); return; }
+  hud.classList.remove('is-master');
+  const pid = state.last_stand_pid || state.current_turn;
+  // Na mesa do editor vale também: o herói de teste manual é "meu" (procuração do Mestre).
+  const hero = state.phase === 'playing' && !state.animados_turn
+    && pid != null && GS.ehMeuHeroi(pid)
+    && (state.players || []).find(p => p.id === pid && !p.fora_masmorra && p.connected !== false);
+  hud.classList.remove('is-other', 'is-monster');
+  if(!hero){
+    // Fora da minha vez: mostra as estatísticas de quem está agindo.
+    const outro = _atorDaVezParaCard(state);
+    _renderBarraAcoes(state, null);
+    if(!outro){ hud.hidden = true; hud.replaceChildren(); return; }
+    hud.hidden = false;
+    hud.classList.add('is-other');
+    const a = outro.actor;
+    const nome = _esc(a.name || a.class_id || a.type);
+    const caminho = _retratoDoAtor(a, outro.monster);
+    const retrato = caminho ? `<img src="${_esc(_assetURL(caminho))}" alt="">` : _esc(a.emoji || (outro.monster ? '👹' : '🛡️'));
+    hud.setAttribute('aria-label', `${t('ui.menuacoes.vez_de')} ${a.name || a.class_id || a.type}`);
+    if(outro.monster){
+      hud.classList.add('is-monster');
+      const hp = Math.max(0, Number(a.hp) || 0), max = Math.max(1, Number(a.max_hp) || hp || 1);
+      hud.innerHTML = `<div class="turn-hero-main">
+        <div class="turn-hero-portrait" aria-hidden="true">${retrato}</div>
+        <div class="turn-hero-vitals"><strong>${nome}</strong>
+          <div class="bars"><div class="bar-row"><span class="bar-label">HP</span>
+            <div class="bar-bg"><div class="bar-fill hp" style="width:${Math.min(100, hp / max * 100)}%"></div></div>
+            <span class="bar-val">${hp}/${max}</span></div></div>
+          <div class="turn-mon-stats"><span>🛡️ ${_esc(t('ui.hud.sigla_ca'))} <b>${a.ac ?? '—'}</b></span>
+            <span>👣 <b>${a.movement ?? '—'}</b></span></div>
+        </div></div>${_statusCardHTML(a)}<div class="turn-vez-rotulo">${_esc(t('ui.menuacoes.vez_de'))} ${nome}</div>`;
+    } else {
+      hud.innerHTML = `<div class="turn-hero-main">
+        <div class="turn-hero-portrait" aria-hidden="true">${retrato}</div>
+        <div class="turn-hero-vitals"><strong>${nome}</strong>${renderHeroVitals(a, {guide:false})}</div>
+      </div>${_statusCardHTML(a)}${_renderRecursosRodada(a, state, true)}<div class="turn-vez-rotulo">${_esc(t('ui.menuacoes.vez_de'))} ${nome}</div>`;
+    }
+    return;
+  }
+  hud.hidden = false;
+  _renderBarraAcoes(state, hero);
+
+  const name = _esc(hero.name || hero.class_id);
+  const path = HERO_PORTRAIT_PATHS[hero.class_id];
+  const portrait = path ? `<img src="${_esc(_assetURL(path))}" alt="">` : _esc(hero.emoji || '🛡️');
+  let spells = '';
+  if(hero.class_id === 'mage' || hero.class_id === 'cleric'){
+    const limits = hero.slots_max || _slotsMaxParaHeroi(hero);
+    const circles = {primeiro:'I', segundo:'II', terceiro:'III', quarto:'IV', quinto:'V'};
+    const counts = Object.entries(circles).flatMap(([circle, roman]) => {
+      const capacity = Number(limits[circle]) || 0;
+      const cooldowns = hero.slots_remaining?.[circle];
+      const extras = _slotsExtrasMagiaEquipados(hero, circle);
+      const total = capacity + extras.length;
+      const ready = Math.max(0, capacity - (Array.isArray(cooldowns) ? cooldowns.length : 0))
+        + extras.filter(slot => slot.pronto).length;
+      return total ? [`<span>${roman} <b>${ready}/${total}</b></span>`] : [];
+    });
+    if(hero.slots_livres_treino || counts.length){
+      spells = `<div class="turn-hero-slots"><strong>${_esc(t('ui.magia.slots_titulo'))}</strong>
+        ${hero.slots_livres_treino ? _esc(t('ui.magia.slots_treino_livre')) : counts.join('')}</div>`;
+    }
+  }
+  hud.setAttribute('aria-label', `${t('ui.hud.seu_turno_resumo')} · ${hero.name || hero.class_id}`);
+  hud.innerHTML = `<div class="turn-hero-main">
+    <div class="turn-hero-portrait" aria-hidden="true">${portrait}</div>
+    <div class="turn-hero-vitals"><strong>${name}</strong>${renderHeroVitals(hero, {guide:true})}</div>
+  </div>${_statusCardHTML(hero)}${_renderRecursosRodada(hero, state, true)}${spells}`;
+}
+
+function _renderRecursosRodada(me, state, emTurno = !!(state?.phase === 'playing' && GS.isMyTurn && me?.alive)){
   const movimentos = Math.max(0, Number(me?.moves_left) || 0);
   const principalLivre = emTurno && !me.action_done;
   const bonusLivre = emTurno && !me.bonus_action_used;
@@ -27936,39 +30111,59 @@ function _escolherCasaDesmontar(me){
   overlay.onclick=e=>{if(e.target===overlay)overlay.remove();}; overlay.appendChild(card); document.body.appendChild(overlay);
 }
 
+// Herói de teste que o Mestre joga por procuração na mesa do editor (controlador = Mestre).
+function _heroiDeProcuracaoEmFoco(state){
+  if(!state || !GS.isMaster()) return false;
+  const me = (state.players || []).find(p => p.id === GS.myPid);
+  if(!me) return false;
+  if(state.test_mode) return !!me.test_hero;
+  // Partida real: o Mestre joga o herói que está sob Comando (controle_inimigo) nesta vez.
+  return !!(me.alive && me.controle_inimigo && me.controle_inimigo.ativo && me.controle_inimigo.modo === 'mestre');
+}
+
 function renderMyPanel(state){
   _atualizarBotaoEncerrarTurno(state);
+  $('side-actions').hidden = !state.test_mode && !GS.isMyTurn;
   // Mestre: sem ficha de personagem — mostra o HUD de controle de monstros
   // em vez da ficha normal (ele não está em state.players).
+  // Mesa do editor: o Mestre joga por procuração um herói de teste em foco. Ele continua Mestre
+  // (painel dele, painéis do herói escondidos), mas a lista de habilidades do herói PRECISA ser
+  // montada, porque a barra de ações a espelha — antes saía cedo e o menu Habilidades abria vazio.
+  const _procuracao = GS.canControlMonster() && _heroiDeProcuracaoEmFoco(state);
   if(GS.canControlMonster()){
     renderMasterPanel(state);
     const mp = document.getElementById('my-panel');
     if(mp) mp.style.display = 'none';
     const _pf = document.getElementById('player-fabs'); if(_pf) _pf.style.display = 'none';
     _avisoControleMonstro(state);
-    return;
+    if(!_procuracao) return;
+  } else {
+    _avisoControleMonstro(null);
+    const hudM = document.getElementById('hud-mestre');
+    if(hudM) hudM.classList.remove('aberto');
+    const mp2 = document.getElementById('my-panel');
+    if(mp2) mp2.style.display = '';
   }
-  _avisoControleMonstro(null);
-  const hudM = document.getElementById('hud-mestre');
-  if(hudM) hudM.classList.remove('aberto');
-  const mp2 = document.getElementById('my-panel');
-  if(mp2) mp2.style.display = '';
 
   const me = state.players.find(p => p.id === GS.myPid);
   if(!me) return;
 
   // Fileira de FABs do jogador (mobile): mostra a fileira; Magias só p/ conjuradores.
   const _pfabs = document.getElementById('player-fabs');
-  if(_pfabs) _pfabs.style.display = '';
+  if(_pfabs && !_procuracao) _pfabs.style.display = '';
   const _fabMag = document.getElementById('fab-magias');
   if(_fabMag) _fabMag.style.display = (me.class_id === 'mage' || me.class_id === 'cleric') ? '' : 'none';
 
   const pFrame = document.getElementById('my-hero-portrait');
   const pImg   = document.getElementById('my-hero-portrait-img');
   if(pFrame && pImg){
-    const portraitSrc = HERO_PORTRAIT_PATHS[me.class_id]
-                     || (_CSD && _CSD[me.class_id]?.portrait)
-                     || null;
+    const morto = _heroiMorto(me);
+    const portraitSrc = morto
+      ? _imgURL(HERO_MORTO_CAVEIRA, 384)    // PNG grande: o servidor entrega reduzido
+      : (HERO_PORTRAIT_PATHS[me.class_id]
+         || (_CSD && _CSD[me.class_id]?.portrait)
+         || null);
+    pFrame.classList.toggle('morto', morto);
     if(portraitSrc){
       pImg.src = portraitSrc;
       pFrame.classList.add('visible');
@@ -28054,7 +30249,7 @@ function renderMyPanel(state){
 
   // ── Build HTML ──
   const statsHTML = `
-    ${_renderRecursosRodada(me, state)}
+    ${state.test_mode ? _renderRecursosRodada(me, state) : ''}
     ${me.regeneracao_ativa ? `
     <div style="margin-top:4px; padding:5px 8px; background:rgba(248,208,64,0.12); border:1px solid #f8d04066; border-radius:3px; display:flex; align-items:center; justify-content:center; gap:8px; font-family:'Cinzel',serif;">
       <span style="color:#f8d040; font-weight:bold; font-size:.95rem;">✨ +1 HP</span>
@@ -28064,6 +30259,11 @@ function renderMyPanel(state){
     <div style="margin-top:4px; padding:5px 8px; background:rgba(72,180,92,0.13); border:1px solid #48b45c66; border-radius:3px; display:flex; align-items:center; justify-content:center; gap:8px; font-family:'Cinzel',serif;">
       <span style="color:#7ee890; font-weight:bold; font-size:.95rem;">🌿 +1 HP</span>
       <span style="color:#d4f0d0; font-size:.6rem; letter-spacing:1px;">${t('ui.hud.banner_pocao_regen', {n:me.potion_regen_pool})}</span>
+    </div>` : ''}
+    ${me.controle_inimigo && me.controle_inimigo.ativo ? `
+    <div class="banner-sob-comando" style="margin-top:4px; padding:5px 8px; background:rgba(160,60,200,0.15); border:1px solid #a03cc866; border-radius:3px; display:flex; align-items:center; justify-content:center; gap:8px;">
+      <span style="color:#d78bff; font-weight:bold; font-size:.95rem;">${t('ui.hud.banner_sob_comando')}</span>
+      <span style="color:#e0c0f0; font-size:.6rem; letter-spacing:1px;">${t(me.controle_inimigo.modo === 'mestre' ? 'ui.hud.banner_sob_comando_mestre' : 'ui.hud.banner_sob_comando_ia')}</span>
     </div>` : ''}
     ${state.last_stand_pid === GS.myPid ? `
     <div class="banner-ultimo-esforco" style="margin-top:4px; padding:5px 8px; background:rgba(224,40,40,0.15); border:1px solid #e0282866; border-radius:3px; display:flex; align-items:center; justify-content:center; gap:8px; font-family:'Cinzel',serif;">
@@ -28442,8 +30642,9 @@ function renderMyPanel(state){
       sl.appendChild(_mageSkillBtn(me, sk));
       continue;
     }
-    const fomeCost = sk.fome_cost || 0;
-    const sedeCost = sk.sede_cost || 0;
+    const custoBase = _custoFomeSedeVisivel(me, sk.fome_cost || 0, sk.sede_cost || 0);
+    const fomeCost = custoBase.fome;
+    const sedeCost = custoBase.sede;
     const icon = abilityIconHtml(sk, sk.icon || '') + ' ';
     let desc = sk.description || sk.desc || '';
     // Guerreiro: a descrição reflete o nível possuído da especialização (Fase 1a).
@@ -28544,12 +30745,15 @@ function renderMyPanel(state){
     // Fase 3: técnicas exclusivas usam o mesmo podeUsar de qualquer técnica —
     // GS.isMyTurn já cobre a janela do Último Esforço, e decidimos (brainstorming)
     // NÃO bloquear o uso de técnicas da Guilda durante esses mini-turnos.
+    const custoBase = _custoFomeSedeVisivel(me, cat.custo_fome || 0, cat.custo_sede || 0);
     const podeUsar = !cat.automatica && GS.isMyTurn && me.alive && state.phase === 'playing'
                      && restante === 0 && !pendente
-                     && (me.fome||0) >= (cat.custo_fome||0) && (me.sede||0) >= (cat.custo_sede||0);
+                     && (me.fome||0) >= custoBase.fome && (me.sede||0) >= custoBase.sede;
     const btn = document.createElement('button');
     btn.className = 'skill-btn guild-tec' + (restante > 0 ? ' skill-cooldown' : '');
     btn.disabled = !podeUsar;
+    if(cat.alvo === 'monstro_adjacente') btn.dataset.alcance = '1';
+    else if(cat.alvo === 'aliado_raio4') btn.dataset.alcance = '4';
     const estado = restante > 0
       ? ` <small style="color:#e07060;font-size:.65rem;">⏱️ recarrega em ${restante}r</small>`
       : pendente ? ' <small style="color:var(--gold);font-size:.65rem;">● preparada</small>' : '';
@@ -28558,7 +30762,7 @@ function renderMyPanel(state){
         <div class="skill-name">${abilityIconHtml(cat, cat.icon||'⚔️')} ${cat.nome} <small style="color:var(--gold);font-size:.58rem;">${cat.automatica ? t('ui.hud.tag_automatica') : (_tecItem.includes(tid) ? t('ui.hud.tag_item') : t('ui.hud.guilda'))}</small>${estado}</div>
         <div class="skill-desc">${cat.desc||''}</div>
       </div>
-      <div class="skill-cost">${restante>0 ? `${restante}r` : `🍖${cat.custo_fome} 💧${cat.custo_sede}`}</div>`;
+      <div class="skill-cost">${restante>0 ? `${restante}r` : `🍖${custoBase.fome} 💧${custoBase.sede}`}</div>`;
     btn.onclick = () => {
       const pp = me.pos || [0,0];
       // Técnicas com alvo (Fase 2b) abrem o modal de seleção; as demais disparam direto.
@@ -28608,6 +30812,7 @@ function renderMyPanel(state){
 
   // End turn button
   _atualizarBotaoEncerrarTurno(state);
+  _barraSincronizar();
 }
 
 // ── Itens comprados na loja client-side (GS.getHeroiAtivo().inventario) ──────
@@ -28976,7 +31181,7 @@ function _receberDisparoMina(msg){
   if(!msg || msg.tick || msg.tipo_id !== 'mina_terrestre') return;
   const pos=_armadilhaPos(msg);
   if(!pos || !_armadilhaTileVisivel(pos)) return;
-  const anim={msg,pos,area:Math.max(1,Math.min(3,Number(msg.area)||1)),style:_armadilhaStyle(msg),
+  const anim={msg,pos,area:Math.max(1,Math.min(4,Number(msg.area)||1)),style:_armadilhaStyle(msg),
     startedAt:performance.now(),duration:1200,seed:Math.random()*Math.PI*2,group:null};
   _armadilhaAnims.push(anim);
   if(mode3D && g3) _buildArmadilha3D(anim);
@@ -29036,7 +31241,7 @@ function _mpHistoricoAcoes(state){
   ).join('');
   return `<section class="mp-historico"><div class="mp-sec" data-i18n="ui.mestre.historico_recente">📜 HISTÓRICO RECENTE</div>
     <div class="mp-historico-list">${actionMarkup || log.length
-      ? actionMarkup + log.slice(-4).map(item => `<div>${_esc(String(item))}</div>`).join('')
+      ? actionMarkup + log.slice(-4).map(item => `<div>${formatGMText(_esc(String(item)))}</div>`).join('')
       : '<div class="mp-historico-vazio" data-i18n="ui.mestre.nenhuma_acao_registrada">Nenhuma ação registrada.</div>'}</div></section>`;
 }
 
@@ -29065,6 +31270,7 @@ function _spellPreviewTargetSets(state, area){
     return out;
   }
   if(!state || !area?.size) return out;
+  if(window._spellHL?.atingidos) return out;   // a prévia de atingidos assume (anéis)
   const mode = window._modoMagia || window._modoMestreMira || window._modoThrowItem;
   const caster = mode?.caster || (state.players || []).find(p => String(p.id) === String(GS.myPid));
   if(!caster) return out;
@@ -29129,14 +31335,50 @@ function _desenharSpellDirection2D(ctx, state){
   ctx.restore();
 }
 
+// Avisos de condição repetidos: janela completa só na 1ª vez de cada tipo; depois, um aviso curto
+// (a regra de quais tipos entram e a decisão são puras, em GS.chaveAvisoCondicao/decidirAviso).
+// Preferência pessoal (⚙️): 'primeira' (padrão) | 'sempre' | 'curto'.
+const _AVISOS_COND_KEY = 'lfh_avisos_condicoes';
+const _AVISOS_COND_VISTAS_KEY = 'lfh_condicoes_vistas';
+function _avisosCondLerModo(v){ return v === 'sempre' || v === 'curto' ? v : 'primeira'; }
+let _avisosCondModo = (() => {
+  try { return _avisosCondLerModo(localStorage.getItem(_AVISOS_COND_KEY)); }
+  catch(e){ return 'primeira'; }
+})();
+function _setAvisosCondModo(modo){
+  _avisosCondModo = _avisosCondLerModo(modo);
+  try { localStorage.setItem(_AVISOS_COND_KEY, _avisosCondModo); } catch(e){}
+  const sel = document.getElementById('cfg-avisos-cond-sel');
+  if(sel) sel.value = _avisosCondModo;
+}
+function _avisosCondVistas(){
+  try {
+    const lista = JSON.parse(localStorage.getItem(_AVISOS_COND_VISTAS_KEY) || '[]');
+    return new Set(Array.isArray(lista) ? lista : []);
+  } catch(e){ return new Set(); }
+}
+function _avisosCondMarcar(chave){
+  const vistas = _avisosCondVistas();
+  vistas.add(chave);
+  try { localStorage.setItem(_AVISOS_COND_VISTAS_KEY, JSON.stringify([...vistas])); } catch(e){}
+}
 function _advanceTrapQueue(){
   _trapShowTimer = null;
   const msg = _trapQueue.shift();
   if(!msg) return;
+  const chave = GS.chaveAvisoCondicao(msg);
+  if(GS.decidirAviso(chave, _avisosCondModo, _avisosCondVistas()) === 'toast'){
+    const r = _showTrapResult(msg, {semAbrir: true});
+    if(r && r.titulo) toast(r.resumo ? `${r.titulo} — ${r.resumo}` : r.titulo);
+    // Espaça os avisos curtos: o toast é um só e o seguinte apagaria este antes de dar para ler.
+    if(_trapQueue.length) _trapShowTimer = setTimeout(_advanceTrapQueue, 1800);
+    return;
+  }
+  if(chave) _avisosCondMarcar(chave);
   _showTrapResult(msg);
 }
 
-function _showTrapResult(msg){
+function _showTrapResult(msg, opts = {}){
   // Arte do popup por ID do tipo de armadilha (msg.tipo_id). ANTES era chaveado
   // pelo NOME em português — e o nome chega traduzido por conexão desde a etapa
   // 2, então em inglês o mapa não casava e o popup ficava sem imagem, em
@@ -29495,6 +31737,8 @@ function _showTrapResult(msg){
     statusEl.textContent = t('ui.armadilha.atingido');
   }
 
+  // `semAbrir`: só prepara o texto (aviso curto das condições já explicadas), sem abrir a janela.
+  if(opts.semAbrir) return {titulo: $('trap-title').textContent, resumo: statusEl.textContent};
   $('trap-overlay').classList.add('open');
   _trapPopupOpen = true;
 }
@@ -29582,7 +31826,9 @@ function _showSmokeReaction(msg){
   const hasFlash=msg.candidates.some(c=>c.item_id==='bomba_flash');
   const effectKey=hasSmoke&&hasFlash?'ui.reacao_fumaca.efeito_ambos'
     :hasFlash?'ui.reacao_fumaca.efeito_flash':'ui.reacao_fumaca.efeito_fumaca';
-  hint.textContent = riposte?t('ui.reacao_laminas.efeito'):t(effectKey);
+  const hasGlue=msg.candidates.some(c=>c.item_id==='cola_alquimica'||c.item_id==='cola_alquimica_superior');
+  hint.textContent = riposte?t('ui.reacao_laminas.efeito')
+    :[hasSmoke||hasFlash?t(effectKey):'',hasGlue?t('ui.reacao_fumaca.efeito_cola'):''].filter(Boolean).join(' ');
   hint.style.cssText = 'color:#bcc4d2;font-size:.9rem;line-height:1.5;';
   const countdown = document.createElement('p');
   countdown.setAttribute('role','status');
@@ -29964,12 +32210,15 @@ function toggleGMLog(){
   if(log) _setGMLogMinimized(!log.classList.contains('gm-log-collapsed'));
 }
 
-try{ _setGMLogMinimized(localStorage.getItem('lfh_gm_log_minimized')==='1', false); }catch(e){}
+try{
+  const saved = localStorage.getItem('lfh_gm_log_minimized');
+  _setGMLogMinimized(saved === '1' || (saved === null && window.matchMedia('(max-width: 820px)').matches), false);
+}catch(e){}
 
 // Recolhimento completo do Mestre do Jogo, independente do minimizador interno.
 // A prévia flutua sobre o tabuleiro; fixar devolve o painel ao fluxo vertical.
 const _gmLogPanelState = {
-  mode: (() => { try { return localStorage.getItem('lfh_gm_log_mode') === 'auto' ? 'auto' : 'fixed'; } catch(_) { return 'fixed'; } })(),
+  mode: (() => { try { return localStorage.getItem('lfh_gm_log_mode') === 'fixed' ? 'fixed' : 'auto'; } catch(_) { return 'auto'; } })(),
   preview: false,
   docked: false,
   openTimer: null,
@@ -30202,7 +32451,7 @@ function _autoTurnSchedule(state=GS.gameState, reset=false){
     }
     _autoTurnClearTimer();
     _autoTurnRefreshButton(latest);
-    endTurn();
+    endTurn({semBussola: true});
   }, AUTO_END_TURN_GRACE_MS);
   _autoEndTurnInterval = setInterval(() => _autoTurnRefreshButton(GS.gameState), 250);
   _autoTurnRefreshButton(state);
@@ -30226,23 +32475,215 @@ document.addEventListener('keydown', e => {
       && _autoEndTurnTimer) _autoTurnSchedule(GS.gameState, true);
 }, true);
 
-function endTurn(){
+// ── Bússola de direção ao encerrar o turno (spec 2026-11-25) ─────────────────
+// Escolhe para onde o herói olha. Frente = nenhum bônus a quem ataca; flanco +1;
+// costas +2. Setas/WASD escolhem, Enter confirma, Esc cancela (o turno segue).
+let _bussola = null;
+// A bússola só pergunta em combate (monstro vivo alertado ou procurando, o mesmo critério
+// do auto-encerrar) ou quando a lição de treinamento a pede. Na exploração o turno acaba
+// direto, mantendo a direção atual: perguntar toda rodada viraria atrito.
+function _bussolaPedidaPelaLicao(st){
+  if(!st?.tutorial?.training) return false;
+  const me = (st.players || []).find(p => String(p.id) === String(GS.myPid));
+  return !!st.tutorial?.por_classe?.[me?.class_id]?.requer_escolher_direcao;
+}
+// Preferência pessoal (⚙️): 'combate' (padrão), 'sempre' ou 'nunca'. A lição de treinamento
+// que exige escolher a direção vale mesmo em 'nunca'.
+const _BUSSOLA_KEY = 'lfh_bussola_modo';
+function _bussolaLerModo(v){ return v === 'sempre' || v === 'nunca' ? v : 'combate'; }
+let _bussolaModo = (() => {
+  try { return _bussolaLerModo(localStorage.getItem(_BUSSOLA_KEY)); }
+  catch(e){ return 'combate'; }
+})();
+function _setBussolaModo(modo){
+  _bussolaModo = _bussolaLerModo(modo);
+  try { localStorage.setItem(_BUSSOLA_KEY, _bussolaModo); } catch(e){}
+  const sel = document.getElementById('cfg-bussola-sel');
+  if(sel) sel.value = _bussolaModo;
+}
+function _bussolaEmCombate(st){
+  if(_bussolaPedidaPelaLicao(st)) return true;
+  if(_bussolaModo === 'sempre') return true;
+  if(_bussolaModo === 'nunca') return false;
+  return _autoTurnCombatActive(st);
+}
+function _bussolaCabe(){
+  const st = GS.gameState, me = GS.me;
+  return !!(st && me && st.phase === 'playing' && GS.isMyTurn && me.alive && Array.isArray(me.pos)
+    && !st.test_mode && !GS.isMaster() && st.last_stand_pid !== me.id && _bussolaEmCombate(st));
+}
+// Tom no chão das 8 casas vizinhas conforme o setor (frente/flanco/costas) de quem ataca
+// vindo dali, para a direção que está sendo escolhida. Só existe durante a escolha.
+const _SETOR_COR = { costas: '#ff5a3c', flanco: '#ffd23c', frente: '#5fd0c4' };
+const _SETOR_ALFA = { costas: .40, flanco: .30, frente: .10 };
+function _setoresDaEscolha(state){
+  if(!_bussola || !state || !Array.isArray(state.tiles)) return [];
+  const me = GS.me;
+  if(!me || !Array.isArray(me.pos)) return [];
+  const out = [];
+  for(let dy = -1; dy <= 1; dy++) for(let dx = -1; dx <= 1; dx++){
+    if(!dx && !dy) continue;
+    const x = me.pos[0] + dx, y = me.pos[1] + dy;
+    const v = state.tiles[y] && state.tiles[y][x];
+    if(v == null || v === TILE_WALL) continue;
+    const setor = GS.setorAtaque({}, { pos: [1 + dx, 1 + dy], class_id: 'x' }, { pos: [1, 1], class_id: 'x', facing: _bussola.f });
+    out.push({ x, y, setor });
+  }
+  return out;
+}
+function _desenharSetoresDirecao2D(ctx, state){
+  const casas = _setoresDaEscolha(state);
+  if(!casas.length) return;
+  ctx.save();
+  for(const c of casas){
+    ctx.globalAlpha = _SETOR_ALFA[c.setor]; ctx.fillStyle = _SETOR_COR[c.setor];
+    ctx.fillRect(c.x * CELL + 2, c.y * CELL + 2, CELL - 4, CELL - 4);
+  }
+  ctx.restore();
+}
+function _setoresPool3D(){
+  if(g3.setoresPool) return g3.setoresPool;
+  const T = g3.T, grupo = new T.Group(), slots = [];
+  const geo = new T.PlaneGeometry(0.92, 0.92); geo.rotateX(-Math.PI / 2);
+  for(let i = 0; i < 8; i++){
+    const mat = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .3, depthTest: false,
+      depthWrite: false, toneMapped: false });
+    const m = new T.Mesh(geo, mat); m.renderOrder = 65; m.raycast = () => {}; m.visible = false; m.frustumCulled = false;
+    grupo.add(m); slots.push(m);
+  }
+  g3.scene.add(grupo);
+  g3.setoresPool = { grupo, slots, geo };
+  return g3.setoresPool;
+}
+function _setoresAtualizar3D(){
+  if(!g3) return;
+  const pool = g3.setoresPool;
+  const st = GS.gameState;
+  const casas = _bussola && st ? _setoresDaEscolha(st) : [];
+  if(!casas.length){ if(pool) for(const m of pool.slots) m.visible = false; return; }
+  const p = _setoresPool3D();
+  casas.forEach((c, i) => {
+    const m = p.slots[i];
+    m.position.set(c.x, topoSuperficie3D(st, c.x, c.y) + 0.06, c.y);
+    m.material.color.set(_SETOR_COR[c.setor]); m.material.opacity = _SETOR_ALFA[c.setor];
+    m.visible = true;
+  });
+  for(let i = casas.length; i < p.slots.length; i++) p.slots[i].visible = false;
+}
+function _setoresDispose3D(){
+  if(!g3 || !g3.setoresPool) return;
+  const { grupo, slots, geo } = g3.setoresPool;
+  for(const m of slots) m.material.dispose();
+  geo.dispose(); g3.scene.remove(grupo); g3.setoresPool = null;
+}
+// O próprio boneco gira em tempo real enquanto a direção é escolhida (só no 3D; no 2D
+// a marca de frente no chão faz esse papel).
+function _bussolaGirarPeao(f){
+  if(!g3 || !mode3D) return;
+  const fig = getPeaoMesh(GS.myPid);
+  if(fig && fig.userData && fig.userData.giraRaiz) _girarRaizPeao3D(fig, _facingToRotY(f));
+}
+function _bussolaAtualizar(){
+  if(!_bussola) return;
+  const f = _bussola.f;
+  _facingPreview = { pid: GS.myPid, f };
+  _bussolaGirarPeao(f);
+  if(typeof _agendarChamas2D === 'function') _agendarChamas2D();
+}
+function _bussolaFechar(confirmar){
+  if(!_bussola) return;
+  const { el, onKey, onWheel, f } = _bussola;
+  document.removeEventListener('keydown', onKey, true);
+  document.removeEventListener('wheel', onWheel, true);
+  if(el) el.remove();
+  _bussola = null; _facingPreview = null;
+  if(confirmar){
+    _bussolaMarcarVista();   // a dica de primeira vez some depois da primeira confirmação
+    const ok = GS.endTurn(f);
+    if(!ok) toast(t('ui.conexao.sem_servidor'), 'var(--red)');
+  } else {
+    _bussolaGirarPeao(GS.facingDe(GS.me));   // cancelou: o boneco volta a olhar como antes
+    if(typeof _agendarChamas2D === 'function') _agendarChamas2D();
+  }
+}
+const _BUSSOLA_VISTA_KEY = 'lfh_bussola_vista';
+function _bussolaJaVista(){ try{ return localStorage.getItem(_BUSSOLA_VISTA_KEY) === '1'; }catch(e){ return true; } }
+function _bussolaMarcarVista(){ try{ localStorage.setItem(_BUSSOLA_VISTA_KEY, '1'); }catch(e){} }
+function _bussolaAbrir(){
+  if(_bussola) return;
+  // Sem quadro: só uma dica discreta (e só até a primeira confirmação).
+  let el = null;
+  if(!_bussolaJaVista()){
+    el = document.createElement('div');
+    el.id = 'bussola-direcao'; el.className = 'bussola-dica-rodape';
+    el.textContent = t('ui.direcao.dica_rodape');
+    document.body.appendChild(el);
+  }
+  const mapa = { ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1],
+    ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0] };
+  const onKey = e => {
+    if(e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); _bussolaFechar(false); return; }
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault(); e.stopImmediatePropagation();
+      if(!e.repeat) _bussolaFechar(true);
+      return;
+    }
+    const d = mapa[e.key];
+    if(d){ e.preventDefault(); e.stopImmediatePropagation(); _bussola.f = d.slice(); _bussolaAtualizar(); }
+  };
+  // Roda do mouse gira a direção (cima = anti-horário, baixo = horário). O trackpad
+  // dispara dezenas de eventos por gesto, então há um intervalo mínimo entre passos.
+  let ultimoGiro = 0;
+  const onWheel = e => {
+    e.preventDefault(); e.stopImmediatePropagation();   // não deixa a roda dar zoom na câmera
+    const agora = performance.now();
+    if(!e.deltaY || agora - ultimoGiro < 110) return;
+    ultimoGiro = agora;
+    _bussola.f = GS.girarDirecao(_bussola.f, e.deltaY > 0 ? 1 : -1);
+    _bussolaAtualizar();
+  };
+  _bussola = { el, onKey, onWheel, f: GS.facingDe(GS.me), padDir: '' };
+  document.addEventListener('keydown', onKey, true);
+  document.addEventListener('wheel', onWheel, { capture: true, passive: false });
+  _bussolaAtualizar();
+}
+
+// Controle na bússola: direcional/analógico escolhem (mesma tradução de câmera do
+// movimento), confirmar ou encerrar-turno aceitam, cancelar volta ao turno.
+function _bussolaGamepad(pad){
+  if(!_bussola) return;
+  if(_gamepadButtonEdge(pad, _gamepadBinding('confirm')) || _gamepadButtonEdge(pad, _gamepadBinding('endTurn'))){
+    _gamepadRumble('endTurn'); _bussolaFechar(true); return;
+  }
+  if(_gamepadButtonEdge(pad, _gamepadBinding('cancel'))){ _bussolaFechar(false); return; }
+  const dir = _gamepadBoardDirectionForView(_gamepadDirection(pad, 0, 1, 12, 13, 14, 15));
+  const chave = dir ? dir.join(',') : '';
+  if(chave && chave !== _bussola.padDir){ _bussola.f = dir.slice(); _bussolaAtualizar(); _gamepadRumble('target'); }
+  _bussola.padDir = chave;
+}
+
+function endTurn(opcoes){
   const btn = $('btn-end-turn');
   // A validação visual continua sendo feita em renderMyPanel; esta guarda evita
   // que um clique atrasado envie um turno fora da vez do jogador.
   if(!btn || btn.disabled) return;
   getAudioContext();
+  if(_bussola){ _bussolaFechar(true); return; }   // segunda vez: confirma a direção escolhida
   // Na janela pós-turno do mago, este botão encerra a vez de UMA peça e o
   // servidor seleciona a próxima. Só a última fecha a janela. A decisão mora em
   // gameState.js; aqui só passamos a seleção visual atual.
   const peca = GS.animadoPendenteParaEncerrar(_prisSel ?? _animadoSel);
+  if(peca == null && !(opcoes && opcoes.semBussola) && _bussolaCabe()){
+    _bussolaAbrir();   // o jogador escolhe a direção; a bússola envia o end_turn
+    return;
+  }
   const ok = (peca != null) ? GS.encerrarAnimado(peca) : GS.endTurn();
   if(!ok) toast(t('ui.conexao.sem_servidor'), 'var(--red)');
 }
 
 // Mantém o comando de encerrar turno ligado mesmo se o código for carregado em
 // um contexto que não expõe funções globais para atributos onclick.
-$('btn-end-turn')?.addEventListener('click', endTurn);
+$('btn-end-turn')?.addEventListener('click', () => endTurn());
 
 // ── Ação Bônus — efeitos de item que consomem ação bônus (máx. 1/turno) ──────
 // Espelha BONUS_ACTION_EFFECTS em server.py — manter sincronizados.
@@ -30681,7 +33122,7 @@ function _abrirPainelAplicarVenenoArma(itemId, sourceInfo){
 
 function useItem(itemId, targetId, sourceInfo){
   if(targetId === undefined){
-    const me = GS.gameState && GS.gameState.players.find(p => p.id === GS.myPid);
+    const me = GS.me;
     const it = sourceInfo?.source === 'utility_belt'
       ? me?.gear?.[sourceInfo.gearSlot]?.utility_belt_slots?.[sourceInfo.pocketIndex]?.item
       : me && (me.bag || []).find(b => b.id === itemId);
@@ -30858,7 +33299,7 @@ function renderFichaCidadeBody(panel, player, editable){
   const invBtn = document.createElement('button');
   invBtn.className = 'section-title fc-section-button';
   invBtn.style.cssText = 'width:100%;text-align:left;cursor:pointer;background:none;border:none;color:var(--gold);';
-  invBtn.innerHTML = `<img class="menu-inventario-icone" src="assets/inventario.png" alt="" aria-hidden="true"> ${t('ui.ficha.ver_inventario')}`;
+  invBtn.innerHTML = `<img class="menu-inventario-icone" src="${_assetURL('assets/inventario.png')}" alt="" aria-hidden="true"> ${t('ui.ficha.ver_inventario')}`;
   invBtn.onclick = () => InventoryModal.open(player.id, { readOnly: !editable });
   body.appendChild(invBtn);
 
@@ -30872,7 +33313,7 @@ function renderFichaCidadeBody(panel, player, editable){
   const abilityBtn = document.createElement('button');
   abilityBtn.className = 'section-title fc-section-button';
   abilityBtn.style.cssText = 'width:100%;text-align:left;cursor:pointer;background:none;border:none;color:var(--gold);margin-top:5px;';
-  abilityBtn.innerHTML = `<img class="menu-habilidades-icone" src="assets/habilidades.png" alt="" aria-hidden="true"> ${t('ui.ficha.habilidades_botao')}`;
+  abilityBtn.innerHTML = `<img class="menu-habilidades-icone" src="${_assetURL('assets/habilidades.png')}" alt="" aria-hidden="true"> ${t('ui.ficha.habilidades_botao')}`;
   abilityBtn.dataset.guia = 'botao:habilidades';
   abilityBtn.dataset.guiaAcao = 'abrir-menu';
   abilityBtn.dataset.gamepadAction = 'activate';
@@ -30884,7 +33325,7 @@ function renderFichaCidadeBody(panel, player, editable){
     const magicBtn = document.createElement('button');
     magicBtn.className = 'section-title fc-section-button';
     magicBtn.style.cssText = 'width:100%;text-align:left;cursor:pointer;background:none;border:none;color:var(--gold);margin-top:5px;';
-    magicBtn.innerHTML = `<img class="menu-magias-icone" src="assets/magias.png" alt="" aria-hidden="true"> ${t('ui.ficha.ver_magias')}`;
+    magicBtn.innerHTML = `<img class="menu-magias-icone" src="${_assetURL('assets/magias.png')}" alt="" aria-hidden="true"> ${t('ui.ficha.ver_magias')}`;
     magicBtn.dataset.guia = 'botao:magias';
     magicBtn.dataset.guiaAcao = 'abrir-menu';
     magicBtn.dataset.gamepadAction = 'activate';
@@ -30949,6 +33390,20 @@ function renderFichaCidadeBody(panel, player, editable){
 // ── Menu de Status ──────────────────────────────────────────────────────────
 function _fmtBonus(n){ n = Number(n) || 0; return `${n >= 0 ? '+' : ''}${n}`; }
 function _modAtributo(n){ return Math.floor(((Number(n) || 10) - 10) / 2); }
+function _maldiçãoCorpoPesadoAtiva(p){ return Number(p?.maldicao_corpo_pesado_rodadas || 0) > 0; }
+function _custoFomeSedeVisivel(p, fome = 0, sede = 0){
+  const multiplicador = _maldiçãoCorpoPesadoAtiva(p) ? 2 : 1;
+  return {fome:Math.max(0, Number(fome) || 0) * multiplicador,
+    sede:Math.max(0, Number(sede) || 0) * multiplicador};
+}
+function _custoRecursosTextoVisivel(p, texto){
+  if(!_maldiçãoCorpoPesadoAtiva(p) || typeof texto !== 'string') return texto || '';
+  return texto.replace(/([🍖💧]\s*)([−–-]?\s*)(\d+)(\s+a\s+\d+)?/g,
+    (_match, icone, sinal, valor, faixa = '') => {
+      const intervalo = faixa.match(/\s+a\s+(\d+)/);
+      return `${icone}${sinal}${Number(valor) * 2}${intervalo ? ` a ${Number(intervalo[1]) * 2}` : ''}`;
+    });
+}
 function _modificadoresTemporariosStatus(p){
   const out = [];
   const add = (nome, efeito, ate = null, rodadas = null) => out.push({nome, efeito, ate, rodadas});
@@ -30963,10 +33418,30 @@ function _modificadoresTemporariosStatus(p){
   // reusa ui.selecao.skill.* de propósito: são superfícies diferentes, e acoplar
   // as duas faria uma mudança na tela de seleção mexer no HUD em silêncio.
   const S = (slug, params) => t('ui.status.' + slug, params);
+  // Condições do registro (GS.condicoesDe, o MESMO que alimenta o card e o resumo): cada uma é
+  // desenhada na posição de sempre por addCond; o que o painel não desenha explicitamente é
+  // acrescentado no fim, então uma condição nova do registro aparece aqui sem mexer nesta função.
+  // O texto de cada linha vem de `painel` (as chaves que o painel já usava) ou, sem ele, do
+  // ícone, nome e efeito do tooltip.
+  const conds = new Map(GS.condicoesDe(p, false, state).map(c => [c.id, c]));
+  const addCond = id => {
+    const c = conds.get(id);
+    if(!c) return;
+    conds.delete(id);
+    const pn = c.painel;
+    const nome = pn ? `${pn.prefixo || ''}${t(pn.nome[0], pn.nome[1])}` : `${c.icone} ${t(c.nome)}`;
+    const efeito = pn ? t(pn.efeito[0], pn.efeito[1]) : t(c.efeito) + (c.fonte ? ` — ${c.fonte}` : '');
+    addRestante(nome, efeito, pn ? (pn.rodadas !== undefined ? pn.rodadas : c.rodadas) : c.rodadas);
+  };
   if(fome > 80 && sede > 80) add(S('saciado'), S('saciado_ef'));
   else {
     const exaustao = (fome < 20 ? 1 : 0) + (sede < 20 ? 1 : 0);
     if(exaustao) add(S('exaustao'), S('exaustao_ef', {n: exaustao}));
+  }
+  const desnutricaoMovRodadas = Math.max(0, Number(p.desnutricao_mov_rodadas || 0));
+  if(desnutricaoMovRodadas > 0 || p._desnutricao_mov_ativa){
+    const restantes = desnutricaoMovRodadas + (p._desnutricao_mov_ativa ? 1 : 0);
+    addRestante(`🍖 ${S('desnutricao')}`, S('desnutricao_ef'), restantes);
   }
   if(p.buffs_cancao && typeof p.buffs_cancao === 'object'){
     const valores = Object.entries(p.buffs_cancao).filter(([,v]) => v)
@@ -30980,6 +33455,9 @@ function _modificadoresTemporariosStatus(p){
   }
   if(p.golpe_sagrado_ativo) add(S('golpe_sagrado'), S('golpe_sagrado_ef'));
   if(p.regeneracao_ativa) add(S('regeneracao_divina'), S('regeneracao_divina_ef'));
+  const maldicaoCorpoPesado = Number(p.maldicao_corpo_pesado_rodadas || 0);
+  if(maldicaoCorpoPesado > 0)
+    addRestante(S('maldicao_corpo_pesado'), S('maldicao_corpo_pesado_ef'), maldicaoCorpoPesado);
   if(Number(p.barreira_arcana_rodadas || 0) > 0){
     add(S('barreira_arcana'), S('barreira_arcana_ef', {
       n: Number(p.barreira_arcana_reducao || 0), r: Number(p.barreira_arcana_rodadas)}));
@@ -30996,11 +33474,7 @@ function _modificadoresTemporariosStatus(p){
     add(S('defesa_impecavel'), S('defesa_impecavel_ef'), p.defesa_impecavel_ate);
   if(Number(p.resistencia_saves_ate || 0) >= r && Number(p.resistencia_saves_ate || 0) > 0)
     add(S('resistencia_absoluta'), S('resistencia_absoluta_ef', {n: p.resistencia_saves_val || 0}), p.resistencia_saves_ate);
-  if(p.em_chamas_rodadas) addRestante(S('em_chamas'), S('em_chamas_ef', {n: p.em_chamas_rodadas}), p.em_chamas_rodadas);
-  const sangNivel = Math.max(0, Math.min(3, Number(p.sangramento_nivel) || 0));
-  if(sangNivel) addRestante(`🩸 ${S('sangramento', {n: sangNivel})}`, S('sangramento_ef', {n: sangNivel, r: Number(p.sangramento_rodadas) || 0}), p.sangramento_rodadas);
-  if(p.ferida_aberta) add(`🩹 ${S('ferida_aberta')}`, S('ferida_aberta_ef'));
-  if(p.hemorragia) add(`⚠️ ${S('hemorragia')}`, S('hemorragia_ef'));
+  addCond('em_chamas'); addCond('sangramento'); addCond('ferida_aberta'); addCond('hemorragia');
   const attrNome = {
     str_: _rotulo('str_', 'ui.atributo.sigla', 'FOR'), forca: _rotulo('str_', 'ui.atributo.sigla', 'FOR'),
     dex: _rotulo('dex', 'ui.atributo.sigla', 'DES'), destreza: _rotulo('dex', 'ui.atributo.sigla', 'DES'),
@@ -31019,6 +33493,7 @@ function _modificadoresTemporariosStatus(p){
     if(op === 'cegar') return t('ui.status.cegueira_e_penalidade_em_ataques');
     return t('ui.status.efeito_de_veneno_ativo');
   };
+  conds.delete('veneno');   // o painel desenha um veneno por linha, com nome e detalhe de cada um
   const venenos = Array.isArray(p.efeitos_veneno) ? p.efeitos_veneno : [];
   if(venenos.length){
     venenos.forEach((e, i) => addRestante(`☠️ ${poisonName(e)}`, poisonDetail(e), e.duracao ?? e.rodadas));
@@ -31039,22 +33514,34 @@ function _modificadoresTemporariosStatus(p){
 
   // Condições que antes só eram usadas pelo motor e não tinham representação
   // no painel de status.
-  if(p.dormindo) addRestante(t('ui.status.sono'), t('ui.status.perde_o_turno_acorda_ao_sofrer_dano'), p.dormindo_rodadas);
+  addCond('sono');
   if(p.comandado) addRestante(t('ui.status.comando'), t('ui.status.o_controlador_dirige_o_proximo_turno'), p.comandado_rodadas || 1);
+  if(p.comando_harpia_por) addRestante(t('ui.status.comando'), t('quadro.comando_harpia_efeito'), 1);
+  if(p.encanto_vampirico_por) addRestante(t('quadro.encanto_vampirico'), t('quadro.comando_harpia_efeito'), 1);
   if(p.dominado) addRestante(t('ui.status.dominacao'), t('ui.status.age_sob_controle_de_outra_criatura'), p.dominado_rodadas);
-  if(p.perde_turno) addRestante(t('ui.status.imobilizado'), t('ui.status.perde_o_turno_e_nao_pode_agir'), p.perde_turno_rodadas || 1);
-  if(p.preso) addRestante(t('ui.status.preso'), t('ui.status.movimento_impedido'), p.preso_rodadas);
-  if(p.paralisado) addRestante(S('paralisado'), S('paralisado_ef'), p.paralisado_rodadas);
-  if(p.cego) addRestante(S('cego'), S('cego_ef'), p.cego_rodadas);
-  if(p.com_medo || p.medo_rodadas) addRestante(S('medo'), S('medo_ef'), p.medo_rodadas);
-  if(p.lento || p.lento_rodadas) addRestante(S('lentidao'), S('lentidao_ef'), p.lento_rodadas);
-  if(Number(p.acido_residual || 0) > 0) add(t('ui.status.acido_residual'), t('ui.status.acido_dano_proximo_turno', {n: p.acido_residual}));
+  addCond('imobilizado');
+  // Agarrado (preso por um monstro) tem linha própria, com a fonte; preso por outra causa segue genérico.
+  if(conds.has('agarrado')) addCond('agarrado');
+  else if(p.preso) addRestante(t('ui.status.preso'), t('ui.status.movimento_impedido'), p.preso_rodadas);
+  addCond('paralisia'); addCond('cegueira'); addCond('medo'); addCond('lento'); addCond('acido_residual');
 
   // Magias de duração e reservas de regeneração.
   const magicName = id => GRIMORIO_CLIENT[id]?.nome || id;
+  const vinculoName = S('vinculo_maldito_da_dor');
+  const monstrosPorId = new Map((state.monsters || []).map(m => [String(m.id), m]));
+  for(const vinculo of (Array.isArray(p.vinculos_malditos_dor) ? p.vinculos_malditos_dor : [])){
+    const alvoId = String(vinculo?.target_id ?? '');
+    const alvo = monstrosPorId.get(alvoId);
+    if(!alvoId || !alvo || Number(alvo.hp ?? 1) <= 0) continue;
+    const expiraEm = Number(vinculo.expira_em || 0);
+    const restantes = r > 0 ? expiraEm - r : Number(vinculo.duracao || 0);
+    if(!Number.isFinite(restantes) || restantes <= 0) continue;
+    const nomeAlvo = _esc(alvo.name || alvo.nome || alvoId);
+    addRestante(`${vinculoName} — ${nomeAlvo}`, S('vinculo_maldito_da_dor_ef'), restantes);
+  }
   if(Number(p.visao_escuro_manto || p.visao_escuro_rodadas || 0) > 0)
     addRestante(`🌑 ${magicName('manto_escuridao')}`, t('ui.status.concede_visao_no_escuro_e_protege_contra_o'), p.visao_escuro_rodadas);
-  if(p.visao_escuro_missao) add(`🌌 ${magicName('visao_escuro')}`, t('ui.status.visao_no_escuro_ativa'));
+  if(p.visao_escuro_missao) add(`🌌 ${magicName('visao_escuro')}`, t('ui.status.visao_do_oculto_ativa'));
   if(Number(p.protecao_rodadas || 0) > 0)
     addRestante(`🛡️ ${magicName('protecao_energia')}`, t('ui.status.absorve_dano_elemental', {n: p.protecao_restante ?? p.protecao_max ?? 0}), p.protecao_rodadas);
   for(const [elemento, protecao] of Object.entries(p.protecao_pocoes_elementais || {}))
@@ -31102,7 +33589,29 @@ function _modificadoresTemporariosStatus(p){
   if(Number(p.bonus_ataque_temporario || 0) !== 0)
     add(t('ui.status.bonus_temporario_de_ataque'), t('ui.status.bonus_ataque_ate_fim_turno', {delta: fmtDelta(p.bonus_ataque_temporario)}), null, 1);
   if(p.vinho_ativo) addRestante(t('ui.status.embriaguez'), t('ui.status.1_ataque_e_1_reflexos'), p.vinho_rodadas);
-  if(p.cerveja_ativo) addRestante('🍺 Alegria', '-1 ataque', p.cerveja_rodadas);
+  if(p.cerveja_ativo) addRestante(`🍺 ${t('cat.item.caneca_cerveja.nome')}`, S('bebida_ataque_ef', {n: 1}), p.cerveja_rodadas);
+  if(p.cerveja_ana_ca_ativo)
+    addRestante(`🍺 ${t('cat.item.cerveja_ana.nome')}`, S('bebida_ca_ef', {n: 1}), p.cerveja_ana_ca_rodadas);
+  // Cada dose tem seu próprio contador; doses com o mesmo prazo podem
+  // compartilhar uma linha sem esconder quando cada penalidade termina.
+  for(const [id, campo, emoji, efeito] of [
+    ['hidromel', 'hidromel_penalty_rodadas', '🍯', 'hidromel_penalidade_ef'],
+    ['rum', 'rum_penalty_rodadas', '🍾', 'rum_penalidade_ef'],
+    ['absinto', 'absinto_penalty_rodadas', '🍸', 'absinto_penalidade_ef'],
+  ]){
+    const timers = (Array.isArray(p[campo]) ? p[campo] : []).map(Number)
+      .filter(n => Number.isFinite(n) && n > 0);
+    const grupos = new Map();
+    for(const timer of timers) grupos.set(timer, (grupos.get(timer) || 0) + 1);
+    for(const [rodadas, n] of grupos)
+      addRestante(`${emoji} ${t(`cat.item.${id}.nome`)}`, S(efeito, {n}), rodadas);
+    if(id === 'absinto' && timers.length >= 3){
+      const pen = timers.length >= 5 ? 2 : 1;
+      const limite = timers.length >= 5 ? 5 : 3;
+      const prazo = [...timers].sort((a,b) => a-b)[timers.length - limite];
+      addRestante(`🍸 ${t('cat.item.absinto.nome')}`, S('bebida_movimento_ef', {n: pen}), prazo);
+    }
+  }
 
   // Venenos aplicados à arma também são efeitos ativos, embora não sejam uma
   // penalidade do próprio personagem.
@@ -31142,6 +33651,7 @@ function _modificadoresTemporariosStatus(p){
 
   // Marcas e imunidades também têm efeito mecânico e devem sobreviver à troca
   // de tela/rodada no mesmo painel.
+  conds.delete('petrificacao');   // a linha de petrificação do painel mostra marcas, olhar e estado total
   const marcasPet = Number(p.petrificacao_marcas || 0);
   const resistPet = Number(p.resistencia_petrificacao_marcas || 0);
   if(marcasPet > 0 || p.olhar_petrificante_ativo || p.petrificado){
@@ -31168,41 +33678,84 @@ function _modificadoresTemporariosStatus(p){
     }
     return Math.max(Math.abs(pos[0] - Number(z.cx)), Math.abs(pos[1] - Number(z.cy))) <= Number(z.raio || 0);
   };
+  addCond('silencio');
   (state.zonas_especiais || []).filter(z => z?.ativa && zonaContem(z)).forEach(z => {
-    if(z.tipo === 'silencio') addRestante(t('ui.status.silencio'), t('ui.status.nao_pode_lancar_magias_bonus_musicais_sao'), z.duracao);
     if(z.tipo === 'escuridao' && !_temVisaoNoEscuroCliente(state, p))
       addRestante(t('ui.status.escuridao'), t('ui.status.visao_limitada_e_ataques_a_distancia_preju'), z.duracao);
   });
+  for(const id of [...conds.keys()]) addCond(id);   // condições do registro que ainda não têm linha própria
   return out;
 }
 function fecharMenuStatus(){ document.getElementById('menu-status-overlay')?.classList.remove('open'); }
+function _weaponIsRanged(weapon){
+  weapon = weapon || {};
+  const base = GS.armaBaseId(weapon.id);
+  return ['arco_curto','arco_composto_curto','longbow','arco_composto_longo',
+    'arco_bruto_combatente','hand_crossbow','besta_duelista','besta','besta_pesada',
+    'besta_repetidora_patrulha','besta_repetidora_guerra'].includes(base)
+    || !!(weapon.ammo || weapon.ammo_type || weapon.projectile || weapon.chain_hook_range);
+}
+function _weaponAttributeKey(player, weapon, thrown=false){
+  weapon = weapon || {};
+  if(thrown) return weapon.granted_ability === 'arremesso_bruto'
+    || ['machado_basico','machadinha_arremesso_ana'].includes(GS.armaBaseId(weapon.id)) ? 'str_' : 'dex';
+  const base = GS.armaBaseId(weapon.id);
+  if(['dex','dexterity','destreza'].includes(String(weapon.stat || '').toLowerCase())) return 'dex';
+  if(_weaponIsRanged(weapon)) return 'dex';
+  if((weapon.finesse || ['dagger','punhal_assassino','punhal_assassino_maior','bordao','cajado_madeira','staff'].includes(base)) && _modAtributo(player.dex) > _modAtributo(player.str_)) return 'dex';
+  return 'str_';
+}
+// Percepção e visão na ficha de status. O servidor manda o valor final (`percepcao`);
+// aqui se separa quanto vem do equipamento e das penalidades, para o bônus aparecer.
+function _percepcaoDetalhesStatus(p){
+  const total = Number(p?.percepcao);
+  const raio = Number(p?.vision_radius);
+  let equip = 0;
+  for(const item of Object.values(p?.gear || {})){
+    if(!item || typeof item !== 'object') continue;
+    if(['perception_bonus','percepcao','perception'].includes(item.effect)) equip += Number(item.value) || 0;
+    for(const b of (item.bonuses || []))
+      if(b && ['perception_bonus','percepcao','perception'].includes(b.effect)) equip += Number(b.value) || 0;
+  }
+  const pen = Number(p?.penalidades?.percepcao) || 0;
+  const valor = Number.isFinite(total) ? total : Math.max(1, 10 + Math.floor((Number.isFinite(raio) ? raio : 1) / 2) + pen + equip);
+  return {valor, base: valor - equip - pen, equip, pen, raio: Number.isFinite(raio) ? raio : null};
+}
+
 function _menuStatusMarkup(p, opts = {}){
   if(!p) return '';
   const weapon = p.weapon || p.gear?.weapon;
-  const statKey = weapon?.stat || 'str_';
+  const classAtkStat = ['bard','rogue','ranger'].includes(p.class_id) ? 'dex' : 'str_';
+  const statKey = _weaponAttributeKey(p, weapon);
   const dadoDano = weapon?.die || '1';
-  const danoBase = _modAtributo(p[statKey]);
+  // Arco Bruto do Combatente (e variantes): a Força soma também ao DANO, nunca ao acerto.
+  const somaForcaNoDano = !!(weapon && (weapon.add_strength_to_damage || GS.armaBaseId(weapon.id) === 'arco_bruto_combatente'));
+  const modForcaExtra = somaForcaNoDano ? _modAtributo(p.str_) : 0;
+  const danoBase = _modAtributo(p[statKey]) + modForcaExtra;
   const baseAtk = Number(p.atk_bonus) || 0;
   // `atk_bonus` já guarda BAB + atributo e os efeitos permanentes do equipamento.
   // Separamos esses componentes aqui para que a ficha mostre exatamente como o
   // acerto da arma está sendo formado.
   const bonusArma = Number(weapon?.attack_bonus ?? weapon?.atk_bonus ?? weapon?.bonus_atk
     ?? weapon?.bonus_ataque ?? ((weapon?.effect === 'atk' || weapon?.effect === 'atk_bonus') ? weapon?.value : 0)) || 0;
-  const bonusBaseAtaque = baseAtk - danoBase - bonusArma;
-  const nomeAtributoAtaque = _rotulo(statKey, 'ui.atributo.sigla', t('ui.atributo.sigla.str_'));
+  const atributoAcerto = statKey;
+  const modAcerto = _modAtributo(p[atributoAcerto]);
+  const bonusBaseAtaque = baseAtk - _modAtributo(p[classAtkStat]);
+  const nomeAtributoAtaque = _rotulo(atributoAcerto, 'ui.atributo.sigla', t('ui.atributo.sigla.str_'));
   const cancao = p.buffs_cancao || {};
   const gl = p.guerreiro_luz_ativo ? (p.guerreiro_luz_bonus || {}) : {};
   const sobrevivencia = (Number(p.fome ?? p.hunger ?? 100) > 80 && Number(p.sede ?? p.thirst ?? 100) > 80) ? 1
     : -((Number(p.fome ?? p.hunger ?? 100) < 20 ? 1 : 0) + (Number(p.sede ?? p.thirst ?? 100) < 20 ? 1 : 0));
   const armadas = GS.getWarriorSelected?.() || [];
   const bonusAtaque = sobrevivencia + (cancao.bonus_acerto || 0) + (gl.ataque || 0) + (p.skill_bonus_acerto || 0) + (armadas.includes('mira_certeira') ? 2 : 0);
-  const acertoTotal = bonusBaseAtaque + danoBase + bonusArma + bonusAtaque;
-  const detalheAcerto = t('ui.status.detalhe_acerto', {bba:_fmtBonus(bonusBaseAtaque), attr:nomeAtributoAtaque, mod:_fmtBonus(danoBase), arma:_fmtBonus(bonusArma), temp:_fmtBonus(bonusAtaque)});
-  const bonusDanoArma = Number(weapon?.dmg_bonus ?? weapon?.damage_bonus ?? 0) || 0;
+  const acertoTotal = bonusBaseAtaque + modAcerto + bonusArma + bonusAtaque;
+  const detalheAcerto = t('ui.status.detalhe_acerto', {bba:_fmtBonus(bonusBaseAtaque), attr:nomeAtributoAtaque, mod:_fmtBonus(modAcerto), arma:_fmtBonus(bonusArma), temp:_fmtBonus(bonusAtaque)});
+  const bonusDanoArma = (Number(weapon?.dmg_bonus) || 0) + (Number(weapon?.damage_bonus) || 0);
   const bonusDanoHabilidade = Number(p.skill_bonus_dano || 0) || 0;
   // Anéis de Impacto/Supremacia: `damage_bonus` de equipamento fica em `gear_damage_bonus`
   // e soma em todo golpe armado (o servidor o lê em `_bonus_fixo_dano_arma`).
-  const bonusDanoEquip = Number(p.gear_damage_bonus || 0) || 0;
+  const bonusDanoEquip = (Number(p.gear_damage_bonus || 0) || 0)
+    + (_weaponIsRanged(weapon) ? 0 : (Number(p.gear_melee_damage_bonus || 0) || 0));
   const bonusDano = sobrevivencia + (cancao.bonus_dano || 0) + (gl.dano || 0)
     + (p.tecnica_buff_dano_arma || 0) + bonusDanoArma + bonusDanoHabilidade + bonusDanoEquip;
   const tempCa = Number(p.temp_ca_bonus || 0);
@@ -31210,7 +33763,7 @@ function _menuStatusMarkup(p, opts = {}){
   const bonusRes = sobrevivencia + (cancao.bonus_res || 0);
   const dano = `${dadoDano} ${_fmtBonus(danoBase)} → ${dadoDano} ${_fmtBonus(danoBase + bonusDano)}`;
   const detalheDano = t('ui.status.detalhe_dano', {
-    attr: nomeAtributoAtaque,
+    attr: somaForcaNoDano ? `${nomeAtributoAtaque} + ${t('ui.atributo.sigla.str_')}` : nomeAtributoAtaque,
     mod: _fmtBonus(danoBase),
     arma: _fmtBonus(bonusDanoArma + bonusDanoEquip),
     temp: _fmtBonus(bonusDano - bonusDanoArma - bonusDanoEquip)
@@ -31224,19 +33777,19 @@ function _menuStatusMarkup(p, opts = {}){
   let linhasOff = '';
   if(offEhArma){
     const modFor = _modAtributo(p.str_), modDes = _modAtributo(p.dex);
-    let offMod = off.off_hand_forca ? modFor : (off.finesse ? Math.max(modFor, modDes) : modDes);
-    if(off.off_hand_stat) offMod = _modAtributo(p[off.off_hand_stat]);
-    const nomeAtrOff = off.off_hand_stat
-      ? _rotulo(off.off_hand_stat, 'ui.atributo.sigla', off.off_hand_stat)
-      : (off.off_hand_forca ? _rotulo('str_', 'ui.atributo.sigla', 'FOR') : _rotulo('dex', 'ui.atributo.sigla', 'DES'));
+    const offAttr = _weaponAttributeKey(p, off);
+    const offMod = _modAtributo(p[offAttr]);
+    const nomeAtrOff = _rotulo(offAttr, 'ui.atributo.sigla', offAttr);
     const levelBonus = Number(p.level_bonus ?? 1) || 0;
-    const acertoOff = offMod + levelBonus + bonusAtaque;
-    const danoOff = `${off.die} ${_fmtBonus(offMod)} → ${off.die} ${_fmtBonus(offMod + sobrevivencia)}`;
+    const bonusArmaOff = Number(off.atk_bonus) || 0;
+    const bonusDanoOff = (Number(off.damage_bonus) || 0) + (Number(p.gear_melee_damage_bonus) || 0);
+    const acertoOff = offMod + bonusBaseAtaque + bonusAtaque + bonusArmaOff;
+    const danoOff = `${off.die} ${_fmtBonus(offMod)} → ${off.die} ${_fmtBonus(offMod + sobrevivencia + bonusDanoOff)}`;
     linhasOff = linha(t('ui.ladino.mao_secundaria'), off.name || '')
       + linha(t('ui.status.acerto_mao_sec'), _fmtBonus(acertoOff),
-          t('ui.status.detalhe_acerto_mao_sec', {attr:nomeAtrOff, mod:_fmtBonus(offMod), nivel:_fmtBonus(levelBonus), temp:_fmtBonus(bonusAtaque)}))
+          t('ui.status.detalhe_acerto_mao_sec', {attr:nomeAtrOff, mod:_fmtBonus(offMod), nivel:_fmtBonus(bonusBaseAtaque), arma:_fmtBonus(bonusArmaOff), temp:_fmtBonus(bonusAtaque)}))
       + linha(t('ui.status.dano_mao_sec'), danoOff,
-          t('ui.status.detalhe_dano_mao_sec', {attr:nomeAtrOff, mod:_fmtBonus(offMod), temp:_fmtBonus(sobrevivencia)}));
+          t('ui.status.detalhe_dano_mao_sec', {attr:nomeAtrOff, mod:_fmtBonus(offMod), arma:_fmtBonus(bonusDanoOff), temp:_fmtBonus(sobrevivencia)}));
   }
   const temporarios = _modificadoresTemporariosStatus(p);
   // Rodada atual: converte o `ate` absoluto dos efeitos em rodadas restantes.
@@ -31247,7 +33800,7 @@ function _menuStatusMarkup(p, opts = {}){
   const hint = opts.embedded ? `<small>${p.name || t('ui.tabuleiro.heroi')}</small>` : `<small>${p.name || t('ui.tabuleiro.heroi')} · ${t('ui.status.tecla_s')}</small>`;
   return `<section class="menu-status${opts.embedded ? ' menu-status-embedded' : ''}" role="dialog" aria-modal="true" aria-label="${t('ui.status.aria')}">
     <header class="st-header"><div><b>${t('ui.status.titulo')}</b>${hint}</div>${close}</header>
-    <div class="st-body"><section><h3>${t('ui.status.combate')}</h3>${linha(t('ui.status.arma_equipada'), weapon?.name || t('ui.status.desarmado'))}${linha(t('ui.status.acerto_total'), _fmtBonus(acertoTotal), detalheAcerto)}${linha(t('ui.status.classe_armadura'), `${p.ac ?? 10} → ${Number(p.ac ?? 10) + bonusCa}`, _bAtual)}${linha(t('ui.pergaminho.dano'), dano, detalheDano)}${linhasOff}</section>
+    <div class="st-body"><section><h3>${t('ui.status.combate')}</h3>${linha(t('ui.status.arma_equipada'), weapon?.name || t('ui.status.desarmado'))}${linha(t('ui.status.acerto_total'), _fmtBonus(acertoTotal), detalheAcerto)}${linha(t('ui.status.classe_armadura'), `${p.ac ?? 10} → ${Number(p.ac ?? 10) + bonusCa}`, _bAtual)}${linha(t('ui.pergaminho.dano'), dano, detalheDano)}${linhasOff}</section><section><h3>${t('ui.status.exploracao')}</h3>${(() => { const d = _percepcaoDetalhesStatus(p); return linha(t('ui.ficha.percepcao'), d.equip || d.pen ? `${d.base} → ${d.valor}` : String(d.valor), t('ui.status.detalhe_percepcao', {base:d.base, equip:_fmtBonus(d.equip), pen:_fmtBonus(d.pen)})) + (d.raio != null ? linha(t('ui.ficha.raio_visao'), String(d.raio)) : ''); })()}</section>
     <section><h3>${t('ui.status.resistencias')}</h3>${linha(t('ui.resistencia.fortitude'), `${_fmtBonus(p.fort)} → ${_fmtBonus(Number(p.fort || 0) + bonusRes)}`, _bAtual)}${linha(t('ui.resistencia.reflexos'), `${_fmtBonus(p.ref_)} → ${_fmtBonus(Number(p.ref_ || 0) + bonusRes)}`, _bAtual)}${linha(t('ui.resistencia.vontade'), `${_fmtBonus(p.will)} → ${_fmtBonus(Number(p.will || 0) + bonusRes)}`, _bAtual)}</section>
     <section><h3>${t('ui.status.modificadores_temp')}</h3>${temporarios.length ? temporarios.map(m => { const n = m.rodadas != null ? Number(m.rodadas) : (m.ate != null && r ? Math.max(0, Number(m.ate) - r) : null); return `<div class="st-effect"><b>${m.nome}</b><span>${m.efeito}</span>${n != null && n > 0 ? `<em>${t('ui.status.rodadas_restantes', {n:n})}</em>` : ''}</div>`; }).join('') : `<p class="st-empty">${t('ui.status.sem_temporarios')}</p>`}</section></div></section>`;
 }
@@ -31569,7 +34122,7 @@ function abrirMenuMagias(pid){
     <div class="mm-magia${acionavel ? ' mm-acionavel' : ''}${(podeAgir || testePodeAgir) && !acionavel ? ' mm-sem-slot' : ''}" ${acionavel ? click : ''} ${gamepadAction} tabindex="0" aria-label="${_esc(m.nome)}" draggable="true" data-shortcut-kind="magic" data-shortcut-id="${_esc(m.id)}"
       onmouseenter="mostrarTooltipMagia('${m.id}', event)" onmouseleave="ocultarTooltipMagia(event)" onfocus="this.setAttribute('aria-describedby','tooltip-magia');mostrarTooltipMagia('${m.id}', event)" onblur="this.removeAttribute('aria-describedby');ocultarTooltipMagia()">
       <span class="mm-magia-icon">${magiaIconHTML(m, 34)}</span>
-      <span><b>${m.nome}</b><small>${_magiaAcaoEtiquetaHTML(m)} · ${_labelCirculo(m.circulo) || ''} · ${m.custo || ''}${(podeAgir || testePodeAgir) && !acionavel ? ' · '+t('ui.magia.sem_slot') : ''}</small></span>
+      <span><b>${m.nome}</b><small>${_magiaAcaoEtiquetaHTML(m)} · ${_labelCirculo(m.circulo) || ''} · ${_custoRecursosTextoVisivel(player, m.custo || '')}${(podeAgir || testePodeAgir) && !acionavel ? ' · '+t('ui.magia.sem_slot') : ''}</small></span>
     </div>`;
   };
   const renderMod = m => {
@@ -31590,7 +34143,7 @@ function abrirMenuMagias(pid){
     <div class="menu-magias-layout">
       ${renderSlotsMenuMagias(player)}
       <section class="menu-magias" role="dialog" aria-modal="true" aria-label="${t('ui.magia.menu_aria')}">
-        <header class="mm-header"><div><b><img class="menu-magias-icone" src="assets/magias.png" alt="" aria-hidden="true"> ${t('ui.magia.grimorio')}</b><small>${player.name || t('ui.tabuleiro.heroi')} · ${t('ui.magia.tecla_m')}</small><small class="gamepad-menu-hint">${t('ui.joystick.menu_navegacao')}</small></div><button onclick="fecharMenuMagias()" aria-label="${t('ui.geral.fechar')}">✕</button></header>
+        <header class="mm-header"><div><b><img class="menu-magias-icone" src="${_assetURL('assets/magias.png')}" alt="" aria-hidden="true"> ${t('ui.magia.grimorio')}</b><small>${player.name || t('ui.tabuleiro.heroi')} · ${t('ui.magia.tecla_m')}</small><small class="gamepad-menu-hint">${t('ui.joystick.menu_navegacao')}</small></div><button onclick="fecharMenuMagias()" aria-label="${t('ui.geral.fechar')}">✕</button></header>
         <div class="mm-body">
           ${_renderAcoesExplicacaoHTML()}
           ${_renderAcaoSenhorDasAguas(player)}
@@ -31844,8 +34397,9 @@ function mostrarTooltipMenuHabilidade(event, habilidadeId){
   const descricao = h.description || h.desc || t('ui.habilidade.sem_descricao');
   const tipo = (h.tipo || h.categoria || 'habilidade').replaceAll('_', ' ').toUpperCase();
   const custos = [];
-  if(h.fome_cost || h.custo_fome) custos.push(`🍖 ${h.fome_cost || h.custo_fome}`);
-  if(h.sede_cost || h.custo_sede) custos.push(`💧 ${h.sede_cost || h.custo_sede}`);
+  const custoBase = _custoFomeSedeVisivel(GS.me, h.fome_cost || h.custo_fome || 0, h.sede_cost || h.custo_sede || 0);
+  if(h.fome_cost || h.custo_fome) custos.push(`🍖 ${custoBase.fome}`);
+  if(h.sede_cost || h.custo_sede) custos.push(`💧 ${custoBase.sede}`);
   if(h.recarga_rodadas) custos.push(`⏳ ${h.recarga_rodadas} rodadas`);
   tooltip.innerHTML = `
     <div class="menu-detail-tooltip-head">
@@ -32299,8 +34853,9 @@ function abrirMenuHabilidades(pid){
   const passivas = [...baseComGraduacao.filter(ehPassiva), ...especializacoesRestantes];
   const custo = h => {
     const partes = [];
-    if(h.fome_cost || h.custo_fome) partes.push(`🍖 ${h.fome_cost || h.custo_fome}`);
-    if(h.sede_cost || h.custo_sede) partes.push(`💧 ${h.sede_cost || h.custo_sede}`);
+    const base = _custoFomeSedeVisivel(player, h.fome_cost || h.custo_fome || 0, h.sede_cost || h.custo_sede || 0);
+    if(h.fome_cost || h.custo_fome) partes.push(`🍖 ${base.fome}`);
+    if(h.sede_cost || h.custo_sede) partes.push(`💧 ${base.sede}`);
     if(h.recarga_rodadas) partes.push(`⏳ ${h.recarga_rodadas}r`);
     return partes.join(' · ');
   };
@@ -32352,7 +34907,7 @@ function abrirMenuHabilidades(pid){
 
   overlay.innerHTML = `
     <section class="menu-habilidades" role="dialog" aria-modal="true" aria-label="Menu de habilidades">
-      <header class="mh-header"><div><b><img class="menu-habilidades-icone" src="assets/habilidades.png" alt="" aria-hidden="true"> ${t('ui.mestre.habilidades')}</b><small>${comboAtivo ? t('ui.habilidade.escolha_n_habilidades', {n:comboAtivo.capacidade}) : tecelagemAtiva ? t('ui.habilidade.escolha_n_metamagias', {n:tecelagemAtiva.capacidade}) : `${player.name || t('ui.tabuleiro.heroi')} · ${t('ui.habilidade.tecla_h')}`}</small><small class="gamepad-menu-hint">${t('ui.joystick.menu_navegacao')}</small></div><button onclick="fecharMenuHabilidades()" aria-label="Fechar">✕</button></header>
+      <header class="mh-header"><div><b><img class="menu-habilidades-icone" src="${_assetURL('assets/habilidades.png')}" alt="" aria-hidden="true"> ${t('ui.mestre.habilidades')}</b><small>${comboAtivo ? t('ui.habilidade.escolha_n_habilidades', {n:comboAtivo.capacidade}) : tecelagemAtiva ? t('ui.habilidade.escolha_n_metamagias', {n:tecelagemAtiva.capacidade}) : `${player.name || t('ui.tabuleiro.heroi')} · ${t('ui.habilidade.tecla_h')}`}</small><small class="gamepad-menu-hint">${t('ui.joystick.menu_navegacao')}</small></div><button onclick="fecharMenuHabilidades()" aria-label="Fechar">✕</button></header>
       <div class="mh-layout">
         <div class="mh-body">
           ${_renderAcoesExplicacaoHTML()}
@@ -32495,9 +35050,8 @@ function _weaponThrowSkillEntries(player){
   for(const [slot, item] of slots){
     if(!item || !item.die || (!item.throw_range && !item.lightning_line && !item.thunder_pulse && !item.solar_flare && !item.wind_line && !item.horizon_shock && !item.repeating_crossbow)) continue;
     const nome = item.name || item.id || 'arma';
-    const atributo = item.granted_ability === 'arremesso_bruto' || item.id === 'machado_basico'
-      ? t('ui.arremesso.forca')
-      : (item.finesse || item.id === 'dagger' ? t('ui.arremesso.forca_ou_destreza') : t('ui.arremesso.destreza'));
+    const atributo = _weaponAttributeKey(player, item, true) === 'str_'
+      ? t('ui.arremesso.forca') : t('ui.arremesso.destreza');
     if(item.throw_range){
       add({
         id: `arremesso_arma_${slot}`,
@@ -32577,10 +35131,7 @@ function _weaponThrowSkillEntries(player){
 }
 
 function _weaponThrowStatLabel(item){
-  if(!item) return t('ui.atributo.sigla.dex');
-  if(item.granted_ability === 'arremesso_bruto' || item.id === 'machado_basico') return t('ui.atributo.sigla.str_');
-  if(item.finesse || item.id === 'dagger') return t('ui.atributo.sigla.str_') + '/' + t('ui.atributo.sigla.dex');
-  return t('ui.atributo.sigla.dex');
+  return t(_weaponAttributeKey({}, item, true) === 'str_' ? 'ui.atributo.sigla.str_' : 'ui.atributo.sigla.dex');
 }
 
 function _weaponThrowSkillBtn(me, skill){
@@ -32612,6 +35163,7 @@ function _weaponThrowSkillBtn(me, skill){
   const btn = document.createElement('button');
   btn.className = 'skill-btn weapon-throw-skill';
   btn.disabled = !podeAgir;
+  if(item?.throw_range) btn.dataset.alcance = String(item.throw_range + _bonusAlcanceArremessoCli(me));
   btn.innerHTML = `
     <div class="skill-info">
       <div class="skill-name">${abilityIconHtml(skill, skill.icon || '🎯')} ${skill.name}</div>
@@ -32632,6 +35184,7 @@ function _thunderPulseWeaponSkillBtn(me, skill){
   const btn = document.createElement('button');
   btn.className = 'skill-btn' + (restante > 0 ? ' skill-cooldown' : '');
   btn.disabled = !podeUsar;
+  btn.dataset.areaRaio = '1';
   const recarga = restante > 0
     ? ` <small style="color:#e07060;font-size:.65rem;">⏱️ ${t('ui.tecnica.recarrega_em', {n:restante})}</small>` : '';
   btn.innerHTML = `<div class="skill-info"><div class="skill-name">${abilityIconHtml(skill, '⚡')} ${skill.name}${recarga}</div>
@@ -32655,6 +35208,7 @@ function _solarFlareWeaponSkillBtn(me, skill){
   const btn = document.createElement('button');
   btn.className = 'skill-btn' + (restante > 0 ? ' skill-cooldown' : '');
   btn.disabled = !podeUsar;
+  btn.dataset.areaRaio = '1';
   const recarga = restante > 0
     ? ` <small style="color:#e07060;font-size:.65rem;">⏱️ ${t('ui.tecnica.recarrega_em', {n:restante})}</small>` : '';
   btn.innerHTML = `<div class="skill-info"><div class="skill-name">${abilityIconHtml(skill, '☀️')} ${skill.name}${recarga}</div>
@@ -32807,7 +35361,7 @@ function _clickTileHorizonShockWeapon(tx, ty){
 }
 
 function _repeatingCrossbowWeaponSkillBtn(me, skill){
-  const item = me.gear?.weapon || me.weapon || {};
+  const item = {...(me.weapon || {}), ...(me.gear?.weapon || {})};
   const state = GS.gameState;
   const round = Number(state?.round ?? state?.round_num ?? 1) || 1;
   const readyRound = Number(item.repeating_crossbow_ready_round || 0) || 0;
@@ -32826,16 +35380,16 @@ function _repeatingCrossbowWeaponSkillBtn(me, skill){
   btn.disabled=!enabled;
   const cooldown=remaining>0?` <small style="color:#e07060;font-size:.65rem;">⏱️ ${t('ui.tecnica.recarrega_em',{n:remaining})}</small>`:'';
   btn.innerHTML=`<div class="skill-info"><div class="skill-name">🏹 ${skill.name}${cooldown}</div><div class="skill-desc">${skill.description||''}</div></div><div class="skill-cost">${remaining>0?`${remaining}r`:'🏹'}</div>`;
-  btn.onclick=beginRepeatingCrossbowWeapon;
+  btn.onclick=()=>{ fecharMenuHabilidades(); fecharMenuMagias(); beginRepeatingCrossbowWeapon(); };
   return btn;
 }
 
 function beginRepeatingCrossbowWeapon(){
   getAudioContext();
-  const state=GS.gameState, me=GS.me, item=me?.gear?.weapon||me?.weapon;
+  const state=GS.gameState, me=GS.me, item={...(me?.weapon||{}), ...(me?.gear?.weapon||{})};
   if(!state||!me||!item?.repeating_crossbow) return;
   const range=Number(item.range||6), origin=me.pos||[0,0], tiles=new Set(), targets=new Set();
-  for(let y=0;y<state.map_h;y++) for(let x=0;x<state.map_w;x++){
+  for(let y=0;y<(state.tiles?.length||0);y++) for(let x=0;x<(state.tiles[y]?.length||0);x++){
     const dx=x-origin[0], dy=y-origin[1];
     if((dx===0)===(dy===0) || Math.abs(dx+dy)>range) continue;
     if(!GS.hasLineOfSight(state,origin[0],origin[1],x,y)) continue;
@@ -33175,6 +35729,64 @@ function closeTargetModal(){
   $('target-modal').classList.remove('open');
 }
 
+// ── Resumo da missão ─────────────────────────────────────────────────────────
+// O servidor manda o resumo ao encerrar a missão (mission_summary) ou junto do
+// fim de jogo (game_over.resumo). Se ainda há slides de encerramento para ver,
+// o quadro espera eles fecharem (_resumoAposHistoria).
+let _resumoPendente = null;
+const _RESUMO_ICONE = {xp:'✨', ouro:'🪙', itens:'🎒', dano:'⚔️', maior_golpe:'💥', abates:'💀', cura:'✚'};
+function _mostrarResumoMissao(resumo){
+  if(!resumo || !Array.isArray(resumo.herois) || !resumo.herois.length) return;
+  if(GS.pendingStory && GS.pendingStory()){ _resumoPendente = resumo; return; }
+  _resumoPendente = null;
+  document.getElementById('resumo-missao')?.remove();
+  const linhas = GS.linhasResumoMissao(resumo);
+  const fmt = n => (n > 0 ? '+' : '') + n;
+  const html = linhas.map(l => {
+    const retrato = HERO_PORTRAIT_PATHS[l.classId]
+      ? `<img class="resumo-retrato" src="${_esc(_imgURL(HERO_PORTRAIT_PATHS[l.classId], 128))}" alt="">`
+      : '<span class="resumo-retrato"></span>';
+    // Líder da categoria: "Maior golpe". Marca pessoal: "Marca pessoal: dano",
+    // para não parecer que liderou o que outro herói liderou.
+    const rotulo = l.tituloTipo === 'pessoal'
+      ? t('ui.resumo.pessoal', {marca: t('ui.resumo.marca.' + l.titulo)})
+      : t('ui.resumo.titulo_heroi.' + l.titulo);
+    const titulo = l.titulo
+      ? `<span class="resumo-titulo${l.tituloTipo === 'pessoal' ? ' is-pessoal' : ''}">${_esc(rotulo)}</span>`
+      : `<span class="resumo-titulo resumo-sem">${_esc(t('ui.resumo.sem_destaque'))}</span>`;
+    const nums = l.numeros.map(n => {
+      const v = (n.id === 'xp' || n.id === 'ouro') ? fmt(n.valor) : String(n.valor);
+      return `<span class="resumo-num${n.id === l.titulo ? ' is-destaque' : ''}" title="${_esc(t('ui.resumo.stat.' + n.id))}">`
+        + `${_RESUMO_ICONE[n.id] || ''} <b>${_esc(v)}</b> ${_esc(t('ui.resumo.stat.' + n.id))}</span>`;
+    }).join('');
+    return `<div class="resumo-heroi">${retrato}<div class="resumo-corpo">`
+      + `<div class="resumo-nome"><strong>${_esc(l.nome)}</strong>${titulo}</div>`
+      + `<div class="resumo-nums">${nums}</div></div></div>`;
+  }).join('');
+  const vitoria = resumo.resultado !== 'derrota';
+  const ov = document.createElement('div');
+  ov.id = 'resumo-missao';
+  ov.className = vitoria ? 'is-vitoria' : 'is-derrota';
+  ov.innerHTML = `<div class="resumo-caixa" role="dialog" aria-modal="true">`
+    + `<h2>${_esc(t('ui.resumo.titulo'))}</h2>`
+    + `<div class="resumo-resultado">${_esc(t(vitoria ? 'ui.resumo.vitoria' : 'ui.resumo.derrota'))}</div>`
+    + `<div class="resumo-lista">${html}</div>`
+    + `<button type="button" class="resumo-fechar" data-gamepad-action="activate">${_esc(t('ui.resumo.fechar'))}</button></div>`;
+  ov.querySelector('.resumo-fechar').onclick = () => ov.remove();
+  document.body.appendChild(ov);
+}
+// Chamada quando os slides de história fecham: mostra o resumo que esperava.
+function _resumoAposHistoria(){
+  if(_resumoPendente) _mostrarResumoMissao(_resumoPendente);
+}
+GS.on('missionSummary', msg => _mostrarResumoMissao(msg));
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && document.getElementById('resumo-missao')){
+    document.getElementById('resumo-missao').remove();
+    e.preventDefault(); e.stopPropagation();
+  }
+}, true);
+
 function handleGameOver(msg){
   _ambienciaParar();
   setTimeout(()=>{
@@ -33194,6 +35806,7 @@ function handleGameOver(msg){
       $('end-msg').textContent=t('ui.fim.derrota_msg');
     }
     renderStory();   // Fase 4b: tela final da campanha (sobre o game over)
+    if(msg.resumo) _mostrarResumoMissao(msg.resumo);   // espera a história, se houver
   }, 2000);
 }
 
@@ -33277,6 +35890,10 @@ document.addEventListener('keydown', e=>{
   if(!GS.isMyTurn || !GS.gameState || GS.gameState.phase!=='playing') return;
   const me=GS.gameState.players.find(p=>p.id===GS.myPid);
   if(!me?.alive) return;
+  if(!e.repeat && !e.altKey && !e.metaKey && !(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT' || e.target.isContentEditable))){
+    if((e.key === 'z' || e.key === 'Z') && e.ctrlKey && me.pode_desfazer){ GS.desfazerMovimento(); e.preventDefault(); return; }
+    if((e.key === 'x' || e.key === 'X') && !e.ctrlKey && me.pode_esperar){ GS.esperarVez(); e.preventDefault(); return; }
+  }
   switch(e.key){
     case 'ArrowUp':    case 'w': case 'W': GS.move(0,-1); e.preventDefault(); break;
     case 'ArrowDown':  case 's': case 'S': GS.move(0,1);  e.preventDefault(); break;
@@ -33518,13 +36135,20 @@ function _gamepadRequestEndTurn(now){
   if(GS.animadoPendenteParaEncerrar(_prisSel ?? _animadoSel) != null){
     _clearGamepadEndTurnConfirm();
     _gamepadRumble('endTurn');
-    endTurn();
+    endTurn({semBussola: true});
+    return;
+  }
+  if(_bussola) return;   // a bússola já está aberta: o controle dela cuida da confirmação
+  if(_bussolaCabe()){
+    _clearGamepadEndTurnConfirm();
+    _gamepadRumble('target');
+    endTurn();   // abre a bússola; escolher a direção e confirmar substitui o aperto duplo
     return;
   }
   if(now <= _gamepadEndTurnConfirmUntil){
     _clearGamepadEndTurnConfirm();
     _gamepadRumble('endTurn');
-    endTurn();
+    endTurn({semBussola: true});
     return;
   }
   _gamepadEndTurnConfirmUntil = now + GAMEPAD_END_TURN_CONFIRM_MS;
@@ -34819,6 +37443,18 @@ function _gamepadShortcutEntryFromFocus(){
   const focused = _gamepadUi.focusEl?.isConnected ? _gamepadUi.focusEl : document.activeElement;
   return _atalhoEntryFromElement(focused?.closest?.('[data-shortcut-kind]'));
 }
+function _gamepadDesfazerEsperar(pad){
+  const hero = GS.me;
+  if(_gamepadButtonEdge(pad, 1)){
+    if(GS.isMyTurn && hero?.pode_desfazer && GS.desfazerMovimento()) toast(t('ui.gamepad.desfeito'), 'var(--green)');
+    return true;
+  }
+  if(_gamepadButtonEdge(pad, 0)){
+    if(GS.isMyTurn && hero?.pode_esperar && GS.esperarVez()) toast(t('ui.gamepad.esperando'), 'var(--green)');
+    return true;
+  }
+  return false;
+}
 function _gamepadUseOrAssignShortcut(slot){
   const entry = _gamepadShortcutEntryFromFocus();
   const menu = _gamepadCharacterMenuKind();
@@ -34890,6 +37526,11 @@ function _pollGamepad(now){
   if(playing && _solucaoMecanismoPreview){
     if(_gamepadButtonEdge(pad, _gamepadBinding('confirm'))) _confirmarPreviewSolucaoMecanismo();
     else if(_gamepadButtonEdge(pad, _gamepadBinding('cancel'))) _cancelarPreviewSolucaoMecanismo();
+    _gamepadInput.buttons = Array.from(pad.buttons, button => !!button.pressed);
+    return;
+  }
+  if(inDungeon && _bussola){
+    _bussolaGamepad(pad);
     _gamepadInput.buttons = Array.from(pad.buttons, button => !!button.pressed);
     return;
   }
@@ -35059,6 +37700,10 @@ function _pollGamepad(now){
     } else if(_gamepadButtonEdge(pad, 3)){
       shortcutHandled = _gamepadUseOrAssignShortcut(9);
     }
+  }
+  // L2 + B desfaz o último movimento; L2 + A espera (adia a vez). O servidor decide se vale.
+  if(!shortcutHandled && !_gamepadInput.shortcutWheelConsumed && l2Held && !l1Held && !r1Held && playing){
+    shortcutHandled = _gamepadDesfazerEsperar(pad);
   }
   if(shortcutHandled){
     _clearGamepadEndTurnConfirm();
@@ -35274,7 +37919,7 @@ $('dungeon-canvas').addEventListener('mousemove', e=>{
     const canAtk=GS.isMyTurn&&myP&&!myP.action_done&&inRange&&lineClear&&GS.gameState.phase==='playing';
     const atkLabel=canAtk?`<br><span style="color:#f55">${_wRng!=null?'🏹':'⚔'} ${t('ui.tabuleiro.clique_atacar')}</span>`:'';
     tip.innerHTML=_monsterTooltipCompactHTML(monster)
-                  +_linhaPrevisaoAtaque(monster, tx, ty, myP)+atkLabel+_coberturaTooltipHTML(myP, monster, tx, ty);
+                  +_linhaPrevisaoAtaque(monster, tx, ty, myP)+atkLabel+_coberturaTooltipHTML(myP, monster, tx, ty)+_posicionalTooltipHTML(myP, monster);
     tip.style.display='block';
     tip.style.left=(e.clientX+14)+'px';
     tip.style.top=(e.clientY-10)+'px';
@@ -35472,7 +38117,7 @@ $('input-senha').addEventListener('keydown',e=>{ if(e.key==='Enter') entrarComCo
   // Só mostra a capa se a imagem carregar; senão, remove para não bloquear nada.
   const probe = new Image();
   probe.onerror = () => cover.remove();
-  probe.src = 'assets/capa.png';
+  probe.src = _assetURL('assets/capa.png');
   let dismissed = false;
   const dismiss = () => {
     if(dismissed) return;
@@ -36816,6 +39461,8 @@ function _coletarEfeitosAtivos(state, player, incluirLocais = true){
     golpe_devastador:t('ui.hud.golpe_devastador'), furia_berserker:t('ui.hud.furia_berserker'),
     aprimorar_magia:t('ui.hud.aprimorar_magia'), estender_magia:t('ui.hud.estender_magia'),
     fortalecer_magia:t('ui.hud.fortalecer_magia'), aumento_ca_temporario:t('ui.hud.ca_temporaria'),
+    // Habilidade de classe do Pedro: não está em player.skills nem no catálogo da Guilda.
+    animar_mortos:t('ui.animar.nome_curto'), senhor_da_morte:t('ui.animar.senhor_da_morte'),
   };
   const nomeSkill = id => {
     const h = window._menuHabilidadesDados?.[id]
@@ -36890,6 +39537,8 @@ function _coletarEfeitosAtivos(state, player, incluirLocais = true){
   if(player.visao_escuro_missao) addMagic('visao_escuro');
   if(Number(player.barreira_arcana_rodadas || 0) > 0) addMagic('barreira_arcana', player.barreira_arcana_rodadas);
   if(Number(player.protecao_rodadas || 0) > 0) addMagic('protecao_energia', player.protecao_rodadas);
+  if(Number(player.maldicao_corpo_pesado_rodadas || 0) > 0)
+    addMagic('maldicao_corpo_pesado', player.maldicao_corpo_pesado_rodadas);
   if(Number(player.invisivel_magico_rodadas || 0) > 0 && player.invisivel_magico) addMagic('invisibilidade', player.invisivel_magico_rodadas);
   if(Number(player.velocidade_rodadas || 0) > 0) addMagic('velocidade', player.velocidade_rodadas);
   if(Number(player.regen_pool || 0) > 0) addMagic('regeneracao_magica');
@@ -36951,7 +39600,7 @@ function _renderEfeitosAtivos(state = GS.gameState){
   if(!hud) return;
   const telaJogo = document.getElementById('screen-game')?.classList.contains('active');
   const player = state?.players?.find(p => p.id === GS.myPid && !p.is_master);
-  if(!telaJogo || !player || player.alive === false){
+  if(!telaJogo || !player || player.alive === false || (!state.test_mode && !GS.isMyTurn)){
     hud.hidden = true;
     hud.innerHTML = '';
     return;
@@ -37050,7 +39699,7 @@ function _efeitoIconImg2D(src){
     if(!mode3D && GS.gameState) renderMap(GS.gameState);
   };
   img.onerror = () => { img._lfhIconReady = false; img._lfhIconFailed = true; };
-  img.src = src;
+  img.src = _assetURL(src);
   _efeitoIconImgs2D.set(src, img);
   return img;
 }
@@ -37198,7 +39847,7 @@ function _efeitoIconTexture3D(T, efeito){
       if(mode3D && g3 && GS.gameState) renderMap3D(GS.gameState);
     };
     img.onerror = () => desenhar(null);
-    img.src = info.src;
+    img.src = _assetURL(info.src);
     if(img.complete){
       if(img.naturalWidth) desenhar(img);
       else desenhar(null);
@@ -37657,6 +40306,8 @@ function _audioPanelEnsure(){
     +       '<p data-i18n-html="ui.ajuda.fome_sede"></p>'
     +       '<p data-i18n-html="ui.ajuda.camera"></p>'
     +       '<p data-i18n-html="ui.ajuda.intencao"></p>'
+    +       '<p data-i18n-html="ui.ajuda.direcao"></p>'
+    +       '<p data-i18n-html="ui.ajuda.desfazer_esperar"></p>'
     +     '</div>'
     +     '<section class="cfg-help-controller"><h4 data-i18n="ui.ajuda.joystick_titulo">🎮 Joystick</h4>'
     +       '<p data-i18n-html="ui.ajuda.joystick_turno"></p><p data-i18n-html="ui.ajuda.joystick_camera"></p><p data-i18n-html="ui.ajuda.joystick_menu"></p>'
@@ -37677,6 +40328,16 @@ function _audioPanelEnsure(){
     +       '<option value="off" data-i18n="ui.menu.intencao.off">Desligada</option>'
     +       '<option value="grupo" data-i18n="ui.menu.intencao.grupo">Ameaças ao meu grupo</option>'
     +       '<option value="todas" data-i18n="ui.menu.intencao.todas">Todas</option></select></label>'
+    +     '<label class="cfg-access-check"><span data-i18n="ui.menu.bussola">Direção ao encerrar o turno</span> <select id="cfg-bussola-sel">'
+    +       '<option value="combate" data-i18n="ui.menu.bussola.combate">Só em combate</option>'
+    +       '<option value="sempre" data-i18n="ui.menu.bussola.sempre">Sempre</option>'
+    +       '<option value="nunca" data-i18n="ui.menu.bussola.nunca">Nunca</option></select></label>'
+    +     '<label class="cfg-access-check"><span data-i18n="ui.menu.avisos_cond">Avisos de condições</span> <select id="cfg-avisos-cond-sel">'
+    +       '<option value="primeira" data-i18n="ui.menu.avisos_cond.primeira">Janela só na 1ª vez</option>'
+    +       '<option value="sempre" data-i18n="ui.menu.avisos_cond.sempre">Sempre janela</option>'
+    +       '<option value="curto" data-i18n="ui.menu.avisos_cond.curto">Só aviso curto</option></select></label>'
+    +     '<small data-i18n="ui.menu.avisos_cond_dica" style="display:block;margin:2px 0 6px;opacity:.7;font-size:.7rem;">Silêncio, Agarrado, Derrubado, prisões, Presença Aterradora e Sangramento: a janela completa explica a condição na 1ª vez; depois vira um aviso curto. Armadilhas, dano e morte sempre abrem a janela.</small>'
+    +     '<small data-i18n="ui.menu.bussola_dica" style="display:block;margin:2px 0 6px;opacity:.7;font-size:.7rem;">Quando perguntar para onde o herói olha. Lições de treinamento sempre perguntam quando precisam.</small>'
     +     '<small data-i18n="ui.menu.intencao_dica" style="display:block;margin:2px 0 6px;opacity:.7;font-size:.7rem;">Mostra setas de quem cada monstro atacaria agora. Tecla T alterna.</small>'
     +     '<button id="cfg-visao-host-btn" style="width:100%;padding:8px;background:rgba(30,48,62,.7);border:1px solid #6da7bd88;border-radius:6px;color:#d7f0f8;font-family:inherit;font-size:.8rem;cursor:pointer;"></button>'
     +     '<small id="cfg-visao-note" style="display:block;margin-top:5px;opacity:.72;"></small>'
@@ -37776,6 +40437,10 @@ function _audioPanelEnsure(){
   };
   wrap.querySelector('#cfg-intencao-sel').value = _intencaoModo;
   wrap.querySelector('#cfg-intencao-sel').onchange = (e) => { _setIntencaoModo(e.target.value); };
+  wrap.querySelector('#cfg-avisos-cond-sel').value = _avisosCondModo;
+  wrap.querySelector('#cfg-avisos-cond-sel').onchange = (e) => { _setAvisosCondModo(e.target.value); };
+  wrap.querySelector('#cfg-bussola-sel').value = _bussolaModo;
+  wrap.querySelector('#cfg-bussola-sel').onchange = (e) => { _setBussolaModo(e.target.value); };
   const _enviarRitmo = () => {
     const state=GS.gameState||GS.cityState;
     if(!state || !GS.souAnfitriao(state.host)){ toast(t('ui.menu.ritmo_so_host'),'var(--red)'); _refreshVelocidadeInimigosOption(); return; }
@@ -38093,7 +40758,10 @@ function _handleAltitudeWheel(event){
   const rightHeld = _mouseRightHeld || ((Number(event.buttons) || 0) & 2) === 2;
   if(!rightHeld) return;
   const player = _localFlightPlayer();
-  if(!player || !GS.isMyTurn){
+  const heroi = !!(player && GS.isMyTurn);
+  // Sem herói voador na vez: o Mestre com um monstro voador na janela Manual usa o mesmo gesto.
+  const monstro = !heroi && GS.isMyTurn && GS.gameState && GS.monstroDaBarraMestre(GS.gameState);
+  if(!heroi && !(monstro && monstro.voo)){
     return;
   }
   event.preventDefault();
@@ -38107,7 +40775,8 @@ function _handleAltitudeWheel(event){
   const now = performance.now();
   if(now < _mouseAltitudeWheelAt) return;
   _mouseAltitudeWheelAt = now + 125;
-  GS.alterarAltura(deltaY < 0 ? 1 : -1);
+  if(heroi) GS.alterarAltura(deltaY < 0 ? 1 : -1);
+  else _barraMestreAltura(deltaY < 0 ? 1 : -1);
 }
 
 // Coordenador único dos loops visuais de combate/magia. Em 3D os callbacks
@@ -42577,8 +45246,9 @@ function _bolaFogoAnimFromMessage(msg){
     areaTiles: (msg.area_tiles || []).filter(p => Array.isArray(p) && p.length >= 2)
       .map(p => [Number(p[0]), Number(p[1])]),
     areaRadius: Number(msg.area_radius) || 1,
+    impactOnly: !!msg.impact_only,
     travelMs, explosionMs, start: performance.now(),
-    duration: travelMs + explosionMs + 120,
+    duration: msg.impact_only ? explosionMs + 120 : travelMs + explosionMs + 120,
     seed: (origin[0] * 73856093) ^ (origin[1] * 19349663) ^ (target[0] * 83492791) ^ Date.now(),
     explosionPlayed: false,
     group: null, ball: null, glow: null, inner: null, trail: [], ballFlames: [],
@@ -42619,6 +45289,11 @@ function _zonaFogoLiberada(zona){
 
 function _bolaFogoProgress(anim, now){
   const elapsed = Math.max(0, now - anim.start);
+  if(anim.impactOnly) return {
+    elapsed, flight:1,
+    explosion:Math.max(0,Math.min(1,elapsed/anim.explosionMs)),
+    exploding:true
+  };
   return {
     elapsed,
     flight: Math.min(1, elapsed / anim.travelMs),
@@ -42731,9 +45406,11 @@ function _bolaFogoUpdate3D(anim, now){
   }
   anim.burst.visible = p.exploding;
   if(p.exploding){
-    const e = p.explosion, fade = Math.sin(Math.PI * e), grow = .55 + e * 1.65;
+    const e = p.explosion, fade = Math.sin(Math.PI * e), radius=anim.areaRadius;
+    const areaScale=anim.impactOnly ? (radius*2+1)/3 : 1;
+    const grow = (.55 + e * 1.65) * areaScale;
     anim.burst.position.set(anim.target[0], .72, anim.target[1]);
-    anim.burstRing.scale.setScalar(grow); anim.burstRing2.scale.setScalar(.75 + e * 2.2);
+    anim.burstRing.scale.setScalar(grow); anim.burstRing2.scale.setScalar((.75 + e * 2.2) * areaScale);
     anim.burstRing.material.opacity = .92 * fade; anim.burstRing2.material.opacity = .72 * fade;
     anim.burstFlash.scale.setScalar(.45 + fade * 1.45); anim.burstFlash.material.opacity = .72 * fade;
     for(let i = 0; i < anim.areaMeshes.length; i++) anim.areaMeshes[i].material.opacity = .15 + .30 * fade;
@@ -42741,13 +45418,13 @@ function _bolaFogoUpdate3D(anim, now){
       const a = _bolaFogoHash(anim.seed + i * 19) * Math.PI * 2;
       const speed = .42 + _bolaFogoHash(anim.seed + i * 31) * .92;
       const lift = .18 + _bolaFogoHash(anim.seed + i * 43) * .72;
-      const r = speed * (e * .78);
+      const r = speed * (e * .78) * areaScale;
       anim.burstParticles[i].position.set(Math.cos(a) * r, .08 + lift * e, Math.sin(a) * r);
       anim.burstParticles[i].material.opacity = .9 * (1 - e);
     }
     for(let i = 0; i < anim.burstFlames.length; i++){
       const a = _bolaFogoHash(anim.seed + i * 59) * Math.PI * 2;
-      const r = .14 + e * (.34 + _bolaFogoHash(anim.seed + i * 67) * .55);
+      const r = .14 + e * (.34 + _bolaFogoHash(anim.seed + i * 67) * .55) * areaScale;
       const flame = anim.burstFlames[i];
       flame.position.set(Math.cos(a) * r, .08 + e * (.10 + (i % 3) * .06), Math.sin(a) * r);
       flame.rotation.z = Math.cos(a) * .65;
@@ -42808,7 +45485,9 @@ function _bolaFogoDraw2D(ctx, state, anim, now){
     }
   }
   if(p.exploding && visible(anim.target)){
-    const e = p.explosion, fade = Math.sin(Math.PI * e), tx = anim.target[0] * CELL + CELL / 2, ty = anim.target[1] * CELL + CELL / 2;
+    const e = p.explosion, fade = Math.sin(Math.PI * e);
+    const areaScale=anim.impactOnly ? (anim.areaRadius*2+1)/3 : 1;
+    const tx = anim.target[0] * CELL + CELL / 2, ty = anim.target[1] * CELL + CELL / 2;
     for(const tile of _bolaFogoAreaTiles(anim)){
       if(!visible(tile)) continue;
       const cx = tile[0] * CELL + CELL / 2, cy = tile[1] * CELL + CELL / 2;
@@ -42821,7 +45500,8 @@ function _bolaFogoDraw2D(ctx, state, anim, now){
     // inclinações diferentes, em vez de um halo circular uniforme.
     for(let i = 0; i < 14; i++){
       const a = _bolaFogoHash(anim.seed + i * 73) * Math.PI * 2;
-      const baseR = CELL * (.32 + e * .48), tipR = baseR + CELL * (.18 + _bolaFogoHash(anim.seed + i * 79) * .48) * (1 - e * .22);
+      const baseR = CELL * (.32 + e * .48) * areaScale;
+      const tipR = baseR + CELL * (.18 + _bolaFogoHash(anim.seed + i * 79) * .48) * (1 - e * .22) * areaScale;
       const bx = tx + Math.cos(a) * baseR, by = ty + Math.sin(a) * baseR;
       const tx2 = tx + Math.cos(a) * tipR, ty2 = ty + Math.sin(a) * tipR - CELL * (.08 + .20 * (1 - e));
       const width = CELL * (.055 + (i % 3) * .018), sway = Math.sin(now / (70 + i * 3) + i) * CELL * .035;
@@ -42837,11 +45517,11 @@ function _bolaFogoDraw2D(ctx, state, anim, now){
     ctx.fillStyle = hot; ctx.beginPath(); ctx.arc(tx, ty, CELL * (.38 + fade * .45), 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = `rgba(255,205,80,${(.92 * fade).toFixed(3)})`; ctx.lineWidth = Math.max(3, CELL * .07);
     ctx.shadowColor = '#ff4b00'; ctx.shadowBlur = CELL * .45;
-    ctx.beginPath(); ctx.arc(tx, ty, CELL * (.25 + e * 1.10), 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(tx, ty, CELL * (.25 + e * 1.10) * areaScale, 0, Math.PI * 2); ctx.stroke();
     ctx.strokeStyle = `rgba(255,80,0,${(.65 * fade).toFixed(3)})`; ctx.lineWidth = Math.max(2, CELL * .045);
-    ctx.beginPath(); ctx.arc(tx, ty, CELL * (.44 + e * 1.45), 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(tx, ty, CELL * (.44 + e * 1.45) * areaScale, 0, Math.PI * 2); ctx.stroke();
     for(let i = 0; i < 18; i++){
-      const a = _bolaFogoHash(anim.seed + i * 19) * Math.PI * 2, r = CELL * (.18 + e * (.45 + _bolaFogoHash(anim.seed + i * 31) * .70));
+      const a = _bolaFogoHash(anim.seed + i * 19) * Math.PI * 2, r = CELL * (.18 + e * (.45 + _bolaFogoHash(anim.seed + i * 31) * .70)) * areaScale;
       const sx = tx + Math.cos(a) * r, sy = ty + Math.sin(a) * r - e * CELL * .24;
       ctx.fillStyle = `rgba(255,${120 + (i % 3) * 35},25,${(.88 * (1-e)).toFixed(3)})`;
       ctx.beginPath(); ctx.arc(sx, sy, Math.max(1.5, CELL * (.025 + (i % 3) * .012)), 0, Math.PI * 2); ctx.fill();
@@ -42893,7 +45573,7 @@ function _tickBolaFogo(now){
       _tocarSomBolaFogoExplosao(anim);
       // A explosão começa no centro do alvo: só agora os dados da magia
       // podem entrar em cena.
-      _liberarDadosMagia();
+      if(!anim.impactOnly) _liberarDadosMagia();
       // Libera a zona persistente exatamente no frame em que a explosão começa
       // também no 3D (no 2D o redraw abaixo já ocorre continuamente).
       if(mode3D && GS.gameState) renderMap3D(GS.gameState);
@@ -42914,6 +45594,17 @@ function _receberAnimacaoBolaFogo(msg){
   if(!msg || msg.spell_id !== 'bola_fogo') return;
   const anim = _bolaFogoAnimFromMessage(msg); _bolaFogoAnims.push(anim);
   _tocarSomBolaFogoDisparo(anim); _garantirLoopBolaFogo();
+}
+
+function _receberExplosaoDeBarrilEmChamas(msg){
+  if(!msg || !Number.isFinite(Number(msg.cx)) || !Number.isFinite(Number(msg.cy))) return;
+  const center=[Number(msg.cx),Number(msg.cy)];
+  const anim=_bolaFogoAnimFromMessage({
+    origin:center,target:center,area_tiles:msg.tiles||[],
+    area_radius:msg.raio||2,travel_ms:1,
+    explosion_ms:msg.duracao_ms||900,impact_only:true,
+  });
+  _bolaFogoAnims.push(anim); _garantirLoopBolaFogo();
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -44381,7 +47072,7 @@ function _requiemFinalSyncFromState(state){
     }
   }
   for(const anim of _requiemFinalAnims){
-    if(!ativos.has(anim.id)&&!anim.endingAt)anim.endingAt=now;
+    if(!ativos.has(anim.id)&&!anim.endingAt&&now >= (anim.pulseUntil || 0))anim.endingAt=now;
   }
   if(created&&!_requiemFinalRaf)_requiemFinalRaf=_scheduleVisualFrame(_tickRequiemFinal);
 }
@@ -44483,6 +47174,7 @@ function _requiemFinalDraw2D(ctx,state,anim,now){
 function _tickRequiemFinal(now){
   let active=false;const state=GS.gameState;
   for(let i=_requiemFinalAnims.length-1;i>=0;i--){const anim=_requiemFinalAnims[i],attackEnd=anim.attackStart?anim.attackStart+anim.attackMs:0;
+    if(anim.pulseUntil && now >= anim.pulseUntil && !anim.endingAt) anim.endingAt=anim.pulseUntil;
     if(anim.endingAt&&now>Math.max(anim.endingAt+REQUIEM_FINAL_END_FADE_MS,attackEnd)){_requiemFinalDispose3D(anim);_requiemFinalAnims.splice(i,1);continue;}
     active=true;if(mode3D&&g3)_requiemFinalUpdate3D(anim,now,state);
   }
@@ -44502,6 +47194,7 @@ function _receberAnimacaoRequiemFinal(msg){
     if(!anim){anim=_requiemFinalMakeAnim(msg);_requiemFinalAnims.push(anim);}
     if(Array.isArray(msg.target_pos))anim.pos=msg.target_pos.map(Number);
     anim.endingAt=0;anim.endedByEvent=false;anim.attackStart=now;anim.attackMs=Math.max(360,Number(msg.attack_ms)||REQUIEM_FINAL_ATTACK_MS);
+    if(msg.pulse_only) anim.pulseUntil=now+anim.attackMs;
   }else if(msg.phase==='end'&&anim){anim.endingAt=now;anim.endedByEvent=true;}
   if((msg.phase==='start'||msg.phase==='attack')&&!_requiemFinalRaf)
     _requiemFinalRaf=_scheduleVisualFrame(_tickRequiemFinal);
@@ -45181,8 +47874,10 @@ function _dominarMenteProgress(anim, now){
 function _dominarMenteTargetState(anim){
   const monsters = GS.gameState && Array.isArray(GS.gameState.monsters) ? GS.gameState.monsters : [];
   const monster = monsters.find(m => m && String(m.id) === String(anim.targetId));
-  if(monster || anim.spellId !== 'dominar_morto_vivo') return monster || null;
   const players = GS.gameState && Array.isArray(GS.gameState.players) ? GS.gameState.players : [];
+  if(monster) return monster;
+  if(anim.spellId === 'comando') return players.find(p => String(p.id) === String(anim.targetId)) || null;
+  if(anim.spellId !== 'dominar_morto_vivo') return null;
   for(const player of players){
     const animado = (player.animados || []).find(a => a && String(a.id) === String(anim.targetId));
     if(animado) return animado;
@@ -45203,6 +47898,7 @@ function _dominarMentePersistente(anim, now){
     const controle = GS.gameState && GS.gameState.command_control;
     ativo = !!(target && target.hp > 0 && (
       String(target.comando_pendente_pid || '') === String(anim.casterId)
+      || String(target.comando_harpia_por || '') === String(anim.casterId)
       || (controle && String(controle.mid) === String(anim.targetId)
           && String(GS.gameState.command_control_pid || '') === String(anim.casterId))
     ));
@@ -48103,6 +50799,15 @@ function init3D(state){
   const spellReageAlvoMeshes = _mkOverlayPool(_mkPlano(new T.RingGeometry(TW * 0.40, TW * 0.495, 28),
     new T.MeshBasicMaterial({ color: 0xff2d55, opacity: 0.95, transparent: true, depthWrite: false, side: T.DoubleSide }),
     0.0165, _ehChao));
+  // Prévia de quem a área atinge: anel laranja (inimigo), vermelho (aliado ferido), verde (beneficiado).
+  const _anelAtingido = (hex, y) => _mkOverlayPool(_mkPlano(new T.RingGeometry(TW * 0.36, TW * 0.46, 28),
+    new T.MeshBasicMaterial({ color: hex, opacity: 0.95, transparent: true, depthWrite: false, side: T.DoubleSide, toneMapped: false }),
+    y, _ehChao));
+  const spellAtingidoMeshes = {
+    inimigo: _anelAtingido(0xff8c1a, 0.0170),
+    aliado: _anelAtingido(0xff2d55, 0.0172),
+    beneficiado: _anelAtingido(0x5fe08a, 0.0171),
+  };
 
   // ── Fogo persistente da Bola de Fogo: 1 brilho + 5 chamas + 14 brasas ────────
   // Eram 21 objetos com geometria e material PRÓPRIOS por casa de chão — 18.522
@@ -49094,7 +51799,7 @@ function init3D(state){
     weaponRangeMeshes,
     masterAttackRangeMeshes, masterAttackZoneMeshes, inspectorAttackMeshes, inspectorMoveMeshes, masterFootprintMeshes,
     masterHistoryAttackerMeshes, masterHistoryTargetMeshes,
-    spellRangeMeshes, spellZonaMeshes, spellDoubleMeshes, spellAreaMeshes, spellTargetMeshes, spellReageMeshes, spellReageAlvoMeshes, spellLivingFlameBaixoFx, spellEscuridaoMeshes, spellSilencioMeshes, spellFireFx, spellLivingFlameFx,
+    spellRangeMeshes, spellZonaMeshes, spellDoubleMeshes, spellAreaMeshes, spellTargetMeshes, spellReageMeshes, spellReageAlvoMeshes, spellAtingidoMeshes, spellLivingFlameBaixoFx, spellEscuridaoMeshes, spellSilencioMeshes, spellFireFx, spellLivingFlameFx,
     dustPts, dustVel: _dVel, dustXZ: _dXZ, dustY: _dY,
     dustCount: DUST_N, dustCeil: DUST_CEIL,
     W, H, boardVisualSig, animFrame:null, resizeObs,
@@ -49443,6 +52148,8 @@ function dispose3D(){
   if(window.CombatScene) CombatScene.reset();
   _projetilLimparTodos();
   _intencoesDispose3D();
+  _marcasFrenteDispose3D();
+  _setoresDispose3D();
   _reacoes3DDispose();
   for(const anim of _duetoMarcialAnims) _duetoMarcialDispose3D(anim);
   for(const fx of g3._duetoFantasmaSombras?.values() || [])
@@ -50008,6 +52715,8 @@ function startLoop3D(){
     _updateFumaca3D(now);
     _updateSombras3D(now);
     _updateChamasFx3D(now);
+    _syncLootBadges3D();
+    _updateAchados3D(now);
     _updateCongelamentoFx3D(now);
     _updateServosTom3D();
 
@@ -50216,6 +52925,8 @@ function startLoop3D(){
     _intencoesAtualizar3D();
     _anelInimigo3D();
     _reacoes3DAtualizar();
+    _marcasFrenteAtualizar3D();
+    _setoresAtualizar3D();
 
     // ── Sombra direcional congelada: só redesenha o shadow map quando algo mexeu ─
     // Enquanto a cena está parada (orbitando a câmera, lendo o HUD) o mapa de
@@ -51111,6 +53822,11 @@ const SERVER_STEP_DUR_MS = 150;      // duração por casa (≥ STEP_ANIM_DELAY 
 
 function _onEntityStep(msg){
   const id = msg.id, frm = msg.from, to = msg.to;
+  if(msg.fire_trail && Array.isArray(frm) && Array.isArray(to)){
+    const proprio = String(id) === String(GS.myPid);
+    if(proprio || _combatFeedbackVisible({pos:to}, GS.gameState))
+      _spawnPositiveBurst({pos:to, from:frm}, 'fire_trail', 0, 'botas_passada_flamejante');
+  }
   // Caminho próprio já animado localmente (3D): não deslizar duas vezes.
   if(msg.kind === 'player' && String(id) === String(GS.myPid) && estadoMovimento.emMovimento) return;
   // Herói no ritmo da animação local; a rajada do move_path encadeia pelo tempo.
@@ -51133,6 +53849,10 @@ function _onEntityStep(msg){
       const pousoEm = e.startTime + (e.pts.length - 2 + 0.85) * e.segDur;
       setTimeout(() => _somPassoEm(to), Math.max(0, pousoEm - performance.now()));
     }catch(err){}
+  }
+  // A câmera acompanha o monstro da vez (depois de agendar o deslize e o som do passo).
+  if(msg.kind === 'monster' && Array.isArray(to)){
+    try{ _camSeguirPassoMonstro(msg); }catch(e){ console.warn('câmera do passo:', e); }
   }
 }
 
@@ -53168,7 +55888,7 @@ function renderMap3D(state){
     state.players.map(p => [p.id, p.pos, p.altura, p.alive, p.color, p.class_id, p.pawn_override, !!p.metamorfose_ativa, p.metamorfose_forma_type, p.bau_engolido, p.fosso_oculto, !!p.invisivel_magico, !!p.petrificado, _estaParalisado(p), _invisibilidadeAnimAtiva(p.id), _queimando(p),
       p.acido_residual > 0, (p.efeitos_veneno||[]).length > 0,
       (p.animados||[]).map(a => [a.id, a.pos, a.vida_atual, a.tipo, a.image, a.porte, a.size, a.oriented, a.facing])]),
-    state.monsters.map(m => [m.type, m.pos, m.hp, m.image, !!m.metamorfose_ativa, m.metamorfose_forma_type, m.vscale, m.size, !!m.oriented, !!m.fill_footprint_3d, m.facing, _queimando(m), _estaParalisado(m),
+    state.monsters.map(m => [m.id, m.type, m.pos, m.hp, m.image, _monstroOcultadoParaJogador(m), !!m.metamorfose_ativa, m.metamorfose_forma_type, m.vscale, m.size, !!m.oriented, !!m.fill_footprint_3d, m.facing, _queimando(m), _estaParalisado(m),
     m.acido_residual > 0, (m.efeitos_veneno||[]).length > 0, !!m.petrificado, m.altura,
     !!(m.provocado && Number(m.provocado_turnos) > 0), !!m.procurando]),
     GS.refensNoMapa(state).map(pr => [pr.id, pr.pos, pr.freed, pr.image, pr.model3d]), _prisSel,
@@ -53305,7 +56025,7 @@ function renderMap3D(state){
         if(p.training_ally) f.add(_makeAprendizTag3D(p));
         return f;
       }, px, py, p.altura);
-    _sincronizarPeaoHeroi3D(_figInvis, isCur, p.facing, !!pSel);
+    _sincronizarPeaoHeroi3D(_figInvis, isCur, (_facingPreview && _facingPreview.pid === p.id) ? _facingPreview.f : p.facing, !!pSel);
     // Metamorfoseado: a direção mora no modelo de monstro, como num monstro.
     if(formaVisual) _setMonsterMeshFacing3D(_figInvis, p.facing);
     _figInvis.userData.magicalInvisible = !!p.invisivel_magico || _invisibilidadeAnimAtiva(p.id);
@@ -53578,6 +56298,80 @@ function _decorTrapBadge3D(){
   badge.renderOrder = 8;
   badge.userData.isTrapBadge = true;
   return badge;
+}
+
+// Marcador 💰 de um objeto com item/ouro a pegar (no 2D já existe como texto).
+function _decorLootBadge3D(){
+  const T = g3.T;
+  const cv = document.createElement('canvas'); cv.width = cv.height = 96;
+  const ctx = cv.getContext('2d');
+  ctx.beginPath(); ctx.arc(48, 48, 39, 0, Math.PI * 2);
+  ctx.fillStyle = '#4a3410'; ctx.fill();
+  ctx.lineWidth = 5; ctx.strokeStyle = '#ffd24a'; ctx.stroke();
+  ctx.font = '50px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('💰', 48, 52);
+  const tex = new T.CanvasTexture(cv);
+  tex._owned = true;
+  const badge = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+  badge.scale.set(0.5, 0.5, 1);
+  badge.renderOrder = 8;
+  badge.userData.isLootBadge = true;
+  return badge;
+}
+
+// Objeto com item/ouro a pegar (inclui o esconderijo já notado): marcador 💰.
+// Roda a cada quadro, e não dentro de renderMap3D, porque a malha de uma decoração
+// com modelo GLB só passa a existir quando o arquivo termina de carregar — depois do
+// estado que a trouxe — e o marcador ficaria de fora até o próximo estado.
+function _syncLootBadges3D(){
+  if(!g3?.decorMeshes || !g3.T) return;
+  for(const d of (GS.decorations || [])){
+    const mesh = g3.decorMeshes[d.id];
+    if(!mesh) continue;
+    let lb = mesh.userData && mesh.userData._lootBadge;
+    if(d.tem_loot && !lb){
+      lb = _decorLootBadge3D();
+      mesh.add(lb);
+      mesh.userData._lootBadge = lb;
+    }
+    if(lb){
+      const visivel = !!(d.tem_loot && mesh.visible);
+      if(lb.visible !== visivel) lb.visible = visivel;
+      const x = ((d.trap || d.chest_trap) && d.trap_revealed) ? 0.3 : 0;
+      if(lb.position.x !== x || lb.position.y !== 1.4) lb.position.set(x, 1.4, 0);
+    }
+  }
+}
+
+// Brilho dourado pulsando no chão do objeto recém-descoberto (some sozinho).
+function _updateAchados3D(now){
+  if(!g3?.decorMeshes || !g3.T) return;
+  const T = g3.T;
+  for(const [id, ate] of _achadosAtivos){
+    const mesh = g3.decorMeshes[id];
+    let anel = mesh?.userData?._achadoAnel;
+    if(now >= ate || !mesh){
+      if(anel){
+        mesh.remove(anel); anel.geometry.dispose(); anel.material.dispose();
+        mesh.userData._achadoAnel = null;
+      }
+      _achadosAtivos.delete(id);
+      continue;
+    }
+    if(!anel){
+      anel = new T.Mesh(new T.RingGeometry(0.42, 0.52, 48),
+        new T.MeshBasicMaterial({ color: 0xffd24a, transparent: true, side: T.DoubleSide,
+                                  depthWrite: false, toneMapped: false }));
+      anel.rotation.x = -Math.PI / 2;
+      anel.position.set(0, 0.06, 0);
+      anel.renderOrder = 7;
+      mesh.add(anel);
+      mesh.userData._achadoAnel = anel;
+    }
+    const fase = (now % 900) / 900;
+    anel.scale.setScalar(1.0 + 0.7 * fase);
+    anel.material.opacity = 0.95 * (1 - fase) * Math.min(1, (ate - now) / 800);
+  }
 }
 
 function _syncVelaTrapMarkers3D(state, exploredSet){
@@ -53976,8 +56770,8 @@ const _MONSTER_GLB_MODELS = Object.freeze({
   escravo_vampirico:  'assets/models3d/monstros/cria_vampirica.glb',
   rato_gigante:       'assets/models3d/monstros/rato_gicante.glb',
   pombo:              'assets/models3d/monstros/pombo.glb',
-  // Formas animais da Metamorfose: casam pelo `type`, porque as fichas não
-  // declaram `image` (não existe PNG destas — a arte é só o GLB).
+  // Formas animais da Metamorfose: casam pelo `type`, pois não têm PNG de
+  // miniatura; os retratos do bestiário são arquivos separados.
   rato:               'assets/models3d/monstros/rato.glb',
   gato:               'assets/models3d/monstros/gato_aventureiro.glb',
   ovelha:             'assets/models3d/monstros/ovelha.glb',
@@ -54399,7 +57193,8 @@ function _makeMonsterPawn3D(T, grp, imageName, monsterType, Y0, facing, oriented
     // 10% menores, respectivamente;
     // o Garaloux Jovem fica 20% menor e o Alfa fica 15% menor sobre a escala
     // atual (1,30 × 0,85 = 1,105).
-    const monsterVisualScale = monsterType === 'bandido' ? 1.1025
+    const monsterVisualScale = (monsterType === 'kobold_besteiro' || imageName === 'koboldbesteiro') ? 0.9606
+      : monsterType === 'bandido' ? 1.1025
       : monsterType === 'capanga' ? 0.80
       : monsterType === 'gilo_dedos_sujos' ? 0.80548125
       : monsterType === 'assassino_da_caravana' ? 0.8075
@@ -54604,6 +57399,8 @@ function _monsterFacingToRotY(facing, imageName, monsterType, glbPath) {
     'elemental_pedra',
     // O Soldado também foi exportado com a frente deslocada em 90°.
     'soldado',
+    // Miniaturas infantis da Aldeia dos Charcos: alinhar a frente ao movimento.
+    'garoto_medieval', 'garoto_loiro', 'garoto_pele_escura', 'menina_cabelos_castanhos', 'menina_pele_escura',
   ]);
   // O Mago das Trevas usa um GLB próprio que já foi girado 90° no arquivo.
   // Como sua imagem legada ainda pode ser `necromante`, esta exceção precisa
@@ -54742,10 +57539,15 @@ function _makePrisonerModel3D(T, grp, modelName, Y0, onMissing){
     const inst = template.clone();
     const box = new T.Box3().setFromObject(inst);
     const size = box.getSize(new T.Vector3());
-    const scale = Math.min(
+    const scaleBase = Math.min(
       1.78 / Math.max(size.y, 1e-3),
       0.88 / Math.max(size.x, size.z, 1e-3)
     );
+    // As quatro miniaturas infantis desta missão ficam 40% menores no tabuleiro.
+    const reduzirCriancas = new Set([
+      'garoto_medieval', 'garoto_loiro', 'garoto_pele_escura', 'menina_cabelos_castanhos', 'menina_pele_escura'
+    ]);
+    const scale = scaleBase * (reduzirCriancas.has(String(modelName || '').replace(/\.glb$/i, '')) ? 0.6 : 1);
     inst.position.set(
       -(box.min.x + box.max.x) / 2,
       -box.min.y,
@@ -57180,7 +59982,7 @@ function _csfShowPanel(classId, animate){
   const img   = document.getElementById('cs-portrait-img');
   if(frame && img){
     if(d.portrait){
-      img.src = d.portrait;
+      img.src = _assetURL(d.portrait);
       frame.classList.add('has-portrait');
       // Fade in on successful load; silently hide on error (file not saved yet)
       img.onload  = () => { frame.style.opacity = '1'; };
@@ -57463,7 +60265,7 @@ function _csApplyMasterMode(){
     mimg = document.createElement('div');
     mimg.id = 'cs-master-portrait';
     mimg.innerHTML =
-      '<img src="assets/portraits/mestre_do_jogo.jpeg" alt="Mestre do Jogo">' +
+      '<img src="' + _assetURL('assets/portraits/mestre_do_jogo.jpeg') + '" alt="' + _esc(t('ui.mestre.retrato_alt')) + '">' +
       '<div class="cs-master-cap" data-i18n="ui.mestre.mestre_do_jogo">📖 Mestre do Jogo</div>';
     // insere no mesmo container do canvas
     if(canvas && canvas.parentNode) canvas.parentNode.appendChild(mimg);
@@ -58266,7 +61068,7 @@ function on3DMouseMove(e){
     tip.innerHTML=_monsterTooltipCompactHTML(monster) +
                   _linhaPrevisaoAtaque(monster, tx, ty, myP) +
                   (canA ?`<br><span style="color:#f88">${t('ui.tabuleiro.clique_seta_atacar')}</span>` : '') +
-                  _coberturaTooltipHTML(myP, monster, tx, ty);
+                  _coberturaTooltipHTML(myP, monster, tx, ty)+_posicionalTooltipHTML(myP, monster);
     tip.style.display='block'; tip.style.left=(e.clientX+14)+'px'; tip.style.top=(e.clientY-10)+'px';
     el.style.cursor = canA ? 'crosshair' : 'default';
     g3.hoveredPos = [tx, ty];   // trigger hover-lift + vitrine light
@@ -58383,7 +61185,7 @@ function handleTileClick(tx, ty, opts){
   // `test_mode` esta guarda é falsa e o fluxo mestre normal segue intacto.
   if(_handleTesteHeroiTileClick(tx, ty)) return;
   // ── Mestre: clicar num monstro abre a ficha; o mestre não faz ações de herói ──
-  if(GS.canControlMonster()){
+  if(GS.canControlMonster() && !(GS.gameState && !GS.gameState.test_mode && _heroiDeProcuracaoEmFoco(GS.gameState))){
     const commandControl = GS.isCommandController();
     const st = GS.gameState;
     if(!commandControl && st?.test_mode && window._modoAdicionarHeroiTeste){
@@ -58393,6 +61195,7 @@ function handleTileClick(tx, ty, opts){
       window._modoAdicionarHeroiTeste = null;
       return;
     }
+    if(!commandControl && window._modoCena){ _clickTileCena(tx, ty); return; }
     if(!commandControl && window._modoImplantarReforco){
       GS.mestreImplantarReforco(window._modoImplantarReforco, tx, ty);
       window._modoImplantarReforco = null;
@@ -58423,6 +61226,9 @@ function handleTileClick(tx, ty, opts){
           toast(t('ui.hud.alvo_fora_do_alcance_deste_golpe'), 'var(--orange)'); return;
         }
       }
+      // Item no chão ao alcance do monstro da janela: o clique manda pegar (ação livre).
+      const itemChao = monM ? GS.itemDoChaoAoAlcanceDoMonstro(st, monM, tx, ty) : null;
+      if(itemChao && !commandControl){ GS.mestrePegarItem(mm.mid, itemChao.id); return; }
       if((st.master_manual_reach||[]).some(([x,y])=>x===tx&&y===ty)){
         // Assim como para os heróis, o primeiro clique apenas arma a rota e o
         // segundo confirma. O servidor continua recalculando/validando o
@@ -58826,6 +61632,13 @@ GS.on('pontoSalvo', (p) => {
 // fora da cidade/masmorra (ex.: logo após "Salvar e sair") não aparece.
 const AVISO_SALVO_INTERVALO_MS = 30000;
 let _avisoSalvoEm = -Infinity;
+GS.on('premioCatalogo', (msg) => {
+  window._premioCat = msg.itens || [];
+  if(GS.gameState && window._masterTab === 'mestre') renderMasterPanel(GS.gameState);
+});
+GS.on('rolagemMestre', (msg) => {
+  toast(`🎲 ${msg.expr}${msg.rotulo ? ` (${msg.rotulo})` : ''}: ${msg.total} · ${t('ui.mestre.rolagem.so_voce')}`, 'var(--gold)');
+});
 GS.on('saved', (msg) => {
   const tela = document.querySelector('.screen.active');
   if (!tela || !['screen-city', 'screen-game'].includes(tela.id)) return;
@@ -59214,6 +62027,9 @@ GS.on('shopResult',  msg =>
   toast(msg.msg.replace(/\*\*(.+?)\*\*/g,'$1'), 'var(--green)'));
 
 GS.on('enterDungeon', (msg) => {
+  _initiativeCameraTurn = '';
+  _initiativeCameraRequest++;
+  _camMonstroVez = ''; _camLevadaAoMonstro = false;
   // GS.on mantém um único callback por evento: as limpezas ficam nesta transição.
   _monsterKnowledgeLevels.clear();
   _reacoesFuligensLimpar();
@@ -59452,7 +62268,6 @@ GS.on('gameState', msg => {
   if(msg?.tutorial?.tour_cidade && msg.mission_complete_pending)
     _cidadeTourPendenteDoTutorial = true;
   _sincronizarFossoQuedas(msg);
-  updateInitiativeTrack(msg);
   updateTurnBrief(msg);
   // O destaque fica ativo apenas durante a escolha/execução da técnica. O
   // primeiro estado autoritativo após o ataque confirma ação/recarga e remove
@@ -59563,7 +62378,10 @@ GS.on('focoHeroi', ev => {
   if(typeof _licaoTrocarFoco === 'function') _licaoTrocarFoco();
   const st = GS.gameState;
   if(st){
-    if(!ev.auto) handleGameState(st);
+    if(!ev.auto){
+      handleGameState(st);
+      updateTurnBrief(st, false);
+    }
     const h = (st.players || []).find(p => p.id === ev.pid);
     if(h && Array.isArray(h.pos) && h.pos[0] >= 0) centralizarCamera3DNoPeao(h.pos);
   } else if(GS.cityState){
@@ -60421,6 +63239,8 @@ function _intencoesAtualizar3D(){
 const _reacoesAnims = [];
 const _reacoesFuligens = [];
 const _REACAO_FULIGEM_DURACAO_MS = 30000;
+const _REACAO_FULIGEM_ESTRUTURA_DURACAO_MS = 90000;
+const _REACAO_FULIGEM_ESTRUTURA_ALPHA = 0.50;
 function _tocarSomReacao(tipo, pos){
   if(tipo === 'choque') sfx('relampago', { pos });
   else if(tipo === 'incendio') sfx('incendio', { pos });
@@ -60433,11 +63253,16 @@ GS.on('reacaoElemental', msg => {
   const est = ReacoesElementais.estilo(msg && msg.tipo);
   if(!est || !Array.isArray(msg.casas)) return;
   const t0 = performance.now();
-  // `fuligem` é só a marca no chão (o feno queimado): sem efeito próprio, ela começa já.
-  if(msg.tipo !== 'fuligem') _reacoesAnims.push({ tipo: msg.tipo, casas: msg.casas, origem: msg.origem, t0, est, grupo: null });
-  if(msg.tipo === 'explosao_gas' || msg.tipo === 'fuligem'){
+  // `fuligem` e `fuligem_estrutura` são marcas persistentes no chão, sem clarão próprio.
+  if(msg.tipo !== 'fuligem' && msg.tipo !== 'fuligem_estrutura')
+    _reacoesAnims.push({ tipo: msg.tipo, casas: msg.casas, origem: msg.origem, t0, est, grupo: null });
+  if(msg.tipo === 'explosao_gas' || msg.tipo === 'fuligem' || msg.tipo === 'fuligem_estrutura'){
     const inicio = t0 + est.duracaoMs;
-    _reacoesFuligens.push({ casas: msg.casas.map(c => [c[0], c[1]]), inicio, fim: inicio + _REACAO_FULIGEM_DURACAO_MS, grupo: null });
+    const estrutura = msg.tipo === 'fuligem_estrutura';
+    const duracao = estrutura ? _REACAO_FULIGEM_ESTRUTURA_DURACAO_MS : _REACAO_FULIGEM_DURACAO_MS;
+    _reacoesFuligens.push({ casas: msg.casas.map(c => [c[0], c[1]]), inicio,
+      fim: inicio + duracao, alphaMax: estrutura ? _REACAO_FULIGEM_ESTRUTURA_ALPHA : 0.26,
+      grupo: null });
   }
   _tocarSomReacao(msg.tipo, msg.origem);
   if(GS.gameState && !(mode3D && g3)) renderMap(GS.gameState);
@@ -60453,7 +63278,7 @@ function _reacoesFuligemAlpha(r, now){
   if(now < r.inicio || now >= r.fim) return 0;
   const entrada = Math.min(1, (now - r.inicio) / 700);
   const saida = Math.min(1, Math.max(0, (r.fim - now) / 5000));
-  return 0.26 * entrada * saida;
+  return (Number(r.alphaMax) || 0.26) * entrada * saida;
 }
 function _reacoesFuligensDesenhar2D(ctx, state, visionSet){
   if(!_reacoesFuligens.length) return;
@@ -61199,6 +64024,19 @@ GS.on('licaoResultado', msg => {
   if(texto && texto !== chave) _guiaAviso(texto);
 });
 
+// Esconderijo notado: aviso na tela + brilho no objeto (o log de narração começa
+// recolhido e, no 3D, o 💰 só aparece quando o objeto passa a ter item visível).
+const _achadosAtivos = new Map();   // decor_id -> instante (performance.now) em que o brilho acaba
+const ACHADO_BRILHO_MS = 6000;
+GS.on('esconderijoAchado', msg => {
+  if(!msg) return;
+  if(msg.texto) toast(String(msg.texto).replace(/\*\*/g, ''), '#7a5a10');
+  if(msg.decor_id != null){
+    _achadosAtivos.set(msg.decor_id, performance.now() + ACHADO_BRILHO_MS);
+    if(!(mode3D && g3) && GS.gameState) _agendarChamas2D();
+  }
+});
+
 GS.on('fala', msg => {
   if(msg && msg.licao_id){
     // Guarda a lição no herói dono; só aparece agora se ele está em foco.
@@ -61211,6 +64049,9 @@ GS.on('fala', msg => {
 
 // Deslize fiel passo-a-passo de monstros inimigos e servos auto-comandados.
 GS.on('entityStep', msg => _onEntityStep(msg));
+GS.on('flamingBootsHit', msg => {
+  if(msg && Array.isArray(msg.pos)) _spawnPositiveBurst({pos:msg.pos}, 'fire', 0, 'botas_passada_flamejante');
+});
 GS.on('abilityActivation', msg => {
   _habilidadeFxReceber(msg);
   // A ativação local pode chegar antes do próximo game_state. Redesenhar aqui
@@ -61265,7 +64106,7 @@ GS.on('explosionArea', msg => {
   if(_explosionTimer) clearTimeout(_explosionTimer);
   _explosionTiles = new Set((msg.tiles||[]).map(([x,y])=>`${x},${y}`));
   sfx('explosao', {pos:[msg.cx, msg.cy]});
-  const raio=Math.max(1,...(msg.tiles||[]).map(([x,y])=>Math.max(Math.abs(x-msg.cx),Math.abs(y-msg.cy))));
+  const raio=Number(msg.raio)||Math.max(1,...(msg.tiles||[]).map(([x,y])=>Math.max(Math.abs(x-msg.cx),Math.abs(y-msg.cy))));
   // Reaproveita a animação completa da Mina Terrestre; o áudio permanece no
   // disparo original, para não tocar duas vezes a explosão de morte.
   _receberDisparoMina({tipo_id:'mina_terrestre',pos:[msg.cx,msg.cy],area:raio});
@@ -61276,6 +64117,7 @@ GS.on('explosionArea', msg => {
     if(GS.gameState) renderMap(GS.gameState);
   }, msg.duracao_ms || 2200);
 });
+GS.on('barrelFireExplosion', msg => _receberExplosaoDeBarrilEmChamas(msg));
 
 // Dados de magia são recebidos junto com o resultado autoritativo, mas sua
 // apresentação visual espera o impacto. Isso evita que a rolagem apareça
@@ -62750,6 +65592,7 @@ GS.on('spellPickPrompt', mostrarOverlayEscolhaMagia);
 // dos passos pendentes (ver renderImprovisoQuadro, definida perto de
 // escolherDirecaoInstrumento).
 GS.on('improvisoResultado', renderImprovisoQuadro);
+GS.on('improvisoProximo', msg => aimNextImprovisoAlvo(msg.passo));
 GS.on('improvisoEncoreChoice', renderImprovisoEncoreChoice);
 GS.on('votoGuardiaoPrompt', renderVotoGuardiaoPrompt);
 GS.on('vereditoRadiantePrompt', renderVereditoRadiantePrompt);

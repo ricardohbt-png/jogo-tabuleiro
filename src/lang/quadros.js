@@ -1,6 +1,15 @@
 // Textos dos quadros (popups) que o servidor manda: trap_result, curse_result,
 // sleep/stun/poison/petrify/freezing/equipment_damage... Mantido à mão.
 window.LANG_QUADROS = {
+  "quadro.encanto_vampirico": {"pt": "Encanto Vampírico", "en": "Vampiric Charm"},
+  "quadro.comando_harpia_efeito": {
+    "pt": "Sua próxima ação principal será usada para atacar um aliado ao alcance. Se nenhum estiver ao alcance, você perde essa ação.",
+    "en": "Your next main action is spent attacking an ally within reach. If none is within reach, you lose that action."
+  },
+  "quadro.comando_harpia_descricao": {
+    "pt": "Alcance 4. Um herói testa Vontade. Se falhar, sua próxima ação principal é gasta tentando atacar o aliado visível mais próximo que sua arma alcance.",
+    "en": "Range 4. One hero makes a Will save. On a failure, their next main action is spent trying to attack the closest visible ally within weapon reach."
+  },
   "quadro.1_em_ataques": {
     "pt": "-1 em ataques",
     "en": "-1 on attacks"

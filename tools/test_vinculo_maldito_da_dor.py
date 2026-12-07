@@ -74,12 +74,30 @@ async def main():
         check(f"{links} vínculo(s): conjurador recebe {expected_caster}", caster["hp"] == 100 - expected_caster)
         check(f"{links} vínculo(s): cada inimigo recebe {expected_enemy}", enemies == [100 - expected_enemy] * links)
 
-    print("\n[3] Arredondamento e penalidade")
+    print("\n[3] Arredondamento conserva todo o dano")
+    for links in range(1, 5):
+        for dano in (1, 2, 3, 4, 5, 7):
+            room, caster = setup_room(links)
+            caster["hp"] = 100
+            await room._aplicar_dano_alvo(caster, dano, S.DMG_PHYSICAL, "monster-0")
+            parcela = dano // 4
+            dano_caster = 100 - caster["hp"]
+            dano_inimigos = [100 - room.monsters[f"monster-{i}"]["hp"] for i in range(links)]
+            check(f"{links} vínculo(s), dano {dano}: parcela {parcela}, restante no conjurador",
+                  dano_inimigos == [parcela] * links
+                  and dano_caster == dano - parcela * links
+                  and dano_caster + sum(dano_inimigos) == dano)
+            if parcela == 0:
+                check(f"{links} vínculo(s), dano {dano}: sem transferência não aplica penalidade ao inimigo",
+                      all(not room.monsters[f"monster-{i}"].get("vinculo_dor_proximo_ataque")
+                          for i in range(links)))
+
+    print("\n[4] Penalidade do inimigo atingido")
     room, caster = setup_room(1)
     caster["hp"] = 100
-    await room._aplicar_dano_alvo(caster, 3, S.DMG_PHYSICAL, "monster-0")
-    check("parcela mínima de 1", room.monsters["monster-0"]["hp"] == 99)
-    check("dano do conjurador arredonda para baixo", caster["hp"] == 98)
+    await room._aplicar_dano_alvo(caster, 7, S.DMG_PHYSICAL, "monster-0")
+    check("parcela de 25% arredonda para baixo", room.monsters["monster-0"]["hp"] == 99)
+    check("restante do dano fica no conjurador", caster["hp"] == 94)
     monstro = room.monsters["monster-0"]
     check("marca o próximo ataque com -1", room._consumir_penalidade_vinculo_dor(monstro) == -1)
     check("penalidade não acumula após consumir", room._consumir_penalidade_vinculo_dor(monstro) == 0)

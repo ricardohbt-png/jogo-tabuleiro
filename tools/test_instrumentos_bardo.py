@@ -1410,6 +1410,42 @@ def test_improviso_alvo_nota_cortante():
     assert room.monsters["m1"]["hp"] == 24
     assert p["improviso_pendente"] == []
 
+def test_improviso_mira_compartilha_geometria_e_modificadores():
+    room, p = _bardo_com_gaita(qual="refinado", runico=True)
+    inst = p["gear"]["off_hand"]
+    inst["refinado_bonus"] = "alcance"
+    harpa, stats = room._improviso_virt_st(inst, "harpa")
+    assert (stats["alcance"], stats["dano"]) == (6, "2d6")
+    assert room._instrumento_cd(p, harpa) == room._instrumento_cd(p, inst) + 2
+    sino, stats_sino = room._improviso_virt_st(inst, "sino")
+    assert sino["encantamento"] == "runico" and stats_sino["dano"] == "1d6"
+    room._blocks_tile = lambda x, y: (x, y) == (8, 5)
+    preview = room._improviso_preview(p, {"res": 7, "alvo_tipo": "direcao_ortogonal",
+                                        "instrumento": harpa}, inst)
+    assert preview["areas"]["1,0"] == [(6, 5), (7, 5)]
+
+
+def test_improviso_pula_requiem_sem_alvo_e_publica_cone_seguinte():
+    room, p = _bardo_com_gaita(runico=True)
+    inst = p["gear"]["off_hand"]
+    room.monsters = {"m1": {"id": "m1", "hp": 30, "pos": [6, 5]}}
+    room._tem_linha_de_visao = lambda origem, destino: False
+    msgs = []
+
+    async def send(pid, msg):
+        msgs.append(msg)
+
+    room.send_to = send
+    meta = {"grande_encore": False, "encore_menor": False, "encore_count": 0}
+    _run(room._resolver_improviso_cascata(p, inst, [9, 11], meta))
+    assert msgs[-1]["pendentes"][0]["alvos"] == []
+    _run(room.handle_improviso_alvo("p1", {"skip": True}))
+    cone = msgs[-1]["passo"]
+    assert msgs[-1]["type"] == "improviso_proximo" and cone["res"] == 11
+    assert set(cone["areas"]["1,0"]) == room._cone_tiles(5, 5, 1, 0, 5, 5)
+    assert room.monsters["m1"]["hp"] == 30
+
+
 def test_improviso_requiem_tick():
     room, p = _bardo_com_gaita()
     room.monsters = {"m1": {"id": "m1", "name": "Orc", "hp": 30, "pos": [6, 5]}}

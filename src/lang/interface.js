@@ -15,11 +15,19 @@
 // os catálogos do cliente guardam descrição mais rica (card HTML com alcance e
 // efeito por rodada) que a frase curta do servidor. Ver aplicarCatalogo.
 window.LANG_INTERFACE = {
+  "ui.status.bebida_ataque_ef": {"pt": "−{n} ataque", "en": "−{n} attack"},
+  "ui.status.bebida_ca_ef": {"pt": "−{n} CA", "en": "−{n} AC"},
+  "ui.status.bebida_movimento_ef": {"pt": "−{n} movimento", "en": "−{n} movement"},
+  "ui.status.hidromel_penalidade_ef": {"pt": "−{n} CA · −{n} Reflexos", "en": "−{n} AC · −{n} Reflex"},
+  "ui.status.rum_penalidade_ef": {"pt": "−{n} ataque · −{n} Reflexos", "en": "−{n} attack · −{n} Reflex"},
+  "ui.status.absinto_penalidade_ef": {"pt": "−{n} ataque · −{n} CA", "en": "−{n} attack · −{n} AC"},
+
   "ui.editor.masmorra.barra.largura_caminho": {"pt":"Largura do caminho: ","en":"Road width: "},
   "ui.reacao_fumaca.titulo": {"pt": "Reação: Itens Arremessáveis", "en": "Reaction: Throwable Items"},
   "ui.reacao_fumaca.ataque": {"pt": "{inimigo} vai atacar {alvo}. Escolha um item para reagir:", "en": "{inimigo} is about to attack {alvo}. Choose an item to react:"},
   "ui.reacao_fumaca.efeito_fumaca": {"pt": "A bomba de fumaça deixa o golpe anunciado com desvantagem e cria uma nuvem por 2 rodadas. Consome a bomba sem gastar ações.", "en": "The Smoke Bomb gives the announced attack disadvantage and creates a cloud for 2 rounds. It consumes the bomb without spending actions."},
   "ui.reacao_fumaca.efeito_flash": {"pt": "A bomba de flash exige uma jogada de ataque. Se acertar, o golpe anunciado recebe −2 e desvantagem. Consome a bomba sem gastar ações.", "en": "The Flash Bomb requires an attack roll. On a hit, the announced attack gets −2 and disadvantage. It consumes the bomb without spending actions."},
+  "ui.reacao_fumaca.efeito_cola": {"pt": "Cola: exige acerto e o inimigo testa Reflexos (CD 15 ou 18 para a superior); se falhar, seu movimento fica em zero por 2 rodadas. O ataque anunciado continua. Consome a cola sem gastar ações.", "en": "Glue: requires a hit and the enemy makes a Reflex save (DC 15, or 18 for superior); on failure, its movement becomes zero for 2 rounds. The announced attack continues. The glue is consumed without spending actions."},
   "ui.reacao_fumaca.efeito_ambos": {"pt": "Fumaça: desvantagem no golpe anunciado e nuvem por 2 rodadas. Flash: exige acerto para impor −2 e desvantagem ao golpe anunciado. Itens consumidos sem gastar ações.", "en": "Smoke: disadvantage on the announced attack and a cloud for 2 rounds. Flash: must hit to give the announced attack −2 and disadvantage. Items are consumed without spending actions."},
   "ui.reacao_fumaca.lancar": {"pt": "{heroi}: {item} (estoque: {n})", "en": "{heroi}: {item} ({n} available)"},
   "ui.reacao_fumaca.recusar": {"pt": "Não reagir", "en": "Do not react"},
@@ -133,6 +141,10 @@ window.LANG_INTERFACE = {
     "en": "Gilo's Flash Bomb",
     "pt": "Bomba de Flash de Gilo"
   },
+  "dado.bomba_flash_reacao_leonel": {
+    "en": "Leonel's Flash Bomb",
+    "pt": "Bomba de Flash de Leonel"
+  },
   "cat.item.flecha_envenenada.nome": {
     "en": "Poisoned Arrow",
     "pt": "Flecha Envenenada"
@@ -156,6 +168,14 @@ window.LANG_INTERFACE = {
   "cat.item.flechas_magicas_mais_2_envenenadas.nome": {
     "en": "Poisoned Magic Arrows +2",
     "pt": "Flechas Mágicas +2 Envenenadas"
+  },
+  "cat.item.flechas_cristal_actus_envenenadas.nome": {
+    "en": "Poisoned Actus Crystal Arrows",
+    "pt": "Flechas de Cristal Actus Envenenadas"
+  },
+  "cat.item.flechas_cristal_fragmentacao_envenenadas.nome": {
+    "en": "Poisoned Fragmentation Crystal Arrows",
+    "pt": "Flechas de Cristal de Fragmentação Envenenadas"
   },
   "cat.item.municao_envenenada": {
     "en": "{nome}",
@@ -184,6 +204,14 @@ window.LANG_INTERFACE = {
   "cat.item.virotes_magicos_mais_2_envenenados.nome": {
     "en": "Poisoned Magic Bolts +2",
     "pt": "Virotes Mágicos +2 Envenenados"
+  },
+  "cat.item.virotes_cristal_actus_envenenados.nome": {
+    "en": "Poisoned Actus Crystal Bolts",
+    "pt": "Virotes de Cristal Actus Envenenados"
+  },
+  "cat.item.virotes_cristal_fragmentacao_envenenados.nome": {
+    "en": "Poisoned Fragmentation Crystal Bolts",
+    "pt": "Virotes de Cristal de Fragmentação Envenenados"
   },
   "dado.ataque": {"en":"Attack","pt":"Ataque"},
   "dado.ataque_da_lanca": {"en":"Spear attack","pt":"Ataque da lança"},
@@ -229,6 +257,10 @@ window.LANG_INTERFACE = {
     "en": "Lightning Mantle",
     "pt": "Manto de Raios"
   },
+  "dado.cota_ourico": {
+    "en": "Hedgehog Chainmail Spikes",
+    "pt": "Espinhos da Cota do Ouriço"
+  },
   "dado.ataque_furtivo_reacao": {
     "en": "Sneak Attack (reaction)",
     "pt": "Ataque Furtivo (reação)"
@@ -260,6 +292,18 @@ window.LANG_INTERFACE = {
   "dado.chamas_de_piche": {
     "en": "Pitch fire",
     "pt": "Chamas de piche"
+  },
+  "dado.barril_piche_explosao": {
+    "en": "Pitch barrel explosion",
+    "pt": "Explosão do barril de piche"
+  },
+  "dado.barril_destilado_explosao": {
+    "en": "Liquor barrel explosion",
+    "pt": "Explosão do barril de destilado"
+  },
+  "dado.barril_polvora_explosao": {
+    "en": "Gunpowder barrel explosion",
+    "pt": "Explosão do barril de pólvora"
   },
   "dado.chamas_vivas_ira_rocha": {
     "en": "🌋 Living Flames — Wrath of the Burning Rock",
@@ -658,8 +702,8 @@ window.LANG_INTERFACE = {
     "pt": "🎮 Joystick"
   },
   "ui.ajuda.joystick_turno": {
-    "en": "<b>Dungeon:</b> D-pad or left stick chooses a tile · Confirm activates it · Cancel leaves target mode · Menu opens pause · R3 twice ends your turn · Y cycles useful targets · LB/RB + face buttons use shortcuts 1–8 · LT+X/Y use shortcuts 9–10.",
-    "pt": "<b>Masmorra:</b> direcional ou analógico esquerdo escolhe uma casa · Confirmar ativa a casa · Cancelar sai da mira · Menu abre a pausa · R3 duas vezes encerra o turno · Y alterna entre alvos úteis · LB/RB + botões frontais usam os atalhos 1–8 · LT+X/Y usam os atalhos 9–10."
+    "en": "<b>Dungeon:</b> D-pad or left stick chooses a tile · Confirm activates it · Cancel leaves target mode · Menu opens pause · R3 twice ends your turn · Y cycles useful targets · LB/RB + face buttons use shortcuts 1–8 · LT+X/Y use shortcuts 9–10 · LT+B undoes your last move · LT+A waits (acts after the others).",
+    "pt": "<b>Masmorra:</b> direcional ou analógico esquerdo escolhe uma casa · Confirmar ativa a casa · Cancelar sai da mira · Menu abre a pausa · R3 duas vezes encerra o turno · Y alterna entre alvos úteis · LB/RB + botões frontais usam os atalhos 1–8 · LT+X/Y usam os atalhos 9–10 · LT+B desfaz o último movimento · LT+A espera (age depois dos outros)."
   },
   "ui.ajuda.objetivo": {
     "en": "<b>Goal:</b> explore the dungeon, defeat the boss 👹 and return to the stairs to the city (buy items, rest) before the next floor.",
@@ -1173,9 +1217,9 @@ window.LANG_INTERFACE = {
     "en": "Trap placement cancelled.",
     "pt": "Posicionamento de armadilha cancelado."
   },
-  "ui.armadilha.posicionar": {
-    "en": "🪤 PLACE",
-    "pt": "🪤 POSICIONAR"
+  "ui.armadilha.sem_veneno": {
+    "en": "No poison",
+    "pt": "Sem veneno"
   },
   "ui.armadilha.posicionar_armadilha": {
     "en": "PLACE TRAP",
@@ -2529,6 +2573,133 @@ window.LANG_INTERFACE = {
     "en": "Bleeding level {n}: {dano} HP of recurring damage per round.",
     "pt": "Sangramento nível {n}: {dano} PV de dano recorrente por rodada."
   },
+  "ui.condicao.tip.rotulo_fonte": {"en":"Source","pt":"Fonte"},
+  "ui.condicao.tip.silencio.nome": {"en":"Silence","pt":"Silêncio"},
+  "ui.condicao.tip.silencio.efeito": {"en":"You cannot cast spells and Heroic Song bonuses are suppressed.","pt":"Não pode lançar magias e os bônus da Canção Heroica ficam suspensos."},
+  "ui.condicao.tip.agarrado.nome": {"en":"Grappled","pt":"Agarrado"},
+  "ui.condicao.tip.agarrado.efeito": {"en":"You cannot move and suffer −2 to attack rolls.","pt":"Não pode se mover e sofre −2 nas rolagens de ataque."},
+  "ui.condicao.tip.agarrado.remover": {"en":"At the start of each turn you automatically try to escape (saving throw); it ends when you escape or the monster is defeated.","pt":"No início de cada turno você tenta escapar sozinho (teste de resistência); termina ao escapar ou se o monstro for derrotado."},
+  "ui.condicao.tip.derrubado.nome": {"en":"Knocked down","pt":"Derrubado"},
+  "ui.condicao.tip.derrubado.efeito": {"en":"No movement; you can still attack and take other actions.","pt":"Sem movimento; ainda pode atacar e usar outras ações."},
+  "ui.condicao.tip.derrubado.remover": {"en":"Ends by itself: movement returns after the affected turn.","pt":"Termina sozinho: o movimento volta depois do turno afetado."},
+  "ui.condicao.tip.cola.nome": {"en":"Stuck in glue","pt":"Preso na cola"},
+  "ui.condicao.tip.cola.efeito": {"en":"Sticks your feet to the floor and prevents movement.","pt":"Prende os pés ao chão e impede o deslocamento."},
+  "ui.condicao.tip.imobilizado.nome": {"en":"Immobilized","pt":"Imobilizado"},
+  "ui.condicao.tip.imobilizado.efeito": {"en":"Loses the turn and cannot act.","pt":"Perde o turno e não pode agir."},
+  "ui.condicao.tip.imobilizado.remover": {"en":"Ends when the lost turn is over.","pt":"Termina quando o turno perdido acaba."},
+  "ui.condicao.tip.mais": {"en":"{n} more condition(s)","pt":"Mais {n} condição(ões)"},
+  "ui.condicao.tip.rotulo_efeito": {
+    "en": "What it does",
+    "pt": "O que faz"
+  },
+  "ui.condicao.tip.rotulo_duracao": {
+    "en": "Duration",
+    "pt": "Duração"
+  },
+  "ui.condicao.tip.rotulo_remover": {
+    "en": "How to remove",
+    "pt": "Como remover"
+  },
+  "ui.condicao.tip.duracao_n": {
+    "en": "{n} round(s)",
+    "pt": "{n} rodada(s)"
+  },
+  "ui.condicao.tip.duracao_indef": {
+    "en": "Until removed",
+    "pt": "Até ser removida"
+  },
+  "ui.condicao.tip.remover_fim": {
+    "en": "Ends when the duration runs out.",
+    "pt": "Termina ao fim da duração."
+  },
+  "ui.condicao.tip.sangramento.efeito": {
+    "en": "Loses HP every round; the level (up to 3) sets the damage.",
+    "pt": "Perde PV a cada rodada; o nível (até 3) define o dano."
+  },
+  "ui.condicao.tip.sangramento.remover": {
+    "en": "Spend your main action on Stop Bleeding (clears the level and Haemorrhage; Open Wound remains).",
+    "pt": "Gaste a ação principal em Estancar Sangramento (zera o nível e a Hemorragia; a Ferida Aberta continua)."
+  },
+  "ui.condicao.tip.sangramento.sem_duracao": {
+    "en": "Until stopped",
+    "pt": "Até ser estancado"
+  },
+  "ui.condicao.tip.ferida_aberta.remover": {
+    "en": "Healing, a healing potion or regeneration that can close wounds.",
+    "pt": "Cura, poção de cura ou regeneração capaz de fechar ferimentos."
+  },
+  "ui.condicao.tip.ferida_aberta.sem_duracao": {
+    "en": "Until healed",
+    "pt": "Até ser curada"
+  },
+  "ui.condicao.tip.hemorragia.remover": {
+    "en": "Stopping the Bleeding also ends the Haemorrhage.",
+    "pt": "Estancar o Sangramento também encerra a Hemorragia."
+  },
+  "ui.condicao.tip.hemorragia.sem_duracao": {
+    "en": "While Bleeding remains",
+    "pt": "Enquanto houver Sangramento"
+  },
+  "ui.condicao.tip.em_chamas.efeito": {
+    "en": "Takes 1 fire damage per round.",
+    "pt": "Sofre 1 de dano de fogo por rodada."
+  },
+  "ui.condicao.tip.em_chamas.remover": {
+    "en": "Enter water or spend your main action to put it out.",
+    "pt": "Entrar na água ou gastar a ação principal para se apagar."
+  },
+  "ui.condicao.tip.em_chamas.remover_acao": {
+    "en": "Only spending your main action puts it out (Greek Fire ignores water).",
+    "pt": "Só gastar a ação principal apaga (Fogo Grego ignora a água)."
+  },
+  "ui.condicao.tip.em_chamas.remover_agua": {
+    "en": "Entering water puts the flames out.",
+    "pt": "Entrar na água apaga as chamas."
+  },
+  "ui.condicao.tip.acido_residual.efeito": {
+    "en": "Takes the leftover acid damage at the start of the next turn.",
+    "pt": "Sofre o dano de ácido que sobrou no início do próximo turno."
+  },
+  "ui.condicao.tip.acido_residual.remover": {
+    "en": "Goes away by itself after dealing the damage.",
+    "pt": "Some sozinho depois de causar o dano."
+  },
+  "ui.condicao.tip.acido_residual.sem_duracao": {
+    "en": "Until the start of the next turn",
+    "pt": "Até o início do próximo turno"
+  },
+  "ui.condicao.tip.veneno.efeito": {
+    "en": "Suffers the poison while it lasts: damage or a penalty, depending on the poison.",
+    "pt": "Sofre o efeito do veneno enquanto durar: dano ou penalidade, conforme o veneno."
+  },
+  "ui.condicao.tip.veneno.remover": {
+    "en": "Antidote or Purification (Cleric); otherwise it ends when the duration runs out.",
+    "pt": "Antídoto ou Purificação (Clérigo); senão, termina ao fim da duração."
+  },
+  "ui.condicao.tip.sono.efeito": {
+    "en": "The first attack against the target is a critical hit and wakes it.",
+    "pt": "O primeiro ataque contra o alvo é crítico e o acorda."
+  },
+  "ui.condicao.tip.sono.remover": {
+    "en": "Wakes when it takes damage or when the duration runs out.",
+    "pt": "Acorda ao sofrer dano ou ao fim da duração."
+  },
+  "ui.condicao.tip.paralisia.remover": {
+    "en": "A new saving throw every turn; ends on a success or at the round limit.",
+    "pt": "Novo teste de resistência a cada turno; termina ao passar ou ao atingir o limite de rodadas."
+  },
+  "ui.condicao.tip.cegueira.efeito": {
+    "en": "Sees less and suffers a penalty on ranged attacks.",
+    "pt": "Enxerga menos e sofre penalidade em ataques à distância."
+  },
+  "ui.condicao.tip.petrificacao.efeito": {
+    "en": "1 mark: −1 Movement. 2 marks: −6 Dexterity (and derived stats such as AC and Reflex). 3 marks: fully petrified.",
+    "pt": "1 marca: −1 em Movimento. 2 marcas: −6 em Destreza (e derivados, como CA e Reflexos). 3 marcas: totalmente petrificado."
+  },
+  "ui.condicao.tip.petrificacao.sem_duracao": {
+    "en": "Until purified",
+    "pt": "Até ser purificada"
+  },
   "ui.conexao.codigo_copiado": {
     "en": "Code copied!",
     "pt": "Código copiado!"
@@ -3537,6 +3708,14 @@ window.LANG_INTERFACE = {
     "en": "Attack",
     "pt": "Atacar"
   },
+  "ui.combate.atacante": {
+    "en": "Attacker",
+    "pt": "Atacante"
+  },
+  "ui.cidade.card_reposicionar": {
+    "en": "Drag to reposition; click to open the sheet",
+    "pt": "Arraste para reposicionar; clique para abrir a ficha"
+  },
   "ui.hud.ataque": {
     "en": "Attack",
     "pt": "Ataque"
@@ -3680,6 +3859,14 @@ window.LANG_INTERFACE = {
   "ui.hud.resumo_sem_dados": {
     "en": "Your briefing will appear when you are next in the initiative.",
     "pt": "Seu resumo aparecerá quando você for o próximo na iniciativa."
+  },
+  "ui.hud.badge_mesa_vez": {
+    "pt": "🧪 Mesa · vez de {emoji} {nome}",
+    "en": "🧪 Table · {emoji} {nome}'s turn"
+  },
+  "ui.hud.badge_mesa_encerrado": {
+    "pt": "🧪 Mesa · combate encerrado",
+    "en": "🧪 Table · combat over"
   },
   "ui.hud.badge_teste_livre": {
     "en": "🧪 FREE TEST — select any monster",
@@ -4965,6 +5152,14 @@ window.LANG_INTERFACE = {
     "en": "For 1 round, each successful basic attack by the Bard echoes on the same target for a fraction of its damage.",
     "pt": "Por 1 rodada, cada ataque básico acertado pelo Bardo ecoa no mesmo alvo e causa uma fração do dano."
   },
+  "ui.instrumento.improviso_nome_7": {"en": "Cutting Note", "pt": "Nota Cortante"},
+  "ui.instrumento.improviso_nome_9": {"en": "Requiem", "pt": "Réquiem"},
+  "ui.instrumento.improviso_nome_11": {"en": "General's Call", "pt": "Chamado do General"},
+  "ui.instrumento.improviso_stat_alcance": {"en": "Range {n} squares", "pt": "Alcance de {n} casas"},
+  "ui.instrumento.improviso_stat_raio": {"en": "Radius {n} squares", "pt": "Raio de {n} casas"},
+  "ui.instrumento.improviso_stat_cone": {"en": "Cone {n} squares long", "pt": "Cone de {n} casas de comprimento"},
+  "ui.instrumento.improviso_stat_dano": {"en": "{n} damage", "pt": "{n} de dano"},
+  "ui.instrumento.improviso_stat_fracao": {"en": "Echo deals {n}% of damage", "pt": "Eco causa {n}% do dano"},
   "ui.instrumento.improviso_resultado_7": {
     "en": "Choose an orthogonal direction: a sonic blade hits enemies in that line. A successful Reflex save halves the damage.",
     "pt": "Escolha uma direção ortogonal: uma lâmina sonora atinge inimigos na linha. Sucesso em Reflexos reduz o dano à metade."
@@ -5248,6 +5443,14 @@ window.LANG_INTERFACE = {
   "ui.inv.auto_arrow.magic_2": {
     "en": "Magic arrows +2",
     "pt": "Flechas mágicas +2"
+  },
+  "ui.inv.auto_arrow.actus": {
+    "en": "Actus Crystal arrows",
+    "pt": "Flechas de Cristal Actus"
+  },
+  "ui.inv.auto_arrow.fragmentation": {
+    "en": "Fragmentation Crystal arrows",
+    "pt": "Flechas de Cristal de Fragmentação"
   },
   "ui.inv.auto_arrow.up": {
     "en": "Move up",
@@ -5664,10 +5867,6 @@ window.LANG_INTERFACE = {
   "ui.item.desc.slots_magia": {
     "en": "Spell slots: {n}",
     "pt": "Slots de magia: {n}"
-  },
-  "ui.item.desc.uma_por_visita": {
-    "en": "1× per visit",
-    "pt": "1× por visita"
   },
   "ui.item.desc.unidades": {
     "en": "{n} units",
@@ -6369,10 +6568,6 @@ window.LANG_INTERFACE = {
     "en": "already learned",
     "pt": "já conhecida"
   },
-  "ui.loja.ja_usada": {
-    "en": "already used this visit",
-    "pt": "já usada nesta visita"
-  },
   "ui.loja.log_inventario_cheio": {
     "en": "❌ {nome}: inventory full",
     "pt": "❌ {nome}: inventário cheio"
@@ -6509,10 +6704,6 @@ window.LANG_INTERFACE = {
     "en": "This spell is already in your spellbook",
     "pt": "Esta magia já está no seu grimório"
   },
-  "ui.loja.title_ja_usada": {
-    "en": "Already used on this visit to town",
-    "pt": "Já usada nesta visita à cidade"
-  },
   "ui.loja.titulo.ferreiro": {
     "en": "🔨 Blacksmith",
     "pt": "🔨 Ferreiro"
@@ -6532,10 +6723,6 @@ window.LANG_INTERFACE = {
   "ui.loja.titulo_padrao": {
     "en": "Shop",
     "pt": "Loja"
-  },
-  "ui.loja.usada": {
-    "en": "Used",
-    "pt": "Usada"
   },
   "ui.loja.voltar_mapa": {
     "en": "← Back to the Map",
@@ -7593,9 +7780,13 @@ window.LANG_INTERFACE = {
     "en": "<b>Target:</b> 1 enemy in line of sight (up to 4 bonds)<br>\n               <b>Save:</b> Will negates<br>\n               <b>Effect:</b> each bond transfers 25% of the damage the caster takes to the bound enemy; the rest stays on the caster<br>\n               <b>Duration:</b> 1d4 + caster level rounds<br>\n               <b>Penalty:</b> the enemy takes -1 on its next attack, without stacking<br>\n               <b>Cost:</b> 🍖-1 💧-1 + 1 2nd-circle slot",
     "pt": "<b>Alvo:</b> 1 inimigo em linha de visão (máximo 4 vínculos)<br>\n               <b>Resistência:</b> Vontade nega<br>\n               <b>Efeito:</b> cada vínculo transfere 25% do dano sofrido pelo conjurador ao inimigo ligado; o restante permanece no conjurador<br>\n               <b>Duração:</b> 1d4 + nível de conjurador rodadas<br>\n               <b>Penalidade:</b> o inimigo sofre -1 no próximo ataque, sem acumular<br>\n               <b>Custo:</b> 🍖-1 💧-1 + 1 slot de 2º círculo"
   },
+  "ui.mestre.retrato_alt": {
+    "pt": "Mestre do Jogo",
+    "en": "Game Master"
+  },
   "ui.magia.visao_escuro.desc": {
-    "en": "<b>Effect:</b> ignores the darkness system entirely<br>\n               <b>Duration:</b> until you leave the dungeon<br>\n               <b>Cost:</b> 🍖-1 💧-1 + 1 slot",
-    "pt": "<b>Efeito:</b> ignora completamente o sistema de escuridão<br>\n               <b>Duração:</b> até sair da masmorra<br>\n               <b>Custo:</b> 🍖-1 💧-1 + 1 slot"
+    "en": "<b>Effect:</b> see in darkness and reveal traps, hidden stashes, and hidden or invisible enemies within your sight. Revealed enemies lose concealment benefits against you. Traps can still trigger.<br>\n               <b>Duration:</b> until the end of the mission<br>\n               <b>Cost:</b> 🍖-1 💧-1 + 1 second-circle slot",
+    "pt": "<b>Efeito:</b> vê no escuro e revela armadilhas, esconderijos e inimigos ocultos ou invisíveis dentro do raio e da linha de visão. Inimigos revelados perdem os benefícios da ocultação contra você. Armadilhas ainda podem disparar.<br>\n               <b>Duração:</b> até o fim da missão<br>\n               <b>Custo:</b> 🍖-1 💧-1 + 1 slot de segundo círculo"
   },
   "ui.magia.voce": {
     "en": "🧙 You",
@@ -8101,6 +8292,78 @@ window.LANG_INTERFACE = {
     "en": "EQUIPPED ({eq}) · PASSIVES ({pas})",
     "pt": "EQUIPADO ({eq}) · PASSIVAS ({pas})"
   },
+  "ui.mestre.inv.mun.flechas": {
+    "en": "Arrows",
+    "pt": "Flechas"
+  },
+  "ui.mestre.inv.mun.virotes": {
+    "en": "Bolts",
+    "pt": "Virotes"
+  },
+  "ui.mestre.inv.mun.incendiarios": {
+    "en": "Incendiary Bolts",
+    "pt": "Virotes Incendiários"
+  },
+  "ui.mestre.inv.mun.alquimicos": {
+    "en": "Alchemical Bolts",
+    "pt": "Virotes Alquímicos"
+  },
+  "ui.mestre.inv.titulo": {
+    "en": "Inventory",
+    "pt": "Inventário"
+  },
+  "ui.mestre.inv.mao_principal": {
+    "en": "Main hand",
+    "pt": "Mão principal"
+  },
+  "ui.mestre.inv.mao_secundaria": {
+    "en": "Off hand",
+    "pt": "Mão secundária"
+  },
+  "ui.mestre.inv.armadura": {
+    "en": "Armor",
+    "pt": "Armadura"
+  },
+  "ui.mestre.inv.cabeca": {
+    "en": "Head",
+    "pt": "Cabeça"
+  },
+  "ui.mestre.inv.botas": {
+    "en": "Boots",
+    "pt": "Botas"
+  },
+  "ui.mestre.inv.extra": {
+    "en": "Extra",
+    "pt": "Extra"
+  },
+  "ui.mestre.inv.bolsa": {
+    "en": "Bag",
+    "pt": "Bolsa"
+  },
+  "ui.mestre.inv.municao": {
+    "en": "Ammo",
+    "pt": "Munição"
+  },
+  "ui.mestre.espacos.chapeu_pronto": {
+    "en": "extra slot ready",
+    "pt": "espaço extra pronto"
+  },
+  "ui.mestre.espacos.chapeu_volta": {
+    "en": "extra slot back in {n} round(s)",
+    "pt": "espaço extra volta em {n} rodada(s)"
+  },
+  "ui.mestre.espacos.pronta": {
+    "en": "ready",
+    "pt": "pronta"
+  },
+  "ui.mestre.espacos.reserva": {
+    "en": "{n} of {total} left this combat",
+    "pt": "{n} de {total} restantes no combate"
+  },
+  "ui.mestre.espacos.restam_usos": {
+    "en": "{n}/{max} uses left",
+    "pt": "restam {n}/{max}"
+  },
   "ui.mestre.escolha_o_alvo_item": {
     "en": "{nome} — Choose the target",
     "pt": "{nome} — Escolha o alvo"
@@ -8308,6 +8571,10 @@ window.LANG_INTERFACE = {
   "ui.mestre.movimento": {
     "en": "👣 MOVEMENT",
     "pt": "👣 MOVIMENTO"
+  },
+  "ui.mestre.oculto": {
+    "en": "hidden",
+    "pt": "oculto"
   },
   "ui.mestre.movimento_reduzido": {
     "en": "🐌 reduced movement",
@@ -10221,8 +10488,8 @@ window.LANG_INTERFACE = {
   "ui.inv.passar_item_para": {"en":"Pass the selected item to {nome}","pt":"Passar o item selecionado para {nome}"},
   "ui.status.acerto_mao_sec": {"en":"Attack (off hand)","pt":"Acerto (mão sec.)"},
   "ui.status.dano_mao_sec": {"en":"Damage (off hand)","pt":"Dano (mão sec.)"},
-  "ui.status.detalhe_acerto_mao_sec": {"en":"{attr} {mod} · level {nivel} · temporary {temp}","pt":"{attr} {mod} · nível {nivel} · temporários {temp}"},
-  "ui.status.detalhe_dano_mao_sec": {"en":"{attr} {mod} · other bonuses {temp}","pt":"{attr} {mod} · outros bônus {temp}"},
+  "ui.status.detalhe_acerto_mao_sec": {"en":"{attr} {mod} · level {nivel} · weapon {arma} · temporary {temp}","pt":"{attr} {mod} · nível {nivel} · arma {arma} · temporários {temp}"},
+  "ui.status.detalhe_dano_mao_sec": {"en":"{attr} {mod} · weapon {arma} · other bonuses {temp}","pt":"{attr} {mod} · arma {arma} · outros bônus {temp}"},
   "ui.status.arma_equipada": {
     "en": "Equipped weapon",
     "pt": "Arma equipada"
@@ -10270,6 +10537,14 @@ window.LANG_INTERFACE = {
   "ui.status.barreira_arcana_ef": {
     "en": "-{n} to all damage · {r} round(s)",
     "pt": "-{n} de todo dano · {r} rodada(s)"
+  },
+  "ui.status.maldicao_corpo_pesado": {
+    "en": "Curse of the Heavy Body",
+    "pt": "Maldição do Corpo Pesado"
+  },
+  "ui.status.maldicao_corpo_pesado_ef": {
+    "en": "Hunger and Thirst costs are doubled",
+    "pt": "Custos de Fome e Sede dobrados"
   },
   "ui.status.base_atual": {
     "en": "base → current",
@@ -10430,6 +10705,22 @@ window.LANG_INTERFACE = {
   "ui.status.exaustao_ef": {
     "en": "-{n} attack · -{n} damage · -{n} saves",
     "pt": "-{n} ataque · -{n} dano · -{n} resistências"
+  },
+  "ui.status.vinculo_maldito_da_dor": {
+    "en": "Cursed Bond of Pain",
+    "pt": "Vínculo Maldito da Dor"
+  },
+  "ui.status.vinculo_maldito_da_dor_ef": {
+    "en": "Transfers 25% of damage taken to the bound enemy; it takes -1 on its next attack when damaged by the bond",
+    "pt": "Transfere 25% do dano recebido ao inimigo ligado; ele sofre -1 no próximo ataque quando recebe dano do vínculo"
+  },
+  "ui.status.desnutricao": {
+    "en": "Malnutrition",
+    "pt": "Desnutrição"
+  },
+  "ui.status.desnutricao_ef": {
+    "en": "-1 Movement",
+    "pt": "-1 Movimento"
   },
   "ui.status.ferida_aberta": {
     "en": "Open Wound",
@@ -10759,9 +11050,9 @@ window.LANG_INTERFACE = {
     "en": "limited vision and ranged attacks impaired",
     "pt": "visão limitada e ataques à distância prejudicados"
   },
-  "ui.status.visao_no_escuro_ativa": {
-    "en": "darkvision active",
-    "pt": "visão no escuro ativa"
+  "ui.status.visao_do_oculto_ativa": {
+    "en": "Sees in darkness and reveals traps, stashes and concealed creatures within sight",
+    "pt": "Vê no escuro e revela armadilhas, esconderijos e criaturas ocultas no campo de visão"
   },
   "ui.status.vontade": {
     "en": "Will",
@@ -11191,6 +11482,10 @@ window.LANG_INTERFACE = {
     "en": "{pct}% to hit",
     "pt": "{pct}% de acerto"
   },
+  "ui.previsao.critico": {
+    "en": "Critical on {min}–20",
+    "pt": "Crítico com {min}–20"
+  },
   "ui.previsao.dano": {
     "en": "~{media} damage ({expr})",
     "pt": "~{media} de dano ({expr})"
@@ -11210,6 +11505,250 @@ window.LANG_INTERFACE = {
   "ui.previsao.dica": {
     "en": "before the target's resistances and weaknesses",
     "pt": "antes das resistências e fraquezas do alvo"
+  },
+  "ui.resumo.titulo": {
+    "en": "Mission summary",
+    "pt": "Resumo da missão"
+  },
+  "ui.resumo.vitoria": {
+    "en": "Mission complete",
+    "pt": "Missão cumprida"
+  },
+  "ui.resumo.derrota": {
+    "en": "The party has fallen",
+    "pt": "O grupo caiu"
+  },
+  "ui.resumo.fechar": {
+    "en": "Close",
+    "pt": "Fechar"
+  },
+  "ui.resumo.sem_destaque": {
+    "en": "no highlight",
+    "pt": "sem destaque"
+  },
+  "ui.resumo.stat.xp": {
+    "en": "XP",
+    "pt": "XP"
+  },
+  "ui.resumo.stat.ouro": {
+    "en": "gold",
+    "pt": "ouro"
+  },
+  "ui.resumo.stat.itens": {
+    "en": "items",
+    "pt": "itens"
+  },
+  "ui.resumo.stat.dano": {
+    "en": "damage",
+    "pt": "de dano"
+  },
+  "ui.resumo.stat.maior_golpe": {
+    "en": "biggest hit",
+    "pt": "no maior golpe"
+  },
+  "ui.resumo.stat.abates": {
+    "en": "kills",
+    "pt": "abates"
+  },
+  "ui.resumo.stat.cura": {
+    "en": "HP healed",
+    "pt": "PV curados"
+  },
+  "ui.resumo.pessoal": {
+    "en": "Personal best: {marca}",
+    "pt": "Marca pessoal: {marca}"
+  },
+  "ui.resumo.marca.maior_golpe": {
+    "en": "biggest hit",
+    "pt": "maior golpe"
+  },
+  "ui.resumo.marca.dano": {
+    "en": "damage",
+    "pt": "dano"
+  },
+  "ui.resumo.marca.abates": {
+    "en": "kills",
+    "pt": "abates"
+  },
+  "ui.resumo.marca.cura": {
+    "en": "healing",
+    "pt": "cura"
+  },
+  "ui.resumo.marca.itens": {
+    "en": "items",
+    "pt": "itens"
+  },
+  "ui.resumo.titulo_heroi.maior_golpe": {
+    "en": "Biggest hit",
+    "pt": "Maior golpe"
+  },
+  "ui.resumo.titulo_heroi.dano": {
+    "en": "Most damage",
+    "pt": "Mais dano"
+  },
+  "ui.resumo.titulo_heroi.abates": {
+    "en": "Most kills",
+    "pt": "Mais abates"
+  },
+  "ui.resumo.titulo_heroi.cura": {
+    "en": "Top healer",
+    "pt": "Quem mais curou"
+  },
+  "ui.resumo.titulo_heroi.itens": {
+    "en": "Most items",
+    "pt": "Mais itens"
+  },
+  "ui.conta.ca": {
+    "en": "AC",
+    "pt": "CA"
+  },
+  "ui.conta.contra_ca": {
+    "en": "vs AC {ca}",
+    "pt": "contra CA {ca}"
+  },
+  "ui.conta.previa": {
+    "en": "🎲 d20 {mod} vs AC {ca}",
+    "pt": "🎲 d20 {mod} contra CA {ca}"
+  },
+  "ui.conta.base": {
+    "en": "base",
+    "pt": "base"
+  },
+  "ui.conta.habilidade": {
+    "en": "ability",
+    "pt": "habilidade"
+  },
+  "ui.conta.extra": {
+    "en": "aim/ammo",
+    "pt": "mira/munição"
+  },
+  "ui.conta.fome_sede": {
+    "en": "hunger/thirst",
+    "pt": "fome/sede"
+  },
+  "ui.conta.preso": {
+    "en": "grappled",
+    "pt": "preso"
+  },
+  "ui.conta.cancao": {
+    "en": "Song",
+    "pt": "Canção"
+  },
+  "ui.conta.guerreiro_luz": {
+    "en": "Warrior of Light",
+    "pt": "Guerreiro da Luz"
+  },
+  "ui.conta.condicoes": {
+    "en": "conditions",
+    "pt": "condições"
+  },
+  "ui.conta.magia": {
+    "en": "magic",
+    "pt": "magia"
+  },
+  "ui.conta.mira_falcao": {
+    "en": "Falcon's Aim",
+    "pt": "Mira do Falcão"
+  },
+  "ui.conta.arma": {
+    "en": "weapon",
+    "pt": "arma"
+  },
+  "ui.conta.cercado": {
+    "en": "surrounded",
+    "pt": "cercado"
+  },
+  "ui.conta.lenda": {
+    "en": "legend",
+    "pt": "lenda"
+  },
+  "ui.conta.corrosao": {
+    "en": "corrosion",
+    "pt": "corrosão"
+  },
+  "ui.conta.maldicao": {
+    "en": "curse",
+    "pt": "maldição"
+  },
+  "ui.conta.aura_profana": {
+    "en": "Unholy Aura",
+    "pt": "Aura Profana"
+  },
+  "ui.conta.oculto": {
+    "en": "hidden target",
+    "pt": "alvo oculto"
+  },
+  "ui.conta.desafinado": {
+    "en": "out of tune",
+    "pt": "desafinado"
+  },
+  "ui.conta.presenca_aterradora": {
+    "en": "Frightful Presence",
+    "pt": "Presença Aterradora"
+  },
+  "ui.conta.duas_cabecas": {
+    "en": "two heads",
+    "pt": "duas cabeças"
+  },
+  "ui.conta.costas": {
+    "en": "back",
+    "pt": "costas"
+  },
+  "ui.conta.flanco": {
+    "en": "flank",
+    "pt": "flanco"
+  },
+  "ui.conta.altura": {
+    "en": "height",
+    "pt": "altura"
+  },
+  "ui.conta.teto_posicao": {
+    "en": "position cap",
+    "pt": "teto da posição"
+  },
+  "ui.conta.flash": {
+    "en": "Flash Bomb",
+    "pt": "Bomba de Flash"
+  },
+  "ui.conta.outros": {
+    "en": "other",
+    "pt": "outros"
+  },
+  "ui.conta.furia_ciclope": {
+    "en": "fury",
+    "pt": "fúria"
+  },
+  "ui.conta.camuflagem": {
+    "en": "camouflage",
+    "pt": "camuflagem"
+  },
+  "ui.conta.cacador_trevas": {
+    "en": "darkness",
+    "pt": "escuridão"
+  },
+  "ui.conta.pressao": {
+    "en": "Relentless Pressure",
+    "pt": "Pressão Constante"
+  },
+  "ui.conta.furia_cega": {
+    "en": "Blind Fury",
+    "pt": "Fúria Cega"
+  },
+  "ui.conta.lento": {
+    "en": "slow",
+    "pt": "lento"
+  },
+  "ui.conta.veneno": {
+    "en": "poison",
+    "pt": "veneno"
+  },
+  "ui.conta.ponto_vulneravel": {
+    "en": "weak spot",
+    "pt": "ponto vulnerável"
+  },
+  "ui.conta.cobertura": {
+    "en": "cover",
+    "pt": "cobertura"
   },
   "ui.bau.recolher_loot": {
     "en": "Pick up the loot",
@@ -11814,6 +12353,7 @@ window.LANG_INTERFACE = {
   "ui.veneno.passo_veneno": {"en":"1. Poison","pt":"1. Veneno"},
   "ui.veneno.passo_alvo": {"en":"2. What to poison? One click applies it.","pt":"2. O que envenenar? Um clique aplica."},
   "ui.veneno.dica_dois": {"en":"You can combine up to 2 poisons on arrows and bolts.","pt":"Você pode combinar até 2 venenos em flechas e virotes."},
+  "ui.veneno.custo_cidade": {"en":"Preparation in town: consumes the vial, no combat action cost","pt":"Preparo na cidade: consome o frasco, sem custo de ação de combate"},
   "ui.veneno.custo_frasco": {"en":"Cost: bonus action (the vial is used up)","pt":"Custo: ação bônus (o frasco é consumido)"},
   "ui.veneno.custo_rapido": {"en":"Quick Poison: free action, 💧1 thirst per vial","pt":"Veneno Rápido: ação livre, 💧1 de sede por frasco"},
   "ui.item.laminas_riposta_envenenadas.nome": {"en":"Poisoned Riposte Blades","pt":"Lâminas de Riposta Envenenadas"},
@@ -11859,6 +12399,203 @@ window.LANG_INTERFACE = {
   "ui.relampago_mao.desc": {"en":"Line up to 4 squares: creatures in the path, allies included, take 3d6 lightning (Reflex DC 13 halves). The final target also takes a normal attack. Cooldown: 10 rounds.","pt":"Linha de até 4 casas: criaturas na trajetória, inclusive aliados, sofrem 3d6 de eletricidade (Reflexos CD 13 reduz à metade). O alvo final também recebe um ataque normal. Recarga: 10 rodadas."},
   "ui.relampago_mao.cancelada": {"en":"Discharge cancelled.","pt":"Descarga cancelada."},
   "ui.relampago_mao.escolha_alvo": {"en":"Choose a highlighted enemy in the line of reach.","pt":"Escolha um inimigo destacado na linha de alcance."},
-  "ui.gamepad.cursor_fechado": {"en":"🖱 Interface cursor closed.","pt":"🖱 Cursor de interface fechado."}
+  "ui.gamepad.cursor_fechado": {"en":"🖱 Interface cursor closed.","pt":"🖱 Cursor de interface fechado."},
+  "ui.armadilha.suspeita": {
+    "en": "Suspicious trap",
+    "pt": "Armadilha suspeita"
+  },
+  "ui.inv.grupo_bolsos": {
+    "en": "Pockets: potions, throwables and poisons",
+    "pt": "Bolsos: poções, arremessáveis e venenos"
+  },
+  "ui.inv.grupo_aljava": {
+    "en": "Quiver: arrows and bolts",
+    "pt": "Aljava: flechas e virotes"
+  },
+  "ui.veneno.titulo_confirmar": {"en":"☠️ CONFIRM POISON","pt":"☠️ CONFIRMAR ENVENENAMENTO"},
+  "ui.veneno.arrastar_ja_envenenada": {"en":"This is already poisoned.","pt":"Isto já está envenenado."},
+  "ui.veneno.arrastar_sem_arma": {"en":"No compatible bow or crossbow is equipped for this ammunition.","pt":"Nenhum arco ou besta compatível está equipado para esta munição."},
+  "ui.veneno.arrastar_arma_distancia": {"en":"Ranged weapons are poisoned through their ammunition: drop the vial on the arrows or bolts.","pt":"Armas de distância recebem veneno pela munição: solte o frasco sobre as flechas ou virotes."},
+  "ui.veneno.arrastar_aljava": {"en":"Ammunition inside a quiver cannot be poisoned. Move it to the bag or the shield hand first.","pt":"A munição dentro da aljava não pode ser envenenada. Mova-a para a bolsa ou a mão do escudo antes."},
+  "ui.loja.aba.elmos": {"en":"🪖 Helmets","pt":"🪖 Elmos"},
+  "ui.loja.aba.aneis": {"en":"💍 Rings","pt":"💍 Anéis"},
+  "ui.loja.aba.botas": {"en":"🥾 Boots","pt":"🥾 Botas"},
+  "ui.loja.aba.talismas_amuletos": {"en":"🧿 Talismans & Amulets","pt":"🧿 Talismãs e amuletos"},
+  "ui.loja.aba.mochila_carga": {"en":"🎒 Packs & Cargo","pt":"🎒 Mochila e carga"},
+  "ui.loja.aba.grimorios": {"en":"📖 Grimoires","pt":"📖 Grimórios"},
+  "ui.loja.aba.outros_equipamentos": {"en":"⚔️ Other Equipment","pt":"⚔️ Outros equipamentos"},
+  "ui.loja.aba_vazia": {"en":"Nothing in this category is for sale here.","pt":"Nada desta categoria está à venda aqui."},
+  "ui.menuacoes.habilidades": {"en":"Abilities","pt":"Habilidades"},
+  "ui.servos.titulo": {"en":"Servants","pt":"Servos"},
+  "ui.servos.ca": {"en":"AC","pt":"CA"},
+  "ui.servos.mov": {"en":"Mov.","pt":"Mov."},
+  "ui.servos.acao_livre": {"en":"Attack available","pt":"Ataque disponível"},
+  "ui.servos.acao_usada": {"en":"Already attacked","pt":"Já atacou"},
+  "ui.servos.so_move": {"en":"Only moves","pt":"Só se move"},
+  "ui.servos.na_vez": {"en":"Acting now","pt":"Na vez"},
+  "ui.menuacoes.itens": {"en":"Items","pt":"Itens"},
+  "ui.menuacoes.itens_dica": {"en":"Open the inventory (I)","pt":"Abre o inventário (I)"},
+  "ui.menuacoes.magias": {"en":"Spells","pt":"Magias"},
+  "ui.menuacoes.encerrar": {"en":"End turn","pt":"Encerrar turno"},
+  "ui.menuacoes.sem_habilidades": {"en":"No abilities to use right now.","pt":"Nenhuma habilidade para usar agora."},
+  "ui.menuacoes.em_recarga": {"en":"Recharging: {n} round(s)","pt":"Em recarga: {n} rodada(s)"},
+  "ui.menuacoes.indisponivel": {"en":"Unavailable right now (action, resource or condition).","pt":"Indisponível agora (ação, recurso ou condição)."},
+  "ui.menuacoes.vez_de": {"en":"Turn:","pt":"Vez de"},
+  "ui.status.card.titulo": {"en":"Conditions","pt":"Condições"},
+  "ui.status.card.medo": {"en":"Frightened","pt":"Amedrontado"},
+  "ui.status.card.lento": {"en":"Slowed","pt":"Lento"},
+  "ui.status.card.rodadas": {"en":"{n} round(s) left","pt":"{n} rodada(s) restantes"},
+  "ui.status.exploracao": {"en":"Exploration","pt":"Exploração"},
+  "ui.status.detalhe_percepcao": {"en":"base {base} · gear {equip} · penalties {pen}","pt":"base {base} · equipamento {equip} · penalidades {pen}"},
+  "ui.hud.heroi_morto": {"en":"Fallen hero","pt":"Herói morto"},
+  "ui.direcao.dica_rodape": {"en":"Turn with arrows/WASD or the mouse wheel · end turn again (or Enter) to confirm · Esc cancels. Red = behind +2, yellow = flank +1.","pt":"Gire com as setas/WASD ou a roda do mouse · encerre o turno de novo (ou Enter) para confirmar · Esc cancela. Vermelho = costas +2, amarelo = flanco +1."},
+  "ui.direcao.dica_costas": {"en":"🗡️ From behind +{bonus}","pt":"🗡️ Pelas costas +{bonus}"},
+  "ui.direcao.dica_flanco": {"en":"↔️ Flank +{bonus}","pt":"↔️ Flanco +{bonus}"},
+  "ui.direcao.dica_altura": {"en":"⛰️ High ground +{bonus}","pt":"⛰️ Altura +{bonus}"},
+  "ui.ajuda.direcao": {"en":"<b>Facing:</b> when you end your turn in combat, choose where your hero looks (mouse wheel, arrows/WASD, controller D-pad; Enter or the confirm button). Attacks from the flank get +1 to hit, from behind +2, from above +1 per level (max +4 total); monsters follow the same rule. Rogues use Sneak Attack from behind (and from the flank with Sneak Attack II).","pt":"<b>Direção:</b> ao encerrar o turno em combate, escolha para onde o herói olha (roda do mouse, setas/WASD, direcional do controle; Enter ou o botão de confirmar). Ataques pelo flanco ganham +1 no acerto, pelas costas +2, de cima +1 por nível (máx. +4 no total); os monstros seguem a mesma regra. O Ladino usa Ataque Furtivo pelas costas (e pelo flanco com o Ataque Furtivo II)."},
+  "ui.intencao.setor_costas": {"en":"from behind (+{bonus})","pt":"pelas costas (+{bonus})"},
+  "ui.intencao.setor_flanco": {"en":"from the flank (+{bonus})","pt":"pelo flanco (+{bonus})"},
+  "ui.menuacoes.desfazer": {"en":"Undo","pt":"Desfazer"},
+  "ui.menuacoes.desfazer_dica": {"en":"Undo your last move (Ctrl+Z), only if nothing has changed since: no new fog, hits or actions.","pt":"Desfaz o último movimento (Ctrl+Z), só se nada mudou desde então: sem névoa nova, dano ou ações."},
+  "ui.menuacoes.esperar": {"en":"Wait","pt":"Esperar"},
+  "ui.menuacoes.esperar_dica": {"en":"Act after the others this round (X). Only at the start of your turn, once per round.","pt":"Age depois dos outros nesta rodada (X). Só no começo da vez, uma vez por rodada."},
+  "ui.menuacoes.esperar_dica_fila": {"en":"Act after the others this round (X): you come back after {nomes}.","pt":"Age depois dos outros nesta rodada (X): você volta depois de {nomes}."},
+  "ui.hud.volta_aqui": {"en":"comes back here if you wait","pt":"volta aqui se esperar"},
+  "ui.ajuda.desfazer_esperar": {"en":"<b>Undo / Wait:</b> <b>Ctrl+Z</b> takes back your last move if nothing has changed since (new fog, a hit, an action or an opened door blocks it). <b>X</b> (or the ⏳ button) sends your turn to the end of the round, only before moving or acting, once per round.","pt":"<b>Desfazer / Esperar:</b> <b>Ctrl+Z</b> desfaz o último movimento se nada mudou desde então (névoa nova, dano, ação ou porta aberta bloqueiam). <b>X</b> (ou o botão ⏳) manda a sua vez para o fim da rodada, só antes de andar ou agir, uma vez por rodada."},
+  "ui.menu.bussola": {"en":"Facing when ending turn","pt":"Direção ao encerrar o turno"},
+  "ui.menu.bussola.combate": {"en":"Only in combat","pt":"Só em combate"},
+  "ui.menu.bussola.sempre": {"en":"Always","pt":"Sempre"},
+  "ui.menu.bussola.nunca": {"en":"Never","pt":"Nunca"},
+  "ui.menu.avisos_cond": {"en":"Condition notices","pt":"Avisos de condições"},
+  "ui.menu.avisos_cond.primeira": {"en":"Window only the first time","pt":"Janela só na 1ª vez"},
+  "ui.menu.avisos_cond.sempre": {"en":"Always a window","pt":"Sempre janela"},
+  "ui.menu.avisos_cond.curto": {"en":"Short notice only","pt":"Só aviso curto"},
+  "ui.menu.avisos_cond_dica": {"en":"Silence, Grappled, Knocked Down, restraints, Frightful Presence and Bleeding: the full window explains the condition the first time; afterwards it becomes a short notice. Traps, damage and death always open the window.","pt":"Silêncio, Agarrado, Derrubado, prisões, Presença Aterradora e Sangramento: a janela completa explica a condição na 1ª vez; depois vira um aviso curto. Armadilhas, dano e morte sempre abrem a janela."},
+  "ui.menu.bussola_dica": {"en":"When to ask which way your hero looks. Training lessons always ask when they need it.","pt":"Quando perguntar para onde o herói olha. Lições de treinamento sempre perguntam quando precisam."},
+  "ui.gamepad.desfeito": {"en":"↶ Move undone","pt":"↶ Movimento desfeito"},
+  "ui.gamepad.esperando": {"en":"⏳ Waiting","pt":"⏳ Esperando"},
+  "ui.mira.atinge_inimigos": {"en":"🎯 Hits {n} enemy(ies)","pt":"🎯 Atinge {n} inimigo(s)"},
+  "ui.mira.atinge_aliados": {"en":"⚠ Hits allies: {nomes}","pt":"⚠ Atinge aliados: {nomes}"},
+  "ui.mira.beneficia_aliados": {"en":"✨ Helps {n} ally(ies)","pt":"✨ Beneficia {n} aliado(s)"},
+  "ui.mira.dano_com_save": {"en":"{dano}, {save} halves","pt":"{dano}, {save} reduz à metade"},
+  "ui.mira.confirma_aliado": {"en":"⚠ This will hit {nomes}. Click the same spot again to confirm.","pt":"⚠ Isso vai atingir {nomes}. Clique de novo no mesmo lugar para confirmar."},
+  "ui.mestre.barra.acoes": {"en":"Actions","pt":"Ações"},
+  "ui.mestre.barra.itens": {"en":"Items","pt":"Itens"},
+  "ui.mestre.barra.magias": {"en":"Spells","pt":"Magias"},
+  "ui.mestre.barra.altura": {"en":"Height","pt":"Altura"},
+  "ui.mestre.barra.altura_teclas": {"en":"PageUp/PageDown or right-click + wheel","pt":"PageUp/PageDown ou botão direito + rodinha"},
+  "ui.mestre.altura_no_chao": {"en":"Already on the ground","pt":"Já está no chão"},
+  "ui.mestre.altura_no_teto": {"en":"Already at its maximum height","pt":"Já está na altura máxima"},
+  "ui.mestre.altura_sem_movimento": {"en":"Not enough movement","pt":"Movimento insuficiente"},
+  "ui.mestre.altura_imobilizado": {"en":"Held or immobilized: can't change height","pt":"Preso ou imobilizado: não muda de altura"},
+  "ui.mestre.magia_sem_usos": {"en":"No uses left this combat","pt":"Sem usos neste combate"},
+  "ui.mestre.magia_sem_espaco": {"en":"No spell slot left","pt":"Sem espaço de magia"},
+  "ui.mestre.magia_sem_uso_manual": {"en":"No manual use","pt":"Sem uso manual"},
+  "ui.mestre.barra.encerrar": {"en":"End","pt":"Encerrar"},
+  "ui.mestre.barra.indisponiveis": {"en":"Unavailable ({n})","pt":"Indisponíveis ({n})"},
+  "ui.mestre.barra.nada": {"en":"Nothing available now","pt":"Nada disponível agora"},
+  "ui.mestre.barra.relogio": {"en":"Time left before the AI plays for you","pt":"Tempo restante antes de a IA jogar por você"},
+  "ui.mestre.barra.ver_ficha": {"en":"Open monster sheet","pt":"Ver ficha do monstro"},
+  "ui.mestre.barra.custo_principal": {"en":"action","pt":"ação"},
+  "ui.mestre.barra.custo_bonus": {"en":"bonus","pt":"bônus"},
+  "ui.mestre.barra.custo_livre": {"en":"free","pt":"livre"},
+  "ui.mestre.barra.modo_manual": {"en":"Manual","pt":"Manual"},
+  "ui.mestre.barra.modo_auto": {"en":"AI","pt":"IA"},
+  "ui.mestre.barra.modo_semi": {"en":"Semi","pt":"Semi"},
+  "ui.mestre.barra.ia": {"en":"AI","pt":"IA"},
+  "ui.mestre.ia.joga_este": {"en":"The AI plays this turn","pt":"A IA joga este turno"},
+  "ui.mestre.ia.joga_este_dica": {"en":"The AI decides and plays now; you do not have to touch the monster.","pt":"A IA decide e joga agora; você não precisa mexer no monstro."},
+  "ui.mestre.ia.depois_auto": {"en":"Leave it to the AI from now on","pt":"Deixar com a IA daqui para frente"},
+  "ui.mestre.ia.depois_auto_agora": {"en":"The AI plays this turn and the next ones","pt":"A IA joga este turno e os próximos"},
+  "ui.mestre.ia.depois_auto_depois": {"en":"You finish this turn; the AI plays from the next one","pt":"Você termina este turno; a IA joga a partir do próximo"},
+  "ui.mestre.ia.ja_agiu": {"en":"You already acted with this monster this turn","pt":"Você já agiu com este monstro neste turno"},
+  "ui.bot.secao": {"en":"HEROES ON AI","pt":"HERÓIS EM IA"},
+  "ui.bot.grupo_ia": {"en":"Whole party on AI","pt":"Grupo todo em IA"},
+  "ui.bot.grupo_manual": {"en":"Whole party manual","pt":"Grupo todo manual"},
+  "ui.bot.linha.heroi_vivo": {"en":"{nome}: {pv} HP","pt":"{nome}: {pv} PV"},
+  "ui.bot.linha.heroi_caiu": {"en":"{nome}: fell","pt":"{nome}: caiu"},
+  "ui.mesa.andando": {"en":"The table is playing by itself...","pt":"A mesa está andando sozinha..."},
+  "ui.mesa.parar": {"en":"Stop the table","pt":"Parar a mesa"},
+  "ui.bot.sem_heroi": {"en":"Add a test hero to mark it as automatic.","pt":"Adicione um herói de teste para marcá-lo como automático."},
+  "ui.bot.automatico_dica": {"en":"Marked, the AI plays this hero. Unmarked, you play it. Click to switch.","pt":"Marcado, a IA joga este herói. Desmarcado, você joga. Clique para trocar."},
+  "ui.bot.rodar_tudo": {"en":"▶ Run everything","pt":"▶ Rodar tudo"},
+  "ui.bot.parar": {"en":"⏸ Stop","pt":"⏸ Parar"},
+  "ui.bot.rodando": {"en":"Running the whole dungeon…","pt":"Rodando a masmorra inteira…"},
+  "ui.bot.relatorio_titulo": {"en":"Automatic hero report","pt":"Relatório do herói automático"},
+  "ui.bot.fechar": {"en":"Close","pt":"Fechar"},
+  "ui.bot.resultado.venceu": {"en":"The hero cleared the dungeon","pt":"O herói venceu a masmorra"},
+  "ui.bot.resultado.morreu": {"en":"The hero died","pt":"O herói morreu"},
+  "ui.bot.resultado.travou": {"en":"The hero got stuck","pt":"O herói travou"},
+  "ui.bot.resultado.teto": {"en":"Round limit reached","pt":"Atingiu o limite de rodadas"},
+  "ui.bot.resultado.parado": {"en":"Stopped","pt":"Interrompido"},
+  "ui.bot.causa.porta_trancada": {"en":"A locked door it cannot open (key or mechanism)","pt":"Porta trancada que ele não sabe abrir (chave ou mecanismo)"},
+  "ui.bot.causa.sem_caminho": {"en":"There is no path to where it wants to go","pt":"Não há caminho até onde ele quer ir"},
+  "ui.bot.causa.sem_alvo": {"en":"Nothing left to explore and no enemy in sight","pt":"Nada mais a explorar nem inimigos à vista"},
+  "ui.bot.linha.rodadas": {"en":"Rounds: {n}","pt":"Rodadas: {n}"},
+  "ui.bot.linha.pv_final": {"en":"HP at the end: {n}","pt":"PV no fim: {n}"},
+  "ui.bot.linha.mortes": {"en":"Monsters defeated: {n}","pt":"Monstros derrotados: {n}"},
+  "ui.bot.linha.objetivo_principal_feito": {"en":"✔ Main objective","pt":"✔ Objetivo principal"},
+  "ui.bot.linha.objetivo_principal_pendente": {"en":"✘ Main objective pending","pt":"✘ Objetivo principal pendente"},
+  "ui.bot.linha.objetivo_secundario_feito": {"en":"✔ Side objective {n}","pt":"✔ Objetivo secundário {n}"},
+  "ui.bot.linha.objetivo_secundario_pendente": {"en":"✘ Side objective {n} pending","pt":"✘ Objetivo secundário {n} pendente"},
+  "ui.bot.linha.travou_em": {"en":"Stopped at ({x}, {y})","pt":"Parou em ({x}, {y})"},
+  "ui.bot.acao.atacou": {"en":"Attacks: {n}","pt":"Ataques: {n}"},
+  "ui.bot.acao.curou": {"en":"Heals: {n}","pt":"Curas: {n}"},
+  "ui.bot.acao.moveu": {"en":"Steps: {n}","pt":"Passos: {n}"},
+  "ui.bot.acao.recuou": {"en":"Retreats: {n}","pt":"Recuos: {n}"},
+  "ui.bot.acao.abriu": {"en":"Doors opened: {n}","pt":"Portas abertas: {n}"},
+  "ui.bot.acao.invalida": {"en":"Invalid moves: {n}","pt":"Jogadas inválidas: {n}"},
+  "ui.bot.acao.erro": {"en":"Internal errors: {n}","pt":"Erros internos: {n}"},
+  "ui.mestre.status.invisivel": {"en":"Invisible","pt":"Invisível"},
+  "ui.mestre.status.oculto_vela": {"en":"Hidden (candle)","pt":"Oculto (vela)"},
+  "ui.mestre.status.barreira": {"en":"Arcane Barrier (-{n} damage)","pt":"Barreira Arcana (-{n} de dano)"},
+  "ui.mestre.status.resistencia": {"en":"Resistance: {elemento}","pt":"Resistência: {elemento}"},
+  "ui.mestre.status.visao_escuro": {"en":"Dark vision","pt":"Visão no escuro"},
+  "ui.mestre.status.regeneracao": {"en":"Regeneration ({n} HP left)","pt":"Regeneração ({n} PV restantes)"},
+  "ui.mestre.status.bonus_pocao": {"en":"Potion attack bonus +{n}","pt":"Bônus de poção +{n} no ataque"},
+  "ui.mestre.status.veneno": {"en":"Poison on {ataque} ({n} charges)","pt":"Veneno em {ataque} ({n} cargas)"},
+  "ui.mestre.status.rodadas": {"en":"{n}r","pt":"{n}r"},
+  "ui.mestre.status.titulo": {"en":"Active effects","pt":"Efeitos ativos"},
+  "ui.hud.banner_sob_comando": {"en": "🎭 UNDER COMMAND", "pt": "🎭 SOB COMANDO"},
+  "ui.hud.banner_sob_comando_mestre": {"en": "the Master plays this turn", "pt": "o Mestre joga este turno"},
+  "ui.hud.banner_sob_comando_ia": {"en": "the AI plays this turn", "pt": "a IA joga este turno"},
+  "ui.mestre.cena.aba": {"en": "🎬 Scene", "pt": "🎬 Cena"},
+  "ui.mestre.cena.monstro": {"en": "Monster", "pt": "Monstro"},
+  "ui.mestre.cena.buscar": {"en": "Search…", "pt": "Buscar…"},
+  "ui.mestre.cena.criar": {"en": "Create (click on the map)", "pt": "Criar (clicar no mapa)"},
+  "ui.mestre.cena.selecionado": {"en": "Selected", "pt": "Selecionado"},
+  "ui.mestre.cena.aplicar_pv": {"en": "Set HP", "pt": "Aplicar PV"},
+  "ui.mestre.cena.teleportar": {"en": "Teleport (click on the map)", "pt": "Teleportar (clicar no mapa)"},
+  "ui.mestre.cena.remover": {"en": "Remove", "pt": "Remover"},
+  "ui.mestre.cena.item": {"en": "Item", "pt": "Item"},
+  "ui.mestre.cena.equipamento": {"en": "Equipment", "pt": "Equipamento"},
+  "ui.mestre.cena.consumivel": {"en": "Consumable", "pt": "Consumível"},
+  "ui.mestre.cena.dar_bolsa": {"en": "Give (bag)", "pt": "Dar (bolsa)"},
+  "ui.mestre.cena.dar_vestido": {"en": "Give (worn)", "pt": "Dar (vestido)"},
+  "ui.mestre.cena.largar": {"en": "Drop on the ground (click on the map)", "pt": "Largar no chão (clicar no mapa)"},
+  "ui.mestre.cena.clique_mapa": {"en": "Click a tile on the map.", "pt": "Clique numa casa do mapa."},
+  "ui.mestre.premio.titulo": {"en":"🎁 Reward","pt":"🎁 Prêmio"},
+  "ui.mestre.premio.todos": {"en":"All living heroes","pt":"Todos os heróis vivos"},
+  "ui.mestre.premio.ouro": {"en":"Gold","pt":"Ouro"},
+  "ui.mestre.premio.buscar_item": {"en":"Search item…","pt":"Buscar item…"},
+  "ui.mestre.premio.sem_item": {"en":"(no item)","pt":"(sem item)"},
+  "ui.mestre.premio.dar": {"en":"Give","pt":"Dar"},
+  "ui.mestre.rolagem.titulo": {"en":"🎲 Free roll","pt":"🎲 Rolagem livre"},
+  "ui.mestre.rolagem.expr": {"en":"Dice, e.g. 2d6+3","pt":"Dados, ex.: 2d6+3"},
+  "ui.mestre.rolagem.rotulo": {"en":"Label (optional)","pt":"Rótulo (opcional)"},
+  "ui.mestre.rolagem.secreta": {"en":"Secret (only you see it)","pt":"Secreta (só você vê)"},
+  "ui.mestre.rolagem.rolar": {"en":"Roll","pt":"Rolar"},
+  "ui.mestre.rolagem.so_voce": {"en":"only you","pt":"só você"},
+  "ui.mestre.filtro.buscar": {"en":"Search monster…","pt":"Buscar monstro…"},
+  "ui.mestre.filtro.todos_modos": {"en":"All modes","pt":"Todos os modos"},
+  "ui.mestre.filtro.acordados": {"en":"Awake only","pt":"Só acordados"},
+  "ui.mestre.filtro.selecionar": {"en":"Select shown","pt":"Selecionar os exibidos"},
+  "ui.mestre.filtro.nenhum": {"en":"No monster matches the filter.","pt":"Nenhum monstro combina com o filtro."},
+  "ui.mestre.barra.desfazer": {"en":"Undo","pt":"Desfazer"},
+  "ui.mestre.barra.desfazer_dica": {"en":"Undo the monster's move (Ctrl+Z)","pt":"Desfazer o movimento do monstro (Ctrl+Z)"},
+  "ui.mestre.fila.adiar": {"en":"Hold to the end of the round","pt":"Deixar para o fim da rodada"},
+  "ui.mestre.fila.pular": {"en":"Skip this round","pt":"Pular esta rodada"},
+  "ui.mestre.fila.agrupar": {"en":"Group the same kind to act together","pt":"Agrupar os do mesmo tipo em sequência"},
+  "ui.mestre.fila.esconder": {"en":"Hide from / show to the players","pt":"Esconder dos / mostrar aos jogadores"}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);

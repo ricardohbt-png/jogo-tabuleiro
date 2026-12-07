@@ -25,7 +25,7 @@ context.t = (key, params = {}) => {
 };
 const game = fs.readFileSync(path.join(root, 'game.js'), 'utf8');
 vm.runInContext(game.match(/function _isWhirlpoolResult\(msg\)\{[\s\S]*?\n\}/)[0], context);
-const popup = game.slice(game.indexOf('function _showTrapResult(msg)'), game.indexOf('function closeTrapWindow()'));
+const popup = game.slice(game.indexOf('function _showTrapResult('), game.indexOf('function closeTrapWindow()'));
 vm.runInContext(popup, context);
 const descriptions = new Set();
 for (const lang of ['pt', 'en']) {
@@ -42,6 +42,17 @@ for (const lang of ['pt', 'en']) {
   }
 }
 assert.equal(descriptions.size, 6, 'texto específico por causa e idioma');
+// Aviso curto (condição já explicada): devolve título e resumo e NÃO marca a janela como aberta.
+for (const lang of ['pt', 'en']) {
+  language = lang;
+  nodes.clear(); context._trapPopupOpen = false;
+  const curto = context._showTrapResult({tipo: 'silencio', tipo_id: 'silencio', imagem: 'silencio.png', efeitos_extra: []}, {semAbrir: true});
+  assert.ok(curto && curto.titulo.length > 0 && curto.resumo.length > 0, 'aviso curto traz título e resumo');
+  assert.equal(context._trapPopupOpen, false, 'aviso curto não abre a janela');
+  context._showTrapResult({tipo: 'silencio', tipo_id: 'silencio', imagem: 'silencio.png', efeitos_extra: []});
+  assert.equal(context._trapPopupOpen, true, 'a janela normal continua abrindo');
+}
+language = 'pt';
 nodes.clear();
 context._showTrapResult({tipo_id: 'rede', nome: 'Rede', sucesso: false, efeitos_extra: []});
 assert.equal(nodes.get('trap-icon').children[0].src, 'assets/armadilhas/armadilha_rede.png');

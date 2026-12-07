@@ -1646,7 +1646,7 @@
       "w": 13,
       "h": 10,
       "role": "monster",
-      "locked": true,
+      "locked": false,
       "doors": []
     },
     {
@@ -1665,8 +1665,8 @@
     "41,29": "portao_levadico"
   },
   "entrance": {
-    "x": 2,
-    "y": 7
+    "x": 27,
+    "y": 30
   },
   "hero_spawns": [],
   "exit": {
@@ -1834,6 +1834,19 @@
         }
       ],
       "key_objective": true
+    },
+    {
+      "pos": [
+        43,
+        5
+      ],
+      "gold": 300,
+      "items": [
+        {
+          "id": "fermentado_raizes"
+        }
+      ],
+      "key_objective": false
     }
   ],
   "traps": [
@@ -2074,7 +2087,17 @@
         0,
         -1
       ],
-      "loot": null,
+      "loot": {
+        "gold": 0,
+        "items": [
+          {
+            "id": "racao_completa"
+          },
+          {
+            "id": "cantil_agua"
+          }
+        ]
+      },
       "key_objective": false,
       "size": [
         2,
@@ -2083,7 +2106,9 @@
       "vscale": [
         1.1,
         1.1
-      ]
+      ],
+      "escondido": true,
+      "cd_busca": 14
     },
     {
       "id": "mansao_estante_armas_16",
@@ -3297,7 +3322,14 @@
         0,
         1
       ],
-      "loot": null,
+      "loot": {
+        "gold": 0,
+        "items": [
+          {
+            "id": "rum"
+          }
+        ]
+      },
       "key_objective": false
     },
     {
@@ -3311,7 +3343,14 @@
         0,
         1
       ],
-      "loot": null,
+      "loot": {
+        "gold": 0,
+        "items": [
+          {
+            "id": "hidromel"
+          }
+        ]
+      },
       "key_objective": false
     },
     {
@@ -3389,9 +3428,24 @@
         0,
         1
       ],
-      "loot": null,
+      "loot": {
+        "gold": 0,
+        "items": [
+          {
+            "id": "banquete_viagem"
+          },
+          {
+            "id": "fruto_de_lumen"
+          },
+          {
+            "id": "garrafa_vinho"
+          }
+        ]
+      },
       "key_objective": false,
-      "image": "barril_cerveja.png"
+      "image": "barril_cerveja.png",
+      "escondido": true,
+      "cd_busca": 14
     },
     {
       "id": "decor_75",
@@ -3449,7 +3503,14 @@
         0,
         1
       ],
-      "loot": null,
+      "loot": {
+        "gold": 0,
+        "items": [
+          {
+            "id": "absinto"
+          }
+        ]
+      },
       "key_objective": false,
       "image": "barril_cerveja.png"
     },
@@ -3479,7 +3540,17 @@
         0,
         1
       ],
-      "loot": null,
+      "loot": {
+        "gold": 0,
+        "items": [
+          {
+            "id": "caneca_cerveja"
+          },
+          {
+            "id": "cerveja_ana"
+          }
+        ]
+      },
       "key_objective": false,
       "image": "barril_cerveja.png"
     },
@@ -3677,13 +3748,20 @@
       "type": "saco_grao",
       "pos": [
         20,
-        31
+        25
       ],
       "facing": [
         0,
         1
       ],
-      "loot": null,
+      "loot": {
+        "gold": 0,
+        "items": [
+          {
+            "id": "pao"
+          }
+        ]
+      },
       "key_objective": false,
       "image": "saco_grao.png"
     },
@@ -4784,8 +4862,8 @@
     {
       "id": "mansao_chegada",
       "pos": [
-        2,
-        4
+        21,
+        21
       ],
       "falante": {
         "nome": "Narrador",

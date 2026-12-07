@@ -10,3 +10,7 @@ websockets==16.0
 # Reduz as imagens pedidas com ?w= (icones de item, peoes, objetos): pela
 # internet e o que mais pesa. OPCIONAL: sem ele o servidor serve o original.
 Pillow
+
+# Persistencia online opcional em Postgres (Neon). Localmente, sem LFH_DB_URL,
+# o jogo continua usando os arquivos JSON.
+psycopg[binary]>=3.2,<4

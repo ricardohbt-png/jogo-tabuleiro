@@ -8,8 +8,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ); sys.path.insert(0, os.path.join(RAIZ, "tools"))
 import server as S
 # O sorteio de material (variantes) e coberto em outro teste; aqui o equipamento-base e fixo.
-S._sortear_material_arma_monstro = lambda i: i
-S._sortear_material_armadura_monstro = lambda i: i
+S._sortear_material_arma_monstro = lambda i, *a, **k: i
+S._sortear_material_armadura_monstro = lambda i, *a, **k: i
 
 import elara_montanha_fichas as F
 

@@ -187,11 +187,11 @@ def test_catalog():
           and not d["oasis_pequeno"]["loot_capaz"]
           and d["oasis_pequeno"]["image"] == "oasis_pequeno.png"
           and server.DECOR_MODEL3D["oasis_pequeno"].endswith("oasis_pequeno.glb"))
-    check("acampamento abandonado ocupa 2x2, é alto, bloqueia passagem e usa PNG/GLB",
+    check("acampamento abandonado ocupa 2x2, é alto, bloqueia passagem, aceita loot e usa PNG/GLB",
           d["acampamento_abandonado"]["size"] == [2, 2]
           and d["acampamento_abandonado"]["alto"]
           and not d["acampamento_abandonado"]["pisavel"]
-          and not d["acampamento_abandonado"]["loot_capaz"]
+          and d["acampamento_abandonado"]["loot_capaz"]
           and d["acampamento_abandonado"]["image"] == "acampamento_abandonado.png"
           and server.DECOR_MODEL3D["acampamento_abandonado"].endswith("acampamento_abandonado.glb"))
     check("todo tipo tem emoji/nome/gira/loot_capaz", all(
@@ -199,7 +199,7 @@ def test_catalog():
         for v in d.values()))
     check("pisáveis: não bloqueiam movimento", sorted(k for k, v in d.items() if v["pisavel"]) == [
         "arco_pedra_deserto", "brasa_chao", "brasao_leao", "braseiro_parede", "caminho_pedras_terra", "capim_alto",
-        "capim_amarelado", "cerca_quebrada", "chama_viva", "chao", "cortina_branca",
+        "capim_amarelado", "cerca_quebrada", "chama_viva", "chao", "chao_palha", "cortina_branca",
         "cortina_vermelha", "espelho_dourado", "fenda_fumegante", "fogueira", "fumarola", "gargula_pedra",
         "geiser_lava", "grade_esgoto", "grilhoes_parede", "gruta_parede", "juncos", "moita_espinhosa",
         "monte_ossos", "ninho_abutres", "ossos_semi_enterrados", "placa", "porteira_aberta",

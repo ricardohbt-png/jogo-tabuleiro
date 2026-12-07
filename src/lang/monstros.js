@@ -446,6 +446,10 @@ window.LANG_MONSTROS = {
     "en": "The bite heals the damage dealt.",
     "pt": "A mordida cura o dano causado."
   },
+  "cat.texto.a_mordida_cura_o_vampiro_pelos_p_629cee": {
+    "en": "The Bite heals the vampire for the HP actually drained from the target.",
+    "pt": "A Mordida cura o vampiro pelos PV efetivamente retirados do alvo."
+  },
   "cat.texto.a_primeira_vez_que_errar_um_ataq_e3ecab": {
     "en": "The first time you miss an attack, you may reroll it.",
     "pt": "A primeira vez que errar um ataque, você pode rolá-lo novamente."
@@ -469,6 +473,10 @@ window.LANG_MONSTROS = {
   "cat.texto.acao_bonus_d20_des_vs_percepcao_aca121": {
     "en": "Bonus action. d20+DEX vs the monsters' perception. You may attack in the same round using the main action. Invisible (not a valid target) while active. Upkeep 🍖-1 💧-1/turn.",
     "pt": "Ação bônus. d20+DES vs percepção dos monstros. Pode atacar na mesma rodada usando a ação principal. Invisível (não é alvo) enquanto ativo. Manutenção 🍖-1 💧-1/turno."
+  },
+  "cat.texto.acao_bonus_tenta_esconder_se_con_3593a7": {
+    "en": "Bonus action: tries to hide against the observers' Perception; on success it becomes invisible to the players until it attacks. The AI prioritizes hiding.",
+    "pt": "Ação bônus: tenta esconder-se contra a Percepção dos observadores; sucesso o deixa invisível aos jogadores até atacar. A IA prioriza esconder-se."
   },
   "cat.texto.acao_livre_1_na_dificuldade_cd_d_ad5d0a": {
     "en": "Free action. +1 to the spell's saving throw DC. 🍖-3 when casting.",
@@ -686,6 +694,10 @@ window.LANG_MONSTROS = {
     "en": "On death, explodes in radius 3. Reflex DC 18 halves 8d6; the ground burns for 3 rounds.",
     "pt": "Ao morrer, explode em raio 3. Reflexos CD 18 reduz 8d6 à metade; o chão fica em chamas por 3 rodadas."
   },
+  "cat.texto.ao_sair_das_sombras_com_vantagem_15fb0b": {
+    "en": "When leaving the shadows (with advantage) or attacking from behind, deals +2d4 damage.",
+    "pt": "Ao sair das sombras (com vantagem) ou ao atacar pelas costas, causa +2d4 de dano."
+  },
   "cat.texto.ao_ser_revelado_2_de_ca_por_1_ro_5364fe": {
     "en": "When revealed, +2 AC for 1 round.",
     "pt": "Ao ser revelado, +2 de CA por 1 rodada."
@@ -865,6 +877,10 @@ window.LANG_MONSTROS = {
   "cat.texto.ataque_furtivo_supremo_d2dcea": {
     "en": "Supreme Sneak Attack",
     "pt": "Ataque Furtivo Supremo"
+  },
+  "cat.texto.ataque_furtivo_tambem_dispara_pe_c9cd22": {
+    "en": "Sneak Attack also triggers from the target's flank and when an ally is adjacent to it.",
+    "pt": "Ataque Furtivo também dispara pelo flanco do alvo e se há aliado adjacente a ele."
   },
   "cat.texto.ataque_furtivo_tambem_dispara_se_a84577": {
     "en": "Sneak Attack also triggers when an ally is adjacent to the target.",
@@ -1610,6 +1626,14 @@ window.LANG_MONSTROS = {
     "en": "Hide in Shadows",
     "pt": "Esconder-se nas Sombras"
   },
+  "cat.texto.escravos_vampiricos_aliados_na_m_561654": {
+    "en": "Allied Vampire Thralls in the same room gain +1 to attack and damage. The bonus does not stack.",
+    "pt": "Escravos Vampíricos aliados na mesma sala recebem +1 no ataque e no dano. O bônus não acumula."
+  },
+  "cat.texto.escravos_vampiricos_jovens_e_anc_10cef8": {
+    "en": "Allied Vampire Thralls, Young and Elder Vampires in the same room gain +1 to attack and damage. The bonus does not stack.",
+    "pt": "Escravos Vampíricos, Jovens e Anciões aliados na mesma sala recebem +1 no ataque e no dano. O bônus não acumula."
+  },
   "cat.texto.esmagar_172cdb": {
     "en": "Crush",
     "pt": "Esmagar"
@@ -1977,6 +2001,14 @@ window.LANG_MONSTROS = {
   "cat.texto.herois_nao_conseguem_se_esconder_9a6bf4": {
     "en": "Heroes cannot hide from the minotaur with invisibility or the Rogue's stealth abilities.",
     "pt": "Heróis não conseguem se esconder do minotauro com invisibilidade ou habilidades de furtividade do Ladino."
+  },
+  "cat.texto.herois_visiveis_em_ate_4_casas_d_84616b": {
+    "en": "Visible heroes within 4 squares of the vampire make a Will save (DC 13). Those who fail spend their next main action trying to attack an ally. Cooldown: 2 rounds.",
+    "pt": "Heróis visíveis em até 4 casas do vampiro testam Vontade (CD 13). Quem falhar gasta a próxima ação principal tentando atacar um aliado. Recarga: 2 rodadas."
+  },
+  "cat.texto.herois_visiveis_em_ate_6_casas_d_0a89e5": {
+    "en": "Visible heroes within 6 squares of the vampire make a Will save (DC 14). Those who fail spend their next main action trying to attack an ally. Cooldown: 2 rounds.",
+    "pt": "Heróis visíveis em até 6 casas do vampiro testam Vontade (CD 14). Quem falhar gasta a próxima ação principal tentando atacar um aliado. Recarga: 2 rodadas."
   },
   "cat.texto.ignora_a_ca_concedida_por_armadu_f78776": {
     "en": "Ignores the AC granted by metal armor.",
@@ -2986,6 +3018,10 @@ window.LANG_MONSTROS = {
     "en": "Recovers 5 HP; holy/light and fire block it.",
     "pt": "Recupera 5 HP; sagrado/luz e fogo bloqueiam."
   },
+  "cat.texto.recupera_5_pv_no_inicio_do_turno_6def09": {
+    "en": "Recovers 5 HP at the start of its turn. Taking fire or holy damage blocks the next healing.",
+    "pt": "Recupera 5 PV no início do turno. Sofrer dano de fogo ou sagrado bloqueia a próxima cura."
+  },
   "cat.texto.recupera_5_pv_por_turno_e_pode_v_e0f491": {
     "en": "Recovers 5 HP per turn and can come back with 1 HP when it falls, except for a final death by silver or fire.",
     "pt": "Recupera 5 PV por turno e pode voltar com 1 PV ao cair, salvo morte definitiva por prata ou fogo."
@@ -3001,6 +3037,10 @@ window.LANG_MONSTROS = {
   "cat.texto.reduz_em_2_todo_dano_recebido_ex_7ea251": {
     "en": "Reduces all damage taken by 2, except fire.",
     "pt": "Reduz em 2 todo dano recebido, exceto fogo."
+  },
+  "cat.texto.reduz_em_5_o_dano_fisico_de_arma_e57441": {
+    "en": "Reduces physical damage from common weapons by 5. Silver, magic weapons and non-weapon damage ignore the reduction.",
+    "pt": "Reduz em 5 o dano físico de armas comuns. Prata, armas mágicas e dano sem arma ignoram a redução."
   },
   "cat.texto.reduz_todo_dano_fisico_em_3_fora_18a4a7": {
     "en": "Reduces all physical damage by 3 outside the weak spot",
@@ -3350,6 +3390,10 @@ window.LANG_MONSTROS = {
     "en": "An adjacent hero takes -2 AC for 2 rounds.",
     "pt": "Um herói adjacente sofre -2 de CA por 2 rodadas."
   },
+  "cat.texto.um_heroi_visivel_em_ate_4_casas_b96a97": {
+    "en": "One visible hero within 4 squares makes a Will save (DC 12). On a failure, they spend their next main action trying to attack an ally. Cooldown: 3 rounds.",
+    "pt": "Um herói visível em até 4 casas testa Vontade (CD 12). Se falhar, gasta a próxima ação principal tentando atacar um aliado. Recarga: 3 rodadas."
+  },
   "cat.texto.uma_criatura_presa_acompanha_os_f3edb8": {
     "en": "A grabbed creature follows the Alligator's movement, staying adjacent.",
     "pt": "Uma criatura presa acompanha os movimentos do Jacaré, permanecendo adjacente."
@@ -3417,6 +3461,10 @@ window.LANG_MONSTROS = {
   "cat.texto.visao_no_escuro_9ea804": {
     "en": "Darkvision",
     "pt": "Visão no Escuro"
+  },
+  "cat.texto.volta_uma_vez_com_metade_dos_pv_265363": {
+    "en": "Returns once with half its HP after 1d4 rounds. A lethal holy blow prevents the return.",
+    "pt": "Volta uma vez com metade dos PV após 1d4 rodadas. Um golpe letal sagrado impede o retorno."
   },
   "cat.texto.voo_12163c": {
     "en": "Flight",

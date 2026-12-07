@@ -72,6 +72,8 @@ const InventoryModal = (() => {
     { id: 'flechas_explosivas', key: 'ui.inv.auto_arrow.explosive' },
     { id: 'flechas_magicas', key: 'ui.inv.auto_arrow.magic' },
     { id: 'flechas_magicas_mais_2', key: 'ui.inv.auto_arrow.magic_2' },
+    { id: 'flechas_cristal_actus', key: 'ui.inv.auto_arrow.actus' },
+    { id: 'flechas_cristal_fragmentacao', key: 'ui.inv.auto_arrow.fragmentation' },
   ];
   // `t` e `_rotulo` são globais de game.js, carregado ANTES deste arquivo.
   const _slotLabel = key => _rotulo(key, 'ui.inv.slot', key);
@@ -209,13 +211,15 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
   text-shadow:0 0 8px rgba(255,180,60,.6);font-family:Georgia,serif;margin-bottom:14px;}
 .inv-bagbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
   border-top:1px solid rgba(244,220,140,.3);padding-top:14px;}
-.inv-bagslot{width:42px;height:42px;border-radius:6px;background:rgba(6,6,8,.55);
+.inv-bagslot{position:relative;width:42px;height:42px;border-radius:6px;background:rgba(6,6,8,.55);
   border:1px solid rgba(244,220,140,.35);display:flex;align-items:center;justify-content:center;
   font-size:1.1rem;cursor:pointer;}
 .inv-belt-sections{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:12px 0;}
 .inv-belt-section{padding:8px;border:1px solid #8d633b;border-radius:6px;background:#302014;}
 .inv-belt-heading{font:12px Georgia,serif;color:#ead8b0;margin-bottom:7px;}
-.inv-belt-row{display:flex;gap:8px;}
+.inv-belt-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;}
+.inv-belt-group{display:flex;align-items:center;gap:8px;}
+.inv-group-icon{font-size:1.15rem;line-height:1;opacity:.9;cursor:help;user-select:none;}
 .inv-belt-pocket{width:42px;height:42px;position:relative;background:linear-gradient(145deg,#69472b,#392519);border-color:#b28556;box-sizing:border-box;}
 .inv-quiver-pocket{width:42px;height:42px;position:relative;background:linear-gradient(145deg,#69472b,#392519);border-color:#b28556;box-sizing:border-box;}
 .inv-belt-pocket .inv-bagslot-emoji{font-size:.8rem;}
@@ -242,7 +246,11 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
   const STORAGE_CSS = `
 .storage-modal{width:min(1080px,96vw)!important;max-width:96vw!important;}
 .storage-modal .inv-modal{box-sizing:border-box;max-width:100%;}
-.storage-modal .inv-header{margin-top:14px;}
+.storage-modal .inv-header{margin-top:0;}
+.storage-modal .storage-main{box-sizing:border-box;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:8px;}
+.storage-modal .storage-grid{max-height:none;overflow:visible;}
+.storage-modal .storage-body{display:block;min-width:0;}
 .storage-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;}
 .storage-column{min-width:0;display:flex;flex-direction:column;}
 .storage-column h3{color:#f4ecd8;font-family:Georgia,serif;font-size:.85rem;letter-spacing:1px;text-align:center;margin:0 0 10px;}
@@ -283,7 +291,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
   }
 
   function _ammoCountBadgeHTML(item){
-    if(!item || (item.effect !== 'ammo' && item.effect !== 'counter_blades')) return '';
+    if(!item || (item.effect !== 'ammo' && item.effect !== 'counter_blades' && item.ammo_count == null)) return '';
     const count = Math.max(0, Number(item.effect === 'counter_blades'
       ? item.counter_blade_count : item.ammo_count) || 0);
     return `<span class="inv-ammo-count" aria-label="${t(item.effect === 'counter_blades' ? 'ui.inv.pilha_aria' : 'ui.inv.municao_aria', {n:count})}">${count}</span>`;
@@ -462,9 +470,12 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     const isBonusAction = !!item && typeof BONUS_ACTION_EFFECTS !== 'undefined'
       && BONUS_ACTION_EFFECTS.has(item.effect);
     const bonusBloqueado = isBonusAction && !!player.bonus_action_used;
-    // Na cidade não há turno: só a poção de cura (efeito `heal`) pode ser usada.
+    // Na cidade também é possível consumir provisões para recuperar fome/sede.
     const podeCurarNaCidade = !_readOnly && !gsNow && !!GS.cityState && player?.id === GS.myPid
-      && !!player.alive && item?.effect === 'heal';
+      && !!player.alive && ['heal', 'coat_poison'].includes(item?.effect);
+    const podeConsumirNaCidade = !_readOnly && !gsNow && !!GS.cityState && player?.id === GS.myPid
+      && !!player.alive && ['food', 'meal_survival', 'ration', 'ale', 'ale_ac',
+        'wine', 'rum', 'hidromel', 'absinto'].includes(item?.effect);
     const catDef = (typeof GS !== 'undefined' && GS.CATALOGO_ITENS)
       ? GS.CATALOGO_ITENS[item && item.id] : null;
     const isArremessavel = !!(catDef?.arremessavel || item?.arremessavel);
@@ -472,7 +483,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
       isCarta, isScroll, isConsumable, isArremessavel,
       podeLer: isCarta,
       podeUsar: (isMyOwnDungeonTurn && isConsumable && !isScroll && !isArremessavel
-        && !bonusBloqueado) || podeCurarNaCidade,
+        && !bonusBloqueado) || podeCurarNaCidade || (podeConsumirNaCidade && isConsumable),
       podeConjurar: isMyOwnDungeonTurn && isScroll && ehCaster && !player.action_done,
       podeArremessar: isMyOwnDungeonTurn && isArremessavel
         && (typeof GS.canThrowItem !== 'function' || GS.canThrowItem(player)),
@@ -697,6 +708,10 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
 
   function _onQuiverSlotClick(gearSlot, pocketIndex){
     if(_readOnly) return;
+    if(_frascoVenenoArrastado(_currentPlayer())){
+      if(typeof toast === 'function') toast(t('ui.veneno.arrastar_aljava'), 'var(--orange)');
+      _selected = null; refresh(); return;
+    }
     if(_selected?.kind === 'bag'){
       GS.moveQuiverAmmo('to_quiver', gearSlot, pocketIndex, _selected.index, _currentPlayer()?.gear?.[gearSlot]?.quiver_token);
       _selected = null; _gamepadAction = null; return;
@@ -707,14 +722,30 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     _gamepadAction = null; refresh(); _focusSelectedSlot();
   }
 
-  function _renderQuivers(host, player){
+  // Ícone na frente de cada grupo de slots, para dizer o que ele guarda.
+  function _groupIcon(icone, titulo){
+    const el = document.createElement('span'); el.className = 'inv-group-icon';
+    el.textContent = icone; el.title = titulo; el.setAttribute('aria-label', titulo);
+    return el;
+  }
+
+  // Uma só caixa por equipamento: o cinto/maravilha já criou a sua (em `secoes`);
+  // a aljava entra na mesma linha, depois de um espaço, com o ícone de flechas.
+  function _renderQuivers(host, player, secoes = {}){
     for(const gearSlot of ['off_hand', 'item1', 'item2']){
       const quiver = player.gear?.[gearSlot], capacity = QUIVER_CAPACITIES[quiver?.id];
       if(!capacity) continue;
-      const section = document.createElement('section'); section.className = 'inv-belt-section';
-      const heading = document.createElement('div'); heading.className = 'inv-belt-heading';
-      heading.textContent = `${quiver.name} — ${_slotLabel(gearSlot)}`; section.appendChild(heading);
-      const row = document.createElement('div'); row.className = 'inv-belt-row'; section.appendChild(row);
+      let section = secoes[gearSlot]?.section, row = secoes[gearSlot]?.row, junto = !!section;
+      if(!section){
+        section = document.createElement('section'); section.className = 'inv-belt-section';
+        const heading = document.createElement('div'); heading.className = 'inv-belt-heading';
+        heading.textContent = `${quiver.name} — ${_slotLabel(gearSlot)}`; section.appendChild(heading);
+        row = document.createElement('div'); row.className = 'inv-belt-row'; section.appendChild(row);
+      }
+      const grupo = document.createElement('div');
+      grupo.className = 'inv-belt-group inv-quiver-group' + (junto ? ' apos-bolsos' : '');
+      grupo.appendChild(_groupIcon('🏹', t('ui.inv.grupo_aljava')));
+      row.appendChild(grupo);
       for(let i = 0; i < capacity; i++){
         const item = quiver.quiver_slots?.[i];
         const slot = document.createElement('div');
@@ -723,7 +754,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
         slot.title = item ? `${_itemDisplayName(item)} ×${item.ammo_count}` : t('ui.inv.aljava_slot_vazio', {n:i + 1});
         slot.setAttribute('aria-label', slot.title);
         if(item){
-          slot.innerHTML = `<span class="inv-bagslot-emoji">${_itemIconHTML(item, '🏹')}</span><span class="inv-belt-count">${item.ammo_count}</span>`;
+          slot.innerHTML = `<span class="inv-bagslot-emoji">${_itemIconHTML(item, '🏹')}</span>${_ammoCountBadgeHTML(item)}`;
           _wireTooltip(slot, item.id, null, item);
         }
         if(_selected?.kind === 'quiver' && _selected.gearSlot === gearSlot && _selected.pocketIndex === i) slot.classList.add('selected');
@@ -739,9 +770,9 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
           slot.addEventListener('dragleave', () => slot.classList.remove('drop-hover'));
           slot.addEventListener('drop', e => {e.preventDefault(); e.stopPropagation(); slot.classList.remove('drop-hover'); _onQuiverSlotClick(gearSlot, i);});
         }
-        row.appendChild(slot);
+        grupo.appendChild(slot);
       }
-      host.appendChild(section);
+      if(!junto) host.appendChild(section);
     }
   }
 
@@ -786,6 +817,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     const host = overlay.querySelector('.inv-belt-sections');
     if(!host) return;
     host.innerHTML = '';
+    const secoes = {};
     for(const gearSlot of ['item1', 'item2']){
       const belt = player.gear?.[gearSlot];
       const capacity = BELT_CAPACITIES[belt?.id];
@@ -795,6 +827,10 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
       const heading = document.createElement('div'); heading.className = 'inv-belt-heading';
       heading.textContent = `${belt.name || t('ui.inv.cinto')} — ${_slotLabel(gearSlot)}`; section.appendChild(heading);
       const row = document.createElement('div'); row.className = 'inv-belt-row'; section.appendChild(row);
+      secoes[gearSlot] = {section, row};
+      const grupoBolsos = document.createElement('div'); grupoBolsos.className = 'inv-belt-group';
+      grupoBolsos.appendChild(_groupIcon('🧪', t('ui.inv.grupo_bolsos')));
+      row.appendChild(grupoBolsos);
       for(let pocketIndex = 0; pocketIndex < capacity; pocketIndex++){
         const entry = _beltEntry(player, gearSlot, pocketIndex), item = entry?.item;
         const slot = document.createElement('div');
@@ -834,11 +870,11 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
           slot.addEventListener('dragleave', () => slot.classList.remove('drop-hover'));
           slot.addEventListener('drop', e => {e.preventDefault(); e.stopPropagation(); slot.classList.remove('drop-hover'); _onBeltSlotClick(gearSlot, pocketIndex);});
         }
-        row.appendChild(slot);
+        grupoBolsos.appendChild(slot);
       }
       host.appendChild(section);
     }
-    _renderQuivers(host, player);
+    _renderQuivers(host, player, secoes);
   }
 
   function _renderBag(overlay, player){
@@ -1008,7 +1044,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
             ${_statsPanelMarkup(player)}
             <div class="inv-main">
               <div class="inv-header">
-                <div class="inv-title"><img class="inv-title-icon" src="assets/inventario.png" alt="" aria-hidden="true"> ${t('ui.inv.titulo')} — ${player.name || ''}${_readOnly ? ' ' + t('ui.inv.somente_leitura') : ''}</div>
+                <div class="inv-title"><img class="inv-title-icon" src="${window._assetURL('assets/inventario.png')}" alt="" aria-hidden="true"> ${t('ui.inv.titulo')} — ${player.name || ''}${_readOnly ? ' ' + t('ui.inv.somente_leitura') : ''}</div>
                 <div class="inv-header-actions"><button type="button" class="inv-panel-toggle" data-inv-toggle="stats" title="${t('ui.inv.estatisticas')}">◀</button><button type="button" class="inv-panel-toggle" data-inv-toggle="shortcuts" title="${t('ui.inv.atalhos')}">▶</button><div class="inv-close" title="${t('ui.geral.fechar')}" role="button" tabindex="0">✕</div></div>
               </div>
               ${typeof window._renderAcoesExplicacaoHTML === 'function' ? window._renderAcoesExplicacaoHTML() : ''}
@@ -1022,7 +1058,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
             ${_shortcutPanelMarkup()}
           </div>
         </div>
-        <div class="inv-logo-wrap"><img src="assets/logotipo.png" alt="Legends for Hire"></div>
+        <div class="inv-logo-wrap"><img src="${window._assetURL('assets/logotipo.png')}" alt="Legends for Hire"></div>
       </div>`;
     overlay.querySelector('.inv-close').onclick = close;
     overlay.querySelector('.inv-gold span').textContent = player.gold ?? 0;
@@ -1151,6 +1187,13 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
   function _attemptMoveToGear(slotKey){
     const sel = _selected;
     _gamepadAction = null;
+    // Frasco de veneno solto sobre a arma ou a munição equipada: confirma o envenenamento.
+    const frascoNoSlot = _frascoVenenoArrastado(_currentPlayer());
+    if(frascoNoSlot && (slotKey === 'weapon' || slotKey === 'off_hand')){
+      const jogador = _currentPlayer();
+      const alvoSlot = _alvoVenenoDoSlot(jogador, slotKey);
+      if(alvoSlot){ _soltarVenenoSobre(jogador, frascoNoSlot, alvoSlot); return; }
+    }
     if(!sel || sel.kind === 'gear' || sel.kind === 'belt' || sel.kind === 'quiver'){ refresh(); return; }   // gear→gear: sem suporte, ignora
     // Soltar um item do baú no paperdoll é a mesma retirada de sempre: quem escolhe
     // o encaixe é o servidor, que já manda o item para o slot livre compatível.
@@ -1183,6 +1226,44 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     equipar();
   }
 
+  // Frasco de veneno que está sendo arrastado (da bolsa ou de um bolso do cinto)?
+  // Devolve {itemId, sourceInfo} ou null. Só vale na própria ficha e fora do baú.
+  function _frascoVenenoArrastado(player){
+    const sel = _selected;
+    if(_readOnly || _storageCtx || !sel || !player) return null;
+    if(sel.kind === 'bag'){
+      const it = (player.bag || [])[sel.index];
+      return it && it.effect === 'coat_poison' ? {itemId: it.veneno_id || it.id, sourceInfo: undefined} : null;
+    }
+    if(sel.kind === 'belt'){
+      const entry = _beltEntry(player, sel.gearSlot, sel.pocketIndex);
+      const it = entry && entry.item;
+      return it && it.effect === 'coat_poison'
+        ? {itemId: it.veneno_id || it.id,
+           sourceInfo: {source:'utility_belt', gearSlot: sel.gearSlot, pocketIndex: sel.pocketIndex,
+                        beltToken: player.gear[sel.gearSlot].utility_belt_token}}
+        : null;
+    }
+    return null;
+  }
+
+  // Alvo de veneno de um slot do paperdoll ('weapon' | 'off_hand'); null se não há o que envenenar ali.
+  function _alvoVenenoDoSlot(player, slotKey){
+    const item = (player.gear || {})[slotKey];
+    if(!item) return null;
+    if(item.effect === 'ammo' || item.ammo_type) return slotKey === 'off_hand' ? {tipo:'municao', source:'off_hand', index:0} : null;
+    if(item.die) return {tipo:'arma', slot: slotKey};
+    return null;
+  }
+
+  // Abre a confirmação rápida do painel "Envenenar" com o alvo já escolhido.
+  function _soltarVenenoSobre(player, frasco, alvoFixo){
+    _selected = null; _gamepadAction = null;
+    if(typeof window.abrirPainelEnvenenarArrastado === 'function')
+      window.abrirPainelEnvenenarArrastado(frasco.itemId, frasco.sourceInfo, alvoFixo);
+    refresh();
+  }
+
   function _attemptMoveToBag(toIndex){
     const sel = _selected;
     if(!sel){ refresh(); return; }
@@ -1197,6 +1278,12 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     }
     const player = _currentPlayer();
     const alvo = player && player.bag ? player.bag[toIndex] : null;
+    // Frasco de veneno solto sobre uma pilha de flechas/virotes da bolsa: confirma o envenenamento.
+    const frascoNaBolsa = _frascoVenenoArrastado(player);
+    if(frascoNaBolsa && alvo && alvo.effect === 'ammo' && !(sel.kind === 'bag' && sel.index === toIndex)){
+      _soltarVenenoSobre(player, frascoNaBolsa, {tipo:'municao', source:'bag', index:toIndex});
+      return;
+    }
     if(sel.kind === 'bag'){
       if(sel.index === toIndex){ refresh(); return; }
       // Pilha de munição solta sobre outra igual: junta (até o limite da pilha).
@@ -1233,6 +1320,11 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
       slot.classList.toggle('drop-invalid', !doBau || !GS.canPlaceItem(doBau, slotKey, player.gear || {}));
       return;
     }
+    const frascoSobre = _frascoVenenoArrastado(player);
+    if(frascoSobre && (slotKey === 'weapon' || slotKey === 'off_hand')){
+      slot.classList.toggle('drop-invalid', !((player.gear || {})[slotKey] || {}).die && !_alvoVenenoDoSlot(player, slotKey));
+      return;
+    }
     if(_selected.kind !== 'bag'){ slot.classList.add('drop-invalid'); return; }
     const item = (player.bag || [])[_selected.index];
     const ok = !!item && GS.canPlaceItem(item, slotKey, player.gear || {});
@@ -1251,7 +1343,11 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
 
   function _showInventoryTooltip(itemId, comparisonItemId, touchPos, itemInstance){
     if(typeof GS === 'undefined' || !GS.CATALOGO_ITENS) return;
-    const bruto = itemInstance || GS.CATALOGO_ITENS[itemId];
+    const player = _currentPlayer();
+    const arma = player?.weapon;
+    const equipada = player?.gear?.weapon;
+    const bruto = itemInstance && itemInstance === equipada && arma?.id === itemInstance.id
+      ? { ...arma, ...itemInstance } : (itemInstance || GS.CATALOGO_ITENS[itemId]);
     const item = (typeof normalizarItemTooltip === 'function')
       ? normalizarItemTooltip(bruto) : bruto;
     if(!item || typeof _initItemTooltip !== 'function' || typeof gerarConteudoTooltip !== 'function') return;
@@ -1437,16 +1533,16 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     const scope  = _storageCtx.scope;
     const shared = scope === 'shared';
     const stash  = _storageStash();
+    const scrollTop = overlay.querySelector('.storage-main')?.scrollTop || 0;
     overlay.innerHTML = `
-      <div class="inv-frame storage-modal inv-combined-frame">
+      <div class="inv-frame storage-modal">
         <div class="inv-modal">
           <svg class="inv-edge" viewBox="0 0 100 100" preserveAspectRatio="none">
             <path class="glow" d="${EDGE_D}"/>
             <path class="char" d="${EDGE_D}"/>
             <path class="gold" d="${EDGE_D}"/>
           </svg>
-          <div class="inv-body inv-combined-body">
-            ${_statsPanelMarkup(player)}
+          <div class="inv-body storage-body">
             <div class="inv-main storage-main">
               <div class="inv-header">
                 <div class="inv-title">🧰 ${t(shared ? 'ui.inv.bau_compartilhado_caixa' : 'ui.inv.bau_heroi_caixa')}</div>
@@ -1474,7 +1570,6 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
               </section>
               </div>
             </div>
-            ${_shortcutPanelMarkup()}
           </div>
         </div>
       </div>`;
@@ -1490,9 +1585,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     _renderBelts(overlay, player);
     _renderBag(overlay, player);
     _renderStashGrid(overlay);
-    if(typeof window._mostrarAtalhosNoMenu === 'function') window._mostrarAtalhosNoMenu();
-    _wirePanelToggles(overlay);
-    _applyPanelPrefs(overlay);
+    overlay.querySelector('.storage-main').scrollTop = scrollTop;
     // Soltar em qualquer ponto vazio da metade do herói também retira do baú.
     // Os slots da bolsa já tratam o próprio drop (e zeram `_selected`), então
     // o evento que borbulha até aqui não repete a retirada.
