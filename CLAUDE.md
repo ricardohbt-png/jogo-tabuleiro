@@ -5569,6 +5569,13 @@ a peça no seletor de decorações.
 > mídias de história continuam sendo reduzidas sob demanda pelo HTTP. Nesse modo, o cache de gzip tem teto de
 > 8 MiB (32 MiB no modo local), preservando margem de memória sem alterar o protocolo WebSocket.
 
+> **Perfil de `push_state` (2026-12-07):** habilitar temporariamente com `LFH_PROFILE_PUSH_STATE=1`.
+> Amostra 1 em cada 10 chamadas (ajustável por `LFH_PROFILE_PUSH_STATE_EVERY`) e agrega por até 60 s
+> (`LFH_PROFILE_PUSH_STATE_INTERVAL_S`): duração média/máxima de preparo, payload, hashes/deltas,
+> broadcast e avisos, além da média de jogadores, monstros, decorações e destinatários. Só grava uma linha
+> `[perf push_state]` por janela com amostras; não registra mensagens, nomes ou estado da partida. Sem a chave
+> ligada, nenhuma amostra é coletada e as funções de medição retornam sem ler o estado do jogo.
+
 > **Intenção dos monstros (2026-10-12):** na vez do herói, setas que mostram qual alvo cada
 > monstro visível atacaria **no próximo turno dele**. Cliente pede `prever_intencoes` (sem
 > campos) e recebe, **só ele**, `intencoes_monstros {rodada, vez, itens}` (`vez` =

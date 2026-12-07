@@ -40,6 +40,79 @@ from aiohttp import web
 
 _FONTE_MAGIA_ATUAL = contextvars.ContextVar("fonte_magia_atual", default=None)
 
+# Perfil amostrado do envio do estado, opt-in para investigar lentidão no Render.
+# Só agrega tempos e quantidades de entidades; nunca registra conteúdo da partida.
+_PUSH_STATE_PROFILE_ENABLED = os.environ.get("LFH_PROFILE_PUSH_STATE", "").strip().lower() in {
+    "1", "true", "yes", "on"
+}
+try:
+    _PUSH_STATE_PROFILE_EVERY = max(1, min(1000, int(os.environ.get("LFH_PROFILE_PUSH_STATE_EVERY", "10"))))
+except (TypeError, ValueError):
+    _PUSH_STATE_PROFILE_EVERY = 10
+try:
+    _PUSH_STATE_PROFILE_INTERVAL_S = max(10, min(3600, int(os.environ.get("LFH_PROFILE_PUSH_STATE_INTERVAL_S", "60"))))
+except (TypeError, ValueError):
+    _PUSH_STATE_PROFILE_INTERVAL_S = 60
+_PUSH_STATE_PROFILE_SEQ = 0
+_PUSH_STATE_PROFILE_WINDOW = {
+    "started": time.monotonic(), "samples": 0, "total_ms": {}, "max_ms": {},
+    "counts": {"players": 0, "monsters": 0, "decorations": 0, "recipients": 0},
+}
+
+
+def _push_state_profile_begin():
+    global _PUSH_STATE_PROFILE_SEQ
+    if not _PUSH_STATE_PROFILE_ENABLED:
+        return None
+    _PUSH_STATE_PROFILE_SEQ += 1
+    if _PUSH_STATE_PROFILE_SEQ % _PUSH_STATE_PROFILE_EVERY:
+        return None
+    now = time.perf_counter()
+    return {"started": now, "last": now, "stage": "preparo", "durations": {}}
+
+
+def _push_state_profile_mark(sample, next_stage):
+    if sample is None:
+        return
+    now = time.perf_counter()
+    sample["durations"][sample["stage"]] = (now - sample["last"]) * 1000
+    sample["last"] = now
+    sample["stage"] = next_stage
+
+
+def _push_state_profile_finish(sample, counts):
+    if sample is None:
+        return
+    now = time.perf_counter()
+    durations = sample["durations"]
+    durations[sample["stage"]] = (now - sample["last"]) * 1000
+    durations["total"] = (now - sample["started"]) * 1000
+    window = _PUSH_STATE_PROFILE_WINDOW
+    window["samples"] += 1
+    for name, value in durations.items():
+        window["total_ms"][name] = window["total_ms"].get(name, 0.0) + value
+        window["max_ms"][name] = max(window["max_ms"].get(name, 0.0), value)
+    for name in window["counts"]:
+        window["counts"][name] += int(counts.get(name, 0) or 0)
+
+    now_mono = time.monotonic()
+    if now_mono - window["started"] < _PUSH_STATE_PROFILE_INTERVAL_S:
+        return
+    n = window["samples"]
+    if n:
+        fases = ("preparo", "payload", "hash_deltas", "broadcast", "avisos", "total")
+        tempos = " ".join(
+            f"{name}={window['total_ms'].get(name, 0.0) / n:.1f}/{window['max_ms'].get(name, 0.0):.1f}"
+            for name in fases
+        )
+        contagens = " ".join(
+            f"{name}={window['counts'][name] / n:.1f}" for name in window["counts"]
+        )
+        print(f"[perf push_state] n={n} amostragem=1/{_PUSH_STATE_PROFILE_EVERY} "
+              f"ms(avg/max) {tempos} contagens(avg) {contagens}", flush=True)
+    window.update({"started": now_mono, "samples": 0, "total_ms": {}, "max_ms": {},
+                   "counts": {"players": 0, "monsters": 0, "decorations": 0, "recipients": 0}})
+
 # â”€â”€â”€ MAP CONSTANTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 WALL  = 0
@@ -66671,6 +66744,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self._detectar_esconderijos(p, raio=raio)
 
     async def push_state(self):
+        perfil = _push_state_profile_begin()
         for heroi in list(self.players.values()):
             await self._visao_do_oculto_buscar_perigos(heroi)
         # Reconcilia vínculos diante de morte/desconexão e mantém o vínculo
@@ -66697,9 +66771,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self._resistance_events = []
         positive_effect_events = self._positive_effect_events
         self._positive_effect_events = []
+        _push_state_profile_mark(perfil, "payload")
         msg_state = self._game_state_payload(combat_damage_events, resistance_events,
                                              positive_effect_events)
         visao_do_oculto = self._visao_do_oculto_por_heroi()
+        _push_state_profile_mark(perfil, "hash_deltas")
 
         # Campos grandes que quase nunca mudam (mapa, materiais, decorações...) só
         # viajam a quem ainda não os recebeu na versão atual; o cliente reaproveita
@@ -66870,11 +66946,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
         # Quem está na cidade (fora_masmorra) não recebe game_state: o cliente
         # prefere gameState a cityState e mostraria o paperdoll da masmorra.
+        _push_state_profile_mark(perfil, "broadcast")
         await self.broadcast(
             msg_state,
             skip=self._conexoes_fora(),
             personalize=personalizar_estado,
         )
+        _push_state_profile_mark(perfil, "avisos")
         await self._avisar_prisoes_aderentes()
         await self._avisar_agarrados()
         await self._avisar_silencio()
@@ -66888,6 +66966,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if pid:
                 await self.send_to(pid, {"type": "condition_result", **alert})
         await self._enviar_alertas_sobrevivencia()
+        _push_state_profile_finish(perfil, {
+            "players": len(self.players), "monsters": len(self.monsters),
+            "decorations": len(self.decorations), "recipients": len(destinatarios),
+        })
 
 # â”€â”€â”€ CONNECTION HANDLER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
