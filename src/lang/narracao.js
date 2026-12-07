@@ -3637,6 +3637,7 @@ window.LANG_NARRACAO = {
   "narracao.mestre_desequipa_item_monstro": {"en": "🎒 **{monstro}** takes off **{item}**.", "pt": "🎒 **{monstro}** tira **{item}**."},
   "narracao.mestre_monstro_pega_item": {"en": "✋ **{monstro}** picks up **{item}**.", "pt": "✋ **{monstro}** pega **{item}**."},
   "narracao.heroi_sob_comando_mestre": {"en": "🎭 **{heroi}** is under command: the Master plays this turn.", "pt": "🎭 **{heroi}** está sob comando: o Mestre joga este turno."},
+  "narracao.comando_se_desfaz": {"en": "🎭 The command over **{heroi}** fades: whoever gave it has fallen.", "pt": "🎭 O comando sobre **{heroi}** se desfaz: quem o deu caiu."},
   "narracao.heroi_sob_comando_ia": {"en": "🎭 **{heroi}** is under command and turns on its allies.", "pt": "🎭 **{heroi}** está sob comando e se volta contra os aliados."},
   "narracao.comandado_ataca_aliado_erra": {"en": "⚔️ **{heroi}**, commanded, attacks **{alvo}** and misses.", "pt": "⚔️ **{heroi}**, sob comando, ataca **{alvo}** e erra."},
   "narracao.comandado_ataca_aliado_acerta": {"en": "⚔️ **{heroi}**, commanded, hits **{alvo}** for {dmg} damage.", "pt": "⚔️ **{heroi}**, sob comando, atinge **{alvo}** com {dmg} de dano."},

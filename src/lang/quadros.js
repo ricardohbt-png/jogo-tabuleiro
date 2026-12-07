@@ -2,6 +2,10 @@
 // sleep/stun/poison/petrify/freezing/equipment_damage... Mantido à mão.
 window.LANG_QUADROS = {
   "quadro.encanto_vampirico": {"pt": "Encanto Vampírico", "en": "Vampiric Charm"},
+  "quadro.comando_harpia_controle": {
+    "pt": "Na sua próxima vez, quem conduz o seu herói é o Mestre (ou a IA, sem Mestre), voltando-o contra os aliados. O controle dura essa vez só.",
+    "en": "On your next turn, the Game Master (or the AI, without a Game Master) controls your hero and turns it against its allies. The control lasts only that turn."
+  },
   "quadro.comando_harpia_efeito": {
     "pt": "Sua próxima ação principal será usada para atacar um aliado ao alcance. Se nenhum estiver ao alcance, você perde essa ação.",
     "en": "Your next main action is spent attacking an ally within reach. If none is within reach, you lose that action."
