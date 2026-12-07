@@ -3860,6 +3860,14 @@ window.LANG_INTERFACE = {
     "en": "Your briefing will appear when you are next in the initiative.",
     "pt": "Seu resumo aparecerá quando você for o próximo na iniciativa."
   },
+  "ui.hud.badge_mesa_vez": {
+    "pt": "🧪 Mesa · vez de {emoji} {nome}",
+    "en": "🧪 Table · {emoji} {nome}'s turn"
+  },
+  "ui.hud.badge_mesa_encerrado": {
+    "pt": "🧪 Mesa · combate encerrado",
+    "en": "🧪 Table · combat over"
+  },
   "ui.hud.badge_teste_livre": {
     "en": "🧪 FREE TEST — select any monster",
     "pt": "🧪 TESTE LIVRE — selecione qualquer monstro"
