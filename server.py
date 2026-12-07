@@ -2283,6 +2283,95 @@ class AdaptadorArquivo:
                 pass
 
 
+class AdaptadorPostgres:
+    """Persistencia de documentos JSON para a hospedagem online.
+
+    Abre uma conexao por operacao: Neon suspende a computacao quando fica
+    ocioso, enquanto o cache da LojaDocumentos mantem as leituras locais.
+    """
+
+    DDL = """
+    CREATE TABLE IF NOT EXISTS documentos (
+      colecao text NOT NULL,
+      chave text NOT NULL,
+      json jsonb NOT NULL,
+      atualizado_em timestamptz NOT NULL DEFAULT now(),
+      PRIMARY KEY (colecao, chave)
+    )
+    """
+
+    def __init__(self, dsn):
+        self.dsn = str(dsn or "").strip()
+        if not self.dsn.startswith(("postgres://", "postgresql://")):
+            raise ValueError("LFH_DB_URL deve ser uma URL postgres:// ou postgresql://")
+
+    def _connect(self):
+        try:
+            import psycopg
+        except ImportError:
+            raise RuntimeError(
+                "O banco foi configurado, mas falta psycopg. Instale requirements.txt."
+            ) from None
+        return psycopg.connect(self.dsn, connect_timeout=10, autocommit=True)
+
+    def carregar_tudo(self):
+        try:
+            with self._connect() as conn:
+                conn.execute(self.DDL)
+                rows = conn.execute(
+                    "SELECT colecao, chave, json FROM documentos WHERE colecao = ANY(%s)",
+                    (list(COLECOES),),
+                ).fetchall()
+        except Exception as exc:
+            raise RuntimeError(
+                f"Nao foi possivel carregar a persistencia Postgres ({type(exc).__name__}). "
+                "Confira LFH_DB_URL e a disponibilidade do banco."
+            ) from None
+        docs = {colecao: {} for colecao in COLECOES}
+        for colecao, chave, doc in rows:
+            if colecao in docs:
+                docs[colecao][chave] = doc
+        return docs
+
+    def gravar(self, colecao, chave, doc):
+        try:
+            from psycopg.types.json import Jsonb
+            with self._connect() as conn:
+                conn.execute(
+                    """INSERT INTO documentos (colecao, chave, json)
+                       VALUES (%s, %s, %s)
+                       ON CONFLICT (colecao, chave) DO UPDATE
+                       SET json = EXCLUDED.json, atualizado_em = now()""",
+                    (colecao, chave, Jsonb(doc)),
+                )
+        except Exception as exc:
+            raise RuntimeError(
+                f"Nao foi possivel gravar documento Postgres ({type(exc).__name__})."
+            ) from None
+
+    def apagar(self, colecao, chave):
+        try:
+            with self._connect() as conn:
+                conn.execute(
+                    "DELETE FROM documentos WHERE colecao = %s AND chave = %s",
+                    (colecao, chave),
+                )
+        except Exception as exc:
+            raise RuntimeError(
+                f"Nao foi possivel apagar documento Postgres ({type(exc).__name__})."
+            ) from None
+
+
+def escolher_adaptador_armazenamento():
+    """Postgres quando LFH_DB_URL existe; JSON local no desenvolvimento.
+
+    URL configurada nunca cai silenciosamente para arquivos: isso faria uma
+    conta existente parecer ausente depois de uma falha de rede.
+    """
+    dsn = os.environ.get("LFH_DB_URL", "").strip()
+    return AdaptadorPostgres(dsn) if dsn else AdaptadorArquivo(BASE_DIR)
+
+
 class LojaDocumentos:
     """Cache autoritativo + marcacao de sujos.
 
@@ -2369,7 +2458,7 @@ ACCOUNTS_DIR = os.path.join(BASE_DIR, "accounts")
 # Loja global. O adaptador e trocado no boot quando LFH_DB_URL existe.
 # UMA INSTANCIA SO: duas teriam caches separados, e a ultima a descarregar
 # venceria, apagando o trabalho da outra em silencio.
-LOJA = LojaDocumentos(AdaptadorArquivo(BASE_DIR))
+LOJA = LojaDocumentos(escolher_adaptador_armazenamento())
 
 
 # Rede de seguranca da descarga. LONGO de proposito: banco gerenciado gratuito
@@ -72241,6 +72330,9 @@ async def main():
     # uma entrada de masmorra deixaram de abrir uma conexao cada um.
     # Carrega ANTES de aceitar conexao: um jogador que chegasse com o cache
     # vazio veria "conta nao encontrada" e tentaria criar a conta de novo.
+    armazenamento = ("Postgres (Neon)" if isinstance(LOJA.adaptador, AdaptadorPostgres)
+                     else "arquivos locais")
+    print(f"  persistencia: {armazenamento}")
     LOJA.carregar()
     migrar_continuacoes_para_capitulos()
     _agendar_descarga()

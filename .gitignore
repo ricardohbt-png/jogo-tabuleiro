@@ -45,3 +45,4 @@ assets/pawns/_tripo_tmp/
 .cache/
 static-public/
 backup_nevoa/
+.backups/
