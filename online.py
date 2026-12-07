@@ -143,13 +143,6 @@ def main():
         print("Instalando dependência: aiohttp...")
         subprocess.run([sys.executable, "-m", "pip", "install", "aiohttp"])
 
-    if os.environ.get("LFH_DB_URL", "").strip():
-        try:
-            import psycopg  # noqa: F401
-        except ImportError:
-            print("Instalando dependência opcional: psycopg...")
-            subprocess.run([sys.executable, "-m", "pip", "install", "psycopg[binary]"])
-
     print("=" * 64)
     print("  LEGENDS FOR HIRE — Jogar pela internet")
     print("=" * 64)

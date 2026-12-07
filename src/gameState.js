@@ -53,6 +53,7 @@ const GS = (() => {
   let _voltaFoco      = null;
   let myName          = '';
   let account   = null;   // apelido logado (ou null)
+  let pendingLocalAuth = null;
   let savegames = [];     // último savegames_list recebido
   let campaignsCache = []; // último campaigns recebido junto do savegames_list
   let gameState       = null;   // latest game_state message from server
@@ -2672,6 +2673,25 @@ const GS = (() => {
         _emit('loginResult', msg);   // {ok, username, error}
         break;
 
+      case 'local_restore_result':
+        if (pendingLocalAuth) {
+          const auth = pendingLocalAuth;
+          pendingLocalAuth = null;
+          if (!msg.ok) _emit('loginResult', { ok: false, error: msg.error || 'Não foi possível restaurar o salvamento local.' });
+          else send({ type: auth.create ? 'create_account' : 'login', username: auth.name, password: auth.password });
+        }
+        break;
+
+      case 'local_snapshot':
+        if (msg.bundle && account) LFHLocalDocs.applySnapshot(account, msg.bundle)
+          .catch(error => _emit('localSaveError', error));
+        break;
+
+      case 'local_document':
+        if (account) LFHLocalDocs.applyDocument(account, msg)
+          .catch(error => _emit('localSaveError', error));
+        break;
+
       case 'savegames_list':
         savegames = msg.savegames || [];
         // Cache "grudento": só substitui se a mensagem trouxer campaigns. Assim um
@@ -5226,17 +5246,29 @@ const GS = (() => {
   // ── Contas / Jogos Salvos (Fase 3) ──────────────────────────────────────────
   function loginConta(url, name, password) {
     connect(url, name, 'login');
-    const trySend = () => {
-      if (ws && ws.readyState === 1) send({ type: 'login', username: name, password });
-      else setTimeout(trySend, 60);
-    };
-    trySend();
+    _iniciarAutenticacaoLocal(name, password, false);
   }
   function criarConta(url, name, password) {
     connect(url, name, 'login');
-    const trySend = () => {
-      if (ws && ws.readyState === 1) send({ type: 'create_account', username: name, password });
-      else setTimeout(trySend, 60);
+    _iniciarAutenticacaoLocal(name, password, true);
+  }
+  function _iniciarAutenticacaoLocal(name, password, create) {
+    let started = false;
+    const trySend = async () => {
+      if (started) return;
+      if (!ws || ws.readyState !== 1) { setTimeout(trySend, 60); return; }
+      started = true;
+      try {
+        const bundle = await LFHLocalDocs.unlock(name, password);
+        if (bundle) {
+          pendingLocalAuth = { name, password, create };
+          send({ type: 'local_restore', username: name, password, bundle });
+        } else send({ type: create ? 'create_account' : 'login', username: name, password });
+      } catch (error) {
+        _emit('loginResult', { ok: false, error: error?.message === 'backup_senha'
+          ? 'Senha incorreta para o salvamento local deste navegador.'
+          : 'Não foi possível abrir o salvamento local neste navegador.' });
+      }
     };
     trySend();
   }

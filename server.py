@@ -2283,95 +2283,6 @@ class AdaptadorArquivo:
                 pass
 
 
-class AdaptadorPostgres:
-    """Persistencia de documentos JSON para a hospedagem online.
-
-    Abre uma conexao por operacao: Neon suspende a computacao quando fica
-    ocioso, enquanto o cache da LojaDocumentos mantem as leituras locais.
-    """
-
-    DDL = """
-    CREATE TABLE IF NOT EXISTS documentos (
-      colecao text NOT NULL,
-      chave text NOT NULL,
-      json jsonb NOT NULL,
-      atualizado_em timestamptz NOT NULL DEFAULT now(),
-      PRIMARY KEY (colecao, chave)
-    )
-    """
-
-    def __init__(self, dsn):
-        self.dsn = str(dsn or "").strip()
-        if not self.dsn.startswith(("postgres://", "postgresql://")):
-            raise ValueError("LFH_DB_URL deve ser uma URL postgres:// ou postgresql://")
-
-    def _connect(self):
-        try:
-            import psycopg
-        except ImportError:
-            raise RuntimeError(
-                "O banco foi configurado, mas falta psycopg. Instale requirements.txt."
-            ) from None
-        return psycopg.connect(self.dsn, connect_timeout=10, autocommit=True)
-
-    def carregar_tudo(self):
-        try:
-            with self._connect() as conn:
-                conn.execute(self.DDL)
-                rows = conn.execute(
-                    "SELECT colecao, chave, json FROM documentos WHERE colecao = ANY(%s)",
-                    (list(COLECOES),),
-                ).fetchall()
-        except Exception as exc:
-            raise RuntimeError(
-                f"Nao foi possivel carregar a persistencia Postgres ({type(exc).__name__}). "
-                "Confira LFH_DB_URL e a disponibilidade do banco."
-            ) from None
-        docs = {colecao: {} for colecao in COLECOES}
-        for colecao, chave, doc in rows:
-            if colecao in docs:
-                docs[colecao][chave] = doc
-        return docs
-
-    def gravar(self, colecao, chave, doc):
-        try:
-            from psycopg.types.json import Jsonb
-            with self._connect() as conn:
-                conn.execute(
-                    """INSERT INTO documentos (colecao, chave, json)
-                       VALUES (%s, %s, %s)
-                       ON CONFLICT (colecao, chave) DO UPDATE
-                       SET json = EXCLUDED.json, atualizado_em = now()""",
-                    (colecao, chave, Jsonb(doc)),
-                )
-        except Exception as exc:
-            raise RuntimeError(
-                f"Nao foi possivel gravar documento Postgres ({type(exc).__name__})."
-            ) from None
-
-    def apagar(self, colecao, chave):
-        try:
-            with self._connect() as conn:
-                conn.execute(
-                    "DELETE FROM documentos WHERE colecao = %s AND chave = %s",
-                    (colecao, chave),
-                )
-        except Exception as exc:
-            raise RuntimeError(
-                f"Nao foi possivel apagar documento Postgres ({type(exc).__name__})."
-            ) from None
-
-
-def escolher_adaptador_armazenamento():
-    """Postgres quando LFH_DB_URL existe; JSON local no desenvolvimento.
-
-    URL configurada nunca cai silenciosamente para arquivos: isso faria uma
-    conta existente parecer ausente depois de uma falha de rede.
-    """
-    dsn = os.environ.get("LFH_DB_URL", "").strip()
-    return AdaptadorPostgres(dsn) if dsn else AdaptadorArquivo(BASE_DIR)
-
-
 class LojaDocumentos:
     """Cache autoritativo + marcacao de sujos.
 
@@ -2402,10 +2313,12 @@ class LojaDocumentos:
     def gravar(self, colecao, chave, doc):
         self._docs.setdefault(colecao, {})[chave] = doc
         self._sujos.add((colecao, chave))
+        _notificar_documento_local(colecao, chave, doc)
 
     def apagar(self, colecao, chave):
-        self._docs.get(colecao, {}).pop(chave, None)
+        antigo = self._docs.get(colecao, {}).pop(chave, None)
         self._sujos.add((colecao, chave))
+        _notificar_documento_local(colecao, chave, None, antigo)
 
     def sujos(self):
         return set(self._sujos)
@@ -2455,26 +2368,141 @@ def verify_password(password, stored):
 
 ACCOUNTS_DIR = os.path.join(BASE_DIR, "accounts")
 
-# Loja global. O adaptador e trocado no boot quando LFH_DB_URL existe.
+# Loja transitória do servidor. Os saves duráveis ficam no navegador.
 # UMA INSTANCIA SO: duas teriam caches separados, e a ultima a descarregar
 # venceria, apagando o trabalho da outra em silencio.
-LOJA = LojaDocumentos(escolher_adaptador_armazenamento())
+LOJA = LojaDocumentos(AdaptadorArquivo(BASE_DIR))
+
+# Contas conectadas recebem espelhos locais das alterações. O navegador é a
+# cópia durável; estes sockets e os arquivos locais do Render são transitórios.
+_LOCAL_WS = {}
+_LOCAL_LOOPS = {}
+
+def _registrar_local_ws(username, socket):
+    username = _norm_username(username)
+    _LOCAL_WS.setdefault(username, set()).add(socket)
+    _LOCAL_LOOPS[username] = asyncio.get_running_loop()
+
+def _local_accounts_for_doc(collection, key, doc):
+    if collection == "contas":
+        return {_norm_username(key)}
+    if collection == "savegames" and isinstance(doc, dict):
+        names = {_norm_username(doc.get("owner")), _norm_username(doc.get("master_account"))}
+        names.update(_norm_username(x) for x in (doc.get("members") or {}))
+        return {x for x in names if x}
+    if collection == "grupos" and isinstance(doc, dict):
+        names = {_norm_username(doc.get("owner"))}
+        names.update(_norm_username(x) for x in (doc.get("members") or {}))
+        return {x for x in names if x}
+    if collection == "pontos":
+        for sid, sg in LOJA.listar("savegames").items():
+            if str(key).startswith(f"{sid}_"):
+                return _local_accounts_for_doc("savegames", sid, sg)
+    return set()
+
+async def _send_local_doc(username, collection, key, document):
+    message = {"type": "local_document", "collection": collection, "key": key,
+               "document": deepcopy(document) if document is not None else None}
+    for socket in list(_LOCAL_WS.get(username, ())):
+        try:
+            if not socket.closed:
+                await socket.send_json(message)
+        except Exception:
+            _LOCAL_WS.get(username, set()).discard(socket)
+
+def _notificar_documento_local(collection, key, document, recipients_doc=None):
+    try:
+        running_loop = asyncio.get_running_loop()
+    except RuntimeError:
+        running_loop = None
+    for username in _local_accounts_for_doc(collection, key, document if recipients_doc is None else recipients_doc):
+        loop = _LOCAL_LOOPS.get(username)
+        if loop and not loop.is_closed() and _LOCAL_WS.get(username):
+            if loop is running_loop:
+                loop.create_task(_send_local_doc(username, collection, key, document))
+            else:
+                loop.call_soon_threadsafe(lambda u=username, lp=loop, c=collection, k=key, d=document:
+                                          lp.create_task(_send_local_doc(u, c, k, d)))
+
+def _snapshot_local(username):
+    account_doc = LOJA.ler("contas", username)
+    if not isinstance(account_doc, dict):
+        return None
+    saves = {}
+    for sid, sg in LOJA.listar("savegames").items():
+        if username in _local_accounts_for_doc("savegames", sid, sg):
+            saves[sid] = deepcopy(sg)
+    group_ids = {sg.get("group_id") for sg in saves.values() if isinstance(sg, dict)}
+    groups = {}
+    for gid, group in LOJA.listar("grupos").items():
+        if isinstance(group, dict) and (gid in group_ids or username in _local_accounts_for_doc("grupos", gid, group)):
+            groups[gid] = deepcopy(group)
+    save_ids = tuple(saves)
+    points = {key: deepcopy(point) for key, point in LOJA.listar("pontos").items()
+              if any(str(key).startswith(f"{sid}_") for sid in save_ids)}
+    return {"format": "legends-for-hire-local-v1", "username": username,
+            "account": deepcopy(account_doc), "savegames": saves,
+            "groups": groups, "points": points}
+
+async def _restore_local_bundle(username, password, bundle):
+    username = _norm_username(username)
+    if not _username_valido(username) or not isinstance(bundle, dict) or len(json.dumps(bundle)) > 20 * 1024 * 1024:
+        return False, "Pacote local inválido."
+    if bundle.get("format") != "legends-for-hire-local-v1" or _norm_username(bundle.get("username")) != username:
+        return False, "Pacote local inválido."
+    acc = bundle.get("account")
+    if not isinstance(acc, dict) or _norm_username(acc.get("username")) != username:
+        return False, "Perfil local inválido."
+    if not await asyncio.to_thread(verify_password, password, acc.get("password_hash", "")):
+        return False, "A senha não corresponde ao salvamento local."
+    current_account = LOJA.ler("contas", username)
+    if isinstance(current_account, dict) and not await asyncio.to_thread(
+            verify_password, password, current_account.get("password_hash", "")):
+        return False, "A senha não corresponde à conta ativa no servidor."
+    saves, groups, points = (bundle.get("savegames"), bundle.get("groups"), bundle.get("points"))
+    if not all(isinstance(x, dict) for x in (saves, groups, points)) or len(saves) > 500 or len(groups) > 1000 or len(points) > 10000:
+        return False, "Pacote local inválido."
+    valid_sids = set()
+    for sid, sg in saves.items():
+        if not _sid_valido(sid) or not _savegame_valid_shape(sg) or sg.get("id") != sid:
+            return False, "O backup contém uma campanha inválida."
+        if username not in _local_accounts_for_doc("savegames", sid, sg):
+            return False, "O backup contém uma campanha de outra conta."
+        valid_sids.add(sid)
+    related_groups = {sg.get("group_id") for sg in saves.values() if isinstance(sg, dict)}
+    for gid, group in groups.items():
+        if not _gid_valido(gid) or not isinstance(group, dict) or group.get("id") != gid:
+            return False, "O backup contém um grupo inválido."
+        if gid not in related_groups and username not in _local_accounts_for_doc("grupos", gid, group):
+            return False, "O backup contém um grupo de outra conta."
+    for key, point in points.items():
+        if not isinstance(key, str) or not isinstance(point, dict):
+            return False, "O backup contém um ponto inválido."
+    if current_account is None:
+        restored_account = deepcopy(acc)
+        write_account(restored_account)
+    for sid, sg in saves.items():
+        current = LOJA.ler("savegames", sid)
+        if current is None or str(sg.get("updated", "")) > str(current.get("updated", "")):
+            LOJA.gravar("savegames", sid, deepcopy(sg))
+    for gid, group in groups.items():
+        if LOJA.ler("grupos", gid) is None:
+            LOJA.gravar("grupos", gid, deepcopy(group))
+    for key, point in points.items():
+        if any(key.startswith(f"{sid}_") for sid in valid_sids) and LOJA.ler("pontos", key) is None:
+            LOJA.gravar("pontos", key, deepcopy(point))
+    return True, None
 
 
-# Rede de seguranca da descarga. LONGO de proposito: banco gerenciado gratuito
-# cobra por TEMPO DE COMPUTACAO e fica acordado enquanto recebe consultas. Um
-# temporizador curto manteria o banco ligado a sessao inteira de jogo -- duas
-# horas jogando virariam duas horas de computacao. A descarga de verdade
-# acontece nos PONTOS SEGUROS que o jogo ja usa (ver _descarregar_loja); este
-# intervalo so pega o que nao coincidiu com nenhum deles.
+# Rede de segurança da gravação local transitória. O intervalo longo evita
+# escrita frequente em disco; os pontos seguros continuam sendo o caminho normal.
 DESCARGA_INTERVALO_S = 5 * 60
 
 
 async def _descarregar_loja(motivo=""):
     """Manda o que esta sujo para o armazenamento, fora do laco de eventos.
 
-    Numa thread porque, com o adaptador Postgres, isto e ida a rede -- no laco,
-    travaria o jogo de todos por dezenas de milissegundos a cada ponto seguro."""
+    Numa thread para não bloquear o laço de eventos durante a escrita local."""
     if not LOJA.sujos():
         return
     try:
@@ -2495,8 +2523,8 @@ def _agendar_descarga():
     que o SP3 escolheu cache + descarga diferida. Entao agendamos uma tarefa.
 
     A trava evita que uma rajada de checkpoints vire uma rajada de idas ao
-    banco: enquanto uma descarga esta pendente, as outras so aproveitam a
-    carona. Sem laco rodando (testes), nao faz nada -- ali se chama
+    gravação: enquanto uma descarga esta pendente, as outras so aproveitam a
+    carona. Sem laco rodando, nao faz nada -- ali se chama
     LOJA.descarregar() direto."""
     global _descarga_agendada
     if _descarga_agendada:
@@ -35517,7 +35545,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         write_savegame(self.savegame)
         # PONTO SEGURO: e aqui que o jogo ja decidiu que vale gravar. Agendar a
         # descarga nestes momentos -- e nao num relogio curto -- e o que mantem
-        # o banco dormindo entre eles.
+        # evitando gravações temporárias desnecessárias entre eles.
         _agendar_descarga()
         # Na masmorra este checkpoint não guarda o progresso de quem está lá
         # dentro (só a foto da rodada guarda); avisar ali seria mentir.
@@ -67730,6 +67758,13 @@ async def handler(ws):
                                               "objetos": _listar_objetos()}))
                     continue
 
+                if t == "local_restore":
+                    restore_ok, restore_error = await _restore_local_bundle(
+                        msg.get("username"), msg.get("password"), msg.get("bundle"))
+                    await ws.send_json({"type": "local_restore_result", "ok": restore_ok,
+                                        "error": restore_error})
+                    continue
+
                 if t == "create_account":
                     acc, e = await create_account(msg.get("username"),
                                                   msg.get("password"))
@@ -67738,12 +67773,15 @@ async def handler(ws):
                                                         msg.get("password"))
                         if ok:
                             account["name"] = pay["username"]
+                            _registrar_local_ws(pay["username"], ws)
                         await ws.send(json.dumps(
                             {"type": "login_result", "ok": ok,
                              "username": acc["username"] if ok else None,
                              "error": None if ok else pay,
                              "error_code": None if ok else code},
                             default=lambda o: _t_render(o, _lang_de(pid))))
+                        if ok:
+                            await ws.send_json({"type": "local_snapshot", "bundle": _snapshot_local(pay["username"])})
                     else:
                         await ws.send(json.dumps(
                             {"type": "login_result", "ok": False, "error": e},
@@ -67766,6 +67804,7 @@ async def handler(ws):
                     ok, pay, code = await try_login(pid, _u, msg.get("password"))
                     if ok:
                         account["name"] = pay["username"]
+                        _registrar_local_ws(pay["username"], ws)
                         _limpar_falhas_login(_u, getattr(ws, "ip", None))
                     else:
                         _registrar_falha_login(_u, getattr(ws, "ip", None))
@@ -67775,6 +67814,8 @@ async def handler(ws):
                          "error": None if ok else pay,
                          "error_code": None if ok else code},
                         default=lambda o: _t_render(o, _lang_de(pid))))
+                    if ok:
+                        await ws.send_json({"type": "local_snapshot", "bundle": _snapshot_local(pay["username"])})
                     continue
 
                 if t == "list_savegames":
@@ -68620,6 +68661,11 @@ async def handler(ws):
         LANG_BY_PID.pop(pid, None)
         if account["name"] and ACCOUNTS_ONLINE.get(account["name"]) == pid:
             del ACCOUNTS_ONLINE[account["name"]]
+        if account["name"]:
+            _LOCAL_WS.get(account["name"], set()).discard(ws)
+            if not _LOCAL_WS.get(account["name"]):
+                _LOCAL_WS.pop(account["name"], None)
+                _LOCAL_LOOPS.pop(account["name"], None)
         if room:
             room.connections.pop(pid, None)
             if room.aguardando.pop(pid, None) is not None:
@@ -72360,8 +72406,7 @@ async def main():
     # uma entrada de masmorra deixaram de abrir uma conexao cada um.
     # Carrega ANTES de aceitar conexao: um jogador que chegasse com o cache
     # vazio veria "conta nao encontrada" e tentaria criar a conta de novo.
-    armazenamento = ("Postgres (Neon)" if isinstance(LOJA.adaptador, AdaptadorPostgres)
-                     else "arquivos locais")
+    armazenamento = "arquivos locais transitórios; cópia durável nos navegadores"
     print(f"  persistencia: {armazenamento}")
     LOJA.carregar()
     migrar_continuacoes_para_capitulos()

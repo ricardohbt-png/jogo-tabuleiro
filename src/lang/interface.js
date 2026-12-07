@@ -2768,6 +2768,30 @@ window.LANG_INTERFACE = {
     "en": "The password must be at least 8 characters.",
     "pt": "A senha precisa ter pelo menos 8 caracteres."
   },
+  "ui.conta.importar_backup": {
+    "en": "Import local backup into this browser",
+    "pt": "Importar backup local neste navegador"
+  },
+  "ui.conta.backup_importado": {
+    "en": "Backup imported: {accounts} accounts and {documents} documents. They stay in this browser.",
+    "pt": "Backup importado: {accounts} contas e {documents} documentos. Os dados ficam neste navegador."
+  },
+  "ui.conta.backup_erro": {
+    "en": "Could not import this backup. Choose the original .json.gz backup file.",
+    "pt": "Não foi possível importar. Selecione o arquivo de backup .json.gz original."
+  },
+  "ui.conta.backup_senha": {
+    "en": "The account or password does not match this backup.",
+    "pt": "O apelido ou a senha não corresponde a este backup."
+  },
+  "ui.conta.backup_no_account": {
+    "en": "This backup does not contain that account.",
+    "pt": "Este backup não contém essa conta."
+  },
+  "ui.conta.backup_nao_suportado": {
+    "en": "This browser cannot read compressed backups. Use a current version of Edge, Chrome, or Firefox.",
+    "pt": "Este navegador não lê backups compactados. Use uma versão atual do Edge, Chrome ou Firefox."
+  },
   "ui.dano_tipo.fogo": {
     "en": "fire",
     "pt": "fogo"

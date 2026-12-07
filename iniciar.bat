@@ -29,16 +29,6 @@ if errorlevel 1 (
     echo.
 )
 
-REM Driver Postgres so e necessario quando LFH_DB_URL estiver configurada.
-if defined LFH_DB_URL (
-    python -c "import psycopg" >nul 2>&1
-    if errorlevel 1 (
-        echo  Instalando dependencia opcional: psycopg...
-        python -m pip install "psycopg[binary]"
-        echo.
-    )
-)
-
 REM --- 3. Encerra servidores antigos nas portas 8765 e 8000 ---
 echo  Encerrando processos antigos nas portas 8765 e 8000...
 for %%P in (8765 8000) do (

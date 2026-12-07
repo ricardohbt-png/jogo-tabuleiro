@@ -257,6 +257,11 @@ document.body.innerHTML = `
     <div style="font-size:.7rem;color:#8ab88a;margin-top:4px;" data-i18n="ui.connect.ajuda_conta">
       Primeira vez? O apelido acima vira sua conta. Seus jogos ficam salvos nela: use o mesmo apelido + senha para continuar de onde parou.
     </div>
+    <div style="margin-top:10px;">
+      <button class="btn-secondary btn-sm" type="button" onclick="document.getElementById('lfh-local-backup-file').click()" data-i18n="ui.conta.importar_backup">Importar backup local</button>
+      <input id="lfh-local-backup-file" type="file" accept=".gz,.json,application/gzip,application/json" style="display:none">
+      <div id="lfh-local-backup-status" aria-live="polite" style="min-height:1em;margin-top:5px;font-size:.72rem;color:#c8bc9b;"></div>
+    </div>
     <!-- Reaparece (via JS) quando há uma sessão salva — volta à partida após F5/queda -->
     <!-- SEM data-i18n de propósito: o texto deste botão é montado por
          _refreshBtnReconectar() e leva código e nome da sala, que uma chave
@@ -1106,6 +1111,27 @@ function entrarComConta() {
   window._contaCtx = { url, name, password: senha };
   GS.loginConta(url, name, senha);
 }
+
+document.getElementById('lfh-local-backup-file')?.addEventListener('change', async (event) => {
+  const file = event.target.files?.[0];
+  const status = document.getElementById('lfh-local-backup-status');
+  const name = (document.getElementById('input-name')?.value || '').trim();
+  const password = document.getElementById('input-senha')?.value || '';
+  if (!file) return;
+  try {
+    if (!name || !password) throw new Error('backup_senha');
+    const result = await LFHLocalDocs.importBackup(file, name, password);
+    status.textContent = t('ui.conta.backup_importado', result);
+    status.style.color = '#8ab88a';
+  } catch (error) {
+    const key = error?.message === 'gzip_unsupported' ? 'ui.conta.backup_nao_suportado'
+      : error?.message === 'backup_senha' ? 'ui.conta.backup_senha'
+      : error?.message === 'backup_no_account' ? 'ui.conta.backup_no_account'
+      : 'ui.conta.backup_erro';
+    status.textContent = t(key);
+    status.style.color = '#e09a86';
+  } finally { event.target.value = ''; }
+});
 
 // Criação de novo jogo salvo (tela "Meus Jogos") — Fase 3 dos Jogos Salvos.
 function criarJogoSalvo() {
@@ -61606,6 +61632,10 @@ GS.on('loginResult', (msg) => {
   } else {
     alert(msg.error || t('ui.conta.falha_no_login'));
   }
+});
+
+GS.on('localSaveError', () => {
+  toast('Não foi possível atualizar o salvamento local deste navegador. Mantenha o arquivo de backup original.', 'var(--orange)');
 });
 
 // "💾 Salvar e sair": o servidor confirmou a gravação. Fecha a sessão da sala e,
