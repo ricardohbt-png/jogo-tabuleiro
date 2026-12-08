@@ -132,7 +132,6 @@ def main():
             const r = t.getBoundingClientRect(); const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
             return !(t === el || t.contains(el)); }).map(t => t.getAttribute('aria-label'))""")
         etapa("nenhum heroi fica coberto pelo painel de informacoes", not cobertos, str(cobertos))
-        pg.select_option("select:has(option[value='campo_de_treinamento.json'])", "campo_de_treinamento.json")
         pg.click("[aria-label='Selecionar Guerreiro Anão']")
         pg.click("text=Adicionar ao grupo")
         pg.click("#cs-btn-start")
