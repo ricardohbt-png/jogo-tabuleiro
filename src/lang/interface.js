@@ -4988,18 +4988,6 @@ window.LANG_INTERFACE = {
     "en": "Shaman",
     "pt": "Xamã"
   },
-  "ui.instrumento.alvo_bloqueado_fora_do_alcance_ou_atras_de": {
-    "en": "Target blocked: out of range or behind a wall.",
-    "pt": "Alvo bloqueado: fora do alcance ou atrás de uma parede."
-  },
-  "ui.instrumento.alvo_valido_confirmar_para_usar": {
-    "en": "Valid target — confirm to use.",
-    "pt": "Alvo válido — confirmar para usar."
-  },
-  "ui.instrumento.clique_para_usar_nota_cortante": {
-    "en": "🎵 Click to use Cutting Note",
-    "pt": "🎵 Clique para usar Nota Cortante"
-  },
   "ui.instrumento.custo": {
     "en": "Cost",
     "pt": "Custo"
@@ -5055,14 +5043,6 @@ window.LANG_INTERFACE = {
   "ui.instrumento.escolher_direcao": {
     "en": "CHOOSE DIRECTION",
     "pt": "ESCOLHER DIREÇÃO"
-  },
-  "ui.instrumento.fora_de_alcance_ou_bloqueado": {
-    "en": "⚠ Out of range or blocked",
-    "pt": "⚠ Fora de alcance ou bloqueado"
-  },
-  "ui.instrumento.fora_do_alcance_da_nota_cortante": {
-    "en": "Out of range for Cutting Note.",
-    "pt": "Fora do alcance da Nota Cortante."
   },
   "ui.instrumento.grande_encore": {
     "en": "🎺 GRAND ENCORE!",
@@ -5240,10 +5220,6 @@ window.LANG_INTERFACE = {
     "en": "Nothing happened.",
     "pt": "Nada aconteceu."
   },
-  "ui.instrumento.nota_cortante_cancelada": {
-    "en": "Cutting Note cancelled.",
-    "pt": "Nota Cortante cancelada."
-  },
   "ui.instrumento.passivo_sufixo": {
     "en": " · PASSIVE",
     "pt": " · PASSIVO"
@@ -5276,10 +5252,6 @@ window.LANG_INTERFACE = {
     "en": "Select a highlighted enemy within range.",
     "pt": "Selecione um inimigo destacado dentro do alcance."
   },
-  "ui.instrumento.selecione_um_inimigo_vivo_dentro_do_alcanc": {
-    "en": "Select a living enemy within range.",
-    "pt": "Selecione um inimigo vivo dentro do alcance."
-  },
   "ui.instrumento.selecione_uma_das_oito_casas_ao_redor_do_b": {
     "en": "Select one of the eight squares around the bard.",
     "pt": "Selecione uma das oito casas ao redor do bardo."
@@ -5295,10 +5267,6 @@ window.LANG_INTERFACE = {
   "ui.instrumento.uma_mao": {
     "en": "1 hand — attack AND play in the same turn",
     "pt": "1 mão — atacar E tocar no mesmo turno"
-  },
-  "ui.instrumento.uma_parede_ou_porta_fechada_bloqueia_a_not": {
-    "en": "🧱 A wall or closed door blocks the Cutting Note.",
-    "pt": "🧱 Uma parede ou porta fechada bloqueia a Nota Cortante."
   },
   "ui.inv.bau_compartilhado_caixa": {
     "en": "SHARED CHEST",
@@ -6556,10 +6524,6 @@ window.LANG_INTERFACE = {
     "en": "Loading shop…",
     "pt": "Carregando loja…"
   },
-  "ui.loja.cheio": {
-    "en": "FULL",
-    "pt": "CHEIO"
-  },
   "ui.loja.classe_restrita": {
     "en": "Class restricted",
     "pt": "Classe restrita"
@@ -6567,10 +6531,6 @@ window.LANG_INTERFACE = {
   "ui.loja.comprar": {
     "en": "Buy",
     "pt": "Comprar"
-  },
-  "ui.loja.comprar_2": {
-    "en": "BUY",
-    "pt": "COMPRAR"
   },
   "ui.loja.conhecida": {
     "en": "Learned",
@@ -6588,29 +6548,9 @@ window.LANG_INTERFACE = {
     "en": "shield",
     "pt": "escudo"
   },
-  "ui.loja.ferreiro": {
-    "en": "⚒️ Smithy",
-    "pt": "⚒️ Ferreiro"
-  },
   "ui.loja.ja_conhecida": {
     "en": "already learned",
     "pt": "já conhecida"
-  },
-  "ui.loja.log_inventario_cheio": {
-    "en": "❌ {nome}: inventory full",
-    "pt": "❌ {nome}: inventário cheio"
-  },
-  "ui.loja.log_ouro_insuficiente": {
-    "en": "❌ {nome}: not enough gold",
-    "pt": "❌ {nome}: ouro insuficiente"
-  },
-  "ui.loja.mercado": {
-    "en": "🧙 Market",
-    "pt": "🧙 Mercado"
-  },
-  "ui.loja.moedas_n": {
-    "en": "💰 {n} coins",
-    "pt": "💰 {n} moedas"
   },
   "ui.loja.nenhum_item_para_vender": {
     "en": "No item to sell.",
@@ -6651,14 +6591,6 @@ window.LANG_INTERFACE = {
   "ui.loja.restrito": {
     "en": "Restricted",
     "pt": "Restrito"
-  },
-  "ui.loja.restrito_2": {
-    "en": "RESTRICTED",
-    "pt": "RESTRITO"
-  },
-  "ui.loja.sem_ouro": {
-    "en": "NO GOLD",
-    "pt": "SEM OURO"
   },
   "ui.loja.subtitulo.ferreiro": {
     "en": "Buy and sell weapons, armour and ammunition.",
@@ -6719,10 +6651,6 @@ window.LANG_INTERFACE = {
   "ui.loja.tag.ring2": {
     "en": "Ring",
     "pt": "Anel"
-  },
-  "ui.loja.taverna": {
-    "en": "🍺 Tavern",
-    "pt": "🍺 Taverna"
   },
   "ui.loja.title_classe_restrita": {
     "en": "Your class cannot use this item",
@@ -10381,14 +10309,6 @@ window.LANG_INTERFACE = {
     "pt": "🎭 Você é o Mestre — controlará os monstros na masmorra."
   },
   "ui.comparar.dano": {"pt": "Dano", "en": "Damage"},
-  "ui.sobrevivencia.entrou_colapso": {"pt": "💀 {heroi} entrou em colapso total!", "en": "💀 {heroi} has fully collapsed!"},
-  "ui.sobrevivencia.recuperou_colapso": {"pt": "✅ {heroi} se recuperou do colapso!", "en": "✅ {heroi} recovered from the collapse!"},
-  "ui.sobrevivencia.em_colapso": {"pt": "💀 {heroi} em colapso — {n} turnos para morte permanente", "en": "💀 {heroi} collapsed — {n} turns until permanent death"},
-  "ui.sobrevivencia.morreu_fome_sede": {"pt": "💀 {heroi} morreu de fome e sede!", "en": "💀 {heroi} died of hunger and thirst!"},
-  "ui.sobrevivencia.aviso_colapso": {
-    "en": "⚠️ Restore hunger or thirst within {n} turns or you will die!",
-    "pt": "⚠️ Recupere fome ou sede em {n} turnos ou morrerá!"
-  },
   "ui.sobrevivencia.desidratacao_sede": {
     "en": "💧 Thirst is at zero: suffer 1 HP of damage per round.",
     "pt": "💧 A sede está zerada: sofre 1 PV de dano por rodada."
@@ -10412,30 +10332,6 @@ window.LANG_INTERFACE = {
   "ui.sobrevivencia.desnutricao_titulo": {
     "en": "Starvation and dehydration",
     "pt": "Desnutrição e desidratação"
-  },
-  "ui.sobrevivencia.estado.colapso": {
-    "en": "Collapse",
-    "pt": "Colapso"
-  },
-  "ui.sobrevivencia.estado.grave": {
-    "en": "Severe Pressure",
-    "pt": "Pressão Grave"
-  },
-  "ui.sobrevivencia.estado.leve": {
-    "en": "Light Pressure",
-    "pt": "Pressão Leve"
-  },
-  "ui.sobrevivencia.estado.moderada": {
-    "en": "Moderate Pressure",
-    "pt": "Pressão Moderada"
-  },
-  "ui.sobrevivencia.estado.neutro": {
-    "en": "Neutral",
-    "pt": "Neutro"
-  },
-  "ui.sobrevivencia.estado.saciado": {
-    "en": "Sated",
-    "pt": "Saciado"
   },
   "ui.sobrevivencia.exaustao_desc": {
     "en": "Your hunger and/or thirst has fallen below 20. Your character is exhausted.",
@@ -10472,10 +10368,6 @@ window.LANG_INTERFACE = {
   "ui.sobrevivencia.fome_caixa": {
     "en": "HUNGER",
     "pt": "FOME"
-  },
-  "ui.sobrevivencia.modificador": {
-    "en": "Modifier",
-    "pt": "Modificador"
   },
   "ui.sobrevivencia.sede": {
     "en": "Thirst",

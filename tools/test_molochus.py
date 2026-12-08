@@ -93,10 +93,10 @@ async def main():
 
         r2 = room(); m2 = creature(r2, "molochus_adulto", "m2"); p2 = hero(r2, "h2", [5, 6])
         hp_before = p2["hp"]
-        await r2._molochus_sangue_em_ebulicao(m2, p2, True, 1)
+        await r2._dano_retaliacao(m2, p2, True, 1)
         check("sangue retalia melee", p2["hp"] < hp_before)
         hp_before = p2["hp"]
-        await r2._molochus_sangue_em_ebulicao(m2, p2, False, 1)
+        await r2._dano_retaliacao(m2, p2, False, 1)
         check("sangue nao retalia distancia", p2["hp"] == hp_before)
     finally:
         S.roll_dice = old_roll
@@ -127,7 +127,7 @@ async def main():
     old_roll = S.roll_dice; S.roll_dice = lambda _expr: 1
     try:
         r = room(); m = creature(r, "molochus_adulto", "m"); p = hero(r, "h", [5, 6])
-        await r._molochus_morte_explosiva(m, next(a for a in m["special_abilities"] if a["id"] == "morte_explosiva"))
+        await r._morte_explosiva(m, next(a for a in m["special_abilities"] if a["id"] == "morte_explosiva"))
         check("explosao cria zona", any(z.get("tipo") == "molochus_chamas" and z.get("raio") == 2 for z in r.zonas_especiais))
         hp_before = p["hp"]
         await r._processar_zona_molochus_inicio_turno(p)

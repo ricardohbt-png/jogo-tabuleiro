@@ -10,17 +10,13 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 ok(fs.existsSync(path.join(raiz, 'assets/portraits/heroi_morto_caveira.png')), 'falta o PNG da caveira');
 ok(game.includes("const HERO_MORTO_CAVEIRA = 'assets/portraits/heroi_morto_caveira.png';"), 'constante da caveira ausente');
 
-// [2] lógica pura: morto → caveira; vivo (ou alive ausente) → retrato da classe
+// [2] lógica pura: só alive === false conta como morto
 const trecho = game.slice(game.indexOf('const HERO_MORTO_CAVEIRA'), game.indexOf('// Estado de UI: aba ativa do painel principal do Pedro'));
-const retrato = new Function('HERO_PORTRAIT_PATHS', trecho + '; return {_heroiMorto, _retratoDoHeroi};')({warrior: 'assets/portraits/victor.jpeg'});
-ok(retrato._retratoDoHeroi({class_id: 'warrior', alive: false}) === 'assets/portraits/heroi_morto_caveira.png', 'morto deve usar a caveira');
-ok(retrato._retratoDoHeroi({class_id: 'warrior', alive: true}) === 'assets/portraits/victor.jpeg', 'vivo deve usar o retrato original');
-ok(retrato._retratoDoHeroi({class_id: 'warrior'}) === 'assets/portraits/victor.jpeg', 'alive ausente conta como vivo');
-ok(retrato._retratoDoHeroi(null) === null, 'sem herói não quebra');
-// reviver: o MESMO herói volta ao original só trocando alive
-const h = {class_id: 'warrior', alive: false};
-const caveira = retrato._retratoDoHeroi(h); h.alive = true;
-ok(caveira !== retrato._retratoDoHeroi(h) && retrato._retratoDoHeroi(h) === 'assets/portraits/victor.jpeg', 'ao reviver o original volta');
+const {_heroiMorto} = new Function(trecho + '; return {_heroiMorto};')();
+ok(_heroiMorto({alive: false}) === true, 'alive false é morto');
+ok(_heroiMorto({alive: true}) === false, 'alive true é vivo');
+ok(_heroiMorto({}) === false, 'alive ausente conta como vivo');
+ok(_heroiMorto(null) === false, 'sem herói não quebra');
 
 // [3] fiação: retrato grande do HUD e cartões dos heróis
 ok(/const morto = _heroiMorto\(me\);/.test(game), 'HUD não consulta o estado de morto');

@@ -57,20 +57,6 @@ check("direção nula não move", _aimStepTile([5, 5], 0, 0, disco, 20, 20) === 
 check("cursor fora do alcance entra nele pela frente",
   String(_aimStepTile([1, 5], 1, 0, disco, 20, 20)) === "3,5");
 
-console.log("\n[2b] Nota Cortante: o alcance pintado é o do instrumento");
-// O alcance vinha peneirado por chão + linha de visão, o que numa sala fechada
-// desenhava o formato da SALA em vez do alcance da arma. Agora ele é o mesmo
-// disco Chebyshev que as magias pintam; a linha de visão continua valendo, mas
-// só para dizer o que é ALVO válido (o verde) e para aceitar o clique.
-const srcMira = fonteDaFuncao("_iniciarMiraInstrumento");
-check("a função da mira do instrumento foi encontrada", !!srcMira);
-check("o alcance é montado com _addCheb, como o das magias", /_addCheb\(/.test(srcMira));
-check("o alcance NÃO é peneirado por TILE_FLOOR", !/TILE_FLOOR/.test(srcMira));
-check("a casa do próprio bardo sai do alcance", /range\.delete\(/.test(srcMira));
-check("a linha de visão ainda decide o ALVO válido (verde)",
-  /validTargets[\s\S]{0,400}?hasLineOfSight\(/.test(srcMira));
-check("o raio vem dos stats do instrumento", /instrumentoStatsClient\([\s\S]{0,120}?alcance/.test(srcMira));
-
 console.log("\n[2c] Nenhum contorno: o alcance é pintado, como os demais");
 check("não sobrou função de contorno", !/_aimRenderRangeOutline3D|_aimBordaDoAlcance/.test(GAME));
 check("o 2D pinta o alcance com o preenchimento da paleta",

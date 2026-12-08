@@ -1050,7 +1050,6 @@ function togglePauseMenu(open){
 
 function returnToInitialMenu(){
   togglePauseMenu(false);
-  document.getElementById('loja-overlay')?.remove();
   document.getElementById('ficha-overlay-jogo')?.remove();
   if(typeof closeTargetModal === 'function') closeTargetModal();
   if(typeof closeChestWindow === 'function') closeChestWindow();
@@ -4077,55 +4076,6 @@ function closeGuild(){
   const m = $('guild-modal'); if(m) m.classList.remove('open');
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// LOJA REUTILIZÁVEL (overlay) — lê GS.CATALOGO_ITENS, opera no herói ativo
-// (modelo client-side de GS.getHeroiAtivo). NOTA: compras aqui ainda NÃO são
-// autoritativas no servidor — para tornar autoritativo, trocar a mutação em
-// comprarItem() por send({type:'shop_buy', shop, item_id}) (ver VISUAL_CONTRACT).
-// Funções globais (usadas por onclick inline). Estas tocam o DOM, por isso
-// vivem em game.js (gameState.js é livre de DOM).
-// ═══════════════════════════════════════════════════════════════════════════
-function renderDescricaoItem(item){
-  switch(item.tipo){
-    case 'arma': {
-      // O alcance especial é texto do CATALOGO_ITENS (chicote/lança) — traduzido
-      // por chave do PRÓPRIO item, já que o objeto aninhado não tem id.
-      const alcance = item.alcanceEspecial
-        ? _rotulo(item.id, 'ui.item.alcance_especial', item.alcanceEspecial.descricao)
-        : t('ui.item.desc.adjacente');
-      const modos = item.modosDuasMaos
-        ? t('ui.item.desc.modos_duas_maos', {uma:item.danoUmaMao, duas:item.danoDuasMaos})
-        : t('ui.item.desc.dano', {dano:item.dano});
-      return `${modos} | ${_rotulo(item.atributo, 'ui.atributo', item.atributo)} | ${t('ui.item.desc.alcance_txt', {alcance})}`;
-    }
-    case 'armaDistancia':
-      return `${t('ui.item.desc.dano', {dano:item.dano + '+' + t('ui.item.desc.des')})} | ${t('ui.item.desc.alcance_quad', {n:item.alcance})} | ${item.slotSecundario === 'flechas' ? t('ui.item.desc.requer_flechas') : t('ui.item.desc.slot_sec_livre')}`;
-    case 'armadura':
-    case 'escudo':
-      return t('ui.item.desc.bonus_ca', {n:item.bonusCA});
-    case 'secundario':
-      return `${t('ui.item.desc.bonus_visao', {n:item.bonusVisao})} | ${t('ui.item.desc.duracao_rodadas', {n:item.duracao})}`;
-    case 'consumivel': {
-      const partes = [];
-      if(item.fome > 0) partes.push('🍖 ' + t('ui.item.desc.mais_fome', {n:item.fome}));
-      if(item.sede > 0) partes.push('💧 ' + t('ui.item.desc.mais_sede', {n:item.sede}));
-      return partes.join(' | ');
-    }
-    case 'municao': {
-      const danoExtra = item.danoExtra
-        ? ` | +${item.danoExtra} ${_rotulo(item.tipoDano, 'ui.dano_tipo', item.tipoDano)}`
-        : '';
-      return t('ui.item.desc.unidades', {n:item.quantidade}) + danoExtra;
-    }
-    case 'varinha':
-      return `${t('ui.item.desc.slots_magia', {n:item.slotsMagia})} | ${t('ui.item.desc.dano', {dano:item.dano})} | ${t('ui.item.desc.magia_acao_bonus')}`;
-    case 'itemMagico':
-      return `${t('ui.item.desc.slots_inventario', {n:item.slotsExtras})} | ${t('ui.item.desc.ocupa_slot_magico')}`;
-    default:
-      return '';
-  }
-}
-
 // ── Animação do D100 (Animar Mortos) — dois d10 temáticos (PASSO 3) ──────────
 // Renderer puro: monta um overlay full-screen, anima a rolagem e chama
 // onConclucao() ao fechar. Consome o objeto `resultado` retornado por
@@ -4486,23 +4436,13 @@ function renderAbaMagiasPedro(heroi) {
 
 // ── Tooltips da habilidade e dos animados (PASSO 5) ──────────────────────────
 // Dependências PRESENTES e funcionais: renderLinhaTooltip (linha ~1767),
-// elemento #item-tooltip (linha ~1722), esconderTooltip, GS.getHeroiAtivo.
-//
-// MISMATCH conhecido (reconciliação futura): GS.getHeroiAtivo() devolve o
-// herói do MODELO DE EQUIPAMENTO (gameState.js → inicializarHeroi), que tem
-// key/equipado/inventario/fome/sede mas NÃO tem habilidadeClasse nem
-// statsModificados — esses campos vivem em HERO_DATA[heroKey] (game.js, PASSO 1).
-// Como getHeroiAtivo() nunca retorna falsy (default victorCoiceBravo), o
-// fallback `|| HERO_DATA['pedro']` NÃO dispara em jogo, então
-// mostrarTooltipHabilidade lançaria TypeError (hab indefinido) até unificarmos
-// os dois modelos de herói (ou lermos a habilidade de HERO_DATA[heroKey]).
-// mostrarTooltipAnimado é autossuficiente (usa o objeto recebido) e funciona já.
+// elemento #item-tooltip (linha ~1722), esconderTooltip, HERO_DATA.
+// mostrarTooltipAnimado é autossuficiente (usa o objeto recebido).
 function mostrarTooltipHabilidade(event, id) {
   if (id !== 'animar_mortos') return
   _marcarDonoTooltip(event && (event.currentTarget || event.target))
   // Tooltip é específico do Pedro: usa o registro COMPLETO (habilidadeClasse +
-  // statsModificados). GS.getHeroiAtivo() devolveria o modelo de equipamento
-  // (sem esses campos), por isso preferimos HERO_DATA.pedro / GS.HERO_DATA.pedro.
+  // statsModificados): HERO_DATA.pedro, com GS.HERO_DATA.pedro de recuo.
   const heroi  = HERO_DATA?.pedro || GS.HERO_DATA?.pedro
   const nivel  = heroi.nivel || 1
   const hab    = heroi.habilidadeClasse
@@ -5259,203 +5199,15 @@ document.addEventListener('keydown', (e) => {
   }
 })
 
-function abrirLoja(nomeLocal, heroiAtivo){
-  window._lojaAtualAberta  = nomeLocal;  // loja atualmente aberta (limpa ao fechar)
-  window._lojaUltimaAberta = nomeLocal;  // última loja (persiste p/ reabrir após compra)
-  // Remove qualquer overlay anterior imediatamente (evita IDs duplicados
-  // durante o fade de 300ms quando comprarItem reabre a loja).
-  const stale = document.getElementById('loja-overlay');
-  if(stale) stale.remove();
-
-  const itensDaLoja = Object.values(GS.CATALOGO_ITENS).filter(
-    item => item.loja === nomeLocal
-  );
-
-  const overlay = document.createElement('div');
-  overlay.id = 'loja-overlay';
-  overlay.style.cssText = `
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.85);
-    z-index: 200;
-    display: flex; align-items: center; justify-content: center;
-    opacity: 0; transition: opacity 0.3s ease;
-  `;
-
-  const nomesLojas = {
-    ferreiro: t('ui.loja.ferreiro'),
-    taverna:  t('ui.loja.taverna'),
-    mercado:  t('ui.loja.mercado')
-  };
-
-  overlay.innerHTML = `
-    <div style="width: 700px; max-height: 85vh; background: rgba(10,8,5,0.98);
-      border: 1px solid #c8a951; display: flex; flex-direction: column;
-      font-family: 'Cinzel', serif;">
-      <div style="padding: 20px 24px; border-bottom: 1px solid #c8a95133;
-        display: flex; justify-content: space-between; align-items: center;">
-        <span style="font-family: 'Cinzel Decorative', serif; color: #c8a951; font-size: 20px;">${nomesLojas[nomeLocal]}</span>
-        <div style="display:flex; align-items:center; gap:20px;">
-          <span style="color:#c8b89a; font-size:13px;">${t('ui.loja.moedas_n', {n: heroiAtivo.moedas})}</span>
-          <button onclick="fecharLoja()" style="background: transparent; border: 1px solid #4a4a4a;
-            color: #8a7a5a; font-family: 'Cinzel', serif; font-size: 11px; padding: 6px 12px; cursor: pointer;" data-i18n="ui.ficha.fechar">✕ FECHAR</button>
-        </div>
-      </div>
-      <div data-shop-scroll style="overflow-y: auto; padding: 16px 24px; display: flex; flex-direction: column; gap: 8px;">
-        ${itensDaLoja.map(item => {
-          const podeComprar = item.permitidoPara.includes('todos') ||
-            item.permitidoPara.includes(heroiAtivo.key);
-          const semDinheiro = heroiAtivo.moedas < item.preco;
-          const inventarioCheio = heroiAtivo.inventario.filter(Boolean).length >= 6;
-          return `
-            <div data-item-id="${item.id}" style="display: flex; justify-content: space-between; align-items: center;
-              padding: 12px 16px; background: rgba(255,255,255,0.02);
-              border: 1px solid ${podeComprar ? '#c8a95122' : '#ff413622'};
-              opacity: ${podeComprar ? '1' : '0.4'};">
-              <div>
-                <div style="color:#c8b89a; font-size:13px; margin-bottom:3px;">${item.nome}</div>
-                <div style="color:#8a7a5a; font-size:10px; letter-spacing:1px;">${renderDescricaoItem(item)}</div>
-              </div>
-              <div style="display:flex; align-items:center; gap:12px;">
-                <span style="color:#c8a951; font-size:14px; font-weight:bold;">${item.preco} 🪙</span>
-                <button onclick="comprarItem('${item.id}')"
-                  ${!podeComprar || semDinheiro || inventarioCheio ? 'disabled' : ''}
-                  style="background: transparent;
-                    border: 1px solid ${!podeComprar || semDinheiro || inventarioCheio ? '#4a4a4a' : '#c8a951'};
-                    color: ${!podeComprar || semDinheiro || inventarioCheio ? '#4a4a4a' : '#c8a951'};
-                    font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px;
-                    padding: 6px 14px; cursor: pointer;">${!podeComprar ? t('ui.loja.restrito_2') : semDinheiro ? t('ui.loja.sem_ouro') : inventarioCheio ? t('ui.loja.cheio') : t('ui.loja.comprar_2')}</button>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    </div>
-  `;
-
-  document.body.appendChild(overlay);
-  // Aplica tooltip a cada item da loja.
-  overlay.querySelectorAll('[data-item-id]').forEach(el => {
-    const item = GS.CATALOGO_ITENS[el.dataset.itemId];
-    aplicarTooltipAoItemDados(el, item || {id: el.dataset.itemId});
-  });
-  requestAnimationFrame(() => {
-    overlay.style.opacity = '1';
-    const restore = window._legacyShopSelectionRestore;
-    if(!restore) return;
-    if(restore.shopId !== nomeLocal){ window._legacyShopSelectionRestore = null; return; }
-    const scroll = overlay.querySelector('[data-shop-scroll]');
-    const rows = [...overlay.querySelectorAll('[data-item-id]')];
-    const row = rows.find(item => item.dataset.itemId === restore.itemId)
-      || (restore.rowIndex >= 0 ? rows[restore.rowIndex] : null);
-    if(!scroll || !row){ window._legacyShopSelectionRestore = null; return; }
-    scroll.scrollTop = restore.relativeTop == null
-      ? restore.scrollTop
-      : Math.max(0, row.offsetTop - restore.relativeTop);
-    const button = row.querySelector('button:not([disabled])') || row.querySelector('button');
-    if(button){
-      button.focus?.({preventScroll:true});
-      if(typeof _gamepadInput !== 'undefined' && _gamepadInput.active)
-        _gamepadSetUiFocus(button);
-    }
-    window._legacyShopSelectionRestore = null;
-  });
-}
-
 // Resolve o `shop` exato do servidor a partir do item.
 // Ferreiro é dividido em ferreiro_weapon / ferreiro_armor (por tipo de item).
-function _resolverShopServidor(item){
-  switch(item.loja){
-    case 'taverna': return 'taverna';
-    case 'mercado': return 'mercador';
-    case 'ferreiro':
-      return (item.tipo === 'armadura' || item.tipo === 'escudo')
-        ? 'ferreiro_armor' : 'ferreiro_weapon';
-    default: return null;
-  }
-}
-
 // Compra AUTORITATIVA: envia ao servidor pelo mesmo caminho do buyItem
 // (mensagem shop_buy). O servidor revalida e atualiza bag/gear/gold; o cliente
 // reflete via city_state/game_state. (Validações locais = só feedback rápido.)
-function comprarItem(itemId){
-  const heroi = GS.getHeroiAtivo();
-  const item  = GS.CATALOGO_ITENS[itemId];
-  if(!item){ console.error('Item não encontrado:', itemId); return; }
-
-  // Feedback rápido (o servidor é a fonte da verdade e revalida)
-  if(heroi.moedas < item.preco){
-    GS.adicionarLog(t('ui.loja.log_ouro_insuficiente', {nome:heroi.name}));
-    return;
-  }
-  const slotsLivres = heroi.inventario ? heroi.inventario.filter(s => s === null).length : 0;
-  if(slotsLivres === 0){
-    GS.adicionarLog(t('ui.loja.log_inventario_cheio', {nome:heroi.name}));
-    return;
-  }
-
-  const shopKey = _resolverShopServidor(item);
-  if(!shopKey){
-    console.error('Shop não mapeado para loja:', item.loja);
-    return;
-  }
-
-  // Mesmo formato do buyItem existente — caminho autoritativo do servidor.
-  const legacyOverlay = document.getElementById('loja-overlay');
-  const legacyScroll = legacyOverlay?.querySelector('[data-shop-scroll]');
-  const legacyRows = legacyOverlay ? [...legacyOverlay.querySelectorAll('[data-item-id]')] : [];
-  const legacyRow = legacyRows.find(row => row.dataset.itemId === String(itemId));
-  window._legacyShopSelectionRestore = {
-    shopId: window._lojaUltimaAberta,
-    itemId: String(itemId),
-    rowIndex: legacyRow ? legacyRows.indexOf(legacyRow) : -1,
-    scrollTop: legacyScroll?.scrollTop || 0,
-    relativeTop: legacyRow && legacyScroll ? legacyRow.offsetTop - legacyScroll.scrollTop : null
-  };
-  window._comprando = true;                       // compra em andamento
-  send({ type: 'shop_buy', shop: shopKey, item_id: itemId });
-
-  fecharLoja();   // reabre quando o servidor responder (city_state/erro)
-  GS.adicionarLog(`🛒 Comprando ${item.nome}...`);
-}
-
 // Converte o bag[] do servidor para o inventario[] de tamanho fixo do cliente.
 // Tenta casar o id no CATALOGO_ITENS; senão usa os dados do servidor (fallback).
-function _converterBagParaInventario(bag, bagSize){
-  const size = bagSize || 6;
-  const inv  = new Array(size).fill(null);
-  (bag || []).forEach((it, i) => {
-    if(i >= size || !it) return;
-    const cat = GS.CATALOGO_ITENS[it.id];
-    // O dado do servidor é a autoridade sobre o NOME (mesma regra que
-    // normalizarItemTooltip já usa). Sem isto, um id que exista também no
-    // catálogo do cliente descartava o item do servidor inteiro e o nome
-    // voltava ao português. Só o nome é sobreposto de propósito: `tipo`,
-    // `preco` e os demais campos do catálogo do cliente seguem valendo.
-    inv[i] = cat ? { ...cat, ...(it.effect === 'ammo' ? it : {}), nome: it.name || cat.nome }
-                 : { id: it.id, nome: it.name || it.id, tipo: it.tipo || it.type || 'item', ...it };
-  });
-  return inv;
-}
-
 // Sincroniza o herói do overlay (client-side) com o estado AUTORITATIVO do
 // servidor (gold→moedas, bag→inventario). Chamado quando chega city_state.
-function _sincronizarHeroiComServidor(serverPlayer){
-  if(!serverPlayer || !GS.getHeroiAtivo) return;
-  const heroi = GS.getHeroiAtivo();
-  if(typeof serverPlayer.gold === 'number') heroi.moedas = serverPlayer.gold;
-  if(Array.isArray(serverPlayer.bag))
-    heroi.inventario = _converterBagParaInventario(serverPlayer.bag, serverPlayer.bag_size);
-}
-
-function fecharLoja(){
-  window._lojaAtualAberta = null;   // limpa ao fechar
-  if(!window._comprando) window._legacyShopSelectionRestore = null;
-  const overlay = document.getElementById('loja-overlay');
-  if(!overlay) return;
-  overlay.style.opacity = '0';
-  setTimeout(() => overlay.remove(), 300);
-}
-
 // ═══════════════════════════════════════════════════════════════════════════
 // TOOLTIP DE ITEM — sistema global reutilizável (loja, inventário, HUD).
 // Lê GS.CATALOGO_ITENS. Aplicar em qualquer elemento de item via
@@ -20003,10 +19755,6 @@ const HERO_PORTRAIT_PATHS = {
 // reaparece sozinho, porque tudo é redesenhado a partir do estado a cada game_state.
 const HERO_MORTO_CAVEIRA = 'assets/portraits/heroi_morto_caveira.png';
 function _heroiMorto(p){ return !!p && p.alive === false; }
-function _retratoDoHeroi(p){
-  return _heroiMorto(p) ? HERO_MORTO_CAVEIRA : (HERO_PORTRAIT_PATHS[p?.class_id] || null);
-}
-
 // Estado de UI: aba ativa do painel principal do Pedro e animado selecionado.
 let _painelAbaPedro = 'atributos';
 let _animadoSel = null;
@@ -20805,87 +20553,6 @@ function _limparPreviaAcordeTrovejante(render=true){
   if(render) _aplicarSpellHL();
 }
 
-// Dispara a habilidade do instrumento equipado. Nota Cortante (Harpa) mira 1
-// monstro dentro do alcance (mesmo padrão de mira da Provocação — modal só
-// quando há mais de 1 alvo válido); Chamado do General (Trompa) mira por
-// DIREÇÃO (mesmo padrão da Relâmpago — dir:[dx,dy]); Acorde Trovejante
-// (Tambor, AoE centrada no bardo), Ecos Dolorosos (Sino, aura própria), Dueto
-// Marcial (Lira) e Dueto Fantasma (Flauta) são auto-buffs sem alvo —
-// GS.usarInstrumento(null). Improviso (Gaita, Fase 5) também cai no ramo
-// default (sem alvo): a mira acontece DEPOIS da cascata 2d6, não antes — ver
-// renderImprovisoQuadro/aimNextImprovisoAlvo (GS.on('improvisoResultado', …)),
-// que enfileira os passos 7/9/11 (precisam de alvo) e envia GS.improvisoAlvo
-// em sequência.
-function _iniciarMiraInstrumento(me, inst, b){
-  if(window._modoMagia) _encerrarModoMagia();
-  if(window._modoThrowItem) _encerrarMiraArremesso();
-  GS.pendingSkill = null;
-  const st = GS.instrumentoStatsClient(inst) || {};
-  const alcance = st.alcance || 0;
-  const state = GS.gameState;
-  const [px, py] = me.pos || [0, 0];
-  // O alcance PINTADO é o disco do instrumento, do mesmo jeito que o das
-  // magias (_recomputarAlcanceMagia também usa _addCheb). Antes ele já vinha
-  // peneirado por chão + linha de visão, e numa sala fechada isso desenhava o
-  // formato da SALA em vez do alcance da arma — o jogador via só as casas ao
-  // redor e não conseguia julgar até onde a Nota Cortante chega. As paredes
-  // continuam sem pintura porque a fábrica do realce recusa casa que não é
-  // chão, e a névoa continua filtrando, como em qualquer outro alcance.
-  const range = new Set();
-  _addCheb(px, py, Math.max(0, _alcanceComAlturaCli(me, alcance)), range);
-  range.delete(`${px},${py}`);   // a própria casa do bardo não é alvo
-  window._modoInstrumento = { id: 'nota_cortante', base: inst.base, alcance, range };
-  GS.pendingInstrumento = { id: 'nota_cortante', base: inst.base, alcance };
-  // O VERDE continua marcando só o que dá para acertar de fato: inimigo no
-  // alcance e com linha de visão — a mesma regra que GS.resolveTileClick usa
-  // para aceitar o clique.
-  const validTargets = new Set();
-  for (const monster of state?.monsters || []) {
-    if (monster.hp <= 0) continue;
-    for (const [x, y] of GS.monsterTiles(monster)) {
-      if (Math.max(Math.abs(px - x), Math.abs(py - y)) > _alcanceComAlturaCli(me, alcance, monster)) continue;
-      if (GS.hasLineOfSight(state, px, py, x, y)) validTargets.add(`${x},${y}`);
-    }
-  }
-  _aimStart({
-    kind: 'instrumento',
-    title: `${b.icon} ${b.habilidade_nome.toUpperCase()}`,
-    instruction: t('ui.instrumento.selecione_inimigo_alcance', {alcance}),
-    color: '#ff8c66', targetLabel: t('ui.instrumento.inimigo'), range, area: validTargets,
-    cancelText: t('ui.instrumento.nota_cortante_cancelada'),
-    cleanup: () => { window._modoInstrumento = null; GS.pendingInstrumento = null; },
-  });
-}
-
-function _clickTileInstrumento(tx, ty){
-  if(!window._modoInstrumento) return;
-  const r = GS.resolveTileClick(tx, ty);
-  if(r?.type === 'instrumento'){
-    GS.usarInstrumento({ id: r.targetId });
-    _encerrarMiraInstrumento();
-  } else if(r?.type === 'instrumento_blocked'){
-    const msg = r.reason === 'wall' ? t('ui.instrumento.uma_parede_ou_porta_fechada_bloqueia_a_not') : t('ui.instrumento.fora_do_alcance_da_nota_cortante');
-    _aimSetStatus(msg, '#ffb168');
-    toast(msg, 'var(--orange)');
-  } else {
-    _aimSetStatus(t('ui.instrumento.selecione_um_inimigo_vivo_dentro_do_alcanc'), '#ffb168');
-  }
-}
-
-function _encerrarMiraInstrumento(){
-  if(_aimSessionIs('instrumento')) { _aimEnd({ silent:true, reason:'resolved' }); return; }
-  window._modoInstrumento = null;
-  GS.pendingInstrumento = null;
-  window._spellHL.range = new Set();
-  window._spellHL.area = new Set();
-  window._spellHL.double = new Set();
-  _aplicarSpellHL();
-  const leg = document.getElementById('legenda-instrumento');
-  if(leg) leg.remove();
-  if(typeof g3 !== 'undefined' && g3?.renderer) g3.renderer.domElement.style.cursor = 'default';
-  document.removeEventListener('keydown', _keyInstrumentoEsc);
-}
-
 function _iniciarMiraInstrumentoAlvo(me, b, alcance, onSelect, targetList = null){
   const state = GS.gameState;
   const range = new Set(), validTargets = new Set();
@@ -20929,40 +20596,6 @@ function _aimHoverInstrumentoAlvo(tx, ty){
   const valid = !!window._modoInstrumentoAlvo?.validTargets?.has(`${tx},${ty}`);
   _aimSetHover(tx, ty, valid ? 'valid' : 'blocked');
   _aimSetStatus(valid ? t('ui.instrumento.inimigo_valido_confirme_para_usar') : t('ui.instrumento.selecione_um_inimigo_destacado_dentro_do_a'), valid ? '#94dfb0' : '#ff9aa2');
-}
-
-function _keyInstrumentoEsc(e){
-  if(e.key === 'Escape'){
-    _encerrarMiraInstrumento();
-    toast(t('ui.instrumento.nota_cortante_cancelada'), '#888');
-    e.preventDefault();
-  }
-}
-
-function _atualizarMiraInstrumentoHover(tx, ty, tip, event){
-  const mode = window._modoInstrumento;
-  if(!mode) return false;
-  const m = (GS.gameState?.monsters || []).find(mm => mm.hp > 0 &&
-    GS.monsterTiles(mm).some(([bx, by]) => bx === tx && by === ty));
-  if(m){
-    const key = `${tx},${ty}`;
-    const ok = mode.range.has(key) && GS.hasLineOfSight(GS.gameState, GS.me.pos[0], GS.me.pos[1], tx, ty);
-    tip.innerHTML = `<b>${m.emoji} ${m.name}</b><br>HP: ${m.hp}/${m.max_hp}<br><span style="color:${ok ? '#f08080' : '#f09030'}">${ok ? t('ui.instrumento.clique_para_usar_nota_cortante') : t('ui.instrumento.fora_de_alcance_ou_bloqueado')}</span>`;
-    // Sem evento a chamada veio do controle, que não tem ponteiro: mostrar a
-    // dica a deixaria parada na última posição do mouse. O estado da mira (o
-    // realce e a linha de status) já diz o mesmo sem depender da tela.
-    tip.style.display = event ? 'block' : 'none';
-    if(event){ tip.style.left = (event.clientX + 14) + 'px'; tip.style.top = (event.clientY - 10) + 'px'; }
-    const canvas = document.getElementById('dungeon-canvas');
-    if(canvas) canvas.style.cursor = ok ? 'crosshair' : 'not-allowed';
-    _aimSetHover(tx, ty, ok ? 'valid' : 'blocked');
-    _aimSetStatus(ok ? t('ui.instrumento.alvo_valido_confirmar_para_usar') : t('ui.instrumento.alvo_bloqueado_fora_do_alcance_ou_atras_de'), ok ? '#94dfb0' : '#ff9aa2');
-  } else {
-    tip.style.display = 'none';
-    _aimSetHover(tx, ty, 'blocked');
-    _aimSetStatus(t('ui.instrumento.selecione_um_inimigo_destacado_dentro_do_a'), '#ff9aa2');
-  }
-  return true;
 }
 
 function acionarInstrumento(me, inst, b){
@@ -25199,7 +24832,7 @@ function _aimHoverHabilidadeTeste(tx, ty) {
 // aqui de propósito — eles têm caminho próprio e não passam por esta camada.
 function _aimAlgumModoAtivo() {
   return !!(window._modoDirecaoInstrumento || window._modoAtaqueMira || window._modoInstrumentoAlvo
-    || window._modoArremessoArma || window._modoInstrumento || window._modoMestreMira
+    || window._modoArremessoArma || window._modoMestreMira
     || window._modoMagia || window._modoSenhorDasAguas || window._modoCongelamentoInverno || window._modoIraRocha || window._modoTempestadePlacement || window._modoTempestadeMove
     || window._modoThrowItem || window._modoAnimarMortos || window._modoHabilidadeTeste
     || window._modoPlacementArmadilha || _aimSessionIs('desarmar_armadilha'));
@@ -25213,7 +24846,6 @@ function _aimPreviewNone() {
     const mode = window._modoDirecaoInstrumento;
     _aimSetHighlights({range:mode.possibleArea || mode.directions,area:new Set()});
   }
-  if (window._modoInstrumento) { const tip = document.getElementById('tooltip'); if (tip) tip.style.display = 'none'; }
   _aimSetHover(null, null);
 }
 
@@ -25258,7 +24890,6 @@ function _aimPreviewAt(tx, ty, { event = null, tip = null } = {}) {
     _aimSetStatus(ok ? t('ui.mira.alvo_valido_confirmar_para_arremessar') : t('ui.mira.selecione_um_inimigo_visivel_dentro_do_alc'), ok ? '#94dfb0' : '#ff9aa2');
     return true;
   }
-  if (window._modoInstrumento)  { _atualizarMiraInstrumentoHover(tx, ty, dica, event); return true; }
   if (window._modoMestreMira)   { _atualizarMiraMestre(tx, ty); _aimSetHoverFromSets(tx, ty); return true; }
   if (window._modoSenhorDasAguas) {
     const modo = window._modoSenhorDasAguas;
@@ -25356,7 +24987,7 @@ function _aimEnd({ silent = false, message = null, reason = 'cancel' } = {}) {
 
 // Chaves de estado que uma mira instala em `window` / `GS` antes de chamar
 // _aimStart. Ver _aimStart: o cleanup da mira ANTERIOR zera justamente estas.
-const _AIM_GS_MODE_KEYS = ['pendingSkill', 'pendingThrow', 'pendingInstrumento'];
+const _AIM_GS_MODE_KEYS = ['pendingSkill', 'pendingThrow'];
 
 function _aimModeSnapshot() {
   const snap = { win: {}, gs: {} };
@@ -28113,8 +27744,7 @@ function _masterMonsterAtTileClient(state, tx, ty){
 
 function _masterMonsterHoverEnabled(){
   return GS.isMaster() && !window._modoMestreMira && !window._modoMagia
-    && !window._modoThrowItem && !window._modoAnimarMortos
-    && !window._modoInstrumento;
+    && !window._modoThrowItem && !window._modoAnimarMortos;
 }
 
 function _masterSelectedMonsterIds(state){
@@ -30840,8 +30470,6 @@ function renderMyPanel(state){
   _atualizarBotaoEncerrarTurno(state);
   _barraSincronizar();
 }
-
-// ── Itens comprados na loja client-side (GS.getHeroiAtivo().inventario) ──────
 
 let _openChestId = null;   // currently-open chest id (for auto-refresh)
 let _openDecorLootId = null;   // currently-open decor loot id (for auto-refresh)
@@ -35007,7 +34635,7 @@ function _clickTileAtaque(tx, ty){
   if(!window._modoAtaqueMira) return;
   const action = GS.resolveTileClick(tx, ty);
   if(action?.type === 'attack'){
-    GS.notifyAttack(); sendAttack(action.targetId, action.targetPos);
+    sendAttack(action.targetId, action.targetPos);
     _aimEnd({silent:true, reason:'resolved'});
     return;
   }
@@ -35727,7 +35355,6 @@ function _abrirEscolhaLootOuAtaque(groundItem, attackAction, bau = null){
         toast(t('ui.bau.o_monstro_nao_esta_mais_disponivel_para_at'), 'var(--orange)');
         return;
       }
-      GS.notifyAttack();
       sendAttack(atual.targetId, atual.targetPos);
     });
   if(bau){
@@ -36271,7 +35898,7 @@ function _gamepadUiScope(){
   if(reaction) return reaction;
   const open = [...document.querySelectorAll(
     '#pause-menu.open, [id$="-modal"].open, [id$="-overlay"].open, .ficha-cidade-panel.open,' +
-    '#loja-overlay, #refugio-overlay, #quarto-overlay, #worldmap-overlay, #story-overlay, #city-tour-card,' +
+    '#refugio-overlay, #quarto-overlay, #worldmap-overlay, #story-overlay, #city-tour-card,' +
     // Só no mapa: dentro das cenas (.refugio-tour-topo) o controle navega os botões da cena.
     '#refugio-tour-card:not(.refugio-tour-topo),' +
     '#campaign-scene-overlay, #ficha-overlay-jogo, #encerrar-missao-overlay, #city-dungeon-entry, #audio-pop,' +
@@ -36621,9 +36248,9 @@ function _gamepadMoveCursor(state, dx, dy){
 // do cursor atualiza a rota imediatamente; A fica reservado só para confirmar.
 function _gamepadAtualizarPreviaMovimento(state){
   if(_cooperativeMarkerMode || !GS.isMyTurn || _gamepadInput.attackMode || _aimAlgumModoAtivo()
-    || window._modoInstrumento || window._modoMagia || window._modoAnimarMortos
+    || window._modoMagia || window._modoAnimarMortos
     || window._modoThrowItem || window._modoPlacementArmadilha
-    || GS.pendingSkill || GS.pendingInstrumento || GS.pendingThrow) return;
+    || GS.pendingSkill || GS.pendingThrow) return;
   const cursor = _gamepadEnsureCursor(state);
   if(!cursor) return;
   const peca = GS.pecaControlada();
@@ -37179,7 +36806,6 @@ function _gamepadActivateNearbyInteraction(state, player){
   } else if(interaction.kind === 'attack') {
     const attack = GS.resolveTileClick(interaction.ground.pos[0], interaction.ground.pos[1]);
     if(attack?.type !== 'attack') return false;
-    GS.notifyAttack();
     sendAttack(attack.targetId, attack.targetPos);
   } else if(interaction.kind === 'chest') {
     _abrirBauOuAtaque(interaction.chest);
@@ -37189,7 +36815,6 @@ function _gamepadActivateNearbyInteraction(state, player){
   } else if(interaction.kind === 'ground') {
     const attack = GS.resolveTileClick(interaction.ground.pos[0], interaction.ground.pos[1]);
     if(attack?.type === 'attack'){
-      GS.notifyAttack();
       sendAttack(attack.targetId, attack.targetPos);
     } else {
       GS.pickupItem(interaction.ground.id);
@@ -37225,7 +36850,6 @@ function _gamepadInteractAtCursor(state){
   if(groundItem && GS.groundItemPickable(groundItem, me)){
     const attack = GS.resolveTileClick(tx, ty);
     if(attack?.type === 'attack'){
-      GS.notifyAttack();
       sendAttack(attack.targetId, attack.targetPos);
     } else {
       GS.pickupItem(groundItem.id);
@@ -37304,9 +36928,9 @@ function _gamepadAccept(state){
     handleTileClick(target.x, target.y);
     return;
   }
-  if(_aimSessionIs() || window._modoInstrumento || window._modoMagia || window._modoAnimarMortos
+  if(_aimSessionIs() || window._modoMagia || window._modoAnimarMortos
     || window._modoThrowItem || window._modoPlacementArmadilha
-    || GS.pendingSkill || GS.pendingInstrumento || GS.pendingThrow){
+    || GS.pendingSkill || GS.pendingThrow){
     const cursor = _gamepadEnsureCursor(state);
     if(cursor){
       _gamepadRumble('confirm');
@@ -37349,8 +36973,8 @@ function _gamepadUsefulTargetTiles(state){
     const key = identity;
     if(!seen.has(key)){ seen.add(key); out.push({x, y, priority}); }
   };
-  const aiming = !!(_aimSessionIs() || window._modoInstrumento || window._modoMagia || window._modoAnimarMortos
-    || window._modoThrowItem || GS.pendingSkill || GS.pendingInstrumento || GS.pendingThrow);
+  const aiming = !!(_aimSessionIs() || window._modoMagia || window._modoAnimarMortos
+    || window._modoThrowItem || GS.pendingSkill || GS.pendingThrow);
   const weaponThrowAim = _aimSessionIs('arremesso_arma');
 
   for(const m of state.monsters || []){
@@ -37359,7 +36983,7 @@ function _gamepadUsefulTargetTiles(state){
       const action = GS.resolveTileClick(x, y);
       if(weaponThrowAim) {
         if(window._spellHL?.area?.has(`${x},${y}`)) add(x, y, 0);
-      } else if(aiming || ['attack', 'skill', 'instrumento', 'throw'].includes(action?.type)) add(x, y, 0);
+      } else if(aiming || ['attack', 'skill', 'throw'].includes(action?.type)) add(x, y, 0);
     }
   }
   if(!aiming){
@@ -39084,8 +38708,8 @@ function _atalhoEntryFromElement(el){
 }
 let _atalhoHabilidadeAtiva = false;
 function _atalhoHabilidadeContextoAberto(){
-  return !!(GS.pendingSkill || GS.pendingInstrumento
-    || window._modoMagia || window._modoAnimarMortos || window._modoInstrumento
+  return !!(GS.pendingSkill
+    || window._modoMagia || window._modoAnimarMortos
     || document.getElementById('target-modal')?.classList.contains('open')
     || document.querySelector('[id^="painel-"]'));
 }
@@ -39111,12 +38735,10 @@ function _cancelarHabilidadeDoAtalho(){
   }
   if(window._modoMagia) _encerrarModoMagia();
   if(window._modoAnimarMortos) _encerrarModoAnimarMortos();
-  if(window._modoInstrumento) _encerrarMiraInstrumento();
   if(GS.pendingSkill){
     GS.pendingSkill = null;
     if(GS.gameState) renderMyPanel(GS.gameState);
   }
-  if(GS.pendingInstrumento) GS.pendingInstrumento = null;
   if(document.getElementById('target-modal')?.classList.contains('open')) closeTargetModal();
   document.querySelectorAll('[id^="painel-"]').forEach(el => el.remove());
   if(window._ataqueGiratorioPreview) _limparPreviewAtaqueGiratorio(false);
@@ -39223,9 +38845,9 @@ function _gamepadContextForCursor(state, player){
   if(_gamepadInput.attackMode) return label('ui.joystick.contexto_confirmar_alvo', '⚔');
 
   // Estes modos são tratados pelo renderer antes do resolvedor puro.
-  if(window._modoInstrumento || window._modoMagia || window._modoAnimarMortos
+  if(window._modoMagia || window._modoAnimarMortos
     || window._modoThrowItem || window._modoPlacementArmadilha
-    || GS.pendingSkill || GS.pendingInstrumento || GS.pendingThrow)
+    || GS.pendingSkill || GS.pendingThrow)
     return label('ui.joystick.contexto_confirmar_alvo', '🎯');
 
   // Interação por proximidade não depende do cursor. Cancelar a dispensa até o
@@ -39274,14 +38896,14 @@ function _gamepadContextForCursor(state, player){
   if(action.type === 'open_door') return label('ui.joystick.contexto_abrir_porta', '🚪');
   if(action.type === 'toggle_portcullis') return label('ui.joystick.contexto_operar_portao', '⚙️');
   if(action.type === 'move') return label('ui.joystick.contexto_mover', '👣');
-  if(['skill', 'instrumento', 'throw', 'throw_area', 'disarm_trap'].includes(action.type))
+  if(['skill', 'throw', 'throw_area', 'disarm_trap'].includes(action.type))
     return label('ui.joystick.contexto_confirmar_alvo', '🎯');
   if(action.type === 'door_far') return label('ui.joystick.contexto_longe', '↔');
   return label('ui.joystick.contexto_sem_acao', '—');
 }
 function _gamepadCursorTone(state){
   const cursor = _gamepadCursorTile(state);
-  const modeKey = `${cursor?.join(',') || ''}|${GS.isMyTurn ? 1 : 0}|${_gamepadInput.attackMode ? 1 : 0}|${GS.pendingSkill?.id || ''}|${GS.pendingInstrumento?.id || ''}|${GS.pendingThrow?.id || ''}|${window._modoMagia ? 1 : 0}|${window._modoThrowItem ? 1 : 0}|${window._modoInstrumento ? 1 : 0}`;
+  const modeKey = `${cursor?.join(',') || ''}|${GS.isMyTurn ? 1 : 0}|${_gamepadInput.attackMode ? 1 : 0}|${GS.pendingSkill?.id || ''}|${GS.pendingThrow?.id || ''}|${window._modoMagia ? 1 : 0}|${window._modoThrowItem ? 1 : 0}`;
   if(_gamepadCursorToneCache?.state === state && _gamepadCursorToneCache.modeKey === modeKey)
     return _gamepadCursorToneCache.tone;
   // O alcance do ataque é vermelho. Durante essa mira o cursor muda para ouro
@@ -39694,8 +39316,8 @@ function _reconciliarEfeitosVisuaisLocais(state){
     const pid = key.slice(0, sep), id = key.slice(sep + 1);
     if(String(pid) === String(player.id) && !autoritativos.has(id)) _efeitosVisuaisSuprimidos.delete(key);
   }
-  const emSelecao = !!(GS.pendingSkill || GS.pendingInstrumento
-    || window._modoMagia || window._modoAnimarMortos || window._modoInstrumento
+  const emSelecao = !!(GS.pendingSkill
+    || window._modoMagia || window._modoAnimarMortos
     || document.getElementById('target-modal')?.classList.contains('open')
     || document.querySelector('[id^="painel-"]'));
   for(const [key, efeito] of _efeitosVisuaisLocais){
@@ -44498,12 +44120,6 @@ function _guardaMaximaSyncState(state){
     if(a.persistent&&!ativos.has(a.targetId)){_guardaMaximaDispose3D(a);_guardaMaximaAnims.splice(i,1);}
   }
   if(ativos.size&&!_guardaMaximaRaf) _guardaMaximaRaf=_scheduleVisualFrame(_guardaMaximaTick);
-}
-
-function _guardaMaximaFind(msg){
-  const id = msg?.target_id == null ? null : String(msg.target_id);
-  return _guardaMaximaAnims.find(a => id != null && a.targetId === id && !a.hit)
-    || _guardaMaximaAnims.find(a => id != null && a.targetId === id);
 }
 
 function _guardaMaximaDispose3D(anim){
@@ -60830,11 +60446,6 @@ function on3DClick(e){
     if(tWeapon) _clickTileArremessoArma(tWeapon[0], tWeapon[1]);
     return;
   }
-  if(window._modoInstrumento){
-    const tInst = get3DTile(e);
-    if(tInst) _clickTileInstrumento(tInst[0], tInst[1]);
-    return;
-  }
   if(window._modoSenhorDasAguas){
     const tAgua = get3DTile(e);
     if(tAgua) _clickTileSenhorDasAguas(tAgua[0], tAgua[1]);
@@ -61298,7 +60909,6 @@ function handleTileClick(tx, ty, opts){
   if(window._modoBordaoHorizonte){ _clickTileHorizonShockWeapon(tx, ty); return; }
   if(window._modoBestaRepetidora){ _clickTileRepeatingCrossbow(tx, ty); return; }
   if(window._modoRelampagoDeMao){ _clickTileLightningLineWeapon(tx, ty); return; }
-  if(window._modoInstrumento){ _clickTileInstrumento(tx, ty); return; }
   if(window._modoSenhorDasAguas){ _clickTileSenhorDasAguas(tx, ty); return; }
   if(window._modoCongelamentoInverno){ _clickTileCongelamentoInverno(tx, ty); return; }
   if(window._modoIraRocha){ _clickTileIraRocha(tx, ty); return; }
@@ -61341,7 +60951,6 @@ function handleTileClick(tx, ty, opts){
     const direto = GS.resolveTileClick(tx, ty);
     if(direto?.type === 'attack'){
       GS.pendingMove = null; _clearMovePreviewVisual();
-      GS.notifyAttack();
       sendAttack(direto.targetId, direto.targetPos);
       return;
     }
@@ -61359,7 +60968,6 @@ function handleTileClick(tx, ty, opts){
       // Se o painel não puder abrir, o ataque continua sendo o padrão.
       if(podePegar && ataque?.type === 'attack'){
         if(_abrirEscolhaLootOuAtaque(gi, ataque)) return;
-        GS.notifyAttack();
         sendAttack(ataque.targetId, ataque.targetPos);
         return;
       }
@@ -61550,7 +61158,6 @@ function handleTileClick(tx, ty, opts){
       renderMyPanel(GS.gameState);
       break;
     case 'attack':
-      GS.notifyAttack();
       sendAttack(action.targetId, action.targetPos);
       break;
     case 'move': {
@@ -62015,14 +61622,6 @@ GS.on('cityState', msg => {
   _atualizarMenuMagiasSeAberto();
   _refreshTurnTimerOption(); _refreshVisaoCompartilhadaOption(); _refreshAtravessarOption(); _refreshVelocidadeInimigosOption();
   _renderBannerForaMasmorra();
-  // ── Sincroniza o herói do overlay com o estado autoritativo do servidor ──
-  const meSrv = (msg.players || []).find(p => p.id === GS.myPid);
-  if(meSrv) _sincronizarHeroiComServidor(meSrv);
-  // Compra concluída → reabre a loja já com saldo/inventário atualizados.
-  if(window._comprando && window._lojaUltimaAberta){
-    window._comprando = false;
-    abrirLoja(window._lojaUltimaAberta, GS.getHeroiAtivo());
-  }
   _restaurarSelecaoLoja();
   // Painel da ficha aberto → re-renderiza com o estado novo (equipar/reordenar).
   if(_fcPanelPid != null) _refreshFichaCidadePanel();
@@ -62310,7 +61909,6 @@ GS.on('gameState', msg => {
     if(mePreview?.action_done || (cooldownPreview > 0 && cooldownPreview > rodadaPreview))
       _limparPreviewAtaqueGiratorio(false);
   }
-  if(window._modoInstrumento && !GS.pendingInstrumento) _encerrarMiraInstrumento();
   _capturarDerrotasERessurreicoes(msg);
   _capturarMortesVisuais(msg);
   _capturarPositiveEffectChanges(msg);
@@ -64093,13 +63691,9 @@ GS.on('abilityActivation', msg => {
   }
 });
 
-// Sistema de fome/sede — logs de sobrevivência (gameState.js, DOM-free) vão
+// Mensagens de log emitidas pelo gameState.js (GS.adicionarLog, DOM-free) vão
 // para o painel do GM.
 GS.on('survivalLog', text => appendGM(text));
-
-// Atualização em tempo real das barras de fome/sede + vinheta de pressão
-// (disparado a cada consumo/colapso, antes do round-trip do servidor).
-GS.on('survivalChanged', () => { if(GS.gameState) renderPlayers(GS.gameState); });
 
 GS.on('gameOver',    msg  => handleGameOver(msg));
 
@@ -65506,17 +65100,11 @@ GS.on('serverError', msg  => {
   if (_savegamesListPending) _mostrarFalhaListaSavegames();
   if(window._ataqueGiratorioPreview) _limparPreviewAtaqueGiratorio();
   sfx('recusa');
-  if(window._modoInstrumento) _encerrarMiraInstrumento();
   // Caso uma retirada seja recusada (inventário cheio, distância, etc.), restaura
   // a linha que foi ocultada otimisticamente no painel do baú.
   if(_pendingChestTake) clearPendingChestTake({ restore: true });
   if(GS.canControlMonster && GS.canControlMonster()) appendGM(`⚠️ ${msg}`);
   toast(msg);
-  // Compra recusada pelo servidor → reabre a loja para nova tentativa.
-  if(window._comprando && window._lojaUltimaAberta){
-    window._comprando = false;
-    setTimeout(() => abrirLoja(window._lojaUltimaAberta, GS.getHeroiAtivo()), 400);
-  }
 });
 
 // ── Overlay de escolha de nova magia ao subir de nível (Pedro/Lewis) ──────────
