@@ -3746,6 +3746,7 @@ HANDLERS_ESCRITA = frozenset({
     "save_city_shops", "save_world_adventures", "upload_dungeon",
     "upload_campaign", "upload_custom_monster", "save_monster_hostility", "upload_custom_item",
     "upload_item_art", "upload_monster_art", "upload_prisoner", "objeto_upload",
+    "save_model_front",
 })
 
 
@@ -11665,6 +11666,134 @@ def carregar_dungeon(file):
         return None
 
 _LISTA_DUNGEONS_CACHE = {}   # caminho -> (mtime_ns, tamanho, entrada ou None)
+
+# ─── Frente dos modelos 3D ───────────────────────────────────────────────────
+# Cada .glb tem a "frente" exportada numa direção diferente. A tabela guarda,
+# por arquivo, quantos graus a mais o modelo gira para o rosto acompanhar o
+# movimento (0, 90, 180 ou 270). O cliente lê `window.FRENTES_MODELOS` de
+# src/frentesModelos.js; a ferramenta tools/frentes.html grava aqui.
+FRENTES_MODELOS_JS = os.path.join(BASE_DIR, "src", "frentesModelos.js")
+FRENTES_GRAUS = (0, 90, 180, 270)
+FRENTES_PASTAS = ("assets/models3d/monstros", "assets/models3d/prisioneiros")
+_FRENTES_CABECALHO = (
+    "// Frente de cada modelo 3D (.glb) de criatura: graus a mais que o modelo\n"
+    "// gira para o rosto acompanhar o movimento (0, 90, 180 ou 270).\n"
+    "// Gerado pela ferramenta tools/frentes.html (mensagem save_model_front);\n"
+    "// pode ser editado à mão. Arquivo sem entrada usa FRENTE_PADRAO_GRAUS (game.js).\n"
+    "window.FRENTES_MODELOS = ")
+
+
+def carregar_frentes_modelos():
+    """Tabela {caminho do .glb: graus}. Arquivo ausente ou ilegível -> {}."""
+    try:
+        with open(FRENTES_MODELOS_JS, encoding="utf-8") as f:
+            texto = f.read()
+        ini = texto.index("{", texto.index("window.FRENTES_MODELOS"))
+        fim = texto.rindex("}") + 1
+        dados = json.loads(texto[ini:fim])
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(dados, dict):
+        return {}
+    return {str(k): int(v) for k, v in dados.items()
+            if isinstance(v, int) and v in FRENTES_GRAUS}
+
+
+def _gravar_frentes_modelos(tabela):
+    corpo = json.dumps(dict(sorted(tabela.items())), ensure_ascii=False, indent=1)
+    tmp = FRENTES_MODELOS_JS + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        f.write(_FRENTES_CABECALHO + corpo + ";\n")
+    os.replace(tmp, FRENTES_MODELOS_JS)
+
+
+def _arquivo_frente_valido(arquivo):
+    """Caminho relativo de um .glb existente dentro de assets/ (sem fugir dela)."""
+    if not isinstance(arquivo, str):
+        return None
+    rel = arquivo.replace("\\", "/").split("?")[0].lstrip("/")
+    if not rel.lower().endswith(".glb"):
+        return None
+    if not rel.startswith("assets/") or ".." in rel.split("/"):
+        return None
+    completo = os.path.normpath(os.path.join(BASE_DIR, rel))
+    raiz = os.path.normpath(os.path.join(BASE_DIR, "assets"))
+    if not completo.startswith(raiz + os.sep) or not os.path.isfile(completo):
+        return None
+    return rel
+
+
+def _modelos_do_cliente():
+    """Lê do game.js o mapa imagem/tipo -> .glb (_MONSTER_GLB_MODELS) e os tipos
+    que _monsterGLBPath resolve antes da imagem. Só serve para a ferramenta dizer
+    quem usa cada modelo; o jogo continua decidindo no cliente."""
+    try:
+        with open(os.path.join(BASE_DIR, "game.js"), encoding="utf-8") as f:
+            src = f.read()
+        ini = src.index("const _MONSTER_GLB_MODELS = Object.freeze(")
+        mapa = dict(re.findall(r"^\s*([A-Za-z_][\w]*)\s*:\s*'(assets/[^']+\.glb)'",
+                               src[ini:src.index("});", ini)], re.M))
+        f_ini = src.index("function _monsterGLBPath(")
+        corpo = src[f_ini:src.index("\n}\n", f_ini)]
+        tipo_primeiro = set(re.findall(r"monsterType === '(\w+)'", corpo))
+    except (OSError, ValueError):
+        return {}, set()
+    return mapa, tipo_primeiro
+
+
+def _listar_modelos_frente():
+    """Modelos que a ferramenta mostra: os .glb das pastas de criaturas, os
+    `model3d` das fichas e os que já estão na tabela, com quem os usa.
+    `tipos` lista as fichas cujo modelo PRINCIPAL é aquele arquivo (o Bestiário
+    abre a ferramenta por ele)."""
+    tabela = carregar_frentes_modelos()
+    usos = {}
+    tipos = {}
+    for pasta in FRENTES_PASTAS:
+        caminho = os.path.join(BASE_DIR, *pasta.split("/"))
+        try:
+            nomes = sorted(os.listdir(caminho))
+        except OSError:
+            nomes = []
+        for nome in nomes:
+            if nome.lower().endswith(".glb"):
+                usos.setdefault(f"{pasta}/{nome}", set())
+    mapa, tipo_primeiro = _modelos_do_cliente()
+    nomes_de_ficha = {str(x) for d in MONSTER_DEFS for x in (d.get("type"), d.get("image")) if x}
+    for d in MONSTER_DEFS:
+        tipo, imagem = d.get("type"), d.get("image") or d.get("type")
+        caminho = d.get("model3d") or (mapa.get(tipo) if tipo in tipo_primeiro else None) \
+            or mapa.get(imagem) or mapa.get(tipo)
+        rel = _arquivo_frente_valido(caminho)
+        if rel:
+            usos.setdefault(rel, set()).add(str(d.get("name") or tipo))
+            tipos.setdefault(rel, set()).add(str(tipo))
+        # Variantes por equipamento (ex.: goblinCombatente_<arma>_<escudo>).
+        for chave, var in mapa.items():
+            if (imagem and chave.startswith(str(imagem) + "_") and not d.get("model3d")
+                    and chave not in nomes_de_ficha):
+                rel_v = _arquivo_frente_valido(var)
+                if rel_v:
+                    usos.setdefault(rel_v, set()).add(str(d.get("name") or tipo))
+    for rel in tabela:
+        if _arquivo_frente_valido(rel):
+            usos.setdefault(rel, set())
+    return [{"arquivo": rel, "graus": tabela.get(rel), "usado_por": sorted(usos[rel]),
+             "tipos": sorted(tipos.get(rel, ()))}
+            for rel in sorted(usos)]
+
+
+def _salvar_frente_modelo(arquivo, graus):
+    rel = _arquivo_frente_valido(arquivo)
+    if rel is None:
+        return False, "Modelo 3D não encontrado."
+    if isinstance(graus, bool) or not isinstance(graus, int) or graus not in FRENTES_GRAUS:
+        return False, "O giro precisa ser 0, 90, 180 ou 270."
+    tabela = carregar_frentes_modelos()
+    tabela[rel] = graus
+    _gravar_frentes_modelos(tabela)
+    return True, rel
+
 
 def listar_dungeons():
     """Varre DUNGEONS_DIR e devolve [{id, name, file}] das masmorras válidas.
@@ -67602,6 +67731,21 @@ async def handler(ws):
                                "upload_id": msg.get("upload_id"), "ok": ok}
                     if ok:
                         payload["config"] = res
+                    else:
+                        payload["error"] = res
+                    await ws.send(json.dumps(payload))
+                    continue
+
+                if t == "list_model_fronts":
+                    await ws.send(json.dumps({"type": "model_fronts",
+                                              "modelos": _listar_modelos_frente()}))
+                    continue
+
+                if t == "save_model_front":
+                    ok, res = _salvar_frente_modelo(msg.get("arquivo"), msg.get("graus"))
+                    payload = {"type": "model_front_saved", "ok": ok}
+                    if ok:
+                        payload.update(arquivo=res, graus=msg.get("graus"))
                     else:
                         payload["error"] = res
                     await ws.send(json.dumps(payload))

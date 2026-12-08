@@ -56946,127 +56946,21 @@ function _facingToRotY(facing) {
   return -Math.PI / 2;                  // Oeste (-gx)
 }
 
+// Frente dos modelos 3D: cada .glb foi exportado com o rosto numa direção. A
+// tabela window.FRENTES_MODELOS (src/frentesModelos.js, editada pela ferramenta
+// tools/frentes.html) diz, por ARQUIVO, quantos graus a mais o modelo gira para a
+// frente acompanhar o movimento. Arquivo sem entrada usa FRENTE_PADRAO_GRAUS.
+const FRENTE_PADRAO_GRAUS = 90;
+function _chaveFrenteModelo(glbPath){
+  return String(glbPath || '').split('?')[0].replace(/\\/g, '/').replace(/^\.?\//, '');
+}
+function _frenteModeloGraus(glbPath){
+  const tabela = (typeof window !== 'undefined' && window.FRENTES_MODELOS) || {};
+  const chave = _chaveFrenteModelo(glbPath);
+  return Object.prototype.hasOwnProperty.call(tabela, chave) ? (Number(tabela[chave]) || 0) : FRENTE_PADRAO_GRAUS;
+}
 function _monsterFacingToRotY(facing, imageName, monsterType, glbPath) {
-  // Alguns GLBs têm a frente alinhada com a convenção antiga. Mantêm
-  // exatamente a orientação anterior; todos os demais usam o offset novo.
-  const legacyFront = new Set([
-    'xamaGoblin', 'goblin_xama',
-    'elemental_fogo',
-    'escorpiaodepedra', 'escorpiao_pedra', 'escorpiaodepedra_original',
-  ]);
-  const extraQuarterTurn = new Set([
-    'lobisomem', 'lobisomem_alfa',
-    'goblin', 'goblinCombatente', 'goblin_combatente',
-    'zumbi', 'zumbi_infectado',
-  ]);
-  const leftQuarterTurn = new Set([
-    'koboldlanceiro', 'kobold_lanceiro',
-    'koboldbesteiro', 'kobold_besteiro',
-    'kobold_mago',
-    // O GLB do Orc foi exportado de lado; corrigir um quarto de volta
-    // mantém o rosto alinhado ao sentido do movimento.
-    'orc', 'orcGuerreiro', 'orc_guerreiro',
-    'ogroClava', 'ogro_clava',
-    'ogroLanca', 'ogro_lanca',
-    'devoradorOrganico', 'devorador_organico',
-    'esqueletoHumano', 'esqueleto_humano',
-    'devoradordemetal', 'devorador_metal',
-    'ursoNegro', 'urso_negro',
-    'bugbear',
-  ]);
-  const movementFront = new Set([
-    // O GLB do Bardo também precisa do quarto de volta para a frente seguir o movimento.
-    'bardo',
-    // Estes modelos também precisam alinhar a frente ao sentido do movimento.
-    'bandido', 'capanga', 'gilo_dedos_sujos', 'goblin_assassino', 'jacare',
-    'ciclope',
-    'harpia',
-    // O Assassino da Serra usa seu GLB próprio e precisa do quarto de volta
-    // para que a frente acompanhe a direção do movimento.
-    'assassino_da_serra',
-    // O Esqueleto Armadurado precisa do quarto de volta para apontar na
-    // direção do movimento, tanto pelo tipo legado quanto pela imagem.
-    'skeleton', 'esqueletoArmadurado',
-    // O Grande Esqueleto Animal também recebe este ajuste pelo tipo e imagem.
-    'esqueleto_animal_customizado', 'esqueleto_animal_grande',
-    // O Esqueleto Besteiro usa o mesmo ajuste, identificado pelo tipo e pela imagem.
-    'esqueleto_humano_customizado', 'esqueletoBesteiro',
-    // O Goblin Arqueiro também precisa do giro de 90° para acompanhar a
-    // direção indicada pelo movimento.
-    'goblinArqueiro', 'goblin_arqueiro',
-    // A Aranha Sombria também precisa do giro de 90° para que a frente do
-    // GLB acompanhe o sentido indicado pelo movimento.
-    'aranhasombria', 'aranha_sombria',
-    // A Ovelha também precisa do giro de 90° para acompanhar a direção
-    // indicada pelo movimento da forma animal.
-    'ovelha',
-    // O Gato Aventureiro tem a frente 90° fora do eixo padrão; a orientação-base
-    // deixa a frente acompanhar o sentido do movimento.
-    'gato',
-    // A Vaca foi exportada com a frente no eixo +X; usa a orientação-base
-    // calibrada para animais cujo focinho acompanha a direção do movimento.
-    'vaca',
-    // O Necromante também foi exportado 90° fora do eixo do movimento;
-    // usar a orientação-base deixa a frente acompanhar o deslocamento.
-    'necromante',
-    'minotauro', 'minotauro_elite',
-    // O GLB do Troll também foi exportado 90° fora do eixo do mapa;
-    // alinhar a orientação-base faz a frente acompanhar o movimento.
-    'troll',
-    // O GLB do Estrangulador foi exportado 90° fora do eixo padrão;
-    // alinhar a orientação-base faz a frente acompanhar o movimento.
-    'estrangulador',
-    'gigante_guerreiro', 'gigante_guerra',
-    'gigante_runas', 'gigante_runico',
-    'molochos', 'molochus_jovem', 'molochus_adulto', 'molochus_anciao',
-    'ferrao_dos_charcos', 'ferrao_do_lamacal',
-    'ferrao_charcos_jovem', 'ferrao_charcos_adulto', 'ferrao_charcos_anciao',
-    'cria_vampirica', 'escravo_vampirico',
-    'vampiro', 'vampiro_jovem',
-    'mestre_vampiro', 'vampiro_anciao',
-    'lorde_vampiro',
-    'garaloux', 'garaloux_jovem', 'garaloux_adulto', 'garaloux_alfa',
-    // Os elementais foram exportados com a frente 90° fora do eixo do mapa;
-    // usam a mesma calibração dos modelos cuja frente acompanha o movimento.
-    'elemental_ar', 'elemental_agua', 'elemental_eletrico', 'elemental_gelo',
-    'elemental_pedra',
-    // O Soldado também foi exportado com a frente deslocada em 90°.
-    'soldado',
-    // Miniaturas infantis da Aldeia dos Charcos: alinhar a frente ao movimento.
-    'garoto_medieval', 'garoto_loiro', 'garoto_pele_escura', 'menina_cabelos_castanhos', 'menina_pele_escura',
-  ]);
-  // O Mago das Trevas usa um GLB próprio que já foi girado 90° no arquivo.
-  // Como sua imagem legada ainda pode ser `necromante`, esta exceção precisa
-  // vir antes de movementFront para aplicar o quarto de volta complementar.
-  if (monsterType === 'dark_mage' || /mago_das_trevas\.glb$/i.test(glbPath || '')) {
-    return _facingToRotY(facing) + Math.PI / 2;
-  }
-  // Os alvos de Mira, Golpe e Fúria usam a armadura como miniatura; ela
-  // precisa do mesmo quarto de volta para apontar na direção do movimento.
-  if (movementFront.has(imageName) || movementFront.has(monsterType)
-      || /(?:ciclope|minotauro|gigante_guerreiro|gigante_runas|molochos|ferrao_dos_charcos|vampiro|cria_vampirica|mestre_vampiro|lorde_vampiro|garalux|armadura)\.glb$/i.test(glbPath || '')) {
-    // Estes modelos foram exportados 90° de lado em relação ao eixo padrão.
-    // Usar a orientação-base faz a frente acompanhar o sentido do movimento.
-    return _facingToRotY(facing);
-  }
-  if (leftQuarterTurn.has(imageName) || leftQuarterTurn.has(monsterType)
-      || /(?:kobold|ogro_lanca|devorador_organico)\.glb$/i.test(glbPath || '')) {
-    // O padrão geral usa +90°. Voltar ao eixo-base equivale a girar 90° para
-    // a esquerda somente nestes modelos.
-    return _facingToRotY(facing);
-  }
-  if (extraQuarterTurn.has(imageName) || extraQuarterTurn.has(monsterType)
-      || /(?:lobisomem|goblin_combatente|zumbi)\.glb$/i.test(glbPath || '')) {
-    // O giro anterior de 180° deixava estes três modelos de costas. O novo
-    // giro de 180° corrige exclusivamente esse grupo e os alinha à frente do
-    // movimento; nenhuma outra miniatura muda.
-    return _facingToRotY(facing);
-  }
-  if (legacyFront.has(imageName) || legacyFront.has(monsterType)
-      || /(?:xama_goblin|elemental_fogo|escorpiao)\.glb$/i.test(glbPath || '')) {
-    return _facingToRotY(facing);
-  }
-  return _facingToRotY(facing) + Math.PI / 2;
+  return _facingToRotY(facing) + _frenteModeloGraus(glbPath) * Math.PI / 180;
 }
 
 // Atualiza somente o corpo da miniatura durante um deslocamento. A base e a

@@ -31,7 +31,8 @@ def client_resolve(monsters):
             raise AssertionError(f"Client resolver table missing: {name}")
         pieces.append(match.group())
     for name in ("_monsterImageName", "_metamorfoseVisualName", "_getMonster2DImg",
-                 "_monsterGLBPath", "_facingToRotY", "_monsterFacingToRotY"):
+                 "_monsterGLBPath", "_facingToRotY", "_chaveFrenteModelo",
+                 "_frenteModeloGraus", "_monsterFacingToRotY"):
         match = re.search(r"function " + name + r"\(.*?^\}", source,
                           re.MULTILINE | re.DOTALL)
         if not match:
@@ -39,6 +40,10 @@ def client_resolve(monsters):
         pieces.append(match.group())
     # Only browser image construction and URL decoration are replaced. The
     # selected image key, PNG path and GLB path all come from production code.
+    # A frente de cada GLB vem da tabela src/frentesModelos.js.
+    pieces.insert(0, "const window = {};\n"
+                  + (ROOT / "src" / "frentesModelos.js").read_text(encoding="utf-8")
+                  + "\nconst FRENTE_PADRAO_GRAUS = 90;")
     script = "\n".join(pieces) + "\n" + r"""
 const _mon2DImg = {};
 class Image {}

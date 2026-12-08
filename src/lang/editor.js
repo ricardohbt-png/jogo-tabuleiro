@@ -110,6 +110,14 @@ window.LANG_EDITOR = {
     "en": "Scenes",
     "pt": "Cenas"
   },
+  "ui.editor.topo.frentes_modelos": {
+    "en": "🧭 3D Fronts",
+    "pt": "🧭 Frentes 3D"
+  },
+  "ui.editor.topo.frentes_modelos_dica": {
+    "en": "Opens the tool that aligns the front of each 3D model with its movement",
+    "pt": "Abre a ferramenta que alinha a frente de cada modelo 3D ao movimento"
+  },
   "ui.editor.topo.nome": {
     "en": "name",
     "pt": "nome"
