@@ -1285,16 +1285,8 @@ def _crit_min_nat_roll_ataque(weapon, ammo=None):
 
 # â”€â”€â”€ SOBREVIVÃŠNCIA â€” fome/sede unificado â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 # O SERVIDOR Ã© a fonte autoritativa, escala 0â€“100 (player["fome"], player["sede"],
-# mÃ¡ximo SOBREVIVENCIA_MAX=100). Cliente e servidor usam a MESMA escala (0â€“100),
-# entÃ£o nÃ£o hÃ¡ conversÃ£o (FATOR_CONVERSAO=1).
-FATOR_CONVERSAO   = 1
+# mÃ¡ximo SOBREVIVENCIA_MAX=100). Cliente e servidor usam a MESMA escala (0â€“100).
 SOBREVIVENCIA_MAX = 100           # valor mÃ¡ximo (escala 0â€“100)
-
-def fome_sede_para_cliente(v):    # servidor (0â€“100) â†’ cliente (0â€“100) â€” identidade
-    return v * FATOR_CONVERSAO
-
-def fome_sede_do_cliente(v):      # cliente (0â€“100) â†’ servidor (0â€“100) â€” identidade
-    return v / FATOR_CONVERSAO
 
 # Tabela de consumo por tipo de aÃ§Ã£o (escala 0â€“100).
 CONSUMO_ACOES = {
@@ -19479,10 +19471,6 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """True enquanto a janela do Passo Fantasma estiver ativa (1d4 rodadas)."""
         return p.get("passo_fantasma_ate", 0) >= self.round_num
 
-    def _furia_extras(self, p):
-        """Ataques extras concedidos pela Fúria: 2 com Nível III, senão 1."""
-        return 2 if tem_espec(p, "guerreiro_furia_3") else 1
-
     def _mira_dano_bonus(self, p):
         """+2 de dano da Mira Certeira III (0 se não possuído)."""
         return 2 if tem_espec(p, "guerreiro_mira_3") else 0
@@ -19662,10 +19650,6 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _cura_maos_dados(self, p):
         """Dados base da Cura pelas Mãos (1 base / 2 com paladino_cura_maos_2)."""
         return 2 if tem_espec(p, "paladino_cura_maos_2") else 1
-
-    def _ataque_sagrado_dados(self, p):
-        """Dados sagrados por ataque (1 base / 2 com Ataque Sagrado II ou III)."""
-        return 2 if tem_espec(p, "paladino_ataque_sagrado_2") else 1
 
     def _ataque_sagrado_nivel(self, p):
         """Nível máximo do Golpe Sagrado liberado pela Guilda."""
@@ -33250,11 +33234,6 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return False
         return pid == controlador_pid or self._conexao_de(pid) == self._conexao_de(controlador_pid)
 
-    def _manual_control_active(self, monster_id):
-        return (monster_id == self.master_manual_mid
-                or monster_id == self.command_control_mid
-                or monster_id == self.mind_control_mid)
-
     async def _avisar_controle_de_monstro(self, pid):
         """Explica a recusa quando o jogador esta com uma janela de controle de
         monstro aberta (Comando / Dominar Mente). Sem isto, handle_magia e
@@ -41439,10 +41418,6 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         return None
 
     # â”€â”€ Batch 2: magias de status â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-    def _monstros_na_area(self, tx, ty, raio):
-        return [m for m in self.monsters.values()
-                if m["hp"] > 0 and self._na_area(m, tx, ty, raio)]
-
     def _na_area(self, obj, tx, ty, raio):
         # Dentro do raio (Chebyshev) E com linha de visÃ£o a partir do centro da
         # Ã¡rea â€” paredes/portas fechadas fazem sombra: quem estÃ¡ atrÃ¡s nÃ£o Ã©
@@ -45115,14 +45090,6 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     await self._monster_dies(ator, zona.get("caster", ""))
             break  # um disparo por movimento
 
-    def _caminho_relampago(self, origem, dx, dy, alcance):
-        """Casas visitadas (na ordem) gastando `alcance` passos de deslocamento. Ao
-        bater em parede/borda, INVERTE a direção (ricochete) e continua gastando o
-        mesmo orçamento — ex.: 5 até a parede + 2 de volta = 7. Casas pisadas 2x
-        sofrem dano 2x; a origem (Pedro) só entra se o ricochete voltar até ela."""
-        seq, _, _ = self._caminho_relampago_detalhado(origem, dx, dy, alcance)
-        return seq
-
     def _caminho_relampago_detalhado(self, origem, dx, dy, alcance):
         """Retorna o caminho autoritativo e os pontos necessários para animá-lo.
 
@@ -45912,10 +45879,6 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                   DMG_HOLY: "sagrado", DMG_MAGIC: "magico", DMG_ACID: "acido"}
         await self.gm_say(T("narracao.sofre_de_dano", alvo_nome=nome_criatura(atacante),
                             dano=dano, elemento=labels.get(elemento, elemento)))
-
-    async def _carapaca_espinhosa_retalia(self, criatura, atacante):
-        """Compatibilidade para testes e chamadas antigas."""
-        return await self._dano_retaliacao(criatura, atacante, True)
 
     def _sob_luz_direta(self, m):
         """True se o monstro está sob luz direta (zona 'luz'). Hoje não há fonte de
@@ -46784,9 +46747,6 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _is_water_tile(self, x, y):
         """Água rasa e profunda são pisos atravessáveis que alteram movimento."""
         return self._water_tile_kind(x, y) is not None
-
-    def _is_deep_water_tile(self, x, y):
-        return self._water_tile_kind(x, y) in {"agua_profunda", "rodamoinho_profundo"}
 
     def _mare_viva_ativa(self, monstro):
         """Maré Viva fica ativa sobre ou a até uma casa de água rasa/profunda."""
@@ -52204,10 +52164,6 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 await self.gm_say(T("narracao.sofre_da_aura_escaldante_de", alvo_get_name_or_alvo_ge=nome_criatura(alvo), dano=dano, monstro=nome_criatura(m)))
             if not self._vivo(alvo):
                 break
-
-    async def _molochus_sangue_em_ebulicao(self, molochus, atacante, melee, dano_sofrido):
-        """Compatibilidade para chamadas antigas do comportamento do Molochus."""
-        return await self._dano_retaliacao(molochus, atacante, melee, dano_sofrido)
 
     async def _molochus_zona_fogo_aplicar(self, alvo, zona, motivo):
         if not self._vivo(alvo) or not zona.get("ativa"):
@@ -61605,10 +61561,6 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             tuple(a["pos"]) for a in self.armadilhas
             if a.get("kobold_trap") and not a.get("desativada"))
 
-        def chebyshev():
-            return max(abs(m["pos"][0] - target["pos"][0]),
-                       abs(m["pos"][1] - target["pos"][1]))
-
         # Pode atirar = dentro do alcance E com linha de visÃ£o (a mesma regra
         # dos jogadores: paredes bloqueiam virotes â€” sem tiro atravÃ©s delas).
         def pode_atirar():
@@ -64112,10 +64064,6 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             "ativa": True, "caster": m.get("id"),
         })
         await self.gm_say(T("narracao.o_chao_permanece_em_chamas_por_rodada_s", ability_get_duration_2=duracao))
-
-    async def _molochus_morte_explosiva(self, m, ability):
-        """Compatibilidade para chamadas antigas; a implementacao agora e generica."""
-        return await self._morte_explosiva(m, ability)
 
     async def _encerrar_ultimo_esforco_monstro_turno(self, m):
         """Conclui um dos dois turnos finais do Minotauro de Elite."""

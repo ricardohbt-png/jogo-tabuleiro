@@ -62,7 +62,6 @@ const GS = (() => {
   let pendingAction   = null;   // reserved for future use
   let pendingMove     = null;   // movimento selecionado, ainda não confirmado
   let pendingSkill    = null;   // skill waiting for map-click target
-  let pendingInstrumento = null; // instrumento aguardando alvo no mapa: {id, base, alcance}
   let pendingThrow    = null;   // arremessável aguardando alvo no mapa: {id, alcance}
   let warriorSelected = [];     // warrior: ids de habilidades ARMADAS (toggle) —
                                 // custo de fome/sede cobrado só na ação (ataque)
@@ -91,244 +90,17 @@ const GS = (() => {
     return (st && st[campo] != null) ? st[campo] : padrao;
   }
 
-  // ═══════════════════════════════════════════════════════════════════════════
-  // SISTEMA DE FOME E SEDE (Sobrevivência)
-  // ───────────────────────────────────────────────────────────────────────────
-  // Lógica client-side pura (sem DOM). Escala 0–100, independente do antigo
-  // campo fome/sede 0–10 do servidor. O estado vive em `survival` (pid → herói),
-  // NÃO em gameState.players, para não colidir com o mirror autoritativo do
-  // servidor (que reescreveria os valores a cada game_state).
-  //
-  // Logs saem via evento 'survivalLog' (adicionarLog) — o renderer registra
-  // GS.on('survivalLog', fn) e escreve no painel de log, mantendo este módulo
-  // livre de DOM conforme as regras de arquitetura.
-  // ═══════════════════════════════════════════════════════════════════════════
-
-  const SOBREVIVENCIA_CONFIG = {
-    maximo: 100,
-    inicioAventura: 80,
-    inicioPosTaverna: 100,
-
-    thresholds: [
-      { id: 'saciado',  nome: 'Saciado',          min: 91,  max: 100, modificador:  1 },
-      { id: 'neutro',   nome: 'Neutro',           min: 20,  max: 90,  modificador:  0 },
-      { id: 'leve',     nome: 'Pressão Leve',     min: 11,  max: 19,  modificador: -1 },
-      { id: 'moderada', nome: 'Pressão Moderada', min: 6,   max: 10,  modificador: -2 },
-      { id: 'grave',    nome: 'Pressão Grave',    min: 1,   max: 5,   modificador: -3 },
-      { id: 'colapso',  nome: 'Colapso',          min: 0,   max: 0,   modificador:  0 }
-    ],
-
-    consumo: {
-      apenasMovimento:              { fome: 0,  sede: 1 },
-      apenasAcao:                   { fome: 0,  sede: 1 },
-      movimentoMaisAcao:            { fome: 1,  sede: 1 },
-      habilidadeEspecialSemMover:   { fome: 1,  sede: 2 },
-      habilidadeEspecialComMover:   { fome: 2,  sede: 3 },
-      acaoBonus:                    { fome: 1,  sede: 1 },
-      receberDano:                  { fome: 0,  sede: 1 },
-      descansarTurno:               { fome: 1,  sede: 0 }
-    },
-
-    morteConfig: {
-      turnosParaMorte: 10,
-      penaltiesPorTurno: -5
-    }
-  };
-
-  // pid → herói de sobrevivência { name, fome, sede, contadorMorte,
-  //                                emColapsoTotal, modificadorTemporario,
-  //                                morto, causaMorte }
-  let survival = {};
-
   // adicionarLog — wrapper DOM-free: emite evento para o renderer logar.
   function adicionarLog(text) { _emit('survivalLog', text); }
-
-  function inicializarSobrevivencia(heroi, veioTaverna = false) {
-    const inicio = veioTaverna
-      ? SOBREVIVENCIA_CONFIG.inicioPosTaverna
-      : SOBREVIVENCIA_CONFIG.inicioAventura;
-
-    heroi.fome = inicio;
-    heroi.sede = inicio;
-    heroi.contadorMorte = 0;
-    heroi.emColapsoTotal = false;
-
-    return heroi;
-  }
-
-  function consumirRecursos(heroi, tipoAcao) {
-    const custo = SOBREVIVENCIA_CONFIG.consumo[tipoAcao];
-    if (!custo) return heroi;
-
-    const fomeAnterior = heroi.fome;
-    const sedeAnterior = heroi.sede;
-
-    heroi.fome = Math.max(0, heroi.fome - custo.fome);
-    heroi.sede = Math.max(0, heroi.sede - custo.sede);
-
-    // Log apenas se houve mudança
-    if (heroi.fome !== fomeAnterior || heroi.sede !== sedeAnterior) {
-      adicionarLog(
-        `🍖 ${heroi.name} — ` +
-        `Fome: ${fomeAnterior}→${heroi.fome} | ` +
-        `Sede: ${sedeAnterior}→${heroi.sede}`
-      );
-    }
-
-    return verificarEstadoSobrevivencia(heroi);
-  }
-
-  function getThreshold(valor) {
-    return SOBREVIVENCIA_CONFIG.thresholds.find(
-      t => valor >= t.min && valor <= t.max
-    );
-  }
-
-  function getModificadorFinal(heroi) {
-    const thresholdFome = getThreshold(heroi.fome);
-    const thresholdSede = getThreshold(heroi.sede);
-
-    const modFome = thresholdFome.modificador;
-    const modSede = thresholdSede.modificador;
-
-    // Ambos neutros ou positivos: soma normalmente
-    if (modFome >= 0 && modSede >= 0) {
-      return Math.max(modFome, modSede);
-    }
-
-    // Apenas um negativo: usa o individual
-    if (modFome >= 0) return modSede;
-    if (modSede >= 0) return modFome;
-
-    // Ambos negativos: pior dos dois -1 extra
-    return Math.min(modFome, modSede) - 1;
-  }
-
-  function verificarEstadoSobrevivencia(heroi) {
-    const thresholdFome = getThreshold(heroi.fome);
-    const thresholdSede = getThreshold(heroi.sede);
-
-    // Colapso total — ambos em zero
-    if (heroi.fome === 0 && heroi.sede === 0) {
-      if (!heroi.emColapsoTotal) {
-        heroi.emColapsoTotal = true;
-        heroi.contadorMorte = 0;
-        adicionarLog(_t('ui.sobrevivencia.entrou_colapso', `💀 ${heroi.name} entrou em colapso total!`, { heroi: heroi.name }));
-        adicionarLog(_t('ui.sobrevivencia.aviso_colapso',
-          `⚠️ Recupere fome ou sede em ${SOBREVIVENCIA_CONFIG.morteConfig.turnosParaMorte} turnos ou morrerá!`,
-          { n: SOBREVIVENCIA_CONFIG.morteConfig.turnosParaMorte }));
-      }
-      return heroi;
-    }
-
-    // Recuperação do colapso total
-    if (heroi.emColapsoTotal && (heroi.fome > 0 || heroi.sede > 0)) {
-      heroi.emColapsoTotal = false;
-      heroi.contadorMorte = 0;
-      adicionarLog(_t('ui.sobrevivencia.recuperou_colapso', `✅ ${heroi.name} se recuperou do colapso!`, { heroi: heroi.name }));
-    }
-
-    // Log de mudança de estado
-    const estadoAtual = getModificadorFinal(heroi);
-    if (estadoAtual < 0) {
-      adicionarLog(
-        `⚠️ ${heroi.name}: ` +
-        `${_t('ui.sobrevivencia.fome', 'Fome')} ${_estadoNome(thresholdFome)} | ` +
-        `${_t('ui.sobrevivencia.sede', 'Sede')} ${_estadoNome(thresholdSede)} | ` +
-        `${_t('ui.sobrevivencia.modificador', 'Modificador')}: ${estadoAtual}`
-      );
-    }
-
-    return heroi;
-  }
-
-  function processarColapsoTotal(heroi) {
-    if (!heroi.emColapsoTotal) return heroi;
-
-    heroi.contadorMorte += 1;
-    const turnosRestantes =
-      SOBREVIVENCIA_CONFIG.morteConfig.turnosParaMorte - heroi.contadorMorte;
-
-    // Penalidade crescente
-    heroi.modificadorTemporario =
-      SOBREVIVENCIA_CONFIG.morteConfig.penaltiesPorTurno * heroi.contadorMorte;
-
-      adicionarLog(_t('ui.sobrevivencia.em_colapso',
-      `💀 ${heroi.name} em colapso — ${turnosRestantes} turnos para morte permanente`,
-      { heroi: heroi.name, n: turnosRestantes }));
-
-    // Morte permanente
-    if (heroi.contadorMorte >= SOBREVIVENCIA_CONFIG.morteConfig.turnosParaMorte) {
-      heroi.morto = true;
-      heroi.causaMorte = 'fome e sede';
-      adicionarLog(_t('ui.sobrevivencia.morreu_fome_sede', `💀 ${heroi.name} morreu de fome e sede!`, { heroi: heroi.name }));
-    }
-
-    return heroi;
-  }
-
-  // ── Helpers de integração (resolvem o herói de sobrevivência de um pid) ─────
-
-  // Garante/retorna o registro de sobrevivência do pid, criando-o se preciso.
-  function _ensureSurvival(pid, veioTaverna = false) {
-    if (!pid) return null;
-    if (!survival[pid]) {
-      const pl = (gameState?.players || cityState?.players || lobbyState?.players || [])
-                   .find(p => p.id === pid);
-      const h = { name: pl?.name || 'Herói', modificadorTemporario: 0, morto: false };
-      inicializarSobrevivencia(h, veioTaverna);
-      survival[pid] = h;
-    }
-    return survival[pid];
-  }
-
-  // (Re)inicializa o registro de sobrevivência de TODOS os jogadores conhecidos.
-  // veioTaverna=false → início da aventura (80); true → pós-taverna/cidade (100).
-  function _resetSurvivalAll(veioTaverna) {
-    const players = gameState?.players || cityState?.players || lobbyState?.players || [];
-    for (const pl of players) {
-      const h = survival[pl.id] || { modificadorTemporario: 0, morto: false };
-      h.name = pl.name || h.name || 'Herói';
-      inicializarSobrevivencia(h, veioTaverna);
-      survival[pl.id] = h;
-    }
-  }
-
-  // Aplica consumo ao herói de sobrevivência do jogador local.
-  function _consumeMine(tipoAcao) {
-    const h = _ensureSurvival(myPid);
-    if (h && !h.morto) {
-      consumirRecursos(h, tipoAcao);
-      _emit('survivalChanged', myPid);   // renderer atualiza barras/vinheta
-    }
-    return h;
-  }
-
-  // ── Atividade do turno (categorias são mutuamente exclusivas por turno) ─────
-  // As funções de movimento/ataque/habilidade marcam flags aqui; o consumo
-  // único do turno é resolvido em endTurn() escolhendo a categoria correta.
-  let _turn = { moved: false, acted: false };
-  function _resetTurnActivity() { _turn = { moved: false, acted: false }; }
-
-  // Resolve a categoria de consumo do turno a partir das flags acumuladas.
-  function _tipoAcaoDoTurno() {
-    const t = _turn;
-    if (t.moved && t.acted)      return 'movimentoMaisAcao';
-    if (t.moved)                 return 'apenasMovimento';
-    if (t.acted)                 return 'apenasAcao';
-    return 'descansarTurno';
-  }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // EQUIPAMENTO INICIAL DOS HERÓIS + CATÁLOGO
   // ───────────────────────────────────────────────────────────────────────────
-  // Definição canônica (client-side) do equipamento inicial de cada herói e do
-  // helper inicializarHeroi(). As três lojas da cidade (Ferreiro/Taverna/Mercado)
+  // Base client-side dos heróis (HERO_DATA) e catálogo de itens. As três lojas da cidade (Ferreiro/Taverna/Mercado)
   // JÁ EXISTEM e são autoritativas no servidor (server.py: SHOP_WEAPONS,
   // SHOP_ARMORS, SHOP_MERCHANT, SHOP_TAVERN, SHOP_TEMPLE + handle_shop_buy);
   // o renderer já as abre via openShop(). Este bloco NÃO duplica a UI de loja —
-  // apenas fornece o catálogo de equipamento inicial e a inicialização do herói
-  // pedidos na spec.
+  // apenas fornece dados de apoio à interface.
   //
   // PORTADO PARA O SERVIDOR (autoritativo): server.py adota este modelo —
   // armas iniciais por classe (machado_basico/cajado_madeira/instrumento),
@@ -398,88 +170,6 @@ const GS = (() => {
       magiasUsadasHoje:  { primeiro: 0, segundo: 0, terceiro: 0 }
     },
   };
-
-  const EQUIPAMENTOS_INICIAIS = {
-    victorCoiceBravo: {
-      moedas: 20,
-      equipado: {
-        arma: { id: 'machado_basico', nome: 'Machado de Ferro', dano: '1d6', atributo: 'forca', escudo: true, arremesso: true, alcanceArremesso: 2, preco: 0 },
-        armadura: null, cabeca: null, secundario: null, magico1: null, magico2: null
-      },
-      inventario: [null, null, null, null, null, null]
-    },
-
-    richardCavaleiro: {
-      moedas: 20,
-      equipado: {
-        arma: { id: 'espada_curta', nome: 'Espada Curta', dano: '1d6', atributo: 'forca', escudo: true, arremesso: false, preco: 15 },
-        armadura: null, cabeca: null, secundario: null, magico1: null, magico2: null
-      },
-      inventario: [null, null, null, null, null, null]
-    },
-
-    lewis: {
-      moedas: 20,
-      equipado: {
-        arma: { id: 'cajado_madeira', nome: 'Cajado de Madeira', dano: '1d6', atributo: 'inteligencia', escudo: false, arremesso: false, preco: 0 },
-        armadura: null, cabeca: null, secundario: null, magico1: null, magico2: null
-      },
-      inventario: [null, null, null, null, null, null]
-    },
-
-    luccas: {
-      moedas: 20,
-      equipado: {
-        arma: { id: 'adaga', nome: 'Adaga', dano: '1d4', atributo: 'forcaOuDestreza', escudo: true, arremesso: true, alcanceArremesso: 3, preco: 5 },
-        armadura: null, cabeca: null,
-        secundario: { id: 'adaga_secundaria', nome: 'Adaga Secundária', dano: '1d4', atributo: 'forcaOuDestreza', escudo: false, arremesso: true, alcanceArremesso: 3, preco: 5 },
-        magico1: null, magico2: null
-      },
-      inventario: [null, null, null, null, null, null]
-    },
-
-    henrique: {
-      moedas: 20,
-      equipado: {
-        arma: { id: 'instrumento', nome: 'Instrumento Musical', dano: '—', atributo: 'carisma', escudo: false, arremesso: false, preco: 0 },
-        armadura: null, cabeca: null,
-        secundario: { id: 'adaga', nome: 'Adaga', dano: '1d4', atributo: 'forcaOuDestreza', escudo: false, arremesso: true, alcanceArremesso: 3, preco: 5 },
-        magico1: null, magico2: null
-      },
-      inventario: [null, null, null, null, null, null]
-    },
-
-    pedro: {
-      moedas: 20,
-      equipado: {
-        arma: { id: 'cajado_madeira', nome: 'Cajado de Madeira', dano: '1d6', atributo: 'inteligencia', escudo: false, arremesso: false, preco: 0 },
-        armadura: null, cabeca: null, secundario: null, magico1: null, magico2: null
-      },
-      inventario: [null, null, null, null, null, null]
-    }
-  };
-
-  // Aplica equipamento inicial + sobrevivência a um herói (deep copy, sem
-  // referências compartilhadas entre heróis). Retorna o objeto herói.
-  function inicializarHeroi(heroKey) {
-    const config = EQUIPAMENTOS_INICIAIS[heroKey];
-    if (!config) return null;
-    const heroi = { ...(HERO_DATA[heroKey] || { key: heroKey }) };
-
-    heroi.moedas = config.moedas;
-    // Deep copy para isolar cada instância de herói.
-    heroi.equipado = JSON.parse(JSON.stringify(config.equipado));
-    heroi.inventario = config.inventario.map(s => (s ? { ...s } : null));
-
-    // Inicializa sobrevivência (usa SOBREVIVENCIA_CONFIG do módulo).
-    heroi.fome = SOBREVIVENCIA_CONFIG.inicioAventura;
-    heroi.sede = SOBREVIVENCIA_CONFIG.inicioAventura;
-    heroi.contadorMorte = 0;
-    heroi.emColapsoTotal = false;
-    heroi.efeitos = [];
-
-    return heroi;
-  }
 
   /*
    * LEGENDS FOR HIRE — LOCAIS DE VENDA
@@ -842,34 +532,6 @@ const GS = (() => {
       descricao: 'Arremesso de alcance 4, ataque por DES. Ao acertar, prende o alvo. No início de cada turno, Fortitude CD 13: sucesso encerra o efeito e permite agir; falha consome o turno, causa 1 de dano ácido e corrói um equipamento na ordem armadura, escudo, cabeça, arma e botas. Após destruir todos os equipamentos, cada falha reduz a CA em 1 (mínimo 5). Consumível.',
     },
   };
-
-  // class_id (servidor) → heroKey (HERO_DATA / EQUIPAMENTOS_INICIAIS).
-  function _classToHeroKey(classId) {
-    return ({
-      warrior: 'victorCoiceBravo', ranger: 'victorCoiceBravo',
-      paladin: 'richardCavaleiro', cleric: 'lewis',
-      rogue: 'luccas', bard: 'henrique', mage: 'pedro',
-    })[classId] || null;
-  }
-
-  // Herói "ativo" (modelo client-side) — usado pela UI de loja. Mantém um cache
-  // por pid criado via inicializarHeroi(); sincroniza moedas com o `gold` do
-  // servidor na primeira criação. NOTA: modelo client-side — compras via a UI
-  // de loja (comprarItem) ainda NÃO são autoritativas no servidor.
-  let _heroiAtivoCache = {};
-  function getHeroiAtivo() {
-    const pid = myPid || '_local';
-    const player = (gameState?.players || cityState?.players || lobbyState?.players || [])
-                     .find(p => p.id === pid);
-    if (!_heroiAtivoCache[pid]) {
-      const heroKey = _classToHeroKey(player?.class_id) || 'victorCoiceBravo';
-      const h = inicializarHeroi(heroKey) || { inventario: [null,null,null,null,null,null], equipado: {}, moedas: 20 };
-      h.name = player?.name || h.nome || 'Herói';
-      if (player && typeof player.gold === 'number') h.moedas = player.gold;
-      _heroiAtivoCache[pid] = h;
-    }
-    return _heroiAtivoCache[pid];
-  }
 
   // ── Portas: conjuntos abertas/fechadas a partir das salas ──────────────────
   // Cada sala traz `doors` (tiles DOOR) e `locked`. Uma porta é abierta só
@@ -1858,11 +1520,6 @@ const GS = (() => {
   // — ou se o tradutor lançar — cai no texto em português recebido, que é o
   // mesmo contrato de fallback do resto da etapa 5.
   let _traduz = null;
-  // Nome do estado de fome/sede: chave por id, com o `nome` do próprio objeto
-  // como fallback em português (mesmo contrato do _t).
-  function _estadoNome(estado) {
-    return _t('ui.sobrevivencia.estado.' + (estado && estado.id), (estado && estado.nome) || '');
-  }
   function setTranslator(fn) {
     _traduz = (typeof fn === 'function') ? fn : null;
   }
@@ -1926,7 +1583,6 @@ const GS = (() => {
     pendingSkill = null;
     pendingAction = null;
     pendingThrow = null;
-    pendingInstrumento = null;
     activeShop = null;
     activeScene = null;
     pendingShopOpen = null;
@@ -2037,7 +1693,7 @@ const GS = (() => {
   // Trocar o foco descarta o que estava armado para o herói anterior.
   function _limparPendentesDeFoco() {
     pendingMove = null; pendingSkill = null; pendingAction = null;
-    pendingThrow = null; pendingInstrumento = null;
+    pendingThrow = null;
     clearWarriorSelected();
   }
   function _focarVez(msg) {
@@ -2172,8 +1828,6 @@ const GS = (() => {
         cityState = null;
         pendingMove = null;
         if (msg.instrumentos_base) instrumentoBaseCache = msg.instrumentos_base;
-        _resetSurvivalAll(false);   // início da aventura → fome/sede = 80
-        _resetTurnActivity();
         _emit('gameStart');
         break;
 
@@ -2234,15 +1888,13 @@ const GS = (() => {
       case 'enter_dungeon':
         _limparTurnoInimigo();
         _clearSmokeReaction();
-        _resetSurvivalAll(true);    // pós-taverna/cidade → fome/sede = 100
-        cityState = null;           // (após reset, p/ ler o roster da cidade)
+        cityState = null;
         // Descarta o estado da masmorra ANTERIOR. Sem isso, o renderer 3D
         // reconstrói a cena (init3D) a partir do mapa antigo — causando "tela
         // preta"/mapa errado na 2ª+ entrada. O game_state fresco (enviado pelo
         // servidor logo após este enter_dungeon) reconstrói com o mapa correto.
         gameState = null;
         pendingMove = null;
-        _resetTurnActivity();
         _intencoes = { rodada: null, vez: null, itens: [] };
         _emit('enterDungeon', msg);
         break;
@@ -2299,10 +1951,6 @@ const GS = (() => {
         if (pendingSkill && myPid) {
           const sme = msg.players.find(p => p.id === myPid);
           if (!isMyTurn || (sme && sme.action_done)) pendingSkill = null;
-        }
-        if (pendingInstrumento && myPid) {
-          const sme = msg.players.find(p => p.id === myPid);
-          if (!isMyTurn || (sme && sme.action_done)) pendingInstrumento = null;
         }
         // Warrior: ao deixar de ser meu turno, descarta habilidades armadas
         // (no próximo turno ficam selecionáveis de novo).
@@ -2762,14 +2410,13 @@ const GS = (() => {
   }
 
   // ── Action senders (thin wrappers over send) ───────────────────────────────
-  function move(dx, dy)    { _turn.moved = true; send({ type: 'move', dx, dy }); }
+  function move(dx, dy)    { send({ type: 'move', dx, dy }); }
   // Caminho inteiro numa mensagem: o servidor valida casa a casa, anima o peão
   // para os outros (entity_step) e manda UM game_state no fim, em vez de um
   // estado completo por casa para todos os jogadores.
   function movePath(path) {
     if (!Array.isArray(path) || !path.length) return;
     if (path.length === 1) { move(path[0][0], path[0][1]); return; }
-    _turn.moved = true;
     send({ type: 'move_path', path: path.map(([dx, dy]) => [dx, dy]) });
   }
   function alterarAltura(delta, monsterId = null) {
@@ -4442,13 +4089,6 @@ const GS = (() => {
       send({ type:'story_complete', key:String(key) });
   }
 
-  // ── Hooks de sobrevivência chamados pelo renderer nos pontos de ação ───────
-  // Ataque/magia/habilidade têm seus sends no renderer (game.js); ele notifica
-  // a atividade do turno aqui. Magia conta como ataque ('acted').
-  function notifyAttack()      { _turn.acted   = true; }   // ataque ou magia
-  function notifyBonusAction() { _consumeMine('acaoBonus'); }
-  function notifyDamageTaken() { _consumeMine('receberDano'); }
-
   // ── Attack resolver: pure decision, no DOM ─────────────────────────────────
   // Returns one of:
   //   {type:'none',   reason}          — no valid targets (show toast)
@@ -5080,7 +4720,7 @@ const GS = (() => {
 
     // Herói sob controle inimigo (Comando): clicar num aliado vivo ao alcance da arma é um ataque a ele.
     if (myP.controle_inimigo && myP.controle_inimigo.ativo && !myP.action_done
-        && !pendingInstrumento && !pendingSkill && !pendingThrow) {
+        && !pendingSkill && !pendingThrow) {
       const aliado = gameState.players.find(q => q.id !== myP.id && q.alive && q.pos
         && q.pos[0] === tx && q.pos[1] === ty);
       if (aliado) {
@@ -5093,20 +4733,6 @@ const GS = (() => {
     }
 
     // ── Pending-skill targeting ──────────────────────────────────────────────
-    if (pendingInstrumento) {
-      const inst = pendingInstrumento;
-      const m = monstroNaCasa();
-      if (m) {
-        const distancia = Math.max(Math.abs(myP.pos[0] - tx), Math.abs(myP.pos[1] - ty));
-        const alcance = (inst.alcance || 0) - custoVerticalTerreno(
-          myP.pos, alturaDe(myP), m.pos, alturaDe(m));
-        if (alcance < 1 || distancia > alcance) return { type: 'instrumento_blocked', reason: 'range' };
-        if (!hasLineOfSight(gameState, myP.pos[0], myP.pos[1], tx, ty))
-          return { type: 'instrumento_blocked', reason: 'wall' };
-        return { type: 'instrumento', targetId: m.id };
-      }
-      return null;
-    }
 
     if (pendingSkill) {
       // Hoje só o desarme de armadilha (Luccas) usa a mira por pendingSkill.
@@ -5359,8 +4985,8 @@ const GS = (() => {
     get materiais()       { return (gameState && gameState.materiais) || {}; },
     get pontes()          { return (gameState && gameState.pontes) || []; },
     // Jogador local autoritativo (estado mais recente do servidor). Usado pela
-    // ficha em jogo (abrirFichaEmJogo) para HP/atributos/CA reais. Mesmo padrão
-    // de lookup de getHeroiAtivo; null se ainda não há jogador.
+    // ficha em jogo (abrirFichaEmJogo) para HP/atributos/CA reais; null se
+    // ainda não há jogador.
     get me()              {
       const players = gameState?.players || cityState?.players || lobbyState?.players || [];
       return players.find(p => p.id === myPid) || null;
@@ -5397,7 +5023,6 @@ const GS = (() => {
     get pendingMove()     { return pendingMove; },
     get pendingSkill()    { return pendingSkill; },
     get pendingThrow()    { return pendingThrow; },
-    get pendingInstrumento() { return pendingInstrumento; },
     get activeShop()      { return activeShop; },
     get activeScene()     { return activeScene; },
     get shopTabIdx()      { return shopTabIdx; },
@@ -5406,7 +5031,6 @@ const GS = (() => {
     // ── State setters (renderer may mutate these directly) ──
     set pendingSkill(v)    { pendingSkill    = v; },
     set pendingThrow(v)    { pendingThrow    = v; },
-    set pendingInstrumento(v) { pendingInstrumento = v; },
     set pendingAction(v)   { pendingAction   = v; },
     set pendingMove(v)     { pendingMove     = v; },
     set activeShop(v)      { activeShop      = v; },
@@ -5423,34 +5047,10 @@ const GS = (() => {
 
     // ── Equipamento inicial / heróis ──
     HERO_DATA,
-    EQUIPAMENTOS_INICIAIS,
-    inicializarHeroi,
 
     // ── Catálogo de itens / loja ──
     CATALOGO_ITENS,
-    getHeroiAtivo,
-    classToHeroKey: _classToHeroKey,
     adicionarLog,
-
-    // ── Sobrevivência (fome/sede) ──
-    SOBREVIVENCIA_CONFIG,
-    inicializarSobrevivencia,
-    consumirRecursos,
-    getThreshold,
-    getModificadorFinal,
-    verificarEstadoSobrevivencia,
-    processarColapsoTotal,
-    // Estado de sobrevivência (renderer lê para exibir barras/modificadores)
-    get survival()              { return survival; },
-    getSurvival(pid)            { return _ensureSurvival(pid || myPid); },
-    survivalModifier(pid)       {
-      const h = _ensureSurvival(pid || myPid);
-      return h ? getModificadorFinal(h) : 0;
-    },
-    // Hooks de ação (renderer chama nos pontos de ataque/magia/bônus/dano)
-    notifyAttack,
-    notifyBonusAction,
-    notifyDamageTaken,
 
     // ── Network ──
     connect,

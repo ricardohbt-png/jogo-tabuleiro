@@ -48,8 +48,6 @@ async def main():
     # [2] Campos novos + Fúria contador
     print("\n[2] Fúria contador + campos")
     r = setup("playing")
-    check("_furia_extras base = 1", r._furia_extras(warrior()) == 1)
-    check("_furia_extras III = 2", r._furia_extras(warrior(esp=["guerreiro_furia_3"])) == 2)
     p = make_player("p1", "Victor", "warrior", 0)
     check("make_player tem skill_ataques_extras", p.get("skill_ataques_extras") == 0)
     check("make_player tem skill_bonus_dano", p.get("skill_bonus_dano") == 0)

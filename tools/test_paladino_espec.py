@@ -78,10 +78,7 @@ async def main():
     # [3] Ataque Sagrado (dados)
     print("\n[3] Ataque Sagrado")
     r = setup()
-    check("sagrado base = 1 d8", r._ataque_sagrado_dados(paladin()) == 1)
-    check("sagrado II = 2 d8", r._ataque_sagrado_dados(paladin(esp=["paladino_ataque_sagrado_2"])) == 2)
     check("sagrado III nível = 3", r._ataque_sagrado_nivel(paladin(esp=["paladino_ataque_sagrado_2", "paladino_ataque_sagrado_3"])) == 3)
-    check("sagrado III mantém 2d8 sagrados", r._ataque_sagrado_dados(paladin(esp=["paladino_ataque_sagrado_2", "paladino_ataque_sagrado_3"])) == 2)
     # ativação e manutenção por nível
     for nivel, esp, custo, manut in [
         (1, [], (3, 3), (1, 1)),

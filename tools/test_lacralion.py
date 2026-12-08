@@ -102,7 +102,7 @@ async def main():
     m = creature(r, "lacralion_adulto", "adulto")
     p = hero(r, "h1", [5, 6])
     hp_before = p["hp"]
-    await r._carapaca_espinhosa_retalia(m, p)
+    await r._dano_retaliacao(m, p, True)
     check("Carapaça causa dano ao atacante", p["hp"] < hp_before)
 
     print("[5] Habilidades aparecem no fluxo do editor")
