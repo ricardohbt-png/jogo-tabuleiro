@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Frente dos modelos 3D — Legends for Hire</title>
+<style>
+  :root { --gold:#c8a951; --bg:#14110c; --painel:#1d1912; --texto:#e8dcc0; --dim:#8a7a5a; --ok:#6fcf8f; --aviso:#e0a050; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--texto); font:13px system-ui, sans-serif; display:flex; height:100vh; overflow:hidden; }
+  #lista { width:320px; display:flex; flex-direction:column; border-right:1px solid #3a3020; background:var(--painel); }
+  #lista header { padding:10px; border-bottom:1px solid #3a3020; }
+  #lista h1 { font-size:15px; margin:0 0 6px; color:var(--gold); }
+  #lista p.dica { margin:0 0 8px; color:var(--dim); font-size:11px; line-height:1.4; }
+  #filtro { width:100%; padding:6px; background:#0f0d09; color:var(--texto); border:1px solid #3a3020; border-radius:4px; }
+  #so-pendentes-lbl { display:block; margin-top:6px; font-size:11px; color:var(--dim); }
+  #itens { flex:1; overflow-y:auto; }
+  .item { padding:6px 10px; cursor:pointer; border-bottom:1px solid #2a2418; display:flex; gap:8px; align-items:center; }
+  .item:hover { background:#2a2418; }
+  .item.sel { background:#3a3020; }
+  .item .nome { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .item .graus { font-variant-numeric:tabular-nums; color:var(--ok); }
+  .item.padrao .graus { color:var(--aviso); }
+  #palco { flex:1; position:relative; }
+  #palco canvas { display:block; width:100%; height:100%; }
+  #barra { position:absolute; left:12px; right:12px; bottom:12px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+           background:rgba(20,17,12,.85); padding:10px; border:1px solid #3a3020; border-radius:6px; }
+  #barra button { background:#2a2418; color:var(--texto); border:1px solid #5a4a2a; border-radius:4px; padding:6px 10px; cursor:pointer; font-size:13px; }
+  #barra button:hover { border-color:var(--gold); }
+  #barra button.primario { background:#4a3a18; border-color:var(--gold); }
+  #barra button:disabled { opacity:.45; cursor:default; }
+  #info { position:absolute; left:12px; top:12px; right:12px; background:rgba(20,17,12,.85); padding:8px 10px;
+          border:1px solid #3a3020; border-radius:6px; font-size:12px; line-height:1.5; }
+  #info b { color:var(--gold); }
+  #status { margin-left:auto; font-size:12px; color:var(--dim); }
+  #status.erro { color:#f08080; } #status.ok { color:var(--ok); }
+</style>
+</head>
+<body>
+<aside id="lista">
+  <header>
+    <h1>🧭 Frente dos modelos 3D</h1>
+    <p class="dica">Gire o modelo até o <b>rosto</b> ficar virado para a <b>seta</b>, que é a direção em que ele anda.
+      Depois salve. Teclas: ← → giram, Enter salva, ↑ ↓ trocam de modelo.</p>
+    <input id="filtro" placeholder="Filtrar por arquivo ou monstro…">
+    <label id="so-pendentes-lbl"><input type="checkbox" id="so-pendentes"> só os sem frente definida</label>
+  </header>
+  <div id="itens"></div>
+</aside>
+<main id="palco">
+  <div id="info">Conectando ao servidor…</div>
+  <div id="barra">
+    <button id="btn-esq" title="Girar 90° para a esquerda (←)">⟲ 90°</button>
+    <button id="btn-dir" title="Girar 90° para a direita (→)">⟳ 90°</button>
+    <button id="btn-180" title="Girar 180°">↻ 180°</button>
+    <button id="btn-andar" title="Ver o modelo andando de um lado para o outro">▶ Ver andando</button>
+    <button id="btn-salvar" class="primario" title="Gravar a frente deste modelo (Enter)">💾 Salvar</button>
+    <span id="status"></span>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>');</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>(window.THREE&&window.THREE.OrbitControls)||document.write('<script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"><\/script>');</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>(window.THREE&&window.THREE.GLTFLoader)||document.write('<script src="https://unpkg.com/three@0.128.0/examples/js/loaders/GLTFLoader.js"><\/script>');</script>
+<script src="frentes_logic.js"></script>
+<script src="frentes.js"></script>
+</body>
+</html>

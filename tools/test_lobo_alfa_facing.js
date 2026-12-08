@@ -15,7 +15,12 @@ function functionSource(name) {
   throw new Error(`bloco de ${name} não foi fechado`);
 }
 
-const facing = new Function(`${functionSource('_facingToRotY')};` +
+// A frente de cada GLB vem da tabela src/frentesModelos.js (window.FRENTES_MODELOS).
+const tabelaFrentes = fs.readFileSync('src/frentesModelos.js', 'utf8');
+const facing = new Function(`const window = {}; ${tabelaFrentes};` +
+  `const FRENTE_PADRAO_GRAUS = 90;` +
+  `${functionSource('_chaveFrenteModelo')}; ${functionSource('_frenteModeloGraus')};` +
+  `${functionSource('_facingToRotY')};` +
   `${functionSource('_monsterFacingToRotY')}; return _monsterFacingToRotY;`)();
 const casos = [
   [[0, 1], 0],

@@ -54,6 +54,9 @@ button.active { background:#d9b061; color:#1d1812; border-color:#d9b061; }
 #tabs { display:inline-flex; gap:4px; margin-right:10px; }
 .tab { background:#33291c; color:#b9a87f; border:1px solid #5a4830; border-radius:5px; padding:5px 12px; cursor:pointer; }
 .tab.active { background:#d9b061; color:#1d1812; border-color:#d9b061; }
+a.tab { text-decoration:none; font:inherit; font-size:13px; }
+.best-mini-link { display:block; cursor:pointer; }.best-mini-link:hover .best-mini { border-color:#d9b061; }
+.best-frente-3d { display:block; width:168px; margin-top:-4px; text-align:center; padding:5px 0; background:#33291c; color:#d9b061; border:1px solid #5a4830; border-radius:5px; text-decoration:none; font-size:12px; }.best-frente-3d:hover { border-color:#d9b061; }
 #campaign-view { padding:12px; }
 #bestiary-view { padding:12px; }
 #monster-editor-view { padding:12px; }

@@ -28,9 +28,10 @@ def test_editor_and_runtime_keep_gilo_scale_and_bandit_movement_calibration():
     game = (ROOT / "game.js").read_text(encoding="utf-8")
     assert f"gilo_dedos_sujos:  '{MODEL}'" in game
     assert "monsterType === 'gilo_dedos_sujos' ? 0.80548125" in game
-    # Gilo segue na calibração de movimento do bandido (a lista cresce com outras fichas).
-    calib = re.search(r"'bandido',[^\]]*\]", game)
-    assert calib and "'gilo_dedos_sujos'" in calib.group(0)
+    # A frente do Gilo é a mesma do Bandido, agora gravada por arquivo na tabela.
+    frentes = (ROOT / "src/frentesModelos.js").read_text(encoding="utf-8")
+    tabela = json.loads(frentes[frentes.index("{"):frentes.rindex("}") + 1])
+    assert tabela[MODEL] == tabela["assets/models3d/monstros/bandido.glb"]
 
 
 def test_gilo_glb_contains_body_and_added_accessory_meshes():
