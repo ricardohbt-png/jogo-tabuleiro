@@ -10052,29 +10052,9 @@ window.LANG_INTERFACE = {
     "en": "Character already chosen by another player.",
     "pt": "Personagem já escolhido por outro jogador."
   },
-  "ui.selecao.masmorra_lbl": {
-    "en": "Dungeon:",
-    "pt": "Masmorra:"
-  },
-  "ui.selecao.masmorra_procedural": {
-    "en": "Procedural (random)",
-    "pt": "Procedural (aleatória)"
-  },
   "ui.selecao.mestre_virar_heroi": {
     "en": "🎭 Master — click to become a hero",
     "pt": "🎭 Mestre — clique para virar herói"
-  },
-  "ui.selecao.modo_campanha": {
-    "en": "Mode: Campaign",
-    "pt": "Modo: Campanha"
-  },
-  "ui.selecao.modo_masmorra": {
-    "en": "Mode: Dungeon",
-    "pt": "Modo: Masmorra"
-  },
-  "ui.selecao.modo_procedural": {
-    "en": "Mode: Procedural",
-    "pt": "Modo: Procedural"
   },
   "ui.selecao.partir_aventura": {
     "en": "⚔ Set Out on the Adventure",
