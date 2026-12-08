@@ -335,7 +335,6 @@ document.body.innerHTML = `
     <span id="cs-room-lbl" data-i18n="ui.selecao.sala">SALA</span>
     <div id="cs-room-code" onclick="copyCode()" data-i18n-title="ui.selecao.copiar_codigo" title="Clique para copiar">----</div>
     <div id="cs-players-row"></div>
-    <div id="cs-dungeon-picker"></div>
     <button id="cs-btn-start" onclick="startGame()" style="display:none" data-i18n="ui.selecao.iniciar_jogo">▶ Iniciar Jogo</button>
   </div>
   <div id="cs-confirm-wrap">
@@ -5801,14 +5800,6 @@ function corBordaPorPreco(preco){
   if(preco >= 100) return '#4a9eff'; // azul — raro
   if(preco >= 40)  return '#2ecc40'; // verde — incomum
   return '#c8a951';                  // dourado — comum
-}
-
-function enterDungeon(){
-  if(!GS.ws || GS.ws.readyState !== 1){
-    toast(t('ui.conexao.sem_servidor_reinicie'), 'var(--red)');
-    return;
-  }
-  send({type:'enter_dungeon'});
 }
 
 function _atualizarBotaoEncerrarTurno(state){
@@ -59838,40 +59829,6 @@ function csUpdateLobbyBar(msg){
   }
   _csApplyMasterMode();
 
-  // Seletor de masmorra — controlado pelo host; o modo é exibido a todos.
-  const picker = document.getElementById('cs-dungeon-picker');
-  if(picker){
-    const isHost   = GS.souAnfitriao(msg.host);
-    const dungeons  = GS.lobbyDungeons;            // getter (sem parênteses)
-    const campaigns = GS.lobbyCampaigns;           // getter (sem parênteses)
-    const sel      = GS.lobbySelectedDungeon;     // getter (sem parênteses)
-    const selCamp  = msg.selected_campaign || null;   // campanha selecionada (lobby_state)
-    const modeTxt  = (GS.lobbyMode === 'campaign') ? t('ui.selecao.modo_campanha')
-                   : (GS.lobbyMode === 'authored') ? t('ui.selecao.modo_masmorra') : t('ui.selecao.modo_procedural');
-    let opts = [`<option value="">${t('ui.selecao.masmorra_procedural')}</option>`]
-      .concat(dungeons.map(d =>
-        `<option value="${d.file}"${d.file === sel ? ' selected' : ''}>${d.name}</option>`))
-      .join('');
-    if(campaigns.length){
-      opts += `<optgroup label="Campanhas">` +
-        campaigns.map(c =>
-          `<option value="campaign:${c.file}"${c.file === selCamp ? ' selected' : ''}>${c.name}</option>`
-        ).join('') +
-        `</optgroup>`;
-    }
-    picker.innerHTML =
-      `<label class="cs-dungeon-lbl">${t('ui.selecao.masmorra_lbl')}</label>` +
-      `<select id="cs-dungeon-select"${isHost ? '' : ' disabled'}>${opts}</select>` +
-      `<span class="cs-dungeon-mode">${modeTxt}</span>`;
-    // Re-liga o onchange a cada render (o lobby é redesenhado a cada lobby_state).
-    const dsel = document.getElementById('cs-dungeon-select');
-    if(dsel) dsel.onchange = () => {
-      const v = dsel.value || '';
-      if(v.startsWith('campaign:')) GS.selectCampaign(v.slice('campaign:'.length));
-      else { GS.selectCampaign(null); GS.selectDungeon(v || null); }  // limpa campanha ao escolher masmorra/procedural
-    };
-  }
-
   const btnS = document.getElementById('cs-btn-start');
   if(btnS) btnS.style.display = (GS.souAnfitriao(msg.host) && msg.can_start) ? 'block' : 'none';
   // Entrada com a partida em andamento: a masmorra já foi escolhida e o papel
@@ -59879,7 +59836,6 @@ function csUpdateLobbyBar(msg){
   const tardia = !!msg.entrada_tardia;
   const btnM = document.getElementById('cs-btn-master');
   if(btnM) btnM.style.display = tardia ? 'none' : '';
-  if(picker) picker.style.display = tardia ? 'none' : '';
 }
 
 // Esconde a UI de escolha de herói (painel de atributos/habilidades, botão de

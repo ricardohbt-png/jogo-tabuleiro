@@ -202,26 +202,6 @@ async def test_load_authored():
           r.prisoner is not None and r.prisoner.get("model3d") == "refem.glb")
     check("entrada revelada (névoa)", (2, 2) in r.explored)
 
-async def test_select_dungeon():
-    print("\n[5] handle_select_dungeon")
-    r = setup_room(); r.phase = "lobby"
-    captura = {}
-    async def cap_lobby(): captura["called"] = True
-    r.broadcast_lobby = cap_lobby
-
-    await r.handle_select_dungeon("p1", "amostra.json")
-    check("modo vira authored", r.mode == "authored")
-    check("arquivo selecionado guardado", r.selected_dungeon == "amostra.json")
-    check("rebroadcast do lobby", captura.get("called") is True)
-
-    await r.handle_select_dungeon("p1", None)
-    check("None volta para procedural", r.mode == "procedural" and r.selected_dungeon is None)
-
-    # não-host não altera
-    r.mode = "procedural"
-    await r.handle_select_dungeon("p2", "amostra.json")
-    check("não-host é ignorado", r.mode == "procedural")
-
 async def test_arquivo_disco():
     print("\n[6] integração via arquivo em dungeons/")
     listadas = listar_dungeons()
@@ -242,10 +222,9 @@ async def test_arquivo_disco():
     check("nenhum monstro em parede (arquivo)", monstros_em_parede(r) == [])
 
 async def test_fluxo_selecao_enter():
-    # Regressão: o fluxo REAL (handle_select_dungeon → enter_dungeon) deve carregar
-    # a masmorra autorada. Bug original: handle_select_dungeon não setava
-    # self.dungeon_def, então enter_dungeon (autorada = ... and dungeon_def is not None)
-    # caía no procedural. NÃO injeta dungeon_def à mão — usa só a seleção.
+    # Regressão: com mode/selected_dungeon/dungeon_def montados como a entrada
+    # por destino do mapa-múndi faz, enter_dungeon carrega a masmorra autorada
+    # (autorada = ... and dungeon_def is not None) e não cai no procedural.
     # Usa uma fixture TEMPORÁRIA própria (escrita em dungeons/ e removida no fim) para
     # não depender de dungeons/test_fase1.json — que é um exemplo que o usuário edita
     # no editor visual (Fase 2) e cujo conteúdo pode mudar.
@@ -257,10 +236,10 @@ async def test_fluxo_selecao_enter():
     with open(tmp_path, "w", encoding="utf-8") as f:
         json.dump(sample_dungeon(), f)   # 8×6, 1 sala entrance, 1 goblin
     try:
-        r = setup_room(); r.phase = "lobby"
-        await r.handle_select_dungeon("p1", tmp_name)
-        check("seleção marca authored", r.mode == "authored")
-        check("seleção carrega dungeon_def (não fica None)", r.dungeon_def is not None)
+        r = setup_room()
+        defn = carregar_dungeon(tmp_name)
+        check("arquivo temporário carrega", defn is not None)
+        r.mode = "authored"; r.selected_dungeon = tmp_name; r.dungeon_def = defn
         r.phase = "city"
         await r.enter_dungeon("p1")
         check("enter aplica grid autorado da fixture (8×6, não procedural 30×30)",
@@ -279,7 +258,6 @@ async def main():
     test_helpers()
     await test_grid_procedural()
     await test_load_authored()
-    await test_select_dungeon()
     await test_arquivo_disco()
     await test_fluxo_selecao_enter()
     print(f"\n=== {PASS} passou, {FAIL} falhou ===")

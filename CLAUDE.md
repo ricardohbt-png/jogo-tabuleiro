@@ -2482,8 +2482,8 @@ e imprime UM link `https://…/index.html` para compartilhar.
 > `_tentar_entrada_tardia` o leva para dentro. Com votação, espera com `classe_pedida`; a
 > aprovação em `handle_campaign_vote` o faz entrar, e o voto só manda `lobby_state` com
 > `phase=="lobby"`. O `finally` da conexão limpa a espera. Cliente: `handleLobby` soma
-> `taken_classes` e mostra `ui.selecao.entrada_tardia`; `csUpdateLobbyBar` esconde seletor de
-> masmorra e botão de Mestre. Spec em
+> `taken_classes` e mostra `ui.selecao.entrada_tardia`; `csUpdateLobbyBar` esconde o
+> botão de Mestre. Spec em
 > `docs/superpowers/specs/2026-10-01-salvar-aventura-design.md`. Teste:
 > `tools/test_continuar_jogo.py` (66, pelo `server.handler` real).
 

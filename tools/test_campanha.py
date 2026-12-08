@@ -56,34 +56,15 @@ def test_validacao():
           validar_campanha({"schema_version": 1, "dungeons": ["nao_existe.json"]})[0] is False)
     check("path traversal recusado", carregar_campanha("../server.py") is None)
 
-async def test_selecao():
-    print("\n[2] seleção de campanha no lobby")
-    r = setup_room(); r.phase = "lobby"
-    check("defaults: campaign None, phase 0",
-          getattr(r, "campaign", "x") is None and getattr(r, "campaign_phase", -1) == 0)
-    await r.handle_select_campaign("p1", "test_campanha_fases.json")
-    check("modo vira campaign", r.mode == "campaign")
-    check("campaign carregado", r.campaign and r.campaign["id"] == "test_campanha_fases")
-    check("campaign_phase = 0", r.campaign_phase == 0)
-    # inválida não muda estado
-    await r.handle_select_campaign("p1", "nao_existe.json")
-    check("campanha inválida mantém a seleção", r.mode == "campaign")
-    # null volta para procedural
-    await r.handle_select_campaign("p1", None)
-    check("None volta para procedural", r.mode == "procedural" and r.campaign is None)
-    # selecionar masmorra avulsa limpa a campanha
-    await r.handle_select_campaign("p1", "test_campanha_fases.json")
-    await r.handle_select_dungeon("p1", "test_camp_a.json")
-    check("select_dungeon limpa a campanha", r.campaign is None and r.mode == "authored")
-    # não-host é ignorado
-    r.mode = "procedural"
-    await r.handle_select_campaign("p2", "test_campanha_fases.json")
-    check("não-host ignorado", r.mode == "procedural")
+def usar_campanha(r, arquivo):
+    """Põe a sala em modo campanha como o load_savegame faz (o seletor do lobby saiu)."""
+    r.mode = "campaign"; r.selected_campaign = arquivo
+    r.campaign = carregar_campanha(arquivo); r.campaign_phase = 0
 
 async def test_entrada_fase0():
     print("\n[3] enter_dungeon carrega a fase atual da campanha")
     r = setup_room(); r.phase = "lobby"
-    await r.handle_select_campaign("p1", "test_campanha_fases.json")
+    usar_campanha(r, "test_campanha_fases.json")
     r.phase = "city"
     await r.enter_dungeon("p1")
     check("carregou a fase 0 (grid 10×8 de camp_a)", r.map_w == 10 and r.map_h == 8)
@@ -97,7 +78,7 @@ async def test_entrada_fase0():
 async def test_avanco_e_vitoria():
     print("\n[4] avanço de fase, preservação e vitória final")
     r = setup_room(); r.phase = "lobby"
-    await r.handle_select_campaign("p1", "test_campanha_fases.json")
+    usar_campanha(r, "test_campanha_fases.json")
     r.phase = "city"
     await r.enter_dungeon("p1")
     p1 = r.players["p1"]
@@ -130,7 +111,7 @@ async def test_avanco_e_vitoria():
 async def test_retomar_mesma_fase():
     print("\n[5] sair sem concluir retoma a mesma fase")
     r = setup_room(); r.phase = "lobby"
-    await r.handle_select_campaign("p1", "test_campanha_fases.json")
+    usar_campanha(r, "test_campanha_fases.json")
     r.phase = "city"
     await r.enter_dungeon("p1")
     await r._voltar_para_cidade()         # grupo abandona a masmorra sem concluir
@@ -142,7 +123,7 @@ async def test_retomar_mesma_fase():
 async def test_serializacao():
     print("\n[6] push_state expõe campaign")
     r = setup_room(); r.phase = "lobby"
-    await r.handle_select_campaign("p1", "test_campanha_fases.json")
+    usar_campanha(r, "test_campanha_fases.json")
     cap = {}
     async def capb(msg, skip=None, personalize=None):
         if msg.get("type") == "game_state": cap.update(msg)
@@ -299,7 +280,6 @@ async def test_roundtrip_editor_campanha():
 async def main():
     test_validacao()
     test_validacao_story()
-    await test_selecao()
     await test_entrada_fase0()
     await test_avanco_e_vitoria()
     await test_retomar_mesma_fase()

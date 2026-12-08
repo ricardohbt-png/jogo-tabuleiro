@@ -3741,7 +3741,6 @@ const GS = (() => {
 
   // ── Editor de masmorras — seleção de dungeon ─────────────────────────────────
   // file: nome do arquivo da masmorra autoral, ou null para modo procedural.
-  function selectDungeon(file) { send({ type: 'select_dungeon', file: file || null }); }
   // Armadilha colocável na casa do herói local OU cardinalmente adjacente — ou null.
   // Decisor puro p/ o renderer habilitar o botão de desarmar.
   function armadilhaAdjacente() {
@@ -4062,11 +4061,8 @@ const GS = (() => {
 
   // ── Fase 4a (campanha): estado da campanha em curso + seleção no lobby ────────
   // Getter do payload {name, phase, total} servido no game_state/city_state (null
-  // fora de campanha). lobbyCampaigns lista as campanhas disponíveis no lobby.
+  // fora de campanha).
   function getCampaign()       { return (gameState && gameState.campaign) || null; }
-  function getLobbyCampaigns() { return (lobbyState && lobbyState.campaigns) || []; }
-  // Sender: host escolhe uma campanha do lobby; file=null volta ao procedural.
-  function selectCampaign(file) { send({ type: 'select_campaign', file: file || null }); }
 
   // ── Fase 4b (história): beat pendente + de-dup por key ───────────────────────
   // O servidor expõe um "beat" {key,slides} nos estados de campanha. Aberturas
@@ -4992,10 +4988,6 @@ const GS = (() => {
       return players.find(p => p.id === myPid) || null;
     },
     get lobbyState()      { return lobbyState; },
-    get lobbyDungeons()   { return (lobbyState && lobbyState.dungeons) || []; },
-    get lobbyCampaigns()  { return getLobbyCampaigns(); },
-    get lobbyMode()       { return (lobbyState && lobbyState.mode) || 'procedural'; },
-    get lobbySelectedDungeon() { return (lobbyState && lobbyState.selected_dungeon) || null; },
     // Fase 3: objetivos / saída / prisioneiro (property getters — acessados sem parênteses).
     get objectives()            { return getObjectives(); },
     get exitPos()               { return getExitPos(); },
@@ -5308,8 +5300,6 @@ const GS = (() => {
     votoGuardiaoChoice,
     vereditoRadianteChoice,
 
-    selectDungeon,
-    selectCampaign,        // Fase 4a: sender (chamado com parênteses)
     pendingStory,          // Fase 4b: beat de história pendente (ou null)
     marcarStoryVista,      // Fase 4b: marca um beat como já exibido (de-dup por key)
     libertarPrisioneiro,   // Fase 3: sender (chamado com parênteses)

@@ -17454,59 +17454,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             "classes": {k: {"name": v["name"], "emoji": v["emoji"], "color": v["color"], "desc": v["desc"]} for k, v in CLASSES.items()},
             "can_start": self._can_start(),
             "master_pid": self.master_pid,
-            "dungeons": listar_dungeons(),
-            "campaigns": listar_campanhas(),
-            "mode": self.mode,
-            "selected_dungeon": self.selected_dungeon,
-            "selected_campaign": self.selected_campaign,
             "savegame": sg_ctx,
             # Jogo salvo solo continuando: a partida começa logo em seguida e o
             # cliente não deve desenhar a escolha de herói.
             "auto_start": bool(auto_start),
         })
-
-    async def handle_select_dungeon(self, pid, file):
-        """Host escolhe a masmorra do lobby. file=None → procedural."""
-        if not self._eh_anfitriao(pid):
-            return
-        if self.phase != "lobby":
-            return
-        if not file:
-            self.mode = "procedural"; self.selected_dungeon = None
-            self.dungeon_def = None
-            self.campaign = None; self.campaign_phase = 0; self.selected_campaign = None
-        else:
-            defn = carregar_dungeon(file)
-            ok, msg = (False, "Masmorra não encontrada.") if defn is None else validar_dungeon(defn)
-            if not ok:
-                await self.send_to(pid, {"type": "error", "msg": T("erro.masmorra_invalida", motivo=msg)})
-                return
-            # Guarda o dict jÃ¡ carregado/validado para enter_dungeon usar
-            # (autorada = mode=="authored" and self.dungeon_def is not None).
-            self.mode = "authored"; self.selected_dungeon = file
-            self.dungeon_def = defn
-            self.campaign = None; self.campaign_phase = 0; self.selected_campaign = None
-        await self.broadcast_lobby()
-
-    async def handle_select_campaign(self, pid, file):
-        """Host escolhe uma campanha do lobby. file=None → procedural."""
-        if not self._eh_anfitriao(pid):
-            return
-        if self.phase != "lobby":
-            return
-        if not file:
-            self.mode = "procedural"; self.selected_dungeon = None
-            self.dungeon_def = None; self.campaign = None; self.campaign_phase = 0; self.selected_campaign = None
-        else:
-            defn = carregar_campanha(file)
-            ok, msg = (False, "Campanha não encontrada.") if defn is None else validar_campanha(defn)
-            if not ok:
-                await self.send_to(pid, {"type": "error", "msg": T("erro.campanha_invalida", motivo=msg)})
-                return
-            self.mode = "campaign"; self.campaign = defn; self.campaign_phase = 0
-            self.selected_campaign = file
-            self.selected_dungeon = None; self.dungeon_def = None
-        await self.broadcast_lobby()
 
     # â”€â”€ game start â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
@@ -67318,7 +67270,7 @@ MENSAGENS_DA_CONEXAO = frozenset({
     "set_lang", "login", "logout", "create_account", "create_savegame",
     "load_savegame", "list_savegames", "create_room", "join_room", "rejoin",
     "join_test_dungeon", "select_class", "select_party", "campaign_vote",
-    "claim_role", "start_game", "select_dungeon", "select_campaign",
+    "claim_role", "start_game",
     "salvar_e_sair", "salvar_ponto", "set_turn_timer", "set_visao_compartilhada",
     "cooperative_vision_preference",
     "set_atravessar_aliados", "start_scene",
@@ -68090,12 +68042,6 @@ async def handler(ws):
 
                 elif t == "escolher_magia_nivel":
                     if room: await room.handle_escolher_magia_nivel(pid, msg.get("magia_id"))
-
-                elif t == "select_dungeon":
-                    if room: await room.handle_select_dungeon(pid, msg.get("file"))
-
-                elif t == "select_campaign":
-                    if room: await room.handle_select_campaign(pid, msg.get("file"))
 
                 elif t == "start_game":
                     if room: await room.start_game(pid)
