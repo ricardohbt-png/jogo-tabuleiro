@@ -1,7 +1,7 @@
 // Painel do Mestre flutuante — lógica PURA (sem DOM). O game.js só liga eventos
 // e aplica o resultado. Spec: docs/superpowers/specs/2026-12-09-mestre-painel-flutuante-design.md
 (function () {
-  const LIMITES = { minW: 260, minH: 180, margem: 8, barra: 38, opacMin: 0.25, opacMax: 1, fonteMin: 1, fonteMax: 1.6, fontePasso: 0.1, encaixe: 28, topo: 56 };
+  const LIMITES = { minW: 260, minH: 180, margem: 8, barra: 38, opacMin: 0, opacMax: 1, fonteMin: 1, fonteMax: 1.6, fontePasso: 0.1, encaixe: 28, topo: 56 };
   const ESTADOS = ['aberto', 'min', 'oculto'];
   const OPAC_PADRAO = 0.6;
   const FONTE_PADRAO = 1.3;

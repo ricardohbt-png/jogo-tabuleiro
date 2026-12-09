@@ -1916,7 +1916,7 @@ input:focus { outline: none; border-color: var(--gold); }
      é translúcido como os cartões de jogador; --mp-alpha é o controle da barra. */
   background: rgba(22, 31, 44, var(--mp-alpha, .6));
   /* brightness escurece o que está atrás: o texto claro mantém contraste (>= 4,5:1) mesmo sobre chão claro. */
-  backdrop-filter: blur(6px) brightness(.55);
+  backdrop-filter: blur(6px) brightness(calc(1 - .75 * var(--mp-alpha, .6)));
   /* Cores de texto próprias do painel, mais claras que as do resto do jogo (o cinza #888 dava 1,6:1 sobre chão claro). */
   --text: #f1e9d6; --text2: #cfc7b6; --gold: #e8cc7a;
   border: 1px solid rgba(var(--gold-rgb),.35); border-radius: var(--radius);
