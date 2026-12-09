@@ -12524,6 +12524,7 @@ window.LANG_INTERFACE = {
   "ui.mestre.status.essencia_vento": {"en":"Favorable Winds (+2 ranged reach)","pt":"Vento Favorável (+2 de alcance à distância)"},
   "ui.mestre.status.voo_pocao": {"en":"Flight Potion","pt":"Poção de Voo"},
   "ui.mestre.status.velocidade": {"en":"Haste (double movement, extra action)","pt":"Velocidade (movimento dobrado, ação extra)"},
+  "ui.mestre.atributo_equip": {"en":"Bonus from equipment","pt":"Bônus do equipamento"},
   "ui.mestre.status.regeneracao": {"en":"Regeneration ({n} HP left)","pt":"Regeneração ({n} PV restantes)"},
   "ui.mestre.status.bonus_pocao": {"en":"Potion attack bonus +{n}","pt":"Bônus de poção +{n} no ataque"},
   "ui.mestre.status.veneno": {"en":"Poison on {ataque} ({n} charges)","pt":"Veneno em {ataque} ({n} cargas)"},
