@@ -46993,86 +46993,85 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return 0
         return -self._queda_modificador_veneno(alvo, "dex") + self._ganho_modificador_pocao(alvo, "dex")
 
-    # ── Poções de atributo em MONSTRO (Gole do Gigante, Bote, Elixir, Sabedoria) ──────
-    # Mesmo esquema do veneno: o score bruto do monstro não muda; o bônus é derivado AO VIVO das
-    # chaves `<pref>_rodadas`/`<pref>_bonus` (as do herói). O PV máximo ganho é o único estado
-    # guardado (`_pocao_hp_ganho`), recalculado por _sincronizar_hp_pocao.
-    def _bonus_atributo_pocao(self, alvo, chave):
-        """Soma de aumento de score (>= 0) dado pelas poções ativas no atributo `chave`."""
-        if self._eh_jogador(alvo):
-            return 0
-        total = 0
-        for attr, pref, _campo, _bebe, _fim in self.POCOES_ATRIBUTO.values():
-            if attr == chave and int(alvo.get(pref + "_rodadas", 0) or 0) > 0:
-                try:
-                    total += int(alvo.get(pref + "_bonus", 0) or 0)
-                except (TypeError, ValueError):
-                    pass
-        return max(0, total)
-
-    def _ganho_modificador_pocao(self, alvo, chave):
-        """Quanto o modificador do atributo SOBE (>= 0) com as poções ativas."""
-        b = self._bonus_atributo_pocao(alvo, chave)
-        if not b:
-            return 0
-        try:
-            base = int(alvo.get(chave, 10))
-        except (TypeError, ValueError):
-            base = 10
-        if chave == "con_":
-            f = lambda v: get_bonus_constituicao(max(0, min(25, v)))
-        else:
-            f = lambda v: mod(max(0, v))
-        return max(0, f(base + b) - f(base))
-
-    def _sincronizar_hp_pocao(self, m):
-        """PV máximo do monstro += (ganho do mod de CON x ND) enquanto o Elixir vale. Subir repõe a
-        vida (como no herói); descer só limita a vida atual ao novo máximo. Idempotente."""
-        if self._eh_jogador(m):
-            return
-        nivel_eq = max(1, int(round(monster_cr(m))))
-        alvo_ganho = self._ganho_modificador_pocao(m, "con_") * nivel_eq
-        aplicado = int(m.get("_pocao_hp_ganho", 0) or 0)
-        delta = alvo_ganho - aplicado
-        if not delta:
-            return
-        if "max_hp" not in m:
-            m["max_hp"] = max(1, int(m.get("hp", 1) or 1))
-        m["max_hp"] = max(1, int(m["max_hp"]) + delta)
-        if delta > 0:
-            m["hp"] = int(m.get("hp", 0) or 0) + delta
-        m["hp"] = min(int(m.get("hp", 1) or 1), m["max_hp"])
-        if alvo_ganho:
-            m["_pocao_hp_ganho"] = alvo_ganho
-        else:
-            m.pop("_pocao_hp_ganho", None)
-
-    async def _processar_buffs_atributo_monstro(self, m):
-        """Início do turno do monstro: avança a duração das poções de atributo e as encerra."""
-        mudou = False
-        for attr, pref, _campo, _bebe, fim in self.POCOES_ATRIBUTO.values():
-            rod = int(m.get(pref + "_rodadas", 0) or 0)
-            if rod <= 0:
-                continue
-            m[pref + "_rodadas"] = rod - 1
-            if rod - 1 <= 0:
-                m.pop(pref + "_rodadas", None)
-                m.pop(pref + "_bonus", None)
-                mudou = True
-                await self.gm_say(T(fim, alvo=nome_criatura(m)))
-        if mudou:
-            self._sincronizar_hp_pocao(m)
-
-    async def _aplicar_pocao_atributo_monstro(self, m, item, efeito, val):
-        attr, pref, campo, bebe, _fim = self.POCOES_ATRIBUTO[efeito]
-        if int(m.get(pref + "_rodadas", 0) or 0) <= 0:
-            m[pref + "_bonus"] = max(1, int(self._rolar_dado(str(item.get(campo) or "1d4+1"))))
-        duracao = max(1, int(self._rolar_dado(str(val or "1d6+4"))))
-        m[pref + "_rodadas"] = duracao
-        self._sincronizar_hp_pocao(m)
-        await self.gm_say(T(bebe, heroi=nome_criatura(m),
-                            bonus=m.get(pref + "_bonus", 0), rodadas=duracao))
-
+    # ── Poções de atributo em MONSTRO (Gole do Gigante, Bote, Elixir, Sabedoria) ──────
+    # Mesmo esquema do veneno: o score bruto do monstro não muda; o bônus é derivado AO VIVO das
+    # chaves `<pref>_rodadas`/`<pref>_bonus` (as do herói). O PV máximo ganho é o único estado
+    # guardado (`_pocao_hp_ganho`), recalculado por _sincronizar_hp_pocao.
+    def _bonus_atributo_pocao(self, alvo, chave):
+        """Soma de aumento de score (>= 0) dado pelas poções ativas no atributo `chave`."""
+        total = 0
+        for attr, pref, _campo, _bebe, _fim in self.POCOES_ATRIBUTO.values():
+            if attr == chave and int(alvo.get(pref + "_rodadas", 0) or 0) > 0:
+                try:
+                    total += int(alvo.get(pref + "_bonus", 0) or 0)
+                except (TypeError, ValueError):
+                    pass
+        # Só aqui se consulta quem é jogador: sem poção ativa a conta não depende do estado da sala.
+        return 0 if (total <= 0 or self._eh_jogador(alvo)) else total
+
+    def _ganho_modificador_pocao(self, alvo, chave):
+        """Quanto o modificador do atributo SOBE (>= 0) com as poções ativas."""
+        b = self._bonus_atributo_pocao(alvo, chave)
+        if not b:
+            return 0
+        try:
+            base = int(alvo.get(chave, 10))
+        except (TypeError, ValueError):
+            base = 10
+        if chave == "con_":
+            f = lambda v: get_bonus_constituicao(max(0, min(25, v)))
+        else:
+            f = lambda v: mod(max(0, v))
+        return max(0, f(base + b) - f(base))
+
+    def _sincronizar_hp_pocao(self, m):
+        """PV máximo do monstro += (ganho do mod de CON x ND) enquanto o Elixir vale. Subir repõe a
+        vida (como no herói); descer só limita a vida atual ao novo máximo. Idempotente."""
+        if self._eh_jogador(m):
+            return
+        nivel_eq = max(1, int(round(monster_cr(m))))
+        alvo_ganho = self._ganho_modificador_pocao(m, "con_") * nivel_eq
+        aplicado = int(m.get("_pocao_hp_ganho", 0) or 0)
+        delta = alvo_ganho - aplicado
+        if not delta:
+            return
+        if "max_hp" not in m:
+            m["max_hp"] = max(1, int(m.get("hp", 1) or 1))
+        m["max_hp"] = max(1, int(m["max_hp"]) + delta)
+        if delta > 0:
+            m["hp"] = int(m.get("hp", 0) or 0) + delta
+        m["hp"] = min(int(m.get("hp", 1) or 1), m["max_hp"])
+        if alvo_ganho:
+            m["_pocao_hp_ganho"] = alvo_ganho
+        else:
+            m.pop("_pocao_hp_ganho", None)
+
+    async def _processar_buffs_atributo_monstro(self, m):
+        """Início do turno do monstro: avança a duração das poções de atributo e as encerra."""
+        mudou = False
+        for attr, pref, _campo, _bebe, fim in self.POCOES_ATRIBUTO.values():
+            rod = int(m.get(pref + "_rodadas", 0) or 0)
+            if rod <= 0:
+                continue
+            m[pref + "_rodadas"] = rod - 1
+            if rod - 1 <= 0:
+                m.pop(pref + "_rodadas", None)
+                m.pop(pref + "_bonus", None)
+                mudou = True
+                await self.gm_say(T(fim, alvo=nome_criatura(m)))
+        if mudou:
+            self._sincronizar_hp_pocao(m)
+
+    async def _aplicar_pocao_atributo_monstro(self, m, item, efeito, val):
+        attr, pref, campo, bebe, _fim = self.POCOES_ATRIBUTO[efeito]
+        if int(m.get(pref + "_rodadas", 0) or 0) <= 0:
+            m[pref + "_bonus"] = max(1, int(self._rolar_dado(str(item.get(campo) or "1d4+1"))))
+        duracao = max(1, int(self._rolar_dado(str(val or "1d6+4"))))
+        m[pref + "_rodadas"] = duracao
+        self._sincronizar_hp_pocao(m)
+        await self.gm_say(T(bebe, heroi=nome_criatura(m),
+                            bonus=m.get(pref + "_bonus", 0), rodadas=duracao))
+
     def _sincronizar_hp_veneno(self, m):
         """PV máximo do monstro = original - (queda do mod de CON x ND), sem nunca
         passar de 1. Idempotente: recalcula a partir dos efeitos ativos."""

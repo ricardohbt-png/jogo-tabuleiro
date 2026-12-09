@@ -99,6 +99,11 @@ class PocoesAtributoTests(unittest.TestCase):
             self.assertEqual(len(erros), 1, pid)
             self.assertEqual([i["id"] for i in m["equipment_consumables"]], [pid])
 
+    def test_sala_sem_jogadores_nao_quebra_o_calculo_de_visao(self):
+        # test_duas_cabecas monta a sala sem passar pelo __init__ (nem `players`): sem poção ativa não pode consultá-lo.
+        sala_nua = S.GameRoom.__new__(S.GameRoom)
+        self.assertGreaterEqual(S.GameRoom._get_raio_visao_monstro(sala_nua, {"base_movement": 6, "int_": 10, "dex": 10}), 1)
+
     def test_heroi_continua_alterando_o_score(self):
         r, m, erros = sala([])
         p = r.players["p0"]
