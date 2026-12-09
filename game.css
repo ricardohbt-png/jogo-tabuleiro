@@ -2601,6 +2601,8 @@ body.preview-mode #map-panel { width:100%; }
 
 /* Barra e cartão do Mestre (monstro da janela Manual) */
 .tam-pop-mestre { flex-direction: column; align-items: stretch; min-width: 240px; max-height: 50vh; overflow-y: auto; }
+/* Menu Itens: o inventário do monstro precisa de espaço para ler nomes e ver os itens equipados e guardados. */
+.tam-pop-mestre.tam-pop-inv { min-width: 440px; max-height: 76vh; }
 .tam-linha { display: grid; grid-template-columns: 18px 1fr; gap: 0 6px; align-items: baseline; text-align: left; padding: 5px 8px;
   border: 1px solid #ead4a544; border-radius: 6px; background: #1c2735cc; color: #fff5e4; cursor: pointer; font: 700 .74rem var(--font-title); }
 .tam-linha:hover:not(.is-off), .tam-linha:focus-visible { border-color: #ffd98a; }
@@ -2637,23 +2639,23 @@ body.preview-mode #map-panel { width:100%; }
 #bot-relatorio .bot-fechar { display: block; margin: 12px auto 0; }
 
 /* Inventário do monstro em slots (ficha e menu Itens do Mestre) */
-.inv-mon { display: flex; flex-direction: column; gap: 4px; }
-.inv-mon-grupo { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 4px; }
-.inv-mon-sub { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-top: 2px; }
-.inv-mon-cel { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 2px 2px;
-  border: 1px solid #5a4a2e; border-radius: 4px; background: rgba(10, 8, 5, .55); min-height: 64px; }
+.inv-mon { display: flex; flex-direction: column; gap: 6px; }
+.inv-mon-grupo { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 6px; }
+.inv-mon-sub { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-top: 2px; }
+.inv-mon-cel { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 4px 4px;
+  border: 1px solid #5a4a2e; border-radius: 4px; background: rgba(10, 8, 5, .55); min-height: 92px; }
 .inv-mon-cel.vazio { border-style: dashed; opacity: .55; }
 .inv-mon-cel.municao { border-color: #8a6a2a; }
 .inv-mon-cel.municao.especial { border-color: #7fb4ff; }
 .inv-mon-cel.usavel { cursor: pointer; border-color: #d8b25a; }
 .inv-mon-cel.usavel:hover { border-color: #ffd98a; }
 .inv-mon-cel.off { opacity: .5; }
-.inv-mon-rot { font-size: .55rem; color: #bda878; text-transform: uppercase; }
-.inv-mon-ico { font-size: 1.25rem; line-height: 1.3; }
-.inv-mon-ico img { width: 26px; height: 26px; object-fit: contain; }
-.inv-mon-nome { font-size: .6rem; text-align: center; color: #eee0c0; line-height: 1.1; max-width: 100%; overflow-wrap: anywhere; }
-.inv-mon-qtd { position: absolute; right: 3px; top: 2px; font-size: .62rem; color: #ffd98a; }
-.inv-mon-n { position: absolute; left: 3px; top: 2px; font-size: .62rem; color: #ffd98a; font-style: normal; }
+.inv-mon-rot { font-size: .68rem; color: #bda878; text-transform: uppercase; }
+.inv-mon-ico { font-size: 2rem; line-height: 1.25; }
+.inv-mon-ico img { width: 44px; height: 44px; object-fit: contain; }
+.inv-mon-nome { font-size: .8rem; text-align: center; color: #eee0c0; line-height: 1.1; max-width: 100%; overflow-wrap: anywhere; }
+.inv-mon-qtd { position: absolute; right: 4px; top: 3px; font-size: .76rem; color: #ffd98a; }
+.inv-mon-n { position: absolute; left: 4px; top: 3px; font-size: .76rem; color: #ffd98a; font-style: normal; }
 
 .mm-status{margin:4px 0 6px}
 .mm-status-chip{display:inline-block;margin:2px 4px 2px 0;padding:2px 7px;border:1px solid #66502c;background:rgba(23,18,13,.85);color:#e6dcc6;font-size:10px;border-radius:9px}

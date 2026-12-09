@@ -29664,6 +29664,7 @@ function _barraMestreLinha(e, m, ordem){
 }
 function _barraMestrePop(pop, grupo, m, menu){
   const partes = [];
+  pop.classList.toggle('tam-pop-inv', menu === 'itens');
   if(menu === 'itens'){
     // Os itens da bolsa viram células clicáveis do inventário em slots; a lista só guarda o que sobra.
     const naGrade = new Set(((GS.inventarioMonstro(m) || {}).bolsa || []).map(i => i.id));

@@ -1,5 +1,9 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Inventário do monstro maior (2026-12-09)
+
+O inventário do monstro (ficha do Mestre e menu 🎒 Itens da barra) estava pequeno demais para ler (células de 76 px, ícone de 26 px, nomes em 9,6 px). Agora as células têm no mínimo 108 px (altura 92 px), o ícone 44 px (emoji 2rem), o nome .8rem, o rótulo do espaço .68rem e as quantidades/atalhos .76rem. O menu Itens abre mais largo e mais alto (`.tam-pop-inv`: 440 px e 76vh, ligada por `_barraMestrePop` só quando o menu é Itens). A barra de ações em si não mudou de tamanho. Teste: `node tools/test_inventario_monstro_tamanho.js` (mínimos de tamanho de letra/ícone/célula: não reduza sem motivo).
+
 ### Dar item a um monstro na partida real (2026-12-09)
 
 Antes só a mesa do editor (`test_mode`) dava item de catálogo a um monstro, de propósito (item de graça numa campanha parecia trapaça). Agora o Mestre também faz isso numa partida real, pela aba **🎒 Itens** do painel (só aparece fora da mesa do editor, onde a aba Cena já cobre). Decisões do autor: o item **cai no saque** normalmente (o saque já leva à parte a bolsa e o que o Mestre vestiu, `_do_mestre`), vale **a qualquer momento** com a partida em andamento e **só o Mestre** pode. Servidor: `handle_mestre_cena_dar_item` passou a exigir `_mestre_itens_autorizado` (pid == `master_pid` e `phase == "playing"`), em vez de `_cena_autorizada` (que exige `test_mode`); as demais ações da Cena (criar, remover, teleportar, PV, largar) **continuam só na mesa do editor**. Mesmo teto de bolsa (`MONSTRO_BOLSA_MAX`), mesma recusa de item que o monstro não carrega e mesmo recálculo da ficha ao vestir. O catálogo NÃO vai no `game_state` (os jogadores também o recebem): a aba o pede por `mestre_premio_catalogo` e recebe `premio_catalogo` só o Mestre (`window._premioCat`, o mesmo do prêmio manual, com as categorias `c` e `m`). O seletor (categorias, busca, lista, dar) é `_mpSeletorItens`, compartilhado com a aba Cena. Testes: `python -X utf8 tools/test_mestre_itens_partida.py` e `node tools/test_mestre_itens_partida_cliente.js`.
@@ -1134,6 +1138,8 @@ mochila_carga custa 250 moedas, usa assets/itens/backpack.png e concede +6 espa�
 `chapeu_explorador` custa 300 moedas, ocupa o slot `head`, usa `assets/itens/chapeu_aventureiro.png` e concede +2 de visão, +1 nos ataques e +4 aos máximos de fome e sede enquanto equipado. Os bônus de sobrevivência são revertidos ao desequipar via efeitos `fome_max`/`sede_max`.
 
 `oculos_terceiro_olho` custa 650 moedas, ocupa `head`, usa `assets/itens/oculos_olho_atento.png` e concede `perception_bonus: +5` enquanto equipado. `_get_percepcao_heroi` calcula o bônus diretamente a partir do equipamento atual, afetando testes de Percepção e preservando o efeito em fichas restauradas. Está nos cinco mercadores.
+
+`oculos_olheiro` custa 800 moedas e `oculos_revelacao` custa 1.500; ambos ocupam `head`, são exclusivos do Ladino e estão nos mercadores das cidades. Concedem +2 Percepção enquanto equipados. Com Detectar Armadilhas ativo, cada inimigo oculto elegível pode ser testado uma vez por rodada no raio de visão e com linha de visão: d20 + (Percepção − 10) +2 do Ladino contra a Furtividade gravada ao esconder-se (ou 10 + modificador de DES como padrão). Sucesso revela o alvo só para o Ladino até o fim da rodada. Óculos do Olheiro não detectam Invisibilidade mágica; Óculos da Revelação usa CD 15 e tenta detectá-la com −4 no teste. Ícones: `assets/itens/oculos_olheiro.png` e `assets/itens/oculos_revelacao.png`.
 
 `chapeu_cacador` custa 200 moedas, ocupa o slot `head`, usa `assets/itens/chapeu_aventureiro.png` e concede +2 ao dano por acerto com armas corpo a corpo ou à distância enquanto equipado, pelo efeito existente `damage_bonus`.
 
