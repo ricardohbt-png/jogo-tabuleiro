@@ -26133,6 +26133,8 @@ function _mpAplicarJanela(salvar){
   host.style.width = j.w + 'px';
   host.style.height = j.estado === 'min' ? 'auto' : j.h + 'px';
   host.style.setProperty('--mp-alpha', String(j.opac));
+  const cont = host.querySelector('#hud-mestre-conteudo');
+  if(cont) cont.style.zoom = String(j.fonte);
   document.documentElement.style.setProperty('--mp-alpha', String(j.opac));
   host.classList.toggle('mp-min', j.estado === 'min');
   host.classList.toggle('mp-oculto', j.estado === 'oculto');
@@ -26161,6 +26163,8 @@ function _mpGarantirJanela(host){
     `<div class="mp-barra" data-i18n-title="ui.mestre.janela.arrastar" title="${_esc(t('ui.mestre.janela.arrastar'))}">
        <span class="mp-barra-titulo" data-i18n="ui.mestre.janela.titulo">🎲 Mestre</span>
        <input type="range" class="mp-opac" min="25" max="100" step="5" data-i18n-title="ui.mestre.janela.opacidade" title="${_esc(t('ui.mestre.janela.opacidade'))}">
+       <button type="button" class="mp-b-fonte-menos" data-i18n-title="ui.mestre.janela.fonte_menos" title="${_esc(t('ui.mestre.janela.fonte_menos'))}">A−</button>
+       <button type="button" class="mp-b-fonte-mais" data-i18n-title="ui.mestre.janela.fonte_mais" title="${_esc(t('ui.mestre.janela.fonte_mais'))}">A+</button>
        <button type="button" class="mp-b-min" data-i18n-title="ui.mestre.janela.minimizar" title="${_esc(t('ui.mestre.janela.minimizar'))}">▁</button>
        <button type="button" class="mp-b-ocultar" data-i18n-title="ui.mestre.janela.ocultar" title="${_esc(t('ui.mestre.janela.ocultar'))}">✕</button>
      </div>
@@ -26197,6 +26201,9 @@ function _mpGarantirJanela(host){
   arrastar(barra, (j0, dx, dy) => { const j = _mpJanelaAtual(); j.x = j0.x + dx; j.y = j0.y + dy; });
   arrastar(host.querySelector('.mp-alca'), (j0, dx, dy) => { const j = _mpJanelaAtual(); j.w = j0.w + dx; j.h = j0.h + dy; });
   barra.addEventListener('dblclick', ev => { if(!ev.target.closest('button,input')) _mpMudarEstado(MestrePainel.alternarMin(_mpJanelaAtual().estado)); });
+  const mudarFonte = sentido => { const j = _mpJanelaAtual(); j.fonte = MestrePainel.mudarFonte(j.fonte, sentido); _mpAplicarJanela(true); };
+  host.querySelector('.mp-b-fonte-menos').onclick = () => mudarFonte(-1);
+  host.querySelector('.mp-b-fonte-mais').onclick = () => mudarFonte(1);
   host.querySelector('.mp-b-min').onclick = () => _mpMudarEstado(MestrePainel.alternarMin(_mpJanelaAtual().estado));
   host.querySelector('.mp-b-ocultar').onclick = () => _mpMudarEstado('oculto');
   host.querySelector('.mp-opac').oninput = ev => { _mpJanelaAtual().opac = Number(ev.target.value) / 100; _mpAplicarJanela(true); };

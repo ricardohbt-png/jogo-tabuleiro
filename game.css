@@ -1914,8 +1914,11 @@ input:focus { outline: none; border-color: var(--gold); }
   width: 340px; display: none; flex-direction: column;
   /* Janela flutuante: posição/tamanho vêm do JS (src/mestrePainel.js). O fundo
      é translúcido como os cartões de jogador; --mp-alpha é o controle da barra. */
-  background: rgba(22, 31, 44, var(--mp-alpha, .55));
-  backdrop-filter: blur(6px);
+  background: rgba(22, 31, 44, var(--mp-alpha, .6));
+  /* brightness escurece o que está atrás: o texto claro mantém contraste (>= 4,5:1) mesmo sobre chão claro. */
+  backdrop-filter: blur(6px) brightness(.55);
+  /* Cores de texto próprias do painel, mais claras que as do resto do jogo (o cinza #888 dava 1,6:1 sobre chão claro). */
+  --text: #f1e9d6; --text2: #cfc7b6; --gold: #e8cc7a;
   border: 1px solid rgba(var(--gold-rgb),.35); border-radius: var(--radius);
   box-shadow: 0 4px 20px rgba(0,0,0,.5);
   font-size: .8rem; color: var(--text);
@@ -1926,17 +1929,17 @@ input:focus { outline: none; border-color: var(--gold); }
 /* Sobre chão claro o cinza apagado e o texto de botão (sem sombra herdada) sumiam. */
 #hud-mestre button, #hud-mestre select, #hud-mestre input { text-shadow: inherit; }
 #hud-mestre .mp-barra {
-  display: flex; align-items: center; gap: 6px; flex: 0 0 34px; height: 34px; padding: 0 6px 0 10px;
+  display: flex; align-items: center; gap: 5px; flex: 0 0 38px; height: 38px; padding: 0 6px 0 10px;
   cursor: grab; user-select: none; touch-action: none;
   border-bottom: 1px solid var(--border); background: rgba(0,0,0,.22);
   border-radius: var(--radius) var(--radius) 0 0;
 }
 #hud-mestre .mp-barra:active { cursor: grabbing; }
-#hud-mestre .mp-barra-titulo { flex: 1; color: var(--gold); font-size: .72rem; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
-#hud-mestre .mp-opac { width: 62px; height: 14px; accent-color: var(--gold); cursor: pointer; }
+#hud-mestre .mp-barra-titulo { flex: 1; color: var(--gold); font-size: .82rem; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+#hud-mestre .mp-opac { width: 46px; height: 14px; accent-color: var(--gold); cursor: pointer; }
 #hud-mestre .mp-barra button {
-  width: 24px; height: 24px; padding: 0; border: 1px solid var(--border2); border-radius: 5px;
-  background: rgba(0,0,0,.3); color: var(--gold); cursor: pointer; font-size: .7rem; line-height: 1;
+  min-width: 26px; height: 26px; padding: 0 4px; border: 1px solid var(--border2); border-radius: 5px;
+  background: rgba(0,0,0,.3); color: var(--gold); cursor: pointer; font-size: .78rem; font-weight: 700; line-height: 1;
 }
 #hud-mestre .mp-barra button:hover, #hud-mestre .mp-barra button:focus-visible { background: var(--border2); color: var(--text); }
 #hud-mestre-conteudo { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -1964,7 +1967,7 @@ input:focus { outline: none; border-color: var(--gold); }
 }
 #hud-mestre .mp-aba.on { opacity: 1; color: var(--gold); border-bottom-color: var(--gold); background: rgba(var(--gold-rgb),.07); }
 #hud-mestre .mp-corpo { flex: 1; overflow-y: auto; padding: 9px 10px; }
-#hud-mestre .mp-preview-legend { display:flex; flex-wrap:wrap; gap:5px 8px; margin:0 0 7px; color:var(--text); font-size:.52rem; letter-spacing:.2px; }
+#hud-mestre .mp-preview-legend { display:flex; flex-wrap:wrap; gap:5px 8px; margin:0 0 7px; color:var(--text); font-size:.62rem; letter-spacing:.2px; }
 #hud-mestre .mp-preview-legend span { display:inline-flex; align-items:center; gap:3px; }
 #hud-mestre .mp-preview-legend i { width:9px; height:9px; display:inline-block; border:1px solid currentColor; border-radius:2px; }
 #hud-mestre .mp-leg-range { background:rgba(255,54,54,.18); color:#ff7474; }
@@ -2146,7 +2149,7 @@ body[data-animation-speed="instant"] .city-gateglow { animation-duration:.001ms 
 #hud-mestre .cena-cats { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
 #hud-mestre .cena-cat { padding: 3px 7px; border: 1px solid var(--border2); border-radius: 999px; background: rgba(0,0,0,.28);
   color: var(--text); font-size: .62rem; cursor: pointer; }
-#hud-mestre .cena-cat small { opacity: .7; margin-left: 2px; }
+#hud-mestre .cena-cat small { font-size: .9em; opacity: .85; margin-left: 2px; }
 #hud-mestre .cena-cat:hover, #hud-mestre .cena-cat:focus-visible { background: var(--border2); }
 #hud-mestre .cena-cat.on { color: var(--gold); border-color: var(--gold); background: rgba(var(--gold-rgb),.14); }
 #hud-mestre .mestre-lista { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
