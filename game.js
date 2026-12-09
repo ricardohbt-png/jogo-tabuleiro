@@ -26104,6 +26104,103 @@ function _redrawMasterSelection(){
   else if(!mode3D) renderMap(GS.gameState);
 }
 
+// ── Janela flutuante do Mestre (mover, redimensionar, minimizar, ocultar, G) ──
+// Lógica pura em src/mestrePainel.js; aqui só eventos e estilos. A barra e a
+// alça vivem num esqueleto criado uma vez: só #hud-mestre-conteudo é reescrito
+// a cada estado.
+const _MP_JANELA_CHAVE = 'lfh_mestre_janela';
+let _mpJanela = null;
+
+function _mpConteudo(host){ return host.querySelector('#hud-mestre-conteudo') || host; }
+
+function _mpJanelaAtual(){
+  if(!_mpJanela){
+    let raw = null;
+    try { raw = localStorage.getItem(_MP_JANELA_CHAVE); } catch(e) {}
+    _mpJanela = MestrePainel.ler(raw, window.innerWidth, window.innerHeight);
+  }
+  return _mpJanela;
+}
+
+function _mpAplicarJanela(salvar){
+  const host = document.getElementById('hud-mestre');
+  if(!host) return;
+  const j = _mpJanela = MestrePainel.ajustar(_mpJanelaAtual(), window.innerWidth, window.innerHeight);
+  host.style.left = j.x + 'px'; host.style.top = j.y + 'px';
+  host.style.right = 'auto'; host.style.bottom = 'auto';
+  host.style.width = j.w + 'px';
+  host.style.height = j.estado === 'min' ? 'auto' : j.h + 'px';
+  host.style.setProperty('--mp-alpha', String(j.opac));
+  host.classList.toggle('mp-min', j.estado === 'min');
+  host.classList.toggle('mp-oculto', j.estado === 'oculto');
+  const rng = host.querySelector('.mp-opac');
+  if(rng && document.activeElement !== rng) rng.value = String(Math.round(j.opac * 100));
+  if(salvar){ try { localStorage.setItem(_MP_JANELA_CHAVE, MestrePainel.serializar(j)); } catch(e) {} }
+}
+
+function _mpMudarEstado(estado){
+  _mpJanelaAtual().estado = estado;
+  _mpAplicarJanela(true);
+}
+
+// Alterna o painel pelo atalho G; só tem efeito para o Mestre dentro da masmorra.
+function _mpAlternarG(){
+  const host = document.getElementById('hud-mestre');
+  if(!host || !host.classList.contains('aberto')) return false;
+  _mpMudarEstado(MestrePainel.alternarG(_mpJanelaAtual().estado));
+  return true;
+}
+
+function _mpGarantirJanela(host){
+  if(host.dataset.janela) return;
+  host.dataset.janela = '1';
+  host.innerHTML =
+    `<div class="mp-barra" data-i18n-title="ui.mestre.janela.arrastar" title="${_esc(t('ui.mestre.janela.arrastar'))}">
+       <span class="mp-barra-titulo" data-i18n="ui.mestre.janela.titulo">🎲 Mestre</span>
+       <input type="range" class="mp-opac" min="25" max="100" step="5" data-i18n-title="ui.mestre.janela.opacidade" title="${_esc(t('ui.mestre.janela.opacidade'))}">
+       <button type="button" class="mp-b-min" data-i18n-title="ui.mestre.janela.minimizar" title="${_esc(t('ui.mestre.janela.minimizar'))}">▁</button>
+       <button type="button" class="mp-b-ocultar" data-i18n-title="ui.mestre.janela.ocultar" title="${_esc(t('ui.mestre.janela.ocultar'))}">✕</button>
+     </div>
+     <div id="hud-mestre-conteudo"></div>
+     <div class="mp-alca" data-i18n-title="ui.mestre.janela.redimensionar" title="${_esc(t('ui.mestre.janela.redimensionar'))}"></div>`;
+  const pilula = document.createElement('button');
+  pilula.id = 'hud-mestre-pilula';
+  pilula.type = 'button';
+  pilula.setAttribute('data-i18n', 'ui.mestre.janela.pilula');
+  pilula.textContent = t('ui.mestre.janela.pilula');
+  pilula.onclick = () => _mpMudarEstado('aberto');
+  host.after(pilula);
+
+  const barra = host.querySelector('.mp-barra');
+  const arrastar = (alvo, aoMover) => {
+    alvo.addEventListener('pointerdown', ev => {
+      if(ev.button !== 0 || ev.target.closest('button,input')) return;
+      const j0 = {..._mpJanelaAtual()};
+      const x0 = ev.clientX, y0 = ev.clientY;
+      alvo.setPointerCapture(ev.pointerId);
+      const mover = e => { aoMover(j0, e.clientX - x0, e.clientY - y0); _mpAplicarJanela(false); };
+      const fim = () => {
+        alvo.removeEventListener('pointermove', mover);
+        alvo.removeEventListener('pointerup', fim);
+        alvo.removeEventListener('pointercancel', fim);
+        _mpAplicarJanela(true);
+      };
+      alvo.addEventListener('pointermove', mover);
+      alvo.addEventListener('pointerup', fim);
+      alvo.addEventListener('pointercancel', fim);
+      ev.preventDefault();
+    });
+  };
+  arrastar(barra, (j0, dx, dy) => { const j = _mpJanelaAtual(); j.x = j0.x + dx; j.y = j0.y + dy; });
+  arrastar(host.querySelector('.mp-alca'), (j0, dx, dy) => { const j = _mpJanelaAtual(); j.w = j0.w + dx; j.h = j0.h + dy; });
+  barra.addEventListener('dblclick', ev => { if(!ev.target.closest('button,input')) _mpMudarEstado(MestrePainel.alternarMin(_mpJanelaAtual().estado)); });
+  host.querySelector('.mp-b-min').onclick = () => _mpMudarEstado(MestrePainel.alternarMin(_mpJanelaAtual().estado));
+  host.querySelector('.mp-b-ocultar').onclick = () => _mpMudarEstado('oculto');
+  host.querySelector('.mp-opac').oninput = ev => { _mpJanelaAtual().opac = Number(ev.target.value) / 100; _mpAplicarJanela(true); };
+  window.addEventListener('resize', () => _mpAplicarJanela(false));
+  _mpAplicarJanela(false);
+}
+
 function renderMasterPanel(state){
   if(!state) return;
   let host = document.getElementById('hud-mestre');
@@ -26112,6 +26209,7 @@ function renderMasterPanel(state){
     host.id = 'hud-mestre';
     document.body.appendChild(host);
   }
+  _mpGarantirJanela(host);
   host.classList.add('aberto');
 
   const mm = GS.masterManual();
@@ -26166,7 +26264,7 @@ function renderMasterPanel(state){
        <button class="mp-aba${aba==='mestre'?' on':''}"   data-aba="mestre" data-i18n="ui.mestre.mestre">⚠️ Mestre</button>
        ${state.test_mode ? `<button class="mp-aba${aba==='cena'?' on':''}" data-aba="cena">${t('ui.mestre.cena.aba')}</button>` : ''}
      </div>`;
-  host.innerHTML =
+  _mpConteudo(host).innerHTML =
     abas +
      `<div class="mp-corpo"><div class="mp-preview-legend"><span><i class="mp-leg-range"></i> <span data-i18n="ui.mestre.alcance">alcance</span></span><span><i class="mp-leg-zone"></i> <span data-i18n="ui.mestre.area_efetiva">área efetiva</span></span><span><i class="mp-leg-foot"></i> <span data-i18n="ui.mestre.ocupacao">ocupação</span></span></div>${corpo}${_mpHistoricoAcoes(state)}</div>` +
     (tc?.active
@@ -35526,6 +35624,12 @@ document.addEventListener('keydown', e=>{
   if(e.key==='Escape'){
     const mm = document.getElementById('minimapa-cr');
     if(mm && mm.style.display !== 'none'){ mm.style.display = 'none'; e.preventDefault(); return; }
+  }
+  // G mostra/esconde o painel do Mestre (só Mestre, fora de campos de texto)
+  if((e.key === 'g' || e.key === 'G') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && GS.isMaster()){
+    const alvoG = e.target;
+    if(!(alvoG && (alvoG.tagName === 'SELECT' || alvoG.tagName === 'INPUT' || alvoG.tagName === 'TEXTAREA' || alvoG.isContentEditable))
+       && _mpAlternarG()){ e.preventDefault(); return; }
   }
   // R resets the 3D camera regardless of turn state
   if((e.key === 'r' || e.key === 'R') && mode3D){

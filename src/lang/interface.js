@@ -8140,6 +8140,34 @@ window.LANG_INTERFACE = {
     "en": "{disp} attack(s) available; {gastos} used",
     "pt": "{disp} ataque(s) disponível(is); {gastos} gasto(s)"
   },
+  "ui.mestre.janela.titulo": {
+    "en": "🎲 Master",
+    "pt": "🎲 Mestre"
+  },
+  "ui.mestre.janela.arrastar": {
+    "en": "Drag to move · double-click to minimize",
+    "pt": "Arraste para mover · duplo clique para minimizar"
+  },
+  "ui.mestre.janela.opacidade": {
+    "en": "Panel opacity",
+    "pt": "Opacidade do painel"
+  },
+  "ui.mestre.janela.minimizar": {
+    "en": "Minimize / restore",
+    "pt": "Minimizar / restaurar"
+  },
+  "ui.mestre.janela.ocultar": {
+    "en": "Hide panel (G shows it again)",
+    "pt": "Esconder painel (G mostra de novo)"
+  },
+  "ui.mestre.janela.redimensionar": {
+    "en": "Drag to resize",
+    "pt": "Arraste para redimensionar"
+  },
+  "ui.mestre.janela.pilula": {
+    "en": "🎲 Master · G",
+    "pt": "🎲 Mestre · G"
+  },
   "ui.mestre.ativo": {
     "en": "🎯 Active",
     "pt": "🎯 Ativo"
