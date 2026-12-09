@@ -2402,7 +2402,7 @@ function _refreshCityLocation(msg){
   // Pontos criados no editor de cidades. Os prédios nativos continuam usando
   // seus hotspots; estes adicionais podem apontar para qualquer loja existente.
   const pointMeta = {
-    ferreiro:{emoji:'⚒'}, mercador:{emoji:'🛒'}, templo:{emoji:'⛪'},
+    ferreiro:{emoji:'⚒'}, mercador:{emoji:'🛒'}, arcanus:{emoji:'🔮'}, templo:{emoji:'⛪'},
     taverna:{emoji:'🍺'}, guilda:{emoji:'⚔'}, caravana:{emoji:'🧭'},
     dungeon:{emoji:'🚪'}, cena:{emoji:'💬'}, refugio:{emoji:'🏰'}
   };
@@ -3181,7 +3181,7 @@ function openShop(pointId, type, sceneOverride){
   GS.activeScene = scene ? sceneId : null;
   GS.shopTabIdx = 0;
   const modal=$('shop-modal'); if(!modal) return;
-  modal.classList.toggle('shop-mercador', shopId==='mercador');
+  modal.classList.toggle('shop-mercador', shopId==='mercador' || shopId==='arcanus');
   modal.classList.toggle('shop-taverna', shopId==='taverna');
   modal.classList.add('open');
   // Ponto sem loja (tipo `cena`): título/subtítulo vêm da própria cena.
@@ -3199,8 +3199,10 @@ function openShop(pointId, type, sceneOverride){
     ? ['armas','arcos_bestas','armaduras','escudos','municao','reparar','vender']
     : shopId==='mercador'
     ? GS.ABAS_MERCADOR
+    : shopId==='arcanus'
+    ? ['grimorios','consumiveis','pergaminhos']
     : shopId==='templo'
-    ? ['comprar','servicos']
+    ? ['comprar','equipamentos','servicos']
     : shopId==='taverna'
     ? ['alimentos']
     : []).map(k => t('ui.loja.aba.' + k));
@@ -3512,12 +3514,17 @@ function _renderShopItems(){
     // Cada item pertence a uma aba só (GS.abaMercadorDoItem): nada aparece em duas nem some.
     const idAba=GS.ABAS_MERCADOR[aba];
     items=(shops.mercador||[]).filter(item=>GS.abaMercadorDoItem(item)===idAba);
+  } else if(GS.activeShop==='arcanus') {
+    const idAba=['grimorios','consumiveis','pergaminhos'][aba];
+    items=(shops.arcanus||[]).filter(item=>GS.abaMercadorDoItem(item)===idAba);
   } else if(GS.activeShop==='templo') {
     const temploItems=shops.templo||[];
     const servicos=new Set(['full_heal','bless','cleanse']);
     items=aba===1
-      ? temploItems.filter(item=>servicos.has(item.effect))
-      : temploItems.filter(item=>!servicos.has(item.effect));
+      ? temploItems.filter(item=>!!item.item_slot)
+      : aba===2
+        ? temploItems.filter(item=>servicos.has(item.effect))
+        : temploItems.filter(item=>!servicos.has(item.effect) && !item.item_slot);
   } else {
     items=shops[GS.activeShop]||[];
   }
@@ -3527,7 +3534,7 @@ function _renderShopItems(){
   const list=$('shop-items-list'); if(!list) return;
   // Cura Completa do Templo é serviço de GRUPO: o preço vem dos PV que faltam (plano puro do GS).
   const planoCura=GS.planoCuraGrupoTemplo(GS.cityState, GS.myPid);
-  if(!items.length && GS.activeShop==='mercador'){
+  if(!items.length && (GS.activeShop==='mercador' || GS.activeShop==='arcanus')){
     // Cada cidade vende um conjunto: uma aba pode ficar sem itens ali.
     list.innerHTML=`<div class="shop-vazio" style="padding:18px 6px;text-align:center;color:var(--text2);font-size:.8rem;">${t('ui.loja.aba_vazia')}</div>`;
     return;
@@ -3579,7 +3586,7 @@ function _renderShopItems(){
     if(item.effect === 'scroll') aplicarTooltipPergaminho(rows[idx], item);
     else aplicarTooltipAoItemDados(rows[idx], item);
   });
-  if(shopKey === 'templo' && aba===1 && myP && (myP.maldicoes||[]).length){
+  if(shopKey === 'templo' && aba===2 && myP && (myP.maldicoes||[]).length){
     // Os nomes das maldições saíram do mapa {id: 'texto'} e viraram chaves
     // ui.maldicao.<id> — maldição não é família de catálogo (ver CLAUDE.md,
     // etapa 4c), então não há cat.* e o caminho é o _rotulo.
@@ -3590,7 +3597,7 @@ function _renderShopItems(){
   }
   // Ressurreição: com o grupo na cidade ou, com ele ainda na masmorra, para quem
   // saiu pela escada e está comprando (o ressuscitado volta junto com ele).
-  if(shopKey === 'templo' && aba===1 && myP?.alive
+  if(shopKey === 'templo' && aba===2 && myP?.alive
       && (GS.cityState.phase==='city' || GS.faseForaDe(myP)==='cidade')){
     const herois=GS.cityState.players.filter(p=>p.class_id&&!p.is_master&&!p.test_hero);
     const mortos=herois.filter(p=>!p.alive&&p.id!==GS.myPid);
@@ -33106,6 +33113,12 @@ function _modificadoresTemporariosStatus(p){
   if(Number(p.barreira_arcana_rodadas || 0) > 0){
     add(S('barreira_arcana'), S('barreira_arcana_ef', {
       n: Number(p.barreira_arcana_reducao || 0), r: Number(p.barreira_arcana_rodadas)}));
+  }
+  if(Number(p.misericordia_barreira_rodadas || 0) > 0
+      && Number(p.barreira_arcana_rodadas || 0) <= 0){
+    add(S('barreira_misericordia'), S('barreira_misericordia_ef', {
+      n: Number(p.misericordia_barreira_reducao || 3),
+      r: Number(p.misericordia_barreira_rodadas)}));
   }
   if(p.tecnica_buff_dano_arma) add(S('brutalidade'), S('brutalidade_ef', {n: p.tecnica_buff_dano_arma}));
   if(p.tecnica_mira_perfeita) add(S('mira_perfeita'), S('mira_perfeita_ef'));

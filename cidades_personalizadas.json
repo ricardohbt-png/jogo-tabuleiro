@@ -8,6 +8,33 @@
       "x": 30.0,
       "y": 50.0,
       "servicos": true
+    },
+    {
+      "id": "porto_saledo",
+      "nome": "Porto Saledo",
+      "tipo": "cidade",
+      "imagem": "assets/city/porto_saledo.png",
+      "x": 29.0,
+      "y": 8.0,
+      "servicos": true
+    },
+    {
+      "id": "sal_do_sul",
+      "nome": "Sal do Sul",
+      "tipo": "cidade",
+      "imagem": "assets/city/sal_do_sul.png",
+      "x": 29.0,
+      "y": 64.0,
+      "servicos": true
+    },
+    {
+      "id": "rio_salgado",
+      "nome": "Rio Salgado",
+      "tipo": "cidade",
+      "imagem": "assets/city/rio_salgado.png",
+      "x": 74.0,
+      "y": 77.0,
+      "servicos": true
     }
   ],
   "overrides": {
@@ -93,6 +120,114 @@
       "to": "vila_dos_charcos",
       "fome": 20,
       "sede": 20
+    },
+    {
+      "from": "porto_saledo",
+      "to": "graciero",
+      "fome": 16,
+      "sede": 16
+    },
+    {
+      "from": "porto_saledo",
+      "to": "vila_riacho",
+      "fome": 20,
+      "sede": 20
+    },
+    {
+      "from": "porto_saledo",
+      "to": "alva_e_luz",
+      "fome": 22,
+      "sede": 22
+    },
+    {
+      "from": "porto_saledo",
+      "to": "vila_corvin",
+      "fome": 24,
+      "sede": 24
+    },
+    {
+      "from": "porto_saledo",
+      "to": "vila_dos_charcos",
+      "fome": 27,
+      "sede": 27
+    },
+    {
+      "from": "sal_do_sul",
+      "to": "alva_e_luz",
+      "fome": 18,
+      "sede": 18
+    },
+    {
+      "from": "sal_do_sul",
+      "to": "vila_riacho",
+      "fome": 22,
+      "sede": 22
+    },
+    {
+      "from": "sal_do_sul",
+      "to": "vila_corvin",
+      "fome": 28,
+      "sede": 28
+    },
+    {
+      "from": "sal_do_sul",
+      "to": "graciero",
+      "fome": 20,
+      "sede": 20
+    },
+    {
+      "from": "sal_do_sul",
+      "to": "vila_dos_charcos",
+      "fome": 12,
+      "sede": 12
+    },
+    {
+      "from": "sal_do_sul",
+      "to": "porto_saledo",
+      "fome": 28,
+      "sede": 28
+    },
+    {
+      "from": "rio_salgado",
+      "to": "alva_e_luz",
+      "fome": 20,
+      "sede": 20
+    },
+    {
+      "from": "rio_salgado",
+      "to": "vila_riacho",
+      "fome": 16,
+      "sede": 16
+    },
+    {
+      "from": "rio_salgado",
+      "to": "vila_corvin",
+      "fome": 26,
+      "sede": 26
+    },
+    {
+      "from": "rio_salgado",
+      "to": "graciero",
+      "fome": 24,
+      "sede": 24
+    },
+    {
+      "from": "rio_salgado",
+      "to": "vila_dos_charcos",
+      "fome": 14,
+      "sede": 14
+    },
+    {
+      "from": "rio_salgado",
+      "to": "porto_saledo",
+      "fome": 32,
+      "sede": 32
+    },
+    {
+      "from": "rio_salgado",
+      "to": "sal_do_sul",
+      "fome": 22,
+      "sede": 22
     }
   ]
 }

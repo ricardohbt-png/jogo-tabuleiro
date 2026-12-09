@@ -2542,6 +2542,22 @@ window.LANG_CATALOGO = {
     "en": "Endless Journey Amulet",
     "pt": "Amuleto da Jornada Infindável"
   },
+  "cat.item.medalhao_intercessao.desc": {
+    "en": "Cleric only. When an ally within 4 squares takes attack damage, you may use a reaction to reduce that hit by 1d4+2 (minimum 0). 5-round cooldown; declining does not start it.",
+    "pt": "Exclusivo do Clérigo. Quando um aliado a até 4 casas sofre dano de um ataque, você pode usar uma reação para reduzir aquele dano em 1d4+2 (mínimo 0). Recarga de 5 rodadas; recusar não inicia a recarga."
+  },
+  "cat.item.medalhao_intercessao.nome": {
+    "en": "Medal of Intercession",
+    "pt": "Medalhão da Intercessão"
+  },
+  "cat.item.reliquario_misericordia.desc": {
+    "en": "Cleric and Paladin only. When Cure, Mass Cure, or Lay on Hands restores HP, each ally actually healed gains 3 physical damage reduction for 2 rounds. Does not stack with another Mercy Barrier or Arcane Barrier; Arcane Barrier takes precedence. One 8-round cooldown applies to all targets; no extra Hunger or Thirst cost.",
+    "pt": "Exclusivo do Clérigo e do Paladino. Quando Cura, Cura em Massa ou Imposição das Mãos recupera PV, cada aliado curado recebe redução 3 contra cada instância de dano físico por 2 rodadas. Não acumula com outra Barreira da Misericórdia nem com a Barreira Arcana, que prevalece. Uma recarga de 8 rodadas vale para todos os alvos; sem custo adicional de fome ou sede."
+  },
+  "cat.item.reliquario_misericordia.nome": {
+    "en": "Reliquary of Mercy",
+    "pt": "Relicário da Misericórdia"
+  },
   "cat.item.amuleto_sorte_menor.desc": {
     "en": "+2 maximum HP while equipped.",
     "pt": "+2 de vida máxima enquanto equipado."
@@ -4981,6 +4997,22 @@ window.LANG_CATALOGO = {
   "cat.item.lampada_vigilia_arcana.nome": {
     "en": "Arcane Vigil Lamp",
     "pt": "Lâmpada da Vigília Arcana"
+  },
+  "cat.item.cirio_alva.desc": {
+    "en": "While equipped in the shield hand, grants +1 vision and continuously reveals shadow-hidden creatures to the party within 3 squares of the bearer. Requires line of sight and does not end concealment; the target becomes hidden again outside the radius. Usable by all heroes.",
+    "pt": "Enquanto equipado na mão do escudo, concede +1 casa de visão e revela continuamente para o grupo criaturas ocultas nas sombras num raio de 3 casas ao redor do portador. Exige linha de visão e não encerra a ocultação; o alvo volta a ficar oculto fora do raio. Pode ser usado por todos os heróis."
+  },
+  "cat.item.cirio_alva.nome": {
+    "en": "Alva Censer",
+    "pt": "Círio de Alva"
+  },
+  "cat.item.cirio_maior_alva.desc": {
+    "en": "While equipped in the shield hand, grants +2 vision and continuously reveals shadow-hidden creatures to the party within 4 squares of the bearer. Requires line of sight and does not end concealment; the target becomes hidden again outside the radius. Usable by all heroes.",
+    "pt": "Enquanto equipado na mão do escudo, concede +2 casas de visão e revela continuamente para o grupo criaturas ocultas nas sombras num raio de 4 casas ao redor do portador. Exige linha de visão e não encerra a ocultação; o alvo volta a ficar oculto fora do raio. Pode ser usado por todos os heróis."
+  },
+  "cat.item.cirio_maior_alva.nome": {
+    "en": "Greater Alva Censer",
+    "pt": "Círio Maior de Alva"
   },
   "cat.item.lanca.desc": {
     "en": "Spear: 1d8 piercing damage, using Strength. Range: 2 orthogonal squares ahead or 1 adjacent diagonal square. Can also be thrown up to 4 squares.",

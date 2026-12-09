@@ -26,6 +26,8 @@
     mercador: { label:"🛒 Mercador", sources:["mercador"], tabs:[
       ["geral","Itens gerais"], ["venenos","Venenos"], ["arremessaveis","Arremessáveis"],
       ["acessorios","Acessórios"], ["instrumentos","Instrumentos"] ] },
+    arcanus: { label:"🔮 Arcanus", sources:["arcanus"], tabs:[
+      ["grimorios","Grimórios"], ["pocoes","Poções"] ] },
     templo: { label:"⛪ Templo", sources:["templo"], tabs:[["templo","Itens sagrados"]] },
     taverna: { label:"🍺 Taverna", sources:["taverna"], tabs:[["taverna","Comidas e bebidas"]] },
   };
@@ -39,11 +41,13 @@
   function city() { return (config.cities || []).find(c => c.id === cityId) || {}; }
   function stock() { return config.stock[cityId] || (config.stock[cityId] = {}); }
   function store() { return STORES[storeId] || STORES.ferreiro; }
-  function sourceForTab() { return storeId === "mercador" ? "mercador" : tabId; }
+  function sourceForTab() { return storeId === "mercador" ? "mercador" : storeId === "arcanus" ? "arcanus" : tabId; }
   function itemsForTab() {
     const source = sourceForTab();
     let all = (config.catalog || []).filter(i => i.shop === source);
     if (storeId === "mercador") all = all.filter(merchantTab[tabId] || merchantTab.geral);
+    if (storeId === "arcanus") all = all.filter(i => tabId === "grimorios"
+      ? i.effect === "grimoire" : i.item_type === "potion");
     return all;
   }
   function storeActive(id) { return STORES[id].sources.some(source => Array.isArray(stock()[source])); }
@@ -315,7 +319,7 @@
     const c = city();
     const cityScenes = (config.scenes || {})[cityId] || {};
     const points = (config.city_points || (config.city_points = {}))[cityId] || ((config.city_points || (config.city_points = {}))[cityId] = {});
-    const types = {ferreiro:'Ferreiro', mercador:'Mercador', templo:'Templo', taverna:'Taverna', guilda:'Guilda', caravana:'Caravana de Viagem', cena:'Local de conversa', refugio:'Refúgio dos Heróis'};
+    const types = {ferreiro:'Ferreiro', mercador:'Mercado', arcanus:'Arcanus', templo:'Templo', taverna:'Taverna', guilda:'Guilda', caravana:'Caravana de Viagem', cena:'Local de conversa', refugio:'Refúgio dos Heróis'};
     // `dungeon` NÃO entra no dropdown: o tipo só se obtém pelo botão dedicado,
     // que é o que mantém as duas opções de criação realmente separadas.
     const rotulos = Object.assign({dungeon:'Entrada de masmorra'}, types);

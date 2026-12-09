@@ -770,6 +770,10 @@ O Bandido (`bandido`) sorteia a proteção independentemente da arma: sem armadu
 
 `bracelete_guarda_reflexa` (1.400 moedas, reduz `1d8`) e `bracelete_guarda_reflexa_maior` (3.000 moedas, reduz `2d8`) são itens mágicos vendidos no Mercador e equipados nos slots `ring1`/`ring2`. Após um ataque direto acertar um herói equipado, o servidor pergunta se ele quer ativar; aceitar rola a redução (dano mínimo 0) e inicia recarga de 8 rodadas no bracelete usado. Recusar ou não responder em 12 segundos não consome a reação nem inicia recarga. Magias, armadilhas e outras fontes que não sejam ataques (`is_attack`) não oferecem a reação. Ambos usam `assets/itens magicos/bracelete_guarda_reflexa.png` e o protocolo visual de confirmação `sorte_reacao`; os campos de regra também são exportados para `tools/editor_catalog.js`.
 
+`medalhao_intercessao` (600 moedas) é exclusivo do Clérigo, ocupa um slot `item` e só é vendido na aba **Equipamentos** do Templo de Alva e Luz. Depois de um ataque acertar um herói e das reduções próprias do alvo, um Clérigo diferente, equipado e conectado, a até 4 casas (distância Chebyshev), pode optar por reduzir aquele golpe em `1d4+2` (mínimo 0). Se houver mais de um Clérigo elegível, recebe a oferta o mais próximo; empates são resolvidos pelo id. Usa o protocolo de reação `sorte_reacao`; recusar ou não responder em 12 segundos não consome a recarga, que é de 5 rodadas e começa apenas ao aceitar. Ícone RGBA: `assets/itens/medalhao_intercessao.png`.
+
+`reliquario_misericordia` (1.500 moedas), exclusivo de Clérigo e Paladino, fica no slot de acessório `item` e no estoque de Equipamentos do Templo de Alva e Luz. Após Cura, Cura em Massa ou Imposição das Mãos recuperar PV, cada herói efetivamente curado recebe redução de 3 por instância de dano físico por 2 rodadas. A Cura em Massa pode proteger todos os aliados que recuperarem PV. A recarga de 8 rodadas é por relicário equipado e começa se ao menos um alvo elegível receber a barreira; não custa fome/sede extra. Não acumula: Barreira Arcana prevalece enquanto ativa, e barreiras iguais já ativas não são renovadas. A redução é aplicada no funil comum de barreiras para jogadores, incluindo ataques diretos e dano indireto, somente ao tipo físico. Ícone RGBA: `assets/itens/reliquario_misericordia.png`.
+
 ### Juntar pilhas de munição (2026-11-01)
 
 No inventário, soltar uma pilha de flechas/virotes sobre outra **igual** (mesmo `_ammo_stack_key`: item, tipo, propriedades do disparo e a mesma combinação de venenos) junta as duas: mensagem `juntar_municao {origem, destino}`, cada lado `{bolsa: i}` ou `{equip: "off_hand"}`, tratada por `handle_juntar_municao` (ação livre, cidade ou masmorra). O destino enche até seu limite (20 na bolsa e na mão secundária) e a origem fica com o que sobrou; a origem vazia sai da bolsa ou da mão secundária. Pilhas diferentes não se juntam: entre dois espaços da bolsa o servidor reordena, como antes. No cliente, `GS.mesmaPilhaMunicao(a, b)` (puro, `src/gameState.js`) espelha a chave do servidor (**mudou `_AMMO_STACK_FIELDS` ou `_ammo_stack_key`, mude o espelho**) e o `inventoryModal.js` o usa para decidir entre juntar e equipar/reordenar/desequipar. Testes: `python -X utf8 tools/test_juntar_municao.py` e `tools/test_juntar_municao_espelho.py` (paridade cliente × servidor).
@@ -1638,6 +1642,17 @@ revelação. Ícone: `assets/itens/lampada_vigilia_arcana.png`; item nos estoque
 mercador em `city_shops.json`. Regressões: `python -X utf8
 tools/test_lampada_vigilia_arcana.py` e `node
 tools/test_lampada_vigilia_arcana_cliente.js`.
+
+### Círios de Alva (2026-12-08)
+
+Equipamentos utilizáveis por todos os heróis, vendidos na aba Equipamentos do
+Templo de Alva e Luz. `cirio_alva` custa 650 moedas, ocupa a mão do escudo,
+concede +1 visão e revela continuamente ao grupo criaturas `invisivel_sombras`
+em raio Chebyshev 3; `cirio_maior_alva` custa 1200, concede +2 visão e usa
+raio 4. Ambas as auras são centradas no portador, exigem linha de visão e não encerram a
+ocultação; a revelação é derivada pelo mesmo metadado da Lâmpada da Vigília
+Arcana. Ícones: `assets/itens/cirio_alva.png` e
+`assets/itens/cirio_maior_alva.png`.
 
 ### Cálice de Éter (2026-10-18)
 
@@ -6087,6 +6102,16 @@ dobrado a cada círculo. O molde `grimorio_bau` é materializado com conteúdo
 aleatório fixo ao criar o baú; o editor o recebe pelo catálogo exportado.
 Ícone: `assets/itens/grimorio.png`. Regressões: `tools/test_grimorio.py` e
 `tools/test_grimorio_cliente.js`.
+
+**Breviário Sagrado (2026-12-08):** usa `effect: "grimoire"` e `gear.off_hand`,
+mas é exclusivo do Clérigo e só libera magias cujo catálogo inclui `cleric`.
+Há uma oferta individual por magia de 1º, 2º e 3º círculos, com os preços
+comuns por círculo (75/300/1.000 moedas). Os de 1º círculo entram na aba
+Livros de Magia de todos os mercados; os de 2º e 3º círculos ficam na aba
+Equipamentos do Templo de Alva e Luz. Todos os templos mostram a aba
+Equipamentos, que lista itens com `item_slot` no estoque local; serviços ficam
+na terceira aba. Ícone: `assets/itens/breviario_sagrado.png`. O livro equipado
+concede apenas a magia fixa listada e usa espaços normais de conjuração.
 
 ### Poção de Invisibilidade (2026-10-17)
 

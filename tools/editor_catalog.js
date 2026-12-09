@@ -18295,6 +18295,32 @@ window.EDITOR_CATALOG = {
       "descricao": "Ação bônus. Por 10 rodadas, revela para o grupo criaturas ocultas nas sombras em um raio móvel de 3 casas ao redor de qualquer herói ativo. A revelação não encerra a ocultação; a criatura deixa de ser vista ao sair do raio ou ao fim da duração."
     },
     {
+      "id": "cirio_alva",
+      "name": "Círio de Alva",
+      "emoji": "🏮",
+      "icon": "assets/itens/cirio_alva.png",
+      "price": 650,
+      "magical": true,
+      "item_slot": "off_hand",
+      "effect": "vision",
+      "value": 1,
+      "hidden_reveal_radius": 3,
+      "descricao": "Enquanto equipado na mão do escudo, concede +1 casa de visão e revela continuamente para o grupo criaturas ocultas nas sombras num raio de 3 casas ao redor do portador. A revelação respeita linha de visão e não encerra a ocultação; o alvo volta a ficar oculto ao sair do raio."
+    },
+    {
+      "id": "cirio_maior_alva",
+      "name": "Círio Maior de Alva",
+      "emoji": "🏮",
+      "icon": "assets/itens/cirio_maior_alva.png",
+      "price": 1200,
+      "magical": true,
+      "item_slot": "off_hand",
+      "effect": "vision",
+      "value": 2,
+      "hidden_reveal_radius": 4,
+      "descricao": "Enquanto equipado na mão do escudo, concede +2 casas de visão e revela continuamente para o grupo criaturas ocultas nas sombras num raio de 4 casas ao redor do portador. A revelação respeita linha de visão e não encerra a ocultação; o alvo volta a ficar oculto ao sair do raio."
+    },
+    {
       "id": "ignus_fatus",
       "name": "Ignus Fatus",
       "emoji": "👻",
@@ -18627,6 +18653,36 @@ window.EDITOR_CATALOG = {
       "effect": "spell_range",
       "value": 1,
       "descricao": "+1 quadrado ao alcance de lançamento das magias enquanto equipado."
+    },
+    {
+      "id": "medalhao_intercessao",
+      "name": "Medalhão da Intercessão",
+      "emoji": "📿",
+      "icon": "assets/itens/medalhao_intercessao.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "price": 600,
+      "magical": true,
+      "item_slot": "item",
+      "intercession_reaction_die": "1d4+2",
+      "intercession_reaction_range": 4,
+      "intercession_reaction_cooldown": 5,
+      "descricao": "Exclusivo do Clérigo. Quando um aliado a até 4 casas sofre dano de um ataque, você pode usar uma reação para reduzir aquele dano em 1d4+2 (mínimo 0). Recarga de 5 rodadas; recusar não inicia a recarga."
+    },
+    {
+      "id": "reliquario_misericordia",
+      "name": "Relicário da Misericórdia",
+      "emoji": "✝️",
+      "icon": "assets/itens/reliquario_misericordia.png",
+      "allowed_classes": ["cleric", "paladin"],
+      "price": 1500,
+      "magical": true,
+      "item_slot": "item",
+      "misericordia_reduction": 3,
+      "misericordia_duration": 2,
+      "misericordia_cooldown": 8,
+      "descricao": "Exclusivo do Clérigo e do Paladino. Quando uma Cura, Cura em Massa ou Imposição das Mãos recupera PV, cada aliado curado recebe redução 3 contra cada instância de dano físico por 2 rodadas. Não acumula com outra Barreira da Misericórdia nem com a Barreira Arcana, que prevalece. Uma recarga de 8 rodadas vale para todos os alvos; sem custo adicional de fome ou sede."
     },
     {
       "id": "ultimo_suspiro",

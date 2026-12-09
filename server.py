@@ -921,7 +921,7 @@ def _load_city_map_points():
                 x, y = float(point.get("x")), float(point.get("y"))
                 if 0 <= x <= 100 and 0 <= y <= 100:
                     item = {"x": x, "y": y}
-                    if str(point.get("type") or "") in {"ferreiro", "mercador", "templo", "taverna", "guilda", "dungeon", "caravana", "cena", "refugio"}:
+                    if str(point.get("type") or "") in {"ferreiro", "mercador", "arcanus", "templo", "taverna", "guilda", "dungeon", "caravana", "cena", "refugio"}:
                         item["type"] = point["type"]
                     if isinstance(point.get("name"), str): item["name"] = point["name"][:60]
                     if isinstance(point.get("emoji"), str): item["emoji"] = point["emoji"][:8]
@@ -12909,6 +12909,28 @@ MATERIAIS_PISO_DEFAULT = "pedra_cinza"
 MATERIAIS_PAREDE_DEFAULT = "pedra_normal"
 
 SHOP_TEMPLE = [
+    {"id": "medalhao_intercessao", "name": "Medalhão da Intercessão", "emoji": "📿",
+     "icon": "assets/itens/medalhao_intercessao.png", "price": 600,
+     "item_slot": "item", "magical": True, "allowed_classes": ["cleric"],
+     "intercession_reaction_die": "1d4+2", "intercession_reaction_range": 4,
+     "intercession_reaction_cooldown": 5,
+     "descricao": "Exclusivo do Clérigo. Quando um aliado a até 4 casas sofre dano de um ataque, você pode usar uma reação para reduzir aquele dano em 1d4+2 (mínimo 0). Recarga de 5 rodadas; recusar não inicia a recarga."},
+    {"id": "reliquario_misericordia", "name": "Relicário da Misericórdia", "emoji": "✝️",
+     "icon": "assets/itens/reliquario_misericordia.png", "price": 1500,
+     "item_slot": "item", "magical": True, "allowed_classes": ["cleric", "paladin"],
+     "misericordia_reduction": 3, "misericordia_duration": 2,
+     "misericordia_cooldown": 8,
+     "descricao": "Exclusivo do Clérigo e do Paladino. Quando uma Cura, Cura em Massa ou Imposição das Mãos recupera PV, cada aliado curado recebe redução 3 contra cada instância de dano físico por 2 rodadas. Não acumula com outra Barreira da Misericórdia nem com a Barreira Arcana, que prevalece. Uma recarga de 8 rodadas vale para todos os alvos; sem custo adicional de fome ou sede."},
+    {"id": "cirio_alva", "name": "Círio de Alva", "emoji": "🏮",
+     "icon": "assets/itens/cirio_alva.png", "price": 650,
+     "item_slot": "off_hand", "effect": "vision", "value": 1,
+     "hidden_reveal_radius": 3, "magical": True,
+     "descricao": "Enquanto equipado na mão do escudo, concede +1 casa de visão e revela continuamente para o grupo criaturas ocultas nas sombras num raio de 3 casas ao redor do portador. A revelação respeita linha de visão e não encerra a ocultação; o alvo volta a ficar oculto ao sair do raio."},
+    {"id": "cirio_maior_alva", "name": "Círio Maior de Alva", "emoji": "🏮",
+     "icon": "assets/itens/cirio_maior_alva.png", "price": 1200,
+     "item_slot": "off_hand", "effect": "vision", "value": 2,
+     "hidden_reveal_radius": 4, "magical": True,
+     "descricao": "Enquanto equipado na mão do escudo, concede +2 casas de visão e revela continuamente para o grupo criaturas ocultas nas sombras num raio de 4 casas ao redor do portador. A revelação respeita linha de visão e não encerra a ocultação; o alvo volta a ficar oculto ao sair do raio."},
     {"id":"agua_benta","name":"Água Benta","emoji":"💧✝️","price":30,"item_slot":"bag","effect":"throwable"},
     {"id": "lagrima_ultima_luz", "name": "Lágrima da Última Luz", "emoji": "💫",
      "icon": "assets/itens/lagrima_ultima_luz.png", "price": 120,
@@ -13124,6 +13146,12 @@ POCOES_TAMBEM_NO_MERCADOR = (
 _ids_na_fonte_do_mercador = {_i["id"] for _i in SHOP_MERCHANT}
 SHOP_MERCHANT.extend(_i for _i in SHOP_TEMPLE
                      if _i["id"] in POCOES_TAMBEM_NO_MERCADOR and _i["id"] not in _ids_na_fonte_do_mercador)
+# Arcanus, em Porto Saledo, também oferece as demais poções do Templo. Elas
+# entram na fonte do mercador, mas só aparecem em cidades cujo estoque as lista.
+_ids_na_fonte_do_mercador = {item["id"] for item in SHOP_MERCHANT}
+SHOP_MERCHANT.extend(item for item in SHOP_TEMPLE
+                     if item.get("item_type") == "potion"
+                     and item["id"] not in _ids_na_fonte_do_mercador)
 
 # Estoque por cidade: a configuração guarda IDs, enquanto as definições completas
 # continuam nos catálogos. Editar uma loja, portanto, não duplica regras de itens.
@@ -13131,17 +13159,20 @@ CITY_SHOPS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "city
 CITY_SHOP_SOURCES = {
     "ferreiro_weapon": SHOP_WEAPONS, "ferreiro_armor": SHOP_ARMORS,
     "ferreiro_ammo": SHOP_AMMO, "mercador": SHOP_MERCHANT,
+    "arcanus": SHOP_MERCHANT,
     "templo": SHOP_TEMPLE, "taverna": SHOP_TAVERN,
 }
 CITY_SHOP_LABELS = {
     "ferreiro_weapon": "Ferreiro — Armas", "ferreiro_armor": "Ferreiro — Armaduras",
     "ferreiro_ammo": "Ferreiro — Munição", "mercador": "Mercador",
+    "arcanus": "Arcanus — Mercador Arcano",
     "templo": "Templo", "taverna": "Taverna",
 }
 
 def _default_city_shops():
     return {city_id: ({shop_id: [item["id"] for item in source]
-                       for shop_id, source in CITY_SHOP_SOURCES.items()}
+                       for shop_id, source in CITY_SHOP_SOURCES.items()
+                       if shop_id != "arcanus"}
                       if city_id == "alva_e_luz" else {})
             for city_id in WORLD_LOCATIONS}
 
@@ -13234,10 +13265,12 @@ def _sincronizar_cidades_derivadas():
 # fixo: tudo que aparece na ilustração vem de CITY_MAP_POINTS, senão o jogador
 # via um ponto que o editor não tinha como mostrar nem reposicionar.
 _PONTO_PADRAO = {"taverna": (32.0, 46.0), "templo": (67.0, 35.0), "ferreiro": (83.0, 38.0),
-                 "guilda": (52.0, 21.0), "mercador": (50.0, 40.0), "caravana": (42.0, 63.0)}
+                 "guilda": (52.0, 21.0), "mercador": (50.0, 40.0), "arcanus": (55.0, 40.0),
+                 "caravana": (42.0, 63.0)}
 # Cada prédio nativo e as chaves de loja que o fazem existir na cidade.
 _PONTO_LOJAS = {"ferreiro": ("ferreiro_weapon", "ferreiro_armor", "ferreiro_ammo"),
-                "mercador": ("mercador",), "templo": ("templo",), "taverna": ("taverna",)}
+                "mercador": ("mercador",), "arcanus": ("arcanus",),
+                "templo": ("templo",), "taverna": ("taverna",)}
 
 def _garantir_pontos_implicitos():
     """Materializa como ponto editável tudo que a cidade mostraria sozinho: a
@@ -14452,12 +14485,17 @@ GRIMORIO = {
 # â”€â”€â”€ GAME STATE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 GRIMORIO_ICON = "assets/itens/grimorio.png"
+BREVIARIO_ICON = "assets/itens/breviario_sagrado.png"
 CIRCULOS_MAGIA = ("primeiro", "segundo", "terceiro", "quarto", "quinto",
                   "sexto", "setimo", "oitavo", "nono")
 
 
 def _preco_grimorio(magias):
-    return sum(75 * (2 ** CIRCULOS_MAGIA.index(GRIMORIO[mid]["circulo"]))
+    preco_circulo = {"primeiro": 75, "segundo": 300, "terceiro": 1000}
+    return sum(preco_circulo.get(
+                   GRIMORIO[mid]["circulo"],
+                   75 * (2 ** CIRCULOS_MAGIA.index(GRIMORIO[mid]["circulo"]))
+               )
                for mid in magias if mid in GRIMORIO
                and GRIMORIO[mid].get("circulo") in CIRCULOS_MAGIA)
 
@@ -14465,8 +14503,8 @@ def _preco_grimorio(magias):
 def _grimorio_descricao(magias):
     nomes = [GRIMORIO[mid]["nome"] for mid in magias if mid in GRIMORIO]
     return ("Contém " + ", ".join(nomes) + ". Magias fixas: não podem ser trocadas. "
-            "Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração "
-            "consome um espaço normal do círculo; o grimório não concede espaços nem conjurações.")
+            "Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração "
+            "consome um espaço normal do círculo; o livro não concede espaços nem conjurações.")
 
 
 # Uma oferta fixa para cada magia de primeiro círculo que o Mago pode aprender.
@@ -14486,6 +14524,78 @@ for _mid, _spell in GRIMORIO.items():
     SHOP_MERCHANT.append(_book)
     _DUNGEON_ITEM_CATALOG[_book["id"]] = _book
 
+# Grimórios de segundo círculo existem no catálogo, mas a oferta fica restrita
+# ao estoque de Arcanus em Porto Saledo.
+_GRIMORIOS_SEGUNDO_CIRCULO_LOJA = []
+for _mid, _spell in GRIMORIO.items():
+    if "mage" not in _spell.get("classe", []) or _spell.get("circulo") != "segundo":
+        continue
+    _book = {
+        "id": f"grimorio_{_mid}", "name": f"Grimório: {_spell['nome']}",
+        "emoji": "📘", "icon": GRIMORIO_ICON,
+        "price": _preco_grimorio([_mid]),
+        "item_slot": "off_hand", "effect": "grimoire", "value": 0,
+        "allowed_classes": ["mage"], "magic_ids": [_mid],
+        "fixed_magic_ids": True,
+        "descricao": _grimorio_descricao([_mid]),
+    }
+    _GRIMORIOS_SEGUNDO_CIRCULO_LOJA.append(_book)
+    SHOP_MERCHANT.append(_book)
+    _DUNGEON_ITEM_CATALOG[_book["id"]] = _book
+
+# Grimórios de terceiro círculo ficam disponíveis no estoque separado de Arcanus.
+_GRIMORIOS_TERCEIRO_CIRCULO_LOJA = []
+for _mid, _spell in GRIMORIO.items():
+    if "mage" not in _spell.get("classe", []) or _spell.get("circulo") != "terceiro":
+        continue
+    _book = {
+        "id": f"grimorio_{_mid}", "name": f"Grimório: {_spell['nome']}",
+        "emoji": "📘", "icon": GRIMORIO_ICON,
+        "price": _preco_grimorio([_mid]),
+        "item_slot": "off_hand", "effect": "grimoire", "value": 0,
+        "allowed_classes": ["mage"], "magic_ids": [_mid],
+        "fixed_magic_ids": True,
+        "descricao": _grimorio_descricao([_mid]),
+    }
+    _GRIMORIOS_TERCEIRO_CIRCULO_LOJA.append(_book)
+    SHOP_MERCHANT.append(_book)
+    _DUNGEON_ITEM_CATALOG[_book["id"]] = _book
+
+# Breviários do Clérigo: o conteúdo é fixo por magia, como nos grimórios,
+# mas tem identidade visual e estoques próprios. Os de 1º círculo vão aos
+# mercados; os de 2º e 3º círculos ficam no Templo de Alva e Luz.
+_BREVIARIOS_POR_CIRCULO = {"primeiro": [], "segundo": [], "terceiro": []}
+for _mid, _spell in GRIMORIO.items():
+    _circulo = _spell.get("circulo")
+    if "cleric" not in _spell.get("classe", []) or _circulo not in _BREVIARIOS_POR_CIRCULO:
+        continue
+    _breviario = {
+        "id": f"breviario_{_mid}", "name": f"Breviário: {_spell['nome']}",
+        "emoji": "📕", "icon": BREVIARIO_ICON,
+        "price": _preco_grimorio([_mid]),
+        "item_slot": "off_hand", "effect": "grimoire", "value": 0,
+        "allowed_classes": ["cleric"], "magic_ids": [_mid],
+        "fixed_magic_ids": True,
+        "descricao": _grimorio_descricao([_mid]),
+    }
+    _BREVIARIOS_POR_CIRCULO[_circulo].append(_breviario)
+    SHOP_MERCHANT.append(_breviario)
+    SHOP_TEMPLE.append(_breviario)
+    _DUNGEON_ITEM_CATALOG[_breviario["id"]] = _breviario
+
+for _city_stock in CITY_SHOPS.values():
+    if "mercador" in _city_stock:
+        _city_stock["mercador"].extend(
+            item["id"] for item in _BREVIARIOS_POR_CIRCULO["primeiro"]
+            if item["id"] not in _city_stock["mercador"])
+
+_alva_templo = CITY_SHOPS.get("alva_e_luz", {}).get("templo")
+if isinstance(_alva_templo, list):
+    _alva_templo.extend(
+        item["id"] for circle in ("segundo", "terceiro")
+        for item in _BREVIARIOS_POR_CIRCULO[circle]
+        if item["id"] not in _alva_templo)
+
 # O arquivo de estoque é carregado antes do catálogo GRIMORIO ser declarado.
 # Acrescente as novas ofertas após completar o catálogo, em cada mercador ativo.
 for _city_stock in CITY_SHOPS.values():
@@ -14493,6 +14603,13 @@ for _city_stock in CITY_SHOPS.values():
         _city_stock["mercador"].extend(
             book["id"] for book in _GRIMORIOS_LOJA
             if book["id"] not in _city_stock["mercador"])
+
+_porto_saledo_shop = CITY_SHOPS.get("porto_saledo", {}).get("arcanus")
+if isinstance(_porto_saledo_shop, list):
+    _porto_saledo_shop.extend(
+        book["id"] for book in (_GRIMORIOS_SEGUNDO_CIRCULO_LOJA
+                                 + _GRIMORIOS_TERCEIRO_CIRCULO_LOJA)
+        if book["id"] not in _porto_saledo_shop)
 
 # Artefato reutilizável de exploração: a recarga acompanha a instância para
 # que desequipar e equipar a bola não reinicie o prazo.
@@ -14587,8 +14704,8 @@ def _criar_item_grimorio_bau(count=None, max_circulo=None):
 
 
 def _grimorio_magias_equipado(p):
-    """Retorna somente magias válidas do livro fixo equipado pelo Mago."""
-    if not isinstance(p, dict) or p.get("class_id") != "mage":
+    """Retorna magias do livro fixo equipado e válidas para a classe do herói."""
+    if not isinstance(p, dict) or p.get("class_id") not in ("mage", "cleric"):
         return []
     item = (p.get("gear") or {}).get("off_hand")
     if not isinstance(item, dict) or item.get("effect") != "grimoire":
@@ -14598,7 +14715,7 @@ def _grimorio_magias_equipado(p):
         return []
     return list(dict.fromkeys(mid for mid in ids if isinstance(mid, str)
                               and mid in GRIMORIO
-                              and "mage" in GRIMORIO[mid].get("classe", [])))
+                              and p["class_id"] in GRIMORIO[mid].get("classe", [])))
 
 
 _id_counter = 0
@@ -18359,6 +18476,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                              "armors": self._itens_da_loja("ferreiro_armor"),
                              "ammo": self._itens_da_loja("ferreiro_ammo")},
                 "mercador": self._itens_da_loja("mercador") + [self._ajustar_preco(s) for s in self.shop_scrolls],
+                "arcanus": self._itens_da_loja("arcanus") + [self._ajustar_preco(s) for s in self.shop_scrolls],
                 "templo":   self._itens_da_loja("templo"),
                 "taverna":  self._itens_da_loja("taverna"),
             },
@@ -20958,6 +21076,92 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                             aliado=alvo.get("name", "aliado"), reducao=reducao))
         return max(0, dano - reducao)
 
+    async def _oferecer_intercessao(self, alvo, dano, atacante_id):
+        """Oferece ao Clérigo uma reação opcional para proteger um aliado atingido."""
+        if (not self._eh_jogador(alvo) or not alvo.get("alive")
+                or not alvo.get("connected", False) or dano <= 0 or self.sorte_reacao):
+            return dano
+        pos_alvo = alvo.get("pos")
+        if not isinstance(pos_alvo, (list, tuple)) or len(pos_alvo) != 2:
+            return dano
+        candidatos = []
+        for clerigo in self.players.values():
+            if (str(clerigo.get("id")) == str(alvo.get("id"))
+                    or clerigo.get("class_id") != "cleric" or not self._ativo(clerigo)
+                    or not clerigo.get("connected", False)
+                    or self._conexao_de(clerigo["id"]) not in self.connections):
+                continue
+            gear = clerigo.get("gear") or {}
+            item = next((gear.get(slot) for slot in ("item1", "item2")
+                         if isinstance(gear.get(slot), dict)
+                         and gear[slot].get("intercession_reaction_die")
+                         and int(gear[slot].get("intercession_reaction_ready_round", 0) or 0)
+                         <= int(self.round_num or 0)), None)
+            if not isinstance(item, dict):
+                continue
+            pos_clerigo = clerigo.get("pos")
+            if not isinstance(pos_clerigo, (list, tuple)) or len(pos_clerigo) != 2:
+                continue
+            alcance = max(0, int(item.get("intercession_reaction_range", 4) or 4))
+            if (_distancia_chebyshev(pos_clerigo, pos_alvo) <= alcance
+                    and int(item.get("intercession_reaction_ready_round", 0) or 0)
+                    <= int(self.round_num or 0)):
+                candidatos.append((clerigo, item))
+        if not candidatos:
+            return dano
+        clerigo, item = min(candidatos, key=lambda pair: (
+            _distancia_chebyshev(pair[0].get("pos", []), pos_alvo), str(pair[0].get("id"))))
+        atacante = (self.players.get(atacante_id) or self.monsters.get(atacante_id)
+                    or {"name": "um inimigo"})
+        rodada = int(self.round_num or 0)
+        pendente = {"pid": clerigo["id"], "event": asyncio.Event(), "usar": False,
+                    "tipo": "medalhao_intercessao", "item_id": item.get("id"),
+                    "alvo_id": alvo.get("id"), "round": rodada}
+        self.sorte_reacao = pendente
+        await self.send_to(clerigo["id"], {
+            "type": "sorte_reacao",
+            "texto": T("ui.item.medalhao_intercessao_prompt",
+                        atacante=nome_criatura(atacante), dano=dano,
+                        aliado=alvo.get("name", "aliado"), alcance=4),
+        })
+        try:
+            await asyncio.wait_for(pendente["event"].wait(), timeout=12)
+        except asyncio.TimeoutError:
+            pass
+        finally:
+            if self.sorte_reacao is pendente:
+                self.sorte_reacao = None
+        if not pendente.get("usar"):
+            return dano
+
+        clerigo = self.players.get(pendente["pid"])
+        gear = clerigo.get("gear") or {} if clerigo else {}
+        item = next((gear.get(slot) for slot in ("item1", "item2")
+                     if isinstance(gear.get(slot), dict)
+                     and gear[slot].get("id") == pendente["item_id"]
+                     and gear[slot].get("intercession_reaction_die")), {})
+        if (not clerigo or not self._ativo(clerigo) or not clerigo.get("connected", False)
+                or int(self.round_num or 0) != rodada
+                or str(alvo.get("id")) != str(pendente["alvo_id"])
+                or not alvo.get("alive") or alvo.get("hp", 0) <= 0
+                or not isinstance(clerigo.get("pos"), (list, tuple))
+                or len(clerigo.get("pos", [])) != 2
+                or _distancia_chebyshev(clerigo["pos"], alvo.get("pos", [])) > 4
+                or item.get("id") != pendente["item_id"]
+                or not item.get("intercession_reaction_die")
+                or int(item.get("intercession_reaction_ready_round", 0) or 0) > int(self.round_num or 0)):
+            return dano
+        expressao = item.get("intercession_reaction_die", "1d4+2")
+        reducao = roll_dice(expressao)
+        item["intercession_reaction_ready_round"] = rodada + int(
+            item.get("intercession_reaction_cooldown", 5) or 5)
+        await self.broadcast({"type": "dice_roll", "die": expressao, "value": reducao,
+                              "label": T("ui.item.medalhao_intercessao_die")})
+        await self.gm_say(T("narracao.medalhao_intercessao_reduz",
+                            clerigo=clerigo.get("name", "Clérigo"),
+                            aliado=alvo.get("name", "aliado"), reducao=reducao))
+        return max(0, dano - reducao)
+
     async def handle_sorte_reacao(self, pid, usar):
         reaction = self.sorte_reacao
         if reaction and reaction["pid"] == pid:
@@ -22091,6 +22295,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             item = next((i for i in self._itens_da_loja("ferreiro_ammo") if i["id"] == item_id), None)
         elif shop == "mercador":
             item = (next((i for i in self._itens_da_loja("mercador") if i["id"] == item_id), None)
+                    or next((self._ajustar_preco(i) for i in self.shop_scrolls if i["id"] == item_id), None))
+        elif shop == "arcanus":
+            item = (next((i for i in self._itens_da_loja("arcanus") if i["id"] == item_id), None)
                     or next((self._ajustar_preco(i) for i in self.shop_scrolls if i["id"] == item_id), None))
         elif shop == "templo":
             item = next((i for i in self._itens_da_loja("templo") if i["id"] == item_id), None)
@@ -25940,7 +26147,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 and not self._lampada_vigilia_arcana_revela_monstro(alvo))
 
     def _ocultacao_protege_bugbear(self, observador, alvo):
-        return alvo.get("oculto_sombras") and not self._visao_do_oculto_revela(observador, alvo)
+        return (alvo.get("oculto_sombras")
+                and not self._visao_do_oculto_revela(observador, alvo)
+                and not self._lampada_vigilia_arcana_revela_monstro(alvo))
 
     def _visao_do_oculto_por_heroi(self):
         ocultos = [m for m in self.monsters.values() if m.get("hp", 0) > 0
@@ -26732,7 +26941,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return 0
         bruto = self._rolar_dado("1d4")
         dano = self._apply_damage_types(bruto, [DMG_FIRE], alvo)
-        dano = self._reduzir_dano_barreira_arcana(alvo, dano)
+        dano = self._reduzir_dano_barreira_arcana(alvo, dano, DMG_FIRE)
         self._registrar_dano_combate(alvo, dano, [DMG_FIRE], impact_pos=pos)
         alvo["hp"] = max(0, int(alvo.get("hp", 0) or 0) - dano)
         botas["passada_flamejante_ready_round"] = int(self.round_num or 0) + 4
@@ -28880,7 +29089,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if ammo_extra and target.get("hp", 1) > 0:
             extra = roll_dice(ammo_extra)
             extra = self._apply_damage_types(extra, ammo_extra_types, target)
-            extra = self._reduzir_dano_barreira_arcana(target, extra)
+            extra = self._reduzir_dano_barreira_arcana(target, extra, ammo_extra_types)
             self._registrar_dano_combate(target, extra, ammo_extra_types)
             target["hp"] = max(0, target.get("hp", 0) - extra)
             await self._registrar_dano_desbloqueio_metamorfose(p, target, extra)
@@ -29066,7 +29275,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if ammo_extra and target.get("hp", 1) > 0:
             extra = roll_dice(ammo_extra)
             extra = self._apply_damage_types(extra, ammo_extra_types, target)
-            extra = self._reduzir_dano_barreira_arcana(target, extra)
+            extra = self._reduzir_dano_barreira_arcana(target, extra, ammo_extra_types)
             self._registrar_dano_combate(target, extra, ammo_extra_types)
             target["hp"] = max(0, target.get("hp", 0) - extra)
             await self._registrar_dano_desbloqueio_metamorfose(p, target, extra)
@@ -29943,7 +30152,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 if _ammo_extra_dmg and target.get("hp", 1) > 0:
                     xdmg = roll_dice(_ammo_extra_dmg)
                     xdmg = self._apply_damage_types(xdmg, _ammo_extra_types, target)
-                    xdmg = self._reduzir_dano_barreira_arcana(target, xdmg)
+                    xdmg = self._reduzir_dano_barreira_arcana(target, xdmg, _ammo_extra_types)
                     self._registrar_dano_combate(target, xdmg, _ammo_extra_types)
                     target["hp"] = max(0, target["hp"] - xdmg)
                     await self._registrar_dano_desbloqueio_metamorfose(p, target, xdmg)
@@ -29965,7 +30174,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     if _weapon_extra.get("extra_damage_once_per_turn"):
                         p["_extra_damage_once_per_turn_round"] = self.round_num
                     _xr = self._apply_damage_types(_xr, [_xd.get("type")], target)
-                    _xr = self._reduzir_dano_barreira_arcana(target, _xr)
+                    _xr = self._reduzir_dano_barreira_arcana(target, _xr, [_xd.get("type")])
                     self._registrar_dano_combate(target, _xr, [_xd.get("type")])
                     target["hp"] = max(0, target["hp"] - _xr)
                     await self._registrar_dano_desbloqueio_metamorfose(p, target, _xr)
@@ -34572,6 +34781,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.broadcast({"type": "dice_roll", "die": "d8", "value": sum(dados), "label": T("dado.cura")})
 
         cura_real = self._curar_hp(alvo, cura, "Cura")
+        barreira_misericordia = self._ativar_reliquario_misericordia(
+            p, [alvo] if cura_real > 0 else [])
+        if barreira_misericordia:
+            await self.gm_say(T("narracao.reliquario_misericordia_ativa",
+                                curador=p.get("name", ""),
+                                alvos=", ".join(barreira_misericordia)))
 
         await self.broadcast({
             "type": "spell_animation", "spell_id": "cura", "phase": "resolve",
@@ -34633,6 +34848,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.broadcast({"type": "dice_roll", "die": "d8", "value": sum(dados), "label": T("dado.cura_em_area")})
 
         curados = []
+        alvos_curados = []
         for aliado in self._training_heal_targets(p):
             if not aliado.get("alive"): continue
             if aliado["id"] == pid and p.get("ultimo_esforco_ativo"): continue
@@ -34643,6 +34859,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if cura_real > 0:
                 await self._training_event(p, "curar", aliado, cura_real)
                 curados.append(f"{aliado['name']}(+{cura_real})")
+                alvos_curados.append(aliado)
+
+        barreira_misericordia = self._ativar_reliquario_misericordia(p, alvos_curados)
+        if barreira_misericordia:
+            await self.gm_say(T("narracao.reliquario_misericordia_ativa",
+                                curador=p.get("name", ""),
+                                alvos=", ".join(barreira_misericordia)))
 
         await self.broadcast({
             "type": "spell_animation", "spell_id": "cura_area", "phase": "resolve",
@@ -34983,6 +35206,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.broadcast({"type": "dice_roll", "die": "d6", "value": raw, "label": T("dado.imposicao_das_maos")})
         cura = max(1, raw + mod(p["str_"]))
         cura_efetiva = self._curar_hp(alvo, cura, "Imposição das Mãos")
+        barreira_misericordia = self._ativar_reliquario_misericordia(
+            p, [alvo] if cura_efetiva > 0 else [])
+        if barreira_misericordia:
+            await self.gm_say(T("narracao.reliquario_misericordia_ativa",
+                                curador=p.get("name", ""),
+                                alvos=", ".join(barreira_misericordia)))
 
         self._pagar_fome_sede(p, fome_cost, sede_cost)
         p["action_done"] = True
@@ -38536,6 +38765,41 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             })
         return efetiva
 
+    def _ativar_reliquario_misericordia(self, curador, alvos_curados):
+        """Concede a barreira do relicário após uma cura real, uma vez por recarga."""
+        if (not curador or curador.get("class_id") not in {"cleric", "paladin"}
+                or not alvos_curados):
+            return []
+        gear = curador.get("gear") or {}
+        item = next((gear.get(slot) for slot in ("item1", "item2")
+                     if isinstance(gear.get(slot), dict)
+                     and gear[slot].get("id") == "reliquario_misericordia"), None)
+        if not item:
+            return []
+        rodada = int(self.round_num or 1)
+        if int(item.get("reliquario_misericordia_ready_round", 0) or 0) > rodada:
+            return []
+        candidatos = []
+        for alvo in alvos_curados:
+            if (not self._eh_jogador(alvo) or not alvo.get("alive")
+                    or alvo.get("hp", 0) <= 0
+                    or int(alvo.get("barreira_arcana_rodadas", 0) or 0) > 0
+                    or int(alvo.get("misericordia_barreira_rodadas", 0) or 0) > 0):
+                continue
+            candidatos.append(alvo)
+        if not candidatos:
+            return []
+        item["reliquario_misericordia_ready_round"] = rodada + int(
+            item.get("misericordia_cooldown", 8) or 8)
+        nomes = []
+        for alvo in candidatos:
+            alvo["misericordia_barreira_reducao"] = max(
+                0, int(item.get("misericordia_reduction", 3) or 0))
+            alvo["misericordia_barreira_rodadas"] = max(
+                1, int(item.get("misericordia_duration", 2) or 2))
+            nomes.append(alvo.get("name", "aliado"))
+        return nomes
+
     def _fechar_ferida_aberta(self, alvo):
         """Fecha somente a Ferida Aberta, sem alterar o Sangramento restante."""
         if not alvo or not alvo.get("ferida_aberta"):
@@ -39177,7 +39441,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _magias_conhecidas_com_grimorio(self, p):
         """Magias permanentes mais as do grimório equipado, sem alterar a ficha."""
         ids = list(p.get("magias_conhecidas", []) or [])
-        if p.get("class_id") == "mage":
+        if p.get("class_id") in ("mage", "cleric"):
             ids.extend(_grimorio_magias_equipado(p))
         return list(dict.fromkeys(mid for mid in ids if mid in GRIMORIO))
 
@@ -39488,7 +39752,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 and not magia_do_livro and not magia_teste_livre):
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.personagem_nao_conhece_magia", personagem=p["name"], magia=nome_de("magia", magia_id))}); return
-        if magia_do_livro and "mage" not in magia.get("classe", []):
+        if magia_do_livro and p.get("class_id") not in magia.get("classe", []):
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.sua_classe_nao_pode_usar_item", item=nome_de("magia", magia_id))}); return
         if magia_id not in GRIMORIO_IMPLEMENTADAS:
@@ -41594,28 +41858,37 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return False
         return True
 
-    def _reduzir_dano_barreira_arcana(self, alvo, dano):
-        """Aplica a redução plana da Barreira Arcana a qualquer criatura protegida."""
-        if (dano <= 0 or not isinstance(alvo, dict)
-                or alvo.get("barreira_arcana_rodadas", 0) <= 0):
+    def _reduzir_dano_barreira_arcana(self, alvo, dano, elemento=DMG_PHYSICAL):
+        """Aplica Barreira Arcana ou, na ausência dela, a barreira do relicário."""
+        if dano <= 0 or not isinstance(alvo, dict):
             return dano
-        reducao = max(0, int(alvo.get("barreira_arcana_reducao", 0)))
-        reduzido = max(0, dano - reducao)
-        absorvido = dano - reduzido
-        if absorvido > 0:
-            # O método é usado por vários caminhos de dano. Agendar o evento
-            # aqui faz qualquer golpe reduzido acender a barreira sem acoplar
-            # a resolução autoritativa ao renderer.
-            try:
-                loop = asyncio.get_running_loop()
-                loop.create_task(self.broadcast({
-                    "type": "spell_animation", "spell_id": "barreira_arcana", "phase": "hit",
-                    "caster_id": alvo["id"], "target_id": alvo["id"],
-                    "target": list(alvo.get("pos", [0, 0])), "absorbed": absorvido,
-                }))
-            except RuntimeError:
-                pass
-        return reduzido
+        arcana_ativa = int(alvo.get("barreira_arcana_rodadas", 0) or 0) > 0
+        if arcana_ativa:
+            reducao = max(0, int(alvo.get("barreira_arcana_reducao", 0)))
+            reduzido = max(0, dano - reducao)
+            absorvido = dano - reduzido
+            if absorvido > 0:
+                # O método é usado por vários caminhos de dano. Agendar o evento
+                # aqui faz qualquer golpe reduzido acender a barreira sem acoplar
+                # a resolução autoritativa ao renderer.
+                try:
+                    loop = asyncio.get_running_loop()
+                    loop.create_task(self.broadcast({
+                        "type": "spell_animation", "spell_id": "barreira_arcana", "phase": "hit",
+                        "caster_id": alvo["id"], "target_id": alvo["id"],
+                        "target": list(alvo.get("pos", [0, 0])), "absorbed": absorvido,
+                    }))
+                except RuntimeError:
+                    pass
+            return reduzido
+        tipos = elemento if isinstance(elemento, (list, tuple, set)) else [elemento]
+        fisico = any(_NORM_ELEMENTO.get(str(t or "").strip().lower(), t) == DMG_PHYSICAL
+                     for t in tipos)
+        if (self._eh_jogador(alvo) and fisico
+                and int(alvo.get("misericordia_barreira_rodadas", 0) or 0) > 0):
+            reducao = max(0, int(alvo.get("misericordia_barreira_reducao", 3) or 0))
+            return max(0, dano - reducao)
+        return dano
 
     def _marcar_contexto_dano_visual(self, alvo, bruto, final, damage_types, reaction=None):
         """Guarda como o funil de dano transformou o valor bruto."""
@@ -41825,10 +42098,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         elif self._eh_jogador(alvo):
             dano = await self._absorver_energia(alvo, dano, elemento)
             dano = self._reduzir_dano_escudo(alvo, dano)
-            dano = self._reduzir_dano_barreira_arcana(alvo, dano)
+            dano = self._reduzir_dano_barreira_arcana(alvo, dano, elemento)
             dano = self._reduzir_dano_protetor(alvo, dano)
             if is_attack and dano > 0:
                 dano = await self._oferecer_protecao_juramento(alvo, dano, killer_pid)
+                if dano > 0:
+                    dano = await self._oferecer_intercessao(alvo, dano, killer_pid)
                 if dano <= 0:
                     return
             if not _vinculo_bypass:
@@ -41847,7 +42122,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         else:                                          # monstro
             # Fraquezas/imunidades elementais (ex.: fogo Ã—2 no Devorador, raio no Crocodilo).
             dano = self._apply_damage_types(dano, [_NORM_ELEMENTO.get(elemento, elemento)], alvo)
-            dano = self._reduzir_dano_barreira_arcana(alvo, dano)
+            dano = self._reduzir_dano_barreira_arcana(alvo, dano, elemento)
             dano = await self._aplicar_vinculo_invertido_lorde(
                 alvo, dano, elemento, killer_pid, is_attack=is_attack)
             self._registrar_dano_combate(alvo, dano, [_NORM_ELEMENTO.get(elemento, elemento)])
@@ -46417,6 +46692,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 alvo.pop("barreira_arcana_rodadas", None)
                 alvo.pop("barreira_arcana_reducao", None)
                 await self.gm_say(T("narracao.a_barreira_arcana_de_termina", alvo=nome_criatura(alvo)))
+        if int(alvo.get("misericordia_barreira_rodadas", 0) or 0) > 0:
+            alvo["misericordia_barreira_rodadas"] -= 1
+            if alvo["misericordia_barreira_rodadas"] <= 0:
+                alvo.pop("misericordia_barreira_rodadas", None)
+                alvo.pop("misericordia_barreira_reducao", None)
+                await self.gm_say(T("narracao.reliquario_misericordia_termina",
+                                    alvo=nome_criatura(alvo)))
 
     async def _processar_buffs_magicos_turno(self, alvo):
         """Tica buffs mágicos temporários no início do turno (Visão no Escuro, Invisibilidade, Regeneração)."""
@@ -49638,10 +49920,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if self._eh_jogador(alvo):
             dano = await self._absorver_energia(alvo, dano, elemento)
             dano = self._reduzir_dano_escudo(alvo, dano)
-            dano = self._reduzir_dano_barreira_arcana(alvo, dano)
+            dano = self._reduzir_dano_barreira_arcana(alvo, dano, elemento)
             dano = self._reduzir_dano_protetor(alvo, dano)
         elif not self._eh_refem(alvo):
-            dano = self._reduzir_dano_barreira_arcana(alvo, dano)
+            dano = self._reduzir_dano_barreira_arcana(alvo, dano, elemento)
             dano = await self._aplicar_vinculo_invertido_lorde(
                 alvo, dano, elemento, killer_pid, is_attack=is_attack)
         self._registrar_dano_combate(alvo, dano, [elemento])
@@ -49945,7 +50227,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         return True
 
     def _lampada_vigilia_arcana_revela_monstro(self, monstro):
-        """A lâmpada revela temporariamente monstros ocultos no raio do grupo."""
+        """Revela monstros ocultos no raio da Lâmpada ativa ou de um Círio equipado."""
         if not monstro or not monstro.get("invisivel_sombras"):
             return False
         rodada = int(self.round_num or 1)
@@ -49961,14 +50243,21 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 hx, hy = (int(v) for v in heroi.get("pos", [-1, -1])[:2])
             except (TypeError, ValueError):
                 continue
-            if expira <= rodada:
-                continue
+            cirio = (heroi.get("gear") or {}).get("off_hand")
+            raio_cirio = (int(cirio.get("hidden_reveal_radius", 0) or 0)
+                           if isinstance(cirio, dict)
+                           and cirio.get("id") in {"cirio_alva", "cirio_maior_alva"}
+                           else 0)
             for tile in tiles_monstro:
                 try:
                     tx, ty = int(tile[0]), int(tile[1])
                 except (TypeError, ValueError, IndexError):
                     continue
-                if max(abs(tx - hx), abs(ty - hy)) <= 3:
+                distancia = max(abs(tx - hx), abs(ty - hy))
+                if expira > rodada and distancia <= 3:
+                    return True
+                if (raio_cirio > 0 and distancia <= raio_cirio
+                        and self._tem_linha_de_visao([hx, hy], [tx, ty])):
                     return True
         return False
 
@@ -56886,7 +57175,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 if tipo_energia:
                     dmg_alvo = await self._absorver_energia(target, dmg_alvo, tipo_energia)
                 dmg_alvo = self._reduzir_dano_escudo(target, dmg_alvo)
-                dmg_alvo = self._reduzir_dano_barreira_arcana(target, dmg_alvo)
+                dmg_alvo = self._reduzir_dano_barreira_arcana(
+                    target, dmg_alvo, atk_def.get("damage_types") or [DMG_PHYSICAL])
                 dmg_alvo = self._reduzir_dano_protetor(target, dmg_alvo)
                 dmg_alvo = await self._aplicar_vinculo_maldito_da_dor(
                     target, dmg_alvo, tipo_energia or DMG_PHYSICAL,
@@ -56907,6 +57197,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 if transfer:
                     richard, dano_r = transfer
                     dano_r = self._reduzir_dano_escudo(richard, dano_r)
+                    dano_r = self._reduzir_dano_barreira_arcana(
+                        richard, dano_r, atk_def.get("damage_types") or [DMG_PHYSICAL])
                     dano_r = self._reduzir_dano_protetor(richard, dano_r)
                     dano_r = await self._aplicar_vinculo_maldito_da_dor(
                         richard, dano_r, tipo_energia or DMG_PHYSICAL,
@@ -56988,7 +57280,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     if target.get("hp", 0) <= 0:
                         break
                     extra_dmg = self._apply_damage_types(extra_raw, [extra_type], target)
-                    extra_dmg = self._reduzir_dano_barreira_arcana(target, extra_dmg)
+                    extra_dmg = self._reduzir_dano_barreira_arcana(
+                        target, extra_dmg, extra_type)
                     extra_dmg = await self._aplicar_vinculo_invertido_lorde(
                         target, extra_dmg, extra_type, m.get("id"), is_attack=True)
                     self._registrar_dano_combate(target, extra_dmg, [extra_type])
@@ -63989,7 +64282,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         # Protetor (Richard): divide o dano com o paladino, se ativo
                         dmg_alvo, transfer = await self._processar_dano_protetor(target["id"], dmg)
                         dmg_alvo = self._reduzir_dano_escudo(target, dmg_alvo)
-                        dmg_alvo = self._reduzir_dano_barreira_arcana(target, dmg_alvo)
+                        dmg_alvo = self._reduzir_dano_barreira_arcana(
+                            target, dmg_alvo, m.get("damage_types") or [DMG_PHYSICAL])
                         dmg_alvo = self._reduzir_dano_protetor(target, dmg_alvo)
                         dmg_alvo = await self._aplicar_vinculo_maldito_da_dor(
                             target, dmg_alvo, DMG_PHYSICAL, m.get("id"), is_attack=True)
@@ -64000,7 +64294,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         if transfer:
                             richard, dano_richard = transfer
                             dano_richard = self._reduzir_dano_escudo(richard, dano_richard)
-                            dano_richard = self._reduzir_dano_barreira_arcana(richard, dano_richard)
+                            dano_richard = self._reduzir_dano_barreira_arcana(
+                                richard, dano_richard, m.get("damage_types") or [DMG_PHYSICAL])
                             dano_richard = self._reduzir_dano_protetor(richard, dano_richard)
                             dano_richard = await self._aplicar_vinculo_maldito_da_dor(
                                 richard, dano_richard, DMG_PHYSICAL,
@@ -71136,7 +71431,7 @@ def _save_city_shops_upload(raw, scenes=None, raw_city_points=None):
                 for ponto in CITY_MAP_POINTS.get(city_id, {}).values():
                     if ponto.get("scene") == orfa: ponto.pop("scene", None)
     if isinstance(raw_city_points, dict):
-        valid_types = {"ferreiro", "mercador", "templo", "taverna", "guilda",
+        valid_types = {"ferreiro", "mercador", "arcanus", "templo", "taverna", "guilda",
                        "dungeon", "caravana", "cena", "refugio"}
         for city_id, points in raw_city_points.items():
             if city_id not in CITY_MAP_POINTS or not isinstance(points, dict): continue

@@ -341,5 +341,163 @@
       "oculto_ate_liberar": false,
       "ocultar_apos_concluir": false
     }
+  },
+  "porto_saledo": {
+    "templo": {
+      "x": 77.05,
+      "y": 36.07,
+      "type": "templo",
+      "name": "Templo",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    },
+    "taverna": {
+      "x": 80.17,
+      "y": 20.49,
+      "type": "taverna",
+      "name": "Taverna do Porto",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    },
+    "ferreiro": {
+      "x": 26.46,
+      "y": 47.13,
+      "type": "ferreiro",
+      "name": "Ferreiro",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    },
+    "guilda": {
+      "x": 24.8,
+      "y": 33.42,
+      "type": "guilda",
+      "name": "Guilda dos Aventureiros",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    },
+    "caravana": {
+      "x": 66.85,
+      "y": 5.84,
+      "type": "caravana",
+      "name": "Caravana de Viagens",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    },
+    "mercado": {
+      "x": 46.24,
+      "y": 20.96,
+      "type": "mercador",
+      "name": "Mercado de Porto Saledo",
+      "emoji": "🛒",
+      "titulo_loja": "Mercado de Porto Saledo",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    },
+    "arcanus": {
+      "x": 41.97,
+      "y": 53.99,
+      "type": "arcanus",
+      "name": "Arcanus",
+      "emoji": "🔮",
+      "titulo_loja": "Arcanus — Mercador Arcano",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    }
+  },
+  "sal_do_sul": {
+    "mercado": {
+      "x": 59.04,
+      "y": 44.17,
+      "type": "mercador",
+      "name": "Mercado de Sal do Sul",
+      "emoji": "🛒",
+      "titulo_loja": "Mercado de Sal do Sul",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    },
+    "templo": {
+      "x": 81.0,
+      "y": 41.83,
+      "type": "templo",
+      "name": "Templo",
+      "emoji": "⛪",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    },
+    "taverna": {
+      "x": 53.94,
+      "y": 62.24,
+      "type": "taverna",
+      "name": "Taverna do Porto",
+      "emoji": "🍺",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    },
+    "ferreiro": {
+      "x": 27.61,
+      "y": 27.03,
+      "type": "ferreiro",
+      "name": "Ferreiro",
+      "emoji": "⚒",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    },
+    "caravana": {
+      "x": 90.68,
+      "y": 75.95,
+      "type": "caravana",
+      "name": "Caravana de Viagens",
+      "emoji": "🧭",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    }
+  },
+  "rio_salgado": {
+    "mercado": {
+      "x": 45.62,
+      "y": 55.39,
+      "type": "mercador",
+      "name": "Mercado de Rio Salgado",
+      "emoji": "🛒",
+      "titulo_loja": "Mercado de Rio Salgado",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    },
+    "templo": {
+      "x": 38.43,
+      "y": 39.18,
+      "type": "templo",
+      "name": "Templo",
+      "emoji": "⛪",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    },
+    "taverna": {
+      "x": 59.04,
+      "y": 27.03,
+      "type": "taverna",
+      "name": "Taverna das Pontes",
+      "emoji": "🍺",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    },
+    "ferreiro": {
+      "x": 88.81,
+      "y": 52.9,
+      "type": "ferreiro",
+      "name": "Ferreiro do Cais",
+      "emoji": "⚒",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    },
+    "caravana": {
+      "x": 48.22,
+      "y": 77.98,
+      "type": "caravana",
+      "name": "Caravana de Viagens",
+      "emoji": "🧭",
+      "oculto_ate_liberar": false,
+      "ocultar_apos_concluir": false
+    }
   }
 }
