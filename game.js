@@ -27012,7 +27012,7 @@ function _mpAbaMonstros(state){
   const fl = window._mfiltro;
   const todos = state.monsters || [];
   const visiveis = GS.filtrarMonstros(todos, fl);
-  const rows = visiveis.map(m => {
+  const linha = m => {
     const dormente = !m.alertado;
     const sel = _masterSel.has(m.id) ? ' sel' : '';
     const foco = String(window._mpFocoMid || '') === String(m.id) ? ' foco' : '';
@@ -27029,6 +27029,16 @@ function _mpAbaMonstros(state){
         <span class="mp-hpbar" style="max-width:34px"><i style="width:${pct}%"></i></span>
         <span class="modo modo-${modo}">${modo}</span>
       </div>`;
+  };
+  // Agrupado por sala; cada grupo recolhe/expande e lembra o estado entre redesenhos.
+  const fechados = window._mgrupoFechado = window._mgrupoFechado || new Set();
+  const rows = GS.agruparMonstros(visiveis, state.rooms).map(g => {
+    const chave = String(g.room_id), aberto = !fechados.has(chave);
+    const nome = g.room_id === null ? t('ui.mestre.grupo.sem_sala') : t('ui.mestre.grupo.sala', {n: g.room_id}) + (g.role === 'entrance' || g.role === 'boss' ? ' · ' + t('ui.mestre.grupo.papel.' + g.role) : '');
+    return `<div class="mestre-grupo"><button type="button" class="mestre-grupo-cab" data-grupo="${_esc(chave)}" aria-expanded="${aberto}">
+        <span class="seta">${aberto ? '▾' : '▸'}</span><span class="nome">${_esc(nome)}</span>
+        <span class="cont">${t('ui.mestre.grupo.contagem', {n: g.monstros.length, a: g.acordados})}</span></button>
+      ${aberto ? g.monstros.map(linha).join('') : ''}</div>`;
   }).join('');
   const heroOpts = (state.players || []).filter(p => p.alive)
     .map(p => `<option value="${_esc(p.id)}">${_esc(p.name)}</option>`).join('');
@@ -27062,6 +27072,11 @@ function _mpWireMonstros(host, state){
       renderMasterPanel(GS.gameState);
       if(k === 'q'){ const n = document.querySelector('[data-mfiltro="q"]'); if(n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
     });
+  });
+  host.querySelectorAll('[data-grupo]').forEach(b => b.onclick = () => {
+    const f = window._mgrupoFechado, k = b.dataset.grupo;
+    if(f.has(k)) f.delete(k); else f.add(k);
+    renderMasterPanel(GS.gameState);
   });
   const bSel = host.querySelector('[data-mfiltro-ato="selecionar"]');
   if(bSel) bSel.onclick = () => {

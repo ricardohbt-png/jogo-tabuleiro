@@ -8152,6 +8152,11 @@ window.LANG_INTERFACE = {
     "en": "Panel opacity",
     "pt": "Opacidade do painel"
   },
+  "ui.mestre.grupo.sala": {"en": "Room {n}", "pt": "Sala {n}"},
+  "ui.mestre.grupo.sem_sala": {"en": "No room", "pt": "Sem sala"},
+  "ui.mestre.grupo.contagem": {"en": "{n} monster(s), {a} awake", "pt": "{n} monstro(s), {a} acordado(s)"},
+  "ui.mestre.grupo.papel.entrance": {"en": "entrance", "pt": "entrada"},
+  "ui.mestre.grupo.papel.boss": {"en": "boss", "pt": "chefe"},
   "ui.mestre.janela.fonte_menos": {"en": "Smaller text", "pt": "Letra menor"},
   "ui.mestre.janela.fonte_mais": {"en": "Larger text", "pt": "Letra maior"},
   "ui.mestre.janela.minimizar": {
