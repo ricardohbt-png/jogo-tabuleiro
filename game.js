@@ -26272,6 +26272,7 @@ function renderMasterPanel(state){
   const corpo = aba === 'ativo'    ? _mpAbaAtivo(state)
               : aba === 'monstros' ? _mpAbaMonstros(state)
               : (aba === 'cena' && state.test_mode) ? _mpAbaCena(state)
+              : (aba === 'itens' && !state.test_mode) ? _mpAbaItens(state)
               :                      _mpAbaMestre(state);
 
   const abas = commandControl
@@ -26281,6 +26282,7 @@ function renderMasterPanel(state){
        <button class="mp-aba${aba==='monstros'?' on':''}" data-aba="monstros">${t('ui.mestre.aba_monstros')} <span style="opacity:.85">${nMon}</span></button>
        <button class="mp-aba${aba==='mestre'?' on':''}"   data-aba="mestre" data-i18n="ui.mestre.mestre">⚠️ Mestre</button>
        ${state.test_mode ? `<button class="mp-aba${aba==='cena'?' on':''}" data-aba="cena">${t('ui.mestre.cena.aba')}</button>` : ''}
+       ${!state.test_mode ? `<button class="mp-aba${aba==='itens'?' on':''}" data-aba="itens">${t('ui.mestre.itens.aba')}</button>` : ''}
      </div>`;
   _mpConteudo(host).innerHTML =
     abas +
@@ -26305,6 +26307,7 @@ function renderMasterPanel(state){
   if(aba === 'monstros') _mpWireMonstros(host, state);
   if(aba === 'mestre')   _mpWireMestre(host, state);
   if(aba === 'cena' && state.test_mode) _mpWireCena(host, state);
+  if(aba === 'itens' && !state.test_mode) _mpWireCena(host, state);
   host.querySelectorAll('[data-master-history]').forEach(b => {
     b.onclick = () => _focarHistoricoAcao(b.dataset.masterHistory);
   });
@@ -27213,12 +27216,23 @@ window._premioCat = window._premioCat || null;
 window._rolagem = window._rolagem || { expr: '', rotulo: '', secreto: false };
 window._mfiltro = window._mfiltro || { q: '', modo: '', acordados: false };
 window._cena = window._cena || { mq: '', monster_type: null, iq: '', itipo: 'arma', item_id: null };
+// Seletor de itens (categorias, busca, lista e botões de dar). `estadoCat` = { cena_catalogo: { itens } }:
+// a aba Cena passa o catálogo do game_state (mesa do editor); a aba Itens, o catálogo privado do prêmio.
+function _mpSeletorItens(estadoCat, c, alvo, comLargar){
+  if(!GS.CENA_CATEGORIAS.includes(c.itipo)) c.itipo = 'arma';
+  const itens = GS.cenaItens(estadoCat, c.iq, c.itipo).slice(0, 400);
+  const chips = GS.CENA_CATEGORIAS.map(k => `<button type="button" class="cena-cat${k === c.itipo ? ' on' : ''}" data-cena-cat="${k}">${_esc(t('ui.mestre.cena.cat.' + k))} <small>${GS.cenaItens(estadoCat, '', k).length}</small></button>`).join('');
+  const op = (v, nome, sel) => `<option value="${_esc(v)}"${sel ? ' selected' : ''}>${_esc(nome)}</option>`;
+  return `<div class="cena-cats">${chips}</div>
+    <input class="cena-q" data-cena="iq" placeholder="${_esc(t('ui.mestre.cena.buscar'))}" value="${_esc(c.iq)}" style="width:100%">
+    <select class="cena-lista" data-cena="item_id" size="10" style="width:100%">${itens.map(i => op(i.id, i.name, i.id === c.item_id)).join('')}</select>
+    ${alvo ? `<button class="mp-linha atk" data-cena-ato="dar_bolsa"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.dar_bolsa')}</button>
+      ${GS.cenaCategoriaEquipa(c.itipo) ? `<button class="mp-linha atk" data-cena-ato="dar_vestido"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.dar_vestido')}</button>` : ''}` : ''}
+    ${comLargar ? `<button class="mp-linha atk" data-cena-ato="largar"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.largar')}</button>` : ''}`;
+}
 function _mpAbaCena(state){
   const c = window._cena, alvo = _mpMonstroAtivo(state);
   const monstros = GS.cenaMonstros(state, c.mq).slice(0, 60);
-  if(!GS.CENA_CATEGORIAS.includes(c.itipo)) c.itipo = 'arma';
-  const itens = GS.cenaItens(state, c.iq, c.itipo).slice(0, 400);
-  const chips = GS.CENA_CATEGORIAS.map(k => `<button type="button" class="cena-cat${k === c.itipo ? ' on' : ''}" data-cena-cat="${k}">${_esc(t('ui.mestre.cena.cat.' + k))} <small>${GS.cenaItens(state, '', k).length}</small></button>`).join('');
   const op = (v, nome, sel) => `<option value="${_esc(v)}"${sel ? ' selected' : ''}>${_esc(nome)}</option>`;
   const armado = window._modoCena ? `<div style="font-size:.6rem;color:var(--gold)">${t('ui.mestre.cena.clique_mapa')}</div>` : '';
   return `<div class="mp-sec">${t('ui.mestre.cena.monstro')}</div>
@@ -27231,13 +27245,18 @@ function _mpAbaCena(state){
       <button class="mp-linha atk" data-cena-ato="mover">${t('ui.mestre.cena.teleportar')}</button>
       <button class="mp-linha atk" data-cena-ato="remover">${t('ui.mestre.cena.remover')}</button></div>` : ''}
     <div class="mp-sec">${t('ui.mestre.cena.item')}</div>
-    <div class="cena-cats">${chips}</div>
-    <input class="cena-q" data-cena="iq" placeholder="${_esc(t('ui.mestre.cena.buscar'))}" value="${_esc(c.iq)}" style="width:100%">
-    <select class="cena-lista" data-cena="item_id" size="10" style="width:100%">${itens.map(i => op(i.id, i.name, i.id === c.item_id)).join('')}</select>
-    ${alvo ? `<button class="mp-linha atk" data-cena-ato="dar_bolsa"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.dar_bolsa')}</button>
-      ${GS.cenaCategoriaEquipa(c.itipo) ? `<button class="mp-linha atk" data-cena-ato="dar_vestido"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.dar_vestido')}</button>` : ''}` : ''}
-    <button class="mp-linha atk" data-cena-ato="largar"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.largar')}</button>
+    ${_mpSeletorItens(state, c, alvo, true)}
     ${armado}`;
+}
+// Aba 🎒 Itens (partida real): dá item do catálogo ao monstro selecionado. O catálogo vem por mensagem
+// privada ao Mestre (o mesmo do prêmio); não vai no game_state, que os jogadores também recebem.
+function _mpAbaItens(state){
+  const c = window._cena, alvo = _mpMonstroAtivo(state);
+  if(!window._premioCat){ window._premioCat = []; GS.mestrePremioCatalogo(); }
+  const estadoCat = { cena_catalogo: { itens: window._premioCat } };
+  return `<div class="mp-sec">${t('ui.mestre.cena.selecionado')}: ${alvo ? _esc(alvo.name || alvo.type) : '—'}</div>
+    ${alvo ? '' : `<div class="mestre-vazio">${t('ui.mestre.itens.dica_alvo')}</div>`}
+    ${_mpSeletorItens(estadoCat, c, alvo, false)}`;
 }
 function _mpWireCena(host, state){
   const c = window._cena, alvo = _mpMonstroAtivo(state);
@@ -61276,7 +61295,7 @@ const AVISO_SALVO_INTERVALO_MS = 30000;
 let _avisoSalvoEm = -Infinity;
 GS.on('premioCatalogo', (msg) => {
   window._premioCat = msg.itens || [];
-  if(GS.gameState && window._masterTab === 'mestre') renderMasterPanel(GS.gameState);
+  if(GS.gameState && (window._masterTab === 'mestre' || window._masterTab === 'itens')) renderMasterPanel(GS.gameState);
 });
 GS.on('rolagemMestre', (msg) => {
   toast(`🎲 ${msg.expr}${msg.rotulo ? ` (${msg.rotulo})` : ''}: ${msg.total} · ${t('ui.mestre.rolagem.so_voce')}`, 'var(--gold)');

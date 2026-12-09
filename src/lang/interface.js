@@ -8157,6 +8157,8 @@ window.LANG_INTERFACE = {
   "ui.mestre.grupo.contagem": {"en": "{n} monster(s), {a} awake", "pt": "{n} monstro(s), {a} acordado(s)"},
   "ui.mestre.grupo.papel.entrance": {"en": "entrance", "pt": "entrada"},
   "ui.mestre.grupo.papel.boss": {"en": "boss", "pt": "chefe"},
+  "ui.mestre.itens.aba": {"en": "🎒 Items", "pt": "🎒 Itens"},
+  "ui.mestre.itens.dica_alvo": {"en": "Pick a monster in the Monsters tab to give it items.", "pt": "Escolha um monstro na aba Monstros para dar itens a ele."},
   "ui.mestre.janela.fonte_menos": {"en": "Smaller text", "pt": "Letra menor"},
   "ui.mestre.janela.fonte_mais": {"en": "Larger text", "pt": "Letra maior"},
   "ui.mestre.janela.minimizar": {
