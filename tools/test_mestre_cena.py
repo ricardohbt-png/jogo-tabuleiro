@@ -78,14 +78,24 @@ class MonstroTests(unittest.TestCase):
         rodar(r.handle_mestre_cena_criar_monstro("mestre", "jacare", 7, 5))      # 2x2 encostando no monstro de [8,6]
         self.assertEqual(len(r.monsters), 1); self.assertEqual(len(erros), 1)
 
-    def test_remove_monstro_mas_nao_o_da_janela_manual(self):
+    def test_remove_monstro_na_vez_da_simulacao_nao(self):
         r, m, erros = sala()
-        r.master_manual_mid = m["id"]
+        r.master_manual_mid = m["id"]; r.test_combat = {"active": True}
         rodar(r.handle_mestre_cena_remover_monstro("mestre", m["id"]))
         self.assertIn(m["id"], r.monsters); self.assertEqual(len(erros), 1)
-        r.master_manual_mid = None
+        r.test_combat = {"active": False}
         rodar(r.handle_mestre_cena_remover_monstro("mestre", m["id"]))
         self.assertNotIn(m["id"], r.monsters)
+
+    def test_monstro_selecionado_na_mesa_livre_pode_ser_removido_e_teleportado(self):
+        # Selecionar o monstro na lista abre o foco dele (master_manual_mid): foi o que travava os botões.
+        r, m, erros = sala()
+        r.master_manual_mid = m["id"]
+        rodar(r.handle_mestre_cena_mover_monstro("mestre", m["id"], 12, 6))
+        self.assertEqual(erros, []); self.assertEqual(m["pos"], [12, 6]); self.assertIsNone(r.master_manual_mid)
+        r.master_manual_mid = m["id"]
+        rodar(r.handle_mestre_cena_remover_monstro("mestre", m["id"]))
+        self.assertEqual(erros, []); self.assertNotIn(m["id"], r.monsters)
 
     def test_teleporta_monstro_para_casa_livre(self):
         r, m, erros = sala()

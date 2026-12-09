@@ -58495,14 +58495,26 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         else:
             await self.gm_say(T("narracao.mestre_rola", expr=texto, rotulo=rotulo or "—", total=total))
 
+    async def _cena_liberar_foco(self, pid, monster_id):
+        """Remover/teleportar o monstro que o Mestre acabou de selecionar. Na mesa livre, selecionar
+        um monstro só abre o foco dele (`master_manual_mid`, sem turno nem fila): solta o foco e segue.
+        Com a simulação em andamento esse monstro está de fato na vez dele, e a recusa continua."""
+        if monster_id != self.master_manual_mid:
+            return True
+        if getattr(self, "test_combat", {}).get("active"):
+            await self._erro_mestre(pid, "erro.encerre_a_vez_do_monstro_antes")
+            return False
+        self.master_manual_mid = None
+        return True
+
     async def handle_mestre_cena_remover_monstro(self, pid, monster_id):
         if not self._cena_autorizada(pid):
             return
         m = self.monsters.get(monster_id)
         if not m:
             return
-        if monster_id == self.master_manual_mid:
-            await self._erro_mestre(pid, "erro.encerre_a_vez_do_monstro_antes"); return
+        if not await self._cena_liberar_foco(pid, monster_id):
+            return
         del self.monsters[monster_id]
         await self.gm_say(T("narracao.mestre_remove_monstro_da_cena", monstro=nome_criatura(m)))
         await self.push_state()
@@ -58517,8 +58529,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             tx, ty = self._inteiro(tx), self._inteiro(ty)
         except (TypeError, ValueError):
             return
-        if monster_id == self.master_manual_mid:
-            await self._erro_mestre(pid, "erro.encerre_a_vez_do_monstro_antes"); return
+        if not await self._cena_liberar_foco(pid, monster_id):
+            return
         if not self._cena_pegada_livre(m, tx, ty, ignorar=m):
             await self._erro_mestre(pid, "erro.casa_ocupada_ou_invalida_para_implantar"); return
         m["pos"] = [tx, ty]
