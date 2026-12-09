@@ -229,7 +229,13 @@
       "lanca_enorme_aco_damasco_magica",
       "lanca_enorme_obsidiana_ferro_magica",
       "lanca_enorme_liga_titanio_magica",
-      "lanca_enorme_prata_magica"
+      "lanca_enorme_prata_magica",
+      "adaga_retorno",
+      "adaga_retorno_prata",
+      "adaga_retorno_aco_damasco",
+      "adaga_retorno_obsidiana_ferro",
+      "adaga_retorno_liga_titanio",
+      "adaga_retorno_cristal_actus"
     ],
     "ferreiro_armor": [
       "escudo_p",
@@ -486,13 +492,18 @@
       "elmo_vanguarda",
       "elmo_vontade_ferro",
       "bracelete_guarda_reflexa",
-      "bracelete_guarda_reflexa_maior"
+      "bracelete_guarda_reflexa_maior",
+      "oculos_olheiro",
+      "oculos_revelacao",
+      "bolsa_bugigangas_simples",
+      "bolsa_bugigangas_intermediaria",
+      "bolsa_bugigangas_avancada"
     ],
     "templo": [
-      "medalhao_intercessao",
-      "reliquario_misericordia",
-      "cirio_alva",
       "cirio_maior_alva",
+      "cirio_alva",
+      "reliquario_misericordia",
+      "medalhao_intercessao",
       "lagrima_ultima_luz",
       "agua_benta",
       "magia_voo",
@@ -778,7 +789,13 @@
       "lanca_enorme_aco_damasco_magica",
       "lanca_enorme_obsidiana_ferro_magica",
       "lanca_enorme_liga_titanio_magica",
-      "lanca_enorme_prata_magica"
+      "lanca_enorme_prata_magica",
+      "adaga_retorno",
+      "adaga_retorno_prata",
+      "adaga_retorno_aco_damasco",
+      "adaga_retorno_obsidiana_ferro",
+      "adaga_retorno_liga_titanio",
+      "adaga_retorno_cristal_actus"
     ],
     "ferreiro_armor": [
       "escudo_p",
@@ -1035,9 +1052,18 @@
       "elmo_vanguarda",
       "elmo_vontade_ferro",
       "bracelete_guarda_reflexa",
-      "bracelete_guarda_reflexa_maior"
+      "bracelete_guarda_reflexa_maior",
+      "oculos_olheiro",
+      "oculos_revelacao",
+      "bolsa_bugigangas_simples",
+      "bolsa_bugigangas_intermediaria",
+      "bolsa_bugigangas_avancada"
     ],
     "templo": [
+      "cirio_maior_alva",
+      "cirio_alva",
+      "reliquario_misericordia",
+      "medalhao_intercessao",
       "lagrima_ultima_luz",
       "agua_benta",
       "magia_voo",
@@ -1323,7 +1349,13 @@
       "lanca_enorme_aco_damasco_magica",
       "lanca_enorme_obsidiana_ferro_magica",
       "lanca_enorme_liga_titanio_magica",
-      "lanca_enorme_prata_magica"
+      "lanca_enorme_prata_magica",
+      "adaga_retorno",
+      "adaga_retorno_prata",
+      "adaga_retorno_aco_damasco",
+      "adaga_retorno_obsidiana_ferro",
+      "adaga_retorno_liga_titanio",
+      "adaga_retorno_cristal_actus"
     ],
     "ferreiro_armor": [
       "escudo_p",
@@ -1580,9 +1612,18 @@
       "elmo_vanguarda",
       "elmo_vontade_ferro",
       "bracelete_guarda_reflexa",
-      "bracelete_guarda_reflexa_maior"
+      "bracelete_guarda_reflexa_maior",
+      "oculos_olheiro",
+      "oculos_revelacao",
+      "bolsa_bugigangas_simples",
+      "bolsa_bugigangas_intermediaria",
+      "bolsa_bugigangas_avancada"
     ],
     "templo": [
+      "cirio_maior_alva",
+      "cirio_alva",
+      "reliquario_misericordia",
+      "medalhao_intercessao",
       "lagrima_ultima_luz",
       "agua_benta",
       "magia_voo",
@@ -1868,7 +1909,13 @@
       "lanca_enorme_aco_damasco_magica",
       "lanca_enorme_obsidiana_ferro_magica",
       "lanca_enorme_liga_titanio_magica",
-      "lanca_enorme_prata_magica"
+      "lanca_enorme_prata_magica",
+      "adaga_retorno",
+      "adaga_retorno_prata",
+      "adaga_retorno_aco_damasco",
+      "adaga_retorno_obsidiana_ferro",
+      "adaga_retorno_liga_titanio",
+      "adaga_retorno_cristal_actus"
     ],
     "ferreiro_armor": [
       "escudo_p",
@@ -2125,9 +2172,18 @@
       "elmo_vanguarda",
       "elmo_vontade_ferro",
       "bracelete_guarda_reflexa",
-      "bracelete_guarda_reflexa_maior"
+      "bracelete_guarda_reflexa_maior",
+      "oculos_olheiro",
+      "oculos_revelacao",
+      "bolsa_bugigangas_simples",
+      "bolsa_bugigangas_intermediaria",
+      "bolsa_bugigangas_avancada"
     ],
     "templo": [
+      "cirio_maior_alva",
+      "cirio_alva",
+      "reliquario_misericordia",
+      "medalhao_intercessao",
       "lagrima_ultima_luz",
       "agua_benta",
       "magia_voo",
@@ -2438,7 +2494,13 @@
       "lanca_enorme_aco_damasco_magica",
       "lanca_enorme_obsidiana_ferro_magica",
       "lanca_enorme_liga_titanio_magica",
-      "lanca_enorme_prata_magica"
+      "lanca_enorme_prata_magica",
+      "adaga_retorno",
+      "adaga_retorno_prata",
+      "adaga_retorno_aco_damasco",
+      "adaga_retorno_obsidiana_ferro",
+      "adaga_retorno_liga_titanio",
+      "adaga_retorno_cristal_actus"
     ],
     "ferreiro_armor": [
       "escudo_p",
@@ -2617,7 +2679,12 @@
       "elmo_vanguarda",
       "elmo_vontade_ferro",
       "bracelete_guarda_reflexa",
-      "bracelete_guarda_reflexa_maior"
+      "bracelete_guarda_reflexa_maior",
+      "oculos_olheiro",
+      "oculos_revelacao",
+      "bolsa_bugigangas_simples",
+      "bolsa_bugigangas_intermediaria",
+      "bolsa_bugigangas_avancada"
     ]
   },
   "porto_saledo": {
@@ -2875,7 +2942,13 @@
       "lanca_enorme_aco_damasco_magica",
       "lanca_enorme_obsidiana_ferro_magica",
       "lanca_enorme_liga_titanio_magica",
-      "lanca_enorme_prata_magica"
+      "lanca_enorme_prata_magica",
+      "adaga_retorno",
+      "adaga_retorno_prata",
+      "adaga_retorno_aco_damasco",
+      "adaga_retorno_obsidiana_ferro",
+      "adaga_retorno_liga_titanio",
+      "adaga_retorno_cristal_actus"
     ],
     "ferreiro_armor": [
       "escudo_p",
@@ -2975,6 +3048,10 @@
       "virotes_cristal_fragmentacao"
     ],
     "templo": [
+      "cirio_maior_alva",
+      "cirio_alva",
+      "reliquario_misericordia",
+      "medalhao_intercessao",
       "lagrima_ultima_luz",
       "agua_benta",
       "magia_voo",
@@ -3162,7 +3239,12 @@
       "elmo_vanguarda",
       "elmo_vontade_ferro",
       "bracelete_guarda_reflexa",
-      "bracelete_guarda_reflexa_maior"
+      "bracelete_guarda_reflexa_maior",
+      "oculos_olheiro",
+      "oculos_revelacao",
+      "bolsa_bugigangas_simples",
+      "bolsa_bugigangas_intermediaria",
+      "bolsa_bugigangas_avancada"
     ],
     "arcanus": [
       "health_potion",
@@ -3355,9 +3437,18 @@
       "elmo_vanguarda",
       "elmo_vontade_ferro",
       "bracelete_guarda_reflexa",
-      "bracelete_guarda_reflexa_maior"
+      "bracelete_guarda_reflexa_maior",
+      "oculos_olheiro",
+      "oculos_revelacao",
+      "bolsa_bugigangas_simples",
+      "bolsa_bugigangas_intermediaria",
+      "bolsa_bugigangas_avancada"
     ],
     "templo": [
+      "cirio_maior_alva",
+      "cirio_alva",
+      "reliquario_misericordia",
+      "medalhao_intercessao",
       "lagrima_ultima_luz",
       "agua_benta",
       "magia_voo",
@@ -3616,7 +3707,13 @@
       "lanca_enorme_aco_damasco_magica",
       "lanca_enorme_obsidiana_ferro_magica",
       "lanca_enorme_liga_titanio_magica",
-      "lanca_enorme_prata_magica"
+      "lanca_enorme_prata_magica",
+      "adaga_retorno",
+      "adaga_retorno_prata",
+      "adaga_retorno_aco_damasco",
+      "adaga_retorno_obsidiana_ferro",
+      "adaga_retorno_liga_titanio",
+      "adaga_retorno_cristal_actus"
     ],
     "ferreiro_armor": [
       "escudo_p",
@@ -3900,9 +3997,18 @@
       "elmo_vanguarda",
       "elmo_vontade_ferro",
       "bracelete_guarda_reflexa",
-      "bracelete_guarda_reflexa_maior"
+      "bracelete_guarda_reflexa_maior",
+      "oculos_olheiro",
+      "oculos_revelacao",
+      "bolsa_bugigangas_simples",
+      "bolsa_bugigangas_intermediaria",
+      "bolsa_bugigangas_avancada"
     ],
     "templo": [
+      "cirio_maior_alva",
+      "cirio_alva",
+      "reliquario_misericordia",
+      "medalhao_intercessao",
       "lagrima_ultima_luz",
       "agua_benta",
       "magia_voo",
@@ -4161,7 +4267,13 @@
       "lanca_enorme_aco_damasco_magica",
       "lanca_enorme_obsidiana_ferro_magica",
       "lanca_enorme_liga_titanio_magica",
-      "lanca_enorme_prata_magica"
+      "lanca_enorme_prata_magica",
+      "adaga_retorno",
+      "adaga_retorno_prata",
+      "adaga_retorno_aco_damasco",
+      "adaga_retorno_obsidiana_ferro",
+      "adaga_retorno_liga_titanio",
+      "adaga_retorno_cristal_actus"
     ],
     "ferreiro_armor": [
       "escudo_p",

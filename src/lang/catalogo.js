@@ -4026,6 +4026,54 @@ window.LANG_CATALOGO = {
     "en": "Dagger",
     "pt": "Adaga"
   },
+  "cat.item.adaga_retorno.desc": {
+    "en": "Returning Dagger: magical 1d4 piercing damage, using Strength or Dexterity. Can be used in the off hand and thrown up to 3 squares. It automatically returns to the thrower’s hand whether it hits or misses. Available to all six classes.",
+    "pt": "Adaga do Retorno: adaga mágica de 1d4 perfurante, usando Força ou Destreza. Pode ser usada na mão secundária e arremessada até 3 casas. Retorna automaticamente à mão de quem a arremessou, acerte ou erre. Disponível para as seis classes."
+  },
+  "cat.item.adaga_retorno.nome": {
+    "en": "Returning Dagger",
+    "pt": "Adaga do Retorno"
+  },
+  "cat.item.adaga_retorno_prata.desc": {
+    "en": "Silver Returning Dagger: magical 1d4 piercing damage; returns after a throw whether it hits or misses. Silver can harm creatures resistant to normal weapons; it withstands 1 corrosion level without penalty and breaks at the second. Available to all six classes.",
+    "pt": "Adaga do Retorno de Prata: adaga mágica de 1d4 perfurante; retorna após o arremesso, acerte ou erre. A prata fere criaturas resistentes a armas comuns, tolera 1 nível de corrosão sem penalidade e se parte no segundo. Disponível para as seis classes."
+  },
+  "cat.item.adaga_retorno_prata.nome": {
+    "en": "Silver Returning Dagger",
+    "pt": "Adaga do Retorno de Prata"
+  },
+  "cat.item.adaga_retorno_aco_damasco.desc": {
+    "en": "Damascus Steel Returning Dagger: magical 1d4 piercing damage, +1 to attack; returns after a throw whether it hits or misses. Damascus Steel tolerates 1 corrosion level without penalty. Available to all six classes.",
+    "pt": "Adaga do Retorno de Aço Damasco: adaga mágica de 1d4 perfurante, +1 no acerto; retorna após o arremesso, acerte ou erre. O Aço Damasco tolera 1 nível de corrosão sem penalidade. Disponível para as seis classes."
+  },
+  "cat.item.adaga_retorno_aco_damasco.nome": {
+    "en": "Damascus Steel Returning Dagger",
+    "pt": "Adaga do Retorno de Aço Damasco"
+  },
+  "cat.item.adaga_retorno_obsidiana_ferro.desc": {
+    "en": "Iron Obsidian Returning Dagger: magical 1d4 piercing damage, +1 damage; returns after a throw whether it hits or misses. The first corrosive strike destroys it. Available to all six classes.",
+    "pt": "Adaga do Retorno de Obsidiana de Ferro: adaga mágica de 1d4 perfurante, +1 de dano; retorna após o arremesso, acerte ou erre. O primeiro golpe corrosivo a destrói. Disponível para as seis classes."
+  },
+  "cat.item.adaga_retorno_obsidiana_ferro.nome": {
+    "en": "Iron Obsidian Returning Dagger",
+    "pt": "Adaga do Retorno de Obsidiana de Ferro"
+  },
+  "cat.item.adaga_retorno_liga_titanio.desc": {
+    "en": "Titanium Alloy Returning Dagger: magical 1d4 piercing damage; returns after a throw whether it hits or misses. It withstands 2 corrosion levels without penalty. Available to all six classes.",
+    "pt": "Adaga do Retorno de Liga de Titânio: adaga mágica de 1d4 perfurante; retorna após o arremesso, acerte ou erre. Tolera 2 níveis de corrosão sem penalidade. Disponível para as seis classes."
+  },
+  "cat.item.adaga_retorno_liga_titanio.nome": {
+    "en": "Titanium Alloy Returning Dagger",
+    "pt": "Adaga do Retorno de Liga de Titânio"
+  },
+  "cat.item.adaga_retorno_cristal_actus.desc": {
+    "en": "Actus Crystal Returning Dagger: magical 1d4 piercing damage with natural critical hits on 19–20; returns after a throw whether it hits or misses. Available to all six classes.",
+    "pt": "Adaga do Retorno de Cristal Actus: adaga mágica de 1d4 perfurante, com crítico natural em 19–20; retorna após o arremesso, acerte ou erre. Disponível para as seis classes."
+  },
+  "cat.item.adaga_retorno_cristal_actus.nome": {
+    "en": "Actus Crystal Returning Dagger",
+    "pt": "Adaga do Retorno de Cristal Actus"
+  },
   "cat.item.dagger_aco_damasco.desc": {
     "en": "Damascus Steel Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Adaga de Aço Damasco: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
@@ -6541,6 +6589,46 @@ window.LANG_CATALOGO = {
   "cat.item.oculos_terceiro_olho.nome": {
     "en": "Third Eye Glasses",
     "pt": "Óculos do Terceiro Olho"
+  },
+  "cat.item.oculos_olheiro.desc": {
+    "en": "+2 Perception. While Detect Traps is active, lets the Rogue test once per round to spot nearby hidden enemies. Success reveals the target to the Rogue until the end of the round. Exclusive to the Rogue.",
+    "pt": "+2 em Percepção. Enquanto Detectar Armadilhas estiver ativo, permite testar uma vez por rodada para perceber inimigos escondidos próximos. O sucesso revela o alvo para o Ladino até o fim da rodada. Exclusivo do Ladino."
+  },
+  "cat.item.oculos_olheiro.nome": {
+    "en": "Scout's Glasses",
+    "pt": "Óculos do Olheiro"
+  },
+  "cat.item.oculos_revelacao.desc": {
+    "en": "+2 Perception. While Detect Traps is active, lets the Rogue test once per round to spot nearby hidden enemies; invisible enemies can be detected at -4. Success reveals the target to the Rogue until the end of the round. Exclusive to the Rogue.",
+    "pt": "+2 em Percepção. Enquanto Detectar Armadilhas estiver ativo, permite testar uma vez por rodada para perceber inimigos escondidos próximos e tentar detectar inimigos invisíveis com penalidade de -4. O sucesso revela o alvo para o Ladino até o fim da rodada. Exclusivo do Ladino."
+  },
+  "cat.item.oculos_revelacao.nome": {
+    "en": "Glasses of Revelation",
+    "pt": "Óculos da Revelação"
+  },
+  "cat.item.bolsa_bugigangas_simples.desc": {
+    "en": "Stores up to 4 traps of each of 2 types after a successful disarm. Each stored charge lets you place that trap type without paying gold.",
+    "pt": "Guarda até 4 armadilhas de cada um de 2 tipos diferentes após desarmá-las. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro."
+  },
+  "cat.item.bolsa_bugigangas_simples.nome": {
+    "en": "Deadly Trinkets Satchel (Simple)",
+    "pt": "Bolsa de Bugigangas Mortais Simples"
+  },
+  "cat.item.bolsa_bugigangas_intermediaria.desc": {
+    "en": "Stores up to 4 traps of each of 4 types after a successful disarm. Each stored charge lets you place that trap type without paying gold.",
+    "pt": "Guarda até 4 armadilhas de cada um de 4 tipos diferentes após desarmá-las. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro."
+  },
+  "cat.item.bolsa_bugigangas_intermediaria.nome": {
+    "en": "Deadly Trinkets Satchel (Intermediate)",
+    "pt": "Bolsa de Bugigangas Mortais Intermediária"
+  },
+  "cat.item.bolsa_bugigangas_avancada.desc": {
+    "en": "Stores up to 6 traps of each of 6 types after a successful disarm. Each stored charge lets you place that trap type without paying gold.",
+    "pt": "Guarda até 6 armadilhas de cada um de 6 tipos diferentes após desarmá-las. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro."
+  },
+  "cat.item.bolsa_bugigangas_avancada.nome": {
+    "en": "Deadly Trinkets Satchel (Advanced)",
+    "pt": "Bolsa de Bugigangas Mortais Avançada"
   },
   "cat.item.oleo_dissolvente.desc": {
     "en": "Dissolves stone: cures petrification and protects for 1d4 rounds.",

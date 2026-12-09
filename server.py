@@ -9070,6 +9070,69 @@ for _base_id, _variant_id, _variant_icon, _material in _CRITICAL_MATERIAL_WEAPON
     if _base_id in CORROSAO_ARMA_MADEIRA:
         CORROSAO_ARMA_MADEIRA.add(_variant_id)
 
+
+# Adaga mágica que retorna após cada arremesso. Todas as versões são abertas
+# às seis classes; o material altera apenas o preço e as propriedades listadas.
+_ADAGA_RETORNO_VARIANTES = [
+    {
+        "id": "adaga_retorno", "name": "Adaga do Retorno", "price": 800,
+        "material": "metal",
+        "descricao_material": "Ferro encantado: retorna automaticamente à mão após ser arremessada, acertando ou errando.",
+    },
+    {
+        "id": "adaga_retorno_prata", "name": "Adaga do Retorno de Prata", "price": 1500,
+        "material": "metal", "silver": True, "corrosion_free_levels": 1,
+        "corrosion_max": 2,
+        "descricao_material": "Prata: fere criaturas resistentes a armas comuns; tolera 1 nível de corrosão sem penalidade e se parte no segundo.",
+    },
+    {
+        "id": "adaga_retorno_aco_damasco", "name": "Adaga do Retorno de Aço Damasco", "price": 950,
+        "material": "metal", "atk_bonus": 1, "corrosao_resistente": 1,
+        "corrosao_niveis_penalidade": 2,
+        "descricao_material": "Aço Damasco: +1 no acerto; tolera 1 nível de corrosão sem penalidade.",
+    },
+    {
+        "id": "adaga_retorno_obsidiana_ferro", "name": "Adaga do Retorno de Obsidiana de Ferro", "price": 900,
+        "material": "metal", "damage_bonus": 1, "corrosion_max": 1,
+        "corrosao_niveis_penalidade": 1,
+        "descricao_material": "Obsidiana de Ferro: +1 de dano; o primeiro golpe corrosivo destrói a arma.",
+    },
+    {
+        "id": "adaga_retorno_liga_titanio", "name": "Adaga do Retorno de Liga de Titânio", "price": 1000,
+        "material": "metal", "corrosao_resistente": 2,
+        "corrosao_niveis_penalidade": 3,
+        "descricao_material": "Liga de Titânio: tolera 2 níveis de corrosão sem penalidade.",
+    },
+    {
+        "id": "adaga_retorno_cristal_actus", "name": "Adaga do Retorno de Cristal Actus", "price": 1100,
+        "material": "cristal_actus", "crit_min_nat_roll": 19,
+        "descricao_material": "Cristal Actus: bordas quase transparentes ampliam a margem de crítico para 19–20.",
+    },
+]
+_ADAGA_RETORNO_CLASSES = ["warrior", "mage", "rogue", "cleric", "bard", "paladin"]
+for _spec in _ADAGA_RETORNO_VARIANTES:
+    _item = deepcopy(_SHOP_WEAPONS_BY_ID["dagger"])
+    _item.update({key: value for key, value in _spec.items() if key not in {"descricao_material"}})
+    _item.update({
+        "emoji": "🗡️", "icon": "assets/itens/adaga_retorno.png",
+        "die": "1d4", "stat": "str_", "finesse": True,
+        "off_hand_weapon": True, "throw_range": 3,
+        "return_on_throw": True, "magical": True,
+        "allowed_classes": list(_ADAGA_RETORNO_CLASSES),
+        "descricao": (
+            f"{_spec['name']}: adaga mágica de 1d4 perfurante, usando Força ou Destreza; "
+            "pode ser usada na mão secundária e arremessada até 3 casas. "
+            f"Retorna automaticamente à mão após o arremesso, acerte ou erre. {_spec['descricao_material']} "
+            "Disponível para todas as classes."
+        ),
+    })
+    SHOP_WEAPONS.append(_item)
+    _combat_item = deepcopy(WEAPONS["dagger"])
+    _combat_item.update({key: deepcopy(value) for key, value in _item.items()
+                         if key not in {"price", "emoji"}})
+    WEAPONS[_item["id"]] = _combat_item
+    CORROSAO_ARMA_METAL.add(_item["id"])
+
 SHOP_ARMORS = [
     # â”€â”€ ProteÃ§Ãµes / Escudos (slot acessÃ³rio â€” somam com armadura) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     {"id": "escudo_p",     "name": "Escudo Pequeno",     "emoji": "🛡️", "icon": "assets/itens/escudo_p.png", "ac_bonus": 1, "damage_reduction": 1, "price": 20, "kind": "shield", "corrosion_materials": ["organic"],
@@ -9550,6 +9613,19 @@ SHOP_MERCHANT = [
      "descricao": "+1 de visão, +1 de iniciativa e +5 aos máximos de fome e sede enquanto equipado."},
     {"id": "oculos_terceiro_olho", "name": "Óculos do Terceiro Olho", "emoji": "👓", "icon": "assets/itens/oculos_olho_atento.png", "price": 650, "item_slot": "head", "effect": "perception_bonus", "value": 5, "magical": True,
      "descricao": "+5 em Percepção enquanto equipado."},
+    {"id": "oculos_olheiro", "name": "Óculos do Olheiro", "emoji": "👓", "icon": "assets/itens/oculos_olheiro.png", "price": 800, "item_slot": "head", "effect": "perception_bonus", "value": 2, "magical": True,
+     "allowed_classes": ["rogue"], "detect_hidden_foes": True,
+     "descricao": "+2 em Percepção. Enquanto Detectar Armadilhas estiver ativo, permite testar uma vez por rodada para perceber inimigos escondidos próximos. O sucesso revela o alvo para o Ladino até o fim da rodada. Exclusivo do Ladino."},
+    {"id": "oculos_revelacao", "name": "Óculos da Revelação", "emoji": "👓", "icon": "assets/itens/oculos_revelacao.png", "price": 1500, "item_slot": "head", "effect": "perception_bonus", "value": 2, "magical": True,
+     "allowed_classes": ["rogue"], "detect_hidden_foes": True, "detect_invisible_foes": True,
+     "invisible_detection_penalty": 4,
+     "descricao": "+2 em Percepção. Enquanto Detectar Armadilhas estiver ativo, permite testar uma vez por rodada para perceber inimigos escondidos próximos e tentar detectar inimigos invisíveis com penalidade de -4. O sucesso revela o alvo para o Ladino até o fim da rodada. Exclusivo do Ladino."},
+    {"id": "bolsa_bugigangas_simples", "name": "Bolsa de Bugigangas Mortais Simples", "emoji": "👜", "icon": "assets/itens/bolsa_bugigangas_simples.png", "price": 900, "item_slot": "item", "effect": "trap_satchel", "max_trap_types": 2, "max_traps_per_type": 4,
+     "allowed_classes": ["rogue"], "descricao": "Guarda automaticamente até 4 armadilhas de cada um de 2 tipos diferentes após desarmá-las. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro."},
+    {"id": "bolsa_bugigangas_intermediaria", "name": "Bolsa de Bugigangas Mortais Intermediária", "emoji": "👜", "icon": "assets/itens/bolsa_bugigangas_intermediaria.png", "price": 1800, "item_slot": "item", "effect": "trap_satchel", "max_trap_types": 4, "max_traps_per_type": 4,
+     "allowed_classes": ["rogue"], "descricao": "Guarda automaticamente até 4 armadilhas de cada um de 4 tipos diferentes após desarmá-las. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro."},
+    {"id": "bolsa_bugigangas_avancada", "name": "Bolsa de Bugigangas Mortais Avançada", "emoji": "👜", "icon": "assets/itens/bolsa_bugigangas_avancada.png", "price": 3000, "item_slot": "item", "effect": "trap_satchel", "max_trap_types": 6, "max_traps_per_type": 6,
+     "allowed_classes": ["rogue"], "descricao": "Guarda automaticamente até 6 armadilhas de cada um de 6 tipos diferentes após desarmá-las. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro."},
     {"id": "chapeu_explorador", "name": "Chapéu do Explorador", "emoji": "🤠", "icon": "assets/itens/chapeu_aventureiro.png", "price": 300, "item_slot": "head", "effect": "vision", "value": 2,
      "bonuses": [{"effect": "atk", "value": 1}, {"effect": "fome_max", "value": 4}, {"effect": "sede_max", "value": 4}],
      "descricao": "+2 de visão, +1 nos ataques e +4 aos máximos de fome e sede enquanto equipado."},
@@ -26150,21 +26226,80 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         casas = self._monster_tiles(alvo) if alvo.get("id") in self.monsters else [alvo["pos"]]
         return self._visao_do_oculto_alcanca(observador, casas)
 
+    def _oculos_revelacao_revela(self, observador, alvo):
+        """A detecção dos óculos vale só para quem os usa e até o fim da rodada."""
+        item = (observador.get("gear") or {}).get("head") or {}
+        if (not observador.get("detectar_ativo") or not item.get("detect_hidden_foes")
+                or not alvo.get("id")):
+            return False
+        expira = (getattr(self, "_oculos_revelados_por", {})
+                  .get(observador.get("id"), {}).get(alvo["id"], 0))
+        return int(expira or 0) > int(self.round_num or 1)
+
     def _ocultacao_impede_mira(self, observador, alvo):
         return (self._ocultacao_completa(alvo)
                 and not self._visao_do_oculto_revela(observador, alvo)
+                and not self._oculos_revelacao_revela(observador, alvo)
                 and not self._lampada_vigilia_arcana_revela_monstro(alvo))
 
     def _ocultacao_protege_bugbear(self, observador, alvo):
         return (alvo.get("oculto_sombras")
                 and not self._visao_do_oculto_revela(observador, alvo)
+                and not self._oculos_revelacao_revela(observador, alvo)
                 and not self._lampada_vigilia_arcana_revela_monstro(alvo))
 
     def _visao_do_oculto_por_heroi(self):
         ocultos = [m for m in self.monsters.values() if m.get("hp", 0) > 0
                    and (self._ocultacao_completa(m) or m.get("oculto_sombras"))]
-        return {p["id"]: [m["id"] for m in ocultos if self._visao_do_oculto_revela(p, m)]
-                for p in self.players.values() if p.get("visao_escuro_missao")}
+        return {p["id"]: [m["id"] for m in ocultos
+                           if (self._visao_do_oculto_revela(p, m)
+                               or self._oculos_revelacao_revela(p, m))]
+                for p in self.players.values()
+                if p.get("visao_escuro_missao")
+                or ((p.get("gear") or {}).get("head") or {}).get("detect_hidden_foes")}
+
+    async def _oculos_ladino_buscar_inimigos(self, p):
+        """Rola Percepção para inimigos ocultos enquanto Detectar Armadilhas está ativo."""
+        item = (p.get("gear") or {}).get("head") or {}
+        if not (p.get("alive") and p.get("detectar_ativo") and p.get("pos")
+                and item.get("detect_hidden_foes")):
+            return 0
+        tentativas = getattr(self, "_oculos_tentativas_round", None)
+        if tentativas is None:
+            tentativas = self._oculos_tentativas_round = {}
+        revelados = getattr(self, "_oculos_revelados_por", None)
+        if revelados is None:
+            revelados = self._oculos_revelados_por = {}
+        por_heroi = revelados.setdefault(p["id"], {})
+        achados = 0
+        for m in self.monsters.values():
+            if m.get("hp", 0) <= 0 or not m.get("pos"):
+                continue
+            invisivel_magico = bool(m.get("invisivel_magico"))
+            oculto = bool(m.get("invisivel_sombras") or m.get("oculto_sombras")
+                          or m.get("oculto_vela") or m.get("oculto_item"))
+            if invisivel_magico:
+                oculto = bool(item.get("detect_invisible_foes"))
+            if not oculto:
+                continue
+            if not self._visao_do_oculto_alcanca(p, self._monster_tiles(m)):
+                continue
+            tentativa_key = (p["id"], m["id"])
+            rodada = int(self.round_num or 1)
+            if tentativas.get(tentativa_key) == rodada:
+                continue
+            tentativas[tentativa_key] = rodada
+            cd = 15 if invisivel_magico else 10 + mod(m.get("dex", 10))
+            if not invisivel_magico and (m.get("invisivel_sombras") or m.get("oculto_sombras")):
+                cd = int(getattr(self, "_oculos_cd_ocultacao", {}).get(m["id"], cd))
+            penalidade = int(item.get("invisible_detection_penalty", 0) or 0) if invisivel_magico else 0
+            total = (random.randint(1, 20) + self._get_percepcao_heroi(p) - 10
+                     + ESCONDERIJO_BONUS_LADINO - penalidade)
+            if total < cd:
+                continue
+            por_heroi[m["id"]] = rodada + 1
+            achados += 1
+        return achados
 
     def _alvos_visiveis_para_monstro(self, m, targets):
         percebe_ocultacao = self._monstro_ignora_ocultacao(m)
@@ -28644,7 +28779,58 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             gid = tipo.get("formula_guild_id")
             if gid is None or tem_espec(p, gid):
                 tipos.add(tipo_id)
+        tipos.update(tipo_id for tipo_id in ARMADILHAS
+                     if self._estoque_bolsa_armadilha(p, tipo_id) > 0)
         return tipos
+
+    @staticmethod
+    def _bolsas_bugigangas_equipadas(p):
+        gear = p.get("gear") or {}
+        return [gear[slot] for slot in ("item1", "item2")
+                if isinstance(gear.get(slot), dict)
+                and gear[slot].get("effect") == "trap_satchel"]
+
+    def _estoque_bolsa_armadilha(self, p, tipo_id):
+        return sum(max(0, int((item.get("trap_stock") or {}).get(tipo_id, 0) or 0))
+                   for item in self._bolsas_bugigangas_equipadas(p))
+
+    def _guardar_armadilha_na_bolsa(self, p, arm):
+        """Guarda automaticamente uma armadilha recolhível após desarme bem-sucedido."""
+        tipo_id = (arm or {}).get("tipo")
+        tipo = ARMADILHAS.get(tipo_id)
+        # Baús-armadilha e mecanismos sem fórmula de colocação não entram na bolsa.
+        if (not tipo or (tipo_id != "buraco" and not tipo.get("formula_guild_id"))
+                or arm.get("id") == "trap_treino_luccas"):
+            return None
+        bolsas = self._bolsas_bugigangas_equipadas(p)
+        if not bolsas:
+            return None
+        for item in bolsas:
+            stock = item.setdefault("trap_stock", {})
+            atual = max(0, int(stock.get(tipo_id, 0) or 0))
+            limite_tipo = max(1, int(item.get("max_traps_per_type", 0) or 0))
+            limite_tipos = max(1, int(item.get("max_trap_types", 0) or 0))
+            tipos_guardados = {k for k, v in stock.items() if int(v or 0) > 0}
+            if atual >= limite_tipo or (tipo_id not in tipos_guardados
+                                          and len(tipos_guardados) >= limite_tipos):
+                continue
+            stock[tipo_id] = atual + 1
+            return {"tipo": tipo_id, "quantidade": stock[tipo_id], "limite": limite_tipo}
+        return {"tipo": tipo_id, "cheia": True}
+
+    def _consumir_armadilha_da_bolsa(self, p, tipo_id):
+        for item in self._bolsas_bugigangas_equipadas(p):
+            stock = item.get("trap_stock") or {}
+            atual = max(0, int(stock.get(tipo_id, 0) or 0))
+            if atual <= 0:
+                continue
+            if atual == 1:
+                stock.pop(tipo_id, None)
+            else:
+                stock[tipo_id] = atual - 1
+            item["trap_stock"] = stock
+            return True
+        return False
 
     async def _furtivo_reativo(self, atacante, target):
         """Ataque Furtivo Supremo (ladino_furtivo_3): reage ao acerto de um aliado
@@ -48830,11 +49016,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         tipo = ARMADILHAS.get(tipo_id)
         if not tipo:
             await self.send_to(pid, {"type": "error", "msg": T("erro.armadilha_invalida")}); return
-        if tipo_id not in self._armadilhas_desbloqueadas(p):
+        armadilha_estocada = self._estoque_bolsa_armadilha(p, tipo_id) > 0
+        if tipo_id not in self._armadilhas_desbloqueadas(p) and not armadilha_estocada:
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.voce_nao_aprendeu_a_formula_de_armadilha", armadilha=nome_de("armadilha", tipo_id))}); return
 
-        custo_ouro = tipo.get("custo_ouro", 0)
+        custo_ouro = 0 if armadilha_estocada else tipo.get("custo_ouro", 0)
         if p["gold"] < custo_ouro:
             await self.send_to(pid, {"type": "error", "msg": T("erro.ouro_insuficiente_precisa", ouro=custo_ouro)}); return
         _ef, _es = self._custo_fome_sede_efetivo(p, ARMADILHA_CUSTO_FOME, ARMADILHA_CUSTO_SEDE)
@@ -48875,6 +49062,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 if not frasco:
                     await self.send_to(pid, {"type": "error", "msg": T("erro.veneno_nao_encontrado_na_bolsa")}); return
                 p["bag"].remove(frasco)
+
+        if armadilha_estocada and not self._consumir_armadilha_da_bolsa(p, tipo_id):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.armadilha_invalida")}); return
 
         p["gold"] -= custo_ouro
         self._pagar_fome_sede(p, ARMADILHA_CUSTO_FOME, ARMADILHA_CUSTO_SEDE)
@@ -50349,6 +50539,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             else:
                 self.armadilhas = [a for a in self.armadilhas if a["id"] != arm["id"]]
             msg_recover = f" Recuperou 🪙{custo_ouro_arm}!" if recuperou else ""
+            guardada = self._guardar_armadilha_na_bolsa(p, arm)
+            if guardada:
+                if guardada.get("cheia"):
+                    msg_recover += T("narracao.armadilha_bolsa_sem_espaco",
+                                     nome=nome_de("armadilha", guardada["tipo"]))
+                else:
+                    msg_recover += T("narracao.armadilha_guardada_na_bolsa",
+                                     nome=nome_de("armadilha", guardada["tipo"]),
+                                     quantidade=guardada["quantidade"], limite=guardada["limite"])
             await self.gm_say(T("narracao.armadilha_desarmada_com_sucesso", msg_recover=msg_recover))
             await self._conceder_xp_armadilha(
                 arm, multiplicador=2 if arm.get("permanente") else 1)
@@ -50547,6 +50746,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             p["status"].append("detect_trap")
         reveladas = self._revelar_armadilhas_luccas(p)
         await self._detectar_esconderijos(p)
+        await self._oculos_ladino_buscar_inimigos(p)
         await self.gm_say(
             T("narracao.ativa_a_deteccao_de_armadilhas_armadilha", heroi=p['name'], reveladas=reveladas))
         if reveladas:
@@ -50566,6 +50766,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         p["sede"] = max(0, p["sede"] - 1)
         self._revelar_armadilhas_luccas(p)
         await self._detectar_esconderijos(p)
+        await self._oculos_ladino_buscar_inimigos(p)
 
     async def handle_esconder_sombras(self, pid, msg):
         """Luccas tenta se esconder nas sombras (ação bônus). Em sucesso, fica
@@ -54911,6 +55112,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """Percepção passiva do herói ao se mover (ver comentário acima). A rolagem é
         secreta: só o sucesso é narrado. Com Detectar Armadilhas ligada, o que está
         no raio de visão é achado sem rolar."""
+        if p.get("alive") and p.get("detectar_ativo"):
+            await self._oculos_ladino_buscar_inimigos(p)
         if not p.get("alive") or not p.get("pos") or not (
                 getattr(self, "decorations", None) or getattr(self, "armadilhas", None)):
             return
@@ -61298,6 +61501,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                               "hit": sucesso})
         if sucesso:
             m["invisivel_sombras"] = True
+            cds_ocultacao = getattr(self, "_oculos_cd_ocultacao", None)
+            if cds_ocultacao is None:
+                cds_ocultacao = self._oculos_cd_ocultacao = {}
+            cds_ocultacao[m["id"]] = total
             await self.gm_say(T("narracao.assassino_goblin_some_nas_sombras",
                                 monstro=nome_criatura(m), d20=d20,
                                 bonus_dex=bonus_dex, total=total, dificuldade=dificuldade))
@@ -71850,6 +72057,34 @@ _apply_custom_items(_read_custom_items())
 # catálogos — e ele descarta ids fora do catálogo, então todo item do Editor de
 # Itens era apagado do estoque a cada boot. Relê agora que o merge terminou.
 _load_city_shops()
+
+# Reaplica as ofertas dos livros após a recarga final do estoque municipal.
+# A validação do catálogo já ocorreu; sem esta etapa, a recarga remove IDs
+# dinâmicos que não estão gravados literalmente em city_shops.json.
+for _city_stock in CITY_SHOPS.values():
+    if isinstance(_city_stock.get("mercador"), list):
+        _city_stock["mercador"].extend(
+            item["id"] for item in _BREVIARIOS_POR_CIRCULO["primeiro"]
+            if item["id"] not in _city_stock["mercador"])
+        _city_stock["mercador"].extend(
+            item["id"] for item in _GRIMORIOS_LOJA
+            if item["id"] not in _city_stock["mercador"])
+
+_alva_templo = CITY_SHOPS.get("alva_e_luz", {}).get("templo")
+if isinstance(_alva_templo, list):
+    _alva_templo.extend(
+        item["id"]
+        for circle in ("segundo", "terceiro")
+        for item in _BREVIARIOS_POR_CIRCULO[circle]
+        if item["id"] not in _alva_templo)
+
+_porto_saledo_arcanus = CITY_SHOPS.get("porto_saledo", {}).get("arcanus")
+if isinstance(_porto_saledo_arcanus, list):
+    _porto_saledo_arcanus.extend(
+        item["id"]
+        for item in _GRIMORIOS_SEGUNDO_CIRCULO_LOJA
+        + _GRIMORIOS_TERCEIRO_CIRCULO_LOJA
+        if item["id"] not in _porto_saledo_arcanus)
 
 # Tipos que o mimetypes do sistema Ã s vezes nÃ£o conhece (varia por SO).
 for _ext, _ct in (

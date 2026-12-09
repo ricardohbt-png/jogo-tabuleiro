@@ -2826,6 +2826,9 @@ window.EDITOR_DUNGEONS = [
       "schema_version": 1,
       "id": "amostra",
       "name": "Amostra",
+      "ambiente": "masmorra",
+      "saida_permitida": true,
+      "start_mode": "entrance",
       "grid": {
         "w": 8,
         "h": 6
@@ -2909,24 +2912,29 @@ window.EDITOR_DUNGEONS = [
           ]
         }
       ],
+      "door_conditions": {},
       "entrance": {
         "x": 2,
         "y": 2
       },
+      "hero_spawns": [],
       "exit": {
         "x": 6,
         "y": 2
       },
+      "routes": [],
+      "route_exits": [],
       "monsters": [
         {
-          "type": "goblin",
+          "type": "goblin_dual",
           "pos": [
             3,
             3
           ],
           "room_id": 0,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_0"
         }
       ],
       "chests": [
@@ -2946,6 +2954,7 @@ window.EDITOR_DUNGEONS = [
       ],
       "traps": [
         {
+          "id": "trap_0",
           "tipo": "fosso_estacas",
           "pos": [
             4,
@@ -2953,6 +2962,14 @@ window.EDITOR_DUNGEONS = [
           ]
         }
       ],
+      "decorations": [],
+      "secret_passages": [],
+      "falas": [],
+      "master_reinforcements": [],
+      "expected_party": {
+        "heroes": 4,
+        "level": 1
+      },
       "prisoner": {
         "pos": [
           4,
@@ -2960,9 +2977,19 @@ window.EDITOR_DUNGEONS = [
         ],
         "room_id": 0
       },
+      "materiais": {},
+      "pontes": [],
+      "elevacoes": {},
+      "alturas_parede": {},
+      "transicao_altura": "rampa",
       "objectives": {
         "primary": {
-          "type": "kill_all"
+          "type": "kill_all",
+          "xp": 0,
+          "reward": {
+            "gold": 0,
+            "items": []
+          }
         },
         "secondary": []
       }

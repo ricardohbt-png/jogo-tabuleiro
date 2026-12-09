@@ -359,6 +359,14 @@ window.LANG_NARRACAO = {
     "en": "✅ Trap disarmed successfully!{msg_recover}",
     "pt": "✅ Armadilha desarmada com sucesso!{msg_recover}"
   },
+  "narracao.armadilha_guardada_na_bolsa": {
+    "en": " Stored {nome} in the Deadly Trinkets Satchel ({quantidade}/{limite}).",
+    "pt": " Guardou {nome} na Bolsa de Bugigangas Mortais ({quantidade}/{limite})."
+  },
+  "narracao.armadilha_bolsa_sem_espaco": {
+    "en": " The satchel has no room for {nome}.",
+    "pt": " A bolsa não tem espaço para {nome}."
+  },
   "narracao.armadilha_raio_congelante_paralisa": {
     "en": "❄️ **{alvo}** is paralyzed by the freezing ray! Escape with Strength DC {dc} at the start of each turn.",
     "pt": "❄️ **{alvo}** está paralisado pelo raio congelante! Escapa com Força CD {dc} no início de cada turno."

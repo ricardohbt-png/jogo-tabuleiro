@@ -133,6 +133,7 @@ def build_catalog():
         "ammo_type", "ammo_count", "quiver_slots_capacity",
         "extra_damage", "extra_damage_types", "loot_only", "descricao", "texto",
         "magic_ids", "fixed_magic_ids", "extra_spell_circle", "extra_spell_cooldown",
+        "max_trap_types", "max_traps_per_type",
         "curse_mode", "curse_id", "curse_category", "hidden_reveal_radius",
         "misericordia_reduction", "misericordia_duration", "misericordia_cooldown",
         "reliquario_misericordia_ready_round"

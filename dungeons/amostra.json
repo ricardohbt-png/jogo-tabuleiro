@@ -2,29 +2,171 @@
   "schema_version": 1,
   "id": "amostra",
   "name": "Amostra",
-  "grid": { "w": 8, "h": 6 },
+  "ambiente": "masmorra",
+  "saida_permitida": true,
+  "start_mode": "entrance",
+  "grid": {
+    "w": 8,
+    "h": 6
+  },
   "tiles": [
-    [0, 0, 0, 0, 0, 0, 0, 0],
-    [0, 1, 1, 1, 1, 0, 0, 0],
-    [0, 1, 1, 1, 1, 2, 1, 0],
-    [0, 1, 1, 1, 1, 0, 0, 0],
-    [0, 1, 1, 1, 1, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0, 0]
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
   ],
   "rooms": [
-    { "id": 0, "x": 1, "y": 1, "w": 4, "h": 4, "role": "entrance", "locked": false, "doors": [[5, 2]] }
+    {
+      "id": 0,
+      "x": 1,
+      "y": 1,
+      "w": 4,
+      "h": 4,
+      "role": "entrance",
+      "locked": false,
+      "doors": [
+        [
+          5,
+          2
+        ]
+      ]
+    }
   ],
-  "entrance": { "x": 2, "y": 2 },
-  "exit": { "x": 6, "y": 2 },
+  "door_conditions": {},
+  "entrance": {
+    "x": 2,
+    "y": 2
+  },
+  "hero_spawns": [],
+  "exit": {
+    "x": 6,
+    "y": 2
+  },
+  "routes": [],
+  "route_exits": [],
   "monsters": [
-    { "type": "goblin", "pos": [3, 3], "room_id": 0, "boss": false, "target": false }
+    {
+      "type": "goblin_dual",
+      "pos": [
+        3,
+        3
+      ],
+      "room_id": 0,
+      "boss": false,
+      "target": false,
+      "source_id": "mob_0"
+    }
   ],
   "chests": [
-    { "pos": [2, 3], "gold": 20, "items": [{ "id": "health_potion" }], "key_objective": false }
+    {
+      "pos": [
+        2,
+        3
+      ],
+      "gold": 20,
+      "items": [
+        {
+          "id": "health_potion"
+        }
+      ],
+      "key_objective": false
+    }
   ],
   "traps": [
-    { "tipo": "fosso_estacas", "pos": [4, 1] }
+    {
+      "id": "trap_0",
+      "tipo": "fosso_estacas",
+      "pos": [
+        4,
+        1
+      ]
+    }
   ],
-  "prisoner": { "pos": [4, 4], "room_id": 0 },
-  "objectives": { "primary": { "type": "kill_all" }, "secondary": [] }
+  "decorations": [],
+  "secret_passages": [],
+  "falas": [],
+  "master_reinforcements": [],
+  "expected_party": {
+    "heroes": 4,
+    "level": 1
+  },
+  "prisoner": {
+    "pos": [
+      4,
+      4
+    ],
+    "room_id": 0
+  },
+  "materiais": {},
+  "pontes": [],
+  "elevacoes": {},
+  "alturas_parede": {},
+  "transicao_altura": "rampa",
+  "objectives": {
+    "primary": {
+      "type": "kill_all",
+      "xp": 0,
+      "reward": {
+        "gold": 0,
+        "items": []
+      }
+    },
+    "secondary": []
+  }
 }

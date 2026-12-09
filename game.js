@@ -21458,6 +21458,17 @@ function _rogueMyTurn(me){
   return !!(GS.isMyTurn && me && me.alive !== false && GS.gameState && GS.gameState.phase === 'playing');
 }
 
+function _estoqueBolsaArmadilhas(me){
+  const estoque = {};
+  for(const slot of ['item1','item2']){
+    const item = me?.gear?.[slot];
+    if(item?.effect !== 'trap_satchel') continue;
+    for(const [tipo, quantidade] of Object.entries(item.trap_stock || {}))
+      estoque[tipo] = (estoque[tipo] || 0) + Math.max(0, Number(quantidade) || 0);
+  }
+  return estoque;
+}
+
 // ── Painel: Criar Armadilha (ação principal) ────────────────────────────────
 function abrirPainelCriarArmadilha(){
   const existente = document.getElementById('painel-armadilha');
@@ -21470,6 +21481,7 @@ function abrirPainelCriarArmadilha(){
 
   const ouro    = me.gold || 0;
   const venenos = _venenosNaBolsa(me);
+  const estoqueBolsa = _estoqueBolsaArmadilhas(me);
   let selecionada = null;
   let veneno_id   = null;
 
@@ -21484,8 +21496,9 @@ function abrirPainelCriarArmadilha(){
       <div style="font-family:'Cinzel Decorative',serif; color:#c8a951; font-size:13px; margin-bottom:12px; text-align:center;">${t('ui.ladino.criar_armadilha_titulo')}</div>
       <div style="color:#8a7a5a; font-size:9px; letter-spacing:2px; margin-bottom:10px; text-align:center;">${t('ui.ladino.criar_armadilha_custo', {ouro, fome:ARMADILHA_FOME, sede:ARMADILHA_SEDE})}</div>
       ${ARMADILHAS_LUCCAS.map(arm => {
-        const desbloqueada = (GS.ladinoArmadilhasDesbloqueadas ? GS.ladinoArmadilhasDesbloqueadas() : ['buraco']).includes(arm.id);
-        const podeComprar = ouro >= arm.custo_ouro;
+        const estocada = estoqueBolsa[arm.id] || 0;
+        const desbloqueada = estocada > 0 || (GS.ladinoArmadilhasDesbloqueadas ? GS.ladinoArmadilhasDesbloqueadas() : ['buraco']).includes(arm.id);
+        const podeComprar = estocada > 0 || ouro >= arm.custo_ouro;
         const escolheVeneno = arm.requer_veneno || arm.permite_veneno;
         const temVeneno   = arm.requer_veneno ? venenos.length > 0 : true;
         const pode        = desbloqueada && podeComprar && temVeneno;
@@ -21498,7 +21511,7 @@ function abrirPainelCriarArmadilha(){
             cursor:${pode ? 'pointer' : 'not-allowed'}; opacity:${pode ? 1 : 0.4};">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
               <span style="color:${sel ? '#c8a951' : '#c8b89a'}; font-size:12px;">${arm.icone} ${arm.nome}</span>
-              <span style="color:#c8a951; font-size:11px;">${arm.custo_ouro}🪙</span>
+              <span style="color:${estocada > 0 ? '#8bd17c' : '#c8a951'}; font-size:11px;">${estocada > 0 ? `×${estocada}` : `${arm.custo_ouro}🪙`}</span>
             </div>
             <div style="color:#8a7a5a; font-size:9px; line-height:1.5;">${arm.desc}</div>
             ${!desbloqueada ? `<div style="color:#ff851b; font-size:9px; margin-top:3px;">${t('ui.ladino.compre_formula')}</div>` : ''}

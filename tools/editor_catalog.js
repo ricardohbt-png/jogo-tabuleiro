@@ -16413,6 +16413,162 @@ window.EDITOR_CATALOG = {
       "descricao": "Marreta: 2d8 de dano contundente, usando Força. Requer as duas mãos. Ignora 1 ponto total de redução de dano por golpe. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
     },
     {
+      "id": "adaga_retorno",
+      "name": "Adaga do Retorno",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "icon": "assets/itens/adaga_retorno.png",
+      "allowed_classes": [
+        "warrior",
+        "mage",
+        "rogue",
+        "cleric",
+        "bard",
+        "paladin"
+      ],
+      "material": "metal",
+      "throw_range": 3,
+      "return_on_throw": true,
+      "categoria": "perfurante",
+      "magical": true,
+      "descricao": "Adaga do Retorno: adaga mágica de 1d4 perfurante, usando Força ou Destreza; pode ser usada na mão secundária e arremessada até 3 casas. Retorna automaticamente à mão após o arremesso, acerte ou erre. Ferro encantado: retorna automaticamente à mão após ser arremessada, acertando ou errando. Disponível para todas as classes."
+    },
+    {
+      "id": "adaga_retorno_prata",
+      "name": "Adaga do Retorno de Prata",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "icon": "assets/itens/adaga_retorno.png",
+      "allowed_classes": [
+        "warrior",
+        "mage",
+        "rogue",
+        "cleric",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_max": 2,
+      "material": "metal",
+      "throw_range": 3,
+      "return_on_throw": true,
+      "categoria": "perfurante",
+      "magical": true,
+      "corrosion_free_levels": 1,
+      "silver": true,
+      "descricao": "Adaga do Retorno de Prata: adaga mágica de 1d4 perfurante, usando Força ou Destreza; pode ser usada na mão secundária e arremessada até 3 casas. Retorna automaticamente à mão após o arremesso, acerte ou erre. Prata: fere criaturas resistentes a armas comuns; tolera 1 nível de corrosão sem penalidade e se parte no segundo. Disponível para todas as classes."
+    },
+    {
+      "id": "adaga_retorno_aco_damasco",
+      "name": "Adaga do Retorno de Aço Damasco",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "icon": "assets/itens/adaga_retorno.png",
+      "allowed_classes": [
+        "warrior",
+        "mage",
+        "rogue",
+        "cleric",
+        "bard",
+        "paladin"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "material": "metal",
+      "throw_range": 3,
+      "return_on_throw": true,
+      "categoria": "perfurante",
+      "atk_bonus": 1,
+      "magical": true,
+      "descricao": "Adaga do Retorno de Aço Damasco: adaga mágica de 1d4 perfurante, usando Força ou Destreza; pode ser usada na mão secundária e arremessada até 3 casas. Retorna automaticamente à mão após o arremesso, acerte ou erre. Aço Damasco: +1 no acerto; tolera 1 nível de corrosão sem penalidade. Disponível para todas as classes."
+    },
+    {
+      "id": "adaga_retorno_obsidiana_ferro",
+      "name": "Adaga do Retorno de Obsidiana de Ferro",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "icon": "assets/itens/adaga_retorno.png",
+      "allowed_classes": [
+        "warrior",
+        "mage",
+        "rogue",
+        "cleric",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_max": 1,
+      "corrosao_niveis_penalidade": 1,
+      "material": "metal",
+      "throw_range": 3,
+      "return_on_throw": true,
+      "categoria": "perfurante",
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Adaga do Retorno de Obsidiana de Ferro: adaga mágica de 1d4 perfurante, usando Força ou Destreza; pode ser usada na mão secundária e arremessada até 3 casas. Retorna automaticamente à mão após o arremesso, acerte ou erre. Obsidiana de Ferro: +1 de dano; o primeiro golpe corrosivo destrói a arma. Disponível para todas as classes."
+    },
+    {
+      "id": "adaga_retorno_liga_titanio",
+      "name": "Adaga do Retorno de Liga de Titânio",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "icon": "assets/itens/adaga_retorno.png",
+      "allowed_classes": [
+        "warrior",
+        "mage",
+        "rogue",
+        "cleric",
+        "bard",
+        "paladin"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "material": "metal",
+      "throw_range": 3,
+      "return_on_throw": true,
+      "categoria": "perfurante",
+      "magical": true,
+      "descricao": "Adaga do Retorno de Liga de Titânio: adaga mágica de 1d4 perfurante, usando Força ou Destreza; pode ser usada na mão secundária e arremessada até 3 casas. Retorna automaticamente à mão após o arremesso, acerte ou erre. Liga de Titânio: tolera 2 níveis de corrosão sem penalidade. Disponível para todas as classes."
+    },
+    {
+      "id": "adaga_retorno_cristal_actus",
+      "name": "Adaga do Retorno de Cristal Actus",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "icon": "assets/itens/adaga_retorno.png",
+      "allowed_classes": [
+        "warrior",
+        "mage",
+        "rogue",
+        "cleric",
+        "bard",
+        "paladin"
+      ],
+      "material": "cristal_actus",
+      "crit_min_nat_roll": 19,
+      "throw_range": 3,
+      "return_on_throw": true,
+      "categoria": "perfurante",
+      "magical": true,
+      "descricao": "Adaga do Retorno de Cristal Actus: adaga mágica de 1d4 perfurante, usando Força ou Destreza; pode ser usada na mão secundária e arremessada até 3 casas. Retorna automaticamente à mão após o arremesso, acerte ou erre. Cristal Actus: bordas quase transparentes ampliam a margem de crítico para 19–20. Disponível para todas as classes."
+    },
+    {
       "id": "escudo_p",
       "name": "Escudo Pequeno",
       "emoji": "🛡️",
@@ -18751,6 +18907,76 @@ window.EDITOR_CATALOG = {
       "effect": "perception_bonus",
       "value": 5,
       "descricao": "+5 em Percepção enquanto equipado."
+    },
+    {
+      "id": "oculos_olheiro",
+      "name": "Óculos do Olheiro",
+      "emoji": "👓",
+      "icon": "assets/itens/oculos_olheiro.png",
+      "allowed_classes": [
+        "rogue"
+      ],
+      "magical": true,
+      "item_slot": "head",
+      "effect": "perception_bonus",
+      "value": 2,
+      "descricao": "+2 em Percepção. Enquanto Detectar Armadilhas estiver ativo, permite testar uma vez por rodada para perceber inimigos escondidos próximos. O sucesso revela o alvo para o Ladino até o fim da rodada. Exclusivo do Ladino."
+    },
+    {
+      "id": "oculos_revelacao",
+      "name": "Óculos da Revelação",
+      "emoji": "👓",
+      "icon": "assets/itens/oculos_revelacao.png",
+      "allowed_classes": [
+        "rogue"
+      ],
+      "magical": true,
+      "item_slot": "head",
+      "effect": "perception_bonus",
+      "value": 2,
+      "descricao": "+2 em Percepção. Enquanto Detectar Armadilhas estiver ativo, permite testar uma vez por rodada para perceber inimigos escondidos próximos e tentar detectar inimigos invisíveis com penalidade de -4. O sucesso revela o alvo para o Ladino até o fim da rodada. Exclusivo do Ladino."
+    },
+    {
+      "id": "bolsa_bugigangas_simples",
+      "name": "Bolsa de Bugigangas Mortais Simples",
+      "emoji": "👜",
+      "icon": "assets/itens/bolsa_bugigangas_simples.png",
+      "allowed_classes": [
+        "rogue"
+      ],
+      "item_slot": "item",
+      "effect": "trap_satchel",
+      "descricao": "Guarda automaticamente até 4 armadilhas de cada um de 2 tipos diferentes após desarmá-las. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro.",
+      "max_trap_types": 2,
+      "max_traps_per_type": 4
+    },
+    {
+      "id": "bolsa_bugigangas_intermediaria",
+      "name": "Bolsa de Bugigangas Mortais Intermediária",
+      "emoji": "👜",
+      "icon": "assets/itens/bolsa_bugigangas_intermediaria.png",
+      "allowed_classes": [
+        "rogue"
+      ],
+      "item_slot": "item",
+      "effect": "trap_satchel",
+      "descricao": "Guarda automaticamente até 4 armadilhas de cada um de 4 tipos diferentes após desarmá-las. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro.",
+      "max_trap_types": 4,
+      "max_traps_per_type": 4
+    },
+    {
+      "id": "bolsa_bugigangas_avancada",
+      "name": "Bolsa de Bugigangas Mortais Avançada",
+      "emoji": "👜",
+      "icon": "assets/itens/bolsa_bugigangas_avancada.png",
+      "allowed_classes": [
+        "rogue"
+      ],
+      "item_slot": "item",
+      "effect": "trap_satchel",
+      "descricao": "Guarda automaticamente até 6 armadilhas de cada um de 6 tipos diferentes após desarmá-las. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro.",
+      "max_trap_types": 6,
+      "max_traps_per_type": 6
     },
     {
       "id": "chapeu_explorador",
