@@ -3218,7 +3218,7 @@ const GS = (() => {
   function masterPodeAtacar() {
     const mm = masterManual();
     if (!mm) return false;
-    return mm.acao == null || mm.acao === 'ataque';
+    return mm.acao == null || mm.acao === 'ataque' || !!mm.acao_extra;
   }
 
   // ── Ações do monstro na janela do Mestre (barra de ações) ──────────────────
@@ -3278,7 +3278,7 @@ const GS = (() => {
   function acoesDoMonstro(m, mm, estado, opcoes) {
     const testMode = !!estado?.test_mode;
     const manual = !!(mm && mm.mid === m.id);
-    const principalGasta = !!(mm && mm.acao), bonusGasto = !!(mm && mm.bonus);
+    const principalGasta = !!(mm && mm.acao && !mm.acao_extra), bonusGasto = !!(mm && mm.bonus);
     const out = { ataques: [], habilidades: [], itens: [], indisponiveis: [], magias: [] };
     const cfgsMagia = Array.isArray(m.monster_spells) ? m.monster_spells.filter(c => c && c.id) : [];
     const idsMagia = new Set(cfgsMagia.map(c => c.id));
@@ -3291,7 +3291,7 @@ const GS = (() => {
       out.ataques.push({
         id: 'ataque:' + i, indice: i, tipo: 'ataque', nome: a.name || '', nomeChave: a.name ? null : 'ui.mestre.ataque',
         custo: 'principal', cargas, totalCargas: Math.max(cargas, total), recarga: 0, ativavel: true,
-        pode: manual && cargas > 0 && (mm.acao == null || mm.acao === 'ataque'), motivo: null, motivoParams: null,
+        pode: manual && (cargas > 0 || !!mm.acao_extra) && (mm.acao == null || mm.acao === 'ataque' || !!mm.acao_extra), motivo: null, motivoParams: null,
         descricao: '', alcance: a.range ?? null, areaRaio: null, emoji: a.range ? '🎯' : '⚔️', atkBonus: a.atk_bonus ?? null,
       });
     });
@@ -3373,6 +3373,7 @@ const GS = (() => {
   const _EFEITOS_ITEM_MONSTRO = new Set(['heal', 'regeneration', 'atk_bonus', 'antidote', 'coat_poison',
     'veil_shadow', 'invisibility', 'darkness_mantle', 'arcane_barrier_potion', 'elemental_resistance_potion',
     'strength_potion', 'dexterity_potion', 'constitution_potion', 'intelligence_potion',
+    'archery_potion', 'ranged_range_potion', 'flight_potion', 'speed',
     'throwable', 'scroll']);
   // Cartões do painel "Envenenar" do monstro: um por ataque com dado; quem já tem veneno fica bloqueado.
   function venenoAlvosMonstro(m) {
@@ -3428,6 +3429,11 @@ const GS = (() => {
     [['gole_gigante', '💪'], ['bote_serpente', '🐍'], ['elixir_cavalo_ferro', '🐴'], ['sabedoria_liquida', '📖']].forEach(([id, icone]) => {
       if (Number(m[id + '_rodadas']) > 0) add(id, icone, Number(m[id + '_rodadas']), { n: Number(m[id + '_bonus']) || 0 });
     });
+    // Mira do Falcão, Essência do Vento, Voo e Velocidade: chaves do herói.
+    if (Number(m.mira_falcao_rodadas) > 0) add('mira_falcao', '🦅', Number(m.mira_falcao_rodadas));
+    if (Number(m.essencia_vento_rodadas) > 0) add('essencia_vento', '🍃', Number(m.essencia_vento_rodadas));
+    if (Number(m.voo_pocao_rodadas) > 0) add('voo_pocao', '🪽', Number(m.voo_pocao_rodadas));
+    if (Number(m.velocidade_rodadas) > 0) add('velocidade', '⚡', Number(m.velocidade_rodadas));
     const extraAtk = Number(m.equipment_attack_bonus || 0) - Number((m._equip_aplicado || {}).atk || 0);
     if (extraAtk > 0) add('bonus_pocao', '🍷', null, { n: extraAtk });
     (m.attacks || []).forEach((a, i) => { const n = Array.isArray(a && a.poison_slots) ? a.poison_slots.length : 0; if (n > 0) add('veneno_' + i, '☠️', null, { chave: 'veneno', ataque: a.name || '', n }); });

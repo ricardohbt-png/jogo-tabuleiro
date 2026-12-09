@@ -15,18 +15,19 @@ const GS = eval(fs.readFileSync(path.join(__dirname, '..', 'src', 'gameState.js'
 console.log('[1] efeitos que o servidor aplica no monstro');
 for (const e of ['heal', 'regeneration', 'atk_bonus', 'antidote', 'coat_poison', 'veil_shadow', 'invisibility',
   'darkness_mantle', 'arcane_barrier_potion', 'elemental_resistance_potion', 'throwable', 'scroll',
-  'strength_potion', 'dexterity_potion', 'constitution_potion', 'intelligence_potion'])
+  'strength_potion', 'dexterity_potion', 'constitution_potion', 'intelligence_potion',
+  'archery_potion', 'ranged_range_potion', 'flight_potion', 'speed'])
   check(e + ' é utilizável', GS.efeitoItemMonstroUsavel(e) === true);
-for (const e of ['flight_potion', 'archery_potion', 'ranged_range_potion', 'food', 'wine', 'speed'])
+for (const e of ['food', 'wine', 'ration', 'meal_survival'])
   check(e + ' NÃO é utilizável', GS.efeitoItemMonstroUsavel(e) === false);
 
 console.log('[2] acoesDoMonstro marca item sem efeito como indisponível');
 const m = { id: 'm1', hp: 5, equipment_consumables: [
   { id: 'pocao_invisibilidade', effect: 'invisibility', name: 'Inv' },
-  { id: 'pocao_voo', effect: 'flight_potion', name: 'Voo' }] };
+  { id: 'comida_x', effect: 'food', name: 'Comida' }] };
 const a = GS.acoesDoMonstro(m, { mid: 'm1', acao: false, bonus: false }, { round: 1 }, {});
 check('invisibilidade em itens', a.itens.some(e => e.id === 'pocao_invisibilidade' && e.pode));
-check('voo em indisponíveis', a.indisponiveis.some(e => e.id === 'pocao_voo'));
+check('comida em indisponíveis', a.indisponiveis.some(e => e.id === 'comida_x'));
 console.log('[3] venenoAlvosMonstro: um cartão por ataque com dado');
 const mv = { attacks: [
   { name: 'Espada', damage: '1d8' },

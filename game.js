@@ -26944,7 +26944,7 @@ function _mpAbaAtivo(state){
       const naoImpl = _MP_NAO_IMPLEMENTADAS.includes(a.id);
       const ativavel = _mpAtivavel(a, m);
       const custo = _mpCustoDe(a);
-      const bloqueado = custo === 'principal' ? !!(mm && mm.acao) : custo === 'bonus' ? !!(mm && mm.bonus) : false;
+      const bloqueado = custo === 'principal' ? !!(mm && mm.acao && !mm.acao_extra) : custo === 'bonus' ? !!(mm && mm.bonus) : false;
       const recarga = _mpRecargaRestante(m, a.id, state);
       const pode = manual && ativavel && !bloqueado && recarga <= 0;
       const motivo = naoImpl ? t('ui.mestre.nao_implementada')
@@ -26967,7 +26967,7 @@ function _mpAbaAtivo(state){
       const principal = it.effect === 'throwable' || it.effect === 'scroll';
       const inutil = !GS.efeitoItemMonstroUsavel(it.effect);
       const venenoLivre = it.effect === 'coat_poison' && (m.special_abilities||[]).some(a=>a.id==='envenenar_arma');
-      const bloqueado = principal ? !!(mm && mm.acao) : !!(mm && mm.bonus && !venenoLivre);
+      const bloqueado = principal ? !!(mm && mm.acao && !mm.acao_extra) : !!(mm && mm.bonus && !venenoLivre);
       const pode = manual && !inutil && !bloqueado;
       h += `<div class="mp-linha ${pode ? 'item' : 'off'}" data-item="${_esc(it.id)}">
           <span style="font-size:1rem">${it.emoji || '🎒'}</span>
@@ -28046,7 +28046,9 @@ function _drawMasterMonsterAttackPreview2D(ctx, state, terrainSet){
 // Casas que o ataque/habilidade da criatura alcança (a mesma regra da mira e do servidor).
 function _alcanceMiraMestre(spec){
   const [x,y]=spec.caster.pos;
-  const rawRange=Math.max(0, Number(spec.range ?? 1));
+  // Essência do Vento Favorável: +2 casas no ataque a distância (espelho de _bonus_alcance_pocao_monstro).
+  const _ventoMira=(Number(spec.caster?.essencia_vento_rodadas)>0 && spec.kind==='attack' && spec.attackDef && Number(spec.attackDef.range)>=2 && (spec.attackDef.projectile || spec.attackDef.categoria==='perfurante')) ? 2 : 0;
+  const rawRange=Math.max(0, Number(spec.range ?? 1)+_ventoMira);
   const range=Math.max(0, _alcanceComAlturaCli(spec.caster, rawRange));
   const alcance=spec.rearAttack
     ? new Set(_monsterRearAttackTilesClient(spec.caster, 1))

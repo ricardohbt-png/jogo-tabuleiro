@@ -33179,14 +33179,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.o_rodamoinho_profundo_prende_este_monstr")})
             return
-        if m.get("_master_acted") and m.get("_master_acao_tipo") != "ataque":
+        if m.get("_master_acted") and m.get("_master_acao_tipo") != "ataque" and self._principal_bloqueada(m):
             await self.send_to(pid, {"type": "error", "msg": T("erro.este_monstro_ja_usou_a_acao_principal")}); return
         try:
             idx = 0 if attack_index is None else int(attack_index)
         except (TypeError, ValueError):
             idx = 0
         cargas = m.setdefault("master_attack_charges", self._montar_cargas_ataque(m))
-        if cargas.get(idx, 0) <= 0:
+        extra_ok = bool(m.get("_master_acted")) and self._extra_velocidade_disponivel(m)
+        if cargas.get(idx, 0) <= 0 and not extra_ok:
             await self.send_to(pid, {"type": "error", "msg": T("erro.este_golpe_nao_tem_mais_cargas_neste_tur")}); return
         ataques = m.get("attacks") or []
         base = ataques[idx] if 0 <= idx < len(ataques) else {}
@@ -33270,6 +33271,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             and m.pop("_vampiro_extra_manual_bonus_pending", False))
         if vampiro_bonus:
             atk_def["_vampiro_sem_ataque_extra"] = True
+        if m.get("_master_acted") and (m.get("_master_acao_tipo") != "ataque" or cargas.get(idx, 0) <= 0) \
+                and self._extra_velocidade_disponivel(m):
+            self._abrir_acao_extra(m)          # ação extra da Velocidade: cargas novas
+            cargas = m["master_attack_charges"]
         cargas[idx] = cargas.get(idx, 0) - 1
         m["_master_acted"] = True
         m["_master_acao_tipo"] = "ataque"
@@ -33558,7 +33563,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """Prepara o mesmo conjunto de ações usado pelo Mestre."""
         self._desfazer_mon.pop(m["id"], None)   # janela nova: nada para desfazer
         m["_moved_this_turn"] = False
-        m["_water_moves_left"] = self._water_turn_moves(m, m.get("movement", 4))
+        m["_water_moves_left"] = self._water_turn_moves(m, self._movimento_turno_monstro(m))
         m["master_moves_left"] = int(m.get("_water_moves_left", 0) or 0)
         if m.pop("turbilhao_perde_movimento", False):
             m["master_moves_left"] = 0
@@ -33741,7 +33746,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         # renova — e o Manual não passa por lá. Sem este reset o monstro do
         # mestre acumularia o gasto entre turnos e travaria de vez.
         m["_moved_this_turn"] = False
-        m["_water_moves_left"] = self._water_turn_moves(m, m.get("movement", 4))
+        m["_water_moves_left"] = self._water_turn_moves(m, self._movimento_turno_monstro(m))
         m["master_moves_left"] = int(m.get("_water_moves_left", 0) or 0)
         if m.pop("turbilhao_perde_movimento", False):
             m["master_moves_left"] = 0
@@ -38494,7 +38499,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     MONSTRO_EFEITOS_ITEM = {"heal", "regeneration", "atk_bonus", "antidote", "coat_poison",
                             "veil_shadow", "invisibility", "darkness_mantle",
                             "arcane_barrier_potion", "elemental_resistance_potion",
-                            "strength_potion", "dexterity_potion", "constitution_potion", "intelligence_potion"}
+                            "strength_potion", "dexterity_potion", "constitution_potion", "intelligence_potion",
+                            "archery_potion", "ranged_range_potion", "flight_potion", "speed"}
     # Poções de atributo: efeito -> (atributo da ficha, prefixo das chaves de estado, campo do bônus no item,
     # chaves de narração ao beber e ao acabar). As chaves de estado são as MESMAS do herói (`<pref>_rodadas`/`_bonus`).
     POCOES_ATRIBUTO = {
@@ -47024,6 +47030,138 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             f = lambda v: mod(max(0, v))
         return max(0, f(base + b) - f(base))
 
+    # ── Mira do Falcão, Essência do Vento, Voo e Velocidade em MONSTRO ─────────────────
+    # As chaves de estado são as do herói (`mira_falcao_rodadas`, `essencia_vento_rodadas`,
+    # `voo_pocao_rodadas`, `velocidade_*`). "Arco/besta/arremesso" é o que `_projetil_de` reconhece
+    # no ataque do monstro (projétil explícito, ou alcance >= 2 e perfurante).
+    def _ataque_projetil_monstro(self, atk_def):
+        p = _projetil_de(atk_def, monstro=True)
+        return bool(p and p.get("kind") in _PROJETIL_KINDS)
+
+    def _bonus_mira_pocao_monstro(self, m, atk_def):
+        """+2 de acerto (Mira do Falcão) em ataque de arco, besta ou arremesso."""
+        if int(m.get("mira_falcao_rodadas", 0) or 0) > 0 and self._ataque_projetil_monstro(atk_def):
+            return 2
+        return 0
+
+    def _bonus_alcance_pocao_monstro(self, m, atk_def=None):
+        """+2 casas (Essência do Vento) ao ataque a distância; sem `atk_def`, ao arremessável do item."""
+        if int(m.get("essencia_vento_rodadas", 0) or 0) <= 0:
+            return 0
+        return 2 if (atk_def is None or self._ataque_projetil_monstro(atk_def)) else 0
+
+    def _movimento_turno_monstro(self, m):
+        """Movimento-base do turno do monstro: dobrado enquanto a Velocidade vale."""
+        base = int(m.get("movement", 4) or 0)
+        return base * 2 if int(m.get("velocidade_rodadas", 0) or 0) > 0 else base
+
+    def _extra_velocidade_disponivel(self, m):
+        return int(m.get("velocidade_rodadas", 0) or 0) > 0 and not m.get("velocidade_extra_usada")
+
+    def _abrir_acao_extra(self, m):
+        """Gasta a ação extra da Velocidade: reabre a ação principal e renova as cargas de ataque."""
+        m["velocidade_extra_usada"] = True
+        m["_master_acted"] = False
+        m["_master_acao_tipo"] = None
+        m["master_attack_charges"] = self._montar_cargas_ataque(m)
+
+    def _principal_bloqueada(self, m):
+        """Já gastou a ação principal e não há ação extra para abrir outra."""
+        return bool(m.get("_master_acted")) and not self._extra_velocidade_disponivel(m)
+
+    def _atualizar_voo_pocao_monstro(self, m):
+        if int(m.get("voo_pocao_rodadas", 0) or 0) <= 0:
+            return
+        if "_voo_antes_pocao" not in m:
+            m["_voo_antes_pocao"] = {k: m.get(k) for k in (
+                "voo", "altura_max", "pode_alterar_altura", "custo_mov_altura", "ignora_obstaculos_voo")}
+        m["voo"] = True
+        m["pode_alterar_altura"] = True
+        m["altura_max"] = max(int(m.get("altura_max") or 0), ALTURA_MAX)
+        altura = normalizar_altura(m.get("altura", ALTURA_MIN))
+        if altura == ALTURA_MIN:
+            altura = min(m["altura_max"], ALTURA_INICIAL_VOO)
+        m["altura"] = altura
+
+    async def _encerrar_voo_pocao_monstro(self, m):
+        """Fim da poção: devolve o estado de voo de antes e pousa sem dano, no mesmo lugar se for seguro."""
+        antes = m.pop("_voo_antes_pocao", None) or {}
+        m.pop("voo_pocao_rodadas", None)
+        for k in ("voo", "altura_max", "pode_alterar_altura", "custo_mov_altura", "ignora_obstaculos_voo"):
+            if k in antes:
+                m[k] = antes[k]
+        if not m.get("voo"):
+            m["voo"] = False
+            m["altura"] = ALTURA_MIN
+            m["altura_max"] = int(antes.get("altura_max") or 0)
+            m["pode_alterar_altura"] = False
+            pos = list(m.get("pos") or [0, 0])
+            if any(self._casa_abismo(x, y) for x, y in self._tiles_entidade_em(m, pos[0], pos[1])):
+                pouso = self._posicao_segura_ressurreicao(m, pos)
+                if pouso is not None:
+                    m["pos"] = pouso
+        else:
+            m["altura"] = min(normalizar_altura(m.get("altura", ALTURA_MIN)), int(m.get("altura_max") or ALTURA_MAX))
+        await self.gm_say(T("narracao.pocao_voo_pousa", heroi=nome_criatura(m)))
+        await self._matar_no_abismo(m)
+
+    async def _aplicar_pocao_mira_monstro(self, m, val):
+        duracao = max(1, int(self._rolar_dado(str(val or "1d4+1"))))
+        m["mira_falcao_rodadas"] = duracao
+        await self.gm_say(T("narracao.bebe_mira_do_falcao", heroi=nome_criatura(m), rodadas=duracao))
+
+    async def _aplicar_pocao_vento_monstro(self, m, val):
+        duracao = max(1, int(self._rolar_dado(str(val or "1d6+2"))))
+        m["essencia_vento_rodadas"] = duracao
+        await self.gm_say(T("narracao.bebe_essencia_vento", heroi=nome_criatura(m), rodadas=duracao))
+
+    async def _aplicar_pocao_voo_monstro(self, m, val):
+        dur = max(1, int(val or 10))
+        m["voo_pocao_rodadas"] = dur
+        self._atualizar_voo_pocao_monstro(m)
+        await self.gm_say(T("narracao.bebe_pocao_voo", heroi=nome_criatura(m), rodadas=dur))
+
+    async def _aplicar_pocao_velocidade_monstro(self, m, val):
+        """Mesmo executor da magia/poção do herói (ação extra, animação, expiração). No monstro o
+        movimento do turno em curso também dobra, nos dois contadores de movimento."""
+        ja_ativa = int(m.get("velocidade_rodadas", 0) or 0) > 0
+        await self._executar_velocidade(m, {**GRIMORIO["velocidade"], "duracao": str(val or "1d4+1")}, 0)
+        if not ja_ativa:
+            for k in ("master_moves_left", "_water_moves_left"):
+                m[k] = max(0, int(m.get(k, 0) or 0)) * 2
+
+    async def _processar_pocoes_diversas_monstro(self, m):
+        """Início do turno: Mira, Vento, Velocidade e Voo."""
+        for chave, fim in (("mira_falcao_rodadas", "narracao.mira_do_falcao_termina"),
+                           ("essencia_vento_rodadas", "narracao.essencia_vento_termina")):
+            rod = int(m.get(chave, 0) or 0)
+            if rod > 0:
+                m[chave] = rod - 1
+                if rod - 1 <= 0:
+                    m.pop(chave, None)
+                    await self.gm_say(T(fim, alvo=nome_criatura(m)))
+        if int(m.get("velocidade_rodadas", 0) or 0) > 0:
+            m["velocidade_extra_usada"] = False
+            if not m.pop("velocidade_nova", False):      # a rodada do cast não desconta
+                m["velocidade_rodadas"] -= 1
+            if m["velocidade_rodadas"] <= 0:
+                visual_id = m.get("velocidade_visual_id")
+                if visual_id:
+                    await self.broadcast({
+                        "type": "spell_animation", "spell_id": "velocidade", "phase": "expire",
+                        "animation_id": visual_id, "caster_id": m.get("id"),
+                        "target_id": m.get("id"), "target": list(m.get("pos", [0, 0]))})
+                for k in ("velocidade_rodadas", "velocidade_extra_usada", "velocidade_nova", "velocidade_visual_id"):
+                    m.pop(k, None)
+                await self.gm_say(T("narracao.a_velocidade_de_termina", alvo=nome_criatura(m)))
+        rod = int(m.get("voo_pocao_rodadas", 0) or 0)
+        if rod > 0:
+            m["voo_pocao_rodadas"] = rod - 1
+            if rod - 1 == 1:
+                await self.gm_say(T("narracao.pocao_voo_aviso", heroi=nome_criatura(m)))
+            if rod - 1 <= 0:
+                await self._encerrar_voo_pocao_monstro(m)
+
     def _sincronizar_hp_pocao(self, m):
         """PV máximo do monstro += (ganho do mod de CON x ND) enquanto o Elixir vale. Subir repõe a
         vida (como no herói); descer só limita a vida atual ao novo máximo. Idempotente."""
@@ -47061,6 +47199,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 await self.gm_say(T(fim, alvo=nome_criatura(m)))
         if mudou:
             self._sincronizar_hp_pocao(m)
+        await self._processar_pocoes_diversas_monstro(m)
 
     async def _aplicar_pocao_atributo_monstro(self, m, item, efeito, val):
         attr, pref, campo, bebe, _fim = self.POCOES_ATRIBUTO[efeito]
@@ -54614,7 +54753,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if m.get("oriented") and not self._monster_can_occupy(m, nx, ny, step_facing):
                 return False
         if "_water_moves_left" not in m:
-            m["_water_moves_left"] = self._water_turn_moves(m, m.get("movement", 4))
+            m["_water_moves_left"] = self._water_turn_moves(m, self._movimento_turno_monstro(m))
         step_cost = self._water_step_cost(m, nx, ny, [old_x, old_y])
         minimum_water_step = (m["_water_moves_left"] > 0 and not m.get("_moved_this_turn")
                               and not m.get("_water_min_step_used"))
@@ -55583,8 +55722,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         return {
             "mid": mid,
             "moves_left": int(m.get("master_moves_left", 0) or 0),
-            "moves_max": 0 if m.get("cola_sem_movimento") else int(m.get("movement", self.MASTER_MANUAL_MOVE) or self.MASTER_MANUAL_MOVE),
+            "moves_max": 0 if m.get("cola_sem_movimento") else int(m.get("movement", self.MASTER_MANUAL_MOVE) or self.MASTER_MANUAL_MOVE) * (2 if int(m.get("velocidade_rodadas", 0) or 0) > 0 else 1),
             "acao": m.get("_master_acao_tipo") if m.get("_master_acted") else None,
+            "acao_extra": bool(m.get("_master_acted")) and self._extra_velocidade_disponivel(m),
             "bonus": bool(m.get("_master_bonus_acted")),
             "restante": max(0, round(self.master_manual_deadline - time.monotonic())),
             "attack_charges": {str(k): v for k, v in (m.get("master_attack_charges") or {}).items()},
@@ -55605,8 +55745,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             "mid": mid,
             "pid": self.command_control_pid,
             "moves_left": int(m.get("master_moves_left", 0) or 0),
-            "moves_max": 0 if m.get("cola_sem_movimento") else int(m.get("movement", self.MASTER_MANUAL_MOVE) or self.MASTER_MANUAL_MOVE),
+            "moves_max": 0 if m.get("cola_sem_movimento") else int(m.get("movement", self.MASTER_MANUAL_MOVE) or self.MASTER_MANUAL_MOVE) * (2 if int(m.get("velocidade_rodadas", 0) or 0) > 0 else 1),
             "acao": m.get("_master_acao_tipo") if m.get("_master_acted") else None,
+            "acao_extra": bool(m.get("_master_acted")) and self._extra_velocidade_disponivel(m),
             "bonus": bool(m.get("_master_bonus_acted")),
             "restante": max(0, round(self.command_control_deadline - time.monotonic())),
             "attack_charges": {str(k): v for k, v in (m.get("master_attack_charges") or {}).items()},
@@ -55628,8 +55769,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             "mid": mid,
             "pid": self.mind_control_pid,
             "moves_left": int(m.get("master_moves_left", 0) or 0),
-            "moves_max": 0 if m.get("cola_sem_movimento") else int(m.get("movement", self.MASTER_MANUAL_MOVE) or self.MASTER_MANUAL_MOVE),
+            "moves_max": 0 if m.get("cola_sem_movimento") else int(m.get("movement", self.MASTER_MANUAL_MOVE) or self.MASTER_MANUAL_MOVE) * (2 if int(m.get("velocidade_rodadas", 0) or 0) > 0 else 1),
             "acao": m.get("_master_acao_tipo") if m.get("_master_acted") else None,
+            "acao_extra": bool(m.get("_master_acted")) and self._extra_velocidade_disponivel(m),
             "bonus": bool(m.get("_master_bonus_acted")),
             "restante": max(0, round(self.mind_control_deadline - time.monotonic())),
             "rodadas_restantes": int(m.get("dominio_mente_rodadas", 0) or 0),
@@ -55840,7 +55982,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     m, target_pos,
                     destino=(self._entidade_em_pos(target_pos) if target_altitude is None else None),
                     altura_destino=target_altitude)
-                limite = int(ranged) - custo_vertical
+                limite = int(ranged) + self._bonus_alcance_pocao_monstro(m, atk_def) - custo_vertical
             except (TypeError, ValueError):
                 return False
             if limite < 1:
@@ -56973,6 +57115,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                  + (2 if m.get("furia_lobisomem") else 0)
                  + m.get("equipment_attack_bonus", 0)
                  + int(atk_def.get("ammo_atk_bonus", 0) or 0)
+                 + self._bonus_mira_pocao_monstro(m, atk_def)           # Mira do Falcão (+2 à distância)
                  + self._bonus_ferrao_lacralion(m, target, atk_def)
                  + self._sombras_atk_bonus(m, target)               # Ataque das Sombras (+2)
                  + self._luz_atk_pen(m)                             # Fraqueza de Luz (-2 sob luz direta)
@@ -58341,7 +58484,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error", "msg": T("erro.este_item_nao_tem_efeito_em_monstros")}); return
 
         if effect == "throwable":
-            if m.get("_master_acted"):
+            if self._principal_bloqueada(m):
                 await self.send_to(pid, {"type": "error", "msg": T("erro.este_monstro_ja_usou_a_acao_principal")}); return
             defn = ARREMESSAVEIS.get(item_id)
             if not defn:
@@ -58349,7 +58492,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             alvo = self.players.get(target_id)
             if not alvo or not alvo.get("alive"):
                 await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_invalido")}); return
-            rng = defn.get("alcance", 0)
+            rng = defn.get("alcance", 0) + self._bonus_alcance_pocao_monstro(m)   # Essência do Vento
             if max(abs(m["pos"][0] - alvo["pos"][0]), abs(m["pos"][1] - alvo["pos"][1])) > rng:
                 await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_fora_de_alcance")}); return
             if not self._tem_linha_de_visao(m["pos"], alvo["pos"]):
@@ -58362,7 +58505,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.push_state(); return
 
         if effect == "scroll":
-            if m.get("_master_acted"):
+            if self._principal_bloqueada(m):
                 await self.send_to(pid, {"type": "error", "msg": T("erro.este_monstro_ja_usou_a_acao_principal")}); return
             if not self._monster_e_conjurador(m):
                 await self.send_to(pid, {"type": "error", "msg": T("erro.so_monstros_conjuradores_podem_usar_perg")}); return
@@ -58436,6 +58579,14 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self._executar_pocao_protecao_elemental(m, item)
         elif effect in self.POCOES_ATRIBUTO:
             await self._aplicar_pocao_atributo_monstro(m, item, effect, val)
+        elif effect == "archery_potion":
+            await self._aplicar_pocao_mira_monstro(m, val)
+        elif effect == "ranged_range_potion":
+            await self._aplicar_pocao_vento_monstro(m, val)
+        elif effect == "flight_potion":
+            await self._aplicar_pocao_voo_monstro(m, val)
+        elif effect == "speed":
+            await self._aplicar_pocao_velocidade_monstro(m, val)
         if not veneno_livre:
             self._debitar_acao_mestre(m, "bonus", "item")
         if removed and item in bag:
@@ -58916,6 +59067,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         timeout usam para saber que o mestre realmente agiu neste turno."""
         m["_master_touched"] = True
         if custo == "principal":
+            if m.get("_master_acted") and self._extra_velocidade_disponivel(m):
+                self._abrir_acao_extra(m)      # a 2ª ação do turno gasta a extra da Velocidade
             m["_master_acted"] = True
             m["_master_acao_tipo"] = tipo
         elif custo == "bonus":
@@ -59035,7 +59188,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.handle_mestre_usar_magia(pid, monster_id, ability_id, target_id)
             return
         custo = self._custo_acao_ability(ability)
-        if custo == "principal" and m.get("_master_acted"):
+        if custo == "principal" and self._principal_bloqueada(m):
             await self.send_to(pid, {"type": "error", "msg": T("erro.este_monstro_ja_agiu_neste_turno")}); return
         if custo == "bonus" and m.get("_master_bonus_acted"):
             await self.send_to(pid, {"type": "error", "msg": T("erro.este_monstro_ja_usou_a_acao_bonus")}); return
@@ -59485,7 +59638,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.o_rodamoinho_profundo_prende_este_monstr_2")})
             return
-        if m.get("_master_acted"):
+        if self._principal_bloqueada(m):
             await self.send_to(pid, {"type": "error", "msg": T("erro.este_monstro_ja_usou_a_acao_principal")}); return
         if not self._magia_monstro_disponivel(m, spell_id):
             await self.send_to(pid, {"type": "error", "msg": T("erro.magia_sem_usos_ou_em_recarga")}); return
@@ -64221,7 +64374,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 continue
             await self._testar_rodamoinho_inicio_turno(m)
             m["_moved_this_turn"] = False
-            m["_water_moves_left"] = self._water_turn_moves(m, m.get("movement", 4))
+            m["_water_moves_left"] = self._water_turn_moves(m, self._movimento_turno_monstro(m))
             m["_runico_bonus_used"] = False
             m["_runico_passo_ativo"] = False
             m["_garaloux_move_count"] = 0

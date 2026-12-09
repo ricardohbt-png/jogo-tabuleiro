@@ -89,8 +89,8 @@ class EfeitosDeItemTests(unittest.TestCase):
         self.assertTrue(m["visao_escuro"])
 
     def test_efeito_sem_sentido_em_monstro_e_recusado_sem_gastar_nada(self):
-        r, m, erros = sala(["pocao_voo"])
-        usar(r, m, "pocao_voo")
+        r, m, erros = sala(["racao_viagem"])
+        usar(r, m, "racao_viagem")
         self.assertEqual(len(erros), 1)
         self.assertFalse(m.get("_master_bonus_acted"))
         self.assertEqual(len(m["equipment_consumables"]), 1)
