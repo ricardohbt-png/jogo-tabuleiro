@@ -15197,7 +15197,10 @@ def _contribuicao_equipamento_monstro(m, items):
         return sum(int(item.get("value", 0) or 0) for item in items if item.get("effect") == efeito)
     return {"ac": ac_bonus, "atk": atk_bonus, "dmg": damage_bonus, "vision": _efeitos("vision"),
             "hp": _efeitos("maxhp"), "move": _efeitos("spd"),
-            "spell_dc": _soma("spell_dc"), "spell_area": _soma("spell_area")}
+            "spell_dc": _soma("spell_dc"), "spell_area": _soma("spell_area"),
+            # Bônus de atributo do equipamento (Anel da Águia etc.): o score do monstro não muda;
+            # a derivação ao vivo (`_bonus_atributo_pocao`) lê estes valores, como nas poções.
+            "attrs": {a: _efeitos(a) for a in ("str_", "dex", "con_", "int_")}}
 
 
 _MONSTROS_VAMPIROS = frozenset({"escravo_vampirico", "vampiro_jovem", "vampiro_anciao", "lorde_vampiro"})
@@ -15309,10 +15312,10 @@ def _recalcular_equipamento_monstro(m):
 
     def _campo(nome, delta, total):
         valor = int(m.get(nome, 0) or 0) + delta
-        if total or valor:
-            m[nome] = valor if valor else 0
-        if not m.get(nome):
-            m.pop(nome, None)
+        if valor:
+            m[nome] = valor
+        else:
+            m.pop(nome, None)      # zerou (ex.: tirou o item): não deixa o bônus antigo para trás
 
     m["ac"] += d["ac"]
     _campo("equipment_ac_bonus", d["ac"], novo["ac"])
@@ -47006,6 +47009,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _bonus_atributo_pocao(self, alvo, chave):
         """Soma de aumento de score (>= 0) dado pelas poções ativas no atributo `chave`."""
         total = 0
+        total += int(((alvo.get("_equip_aplicado") or {}).get("attrs") or {}).get(chave, 0) or 0)
         for attr, pref, _campo, _bebe, _fim in self.POCOES_ATRIBUTO.values():
             if attr == chave and int(alvo.get(pref + "_rodadas", 0) or 0) > 0:
                 try:
@@ -58353,6 +58357,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             item["_do_mestre"] = True
             vestido.append(item)
             _recalcular_equipamento_monstro(m)
+            self._sincronizar_hp_pocao(m)
         else:
             if carregado >= MONSTRO_BOLSA_MAX:
                 await self._erro_mestre(pid, "erro.bolsa_do_monstro_cheia"); return
@@ -58439,6 +58444,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         item["_do_mestre"] = True
         vestido.append(item)
         _recalcular_equipamento_monstro(m)
+        self._sincronizar_hp_pocao(m)
         self._debitar_acao_mestre(m, "livre", "item")
         await self.gm_say(T("narracao.mestre_equipa_item_monstro", monstro=nome_criatura(m), item=nome_item(item)))
         await self.push_state()
@@ -58457,6 +58463,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         vestido.remove(item)
         m.setdefault("equipment_bag_gear", []).append(item)
         _recalcular_equipamento_monstro(m)
+        self._sincronizar_hp_pocao(m)
         self._debitar_acao_mestre(m, "livre", "item")
         await self.gm_say(T("narracao.mestre_desequipa_item_monstro", monstro=nome_criatura(m), item=nome_item(item)))
         await self.push_state()

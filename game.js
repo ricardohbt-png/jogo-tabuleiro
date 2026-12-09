@@ -28403,7 +28403,8 @@ function abrirFichaMonstro(m){
   const imageName = _monsterImageName(m);
   const imageSrc = imageName ? _assetURL(`assets/pawns/monstros/${imageName}/${imageName}.png`) : '';
   const efeitosTemporarios = _modificadoresTemporariosMonstroStatus(m);
-  const atributo = (rotulo, valor) => `<div><span>${rotulo}</span><b>${valor ?? '—'}</b></div>`;
+  const _gearAttr = (m._equip_aplicado && m._equip_aplicado.attrs) || {};
+  const atributo = (rotulo, valor, k) => `<div><span>${rotulo}</span><b>${valor ?? '—'}${Number(_gearAttr[k]) ? ` <small title="${_esc(t('ui.mestre.atributo_equip'))}">(${Number(_gearAttr[k]) > 0 ? '+' : ''}${Number(_gearAttr[k])})</small>` : ''}</b></div>`;
   overlay.innerHTML = `<article class="ficha-monstro" role="dialog" aria-modal="true" aria-label="${t('ui.mestre.ficha_de', {nome:_esc(m.name||m.type)})}"><div class="fm-perception-line"><b>${t('ui.ficha.percepcao')}</b><span>${m.percepcao ?? (10 + Math.floor(Number(m.vision_radius || 1) / 2))}</span><small>${t('ui.mestre.percepcao_nota')}</small></div>
     <header class="fm-header">
       ${imageSrc ? `<img src="${imageSrc}" alt="" onerror="this.style.display='none'">` : `<span class="fm-emoji">${m.emoji||'👾'}</span>`}
@@ -28413,7 +28414,7 @@ function abrirFichaMonstro(m){
     <div class="fm-body">
       <div class="fm-vitais"><b>❤ ${m.hp}/${m.max_hp || m.hp}</b><b>🛡 ${t('ui.hud.sigla_ca')} ${m.ac ?? '—'}</b><b>👣 ${m.movement ?? '—'}</b><b>👁 ${m.vision_radius ?? '—'}</b></div>
       <section><h3>${t('ui.mestre.atributos_resistencias')}</h3><div class="fm-grid">
-        ${atributo(t('ui.atributo.sigla.str_'),m.str_)}${atributo(t('ui.atributo.sigla.dex'),m.dex)}${atributo(t('ui.atributo.sigla.con_'),m.con_)}${atributo(t('ui.atributo.sigla.int_'),m.int_)}
+        ${atributo(t('ui.atributo.sigla.str_'),m.str_,'str_')}${atributo(t('ui.atributo.sigla.dex'),m.dex,'dex')}${atributo(t('ui.atributo.sigla.con_'),m.con_,'con_')}${atributo(t('ui.atributo.sigla.int_'),m.int_,'int_')}
         ${atributo(t('ui.save.sigla.fort'),m.fort)}${atributo(t('ui.save.sigla.ref'),m.ref_)}${atributo(t('ui.save.sigla.von'),m.will)}${atributo(t('ui.mestre.porte'),m.porte||t('ui.mestre.porte_medio'))}
       </div></section>
       <section><h3>${t('ui.mestre.ataques')}</h3>${ataques.length ? ataques.map(a => `<div class="fm-linha"><b>${_esc(a.name||t('ui.mestre.ataque'))}</b><span>${a.atk_bonus>=0?'+':''}${a.atk_bonus ?? '—'} · ${_esc(a.damage||'—')} · ${a.range ? t('ui.mestre.alcance_n', {n:a.range}) : a.reach ? t('ui.mestre.corpo_a_corpo') + ' · ' + t('ui.mestre.alcance_n', {n:a.reach}) : t('ui.mestre.corpo_a_corpo')} · ${a.num_attacks||1}×</span></div>`).join('') : `<p>${t('ui.mestre.sem_ataque')}</p>`}</section>
