@@ -23,7 +23,7 @@ console.log("[2] ajuste à tela");
 const grande = MP.ajustar({ x: -500, y: -40, w: 9000, h: 9000, estado: "aberto", opac: 5 }, VW, VH);
 check("largura e altura limitadas à tela", grande.w <= VW - 2 * MP.LIMITES.margem && grande.h <= VH - 2 * MP.LIMITES.margem);
 check("posição não sai da tela", grande.x >= MP.LIMITES.margem && grande.y >= MP.LIMITES.margem);
-check("opacidade limitada a 25–100%", grande.opac === 1 && MP.ajustar({ opac: 0 }, VW, VH).opac === 0.25);
+check("opacidade limitada a 0–100%", grande.opac === 1 && MP.ajustar({ opac: -1 }, VW, VH).opac === 0 && MP.ajustar({ opac: 0.05 }, VW, VH).opac === 0.05);
 const pequeno = MP.ajustar({ x: 10, y: 10, w: 10, h: 10, estado: "aberto", opac: 0.5 }, VW, VH);
 check("tamanho mínimo respeitado", pequeno.w === MP.LIMITES.minW && pequeno.h === MP.LIMITES.minH);
 const fora = MP.ajustar({ x: 5000, y: 5000, w: 300, h: 300, estado: "aberto", opac: 0.5 }, VW, VH);

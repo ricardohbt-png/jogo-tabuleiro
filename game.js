@@ -26175,7 +26175,7 @@ function _mpGarantirJanela(host){
   host.innerHTML =
     `<div class="mp-barra" data-i18n-title="ui.mestre.janela.arrastar" title="${_esc(t('ui.mestre.janela.arrastar'))}">
        <span class="mp-barra-titulo" data-i18n="ui.mestre.janela.titulo">🎲 Mestre</span>
-       <input type="range" class="mp-opac" min="25" max="100" step="5" data-i18n-title="ui.mestre.janela.opacidade" title="${_esc(t('ui.mestre.janela.opacidade'))}">
+       <input type="range" class="mp-opac" min="0" max="100" step="5" data-i18n-title="ui.mestre.janela.opacidade" title="${_esc(t('ui.mestre.janela.opacidade'))}">
        <button type="button" class="mp-b-fonte-menos" data-i18n-title="ui.mestre.janela.fonte_menos" title="${_esc(t('ui.mestre.janela.fonte_menos'))}">A−</button>
        <button type="button" class="mp-b-fonte-mais" data-i18n-title="ui.mestre.janela.fonte_mais" title="${_esc(t('ui.mestre.janela.fonte_mais'))}">A+</button>
        <button type="button" class="mp-b-min" data-i18n-title="ui.mestre.janela.minimizar" title="${_esc(t('ui.mestre.janela.minimizar'))}">▁</button>
