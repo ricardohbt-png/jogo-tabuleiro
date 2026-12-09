@@ -38,7 +38,7 @@ check("G: aberto → oculto", MP.alternarG("aberto") === "oculto");
 check("G: oculto → aberto", MP.alternarG("oculto") === "aberto");
 check("G: minimizado → aberto", MP.alternarG("min") === "aberto");
 check("minimizar alterna min ↔ aberto", MP.alternarMin("aberto") === "min" && MP.alternarMin("min") === "aberto");
-check("serializar não leva campos extras", Object.keys(JSON.parse(MP.serializar(pad))).sort().join() === "estado,h,opac,w,x,y");
+check("serializar não leva campos extras", Object.keys(JSON.parse(MP.serializar(pad))).sort().join() === "estado,fonte,h,opac,w,x,y");
 
 console.log("[4] fiação");
 const js = fs.readFileSync(path.join(raiz, "game.js"), "utf8");
@@ -56,6 +56,19 @@ check("cartão da vez usa --mp-alpha", /--mp-alpha/.test(bloco("body.modo-mestre
 check("abas da barra usam --mp-alpha", /--mp-alpha/.test(bloco("body.modo-mestre .tam-tab")));
 check("a opacidade é publicada na raiz, para o cartão enxergar", /documentElement\.style\.setProperty\('--mp-alpha'/.test(js));
 check("Goblin simples tem retrato", /actor\.type === 'goblin'\s*\?\s*'assets\/retratos\/monstros\/goblin\.png'/.test(js));
+
+console.log("[6] legibilidade: fonte maior e contraste");
+check("fonte padrão maior que o tamanho original", pad.fonte >= 1.25 && pad.fonte <= MP.LIMITES.fonteMax);
+check("fonte limitada entre o mínimo e o máximo", MP.ajustar({ fonte: 9 }, VW, VH).fonte === MP.LIMITES.fonteMax && MP.ajustar({ fonte: 0.1 }, VW, VH).fonte === MP.LIMITES.fonteMin);
+check("fonte salva é mantida", MP.ler({ fonte: 1.5 }, VW, VH).fonte === 1.5);
+check("janela salva sem fonte (versão anterior) ganha a fonte padrão", MP.ler(JSON.stringify({ x: 100, y: 50, w: 400, h: 500, estado: "aberto", opac: 0.6 }), VW, VH).fonte === pad.fonte);
+check("fonte muda em passos e respeita os limites", MP.mudarFonte(1.3, 1) > 1.3 && MP.mudarFonte(MP.LIMITES.fonteMax, 1) === MP.LIMITES.fonteMax && MP.mudarFonte(MP.LIMITES.fonteMin, -1) === MP.LIMITES.fonteMin);
+check("conteúdo recebe zoom da fonte", /#hud-mestre-conteudo'\)[^;]*\.style\.zoom|conteudo\.style\.zoom|\.style\.zoom\s*=/.test(js));
+check("botões A− e A+ na barra", /mp-b-fonte-menos/.test(js) && /mp-b-fonte-mais/.test(js));
+check("fundo escurece o que está atrás (contraste independe do chão)", /#hud-mestre\s*\{[^}]*backdrop-filter:[^;]*brightness\(/.test(css));
+const txt2 = /#hud-mestre\s*\{[^}]*--text2\s*:\s*#([0-9a-f]{6})/i.exec(css);
+const lum = h => { const c = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+check("texto secundário do painel é claro (contraste >= 4,5 sobre o fundo escurecido)", !!txt2 && (lum(txt2[1]) + .05) / (lum("3e4045") + .05) >= 4.5);
 
 console.log(`\n${total - falhas}/${total} ok`);
 process.exit(falhas ? 1 : 0);

@@ -8152,6 +8152,8 @@ window.LANG_INTERFACE = {
     "en": "Panel opacity",
     "pt": "Opacidade do painel"
   },
+  "ui.mestre.janela.fonte_menos": {"en": "Smaller text", "pt": "Letra menor"},
+  "ui.mestre.janela.fonte_mais": {"en": "Larger text", "pt": "Letra maior"},
   "ui.mestre.janela.minimizar": {
     "en": "Minimize / restore",
     "pt": "Minimizar / restaurar"
