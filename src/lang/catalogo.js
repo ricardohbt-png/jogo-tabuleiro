@@ -2139,8 +2139,8 @@ window.LANG_CATALOGO = {
     "pt": "Aprimorar Magia"
   },
   "cat.habilidade.ataque_furtivo.desc": {
-    "en": "Passive. +2d4 extra damage when an ally is adjacent to the target (or while invisible). +1d4 per level band.",
-    "pt": "Passiva. +2d4 dano extra quando há aliado adjacente ao alvo (ou se estiver invisível). +1d4 por faixa de nível."
+    "en": "Passive. +2d4 extra damage when attacking while hidden in the shadows, invisible or from behind the target. +1d4 per level band.",
+    "pt": "Passiva. +2d4 dano extra ao atacar escondido nas sombras, invisível ou pelas costas do alvo. +1d4 por faixa de nível."
   },
   "cat.habilidade.ataque_furtivo.nome": {
     "en": "Sneak Attack",
@@ -2195,8 +2195,8 @@ window.LANG_CATALOGO = {
     "pt": "Detectar Armadilhas"
   },
   "cat.habilidade.esconder_sombras.desc": {
-    "en": "Bonus action. d20+DEX vs the monsters' perception. You may attack in the same round using the main action. Invisible (not a valid target) while active. Upkeep 🍖-1 💧-1/turn.",
-    "pt": "Ação bônus. d20+DES vs percepção dos monstros. Pode atacar na mesma rodada usando a ação principal. Invisível (não é alvo) enquanto ativo. Manutenção 🍖-1 💧-1/turno."
+    "en": "Bonus action. d20+DEX vs the monsters' perception. You may attack in the same round using the main action, with advantage. Invisible (not a valid target) while active. Upkeep 🍖-1 💧-1/turn.",
+    "pt": "Ação bônus. d20+DES vs percepção dos monstros. Pode atacar na mesma rodada usando a ação principal, com vantagem. Invisível (não é alvo) enquanto ativo. Manutenção 🍖-1 💧-1/turno."
   },
   "cat.habilidade.esconder_sombras.nome": {
     "en": "Hide in Shadows",

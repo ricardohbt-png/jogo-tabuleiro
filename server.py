@@ -5345,7 +5345,7 @@ CLASSES = {
             {
                 "id": "ataque_furtivo",
                 "name": "Ataque Furtivo",
-                "description": "Passiva. +2d4 dano extra quando há aliado adjacente ao alvo (ou se estiver invisível). +1d4 por faixa de nível.",
+                "description": "Passiva. +2d4 dano extra ao atacar escondido nas sombras, invisível ou pelas costas do alvo. +1d4 por faixa de nível.",
                 "icon": "🗡️",
                 "tipo": "passiva",
                 "target": "self",
@@ -5366,7 +5366,7 @@ CLASSES = {
             {
                 "id": "esconder_sombras",
                 "name": "Esconder nas Sombras",
-                "description": "Ação bônus. d20+DES vs percepção dos monstros. Pode atacar na mesma rodada usando a ação principal. Invisível (não é alvo) enquanto ativo. Manutenção 🍖-1 💧-1/turno.",
+                "description": "Ação bônus. d20+DES vs percepção dos monstros. Pode atacar na mesma rodada usando a ação principal, com vantagem. Invisível (não é alvo) enquanto ativo. Manutenção 🍖-1 💧-1/turno.",
                 "icon": "🌑",
                 "tipo": "acao_bonus",
                 "target": "self",
@@ -19234,7 +19234,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             self._consumir_tecnica_apos_efeito(p, "tecnica_golpe_decisivo")
 
         esc_modes = [self._verificar_escuridao(p, alvo) for alvo in alvos]
-        oculto = bool(p.get("invisivel_magico") or p.get("oculto_vela"))
+        oculto = bool(p.get("invisivel_magico") or p.get("oculto_vela")
+                      or p.get("invisivel_sombras"))
         veem_oculto = {alvo["id"] for alvo in alvos if oculto and self._visao_do_oculto_revela(alvo, p)}
         vantagem_oculto_mista = oculto and 0 < len(veem_oculto) < len(alvos)
         vantagem = bool((oculto and not veem_oculto)
@@ -20002,7 +20003,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         investida = bool(w_range is None and self._investida_tecnica_bonus(p, is_ranged=False))
         # Nota: só o Último Esforço concede vantagem aqui — o Golpe Decisivo sozinho
         # NÃO dá vantagem, apenas força o multiplicador de crítico (_forca_critico).
-        vantagem = ((bool(p.get("invisivel_magico") or p.get("oculto_vela"))
+        vantagem = ((bool(p.get("invisivel_magico") or p.get("oculto_vela")
+                          or p.get("invisivel_sombras"))
                      and not self._visao_do_oculto_revela(target, p))
                     or esc == "vantagem"
                     or self._provocacao_atk_vantagem(p, target)
@@ -28231,7 +28233,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         — ao alvo."""
         if alvo.get("defesa_impecavel_ate", 0) >= self.round_num:
             return False   # Defesa ImpecÃ¡vel: imune a Ataque Furtivo (inerte hoje â€” nenhum monstro dÃ¡ furtivo a jogador)
-        if ((luccas.get("invisivel_sombras") or luccas.get("oculto_vela"))
+        if ((luccas.get("invisivel_sombras") or luccas.get("invisivel_magico")
+                or luccas.get("oculto_vela"))
                 and not self._visao_do_oculto_revela(alvo, luccas)):
             return True
         # Posição (spec 2026-11-25): costas dispara o Furtivo; o nível II também o
@@ -45993,6 +45996,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return True
         if self._ocultacao_protege_bugbear(alvo, m):
             return True
+        # Invisível pela magia ou pela poção: o alvo também não o enxerga.
+        if self._ocultacao_completa(m) and not self._visao_do_oculto_revela(alvo, m):
+            return True
         if self._em_escuridao(alvo) and not self._tem_visao_no_escuro(alvo):
             return True
         return False
@@ -60736,7 +60742,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not target_obj:
             return
 
-        if not m.get("invisivel_sombras"):
+        if not self._ocultacao_completa(m):
             m.setdefault("monster_ability_cooldowns", {})["bandido_esconder_se"] = 4
             if await self._monstro_esconder_se(m):
                 # Guarda a ação ofensiva para o próximo turno, como o Ladino
@@ -60776,7 +60782,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 await self._envenenar_arma_do_inventario(m)
         # Mantém o arremesso do Goblin Dual como ação bônus. Se ainda estiver
         # escondido, não o usa: arremessar também revelaria sua posição.
-        if not m.get("invisivel_sombras"):
+        if not self._ocultacao_completa(m):
             await self._goblin_arremesso(m, targets)
 
     async def _bardo_iniciar_provocacao(self, m, alvo):
@@ -61092,7 +61098,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         target = target_obj["obj"]
         cooldowns = m.setdefault("monster_ability_cooldowns", {})
-        oculto = bool(m.get("invisivel_sombras"))
+        oculto = self._ocultacao_completa(m)
 
         if not oculto and cooldowns.get("bandido_esconder_se", 0) <= 0:
             if await self._monstro_esconder_se(m):
@@ -61101,7 +61107,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         trap_action = False
         distancia = max(abs(m["pos"][0] - target["pos"][0]),
                         abs(m["pos"][1] - target["pos"][1]))
-        if (not m.get("invisivel_sombras") and distancia <= 3
+        if (not oculto and distancia <= 3
                 and cooldowns.get("bandido_preparar_armadilha", 0) <= 0
                 and m.get("trap_type") in ARMADILHAS):
             candidatos = []
