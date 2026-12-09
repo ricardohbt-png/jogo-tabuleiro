@@ -2644,14 +2644,16 @@ body.preview-mode #map-panel { width:100%; }
 .mp-linha[data-cena-ato][disabled]{opacity:.45;cursor:not-allowed}
 
 /* Modo Mestre (mesa do editor e partida real): o cartão da vez e a barra de ações
-   ficam opacos. Translúcidos, sobre um chão claro, "HP 9/9" e os rótulos sumiam. */
+   seguem a opacidade escolhida na janela do Mestre (--mp-alpha, publicada na raiz
+   por _mpAplicarJanela). Mais translúcidos que isso, sobre chão claro, "HP 9/9" e
+   os rótulos sumiam; a sombra de texto abaixo segura a leitura. */
 body.modo-mestre #turn-hero-hud {
-  background: linear-gradient(120deg, #1c2634f2, #1a2230e6);
+  background: linear-gradient(120deg, rgba(28,38,52,calc(var(--mp-alpha, .6) + .2)), rgba(26,34,48,calc(var(--mp-alpha, .6) + .1)));
 }
 body.modo-mestre #turn-hero-hud .bar-label,
 body.modo-mestre #turn-hero-hud .bar-val { color: #e8dcc2; }
 body.modo-mestre .tam-tab {
-  background: linear-gradient(120deg, #1c2634f2, #1a2230e6);
+  background: linear-gradient(120deg, rgba(28,38,52,calc(var(--mp-alpha, .6) + .2)), rgba(26,34,48,calc(var(--mp-alpha, .6) + .1)));
 }
 body.modo-mestre .tam-tab:hover:not(:disabled),
 body.modo-mestre .tam-tab[aria-expanded="true"] { background: linear-gradient(120deg, #2d3d52f5, #27344aee); }

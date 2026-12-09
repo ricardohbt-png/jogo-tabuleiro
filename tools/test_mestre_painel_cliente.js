@@ -50,5 +50,12 @@ check("tecla G ligada ao painel", /MestrePainel\.alternarG/.test(js));
 check("pílula de reabrir existe", /hud-mestre-pilula/.test(js) && /hud-mestre-pilula/.test(css));
 check("fundo translúcido com desfoque", /#hud-mestre\s*\{[^}]*backdrop-filter/.test(css));
 
+console.log("[5] cartão e barra do Mestre seguem a opacidade da janela");
+const bloco = (sel) => { const i = css.indexOf(sel + " {"); return i < 0 ? "" : css.slice(i, css.indexOf("}", i)); };
+check("cartão da vez usa --mp-alpha", /--mp-alpha/.test(bloco("body.modo-mestre #turn-hero-hud")));
+check("abas da barra usam --mp-alpha", /--mp-alpha/.test(bloco("body.modo-mestre .tam-tab")));
+check("a opacidade é publicada na raiz, para o cartão enxergar", /documentElement\.style\.setProperty\('--mp-alpha'/.test(js));
+check("Goblin simples tem retrato", /actor\.type === 'goblin'\s*\?\s*'assets\/retratos\/monstros\/goblin\.png'/.test(js));
+
 console.log(`\n${total - falhas}/${total} ok`);
 process.exit(falhas ? 1 : 0);
