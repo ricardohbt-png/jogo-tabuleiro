@@ -16,13 +16,14 @@ console.log('[1] botões .mp-linha têm cor de texto clara (não herdam o preto 
   ok(op >= 0.6, '.mp-linha.off não apaga o texto abaixo de 0.6 (' + op + ')');
 }
 
-console.log('[2] cartão da vez e barra ficam opacos no modo Mestre');
+console.log('[2] cartão da vez e barra seguem a opacidade da janela do Mestre');
 {
   const card = /body\.modo-mestre\s+#turn-hero-hud\s*\{[^}]*\}/.exec(css)?.[0] || '';
-  const alfas = [...card.matchAll(/#[0-9a-f]{6}([0-9a-f]{2})/gi)].map(m => parseInt(m[1], 16) / 255);
-  ok(card && alfas.length && Math.min(...alfas) >= 0.85, 'fundo do cartão com alfa >= 0.85');
+  // O fundo usa --mp-alpha (controle da janela, padrão 0,6) somado a um reforço fixo:
+  // sem esse reforço o texto sumia sobre chão claro (2026-12-06).
+  ok(/var\(--mp-alpha,\s*\.6\)\s*\+\s*\.[1-9]/.test(card), 'fundo do cartão = --mp-alpha + reforço (padrão >= 0,7)');
   ok(/body\.modo-mestre\s+#turn-hero-hud\s+\.bar-(label|val)/.test(css), 'HP do cartão com cor clara');
-  ok(/body\.modo-mestre\s+\.tam-tab/.test(css), 'abas da barra opacas');
+  ok(/body\.modo-mestre\s+\.tam-tab\s*\{[^}]*--mp-alpha/.test(css), 'abas da barra seguem --mp-alpha');
 }
 
 console.log('[3] selo da vez na mesa diz de quem é a vez');

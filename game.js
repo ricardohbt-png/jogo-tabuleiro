@@ -6932,6 +6932,8 @@ function _retratoDoAtor(actor, monster){
           ? 'assets/retratos/monstros/urso_pardo.png'
         : ['urso_negro', 'urso_negro_customizado'].includes(actor.type)
           ? 'assets/retratos/monstros/urso_negro.png'
+        : actor.type === 'goblin'
+          ? 'assets/retratos/monstros/goblin.png'
         : actor.type === 'goblin_combatente'
           ? 'assets/retratos/monstros/goblin_combatente.png'
         : actor.type === 'goblin_arqueiro'
@@ -26131,6 +26133,7 @@ function _mpAplicarJanela(salvar){
   host.style.width = j.w + 'px';
   host.style.height = j.estado === 'min' ? 'auto' : j.h + 'px';
   host.style.setProperty('--mp-alpha', String(j.opac));
+  document.documentElement.style.setProperty('--mp-alpha', String(j.opac));
   host.classList.toggle('mp-min', j.estado === 'min');
   host.classList.toggle('mp-oculto', j.estado === 'oculto');
   const rng = host.querySelector('.mp-opac');
