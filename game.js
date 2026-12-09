@@ -27182,11 +27182,13 @@ window._premio = window._premio || { alvo: 'todos', xp: '', ouro: '', q: '', ite
 window._premioCat = window._premioCat || null;
 window._rolagem = window._rolagem || { expr: '', rotulo: '', secreto: false };
 window._mfiltro = window._mfiltro || { q: '', modo: '', acordados: false };
-window._cena = window._cena || { mq: '', monster_type: null, iq: '', itipo: 'e', item_id: null };
+window._cena = window._cena || { mq: '', monster_type: null, iq: '', itipo: 'arma', item_id: null };
 function _mpAbaCena(state){
   const c = window._cena, alvo = _mpMonstroAtivo(state);
   const monstros = GS.cenaMonstros(state, c.mq).slice(0, 60);
-  const itens = GS.cenaItens(state, c.iq, c.itipo).slice(0, 80);
+  if(!GS.CENA_CATEGORIAS.includes(c.itipo)) c.itipo = 'arma';
+  const itens = GS.cenaItens(state, c.iq, c.itipo).slice(0, 400);
+  const chips = GS.CENA_CATEGORIAS.map(k => `<button type="button" class="cena-cat${k === c.itipo ? ' on' : ''}" data-cena-cat="${k}">${_esc(t('ui.mestre.cena.cat.' + k))} <small>${GS.cenaItens(state, '', k).length}</small></button>`).join('');
   const op = (v, nome, sel) => `<option value="${_esc(v)}"${sel ? ' selected' : ''}>${_esc(nome)}</option>`;
   const armado = window._modoCena ? `<div style="font-size:.6rem;color:var(--gold)">${t('ui.mestre.cena.clique_mapa')}</div>` : '';
   return `<div class="mp-sec">${t('ui.mestre.cena.monstro')}</div>
@@ -27199,11 +27201,11 @@ function _mpAbaCena(state){
       <button class="mp-linha atk" data-cena-ato="mover">${t('ui.mestre.cena.teleportar')}</button>
       <button class="mp-linha atk" data-cena-ato="remover">${t('ui.mestre.cena.remover')}</button></div>` : ''}
     <div class="mp-sec">${t('ui.mestre.cena.item')}</div>
-    <select data-cena="itipo">${op('e', t('ui.mestre.cena.equipamento'), c.itipo === 'e')}${op('c', t('ui.mestre.cena.consumivel'), c.itipo === 'c')}</select>
+    <div class="cena-cats">${chips}</div>
     <input class="cena-q" data-cena="iq" placeholder="${_esc(t('ui.mestre.cena.buscar'))}" value="${_esc(c.iq)}" style="width:100%">
-    <select class="cena-lista" data-cena="item_id" size="6" style="width:100%">${itens.map(i => op(i.id, i.name, i.id === c.item_id)).join('')}</select>
+    <select class="cena-lista" data-cena="item_id" size="10" style="width:100%">${itens.map(i => op(i.id, i.name, i.id === c.item_id)).join('')}</select>
     ${alvo ? `<button class="mp-linha atk" data-cena-ato="dar_bolsa"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.dar_bolsa')}</button>
-      ${c.itipo === 'e' ? `<button class="mp-linha atk" data-cena-ato="dar_vestido"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.dar_vestido')}</button>` : ''}` : ''}
+      ${GS.cenaCategoriaEquipa(c.itipo) ? `<button class="mp-linha atk" data-cena-ato="dar_vestido"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.dar_vestido')}</button>` : ''}` : ''}
     <button class="mp-linha atk" data-cena-ato="largar"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.largar')}</button>
     ${armado}`;
 }
@@ -27215,13 +27217,16 @@ function _mpWireCena(host, state){
     const busca = (k === 'mq' || k === 'iq');
     el.addEventListener(busca ? 'input' : 'change', () => {
       c[k] = el.value;
-      if(k === 'itipo') c.item_id = null;
       renderMasterPanel(GS.gameState);
       if(busca){   // o painel é redesenhado: devolve o foco e o cursor ao campo de busca
         const novo = document.querySelector(`[data-cena="${k}"]`);
         if(novo){ novo.focus(); const n = novo.value.length; novo.setSelectionRange(n, n); }
       }
     });
+  });
+  host.querySelectorAll('[data-cena-cat]').forEach(b => b.onclick = () => {
+    c.itipo = b.dataset.cenaCat; c.item_id = null; c.iq = '';
+    renderMasterPanel(GS.gameState);
   });
   host.querySelectorAll('[data-cena-ato]').forEach(b => b.onclick = () => {
     const ato = b.dataset.cenaAto;
