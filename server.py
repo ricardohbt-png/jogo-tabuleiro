@@ -4253,6 +4253,7 @@ FOTO_SALA_CATEGORIAS = {
     # trocado só durante o handle_magia (espião de recusa de mira) e sempre restaurado
     "send_to": "efemero",
     "_fogo_ignora_agua": "efemero",
+    "_oculos_cd_ocultacao": "efemero", "_oculos_revelados_por": "efemero", "_oculos_tentativas_round": "efemero",
     "_rx_escopo": "efemero", "_rx_em_reacao": "efemero", "_rx_seq": "efemero", "_rx_avisou_crosta": "efemero",
     "_intent_cache": "efemero", "_intent_ultimo": "efemero",
     "_diferidos_enviados": "efemero",
