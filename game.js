@@ -30147,7 +30147,7 @@ function renderMyPanel(state){
   } else {
     _avisoControleMonstro(null);
     const hudM = document.getElementById('hud-mestre');
-    if(hudM){ hudM.classList.remove('aberto'); fecharFichaMonstro(); }
+    if(hudM) hudM.classList.remove('aberto');
     const mp2 = document.getElementById('my-panel');
     if(mp2) mp2.style.display = '';
   }
