@@ -6091,6 +6091,8 @@ MONSTER_DEFS = [
              "descricao": "Com 2 ou mais lobos vivos e ativos na mesma sala, todos recebem +1 no acerto."},
             {"id": "derrubar",      "name": "Derrubar",         "action_type": "passiva",
              "dc": 11, "save": "reflexos"},
+            {"id": "olfato_agucado", "name": "Olfato Aguçado", "action_type": "passiva",
+             "descricao": "Detecta invisíveis e impede ocultação."},
         ],
         "immunities": [],
         "weaknesses": [
