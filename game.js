@@ -1033,7 +1033,7 @@ function showScreen(id){
   // próximo renderMyPanel, então sem isto ficaria flutuando por cima).
   if(id !== 'screen-game'){
     const hudM = document.getElementById('hud-mestre');
-    if(hudM) hudM.classList.remove('aberto');
+    if(hudM){ hudM.classList.remove('aberto'); fecharFichaMonstro(); }
     if(window._mpRelogioTimer){ clearInterval(window._mpRelogioTimer); window._mpRelogioTimer = null; }
     const mm = document.getElementById('minimapa-cr');
     if(mm) mm.style.display = 'none';
@@ -3135,7 +3135,7 @@ function handleCityState(msg){
   // voltar pra cidade (senão fica flutuando por cima da tela da cidade, já
   // que o elemento persiste no DOM entre telas até o próximo renderMyPanel).
   const hudM = document.getElementById('hud-mestre');
-  if(hudM) hudM.classList.remove('aberto');
+  if(hudM){ hudM.classList.remove('aberto'); fecharFichaMonstro(); }
   if(window._mpRelogioTimer){ clearInterval(window._mpRelogioTimer); window._mpRelogioTimer = null; }
   _updateCityHeroBar(msg);
   // Legacy player bar (used by shop modal gold display)
@@ -26115,6 +26115,7 @@ function _focarHistoricoAcao(id){
 
 function _redrawMasterSelection(){
   if(!GS.gameState) return;
+  _fmAtualizar(GS.gameState);
   if(mode3D && g3) renderMap3D(GS.gameState);
   else if(!mode3D) renderMap(GS.gameState);
 }
@@ -26258,6 +26259,7 @@ function renderMasterPanel(state){
   }
   _mpGarantirJanela(host);
   host.classList.add('aberto');
+  _fmAtualizar(state);
 
   const mm = GS.masterManual();
   const tc = state.test_mode ? state.test_combat : null;
@@ -28386,68 +28388,230 @@ function _detalheVivoMagiaMonstro(mg){
   return t('ui.mestre.espacos.restam_usos', {n: mg.usos, max: mg.usosMax});
 }
 
-function fecharFichaMonstro(){
-  document.getElementById('ficha-monstro-overlay')?.remove();
+// ── Ficha do monstro flutuante (tecla C) ─────────────────────────────────────────────────────────
+// Janela solta e translúcida, com a mesma lógica pura do painel do Mestre (MestrePainel). Mostra o monstro
+// selecionado e se redesenha a cada estado. Spec: docs/superpowers/specs/2026-12-09-ficha-monstro-flutuante-design.md
+const _FM_JANELA_CHAVE = 'lfh_ficha_monstro_janela';
+let _fmJanela = null;
+function _fmJanelaAtual(){
+  if(!_fmJanela){
+    let raw = null;
+    try { raw = localStorage.getItem(_FM_JANELA_CHAVE); } catch(e) {}
+    _fmJanela = MestrePainel.ler(raw, window.innerWidth, window.innerHeight);
+    if(!raw){ _fmJanela.x = 12; _fmJanela.w = Math.min(420, window.innerWidth - 24); _fmJanela = MestrePainel.ajustar(_fmJanela, window.innerWidth, window.innerHeight); }
+  }
+  return _fmJanela;
+}
+function _fmAplicarJanela(salvar){
+  const host = document.getElementById('ficha-monstro-flutuante');
+  if(!host) return;
+  const j = _fmJanela = MestrePainel.ajustar(_fmJanelaAtual(), window.innerWidth, window.innerHeight);
+  host.style.left = j.x + 'px'; host.style.top = j.y + 'px';
+  host.style.width = j.w + 'px';
+  host.style.height = j.estado === 'min' ? 'auto' : j.h + 'px';
+  host.style.setProperty('--mp-alpha', String(j.opac));
+  const cont = host.querySelector('#ficha-monstro-conteudo');
+  if(cont) cont.style.zoom = String(j.fonte);
+  host.classList.toggle('mp-min', j.estado === 'min');
+  const rng = host.querySelector('.mp-opac');
+  if(rng && document.activeElement !== rng) rng.value = String(Math.round(j.opac * 100));
+  if(salvar){ try { localStorage.setItem(_FM_JANELA_CHAVE, MestrePainel.serializar(j)); } catch(e) {} }
+}
+function _fmMontarJanela(){
+  let host = document.getElementById('ficha-monstro-flutuante');
+  if(host) return host;
+  host = document.createElement('div');
+  host.id = 'ficha-monstro-flutuante';
+  host.setAttribute('role', 'dialog');
+  host.innerHTML =
+    `<div class="mp-barra" title="${_esc(t('ui.mestre.janela.arrastar'))}">
+       <span class="mp-barra-titulo">${_esc(t('ui.ficha.flut.titulo'))}</span>
+       <input type="range" class="mp-opac" min="0" max="100" step="5" title="${_esc(t('ui.mestre.janela.opacidade'))}">
+       <button type="button" class="mp-b-fonte-menos" title="${_esc(t('ui.mestre.janela.fonte_menos'))}">A−</button>
+       <button type="button" class="mp-b-fonte-mais" title="${_esc(t('ui.mestre.janela.fonte_mais'))}">A+</button>
+       <button type="button" class="mp-b-min" title="${_esc(t('ui.mestre.janela.minimizar'))}">▁</button>
+       <button type="button" class="mp-b-fechar" title="${_esc(t('ui.geral.fechar'))}">✕</button>
+     </div>
+     <div id="ficha-monstro-conteudo"></div>
+     <div class="mp-alca" title="${_esc(t('ui.mestre.janela.redimensionar'))}"></div>`;
+  document.body.appendChild(host);
+  const barra = host.querySelector('.mp-barra');
+  const arrastar = (alvo, aoMover, encaixa) => alvo.addEventListener('pointerdown', ev => {
+    if(ev.button !== 0 || ev.target.closest('button,input')) return;
+    const j0 = {..._fmJanelaAtual()}, x0 = ev.clientX, y0 = ev.clientY;
+    alvo.setPointerCapture(ev.pointerId);
+    const mover = e => {
+      aoMover(j0, e.clientX - x0, e.clientY - y0); _fmAplicarJanela(false);
+      if(encaixa){ const enc = MestrePainel.encaixar(_fmJanelaAtual(), window.innerWidth, window.innerHeight); host.classList.toggle('mp-encaixando', enc.bordas.length > 0); host.dataset.encaixe = enc.bordas.join(' '); }
+    };
+    const fim = () => {
+      alvo.removeEventListener('pointermove', mover); alvo.removeEventListener('pointerup', fim); alvo.removeEventListener('pointercancel', fim);
+      if(encaixa){ const enc = MestrePainel.encaixar(_fmJanelaAtual(), window.innerWidth, window.innerHeight); Object.assign(_fmJanelaAtual(), {x: enc.x, y: enc.y}); host.classList.remove('mp-encaixando'); delete host.dataset.encaixe; }
+      _fmAplicarJanela(true);
+    };
+    alvo.addEventListener('pointermove', mover); alvo.addEventListener('pointerup', fim); alvo.addEventListener('pointercancel', fim);
+    ev.preventDefault();
+  });
+  arrastar(barra, (j0, dx, dy) => { const j = _fmJanelaAtual(); j.x = j0.x + dx; j.y = j0.y + dy; }, true);
+  arrastar(host.querySelector('.mp-alca'), (j0, dx, dy) => { const j = _fmJanelaAtual(); j.w = j0.w + dx; j.h = j0.h + dy; });
+  const alternarMin = () => { const j = _fmJanelaAtual(); j.estado = MestrePainel.alternarMin(j.estado); _fmAplicarJanela(true); };
+  barra.addEventListener('dblclick', ev => { if(!ev.target.closest('button,input')) alternarMin(); });
+  const fonte = s => { const j = _fmJanelaAtual(); j.fonte = MestrePainel.mudarFonte(j.fonte, s); _fmAplicarJanela(true); };
+  host.querySelector('.mp-b-fonte-menos').onclick = () => fonte(-1);
+  host.querySelector('.mp-b-fonte-mais').onclick = () => fonte(1);
+  host.querySelector('.mp-b-min').onclick = alternarMin;
+  host.querySelector('.mp-b-fechar').onclick = fecharFichaMonstro;
+  host.querySelector('.mp-opac').oninput = ev => { _fmJanelaAtual().opac = Number(ev.target.value) / 100; _fmAplicarJanela(true); };
+  window.addEventListener('resize', () => _fmAplicarJanela(false));
+  return host;
 }
 
-function abrirFichaMonstro(m){
-  if(!m){ toast(t('ui.ficha.selecione_um_monstro_primeiro'), 'var(--gold)'); return; }
-  fecharMenuHabilidades();
-  fecharMenuMagias();
-  fecharFichaMonstro();
-  const overlay = document.createElement('div');
-  overlay.id = 'ficha-monstro-overlay';
+function fecharFichaMonstro(){
+  document.getElementById('ficha-monstro-flutuante')?.remove();
+  document.getElementById('ficha-monstro-overlay')?.remove();
+  window._fmMid = null;
+}
+function _fichaMonstroAberta(){ return !!document.getElementById('ficha-monstro-flutuante'); }
+
+const _fmFmt = n => (Number(n) > 0 ? '+' : '') + Number(n);
+function _fmEfeitoItemTexto(e){
+  if(e.k === 'extra') return `+${e.die} ${_rotulo(String(e.tipo).toLowerCase(), 'ui.dano_tipo', e.tipo)}`;
+  if(e.k === 'resist'){
+    const tipo = _rotulo(String(e.tipo).toLowerCase(), 'ui.dano_tipo', e.tipo);
+    return e.n > 0 ? t('ui.ficha.ef.resist_n', {n: e.n, tipo}) : t('ui.ficha.ef.resist_metade', {tipo});
+  }
+  return t('ui.ficha.ef.' + e.k, {n: _fmFmt(e.n)});
+}
+function _fmOrigemBonus(a, ehDex){
+  const p = [];
+  if(a.equip) p.push(`${_fmFmt(a.equip)}🎒`);
+  if(a.pocao) p.push(`${_fmFmt(a.pocao)}🧪${a.pocaoRodadas ? '·' + t('ui.ficha.flut.rodadas', {n: a.pocaoRodadas}) : ''}`);
+  if(a.veneno) p.push(`${_fmFmt(-a.veneno)}☠️`);
+  return p;
+}
+function _fmChipAtributo(rotulo, a){
+  const partes = a ? _fmOrigemBonus(a) : [];
+  const tip = a && partes.length ? ` title="${_esc(t('ui.ficha.flut.bonus_tip', {base: a.base, partes: partes.join(' ')}))}"` : '';
+  const bonus = partes.length ? ` <small class="fmf-bonus${a.bonus < 0 ? ' neg' : ''}">(${partes.join(' ')})</small>` : '';
+  return `<span class="fmf-chip"${tip}><i>${_esc(rotulo)}</i><b>${a ? (a.base ?? '—') : '—'}</b>${bonus}</span>`;
+}
+
+function _fmConteudoHTML(m){
+  const r = GS.fichaMonstroResumo(m, GS.gameState && GS.gameState.round);
+  const imageName = _monsterImageName(m);
+  const imageSrc = imageName ? _assetURL(`assets/pawns/monstros/${imageName}/${imageName}.png`) : '';
   const ataques = (m.attacks && m.attacks.length) ? m.attacks
     : (m.atk_bonus != null ? [{name:t('ui.ficha.ataque'), atk_bonus:m.atk_bonus, damage:m.damage}] : []);
   const habilidades = m.special_abilities || [];
   const espacos = GS.espacosMagiaMonstro(m, GS.gameState && GS.gameState.round);
   const magias = (m.monster_spells || []).map(cfg => {
     const magia = GRIMORIO_CLIENT[cfg.id] || {nome:cfg.id};
-    const detalhes = [];
-    if(m.caster_level != null) detalhes.push(t('ui.mestre.conjurador_nivel', {n:m.caster_level}));
-    if(cfg.limit_mode === 'cooldown' && cfg.cooldown_turns != null)
-      detalhes.push(t('ui.mestre.recarga_rodadas_curta', {n: cfg.cooldown_turns}));
-    else if(cfg.uses_per_combat != null)
-      detalhes.push(t('ui.mestre.usos_por_combate', {n: cfg.uses_per_combat}));
+    const det = [];
+    if(cfg.limit_mode === 'cooldown' && cfg.cooldown_turns != null) det.push(t('ui.mestre.recarga_rodadas_curta', {n: cfg.cooldown_turns}));
+    else if(cfg.uses_per_combat != null) det.push(t('ui.mestre.usos_por_combate', {n: cfg.uses_per_combat}));
     const vivo = _detalheVivoMagiaMonstro(espacos && espacos.magias.find(x => x.id === cfg.id));
-    if(vivo) detalhes.push(vivo);
-    return `${magia.icone || '✦'} ${magia.nome || cfg.id}${detalhes.length ? ` — ${detalhes.join(' · ')}` : ''}`;
+    if(vivo) det.push(vivo);
+    return `<div class="fmf-linha"><b>${magia.icone || '✦'} ${_esc(magia.nome || cfg.id)}</b>${det.length ? `<span>${_esc(det.join(' · '))}</span>` : ''}</div>`;
   });
-  const imageName = _monsterImageName(m);
-  const imageSrc = imageName ? _assetURL(`assets/pawns/monstros/${imageName}/${imageName}.png`) : '';
-  const efeitosTemporarios = _modificadoresTemporariosMonstroStatus(m);
-  const _gearAttr = (m._equip_aplicado && m._equip_aplicado.attrs) || {};
-  const atributo = (rotulo, valor, k) => `<div><span>${rotulo}</span><b>${valor ?? '—'}${Number(_gearAttr[k]) ? ` <small title="${_esc(t('ui.mestre.atributo_equip'))}">(${Number(_gearAttr[k]) > 0 ? '+' : ''}${Number(_gearAttr[k])})</small>` : ''}</b></div>`;
-  overlay.innerHTML = `<article class="ficha-monstro" role="dialog" aria-modal="true" aria-label="${t('ui.mestre.ficha_de', {nome:_esc(m.name||m.type)})}"><div class="fm-perception-line"><b>${t('ui.ficha.percepcao')}</b><span>${m.percepcao ?? (10 + Math.floor(Number(m.vision_radius || 1) / 2))}</span><small>${t('ui.mestre.percepcao_nota')}</small></div>
-    <header class="fm-header">
+  const A = k => r.atributos.find(a => a.k === k);
+  const ca = r.ca;
+  const caPartes = [];
+  if(ca.equip) caPartes.push(`${_fmFmt(ca.equip)}🎒`);
+  const des = ca.desEquip + ca.desPocao - ca.desVeneno;
+  if(des) caPartes.push(`${_fmFmt(des)} ${t('ui.atributo.sigla.dex')}`);
+  const caTip = ca.total == null ? '' : ` title="${_esc(t('ui.ficha.flut.ca_tip', {base: ca.base, equip: _fmFmt(ca.equip), des: _fmFmt(des)}))}"`;
+  const sec = (titulo, corpo, cls) => corpo ? `<section class="fmf-sec${cls ? ' ' + cls : ''}"><h3>${titulo}</h3>${corpo}</section>` : '';
+
+  const vitais = `<div class="fmf-vitais"><b>❤ ${m.hp}/${m.max_hp || m.hp}</b>`
+    + `<b${caTip}>🛡 ${t('ui.hud.sigla_ca')} ${ca.total ?? '—'}${caPartes.length ? ` <small class="fmf-bonus">(${caPartes.join(' ')})</small>` : ''}</b>`
+    + `<b>👣 ${m.movement ?? '—'}</b><b>👁 ${m.vision_radius ?? '—'}</b></div>`;
+  const attrs = `<div class="fmf-chips">`
+    + _fmChipAtributo(t('ui.atributo.sigla.str_'), A('str_')) + _fmChipAtributo(t('ui.atributo.sigla.dex'), A('dex'))
+    + _fmChipAtributo(t('ui.atributo.sigla.con_'), A('con_')) + _fmChipAtributo(t('ui.atributo.sigla.int_'), A('int_'))
+    + `<span class="fmf-chip"><i>${t('ui.save.sigla.fort')}</i><b>${m.fort ?? '—'}</b></span><span class="fmf-chip"><i>${t('ui.save.sigla.ref')}</i><b>${m.ref_ ?? '—'}</b></span>`
+    + `<span class="fmf-chip"><i>${t('ui.save.sigla.von')}</i><b>${m.will ?? '—'}</b></span>`
+    + `<span class="fmf-chip" title="${_esc(t('ui.mestre.percepcao_nota'))}"><i>${t('ui.ficha.percepcao')}</i><b>${m.percepcao ?? (10 + Math.floor(Number(m.vision_radius || 1) / 2))}</b></span>`
+    + `<span class="fmf-chip"><i>${t('ui.mestre.porte')}</i><b>${_esc(m.porte || t('ui.mestre.porte_medio'))}</b></span></div>`;
+
+  const equipados = r.equipados.map(e => {
+    const efs = e.efeitos.map(_fmEfeitoItemTexto);
+    const texto = efs.length ? efs.join(' · ') : (e.item.description || e.item.descricao || '');
+    return `<div class="fmf-item"><span class="fmf-ico">${itemIconHTML(e.item, e.item.emoji)}</span><b>${_esc(e.item.name || e.item.id)}</b>${texto ? `<span class="fmf-ef">${_esc(texto)}</span>` : ''}</div>`;
+  }).join('');
+
+  const chipsAtivos = r.efeitos.map(s => {
+    const params = {...s.params}; if(params.elemento) params.elemento = _esc(params.elemento);
+    const nome = _esc(t(s.nomeChave, params));
+    const fim = s.rodadas != null && s.rodadas <= 1;
+    return `<span class="fmf-ativo${fim ? ' acaba' : ''}">${s.icone} ${nome}${s.rodadas != null ? ` <b>${_esc(t('ui.mestre.status.rodadas', {n: s.rodadas}))}</b>` : ''}</span>`;
+  }).join('');
+  const temp = _modificadoresTemporariosMonstroStatus(m);
+  const tempHTML = temp.length ? _modificadoresTemporariosMarkup(temp) : '';
+  const ativos = (chipsAtivos ? `<div class="fmf-ativos">${chipsAtivos}</div>` : '') + tempHTML;
+
+  const ataquesHTML = ataques.map(a => `<div class="fmf-linha"><b>${_esc(a.name||t('ui.mestre.ataque'))}</b><span>${a.atk_bonus>=0?'+':''}${a.atk_bonus ?? '—'} · ${_esc(a.damage||'—')} · ${a.range ? t('ui.mestre.alcance_n', {n:a.range}) : a.reach ? t('ui.mestre.corpo_a_corpo') + ' · ' + t('ui.mestre.alcance_n', {n:a.reach}) : t('ui.mestre.corpo_a_corpo')}${(a.num_attacks||1) > 1 ? ` · ${a.num_attacks}×` : ''}</span></div>`).join('');
+  const habHTML = habilidades.map(a => `<div class="fmf-linha"><b>${_esc(a.name||a.id)}</b><span>${_esc(a.descricao||a.description||a.desc||a.action_type||'')}</span></div>`).join('');
+  const espacosHTML = espacos && espacos.pool ? `<p class="fmf-espacos"><b>${t('ui.magia.slots_titulo')}</b> ${_esc(t('ui.mestre.espacos.reserva', {n: espacos.pool.restantes, total: espacos.pool.total}))}${espacos.chapeu ? ' · ' + _esc(_textoChapeuArquimagoMonstro(espacos.chapeu)) : ''}</p>` : '';
+
+  const chipsDef = (rotulo, cls, lista) => (Array.isArray(lista) && lista.length)
+    ? `<div class="fmf-def ${cls}"><i>${rotulo}</i>${lista.map(v => `<span>${_esc(_fmtFichaMonstroLista([v]))}</span>`).join('')}</div>` : '';
+  const defHTML = chipsDef(t('ui.mestre.imunidades'), 'imune', m.immunities) + chipsDef(t('ui.mestre.resistencias'), 'resiste', m.resistances) + chipsDef(t('ui.mestre.fraquezas'), 'fraco', m.weaknesses);
+
+  const inv = GS.inventarioMonstro(m);
+  const bolsaHTML = inv ? [...inv.bolsa.map(it => `<span class="fmf-bolsa" title="${_esc(it.name || it.id)}"><span class="fmf-ico">${itemIconHTML(it, it.emoji)}</span>${_esc(it.name || it.id)}</span>`),
+    ...inv.municao.map(p => `<span class="fmf-bolsa">${p.emoji} ${_esc(p.nomeChave ? t(p.nomeChave) : p.nome)} <b>${p.count}</b></span>`)].join('') : '';
+  const carac = t('ui.mestre.caract_linha', {ia:_esc(m.ai_type||m.ai_profile||t('ui.mestre.ia_padrao')), tam:_esc((m.size||[1,1]).join('×')), xp:m.xp ?? '—', ouro:m.gold ?? '—'})
+    + (m.armor_description ? `<br><b>${t('ui.ficha.protecao')}:</b> ${_esc(m.armor_description)}` : '');
+
+  return `<header class="fmf-topo">
       ${imageSrc ? `<img src="${imageSrc}" alt="" onerror="this.style.display='none'">` : `<span class="fm-emoji">${m.emoji||'👾'}</span>`}
       <div><h2>${_esc(m.name || m.type || t('ui.mestre.monstro'))}</h2><p>${_esc(m.type || '')} · ${t('ui.mestre.nd_nivel', {nd:m.cr ?? '—', nivel:m.level ?? m.tier ?? 1})}</p></div>
-      <button onclick="fecharFichaMonstro()" aria-label="${t('ui.geral.fechar')}">✕</button>
     </header>
-    <div class="fm-body">
-      <div class="fm-vitais"><b>❤ ${m.hp}/${m.max_hp || m.hp}</b><b>🛡 ${t('ui.hud.sigla_ca')} ${m.ac ?? '—'}</b><b>👣 ${m.movement ?? '—'}</b><b>👁 ${m.vision_radius ?? '—'}</b></div>
-      <section><h3>${t('ui.mestre.atributos_resistencias')}</h3><div class="fm-grid">
-        ${atributo(t('ui.atributo.sigla.str_'),m.str_,'str_')}${atributo(t('ui.atributo.sigla.dex'),m.dex,'dex')}${atributo(t('ui.atributo.sigla.con_'),m.con_,'con_')}${atributo(t('ui.atributo.sigla.int_'),m.int_,'int_')}
-        ${atributo(t('ui.save.sigla.fort'),m.fort)}${atributo(t('ui.save.sigla.ref'),m.ref_)}${atributo(t('ui.save.sigla.von'),m.will)}${atributo(t('ui.mestre.porte'),m.porte||t('ui.mestre.porte_medio'))}
-      </div></section>
-      <section><h3>${t('ui.mestre.ataques')}</h3>${ataques.length ? ataques.map(a => `<div class="fm-linha"><b>${_esc(a.name||t('ui.mestre.ataque'))}</b><span>${a.atk_bonus>=0?'+':''}${a.atk_bonus ?? '—'} · ${_esc(a.damage||'—')} · ${a.range ? t('ui.mestre.alcance_n', {n:a.range}) : a.reach ? t('ui.mestre.corpo_a_corpo') + ' · ' + t('ui.mestre.alcance_n', {n:a.reach}) : t('ui.mestre.corpo_a_corpo')} · ${a.num_attacks||1}×</span></div>`).join('') : `<p>${t('ui.mestre.sem_ataque')}</p>`}</section>
-      <section><h3>${t('ui.mestre.habilidades')}</h3>${habilidades.length ? habilidades.map(a => `<div class="fm-linha"><b>${_esc(a.name||a.id)}</b><span>${_esc(a.descricao||a.description||a.desc||a.action_type||'')}</span></div>`).join('') : `<p>${t('ui.mestre.sem_habilidade')}</p>`}</section>
-      <section><h3>${t('ui.status.modificadores_temp')}</h3><div class="fm-status-effects">${_modificadoresTemporariosMarkup(efeitosTemporarios)}</div></section>
-      <section><h3>${t('ui.mestre.magias')}</h3>${espacos && espacos.pool ? `<p class="fm-espacos"><b>${t('ui.magia.slots_titulo')}</b> ${_esc(t('ui.mestre.espacos.reserva', {n: espacos.pool.restantes, total: espacos.pool.total}))}${espacos.chapeu ? ' · ' + _esc(_textoChapeuArquimagoMonstro(espacos.chapeu)) : ''}</p>` : ''}<p>${magias.length ? _esc(magias.join(' · ')) : t('ui.mestre.sem_magia')}</p></section>
-      ${_inventarioMonstroHTML(m) ? `<section><h3>${t('ui.mestre.inv.titulo')}</h3>${_inventarioMonstroHTML(m)}</section>` : ''}
-      <section><h3>${t('ui.mestre.defesas')}</h3><div class="fm-linha"><b>${t('ui.mestre.imunidades')}</b><span>${_esc(_fmtFichaMonstroLista(m.immunities))}</span></div><div class="fm-linha"><b>${t('ui.mestre.resistencias')}</b><span>${_esc(_fmtFichaMonstroLista(m.resistances))}</span></div><div class="fm-linha"><b>${t('ui.mestre.fraquezas')}</b><span>${_esc(_fmtFichaMonstroLista(m.weaknesses))}</span></div></section>
-      <section><h3>${t('ui.mestre.caracteristicas')}</h3><p>${t('ui.mestre.caract_linha', {ia:_esc(m.ai_type||m.ai_profile||t('ui.mestre.ia_padrao')), tam:_esc((m.size||[1,1]).join('×')), xp:m.xp ?? '—', ouro:m.gold ?? '—'})}${m.armor_description ? `<br><b data-i18n="ui.ficha.protecao">Proteção:</b> ${_esc(m.armor_description)}` : ''}</p></section>
-    </div>
-    <footer><span data-i18n="ui.ficha.c_ficha_h_habilidades_m_magias">C ficha · H habilidades · M magias</span><button onclick="fecharFichaMonstro()" data-i18n="ui.ficha.fechar_2">FECHAR</button></footer>
-  </article>`;
-  overlay.onclick = e => { if(e.target === overlay) fecharFichaMonstro(); };
-  document.body.appendChild(overlay);
+    <div class="fmf-corpo">${vitais}${attrs}
+      ${sec(t('ui.ficha.flut.equipado'), equipados)}
+      ${sec(t('ui.ficha.flut.efeitos'), ativos, 'fmf-sec-ativos')}
+      ${sec(t('ui.mestre.ataques'), ataquesHTML)}
+      ${sec(t('ui.mestre.habilidades'), habHTML)}
+      ${sec(t('ui.mestre.magias'), espacosHTML + magias.join(''))}
+      ${sec(t('ui.mestre.defesas'), defHTML)}
+      ${sec(t('ui.mestre.inv.titulo'), bolsaHTML ? `<div class="fmf-bolsas">${bolsaHTML}</div>` : '')}
+      ${sec(t('ui.mestre.caracteristicas'), `<p>${carac}</p>`)}
+    </div>`;
+}
+
+// Monstro que a ficha deve mostrar: o selecionado/focado pelo Mestre (mesa do editor ou partida real).
+function _fmMonstroAlvo(state){
+  if(!state) return null;
+  return (state.test_mode ? _monstroSelecionadoTeste() : null) || _mpMonstroAtivo(state);
+}
+function _fmDesenhar(m){
+  const host = _fmMontarJanela();
+  const cont = host.querySelector('#ficha-monstro-conteudo');
+  const corpoAntes = cont.querySelector('.fmf-corpo');
+  const topo = corpoAntes && window._fmMid === (m && m.id) ? corpoAntes.scrollTop : 0;
+  cont.innerHTML = m ? _fmConteudoHTML(m) : `<p class="fmf-vazio">${_esc(t('ui.ficha.flut.sem_monstro'))}</p>`;
+  const corpo = cont.querySelector('.fmf-corpo');
+  if(corpo) corpo.scrollTop = topo;
+  window._fmMid = m ? m.id : null;
+  _fmAplicarJanela(false);
+}
+// A cada estado: a ficha aberta se redesenha e passa a mostrar o monstro selecionado.
+function _fmAtualizar(state){
+  if(!_fichaMonstroAberta()) return;
+  _fmDesenhar(_fmMonstroAlvo(state || GS.gameState));
+}
+
+function abrirFichaMonstro(m){
+  if(!m){ toast(t('ui.ficha.selecione_um_monstro_primeiro'), 'var(--gold)'); return; }
+  fecharMenuHabilidades();
+  fecharMenuMagias();
+  document.getElementById('ficha-monstro-overlay')?.remove();
+  _fmDesenhar(m);
 }
 
 function abrirMenuHabilidadesMonstro(m){
   const habilidades = m && (m.special_abilities || []);
   if(!m || !habilidades.length){ toast(t('ui.mestre.monstro_sem_habilidades'), 'var(--gold)'); return; }
-  fecharFichaMonstro();
   fecharMenuMagias();
   let overlay = document.getElementById('menu-habilidades-overlay');
   if(!overlay){ overlay=document.createElement('div'); overlay.id='menu-habilidades-overlay'; document.body.appendChild(overlay); }
@@ -28503,7 +28667,6 @@ function _mestreAtivarMagia(m, sid){
 function abrirMenuMagiasMonstro(m){
   const configs=m && (m.monster_spells||[]);
   if(!m || !configs.length){ toast(t('ui.mestre.monstro_sem_magias'), 'var(--gold)'); return; }
-  fecharFichaMonstro();
   fecharMenuHabilidades();
   let overlay=document.getElementById('menu-magias-overlay');
   if(!overlay){ overlay=document.createElement('div'); overlay.id='menu-magias-overlay'; document.body.appendChild(overlay); }
@@ -29984,7 +30147,7 @@ function renderMyPanel(state){
   } else {
     _avisoControleMonstro(null);
     const hudM = document.getElementById('hud-mestre');
-    if(hudM) hudM.classList.remove('aberto');
+    if(hudM){ hudM.classList.remove('aberto'); fecharFichaMonstro(); }
     const mp2 = document.getElementById('my-panel');
     if(mp2) mp2.style.display = '';
   }
@@ -36102,7 +36265,7 @@ function _gamepadUiScope(){
     // Só no mapa: dentro das cenas (.refugio-tour-topo) o controle navega os botões da cena.
     '#refugio-tour-card:not(.refugio-tour-topo),' +
     '#campaign-scene-overlay, #ficha-overlay-jogo, #encerrar-missao-overlay, #city-dungeon-entry, #audio-pop,' +
-    '#instrumento-dir-overlay, #improviso-overlay, #ficha-monstro-overlay,' +
+    '#instrumento-dir-overlay, #improviso-overlay,' +
     '#overlay-escolha-magia, #overlay-selecao-criacao, #painel-guerreiro-luz, #gamepad-keyboard-overlay'
   )].filter(_gamepadLayerVisible);
   // O cartão do tour da Fazenda fica no fim do body e venceria qualquer janela
@@ -61803,9 +61966,9 @@ document.addEventListener('keydown', (e) => {
   const naMasmorra = document.getElementById('screen-game')?.classList.contains('active');
   if(!GS.myPid || (!naCidade && !naMasmorra)) return;
 
-  if(naMasmorra && GS.gameState?.test_mode && GS.isMaster()){
-    if(document.getElementById('ficha-monstro-overlay')) fecharFichaMonstro();
-    else abrirFichaMonstro(_monstroSelecionadoTeste());
+  if(naMasmorra && GS.gameState && GS.isMaster()){
+    if(_fichaMonstroAberta()) fecharFichaMonstro();
+    else abrirFichaMonstro(_fmMonstroAlvo(GS.gameState));
     e.preventDefault(); return;
   }
 

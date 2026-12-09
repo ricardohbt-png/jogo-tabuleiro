@@ -3440,6 +3440,72 @@ const GS = (() => {
     return out;
   }
 
+  // ── Resumo da ficha do monstro (ficha flutuante, tecla C) ───────────────────────────────────────
+  // Efeitos curtos de um item equipado, lidos dos mesmos campos que o servidor soma em
+  // `_contribuicao_equipamento_monstro` (ac_bonus, effect/value no item e em `bonuses`, bônus da arma).
+  const _EFEITO_ITEM_CHAVE = {
+    def_: 'ca', atk: 'atq', damage_bonus: 'dano', maxhp: 'pv', spd: 'mov', vision: 'visao', initiative: 'iniciativa',
+    str_: 'str_', dex: 'dex', con_: 'con_', int_: 'int_', spell_dc: 'cd_magia', spell_area: 'area_magia',
+    save_bonus: 'salvar', reflex_save_bonus: 'ref', will_save_bonus: 'von', melee_damage_bonus: 'dano_corpo',
+    perception_bonus: 'percepcao', perception: 'percepcao',
+  };
+  function efeitosDoItem(item) {
+    const efs = [];
+    if (!item) return efs;
+    const add = (k, n, extra) => efs.push(Object.assign({ k, n }, extra || {}));
+    const ac = Number(item.ac_bonus) || 0;
+    if (ac) add('ca', ac);
+    [item].concat(Array.isArray(item.bonuses) ? item.bonuses : []).forEach(b => {
+      if (!b || !b.effect) return;
+      const v = Number(b.value) || 0;
+      if (b.effect === 'resist') { efs.push({ k: 'resist', n: v, tipo: b.type || '' }); return; }
+      const k = _EFEITO_ITEM_CHAVE[b.effect];
+      if (k && v) add(k, v);
+    });
+    if (item.die) {
+      const atk = Number(item.atk_bonus) || 0, dmg = (Number(item.damage_bonus) || 0) + (Number(item.dmg_bonus) || 0);
+      if (atk) add('atq', atk);
+      if (dmg) add('dano', dmg);
+    }
+    (Array.isArray(item.extra_damages) ? item.extra_damages : []).forEach(e => { if (e && e.die) efs.push({ k: 'extra', n: 0, die: e.die, tipo: e.type || '' }); });
+    return efs;
+  }
+  const _modScore = s => Math.floor((Number(s) - 10) / 2);
+  const _POCAO_ATRIBUTO = { str_: 'gole_gigante', dex: 'bote_serpente', con_: 'elixir_cavalo_ferro', int_: 'sabedoria_liquida' };
+  // Resumo puro da ficha: bônus de atributo por origem (equipamento, poção, veneno), CA efetiva com a
+  // origem de cada parte e equipamento com o efeito de cada peça. Espelha _bonus_atributo_pocao e
+  // _ca_veneno_atributo do servidor: o score bruto não muda; o modificador de DES sobe/desce ao vivo.
+  function fichaMonstroResumo(m, rodada) {
+    if (!m) return null;
+    const eq = (m._equip_aplicado && m._equip_aplicado.attrs) || {};
+    const atributos = ['str_', 'dex', 'con_', 'int_'].map(k => {
+      const pref = _POCAO_ATRIBUTO[k];
+      const rod = Number(m[pref + '_rodadas']) > 0 ? Number(m[pref + '_rodadas']) : 0;
+      const pocao = rod ? (Number(m[pref + '_bonus']) || 0) : 0;
+      const equip = Number(eq[k]) || 0;
+      const veneno = (m.efeitos_veneno || []).reduce((s, e) => s + (e && e.operacao === 'reduzir' && e.attr_mon === k && !e.revertido ? (Number(e.valor) || 0) : 0), 0);
+      return { k, base: m[k], equip, pocao, pocaoRodadas: rod, veneno, bonus: equip + pocao - veneno };
+    });
+    const dex = atributos.find(a => a.k === 'dex');
+    const baseDex = Number(m.dex);
+    let desEquip = 0, desPocao = 0, desVeneno = 0;
+    if (Number.isFinite(baseDex)) {
+      desEquip = dex.equip > 0 ? _modScore(baseDex + dex.equip) - _modScore(baseDex) : 0;
+      const ganho = (dex.equip + dex.pocao) > 0 ? _modScore(baseDex + dex.equip + dex.pocao) - _modScore(baseDex) : 0;
+      desPocao = ganho - desEquip;
+      desVeneno = dex.veneno > 0 ? Math.max(0, _modScore(baseDex) - _modScore(Math.max(0, baseDex - dex.veneno))) : 0;
+    }
+    const caEquip = Number(m.equipment_ac_bonus) || 0;
+    const ca = {
+      total: m.ac == null ? null : Number(m.ac) + desEquip + desPocao - desVeneno,
+      base: m.ac == null ? null : Number(m.ac) - caEquip,
+      equip: caEquip, desEquip, desPocao, desVeneno,
+    };
+    const inv = inventarioMonstro(m);
+    const equipados = inv ? inv.slots.filter(s => s.item).map(s => ({ slot: s.id, item: s.item, efeitos: efeitosDoItem(s.item) })) : [];
+    return { atributos, ca, equipados, efeitos: statusTemporariosMonstro(m, rodada) };
+  }
+
   const _SLOTS_VESTIVEIS_MONSTRO = new Set(['weapon', 'off_hand', 'armor', 'head', 'boots', 'ring']);
   function inventarioMonstro(m) {
     if (!m) return null;
@@ -5235,7 +5301,7 @@ const GS = (() => {
     mestreCenaDarItem,
     mestreCenaLargarItem,
     itemDoChaoAoAlcanceDoMonstro,
-    statusTemporariosMonstro,
+    statusTemporariosMonstro, fichaMonstroResumo, efeitosDoItem,
     mestreDesequiparItem,
     mestreAtacarMonstro,
     mestreEncerrarMonstro,
