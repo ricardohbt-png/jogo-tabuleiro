@@ -10121,8 +10121,8 @@ window.LANG_INTERFACE = {
     "pt": "Ação livre. Aumenta em +1 a CD do teste de resistência da próxima magia."
   },
   "ui.selecao.skill.desc.ataque_furtivo": {
-    "en": "Passive. +2d4 extra damage when an ally is adjacent to the target (or while invisible). +1d4 per level tier.",
-    "pt": "Passiva. +2d4 de dano extra quando há aliado adjacente ao alvo (ou se estiver invisível). +1d4 por faixa de nível."
+    "en": "Passive. +2d4 extra damage when attacking while hidden in the shadows, invisible or from behind the target. +1d4 per level tier.",
+    "pt": "Passiva. +2d4 de dano extra ao atacar escondido nas sombras, invisível ou pelas costas do alvo. +1d4 por faixa de nível."
   },
   "ui.selecao.skill.desc.cancao_heroica": {
     "en": "Main action. +1 to the chosen attributes for allies within a radius of 5 squares. Variable cost per turn.",
@@ -10149,8 +10149,8 @@ window.LANG_INTERFACE = {
     "pt": "Ação bônus (alternável). Revela armadilhas e esconderijos próximos e não dispara as armadilhas da masmorra. Manutenção 💧-1/turno."
   },
   "ui.selecao.skill.desc.esconder_sombras": {
-    "en": "Bonus action. d20+DEX vs the monsters' perception. You can't attack in the same turn. Invisible (not targetable) until you attack — moving does NOT reveal you. Upkeep 🍖-1 💧-1/turn.",
-    "pt": "Ação bônus. d20+DES vs percepção dos monstros. Não pode atacar no mesmo turno. Invisível (não é alvo) até atacar — mover-se NÃO revela. Manutenção 🍖-1 💧-1/turno."
+    "en": "Bonus action. d20+DEX vs the monsters' perception. You can't attack in the same turn. Invisible (not targetable) until you attack, and that attack has advantage — moving does NOT reveal you. Upkeep 🍖-1 💧-1/turn.",
+    "pt": "Ação bônus. d20+DES vs percepção dos monstros. Não pode atacar no mesmo turno. Invisível (não é alvo) até atacar, e esse ataque tem vantagem — mover-se NÃO revela. Manutenção 🍖-1 💧-1/turno."
   },
   "ui.selecao.skill.desc.estender_magia": {
     "en": "Free action. Increases a spell's duration by 1 turn.",

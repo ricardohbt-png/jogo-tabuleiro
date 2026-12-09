@@ -7725,7 +7725,7 @@ window.EDITOR_CATALOG = {
       "source_class": "rogue",
       "name": "Esconder nas Sombras",
       "icon": "🌑",
-      "descricao": "Ação bônus. d20+DES vs percepção dos monstros. Pode atacar na mesma rodada usando a ação principal. Invisível (não é alvo) enquanto ativo. Manutenção 🍖-1 💧-1/turno.",
+      "descricao": "Ação bônus. d20+DES vs percepção dos monstros. Pode atacar na mesma rodada usando a ação principal, com vantagem. Invisível (não é alvo) enquanto ativo. Manutenção 🍖-1 💧-1/turno.",
       "action_type": "acao",
       "monster_effect": "vantagem_combate",
       "monster_maintenance": true,
@@ -7755,7 +7755,7 @@ window.EDITOR_CATALOG = {
       "source_class": "rogue",
       "name": "Ataque Furtivo",
       "icon": "🗡️",
-      "descricao": "Passiva. +2d4 dano extra quando há aliado adjacente ao alvo (ou se estiver invisível). +1d4 por faixa de nível.",
+      "descricao": "Passiva. +2d4 dano extra ao atacar escondido nas sombras, invisível ou pelas costas do alvo. +1d4 por faixa de nível.",
       "action_type": "passiva",
       "monster_effect": "passiva_combate",
       "guild_progressions": [

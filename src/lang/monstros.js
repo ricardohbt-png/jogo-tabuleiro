@@ -470,9 +470,9 @@ window.LANG_MONSTROS = {
     "en": "Bonus action (toggle). Reveals nearby traps and hidden caches and does not set off the dungeon's traps. Upkeep 💧-1/turn.",
     "pt": "Ação bônus (alternável). Revela armadilhas e esconderijos próximos e não dispara as armadilhas da masmorra. Manutenção 💧-1/turno."
   },
-  "cat.texto.acao_bonus_d20_des_vs_percepcao_aca121": {
-    "en": "Bonus action. d20+DEX vs the monsters' perception. You may attack in the same round using the main action. Invisible (not a valid target) while active. Upkeep 🍖-1 💧-1/turn.",
-    "pt": "Ação bônus. d20+DES vs percepção dos monstros. Pode atacar na mesma rodada usando a ação principal. Invisível (não é alvo) enquanto ativo. Manutenção 🍖-1 💧-1/turno."
+  "cat.texto.acao_bonus_d20_des_vs_percepcao_ba3025": {
+    "en": "Bonus action. d20+DEX vs the monsters' perception. You may attack in the same round using the main action, with advantage. Invisible (not a valid target) while active. Upkeep 🍖-1 💧-1/turn.",
+    "pt": "Ação bônus. d20+DES vs percepção dos monstros. Pode atacar na mesma rodada usando a ação principal, com vantagem. Invisível (não é alvo) enquanto ativo. Manutenção 🍖-1 💧-1/turno."
   },
   "cat.texto.acao_bonus_tenta_esconder_se_con_3593a7": {
     "en": "Bonus action: tries to hide against the observers' Perception; on success it becomes invisible to the players until it attacks. The AI prioritizes hiding.",
@@ -2698,9 +2698,9 @@ window.LANG_MONSTROS = {
     "en": "Opportunity",
     "pt": "Oportunidade"
   },
-  "cat.texto.passiva_2d4_dano_extra_quando_ha_369d3e": {
-    "en": "Passive. +2d4 extra damage when an ally is adjacent to the target (or while invisible). +1d4 per level band.",
-    "pt": "Passiva. +2d4 dano extra quando há aliado adjacente ao alvo (ou se estiver invisível). +1d4 por faixa de nível."
+  "cat.texto.passiva_2d4_dano_extra_ao_atacar_f7228b": {
+    "en": "Passive. +2d4 extra damage when attacking while hidden in the shadows, invisible or from behind the target. +1d4 per level band.",
+    "pt": "Passiva. +2d4 dano extra ao atacar escondido nas sombras, invisível ou pelas costas do alvo. +1d4 por faixa de nível."
   },
   "cat.texto.passiva_enquanto_equipada_dobra_4b093e": {
     "en": "Passive. While equipped, doubles the armor bonus and damage reduction of all shields.",
