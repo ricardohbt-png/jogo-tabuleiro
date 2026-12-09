@@ -16833,6 +16833,12 @@ def _refens_da_definicao(defn):
     return [_novo_refem(pr, i) for i, pr in enumerate(brutos)]
 
 
+# Aba Cena (mesa do editor): categoria de cada slot que o monstro veste e campos que marcam item mágico.
+_CENA_CATEGORIA_POR_SLOT = {"weapon": "arma", "off_hand": "escudo", "armor": "armadura",
+                            "head": "elmo", "boots": "botas", "ring": "anel"}
+_CENA_CAMPOS_MAGICOS = ("bonuses", "spell_id", "hide_bonus", "extra_spell_circle", "granted_ability",
+                        "magic_ids", "spell_dc", "reflex_save_bonus", "save_bonus")
+
 class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _tutorial_api(self):
         return sys.modules[__name__]
@@ -57864,14 +57870,27 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _duas_maos(self, item):
         return bool(item.get("two_handed") or item.get("duas_maos"))
 
+    @staticmethod
+    def _item_magico(item):
+        """Item com propriedade mágica: marca `magical`, campo de efeito especial ou descrição de runas/magia."""
+        if item.get("magical") or any(f in item for f in _CENA_CAMPOS_MAGICOS):
+            return True
+        d = str(item.get("descricao") or item.get("description") or "").lower()
+        return any(p in d for p in ("mágic", "rúnic", "runas", "conjura", "encantad"))
+
+
     def _cena_catalogo(self):
         """Monstros e itens que a mesa pode criar/dar (só id e nome; enviado uma vez por conexão)."""
         if not hasattr(GameRoom, "_cena_cache"):
             itens = []
             for k, v in _DUNGEON_ITEM_CATALOG.items():
-                t = "e" if self._slot_de_equipamento_monstro(v) else ("c" if v.get("item_slot") == "bag" else None)
+                slot = self._slot_de_equipamento_monstro(v)
+                t = "e" if slot else ("c" if v.get("item_slot") == "bag" else None)
                 if t:
-                    itens.append({"id": k, "name": v.get("name", k), "t": t})
+                    # c = categoria da aba da Cena; m = item com propriedade mágica (só equipamento).
+                    c = _CENA_CATEGORIA_POR_SLOT[slot] if slot else "consumivel"
+                    itens.append({"id": k, "name": v.get("name", k), "t": t, "c": c,
+                                  "m": 1 if (slot and self._item_magico(v)) else 0})
             GameRoom._cena_cache = {
                 "monstros": [{"type": d["type"], "name": d.get("name", d["type"]), "emoji": d.get("emoji", "👾")}
                              for d in MONSTER_DEFS],

@@ -27,6 +27,19 @@ check('monstros sem filtro: todos', GS.cenaMonstros(estado, '').length === 3);
 check('monstros por texto (sem acento, sem caixa)', GS.cenaMonstros(estado, 'jacare').map(m => m.type).join() === 'jacare');
 check('itens equipáveis', GS.cenaItens(estado, '', 'e').length === 2);
 check('itens consumíveis por texto', GS.cenaItens(estado, 'cura', 'c').map(i => i.id).join() === 'health_potion_small');
+const est2 = { cena_catalogo: { monstros: [], itens: [
+  { id: 'sword', name: 'Espada Curta', t: 'e', c: 'arma' },
+  { id: 'espada_magica', name: 'Espada Mágica', t: 'e', c: 'arma', m: 1 },
+  { id: 'escudo_g', name: 'Escudo Grande', t: 'e', c: 'escudo' },
+  { id: 'couro_do_vigor', name: 'Couro do Vigor', t: 'e', c: 'armadura', m: 1 },
+  { id: 'anel_x', name: 'Anel X', t: 'e', c: 'anel', m: 1 },
+  { id: 'health_potion_small', name: 'Poção de Cura Pequena', t: 'c', c: 'consumivel' }] } };
+check('categoria arma', GS.cenaItens(est2, '', 'arma').map(i => i.id).join() === 'sword,espada_magica');
+check('categoria armadura', GS.cenaItens(est2, '', 'armadura').map(i => i.id).join() === 'couro_do_vigor');
+check('aba Mágicos junta categorias, sem consumível', GS.cenaItens(est2, '', 'magico').map(i => i.id).join() === 'espada_magica,couro_do_vigor,anel_x');
+check('busca dentro da categoria', GS.cenaItens(est2, 'mag', 'arma').map(i => i.id).join() === 'espada_magica');
+check('categorias na ordem do painel', GS.CENA_CATEGORIAS.join() === 'arma,escudo,armadura,elmo,anel,botas,magico,consumivel');
+check('só consumível não é equipável', GS.cenaCategoriaEquipa('consumivel') === false && GS.cenaCategoriaEquipa('magico') === true && GS.cenaCategoriaEquipa('anel') === true);
 check('sem catálogo (fora da mesa) devolve lista vazia', GS.cenaMonstros({}, '').length === 0 && GS.cenaItens(null, '', 'e').length === 0);
 
 console.log('[2] fiação servidor × cliente');

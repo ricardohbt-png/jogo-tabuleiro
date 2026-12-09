@@ -3020,10 +3020,17 @@ const GS = (() => {
     const q = _semAcento(filtro);
     return (cat.monstros || []).filter(m => !q || _semAcento(m.name).includes(q) || _semAcento(m.type).includes(q));
   }
-  function cenaItens(state, filtro, tipo) {
-    const cat = state && state.cena_catalogo; if (!cat) return [];
+  // Categorias da aba Cena, na ordem em que aparecem. "magico" não é uma categoria do item:
+  // junta, de todas as categorias de equipamento, os itens marcados `m` pelo servidor.
+  const CENA_CATEGORIAS = ['arma', 'escudo', 'armadura', 'elmo', 'anel', 'botas', 'magico', 'consumivel'];
+  const cenaCategoriaEquipa = (c) => c !== 'consumivel';
+  // `cat` aceita ainda 'e'/'c' (equipamento/consumível), o formato antigo.
+  function cenaItens(state, filtro, cat) {
+    const cata = state && state.cena_catalogo; if (!cata) return [];
     const q = _semAcento(filtro);
-    return (cat.itens || []).filter(i => (!tipo || i.t === tipo) && (!q || _semAcento(i.name).includes(q) || _semAcento(i.id).includes(q)));
+    const naCategoria = i => !cat || (cat === 'e' ? i.t === 'e' : cat === 'c' ? i.t === 'c'
+      : cat === 'magico' ? (i.t === 'e' && i.m) : i.c === cat);
+    return (cata.itens || []).filter(i => naCategoria(i) && (!q || _semAcento(i.name).includes(q) || _semAcento(i.id).includes(q)));
   }
   function mestreCenaCriarMonstro(type, tx, ty) { send({ type: 'mestre_cena_criar_monstro', monster_type: type, tx, ty }); }
   function mestrePremioCatalogo() { return send({ type: 'mestre_premio_catalogo' }); }
@@ -5187,7 +5194,7 @@ const GS = (() => {
     heroiSobComando,
     mestrePegarItem,
     cenaMonstros,
-    cenaItens,
+    cenaItens, CENA_CATEGORIAS, cenaCategoriaEquipa,
     mestreCenaCriarMonstro,
     mestrePremioCatalogo,
     mestrePremio,
