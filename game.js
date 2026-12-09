@@ -28498,8 +28498,12 @@ function _fmChipAtributo(rotulo, a){
 
 function _fmConteudoHTML(m){
   const r = GS.fichaMonstroResumo(m, GS.gameState && GS.gameState.round);
+  // Retrato do bestiário (o mesmo do cartão da vez e da iniciativa); sem ele cai na miniatura e, por fim, no emoji.
   const imageName = _monsterImageName(m);
-  const imageSrc = imageName ? _assetURL(`assets/pawns/monstros/${imageName}/${imageName}.png`) : '';
+  const miniatura = imageName ? _assetURL(`assets/pawns/monstros/${imageName}/${imageName}.png`) : '';
+  const retratoPath = _retratoDoAtor(m, m);
+  const imageSrc = retratoPath ? _assetURL(retratoPath) : miniatura;
+  const alternativa = retratoPath && miniatura ? miniatura : '';
   const ataques = (m.attacks && m.attacks.length) ? m.attacks
     : (m.atk_bonus != null ? [{name:t('ui.ficha.ataque'), atk_bonus:m.atk_bonus, damage:m.damage}] : []);
   const habilidades = m.special_abilities || [];
@@ -28564,7 +28568,7 @@ function _fmConteudoHTML(m){
     + (m.armor_description ? `<br><b>${t('ui.ficha.protecao')}:</b> ${_esc(m.armor_description)}` : '');
 
   return `<header class="fmf-topo">
-      ${imageSrc ? `<img src="${imageSrc}" alt="" onerror="this.style.display='none'">` : `<span class="fm-emoji">${m.emoji||'👾'}</span>`}
+      ${imageSrc ? `<img src="${_escAttr(imageSrc)}" alt="" data-alt="${_escAttr(alternativa)}" data-fallback="${_escAttr(m.emoji || '👾')}" onerror="if(this.dataset.alt){const a=this.dataset.alt;this.dataset.alt='';this.src=a}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'fm-emoji',textContent:this.dataset.fallback}))}">` : `<span class="fm-emoji">${_esc(m.emoji||'👾')}</span>`}
       <div><h2>${_esc(m.name || m.type || t('ui.mestre.monstro'))}</h2><p>${_esc(m.type || '')} · ${t('ui.mestre.nd_nivel', {nd:m.cr ?? '—', nivel:m.level ?? m.tier ?? 1})}</p></div>
     </header>
     <div class="fmf-corpo">${vitais}${attrs}
