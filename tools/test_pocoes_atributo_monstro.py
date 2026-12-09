@@ -92,8 +92,8 @@ class PocoesAtributoTests(unittest.TestCase):
         m["efeitos_veneno"] = [{"operacao": "reduzir", "attr_mon": "str_", "valor": 4}]
         self.assertLess(r._pen(m, "dano"), com_pocao)
 
-    def test_outras_pocoes_sem_suporte_continuam_recusadas_sem_gastar_nada(self):
-        for pid in ("pocao_voo", "pocao_velocidade"):
+    def test_item_sem_efeito_em_monstro_continua_recusado_sem_gastar_nada(self):
+        for pid in ("racao_viagem",):
             r, m, erros = sala([pid])
             usar(r, m, pid)
             self.assertEqual(len(erros), 1, pid)
