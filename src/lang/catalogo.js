@@ -2542,22 +2542,6 @@ window.LANG_CATALOGO = {
     "en": "Endless Journey Amulet",
     "pt": "Amuleto da Jornada Infindável"
   },
-  "cat.item.medalhao_intercessao.desc": {
-    "en": "Cleric only. When an ally within 4 squares takes attack damage, you may use a reaction to reduce that hit by 1d4+2 (minimum 0). 5-round cooldown; declining does not start it.",
-    "pt": "Exclusivo do Clérigo. Quando um aliado a até 4 casas sofre dano de um ataque, você pode usar uma reação para reduzir aquele dano em 1d4+2 (mínimo 0). Recarga de 5 rodadas; recusar não inicia a recarga."
-  },
-  "cat.item.medalhao_intercessao.nome": {
-    "en": "Medal of Intercession",
-    "pt": "Medalhão da Intercessão"
-  },
-  "cat.item.reliquario_misericordia.desc": {
-    "en": "Cleric and Paladin only. When Cure, Mass Cure, or Lay on Hands restores HP, each ally actually healed gains 3 physical damage reduction for 2 rounds. Does not stack with another Mercy Barrier or Arcane Barrier; Arcane Barrier takes precedence. One 8-round cooldown applies to all targets; no extra Hunger or Thirst cost.",
-    "pt": "Exclusivo do Clérigo e do Paladino. Quando Cura, Cura em Massa ou Imposição das Mãos recupera PV, cada aliado curado recebe redução 3 contra cada instância de dano físico por 2 rodadas. Não acumula com outra Barreira da Misericórdia nem com a Barreira Arcana, que prevalece. Uma recarga de 8 rodadas vale para todos os alvos; sem custo adicional de fome ou sede."
-  },
-  "cat.item.reliquario_misericordia.nome": {
-    "en": "Reliquary of Mercy",
-    "pt": "Relicário da Misericórdia"
-  },
   "cat.item.amuleto_sorte_menor.desc": {
     "en": "+2 maximum HP while equipped.",
     "pt": "+2 de vida máxima enquanto equipado."
@@ -3418,6 +3402,190 @@ window.LANG_CATALOGO = {
     "en": "Greater Reflex Guard Bracer",
     "pt": "Bracelete Maior da Guarda Reflexa"
   },
+  "cat.item.breviario_abencoar.desc": {
+    "en": "Contains Bless. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Abençoar. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_abencoar.nome": {
+    "en": "Breviary: Bless",
+    "pt": "Breviário: Abençoar"
+  },
+  "cat.item.breviario_abencoar_arma.desc": {
+    "en": "Contains Bless Weapon. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Abençoar Arma. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_abencoar_arma.nome": {
+    "en": "Breviary: Bless Weapon",
+    "pt": "Breviário: Abençoar Arma"
+  },
+  "cat.item.breviario_amaldicoar.desc": {
+    "en": "Contains Curse. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Amaldiçoar. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_amaldicoar.nome": {
+    "en": "Breviary: Curse",
+    "pt": "Breviário: Amaldiçoar"
+  },
+  "cat.item.breviario_chamado_inverno.desc": {
+    "en": "Contains Call of Winter. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Chamado do Inverno. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_chamado_inverno.nome": {
+    "en": "Breviary: Call of Winter",
+    "pt": "Breviário: Chamado do Inverno"
+  },
+  "cat.item.breviario_clarividencia.desc": {
+    "en": "Contains Clairvoyance. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Clarividência. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_clarividencia.nome": {
+    "en": "Breviary: Clairvoyance",
+    "pt": "Breviário: Clarividência"
+  },
+  "cat.item.breviario_comando.desc": {
+    "en": "Contains Command. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Comando. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_comando.nome": {
+    "en": "Breviary: Command",
+    "pt": "Breviário: Comando"
+  },
+  "cat.item.breviario_conjurar_elemental.desc": {
+    "en": "Contains Conjure Elemental. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Conjurar Elemental. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_conjurar_elemental.nome": {
+    "en": "Breviary: Conjure Elemental",
+    "pt": "Breviário: Conjurar Elemental"
+  },
+  "cat.item.breviario_criar_alimentos.desc": {
+    "en": "Contains Create Food. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Criar Alimentos. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_criar_alimentos.nome": {
+    "en": "Breviary: Create Food",
+    "pt": "Breviário: Criar Alimentos"
+  },
+  "cat.item.breviario_definhar.desc": {
+    "en": "Contains Wither. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Definhar. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_definhar.nome": {
+    "en": "Breviary: Wither",
+    "pt": "Breviário: Definhar"
+  },
+  "cat.item.breviario_desnutricao.desc": {
+    "en": "Contains Malnutrition. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Desnutrição. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_desnutricao.nome": {
+    "en": "Breviary: Malnutrition",
+    "pt": "Breviário: Desnutrição"
+  },
+  "cat.item.breviario_dominar_mente.desc": {
+    "en": "Contains Dominate Mind. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Dominar Mente. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_dominar_mente.nome": {
+    "en": "Breviary: Dominate Mind",
+    "pt": "Breviário: Dominar Mente"
+  },
+  "cat.item.breviario_maldicao_corpo_pesado.desc": {
+    "en": "Contains Curse of the Heavy Body. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Maldição do Corpo Pesado. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_maldicao_corpo_pesado.nome": {
+    "en": "Breviary: Curse of the Heavy Body",
+    "pt": "Breviário: Maldição do Corpo Pesado"
+  },
+  "cat.item.breviario_manto_escuridao.desc": {
+    "en": "Contains Cloak of Darkness. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Manto de Escuridão. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_manto_escuridao.nome": {
+    "en": "Breviary: Cloak of Darkness",
+    "pt": "Breviário: Manto de Escuridão"
+  },
+  "cat.item.breviario_medo.desc": {
+    "en": "Contains Fear. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Medo. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_medo.nome": {
+    "en": "Breviary: Fear",
+    "pt": "Breviário: Medo"
+  },
+  "cat.item.breviario_protecao_energia.desc": {
+    "en": "Contains Protection from Energy. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Proteção contra Energia. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_protecao_energia.nome": {
+    "en": "Breviary: Protection from Energy",
+    "pt": "Breviário: Proteção contra Energia"
+  },
+  "cat.item.breviario_raio_divino.desc": {
+    "en": "Contains Divine Ray. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Raio Divino. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_raio_divino.nome": {
+    "en": "Breviary: Divine Ray",
+    "pt": "Breviário: Raio Divino"
+  },
+  "cat.item.breviario_regeneracao_magica.desc": {
+    "en": "Contains Regeneration. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Regeneração. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_regeneracao_magica.nome": {
+    "en": "Breviary: Regeneration",
+    "pt": "Breviário: Regeneração"
+  },
+  "cat.item.breviario_saciar.desc": {
+    "en": "Contains Satiate. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Saciar. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_saciar.nome": {
+    "en": "Breviary: Satiate",
+    "pt": "Breviário: Saciar"
+  },
+  "cat.item.breviario_senhor_das_aguas.desc": {
+    "en": "Contains Lord of Waters. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Senhor das Águas. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_senhor_das_aguas.nome": {
+    "en": "Breviary: Lord of Waters",
+    "pt": "Breviário: Senhor das Águas"
+  },
+  "cat.item.breviario_silencio.desc": {
+    "en": "Contains Silence. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Silêncio. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_silencio.nome": {
+    "en": "Breviary: Silence",
+    "pt": "Breviário: Silêncio"
+  },
+  "cat.item.breviario_vinculo_maldito_da_dor.desc": {
+    "en": "Contains Cursed Bond of Pain. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Vínculo Maldito da Dor. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_vinculo_maldito_da_dor.nome": {
+    "en": "Breviary: Cursed Bond of Pain",
+    "pt": "Breviário: Vínculo Maldito da Dor"
+  },
+  "cat.item.breviario_visao_escuro.desc": {
+    "en": "Contains Sight of the Hidden. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Visão do Oculto. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_visao_escuro.nome": {
+    "en": "Breviary: Sight of the Hidden",
+    "pt": "Breviário: Visão do Oculto"
+  },
+  "cat.item.breviario_voo.desc": {
+    "en": "Contains Flight. Fixed spells: they cannot be swapped. Only a Cleric can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the breviary grants neither slots nor castings.",
+    "pt": "Contém Voo. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.breviario_voo.nome": {
+    "en": "Breviary: Flight",
+    "pt": "Breviário: Voo"
+  },
   "cat.item.bronze_armor.nome": {
     "en": "Bronze Armor",
     "pt": "Armadura de Bronze"
@@ -3761,6 +3929,22 @@ window.LANG_CATALOGO = {
   "cat.item.circlet.nome": {
     "en": "Arcane Circlet",
     "pt": "Tiara Arcana"
+  },
+  "cat.item.cirio_alva.desc": {
+    "en": "While equipped in the shield hand, grants +1 vision and continuously reveals shadow-hidden creatures to the party within 3 squares of the bearer. Requires line of sight and does not end concealment; the target becomes hidden again outside the radius. Usable by all heroes.",
+    "pt": "Enquanto equipado na mão do escudo, concede +1 casa de visão e revela continuamente para o grupo criaturas ocultas nas sombras num raio de 3 casas ao redor do portador. A revelação respeita linha de visão e não encerra a ocultação; o alvo volta a ficar oculto ao sair do raio."
+  },
+  "cat.item.cirio_alva.nome": {
+    "en": "Alva Censer",
+    "pt": "Círio de Alva"
+  },
+  "cat.item.cirio_maior_alva.desc": {
+    "en": "While equipped in the shield hand, grants +2 vision and continuously reveals shadow-hidden creatures to the party within 4 squares of the bearer. Requires line of sight and does not end concealment; the target becomes hidden again outside the radius. Usable by all heroes.",
+    "pt": "Enquanto equipado na mão do escudo, concede +2 casas de visão e revela continuamente para o grupo criaturas ocultas nas sombras num raio de 4 casas ao redor do portador. A revelação respeita linha de visão e não encerra a ocultação; o alvo volta a ficar oculto ao sair do raio."
+  },
+  "cat.item.cirio_maior_alva.nome": {
+    "en": "Greater Alva Censer",
+    "pt": "Círio Maior de Alva"
   },
   "cat.item.cleanse.nome": {
     "en": "Purification",
@@ -4632,7 +4816,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.grimorio_barreira_arcana.desc": {
     "en": "Contains Arcane Barrier. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
-    "pt": "Contém Barreira Arcana. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações."
+    "pt": "Contém Barreira Arcana. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
   },
   "cat.item.grimorio_barreira_arcana.nome": {
     "en": "Grimoire: Arcane Barrier",
@@ -4648,7 +4832,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.grimorio_bola_fogo.desc": {
     "en": "Contains Fireball. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
-    "pt": "Contém Bola de Fogo. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações."
+    "pt": "Contém Bola de Fogo. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
   },
   "cat.item.grimorio_bola_fogo.nome": {
     "en": "Grimoire: Fireball",
@@ -4656,7 +4840,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.grimorio_clarividencia.desc": {
     "en": "Contains Clairvoyance. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
-    "pt": "Contém Clarividência. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações."
+    "pt": "Contém Clarividência. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
   },
   "cat.item.grimorio_clarividencia.nome": {
     "en": "Grimoire: Clairvoyance",
@@ -4664,7 +4848,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.grimorio_comando.desc": {
     "en": "Contains Command. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
-    "pt": "Contém Comando. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações."
+    "pt": "Contém Comando. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
   },
   "cat.item.grimorio_comando.nome": {
     "en": "Grimoire: Command",
@@ -4672,23 +4856,79 @@ window.LANG_CATALOGO = {
   },
   "cat.item.grimorio_contramagica.desc": {
     "en": "Contains Counterspell. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
-    "pt": "Contém Contramágica. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações."
+    "pt": "Contém Contramágica. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
   },
   "cat.item.grimorio_contramagica.nome": {
     "en": "Grimoire: Counterspell",
     "pt": "Grimório: Contramágica"
   },
+  "cat.item.grimorio_dominar_mente.desc": {
+    "en": "Contains Dominate Mind. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
+    "pt": "Contém Dominar Mente. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.grimorio_dominar_mente.nome": {
+    "en": "Grimoire: Dominate Mind",
+    "pt": "Grimório: Dominar Mente"
+  },
+  "cat.item.grimorio_dominar_morto_vivo.desc": {
+    "en": "Contains Dominate Undead. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
+    "pt": "Contém Dominar Morto-Vivo. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.grimorio_dominar_morto_vivo.nome": {
+    "en": "Grimoire: Dominate Undead",
+    "pt": "Grimório: Dominar Morto-Vivo"
+  },
+  "cat.item.grimorio_invisibilidade.desc": {
+    "en": "Contains Invisibility. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
+    "pt": "Contém Invisibilidade. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.grimorio_invisibilidade.nome": {
+    "en": "Grimoire: Invisibility",
+    "pt": "Grimório: Invisibilidade"
+  },
+  "cat.item.grimorio_jato_ar.desc": {
+    "en": "Contains Gust of Wind. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
+    "pt": "Contém Jato de Ar. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.grimorio_jato_ar.nome": {
+    "en": "Grimoire: Gust of Wind",
+    "pt": "Grimório: Jato de Ar"
+  },
+  "cat.item.grimorio_lentidao.desc": {
+    "en": "Contains Slow. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
+    "pt": "Contém Lentidão. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.grimorio_lentidao.nome": {
+    "en": "Grimoire: Slow",
+    "pt": "Grimório: Lentidão"
+  },
+  "cat.item.grimorio_manto_escuridao.desc": {
+    "en": "Contains Cloak of Darkness. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
+    "pt": "Contém Manto de Escuridão. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.grimorio_manto_escuridao.nome": {
+    "en": "Grimoire: Cloak of Darkness",
+    "pt": "Grimório: Manto de Escuridão"
+  },
   "cat.item.grimorio_medo.desc": {
     "en": "Contains Fear. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
-    "pt": "Contém Medo. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações."
+    "pt": "Contém Medo. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
   },
   "cat.item.grimorio_medo.nome": {
     "en": "Grimoire: Fear",
     "pt": "Grimório: Medo"
   },
+  "cat.item.grimorio_protecao_energia.desc": {
+    "en": "Contains Protection from Energy. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
+    "pt": "Contém Proteção contra Energia. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.grimorio_protecao_energia.nome": {
+    "en": "Grimoire: Protection from Energy",
+    "pt": "Grimório: Proteção contra Energia"
+  },
   "cat.item.grimorio_raio_congelante.desc": {
     "en": "Contains Ray of Frost. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
-    "pt": "Contém Raio Congelante. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações."
+    "pt": "Contém Raio Congelante. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
   },
   "cat.item.grimorio_raio_congelante.nome": {
     "en": "Grimoire: Ray of Frost",
@@ -4696,23 +4936,55 @@ window.LANG_CATALOGO = {
   },
   "cat.item.grimorio_relampago.desc": {
     "en": "Contains Lightning Bolt. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
-    "pt": "Contém Relâmpago. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações."
+    "pt": "Contém Relâmpago. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
   },
   "cat.item.grimorio_relampago.nome": {
     "en": "Grimoire: Lightning Bolt",
     "pt": "Grimório: Relâmpago"
   },
+  "cat.item.grimorio_silencio.desc": {
+    "en": "Contains Silence. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
+    "pt": "Contém Silêncio. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.grimorio_silencio.nome": {
+    "en": "Grimoire: Silence",
+    "pt": "Grimório: Silêncio"
+  },
   "cat.item.grimorio_sono.desc": {
     "en": "Contains Sleep. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
-    "pt": "Contém Sono. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações."
+    "pt": "Contém Sono. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
   },
   "cat.item.grimorio_sono.nome": {
     "en": "Grimoire: Sleep",
     "pt": "Grimório: Sono"
   },
+  "cat.item.grimorio_velocidade.desc": {
+    "en": "Contains Haste. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
+    "pt": "Contém Velocidade. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.grimorio_velocidade.nome": {
+    "en": "Grimoire: Haste",
+    "pt": "Grimório: Velocidade"
+  },
+  "cat.item.grimorio_vinculo_maldito_da_dor.desc": {
+    "en": "Contains Cursed Bond of Pain. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
+    "pt": "Contém Vínculo Maldito da Dor. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.grimorio_vinculo_maldito_da_dor.nome": {
+    "en": "Grimoire: Cursed Bond of Pain",
+    "pt": "Grimório: Vínculo Maldito da Dor"
+  },
+  "cat.item.grimorio_visao_escuro.desc": {
+    "en": "Contains Sight of the Hidden. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
+    "pt": "Contém Visão do Oculto. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.grimorio_visao_escuro.nome": {
+    "en": "Grimoire: Sight of the Hidden",
+    "pt": "Grimório: Visão do Oculto"
+  },
   "cat.item.grimorio_voo.desc": {
     "en": "Contains Flight. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
-    "pt": "Contém Voo. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações."
+    "pt": "Contém Voo. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
   },
   "cat.item.grimorio_voo.nome": {
     "en": "Grimoire: Flight",
@@ -4997,22 +5269,6 @@ window.LANG_CATALOGO = {
   "cat.item.lampada_vigilia_arcana.nome": {
     "en": "Arcane Vigil Lamp",
     "pt": "Lâmpada da Vigília Arcana"
-  },
-  "cat.item.cirio_alva.desc": {
-    "en": "While equipped in the shield hand, grants +1 vision and continuously reveals shadow-hidden creatures to the party within 3 squares of the bearer. Requires line of sight and does not end concealment; the target becomes hidden again outside the radius. Usable by all heroes.",
-    "pt": "Enquanto equipado na mão do escudo, concede +1 casa de visão e revela continuamente para o grupo criaturas ocultas nas sombras num raio de 3 casas ao redor do portador. Exige linha de visão e não encerra a ocultação; o alvo volta a ficar oculto fora do raio. Pode ser usado por todos os heróis."
-  },
-  "cat.item.cirio_alva.nome": {
-    "en": "Alva Censer",
-    "pt": "Círio de Alva"
-  },
-  "cat.item.cirio_maior_alva.desc": {
-    "en": "While equipped in the shield hand, grants +2 vision and continuously reveals shadow-hidden creatures to the party within 4 squares of the bearer. Requires line of sight and does not end concealment; the target becomes hidden again outside the radius. Usable by all heroes.",
-    "pt": "Enquanto equipado na mão do escudo, concede +2 casas de visão e revela continuamente para o grupo criaturas ocultas nas sombras num raio de 4 casas ao redor do portador. Exige linha de visão e não encerra a ocultação; o alvo volta a ficar oculto fora do raio. Pode ser usado por todos os heróis."
-  },
-  "cat.item.cirio_maior_alva.nome": {
-    "en": "Greater Alva Censer",
-    "pt": "Círio Maior de Alva"
   },
   "cat.item.lanca.desc": {
     "en": "Spear: 1d8 piercing damage, using Strength. Range: 2 orthogonal squares ahead or 1 adjacent diagonal square. Can also be thrown up to 4 squares.",
@@ -6194,6 +6450,14 @@ window.LANG_CATALOGO = {
     "en": "Colossal Rune Hammer",
     "pt": "Martelo Rúnico Colossal"
   },
+  "cat.item.medalhao_intercessao.desc": {
+    "en": "Cleric only. When an ally within 4 squares takes attack damage, you may use a reaction to reduce that hit by 1d4+2 (minimum 0). 5-round cooldown; declining does not start it.",
+    "pt": "Exclusivo do Clérigo. Quando um aliado a até 4 casas sofre dano de um ataque, você pode usar uma reação para reduzir aquele dano em 1d4+2 (mínimo 0). Recarga de 5 rodadas; recusar não inicia a recarga."
+  },
+  "cat.item.medalhao_intercessao.nome": {
+    "en": "Medal of Intercession",
+    "pt": "Medalhão da Intercessão"
+  },
   "cat.item.mini_aljava.desc": {
     "en": "Equipped in an item slot, provides 1 slot for up to 40 arrows or bolts. Contents remain inside when unequipped.",
     "pt": "Equipada em um espaço de item, oferece 1 espaço para até 40 flechas ou virotes. O conteúdo permanece na aljava ao desequipá-la."
@@ -6529,6 +6793,14 @@ window.LANG_CATALOGO = {
   "cat.item.relicario_jornada_eterna.nome": {
     "en": "Eternal Journey Reliquary",
     "pt": "Relicário da Jornada Eterna"
+  },
+  "cat.item.reliquario_misericordia.desc": {
+    "en": "Cleric and Paladin only. When Cure, Mass Cure, or Lay on Hands restores HP, each ally actually healed gains 3 physical damage reduction for 2 rounds. Does not stack with another Mercy Barrier or Arcane Barrier; Arcane Barrier takes precedence. One 8-round cooldown applies to all targets; no extra Hunger or Thirst cost.",
+    "pt": "Exclusivo do Clérigo e do Paladino. Quando uma Cura, Cura em Massa ou Imposição das Mãos recupera PV, cada aliado curado recebe redução 3 contra cada instância de dano físico por 2 rodadas. Não acumula com outra Barreira da Misericórdia nem com a Barreira Arcana, que prevalece. Uma recarga de 8 rodadas vale para todos os alvos; sem custo adicional de fome ou sede."
+  },
+  "cat.item.reliquario_misericordia.nome": {
+    "en": "Reliquary of Mercy",
+    "pt": "Relicário da Misericórdia"
   },
   "cat.item.ring_str.desc": {
     "en": "+1 to attack rolls while equipped.",

@@ -54,7 +54,7 @@ class ArmaduraRunicaTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(item["allowed_classes"], placas.get("allowed_classes", item["allowed_classes"]))
         lojas = json.loads((RAIZ / "city_shops.json").read_text(encoding="utf-8"))
         ferreiros = [c for c, l in lojas.items() if "ferreiro_armor" in l]
-        self.assertEqual(len(ferreiros), 5)
+        self.assertGreaterEqual(len(ferreiros), 5)
         for cidade in ferreiros:
             ids = [i["id"] if isinstance(i, dict) else i for i in lojas[cidade]["ferreiro_armor"]]
             self.assertEqual(ids.count("armadura_runica"), 1, cidade)

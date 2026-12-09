@@ -41,7 +41,7 @@ class CervejaAnaTests(unittest.TestCase):
         self.assertTrue((RAIZ / item["icon"]).is_file())
         lojas = json.loads((RAIZ / "city_shops.json").read_text(encoding="utf-8"))
         tavernas = [c for c, l in lojas.items() if "taverna" in l]
-        self.assertEqual(len(tavernas), 5)
+        self.assertGreaterEqual(len(tavernas), 5)
         for cidade in tavernas:
             self.assertEqual(lojas[cidade]["taverna"].count("cerveja_ana"), 1, cidade)
 

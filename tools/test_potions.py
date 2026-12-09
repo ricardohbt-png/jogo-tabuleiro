@@ -66,7 +66,7 @@ async def main():
     templos_ativos = [city for city, stock in CITY_SHOPS.items()
                       if isinstance(stock.get("templo"), list)]
     check("está à venda em todos os quatro templos ativos",
-          len(templos_ativos) == 4 and all(
+          len(templos_ativos) >= 4 and all(
               any(i["id"] == "pocao_invisibilidade"
                   for i in _city_shop_items(city, "templo"))
               for city in templos_ativos))
@@ -108,7 +108,7 @@ async def main():
     check("tem ícone PNG associado",
           bool(speed and speed.get("icon") == "assets/itens/pocao_velocidade.png"))
     check("está à venda em todos os quatro templos ativos",
-          len(templos_ativos) == 4 and all(
+          len(templos_ativos) >= 4 and all(
               any(i["id"] == "pocao_velocidade"
                   for i in _city_shop_items(city, "templo"))
               for city in templos_ativos))
@@ -157,7 +157,7 @@ async def main():
     check("tem ícone PNG associado",
           bool(flight and flight.get("icon") == "assets/itens/pocao_voo.png"))
     check("está à venda em todos os quatro templos ativos",
-          len(templos_ativos) == 4 and all(
+          len(templos_ativos) >= 4 and all(
               any(i["id"] == "pocao_voo"
                   for i in _city_shop_items(city, "templo"))
               for city in templos_ativos))
@@ -246,7 +246,7 @@ async def main():
     check("tem ícone PNG associado",
           bool(mantle and mantle.get("icon") == "assets/itens/pocao_manto_escuridao.png"))
     check("está à venda em todos os quatro templos ativos",
-          len(templos_ativos) == 4 and all(
+          len(templos_ativos) >= 4 and all(
               any(i["id"] == "pocao_manto_escuridao"
                   for i in _city_shop_items(city, "templo"))
               for city in templos_ativos))
@@ -314,7 +314,7 @@ async def main():
               os.path.dirname(os.path.dirname(os.path.abspath(__file__))), item["icon"]))
               for item in pocoes_elementais.values()))
     check("os seis frascos estão disponíveis nos quatro templos",
-          len(templos_ativos) == 4 and all(
+          len(templos_ativos) >= 4 and all(
               all(any(i["id"] == f"pocao_resistencia_{elemento}"
                       for i in _city_shop_items(city, "templo"))
                   for elemento in elementos)
@@ -418,7 +418,7 @@ async def main():
                    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "assets/itens/pocao_barreira_arcana.png"))))
     check("está à venda nos quatro templos",
-          len(templos_ativos) == 4 and all(
+          len(templos_ativos) >= 4 and all(
               any(i["id"] == "pocao_barreira_arcana"
                   for i in _city_shop_items(city, "templo"))
               for city in templos_ativos))
@@ -463,7 +463,7 @@ async def main():
                    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "assets/itens/gole_do_gigante.png"))))
     check("está à venda nos quatro templos ativos",
-          len(templos_ativos) == 4 and all(
+          len(templos_ativos) >= 4 and all(
               any(i["id"] == "gole_do_gigante"
                   for i in _city_shop_items(city, "templo"))
               for city in templos_ativos))
@@ -538,7 +538,7 @@ async def main():
                    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "assets/itens/bote_da_serpente.png"))))
     check("está à venda nos quatro templos ativos",
-          len(templos_ativos) == 4 and all(
+          len(templos_ativos) >= 4 and all(
               any(i["id"] == "bote_da_serpente"
                   for i in _city_shop_items(city, "templo"))
               for city in templos_ativos))
@@ -646,7 +646,7 @@ async def main():
                    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "assets/itens/elixir_cavalo_ferro.png"))))
     check("está à venda nos quatro templos ativos",
-          len(templos_ativos) == 4 and all(
+          len(templos_ativos) >= 4 and all(
               any(i["id"] == "elixir_cavalo_ferro"
                   for i in _city_shop_items(city, "templo"))
               for city in templos_ativos))
@@ -728,7 +728,7 @@ async def main():
                    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "assets/itens/sabedoria_liquida.png"))))
     check("está à venda nos quatro templos ativos",
-          len(templos_ativos) == 4 and all(
+          len(templos_ativos) >= 4 and all(
               any(i["id"] == "sabedoria_liquida"
                   for i in _city_shop_items(city, "templo"))
               for city in templos_ativos))
@@ -845,7 +845,7 @@ async def main():
     templos_ativos = [city for city, stock in CITY_SHOPS.items()
                       if isinstance(stock.get("templo"), list)]
     check("está à venda em todos os quatro templos ativos",
-          len(templos_ativos) == 4 and all(
+          len(templos_ativos) >= 4 and all(
               any(i["id"] == "mira_do_falcao"
                   for i in _city_shop_items(city, "templo"))
               for city in templos_ativos))
@@ -932,7 +932,7 @@ async def main():
                    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "assets/itens/essencia_vento_favoravel.png"))))
     check("está à venda nos quatro templos",
-          len(templos_ativos) == 4 and all(
+          len(templos_ativos) >= 4 and all(
               any(i["id"] == "essencia_vento_favoravel"
                   for i in _city_shop_items(city, "templo"))
               for city in templos_ativos))

@@ -18295,32 +18295,6 @@ window.EDITOR_CATALOG = {
       "descricao": "Ação bônus. Por 10 rodadas, revela para o grupo criaturas ocultas nas sombras em um raio móvel de 3 casas ao redor de qualquer herói ativo. A revelação não encerra a ocultação; a criatura deixa de ser vista ao sair do raio ou ao fim da duração."
     },
     {
-      "id": "cirio_alva",
-      "name": "Círio de Alva",
-      "emoji": "🏮",
-      "icon": "assets/itens/cirio_alva.png",
-      "price": 650,
-      "magical": true,
-      "item_slot": "off_hand",
-      "effect": "vision",
-      "value": 1,
-      "hidden_reveal_radius": 3,
-      "descricao": "Enquanto equipado na mão do escudo, concede +1 casa de visão e revela continuamente para o grupo criaturas ocultas nas sombras num raio de 3 casas ao redor do portador. A revelação respeita linha de visão e não encerra a ocultação; o alvo volta a ficar oculto ao sair do raio."
-    },
-    {
-      "id": "cirio_maior_alva",
-      "name": "Círio Maior de Alva",
-      "emoji": "🏮",
-      "icon": "assets/itens/cirio_maior_alva.png",
-      "price": 1200,
-      "magical": true,
-      "item_slot": "off_hand",
-      "effect": "vision",
-      "value": 2,
-      "hidden_reveal_radius": 4,
-      "descricao": "Enquanto equipado na mão do escudo, concede +2 casas de visão e revela continuamente para o grupo criaturas ocultas nas sombras num raio de 4 casas ao redor do portador. A revelação respeita linha de visão e não encerra a ocultação; o alvo volta a ficar oculto ao sair do raio."
-    },
-    {
       "id": "ignus_fatus",
       "name": "Ignus Fatus",
       "emoji": "👻",
@@ -18653,36 +18627,6 @@ window.EDITOR_CATALOG = {
       "effect": "spell_range",
       "value": 1,
       "descricao": "+1 quadrado ao alcance de lançamento das magias enquanto equipado."
-    },
-    {
-      "id": "medalhao_intercessao",
-      "name": "Medalhão da Intercessão",
-      "emoji": "📿",
-      "icon": "assets/itens/medalhao_intercessao.png",
-      "allowed_classes": [
-        "cleric"
-      ],
-      "price": 600,
-      "magical": true,
-      "item_slot": "item",
-      "intercession_reaction_die": "1d4+2",
-      "intercession_reaction_range": 4,
-      "intercession_reaction_cooldown": 5,
-      "descricao": "Exclusivo do Clérigo. Quando um aliado a até 4 casas sofre dano de um ataque, você pode usar uma reação para reduzir aquele dano em 1d4+2 (mínimo 0). Recarga de 5 rodadas; recusar não inicia a recarga."
-    },
-    {
-      "id": "reliquario_misericordia",
-      "name": "Relicário da Misericórdia",
-      "emoji": "✝️",
-      "icon": "assets/itens/reliquario_misericordia.png",
-      "allowed_classes": ["cleric", "paladin"],
-      "price": 1500,
-      "magical": true,
-      "item_slot": "item",
-      "misericordia_reduction": 3,
-      "misericordia_duration": 2,
-      "misericordia_cooldown": 8,
-      "descricao": "Exclusivo do Clérigo e do Paladino. Quando uma Cura, Cura em Massa ou Imposição das Mãos recupera PV, cada aliado curado recebe redução 3 contra cada instância de dano físico por 2 rodadas. Não acumula com outra Barreira da Misericórdia nem com a Barreira Arcana, que prevalece. Uma recarga de 8 rodadas vale para todos os alvos; sem custo adicional de fome ou sede."
     },
     {
       "id": "ultimo_suspiro",
@@ -19955,6 +19899,90 @@ window.EDITOR_CATALOG = {
       "descricao": "Ação bônus. Aumenta a Constituição em 1d4+1 por 1d6+4 rodadas, ajustando Fortitude e PV máximos conforme o nível. O aumento do máximo pode repor PV atuais, exceto quando Último Esforço bloqueia esse top-up; ao expirar, os PV são limitados ao máximo atualizado. Beber outro renova a duração sem acumular o bônus."
     },
     {
+      "id": "health_potion",
+      "name": "Poção de Cura",
+      "emoji": "🧪",
+      "item_slot": "bag",
+      "effect": "heal",
+      "value": 10
+    },
+    {
+      "id": "health_potion_small",
+      "name": "Poção de Cura Pequena",
+      "emoji": "🧪",
+      "item_slot": "bag",
+      "effect": "heal",
+      "value": 5
+    },
+    {
+      "id": "health_potion_concentrated",
+      "name": "Poção de Cura Concentrada",
+      "emoji": "🧪",
+      "item_slot": "bag",
+      "effect": "heal",
+      "value": 10,
+      "max_uses": 3,
+      "uses_left": 3
+    },
+    {
+      "id": "health_potion_improved",
+      "name": "Poção de Cura Aprimorada",
+      "emoji": "🧪",
+      "item_slot": "bag",
+      "effect": "heal",
+      "value": 20
+    },
+    {
+      "id": "mira_do_falcao",
+      "name": "Elixir da Mira do Falcão",
+      "emoji": "🧪",
+      "icon": "assets/itens/mira_do_falcao.png",
+      "item_slot": "bag",
+      "effect": "archery_potion",
+      "value": "1d4+1",
+      "descricao": "Ação bônus. Concede +2 nos ataques com arcos e armas de arremesso por 1d4+1 rodadas. Beber outra renova a duração sem acumular bônus. Não aumenta o dano."
+    },
+    {
+      "id": "essencia_vento_favoravel",
+      "name": "Essência do Vento Favorável",
+      "emoji": "🧪",
+      "icon": "assets/itens/essencia_vento_favoravel.png",
+      "item_slot": "bag",
+      "effect": "ranged_range_potion",
+      "value": "1d6+2",
+      "descricao": "Ação bônus. Aumenta em 2 casas o alcance de armas à distância, armas arremessadas e itens arremessáveis por 1d6+2 rodadas. Beber outra renova a duração sem acumular alcance."
+    },
+    {
+      "id": "gole_do_gigante",
+      "name": "Gole do Gigante",
+      "emoji": "🧪",
+      "icon": "assets/itens/gole_do_gigante.png",
+      "item_slot": "bag",
+      "effect": "strength_potion",
+      "value": "1d6+4",
+      "descricao": "Ação bônus. Aumenta a Força em 1d4+1 por 1d6+4 rodadas, aplicando o modificador normal a ataques, dano e testes de Força. Beber outro renova a duração sem acumular o bônus; pode coexistir com proteções elementais."
+    },
+    {
+      "id": "bote_da_serpente",
+      "name": "Bote da Serpente",
+      "emoji": "🧪",
+      "icon": "assets/itens/bote_da_serpente.png",
+      "item_slot": "bag",
+      "effect": "dexterity_potion",
+      "value": "1d6+4",
+      "descricao": "Ação bônus. Aumenta a Destreza em 1d4+1 por 1d6+4 rodadas, aplicando os modificadores normais a ataques, dano, CA, Reflexos, iniciativa, raio de visão, testes de Destreza e CD de habilidades de instrumento do Bardo. Beber outro renova a duração sem acumular o bônus."
+    },
+    {
+      "id": "sabedoria_liquida",
+      "name": "Sabedoria Líquida",
+      "emoji": "🧪",
+      "icon": "assets/itens/sabedoria_liquida.png",
+      "item_slot": "bag",
+      "effect": "intelligence_potion",
+      "value": "1d6+4",
+      "descricao": "Ação bônus. Aumenta a Inteligência em 1d4+1 por 1d6+4 rodadas, aplicando os modificadores normais a Vontade, CD das magias, iniciativa na próxima recalculação, visão, curas que usam INT e slots de controle do Reviver quando aplicável. Não concede slots normais nem magias conhecidas. Beber outra renova a duração sem acumular o bônus."
+    },
+    {
       "id": "pao",
       "name": "Pão",
       "emoji": "🥖",
@@ -20117,6 +20145,61 @@ window.EDITOR_CATALOG = {
       "descricao": "+5 de fome e +5 de sede."
     },
     {
+      "id": "medalhao_intercessao",
+      "name": "Medalhão da Intercessão",
+      "emoji": "📿",
+      "icon": "assets/itens/medalhao_intercessao.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "magical": true,
+      "intercession_reaction_die": "1d4+2",
+      "intercession_reaction_range": 4,
+      "intercession_reaction_cooldown": 5,
+      "item_slot": "item",
+      "descricao": "Exclusivo do Clérigo. Quando um aliado a até 4 casas sofre dano de um ataque, você pode usar uma reação para reduzir aquele dano em 1d4+2 (mínimo 0). Recarga de 5 rodadas; recusar não inicia a recarga."
+    },
+    {
+      "id": "reliquario_misericordia",
+      "name": "Relicário da Misericórdia",
+      "emoji": "✝️",
+      "icon": "assets/itens/reliquario_misericordia.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin"
+      ],
+      "magical": true,
+      "item_slot": "item",
+      "descricao": "Exclusivo do Clérigo e do Paladino. Quando uma Cura, Cura em Massa ou Imposição das Mãos recupera PV, cada aliado curado recebe redução 3 contra cada instância de dano físico por 2 rodadas. Não acumula com outra Barreira da Misericórdia nem com a Barreira Arcana, que prevalece. Uma recarga de 8 rodadas vale para todos os alvos; sem custo adicional de fome ou sede.",
+      "misericordia_reduction": 3,
+      "misericordia_duration": 2,
+      "misericordia_cooldown": 8
+    },
+    {
+      "id": "cirio_alva",
+      "name": "Círio de Alva",
+      "emoji": "🏮",
+      "icon": "assets/itens/cirio_alva.png",
+      "magical": true,
+      "item_slot": "off_hand",
+      "effect": "vision",
+      "value": 1,
+      "descricao": "Enquanto equipado na mão do escudo, concede +1 casa de visão e revela continuamente para o grupo criaturas ocultas nas sombras num raio de 3 casas ao redor do portador. A revelação respeita linha de visão e não encerra a ocultação; o alvo volta a ficar oculto ao sair do raio.",
+      "hidden_reveal_radius": 3
+    },
+    {
+      "id": "cirio_maior_alva",
+      "name": "Círio Maior de Alva",
+      "emoji": "🏮",
+      "icon": "assets/itens/cirio_maior_alva.png",
+      "magical": true,
+      "item_slot": "off_hand",
+      "effect": "vision",
+      "value": 2,
+      "descricao": "Enquanto equipado na mão do escudo, concede +2 casas de visão e revela continuamente para o grupo criaturas ocultas nas sombras num raio de 4 casas ao redor do portador. A revelação respeita linha de visão e não encerra a ocultação; o alvo volta a ficar oculto ao sair do raio.",
+      "hidden_reveal_radius": 4
+    },
+    {
       "id": "agua_benta",
       "name": "Água Benta",
       "emoji": "💧✝️",
@@ -20131,90 +20214,6 @@ window.EDITOR_CATALOG = {
       "item_slot": "bag",
       "effect": "revive_ally",
       "descricao": "Consumível. Use como ação principal em um aliado morto adjacente para trazê-lo de volta com 1 PV. Ele não age neste turno."
-    },
-    {
-      "id": "health_potion",
-      "name": "Poção de Cura",
-      "emoji": "🧪",
-      "item_slot": "bag",
-      "effect": "heal",
-      "value": 10
-    },
-    {
-      "id": "health_potion_small",
-      "name": "Poção de Cura Pequena",
-      "emoji": "🧪",
-      "item_slot": "bag",
-      "effect": "heal",
-      "value": 5
-    },
-    {
-      "id": "health_potion_concentrated",
-      "name": "Poção de Cura Concentrada",
-      "emoji": "🧪",
-      "item_slot": "bag",
-      "effect": "heal",
-      "value": 10,
-      "max_uses": 3,
-      "uses_left": 3
-    },
-    {
-      "id": "health_potion_improved",
-      "name": "Poção de Cura Aprimorada",
-      "emoji": "🧪",
-      "item_slot": "bag",
-      "effect": "heal",
-      "value": 20
-    },
-    {
-      "id": "mira_do_falcao",
-      "name": "Elixir da Mira do Falcão",
-      "emoji": "🧪",
-      "icon": "assets/itens/mira_do_falcao.png",
-      "item_slot": "bag",
-      "effect": "archery_potion",
-      "value": "1d4+1",
-      "descricao": "Ação bônus. Concede +2 nos ataques com arcos e armas de arremesso por 1d4+1 rodadas. Beber outra renova a duração sem acumular bônus. Não aumenta o dano."
-    },
-    {
-      "id": "essencia_vento_favoravel",
-      "name": "Essência do Vento Favorável",
-      "emoji": "🧪",
-      "icon": "assets/itens/essencia_vento_favoravel.png",
-      "item_slot": "bag",
-      "effect": "ranged_range_potion",
-      "value": "1d6+2",
-      "descricao": "Ação bônus. Aumenta em 2 casas o alcance de armas à distância, armas arremessadas e itens arremessáveis por 1d6+2 rodadas. Beber outra renova a duração sem acumular alcance."
-    },
-    {
-      "id": "gole_do_gigante",
-      "name": "Gole do Gigante",
-      "emoji": "🧪",
-      "icon": "assets/itens/gole_do_gigante.png",
-      "item_slot": "bag",
-      "effect": "strength_potion",
-      "value": "1d6+4",
-      "descricao": "Ação bônus. Aumenta a Força em 1d4+1 por 1d6+4 rodadas, aplicando o modificador normal a ataques, dano e testes de Força. Beber outro renova a duração sem acumular o bônus; pode coexistir com proteções elementais."
-    },
-    {
-      "id": "bote_da_serpente",
-      "name": "Bote da Serpente",
-      "emoji": "🧪",
-      "icon": "assets/itens/bote_da_serpente.png",
-      "item_slot": "bag",
-      "effect": "dexterity_potion",
-      "value": "1d6+4",
-      "descricao": "Ação bônus. Aumenta a Destreza em 1d4+1 por 1d6+4 rodadas, aplicando os modificadores normais a ataques, dano, CA, Reflexos, iniciativa, raio de visão, testes de Destreza e CD de habilidades de instrumento do Bardo. Beber outro renova a duração sem acumular o bônus."
-    },
-    {
-      "id": "sabedoria_liquida",
-      "name": "Sabedoria Líquida",
-      "emoji": "🧪",
-      "icon": "assets/itens/sabedoria_liquida.png",
-      "item_slot": "bag",
-      "effect": "intelligence_potion",
-      "value": "1d6+4",
-      "descricao": "Ação bônus. Aumenta a Inteligência em 1d4+1 por 1d6+4 rodadas, aplicando os modificadores normais a Vontade, CD das magias, iniciativa na próxima recalculação, visão, curas que usam INT e slots de controle do Reviver quando aplicável. Não concede slots normais nem magias conhecidas. Beber outra renova a duração sem acumular o bônus."
     },
     {
       "id": "longsword__vampiro_jovem_mais_1",
@@ -23463,7 +23462,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "off_hand",
       "effect": "grimoire",
       "value": 0,
-      "descricao": "Contém Bola de Fogo. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações.",
+      "descricao": "Contém Bola de Fogo. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
       "magic_ids": [
         "bola_fogo"
       ],
@@ -23480,7 +23479,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "off_hand",
       "effect": "grimoire",
       "value": 0,
-      "descricao": "Contém Relâmpago. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações.",
+      "descricao": "Contém Relâmpago. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
       "magic_ids": [
         "relampago"
       ],
@@ -23497,7 +23496,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "off_hand",
       "effect": "grimoire",
       "value": 0,
-      "descricao": "Contém Raio Congelante. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações.",
+      "descricao": "Contém Raio Congelante. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
       "magic_ids": [
         "raio_congelante"
       ],
@@ -23514,7 +23513,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "off_hand",
       "effect": "grimoire",
       "value": 0,
-      "descricao": "Contém Voo. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações.",
+      "descricao": "Contém Voo. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
       "magic_ids": [
         "voo"
       ],
@@ -23531,7 +23530,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "off_hand",
       "effect": "grimoire",
       "value": 0,
-      "descricao": "Contém Sono. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações.",
+      "descricao": "Contém Sono. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
       "magic_ids": [
         "sono"
       ],
@@ -23548,7 +23547,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "off_hand",
       "effect": "grimoire",
       "value": 0,
-      "descricao": "Contém Comando. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações.",
+      "descricao": "Contém Comando. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
       "magic_ids": [
         "comando"
       ],
@@ -23565,7 +23564,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "off_hand",
       "effect": "grimoire",
       "value": 0,
-      "descricao": "Contém Medo. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações.",
+      "descricao": "Contém Medo. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
       "magic_ids": [
         "medo"
       ],
@@ -23582,7 +23581,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "off_hand",
       "effect": "grimoire",
       "value": 0,
-      "descricao": "Contém Clarividência. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações.",
+      "descricao": "Contém Clarividência. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
       "magic_ids": [
         "clarividencia"
       ],
@@ -23599,7 +23598,7 @@ window.EDITOR_CATALOG = {
       "item_slot": "off_hand",
       "effect": "grimoire",
       "value": 0,
-      "descricao": "Contém Barreira Arcana. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações.",
+      "descricao": "Contém Barreira Arcana. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
       "magic_ids": [
         "barreira_arcana"
       ],
@@ -23616,9 +23615,587 @@ window.EDITOR_CATALOG = {
       "item_slot": "off_hand",
       "effect": "grimoire",
       "value": 0,
-      "descricao": "Contém Contramágica. Magias fixas: não podem ser trocadas. Só pode ser usado pelo Mago equipado na mão do escudo. Cada conjuração consome um espaço normal do círculo; o grimório não concede espaços nem conjurações.",
+      "descricao": "Contém Contramágica. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
       "magic_ids": [
         "contramagica"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "grimorio_silencio",
+      "name": "Grimório: Silêncio",
+      "emoji": "📘",
+      "icon": "assets/itens/grimorio.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Silêncio. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "silencio"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "grimorio_vinculo_maldito_da_dor",
+      "name": "Grimório: Vínculo Maldito da Dor",
+      "emoji": "📘",
+      "icon": "assets/itens/grimorio.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Vínculo Maldito da Dor. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "vinculo_maldito_da_dor"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "grimorio_manto_escuridao",
+      "name": "Grimório: Manto de Escuridão",
+      "emoji": "📘",
+      "icon": "assets/itens/grimorio.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Manto de Escuridão. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "manto_escuridao"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "grimorio_protecao_energia",
+      "name": "Grimório: Proteção contra Energia",
+      "emoji": "📘",
+      "icon": "assets/itens/grimorio.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Proteção contra Energia. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "protecao_energia"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "grimorio_invisibilidade",
+      "name": "Grimório: Invisibilidade",
+      "emoji": "📘",
+      "icon": "assets/itens/grimorio.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Invisibilidade. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "invisibilidade"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "grimorio_visao_escuro",
+      "name": "Grimório: Visão do Oculto",
+      "emoji": "📘",
+      "icon": "assets/itens/grimorio.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Visão do Oculto. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "visao_escuro"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "grimorio_jato_ar",
+      "name": "Grimório: Jato de Ar",
+      "emoji": "📘",
+      "icon": "assets/itens/grimorio.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Jato de Ar. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "jato_ar"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "grimorio_velocidade",
+      "name": "Grimório: Velocidade",
+      "emoji": "📘",
+      "icon": "assets/itens/grimorio.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Velocidade. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "velocidade"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "grimorio_lentidao",
+      "name": "Grimório: Lentidão",
+      "emoji": "📘",
+      "icon": "assets/itens/grimorio.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Lentidão. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "lentidao"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "grimorio_dominar_mente",
+      "name": "Grimório: Dominar Mente",
+      "emoji": "📘",
+      "icon": "assets/itens/grimorio.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Dominar Mente. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "dominar_mente"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "grimorio_dominar_morto_vivo",
+      "name": "Grimório: Dominar Morto-Vivo",
+      "emoji": "📘",
+      "icon": "assets/itens/grimorio.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Dominar Morto-Vivo. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "dominar_morto_vivo"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_voo",
+      "name": "Breviário: Voo",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Voo. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "voo"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_comando",
+      "name": "Breviário: Comando",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Comando. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "comando"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_medo",
+      "name": "Breviário: Medo",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Medo. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "medo"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_clarividencia",
+      "name": "Breviário: Clarividência",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Clarividência. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "clarividencia"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_abencoar",
+      "name": "Breviário: Abençoar",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Abençoar. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "abencoar"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_amaldicoar",
+      "name": "Breviário: Amaldiçoar",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Amaldiçoar. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "amaldicoar"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_abencoar_arma",
+      "name": "Breviário: Abençoar Arma",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Abençoar Arma. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "abencoar_arma"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_saciar",
+      "name": "Breviário: Saciar",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Saciar. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "saciar"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_maldicao_corpo_pesado",
+      "name": "Breviário: Maldição do Corpo Pesado",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Maldição do Corpo Pesado. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "maldicao_corpo_pesado"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_silencio",
+      "name": "Breviário: Silêncio",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Silêncio. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "silencio"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_vinculo_maldito_da_dor",
+      "name": "Breviário: Vínculo Maldito da Dor",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Vínculo Maldito da Dor. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "vinculo_maldito_da_dor"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_chamado_inverno",
+      "name": "Breviário: Chamado do Inverno",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Chamado do Inverno. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "chamado_inverno"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_desnutricao",
+      "name": "Breviário: Desnutrição",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Desnutrição. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "desnutricao"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_definhar",
+      "name": "Breviário: Definhar",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Definhar. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "definhar"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_senhor_das_aguas",
+      "name": "Breviário: Senhor das Águas",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Senhor das Águas. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "senhor_das_aguas"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_manto_escuridao",
+      "name": "Breviário: Manto de Escuridão",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Manto de Escuridão. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "manto_escuridao"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_criar_alimentos",
+      "name": "Breviário: Criar Alimentos",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Criar Alimentos. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "criar_alimentos"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_regeneracao_magica",
+      "name": "Breviário: Regeneração",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Regeneração. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "regeneracao_magica"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_protecao_energia",
+      "name": "Breviário: Proteção contra Energia",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Proteção contra Energia. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "protecao_energia"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_visao_escuro",
+      "name": "Breviário: Visão do Oculto",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Visão do Oculto. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "visao_escuro"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_dominar_mente",
+      "name": "Breviário: Dominar Mente",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Dominar Mente. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "dominar_mente"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_conjurar_elemental",
+      "name": "Breviário: Conjurar Elemental",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Conjurar Elemental. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "conjurar_elemental"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "breviario_raio_divino",
+      "name": "Breviário: Raio Divino",
+      "emoji": "📕",
+      "icon": "assets/itens/breviario_sagrado.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Raio Divino. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "raio_divino"
       ],
       "fixed_magic_ids": true
     },

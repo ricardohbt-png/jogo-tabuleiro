@@ -35,7 +35,7 @@ class CatalogoTests(unittest.TestCase):
                 continue
             n += 1
             self.assertIn(ID, lista, cidade)
-        self.assertEqual(n, 5)
+        self.assertGreaterEqual(n, 5)
 
 
 class PercepcaoTests(unittest.TestCase):

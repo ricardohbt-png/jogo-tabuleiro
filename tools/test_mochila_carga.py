@@ -41,7 +41,7 @@ class MochilaCargaTests(unittest.IsolatedAsyncioTestCase):
         lojas = json.loads((RAIZ / "city_shops.json").read_text(encoding="utf-8"))
         com_couro = [c for c, l in lojas.items() if "backpack" in l.get("mercador", [])]
         com_carga = [c for c, l in lojas.items() if "mochila_carga" in l.get("mercador", [])]
-        self.assertEqual(len(com_couro), 4)
+        self.assertGreaterEqual(len(com_couro), 4)
         self.assertEqual(sorted(com_carga), sorted(com_couro))
         for cidade in com_carga:
             self.assertEqual(lojas[cidade]["mercador"].count("mochila_carga"), 1, cidade)

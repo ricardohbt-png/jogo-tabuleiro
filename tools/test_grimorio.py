@@ -39,7 +39,10 @@ def main():
     print("\n[1] Grimórios de loja: uma magia de 1º círculo, fixos e por 75 moedas")
     mage_first = [mid for mid, spell in GRIMORIO.items()
                   if "mage" in spell.get("classe", []) and spell.get("circulo") == "primeiro"]
-    store_books = [item for item in SHOP_MERCHANT if item.get("effect") == "grimoire"]
+    # Só os grimórios do Mago de 1º círculo: os de 2º/3º (Arcanus) e os Breviários têm testes próprios.
+    store_books = [item for item in SHOP_MERCHANT if item.get("effect") == "grimoire"
+                   and item["id"].startswith("grimorio_")
+                   and GRIMORIO[item["magic_ids"][0]].get("circulo") == "primeiro"]
     check("uma oferta por cada magia de 1º círculo do mago",
           len(store_books) == len(mage_first) and {i["magic_ids"][0] for i in store_books} == set(mage_first))
     check("cada livro da loja custa 75 e fica na mão do escudo",
@@ -78,8 +81,8 @@ def main():
         check(f"livro de {count} magias só usa magias do mago até 2º círculo",
               all("mage" in GRIMORIO[mid]["classe"] and
                   list(server.CIRCULOS_MAGIA).index(GRIMORIO[mid]["circulo"]) <= 1 for mid in ids))
-        check(f"preço de revenda reflete 75 por círculo dobrado ({count})",
-              book["buy_price"] == sum(75 * 2 ** list(server.CIRCULOS_MAGIA).index(GRIMORIO[mid]["circulo"])
+        check(f"preço de revenda reflete 75/300/1.000 por círculo ({count})",
+              book["buy_price"] == sum({"primeiro": 75, "segundo": 300, "terceiro": 1000}[GRIMORIO[mid]["circulo"]]
                                         for mid in ids))
 
     print("\n[3] Grimório libera apenas magia equipada e não concede slots")

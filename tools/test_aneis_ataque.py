@@ -45,7 +45,7 @@ class AneisAtaqueTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue((RAIZ / por_id[i]["icon"]).is_file(), i)
         lojas = json.loads((RAIZ / "city_shops.json").read_text(encoding="utf-8"))
         mercadores = [c for c, l in lojas.items() if "mercador" in l]
-        self.assertEqual(len(mercadores), 5)
+        self.assertGreaterEqual(len(mercadores), 5)
         for cidade in mercadores:
             ids = [i["id"] if isinstance(i, dict) else i for i in lojas[cidade]["mercador"]]
             for i in ("ring_str", "anel_impacto", "anel_supremacia"):

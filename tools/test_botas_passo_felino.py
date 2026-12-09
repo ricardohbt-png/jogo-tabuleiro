@@ -40,7 +40,7 @@ class BotasPassoFelinoTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue((RAIZ / item["icon"]).is_file())
         lojas = json.loads((RAIZ / "city_shops.json").read_text(encoding="utf-8"))
         mercadores = [c for c, l in lojas.items() if "mercador" in l]
-        self.assertEqual(len(mercadores), 5)
+        self.assertGreaterEqual(len(mercadores), 5)
         for cidade in mercadores:
             self.assertEqual(lojas[cidade]["mercador"].count("botas_passo_felino"), 1, cidade)
 

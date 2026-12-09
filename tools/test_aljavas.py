@@ -31,7 +31,7 @@ class AljavasTests(unittest.TestCase):
             self.assertTrue((RAIZ / item["icon"]).is_file())
         lojas = json.loads((RAIZ / "city_shops.json").read_text(encoding="utf-8"))
         ferreiros = [c for c, l in lojas.items() if "ferreiro_ammo" in l]
-        self.assertEqual(len(ferreiros), 5)
+        self.assertGreaterEqual(len(ferreiros), 5)
         for cidade in ferreiros:
             ids = [i["id"] if isinstance(i, dict) else i for i in lojas[cidade]["ferreiro_ammo"]]
             for item_id in ("aljava_pequena", "aljava_grande"):

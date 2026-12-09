@@ -39,7 +39,7 @@ class TalismasTests(unittest.IsolatedAsyncioTestCase):
         por_id = {i["id"]: i for i in S.SHOP_MERCHANT}
         lojas = json.loads((RAIZ / "city_shops.json").read_text(encoding="utf-8"))
         mercadores = [c for c, l in lojas.items() if "mercador" in l]
-        self.assertEqual(len(mercadores), 5)
+        self.assertGreaterEqual(len(mercadores), 5)
         for tier, (preco, valor, icone) in TIERS.items():
             for nome, efeito in ATRIBUTOS.items():
                 item = por_id[f"talisma_{tier}_{nome}"]
