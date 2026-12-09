@@ -14,9 +14,10 @@ const GS = eval(fs.readFileSync(path.join(__dirname, '..', 'src', 'gameState.js'
 
 console.log('[1] efeitos que o servidor aplica no monstro');
 for (const e of ['heal', 'regeneration', 'atk_bonus', 'antidote', 'coat_poison', 'veil_shadow', 'invisibility',
-  'darkness_mantle', 'arcane_barrier_potion', 'elemental_resistance_potion', 'throwable', 'scroll'])
+  'darkness_mantle', 'arcane_barrier_potion', 'elemental_resistance_potion', 'throwable', 'scroll',
+  'strength_potion', 'dexterity_potion', 'constitution_potion', 'intelligence_potion'])
   check(e + ' é utilizável', GS.efeitoItemMonstroUsavel(e) === true);
-for (const e of ['flight_potion', 'strength_potion', 'food', 'wine', 'speed'])
+for (const e of ['flight_potion', 'archery_potion', 'ranged_range_potion', 'food', 'wine', 'speed'])
   check(e + ' NÃO é utilizável', GS.efeitoItemMonstroUsavel(e) === false);
 
 console.log('[2] acoesDoMonstro marca item sem efeito como indisponível');

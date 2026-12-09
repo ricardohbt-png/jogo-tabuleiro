@@ -3372,6 +3372,7 @@ const GS = (() => {
   // Mudou a tabela no servidor, mude aqui.
   const _EFEITOS_ITEM_MONSTRO = new Set(['heal', 'regeneration', 'atk_bonus', 'antidote', 'coat_poison',
     'veil_shadow', 'invisibility', 'darkness_mantle', 'arcane_barrier_potion', 'elemental_resistance_potion',
+    'strength_potion', 'dexterity_potion', 'constitution_potion', 'intelligence_potion',
     'throwable', 'scroll']);
   // Cartões do painel "Envenenar" do monstro: um por ataque com dado; quem já tem veneno fica bloqueado.
   function venenoAlvosMonstro(m) {
@@ -3423,6 +3424,10 @@ const GS = (() => {
     Object.keys(prot).forEach(el => { const p = prot[el] || {}; if (Number(p.rodadas) > 0) add('resistencia_' + el, '🧪', Number(p.rodadas), { chave: 'resistencia', elemento: el, restante: p.restante, max: p.max }); });
     if (Number(m.visao_escuro_rodadas) > 0) add('visao_escuro', '👁️', Number(m.visao_escuro_rodadas));
     if (Number(m.potion_regen_pool) > 0) add('regeneracao', '🌿', null, { n: Number(m.potion_regen_pool) });
+    // Poções de atributo (Gole do Gigante etc.): as chaves são as do herói; o servidor deriva o efeito ao vivo.
+    [['gole_gigante', '💪'], ['bote_serpente', '🐍'], ['elixir_cavalo_ferro', '🐴'], ['sabedoria_liquida', '📖']].forEach(([id, icone]) => {
+      if (Number(m[id + '_rodadas']) > 0) add(id, icone, Number(m[id + '_rodadas']), { n: Number(m[id + '_bonus']) || 0 });
+    });
     const extraAtk = Number(m.equipment_attack_bonus || 0) - Number((m._equip_aplicado || {}).atk || 0);
     if (extraAtk > 0) add('bonus_pocao', '🍷', null, { n: extraAtk });
     (m.attacks || []).forEach((a, i) => { const n = Array.isArray(a && a.poison_slots) ? a.poison_slots.length : 0; if (n > 0) add('veneno_' + i, '☠️', null, { chave: 'veneno', ataque: a.name || '', n }); });
