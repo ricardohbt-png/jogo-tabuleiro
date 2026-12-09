@@ -97,8 +97,11 @@ class AbasTests(unittest.TestCase):
 
     def test_grimorios_e_bola_de_cristal(self):
         grimorios = [i["id"] for i in S.SHOP_MERCHANT if i.get("effect") == "grimoire"]
-        self.assertEqual(len(grimorios), 10)
-        for iid in grimorios + ["bola_cristal_clarividencia"]:
+        primeiro_mago = [g for g in grimorios if g.startswith("grimorio_")
+                         and S.GRIMORIO[g[len("grimorio_"):]].get("circulo") == "primeiro"]
+        self.assertEqual(len(primeiro_mago), 10)
+        # Os de 2º/3º círculos (Arcanus) e os Breviários de 2º/3º (Templo) não são do Mercador.
+        for iid in primeiro_mago + ["bola_cristal_clarividencia"]:
             self.assertEqual(self.aba_de(iid), "grimorios", iid)
 
     def test_mochilas_e_cintos_especificos(self):

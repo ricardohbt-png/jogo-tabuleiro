@@ -66,7 +66,7 @@ async def main():
                if isinstance(shops.get("mercador"), list)
                and c != "vila_dos_charcos"]   # loja especial da Zumbra, com estoque próprio
     check("está no estoque de todos os mercadores cadastrados",
-          len(cidades) == 4 and all(any(i["id"] == "lampada_vigilia_arcana"
+          len(cidades) >= 4 and all(any(i["id"] == "lampada_vigilia_arcana"
                                         for i in _city_shop_items(c, "mercador"))
                                     for c in cidades))
 

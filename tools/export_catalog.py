@@ -118,6 +118,8 @@ def build_catalog():
         "thunder_reaction", "thunder_reaction_damage", "thunder_reaction_duration",
         "thunder_reaction_cooldown",
         "bracelet_reaction_die", "bracelet_reaction_cooldown",
+        "intercession_reaction_die", "intercession_reaction_range", "intercession_reaction_cooldown",
+        "intercession_reaction_ready_round",
         "thorn_bond_shield", "thorn_bond_duration", "thorn_bond_cooldown",
         "sneak_attack_extra_d4", "bardo_lira_counter_d4",
         "thunder_push_on_crit", "thunder_pulse", "thunder_pulse_cooldown",
@@ -131,7 +133,9 @@ def build_catalog():
         "ammo_type", "ammo_count", "quiver_slots_capacity",
         "extra_damage", "extra_damage_types", "loot_only", "descricao", "texto",
         "magic_ids", "fixed_magic_ids", "extra_spell_circle", "extra_spell_cooldown",
-        "curse_mode", "curse_id", "curse_category"
+        "curse_mode", "curse_id", "curse_category", "hidden_reveal_radius",
+        "misericordia_reduction", "misericordia_duration", "misericordia_cooldown",
+        "reliquario_misericordia_ready_round"
     )
     items = []
     for i in server._DUNGEON_ITEM_CATALOG.values():

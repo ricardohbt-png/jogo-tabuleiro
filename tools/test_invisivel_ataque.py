@@ -81,7 +81,7 @@ class MonstrosTests(unittest.TestCase):
         r._monstro_esconder_se = esconder
         r._monster_execute_attacks = atacar
         r._execute_one_monster_attack = atacar
-        targets = [{"type": "player", "obj": h, "id": h["id"]}]
+        targets = [{"kind": "player", "obj": h, "id": h["id"]}]
         ia = r._ai_goblin_assassin if tipo == "goblin_assassino" else r._ai_bandido
         asyncio.run(ia(m, targets))
         return chamadas

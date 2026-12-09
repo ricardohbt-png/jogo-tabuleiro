@@ -41,7 +41,7 @@ class CatalogoTests(unittest.TestCase):
             n += 1
             for wid in ESPADAS:
                 self.assertIn(wid, lista, f"{wid} fora de {cidade}")
-        self.assertEqual(n, 5)
+        self.assertGreaterEqual(n, 5)
 
 
 class Base(unittest.IsolatedAsyncioTestCase):

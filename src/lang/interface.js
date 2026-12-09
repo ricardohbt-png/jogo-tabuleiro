@@ -5136,6 +5136,26 @@ window.LANG_INTERFACE = {
     "en": "Unbroken Oath protection",
     "pt": "Proteção do Juramento"
   },
+  "ui.item.medalhao_intercessao_prompt": {
+    "en": "{atacante} would deal {dano} damage to {aliado}, within {alcance} squares. Use the Medal of Intercession to reduce it by 1d4+2?",
+    "pt": "{atacante} causaria {dano} de dano a {aliado}, a até {alcance} casas. Usar o Medalhão da Intercessão para reduzir o dano em 1d4+2?"
+  },
+  "ui.item.medalhao_intercessao_die": {
+    "en": "Medal of Intercession",
+    "pt": "Medalhão da Intercessão"
+  },
+  "narracao.medalhao_intercessao_reduz": {
+    "en": "{clerigo} invokes the Medal of Intercession and reduces the damage to {aliado} by {reducao}.",
+    "pt": "{clerigo} invoca o Medalhão da Intercessão e reduz em {reducao} o dano sofrido por {aliado}."
+  },
+  "narracao.reliquario_misericordia_ativa": {
+    "en": "{curador} invokes the Reliquary of Mercy. {alvos} gain a barrier that reduces physical damage by 3 for 2 rounds.",
+    "pt": "{curador} invoca o Relicário da Misericórdia. {alvos} recebem uma barreira que reduz em 3 o dano físico por 2 rodadas."
+  },
+  "narracao.reliquario_misericordia_termina": {
+    "en": "The Mercy Barrier around {alvo} fades.",
+    "pt": "A Barreira da Misericórdia ao redor de {alvo} desaparece."
+  },
   "ui.instrumento.encore_menor_desc": {
     "en": "The second 12 grants you and living allies within 5 squares, for this round, 1 less Hunger and Thirst per cost. Mages and Clerics also get one free spell.",
     "pt": "O segundo 12 concede a você e aos aliados vivos em até 5 casas, nesta rodada, -1 de Fome e Sede por custo. Magos e Clérigos também recebem uma magia grátis."
@@ -10438,6 +10458,14 @@ window.LANG_INTERFACE = {
     "en": "-{n} to all damage · {r} round(s)",
     "pt": "-{n} de todo dano · {r} rodada(s)"
   },
+  "ui.status.barreira_misericordia": {
+    "en": "Mercy Barrier",
+    "pt": "Barreira da Misericórdia"
+  },
+  "ui.status.barreira_misericordia_ef": {
+    "en": "-{n} physical damage · {r} round(s)",
+    "pt": "-{n} de dano físico · {r} rodada(s)"
+  },
   "ui.status.maldicao_corpo_pesado": {
     "en": "Curse of the Heavy Body",
     "pt": "Maldição do Corpo Pesado"
@@ -12322,7 +12350,7 @@ window.LANG_INTERFACE = {
   "ui.loja.aba.botas": {"en":"🥾 Boots","pt":"🥾 Botas"},
   "ui.loja.aba.talismas_amuletos": {"en":"🧿 Talismans & Amulets","pt":"🧿 Talismãs e amuletos"},
   "ui.loja.aba.mochila_carga": {"en":"🎒 Packs & Cargo","pt":"🎒 Mochila e carga"},
-  "ui.loja.aba.grimorios": {"en":"📖 Grimoires","pt":"📖 Grimórios"},
+  "ui.loja.aba.grimorios": {"en":"📚 Spellbooks","pt":"📚 Livros de Magia"},
   "ui.loja.aba.outros_equipamentos": {"en":"⚔️ Other Equipment","pt":"⚔️ Outros equipamentos"},
   "ui.loja.aba_vazia": {"en":"Nothing in this category is for sale here.","pt":"Nada desta categoria está à venda aqui."},
   "ui.menuacoes.habilidades": {"en":"Abilities","pt":"Habilidades"},

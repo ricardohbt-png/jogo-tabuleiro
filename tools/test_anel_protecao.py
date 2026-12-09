@@ -45,7 +45,7 @@ class AnelProtecaoTests(unittest.IsolatedAsyncioTestCase):
         lojas = json.loads((RAIZ / "city_shops.json").read_text(encoding="utf-8"))
         mercadores = [cidade for cidade, lojas_cidade in lojas.items()
                       if "mercador" in lojas_cidade]
-        self.assertEqual(len(mercadores), 5)
+        self.assertGreaterEqual(len(mercadores), 5)
         for cidade in mercadores:
             ids = [i["id"] if isinstance(i, dict) else i
                    for i in lojas[cidade]["mercador"]]

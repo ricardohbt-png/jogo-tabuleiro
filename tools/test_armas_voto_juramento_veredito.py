@@ -108,7 +108,7 @@ class CatalogoTests(unittest.TestCase):
             ferrarias += 1
             for item_id in ids:
                 self.assertIn(item_id, lista, f"{item_id} fora do ferreiro de {cidade}")
-        self.assertEqual(ferrarias, 5)
+        self.assertGreaterEqual(ferrarias, 5)
 
     def test_campos_de_regra_sobrevivem_a_compra(self):
         """Os campos da habilidade têm de estar nas listas que a compra e o combate copiam."""

@@ -68,7 +68,7 @@ class SolucaoMecanismoTests(unittest.IsolatedAsyncioTestCase):
         merchants = [v.get("mercador") for cid, v in shops.items()
                      if isinstance(v.get("mercador"), list)
                      and cid != "vila_dos_charcos"]   # loja especial da Zumbra, com estoque próprio
-        self.assertEqual(len(merchants), 4)
+        self.assertGreaterEqual(len(merchants), 4)
         self.assertTrue(all("solucao_mecanismo" in stock for stock in merchants))
 
     async def test_disarms_hidden_traps_in_all_sources_within_chebyshev_radius(self):

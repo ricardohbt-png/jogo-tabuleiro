@@ -70,7 +70,9 @@ async def main():
 
     print("\n[2] Estoque da Raízes do Brejo")
     est = S.CITY_SHOPS[CID].get("mercador") or []
-    grimorios = [i for i in ids_merc if i.startswith("grimorio_")]
+    # Os grimórios de 2º e 3º círculos são exclusivos do Arcanus (Porto Saledo).
+    grimorios = [i for i in ids_merc if i.startswith("grimorio_")
+                 and S.GRIMORIO[i[len("grimorio_"):]].get("circulo") == "primeiro"]
     check("todos os grimórios", grimorios and all(g in est for g in grimorios))
     check("Ignus Fatus e Fata Morgana", "ignus_fatus" in est and "fata_morgana" in est)
     check("todas as poções mágicas", all(p in est for p in POCOES))
