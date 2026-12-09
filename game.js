@@ -26219,6 +26219,22 @@ function _mpGarantirJanela(host){
   _mpAplicarJanela(false);
 }
 
+// O painel do Mestre é reescrito inteiro a cada estado; sem isto a rolagem do painel e a da lista de
+// itens voltavam ao topo a cada clique (dar um item jogava o Mestre de volta ao início). Guarda antes
+// de reescrever e devolve depois; trocar de aba começa do topo.
+function _mpGuardarRolagem(host){
+  const corpo = host.querySelector('.mp-corpo');
+  const antes = { aba: host.dataset.abaVista || '', topo: corpo ? corpo.scrollTop : 0, listas: {} };
+  host.querySelectorAll('select[data-cena]').forEach(sel => { antes.listas[sel.dataset.cena + '|' + (sel.dataset.cat || '')] = sel.scrollTop; });
+  return (abaAtual) => {
+    host.dataset.abaVista = abaAtual;
+    if(abaAtual !== antes.aba) return;
+    const novo = host.querySelector('.mp-corpo');
+    if(novo) novo.scrollTop = antes.topo;
+    host.querySelectorAll('select[data-cena]').forEach(sel => { const k = sel.dataset.cena + '|' + (sel.dataset.cat || ''); if(antes.listas[k] != null) sel.scrollTop = antes.listas[k]; });
+  };
+}
+
 function renderMasterPanel(state){
   if(!state) return;
   let host = document.getElementById('hud-mestre');
@@ -26284,6 +26300,7 @@ function renderMasterPanel(state){
        ${state.test_mode ? `<button class="mp-aba${aba==='cena'?' on':''}" data-aba="cena">${t('ui.mestre.cena.aba')}</button>` : ''}
        ${!state.test_mode ? `<button class="mp-aba${aba==='itens'?' on':''}" data-aba="itens">${t('ui.mestre.itens.aba')}</button>` : ''}
      </div>`;
+  const devolverRolagem = _mpGuardarRolagem(host);
   _mpConteudo(host).innerHTML =
     abas +
      `<div class="mp-corpo"><div class="mp-preview-legend"><span><i class="mp-leg-range"></i> <span data-i18n="ui.mestre.alcance">alcance</span></span><span><i class="mp-leg-zone"></i> <span data-i18n="ui.mestre.area_efetiva">área efetiva</span></span><span><i class="mp-leg-foot"></i> <span data-i18n="ui.mestre.ocupacao">ocupação</span></span></div>${corpo}${_mpHistoricoAcoes(state)}</div>` +
@@ -26291,6 +26308,7 @@ function renderMasterPanel(state){
       ? `<div class="mp-rodape"><button class="mp-test-end">${t('ui.mestre.teste_encerrar_vez')}</button></div>`
       : (mm ? `<div class="mp-rodape"><button class="mp-encerrar">${t('ui.mestre.encerrar_monstro')}</button></div>` : ''));
 
+  devolverRolagem(aba);
   host.querySelectorAll('.mp-aba').forEach(b => {
     b.onclick = () => { window._masterTab = b.dataset.aba; renderMasterPanel(GS.gameState); };
   });
@@ -27225,7 +27243,7 @@ function _mpSeletorItens(estadoCat, c, alvo, comLargar){
   const op = (v, nome, sel) => `<option value="${_esc(v)}"${sel ? ' selected' : ''}>${_esc(nome)}</option>`;
   return `<div class="cena-cats">${chips}</div>
     <input class="cena-q" data-cena="iq" placeholder="${_esc(t('ui.mestre.cena.buscar'))}" value="${_esc(c.iq)}" style="width:100%">
-    <select class="cena-lista" data-cena="item_id" size="10" style="width:100%">${itens.map(i => op(i.id, i.name, i.id === c.item_id)).join('')}</select>
+    <select class="cena-lista" data-cena="item_id" data-cat="${c.itipo}" size="10" style="width:100%">${itens.map(i => op(i.id, i.name, i.id === c.item_id)).join('')}</select>
     ${alvo ? `<button class="mp-linha atk" data-cena-ato="dar_bolsa"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.dar_bolsa')}</button>
       ${GS.cenaCategoriaEquipa(c.itipo) ? `<button class="mp-linha atk" data-cena-ato="dar_vestido"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.dar_vestido')}</button>` : ''}` : ''}
     ${comLargar ? `<button class="mp-linha atk" data-cena-ato="largar"${c.item_id ? '' : ' disabled'}>${t('ui.mestre.cena.largar')}</button>` : ''}`;
