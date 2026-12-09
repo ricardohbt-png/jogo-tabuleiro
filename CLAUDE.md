@@ -1,5 +1,9 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Painel do Mestre flutuante (2026-12-09)
+
+`#hud-mestre` virou janela solta: arrasta pela barra, redimensiona pela alça do canto, minimiza (▁ ou duplo clique na barra) e esconde (✕); escondido, sobra a pílula "🎲 Mestre · G". A tecla **G** alterna aberto ↔ oculto (só o Mestre, fora de campos de texto). O fundo é translúcido com desfoque e a barra tem o controle de opacidade (25–100%, padrão 60%); botões e abas herdam a sombra de texto, senão sumiam sobre chão claro (o mesmo problema de 2026-12-06). Posição, tamanho, estado e opacidade ficam em `localStorage["lfh_mestre_janela"]`. A lógica pura (limites, ajuste à tela, estados) é `src/mestrePainel.js` (`window.MestrePainel`); `game.js` (`_mpGarantirJanela`, `_mpAplicarJanela`, `_mpAlternarG`) só liga eventos. `renderMasterPanel` agora reescreve só `#hud-mestre-conteudo`: a barra vive num esqueleto criado uma vez. Teste: `node tools/test_mestre_painel_cliente.js`. Spec: `docs/superpowers/specs/2026-12-09-mestre-painel-flutuante-design.md`.
+
 ### Olfato Aguçado e Faro Implacável (2026-12-09)
 
 `_monstro_ignora_ocultacao` (Olfato Aguçado: Lobo Cinzento, Lobo Alfa, Lobisomem, Lobisomem Alfa, Rato Gigante; Faro Implacável: Minotauro e Minotauro de Elite) deixa a criatura mirar, perseguir pelo rastro e (no Mestre) atacar herói oculto por Invisibilidade, Esconder nas Sombras ou Vela; ela ainda precisa de raio e linha de visão. Não tira do herói a vantagem nem o Ataque Furtivo da ocultação (decisão do autor). O Lobo Cinzento tem uma sobrescrita no `monstros_personalizados.json` que vale no jogo: habilidade nova de lobo vai nos dois lugares. Teste: `python -X utf8 tools/test_olfato_agucado.py` (roda a IA real).
