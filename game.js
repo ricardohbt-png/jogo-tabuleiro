@@ -26179,17 +26179,25 @@ function _mpGarantirJanela(host){
   host.after(pilula);
 
   const barra = host.querySelector('.mp-barra');
-  const arrastar = (alvo, aoMover) => {
+  const arrastar = (alvo, aoMover, encaixa) => {
     alvo.addEventListener('pointerdown', ev => {
       if(ev.button !== 0 || ev.target.closest('button,input')) return;
       const j0 = {..._mpJanelaAtual()};
       const x0 = ev.clientX, y0 = ev.clientY;
       alvo.setPointerCapture(ev.pointerId);
-      const mover = e => { aoMover(j0, e.clientX - x0, e.clientY - y0); _mpAplicarJanela(false); };
+      const mover = e => {
+        aoMover(j0, e.clientX - x0, e.clientY - y0); _mpAplicarJanela(false);
+        if(encaixa){ const enc = MestrePainel.encaixar(_mpJanelaAtual(), window.innerWidth, window.innerHeight); host.classList.toggle('mp-encaixando', enc.bordas.length > 0); host.dataset.encaixe = enc.bordas.join(' '); }
+      };
       const fim = () => {
         alvo.removeEventListener('pointermove', mover);
         alvo.removeEventListener('pointerup', fim);
         alvo.removeEventListener('pointercancel', fim);
+        if(encaixa){
+          const enc = MestrePainel.encaixar(_mpJanelaAtual(), window.innerWidth, window.innerHeight);
+          Object.assign(_mpJanelaAtual(), {x: enc.x, y: enc.y});
+          host.classList.remove('mp-encaixando'); delete host.dataset.encaixe;
+        }
         _mpAplicarJanela(true);
       };
       alvo.addEventListener('pointermove', mover);
@@ -26198,7 +26206,7 @@ function _mpGarantirJanela(host){
       ev.preventDefault();
     });
   };
-  arrastar(barra, (j0, dx, dy) => { const j = _mpJanelaAtual(); j.x = j0.x + dx; j.y = j0.y + dy; });
+  arrastar(barra, (j0, dx, dy) => { const j = _mpJanelaAtual(); j.x = j0.x + dx; j.y = j0.y + dy; }, true);
   arrastar(host.querySelector('.mp-alca'), (j0, dx, dy) => { const j = _mpJanelaAtual(); j.w = j0.w + dx; j.h = j0.h + dy; });
   barra.addEventListener('dblclick', ev => { if(!ev.target.closest('button,input')) _mpMudarEstado(MestrePainel.alternarMin(_mpJanelaAtual().estado)); });
   const mudarFonte = sentido => { const j = _mpJanelaAtual(); j.fonte = MestrePainel.mudarFonte(j.fonte, sentido); _mpAplicarJanela(true); };

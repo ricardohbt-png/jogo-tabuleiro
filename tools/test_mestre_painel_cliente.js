@@ -70,5 +70,28 @@ const txt2 = /#hud-mestre\s*\{[^}]*--text2\s*:\s*#([0-9a-f]{6})/i.exec(css);
 const lum = h => { const c = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
 check("texto secundário do painel é claro (contraste >= 4,5 sobre o fundo escurecido)", !!txt2 && (lum(txt2[1]) + .05) / (lum("3e4045") + .05) >= 4.5);
 
+console.log("[7] encaixe nas bordas");
+const L = MP.LIMITES, J = { w: 400, h: 500, estado: "aberto", opac: 0.6, fonte: 1.3 };
+const enc = (x, y, extra) => MP.encaixar({ ...J, ...extra, x, y }, VW, VH);
+let e1 = enc(L.margem + 10, 300);
+check("perto da borda esquerda gruda nela", e1.x === L.margem && e1.bordas.includes("esquerda"));
+e1 = enc(VW - 400 - L.margem - 12, 300);
+check("perto da borda direita gruda nela", e1.x === VW - 400 - L.margem && e1.bordas.includes("direita"));
+e1 = enc(500, L.topo + 9);
+check("perto do topo gruda abaixo da barra superior (y = topo)", e1.y === L.topo && e1.bordas.includes("topo"));
+e1 = enc(500, VH - 500 - L.margem - 15);
+check("perto da base gruda nela", e1.y === VH - 500 - L.margem && e1.bordas.includes("base"));
+e1 = enc(L.margem + 5, L.topo + 5);
+check("canto: gruda nas duas bordas", e1.x === L.margem && e1.y === L.topo && e1.bordas.length === 2);
+e1 = enc(500, 300);
+check("longe de qualquer borda não mexe", e1.x === 500 && e1.y === 300 && e1.bordas.length === 0);
+e1 = enc(L.margem + L.encaixe + 1, 300);
+check("logo além do limiar não gruda", e1.x === L.margem + L.encaixe + 1 && !e1.bordas.includes("esquerda"));
+e1 = enc(500, VH - L.barra - L.margem - 10, { estado: "min" });
+check("minimizada gruda na base pela altura da barra", e1.y === VH - L.barra - L.margem && e1.bordas.includes("base"));
+e1 = MP.encaixar({ ...J, x: 20, y: 20, w: VW - 2 * L.margem, h: VH - 2 * L.margem }, VW, VH);
+check("janela do tamanho da tela não gera posição inválida", e1.x >= 0 && e1.y >= 0);
+check("encaixe ligado ao fim do arrasto e ao aviso visual", /MestrePainel\.encaixar/.test(js) && /mp-encaixando/.test(js) && /mp-encaixando/.test(css));
+
 console.log(`\n${total - falhas}/${total} ok`);
 process.exit(falhas ? 1 : 0);
