@@ -1879,11 +1879,6 @@ input:focus { outline: none; border-color: var(--gold); }
 @media(max-width:520px){.round-resources-grid{grid-template-columns:1.2fr 1fr 1fr;}.round-resource-card{min-height:54px;padding:4px 3px;}.round-resource-icon{width:21px;font-size:17px;}.round-resource-icon img{width:21px;height:21px;}.round-resource-copy b{font-size:6.5px;}.round-resource-copy small,.round-resource-state{font-size:6.5px;}.action-economy-help-body b{min-width:76px;}}
 
 /* ── Ficha de monstro no teste livre (atalho C) ─────────────────────────── */
-#ficha-monstro-overlay{position:fixed;inset:0;z-index:520;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgba(0,0,0,.76);}
-.ficha-monstro{width:min(1120px,96vw);max-width:96vw;max-height:94vh;display:flex;flex-direction:column;background:linear-gradient(145deg,#170b0b,#090606);border:1px solid #bd6657;border-radius:8px;box-shadow:0 18px 55px rgba(0,0,0,.85),0 0 25px rgba(190,70,45,.2);font-family:'Cinzel',serif;color:#d9cec2;}
-.fm-header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #bd665755;}.fm-header img{width:62px;height:62px;object-fit:contain;object-position:center bottom;}.fm-emoji{width:62px;text-align:center;font-size:38px;}.fm-header div{flex:1;min-width:0;}.fm-header h2{margin:0;color:#efb19e;font-size:16px;}.fm-header p{margin:4px 0 0;color:#927d73;font-size:9px;letter-spacing:1px;}.fm-header button,.ficha-monstro footer button{background:transparent;border:1px solid #7a443b;color:#e4a393;border-radius:3px;cursor:pointer;padding:4px 9px;}
-.fm-body{padding:20px 24px;overflow-y:auto;display:grid;grid-template-columns:1fr;gap:18px;}.fm-body section+section{margin-top:0;}.fm-body h3{margin:0 0 7px;color:#ca7968;font-size:10px;letter-spacing:2px;}.fm-body p{margin:0;color:#9e9084;font-size:9px;line-height:1.55;}.fm-vitais{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:0;}.fm-vitais b{padding:9px 5px;text-align:center;background:rgba(190,72,50,.09);border:1px solid rgba(190,96,78,.27);font-size:10px;color:#edc2b5;}.fm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}.fm-grid div{display:flex;justify-content:space-between;padding:7px;background:rgba(255,255,255,.025);border:1px solid rgba(190,130,110,.18);font-size:9px;}.fm-grid span{color:#89776c;}.fm-grid b{color:#e1c4b6;}.fm-linha{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:7px 8px;background:rgba(255,255,255,.025);border-bottom:1px solid rgba(190,130,110,.13);font-size:9px;}.fm-linha b{color:#dfb0a1;flex:0 0 auto;}.fm-linha span{color:#998b80;text-align:right;flex:1;}.ficha-monstro footer{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-top:1px solid #bd665733;color:#826f66;font-size:8px;letter-spacing:1px;}
-@media(max-width:720px){.fm-body{grid-template-columns:1fr;padding:16px;gap:15px;}.fm-vitais,.fm-grid{grid-template-columns:repeat(2,1fr);}.ficha-monstro{max-height:94vh;}}
 
 /* Foto (rosto, 3:4) nos cards de herói da cidade */
 .city-hcard-face{ width:34px; aspect-ratio:3/4; object-fit:cover;
@@ -1955,6 +1950,95 @@ input:focus { outline: none; border-color: var(--gold); }
   background: linear-gradient(135deg, transparent 50%, rgba(var(--gold-rgb),.55) 50%, rgba(var(--gold-rgb),.55) 58%, transparent 58%, transparent 72%, rgba(var(--gold-rgb),.55) 72%, rgba(var(--gold-rgb),.55) 80%, transparent 80%);
   border-radius: 0 0 var(--radius) 0;
 }
+#ficha-monstro-flutuante {
+  position: fixed; top: 56px; left: 12px; z-index: 41;
+  width: 340px; display: flex; flex-direction: column;
+  /* Janela flutuante: posição/tamanho vêm do JS (src/mestrePainel.js). O fundo
+     é translúcido como os cartões de jogador; --mp-alpha é o controle da barra. */
+  background: rgba(22, 31, 44, var(--mp-alpha, .6));
+  /* brightness escurece o que está atrás: o texto claro mantém contraste (>= 4,5:1) mesmo sobre chão claro. */
+  backdrop-filter: blur(6px) brightness(calc(1 - .75 * var(--mp-alpha, .6)));
+  /* Cores de texto próprias do painel, mais claras que as do resto do jogo (o cinza #888 dava 1,6:1 sobre chão claro). */
+  --text: #f1e9d6; --text2: #cfc7b6; --gold: #e8cc7a;
+  border: 1px solid rgba(var(--gold-rgb),.35); border-radius: var(--radius);
+  box-shadow: 0 4px 20px rgba(0,0,0,.5);
+  font-size: .8rem; color: var(--text);
+  text-shadow: 0 1px 3px #0b1018, 0 1px 2px #0b1018;
+}
+#ficha-monstro-flutuante.x-oculto { display: none; }
+/* Sobre chão claro o cinza apagado e o texto de botão (sem sombra herdada) sumiam. */
+#ficha-monstro-flutuante button, #ficha-monstro-flutuante select, #ficha-monstro-flutuante input { text-shadow: inherit; }
+#ficha-monstro-flutuante .mp-barra {
+  display: flex; align-items: center; gap: 5px; flex: 0 0 38px; height: 38px; padding: 0 6px 0 10px;
+  cursor: grab; user-select: none; touch-action: none;
+  border-bottom: 1px solid var(--border); background: rgba(0,0,0,.22);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+#ficha-monstro-flutuante .mp-barra:active { cursor: grabbing; }
+#ficha-monstro-flutuante .mp-barra-titulo { flex: 1; color: var(--gold); font-size: .82rem; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+#ficha-monstro-flutuante .mp-opac { width: 46px; height: 14px; accent-color: var(--gold); cursor: pointer; }
+#ficha-monstro-flutuante .mp-barra button {
+  min-width: 26px; height: 26px; padding: 0 4px; border: 1px solid var(--border2); border-radius: 5px;
+  background: rgba(0,0,0,.3); color: var(--gold); cursor: pointer; font-size: .78rem; font-weight: 700; line-height: 1;
+}
+#ficha-monstro-flutuante .mp-barra button:hover, #ficha-monstro-flutuante .mp-barra button:focus-visible { background: var(--border2); color: var(--text); }
+/* Enquanto arrasta perto de uma borda: o contorno acende e uma faixa mostra onde vai grudar. */
+#ficha-monstro-flutuante.mp-encaixando { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(var(--gold-rgb),.55), 0 4px 20px rgba(0,0,0,.5); }
+#ficha-monstro-flutuante.mp-encaixando[data-encaixe~="esquerda"] { box-shadow: -6px 0 0 0 var(--gold), 0 0 0 2px rgba(var(--gold-rgb),.55), 0 4px 20px rgba(0,0,0,.5); }
+#ficha-monstro-flutuante.mp-encaixando[data-encaixe~="direita"] { box-shadow: 6px 0 0 0 var(--gold), 0 0 0 2px rgba(var(--gold-rgb),.55), 0 4px 20px rgba(0,0,0,.5); }
+#ficha-monstro-conteudo { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#ficha-monstro-flutuante.mp-min { height: auto; }
+#ficha-monstro-flutuante.mp-min #ficha-monstro-conteudo, #ficha-monstro-flutuante.mp-min .mp-alca { display: none; }
+#ficha-monstro-flutuante.mp-min .mp-barra { border-bottom: 0; border-radius: var(--radius); }
+#ficha-monstro-flutuante .mp-alca {
+  position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; cursor: nwse-resize; touch-action: none;
+  background: linear-gradient(135deg, transparent 50%, rgba(var(--gold-rgb),.55) 50%, rgba(var(--gold-rgb),.55) 58%, transparent 58%, transparent 72%, rgba(var(--gold-rgb),.55) 72%, rgba(var(--gold-rgb),.55) 80%, transparent 80%);
+  border-radius: 0 0 var(--radius) 0;
+}
+
+/* Conteúdo da ficha flutuante: resumo denso, sem espaços inúteis. */
+#ficha-monstro-flutuante { overflow: hidden; --text: #f1e9d6; --text2: #cfc7b6; --gold: #e8cc7a; }
+#ficha-monstro-conteudo { overflow: hidden; }
+#ficha-monstro-flutuante .fmf-topo { display: flex; align-items: center; gap: 8px; padding: 6px 10px; flex: 0 0 auto; border-bottom: 1px solid rgba(var(--gold-rgb),.25); }
+#ficha-monstro-flutuante .fmf-topo img { width: 44px; height: 44px; object-fit: contain; object-position: center bottom; }
+#ficha-monstro-flutuante .fmf-topo .fm-emoji { width: 44px; text-align: center; font-size: 30px; }
+#ficha-monstro-flutuante .fmf-topo h2 { margin: 0; color: var(--gold); font-size: .95rem; letter-spacing: .4px; }
+#ficha-monstro-flutuante .fmf-topo p { margin: 1px 0 0; color: var(--text2); font-size: .66rem; letter-spacing: .5px; }
+#ficha-monstro-flutuante .fmf-corpo { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+#ficha-monstro-flutuante .fmf-vitais { display: flex; flex-wrap: wrap; gap: 5px; }
+#ficha-monstro-flutuante .fmf-vitais b { flex: 1 1 auto; text-align: center; padding: 3px 7px; font-size: .8rem; background: rgba(0,0,0,.28); border: 1px solid rgba(var(--gold-rgb),.25); border-radius: 5px; white-space: nowrap; }
+#ficha-monstro-flutuante .fmf-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+#ficha-monstro-flutuante .fmf-chip { display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 7px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; font-size: .74rem; }
+#ficha-monstro-flutuante .fmf-chip i { font-style: normal; color: var(--gold); font-size: .62rem; letter-spacing: .5px; }
+#ficha-monstro-flutuante .fmf-chip b { color: var(--text); }
+#ficha-monstro-flutuante .fmf-bonus { color: #8fe3a2; font-weight: 700; font-size: .66rem; white-space: nowrap; }
+#ficha-monstro-flutuante .fmf-bonus.neg { color: #ff9b8f; }
+#ficha-monstro-flutuante .fmf-sec h3 { margin: 0 0 3px; padding-bottom: 2px; color: var(--gold); font-size: .64rem; letter-spacing: 1.4px; text-transform: uppercase; border-bottom: 1px solid rgba(var(--gold-rgb),.2); }
+#ficha-monstro-flutuante .fmf-sec p { margin: 0; color: var(--text2); font-size: .72rem; line-height: 1.4; }
+#ficha-monstro-flutuante .fmf-linha { display: flex; justify-content: space-between; gap: 8px; padding: 1px 0; font-size: .73rem; border-bottom: 1px dotted rgba(255,255,255,.08); }
+#ficha-monstro-flutuante .fmf-linha b { color: var(--text); font-weight: 600; flex: 0 0 auto; max-width: 45%; }
+#ficha-monstro-flutuante .fmf-linha span { color: var(--text2); text-align: right; min-width: 0; }
+#ficha-monstro-flutuante .fmf-item { display: flex; align-items: center; gap: 6px; padding: 2px 0; font-size: .74rem; }
+#ficha-monstro-flutuante .fmf-item b { flex: 0 0 auto; font-weight: 600; }
+#ficha-monstro-flutuante .fmf-ef { color: #8fe3a2; font-size: .68rem; text-align: right; flex: 1; min-width: 0; }
+#ficha-monstro-flutuante .fmf-ico { display: inline-flex; width: 20px; height: 20px; flex: 0 0 auto; align-items: center; justify-content: center; }
+#ficha-monstro-flutuante .fmf-ico img { max-width: 20px; max-height: 20px; }
+#ficha-monstro-flutuante .fmf-ativos { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 3px; }
+#ficha-monstro-flutuante .fmf-ativo { padding: 2px 7px; font-size: .72rem; background: rgba(120,200,255,.12); border: 1px solid rgba(120,200,255,.35); border-radius: 999px; }
+#ficha-monstro-flutuante .fmf-ativo b { color: #ffd98a; }
+#ficha-monstro-flutuante .fmf-ativo.acaba { border-color: #ffb36b; background: rgba(255,170,90,.16); }
+#ficha-monstro-flutuante .st-effect { display: flex; flex-wrap: wrap; gap: 6px; font-size: .72rem; padding: 1px 0; }
+#ficha-monstro-flutuante .st-effect span { color: var(--text2); }
+#ficha-monstro-flutuante .st-effect em { color: #ffd98a; font-style: normal; }
+#ficha-monstro-flutuante .fmf-def { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 2px; }
+#ficha-monstro-flutuante .fmf-def i { font-style: normal; font-size: .62rem; color: var(--text2); min-width: 64px; }
+#ficha-monstro-flutuante .fmf-def span { padding: 1px 7px; font-size: .68rem; border-radius: 999px; border: 1px solid; }
+#ficha-monstro-flutuante .fmf-def.imune span { color: #c9b3ff; border-color: #7e66c4; background: rgba(126,102,196,.16); }
+#ficha-monstro-flutuante .fmf-def.resiste span { color: #8fd0ff; border-color: #4a8cc2; background: rgba(74,140,194,.16); }
+#ficha-monstro-flutuante .fmf-def.fraco span { color: #ff9b8f; border-color: #c4584a; background: rgba(196,88,74,.16); }
+#ficha-monstro-flutuante .fmf-bolsas { display: flex; flex-wrap: wrap; gap: 4px; }
+#ficha-monstro-flutuante .fmf-bolsa { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 3px; font-size: .7rem; background: rgba(0,0,0,.22); border-radius: 5px; }
+#ficha-monstro-flutuante .fmf-vazio { margin: 14px; color: var(--text2); font-size: .8rem; }
 #hud-mestre-pilula {
   display: none; position: fixed; z-index: 40; right: 12px; top: 56px; padding: 6px 12px;
   border: 1px solid rgba(var(--gold-rgb),.5); border-radius: 999px; cursor: pointer;
