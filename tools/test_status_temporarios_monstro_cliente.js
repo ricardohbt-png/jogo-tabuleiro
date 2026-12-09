@@ -37,6 +37,19 @@ check('veneno na Besta com 3 cargas', por(st, 'veneno_0') && por(st, 'veneno_0')
 check('ataque sem veneno não gera status', !por(st, 'veneno_1'));
 check('todo status tem ícone e chave de idioma', st.every(s => s.icone && /^ui\.mestre\.status\./.test(s.nomeChave)));
 check('bônus só do equipamento não é "de poção"', !por(GS.statusTemporariosMonstro({ equipment_attack_bonus: 1, _equip_aplicado: { atk: 1 } }, 1), 'bonus_pocao'));
+console.log('[2b] poções de atributo viram status com o bônus e as rodadas');
+{
+  const st2 = GS.statusTemporariosMonstro({ id: 'g', gole_gigante_rodadas: 4, gole_gigante_bonus: 3, bote_serpente_rodadas: 2, bote_serpente_bonus: 5,
+    elixir_cavalo_ferro_rodadas: 6, elixir_cavalo_ferro_bonus: 2, sabedoria_liquida_rodadas: 1, sabedoria_liquida_bonus: 4 }, 5);
+  check('Gole do Gigante +3 por 4 rodadas', por(st2, 'gole_gigante') && por(st2, 'gole_gigante').params.n === 3 && por(st2, 'gole_gigante').rodadas === 4);
+  check('Bote da Serpente', por(st2, 'bote_serpente') && por(st2, 'bote_serpente').params.n === 5);
+  check('Elixir do Cavalo de Ferro', por(st2, 'elixir_cavalo_ferro') && por(st2, 'elixir_cavalo_ferro').rodadas === 6);
+  check('Sabedoria Líquida', por(st2, 'sabedoria_liquida') && por(st2, 'sabedoria_liquida').rodadas === 1);
+  check('poção acabada (0 rodadas) não aparece', !por(GS.statusTemporariosMonstro({ id: 'g', gole_gigante_rodadas: 0, gole_gigante_bonus: 3 }, 5), 'gole_gigante'));
+  const L = (() => { const w = global.window; w.LANG_STRINGS = {}; eval(fs.readFileSync(path.join(__dirname, '..', 'src', 'lang', 'interface.js'), 'utf8')); return w.LANG_STRINGS; })();
+  check('cada status tem texto pt e en', ['gole_gigante', 'bote_serpente', 'elixir_cavalo_ferro', 'sabedoria_liquida'].every(k => L['ui.mestre.status.' + k] && L['ui.mestre.status.' + k].pt && L['ui.mestre.status.' + k].en));
+}
+
 console.log('[3] toda chave de idioma existe (pt e en)');
 {
   global.window.LANG_STRINGS = {};

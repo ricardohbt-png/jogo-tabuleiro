@@ -25861,8 +25861,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """Raio de visão: movimento base + bônus de visão + INT/DES."""
         base = max(1, int(m.get("base_movement", 6)))
         bonus_visao = max(-30, min(30, int(m.get("vision_base", 0))))
-        bonus_atributos = (mod(m.get("int_", 10) - self._reducao_atributo_veneno(m, "int_"))
-                           + mod(m.get("dex", 10) - self._reducao_atributo_veneno(m, "dex"))) // 2
+        bonus_atributos = (mod(m.get("int_", 10) - self._reducao_atributo_veneno(m, "int_") + self._bonus_atributo_pocao(m, "int_"))
+                           + mod(m.get("dex", 10) - self._reducao_atributo_veneno(m, "dex") + self._bonus_atributo_pocao(m, "dex"))) // 2
         bonus_duas_cabecas = 2 if self._tem_habilidade(m, "duas_cabecas") else 0
         raio = max(1, base + bonus_atributos + bonus_visao + bonus_duas_cabecas + int(m.get("equipment_vision_bonus", 0) or 0))
         for efeito in m.get("efeitos_veneno", []) or []:
@@ -38493,7 +38493,16 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     # BONUS_ACTION_EFFECTS). Efeito fora daqui é recusado sem gastar item nem ação.
     MONSTRO_EFEITOS_ITEM = {"heal", "regeneration", "atk_bonus", "antidote", "coat_poison",
                             "veil_shadow", "invisibility", "darkness_mantle",
-                            "arcane_barrier_potion", "elemental_resistance_potion"}
+                            "arcane_barrier_potion", "elemental_resistance_potion",
+                            "strength_potion", "dexterity_potion", "constitution_potion", "intelligence_potion"}
+    # Poções de atributo: efeito -> (atributo da ficha, prefixo das chaves de estado, campo do bônus no item,
+    # chaves de narração ao beber e ao acabar). As chaves de estado são as MESMAS do herói (`<pref>_rodadas`/`_bonus`).
+    POCOES_ATRIBUTO = {
+        "strength_potion": ("str_", "gole_gigante", "strength_bonus", "narracao.bebe_gole_do_gigante", "narracao.gole_do_gigante_termina"),
+        "dexterity_potion": ("dex", "bote_serpente", "dexterity_bonus", "narracao.bebe_bote_da_serpente", "narracao.bote_da_serpente_termina"),
+        "constitution_potion": ("con_", "elixir_cavalo_ferro", "constitution_bonus", "narracao.bebe_elixir_cavalo_ferro", "narracao.elixir_cavalo_ferro_termina"),
+        "intelligence_potion": ("int_", "sabedoria_liquida", "intelligence_bonus", "narracao.bebe_sabedoria_liquida", "narracao.sabedoria_liquida_termina"),
+    }
     BONUS_ACTION_EFFECTS = {"heal", "regeneration", "atk_bonus", "antidote", "coat_poison",
                             "veil_shadow", "reveal_traps_potion", "arcane_vigilance_potion", "illusion_lure", "disarm_traps_area", "luck_coin", "invisibility", "speed", "darkness_mantle", "elemental_resistance_potion", "arcane_barrier_potion", "strength_potion", "dexterity_potion", "cure_poison", "cure_petrification", "cure_disease",
                             "constitution_potion", "intelligence_potion", "flight_potion", "archery_potion", "ranged_range_potion", "restore_spell_slot", "meal_survival"}
@@ -46891,6 +46900,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         base = alvo.get("penalidades", {}).get(chave, 0)
         if chave == "dano" and not self._eh_jogador(alvo):
             base -= self._queda_modificador_veneno(alvo, "str_")
+            base += self._ganho_modificador_pocao(alvo, "str_")   # Gole do Gigante (pode ficar > 0)
         return base
 
     # ── Redução de atributo por veneno em MONSTRO ─────────────────────────────
@@ -46926,9 +46936,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         return max(0, f(base) - f(base - red))
 
     def _veneno_save_delta(self, alvo, chave):
-        """CON->Fortitude, DES->Reflexos, INT->Vontade (monstro, ao vivo)."""
+        """CON->Fortitude, DES->Reflexos, INT->Vontade (monstro, ao vivo): veneno tira, poção de atributo soma."""
         atr = {"fort": "con_", "ref_": "dex", "will": "int_"}.get(chave)
-        return -self._queda_modificador_veneno(alvo, atr) if atr else 0
+        if not atr:
+            return 0
+        return -self._queda_modificador_veneno(alvo, atr) + self._ganho_modificador_pocao(alvo, atr)
 
     def _sincronizar_con_heroi(self, p):
         """Herói: PV máximo e Fortitude perdidos por CON reduzida por veneno, como
@@ -46979,8 +46991,88 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """Penalidade de CA (≤ 0) do monstro por DES reduzida por veneno."""
         if self._eh_jogador(alvo):
             return 0
-        return -self._queda_modificador_veneno(alvo, "dex")
+        return -self._queda_modificador_veneno(alvo, "dex") + self._ganho_modificador_pocao(alvo, "dex")
 
+    # ── Poções de atributo em MONSTRO (Gole do Gigante, Bote, Elixir, Sabedoria) ──────
+    # Mesmo esquema do veneno: o score bruto do monstro não muda; o bônus é derivado AO VIVO das
+    # chaves `<pref>_rodadas`/`<pref>_bonus` (as do herói). O PV máximo ganho é o único estado
+    # guardado (`_pocao_hp_ganho`), recalculado por _sincronizar_hp_pocao.
+    def _bonus_atributo_pocao(self, alvo, chave):
+        """Soma de aumento de score (>= 0) dado pelas poções ativas no atributo `chave`."""
+        if self._eh_jogador(alvo):
+            return 0
+        total = 0
+        for attr, pref, _campo, _bebe, _fim in self.POCOES_ATRIBUTO.values():
+            if attr == chave and int(alvo.get(pref + "_rodadas", 0) or 0) > 0:
+                try:
+                    total += int(alvo.get(pref + "_bonus", 0) or 0)
+                except (TypeError, ValueError):
+                    pass
+        return max(0, total)
+
+    def _ganho_modificador_pocao(self, alvo, chave):
+        """Quanto o modificador do atributo SOBE (>= 0) com as poções ativas."""
+        b = self._bonus_atributo_pocao(alvo, chave)
+        if not b:
+            return 0
+        try:
+            base = int(alvo.get(chave, 10))
+        except (TypeError, ValueError):
+            base = 10
+        if chave == "con_":
+            f = lambda v: get_bonus_constituicao(max(0, min(25, v)))
+        else:
+            f = lambda v: mod(max(0, v))
+        return max(0, f(base + b) - f(base))
+
+    def _sincronizar_hp_pocao(self, m):
+        """PV máximo do monstro += (ganho do mod de CON x ND) enquanto o Elixir vale. Subir repõe a
+        vida (como no herói); descer só limita a vida atual ao novo máximo. Idempotente."""
+        if self._eh_jogador(m):
+            return
+        nivel_eq = max(1, int(round(monster_cr(m))))
+        alvo_ganho = self._ganho_modificador_pocao(m, "con_") * nivel_eq
+        aplicado = int(m.get("_pocao_hp_ganho", 0) or 0)
+        delta = alvo_ganho - aplicado
+        if not delta:
+            return
+        if "max_hp" not in m:
+            m["max_hp"] = max(1, int(m.get("hp", 1) or 1))
+        m["max_hp"] = max(1, int(m["max_hp"]) + delta)
+        if delta > 0:
+            m["hp"] = int(m.get("hp", 0) or 0) + delta
+        m["hp"] = min(int(m.get("hp", 1) or 1), m["max_hp"])
+        if alvo_ganho:
+            m["_pocao_hp_ganho"] = alvo_ganho
+        else:
+            m.pop("_pocao_hp_ganho", None)
+
+    async def _processar_buffs_atributo_monstro(self, m):
+        """Início do turno do monstro: avança a duração das poções de atributo e as encerra."""
+        mudou = False
+        for attr, pref, _campo, _bebe, fim in self.POCOES_ATRIBUTO.values():
+            rod = int(m.get(pref + "_rodadas", 0) or 0)
+            if rod <= 0:
+                continue
+            m[pref + "_rodadas"] = rod - 1
+            if rod - 1 <= 0:
+                m.pop(pref + "_rodadas", None)
+                m.pop(pref + "_bonus", None)
+                mudou = True
+                await self.gm_say(T(fim, alvo=nome_criatura(m)))
+        if mudou:
+            self._sincronizar_hp_pocao(m)
+
+    async def _aplicar_pocao_atributo_monstro(self, m, item, efeito, val):
+        attr, pref, campo, bebe, _fim = self.POCOES_ATRIBUTO[efeito]
+        if int(m.get(pref + "_rodadas", 0) or 0) <= 0:
+            m[pref + "_bonus"] = max(1, int(self._rolar_dado(str(item.get(campo) or "1d4+1"))))
+        duracao = max(1, int(self._rolar_dado(str(val or "1d6+4"))))
+        m[pref + "_rodadas"] = duracao
+        self._sincronizar_hp_pocao(m)
+        await self.gm_say(T(bebe, heroi=nome_criatura(m),
+                            bonus=m.get(pref + "_bonus", 0), rodadas=duracao))
+
     def _sincronizar_hp_veneno(self, m):
         """PV máximo do monstro = original - (queda do mod de CON x ND), sem nunca
         passar de 1. Idempotente: recalcula a partir dos efeitos ativos."""
@@ -58343,6 +58435,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 m, {**GRIMORIO["barreira_arcana"], "duracao": "1d6", "duracao_por_nivel": 0}, 1, 1)
         elif effect == "elemental_resistance_potion":
             await self._executar_pocao_protecao_elemental(m, item)
+        elif effect in self.POCOES_ATRIBUTO:
+            await self._aplicar_pocao_atributo_monstro(m, item, effect, val)
         if not veneno_livre:
             self._debitar_acao_mestre(m, "bonus", "item")
         if removed and item in bag:
@@ -63992,6 +64086,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return False
         await self._processar_mods_magia_turno(m)   # Amaldiçoar expira por rodada
         await self._processar_duracao_barreira_arcana(m)
+        await self._processar_buffs_atributo_monstro(m)
         if m.get("type") in {"lobisomem", "lobisomem_alfa"}:
             # Arma o recuo usando os PV antes da cura deste turno: chegar a
             # 5 PV deve iniciar a fuga mesmo se a regeneração subir para 6–7.
