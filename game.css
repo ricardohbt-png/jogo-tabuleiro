@@ -2152,6 +2152,13 @@ body[data-animation-speed="instant"] .city-gateglow { animation-duration:.001ms 
 #hud-mestre .cena-cat small { font-size: .9em; opacity: .85; margin-left: 2px; }
 #hud-mestre .cena-cat:hover, #hud-mestre .cena-cat:focus-visible { background: var(--border2); }
 #hud-mestre .cena-cat.on { color: var(--gold); border-color: var(--gold); background: rgba(var(--gold-rgb),.14); }
+#hud-mestre .mestre-grupo { display: flex; flex-direction: column; gap: 4px; margin-bottom: 4px; }
+#hud-mestre .mestre-grupo-cab { display: flex; align-items: center; gap: 6px; width: 100%; padding: 4px 6px; cursor: pointer;
+  border: 0; border-bottom: 1px solid rgba(var(--gold-rgb),.35); background: rgba(0,0,0,.22); border-radius: 4px 4px 0 0;
+  color: var(--gold); font-size: .68rem; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; text-align: left; }
+#hud-mestre .mestre-grupo-cab .nome { flex: 1; }
+#hud-mestre .mestre-grupo-cab .cont { color: var(--text2); font-weight: 400; text-transform: none; letter-spacing: 0; }
+#hud-mestre .mestre-grupo-cab:hover, #hud-mestre .mestre-grupo-cab:focus-visible { background: rgba(var(--gold-rgb),.14); }
 #hud-mestre .mestre-lista { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
 #hud-mestre .mestre-vazio { color: var(--text2); font-size: .7rem; text-align: center; padding: 8px 0; }
 .mestre-row { display: flex; align-items: center; gap: 6px;

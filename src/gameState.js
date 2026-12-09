@@ -3052,6 +3052,19 @@ const GS = (() => {
       return !q || n(m.name).includes(q) || n(m.type).includes(q);
     });
   }
+  // Agrupa a lista de monstros por sala, na ordem das salas do mapa. Sala sem monstro some;
+  // monstro de sala desconhecida vem depois e quem não tem sala vem por último (room_id null).
+  function agruparMonstros(monstros, salas) {
+    const ordem = new Map(); (salas || []).forEach((r, i) => ordem.set(r.id, { i, role: r.role || null }));
+    const grupos = new Map();
+    for (const m of (monstros || [])) {
+      const id = m.room_id == null ? null : m.room_id;
+      if (!grupos.has(id)) grupos.set(id, { room_id: id, role: (ordem.get(id) || {}).role || null, monstros: [], acordados: 0 });
+      const g = grupos.get(id); g.monstros.push(m); if (m.alertado) g.acordados++;
+    }
+    const pos = g => g.room_id === null ? 2e9 : (ordem.has(g.room_id) ? ordem.get(g.room_id).i : 1e9 + Number(g.room_id));
+    return [...grupos.values()].sort((a, b) => pos(a) - pos(b));
+  }
   function mestreDesfazerMovimento(monsterId) { return send({ type: 'mestre_desfazer_movimento', monster_id: monsterId }); }
   // Fila de iniciativa conduzida pelo Mestre (acao: adiar | pular | agrupar | esconder).
   function mestreFila(acao, monsterId, ligado) { send({ type: 'mestre_fila', acao, monster_id: monsterId, ligado }); }
@@ -5195,6 +5208,7 @@ const GS = (() => {
     mestrePegarItem,
     cenaMonstros,
     cenaItens, CENA_CATEGORIAS, cenaCategoriaEquipa,
+    agruparMonstros,
     mestreCenaCriarMonstro,
     mestrePremioCatalogo,
     mestrePremio,
