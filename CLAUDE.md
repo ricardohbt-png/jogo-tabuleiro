@@ -1,5 +1,9 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Olfato Aguçado e Faro Implacável (2026-12-09)
+
+`_monstro_ignora_ocultacao` (Olfato Aguçado: Lobo Cinzento, Lobo Alfa, Lobisomem, Lobisomem Alfa, Rato Gigante; Faro Implacável: Minotauro e Minotauro de Elite) deixa a criatura mirar, perseguir pelo rastro e (no Mestre) atacar herói oculto por Invisibilidade, Esconder nas Sombras ou Vela; ela ainda precisa de raio e linha de visão. Não tira do herói a vantagem nem o Ataque Furtivo da ocultação (decisão do autor). O Lobo Cinzento tem uma sobrescrita no `monstros_personalizados.json` que vale no jogo: habilidade nova de lobo vai nos dois lugares. Teste: `python -X utf8 tools/test_olfato_agucado.py` (roda a IA real).
+
 ### Atacar invisível (2026-12-08)
 
 Herói: a magia/poção de Invisibilidade (`invisivel_magico`), a Vela (`oculto_vela`) e o Esconder nas Sombras (`invisivel_sombras`) dão **vantagem** no ataque básico (`_modificadores_ataque_heroi`) e no Ataque Giratório; os três também ativam o **Ataque Furtivo** do Ladino (`_verificar_ataque_furtivo`). Quem enxerga pela Visão do Oculto anula os dois. Monstro: `_ocultacao_completa` já dava vantagem e o furtivo de ficha a qualquer ocultação; a IA do Assassino Goblin e do Bandido passou a tratar a invisibilidade mágica como já escondido (antes gastava o turno tentando se esconder), e o Ataque das Sombras do Bugbear (`_ataque_das_sombras_ativo`) liga também com ela. Teste: `python -X utf8 tools/test_invisivel_ataque.py`.
