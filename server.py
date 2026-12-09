@@ -57901,6 +57901,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _cena_autorizada(self, pid):
         return bool(getattr(self, "test_mode", False)) and pid == self.master_pid and self.phase == "playing"
 
+    def _mestre_itens_autorizado(self, pid):
+        """Dar item a um monstro pelo catálogo: só o Mestre, com a partida em andamento (mesa do editor ou partida real)."""
+        return pid == self.master_pid and self.master_pid is not None and self.phase == "playing"
+
     @staticmethod
     def _inteiro(valor):
         if isinstance(valor, bool):
@@ -58093,7 +58097,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.push_state()
 
     async def handle_mestre_cena_dar_item(self, pid, monster_id, item_id, onde):
-        if not self._cena_autorizada(pid):
+        if not self._mestre_itens_autorizado(pid):
             return
         m = self.monsters.get(monster_id)
         base = _DUNGEON_ITEM_CATALOG.get(item_id)
