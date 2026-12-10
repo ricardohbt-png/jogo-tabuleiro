@@ -60,5 +60,47 @@ const dois = (() => { const m = { isMesh: true, material: [new Std(), new Std({ 
 check('mesh com vários materiais converte só os elegíveis', dois[0].roughness < 0.5 && dois[1].transparent === true);
 check('objeto que não é mesh é ignorado', (() => { let ok = true; try { api._plastificarGLB(T, { traverse: f => f({ isMesh: false }) }); } catch (e) { ok = false; } return ok; })());
 
+
+// ── [4] Caixa chanfrada das paredes ─────────────────────────────────────────────
+class Attr { constructor(a, n) { this.array = a; this.itemSize = n; } }
+class Geo { constructor() { this.attrs = {}; } setAttribute(k, v) { this.attrs[k] = v; } }
+const TG = { BufferGeometry: Geo, Float32BufferAttribute: Attr };
+const { api: apiG } = U.executar(SRC, ['_caixaChanfrada'], {});
+const W = 0.97, H = 1.75, D = 0.97, C = 0.05;
+const geo = apiG._caixaChanfrada(TG, W, H, D, C);
+const P = geo.attrs.position.array, N = geo.attrs.normal.array, UV = geo.attrs.uv.array;
+const ntri = P.length / 9;
+check('44 triângulos: 6 faces, 12 tiras de aresta e 8 cantos', ntri === 44);
+check('uma normal e um UV por vértice', N.length === P.length && UV.length / 2 === P.length / 3);
+let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+for (let i = 0; i < P.length; i += 3) for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], P[i + k]); mx[k] = Math.max(mx[k], P[i + k]); }
+check('mesmas dimensões da caixa original', Math.abs(mx[0] - mn[0] - W) < 1e-6 && Math.abs(mx[1] - mn[1] - H) < 1e-6 && Math.abs(mx[2] - mn[2] - D) < 1e-6);
+let todasPraFora = true, unit = true;
+for (let t = 0; t < ntri; t++) {
+  const i = t * 9; const cx = (P[i] + P[i + 3] + P[i + 6]) / 3, cy = (P[i + 1] + P[i + 4] + P[i + 7]) / 3, cz = (P[i + 2] + P[i + 5] + P[i + 8]) / 3;
+  if (N[i] * cx + N[i + 1] * cy + N[i + 2] * cz <= 0) todasPraFora = false;
+  if (Math.abs(Math.hypot(N[i], N[i + 1], N[i + 2]) - 1) > 1e-6) unit = false;
+}
+check('todas as faces apontam para fora (centro da face na direção da normal)', todasPraFora);
+check('normais unitárias', unit);
+// A normal armazenada concorda com a orientação dos vértices (sentido anti-horário visto de fora).
+let ordemOk = true;
+for (let t = 0; t < ntri; t++) {
+  const i = t * 9; const ab = [P[i + 3] - P[i], P[i + 4] - P[i + 1], P[i + 5] - P[i + 2]], ac = [P[i + 6] - P[i], P[i + 7] - P[i + 1], P[i + 8] - P[i + 2]];
+  const n = [ab[1] * ac[2] - ab[2] * ac[1], ab[2] * ac[0] - ab[0] * ac[2], ab[0] * ac[1] - ab[1] * ac[0]];
+  if (n[0] * N[i] + n[1] * N[i + 1] + n[2] * N[i + 2] <= 0) ordemOk = false;
+}
+check('ordem dos vértices coerente com a normal (face visível de fora)', ordemOk);
+check('topo plano continua com normal +Y e UV no intervalo 0 a 1', (() => {
+  let achou = false;
+  for (let t = 0; t < ntri; t++) { const i = t * 9; if (N[i + 1] > 0.999) { achou = true; for (let k = 0; k < 3; k++) { const u = UV[t * 6 + k * 2], v = UV[t * 6 + k * 2 + 1]; if (u < -1e-6 || u > 1 + 1e-6 || v < -1e-6 || v > 1 + 1e-6) return false; } } }
+  return achou;
+})());
+check('o chanfro tem 45° (normal da tira de aresta com duas componentes iguais)', (() => {
+  for (let t = 0; t < ntri; t++) { const i = t * 9; const a = Math.abs(N[i]), b = Math.abs(N[i + 1]), c = Math.abs(N[i + 2]); const q = [a, b, c].filter(x => x > 0.69 && x < 0.72).length; if (q === 2) return true; }
+  return false;
+})());
+check('só o estilo plástico usa a caixa chanfrada', /const wallGeo\s*=\s*_ESTILO_PLASTICO\s*\?\s*_caixaChanfrada/.test(SRC) && /: new T\.BoxGeometry\(TW, WH, TW\)/.test(SRC));
+
 console.log(FAIL ? `\n❌ ${FAIL} falha(s)` : '\n✅ tudo certo');
 process.exit(FAIL ? 1 : 0);
