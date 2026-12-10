@@ -9368,6 +9368,58 @@ function _sobreporPapelao(T, tex){
   return out;
 }
 
+// Caixa com todas as arestas chanfradas (peça de plástico moldada): 6 faces,
+// 12 tiras de aresta e 8 triângulos de canto, com normal plana por face para o
+// chanfro pegar um fio de luz. UV planar, equivalente ao de um BoxGeometry.
+function _caixaChanfrada(T, w, h, d, c){
+  const ext = [w / 2, h / 2, d / 2];
+  const pt = (s, a) => [0, 1, 2].map(i => s[i] * (ext[i] - (i === a ? 0 : c)));
+  const sinais = [-1, 1];
+  const cantos = [];
+  for(const sx of sinais) for(const sy of sinais) for(const sz of sinais) cantos.push([sx, sy, sz]);
+  const pos = [], nor = [], uv = [];
+  const tri = (A, B, C) => {
+    let n = [
+      (B[1] - A[1]) * (C[2] - A[2]) - (B[2] - A[2]) * (C[1] - A[1]),
+      (B[2] - A[2]) * (C[0] - A[0]) - (B[0] - A[0]) * (C[2] - A[2]),
+      (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0]),
+    ];
+    const cx = (A[0] + B[0] + C[0]) / 3, cy = (A[1] + B[1] + C[1]) / 3, cz = (A[2] + B[2] + C[2]) / 3;
+    if(n[0] * cx + n[1] * cy + n[2] * cz < 0){ const t = B; B = C; C = t; n = [-n[0], -n[1], -n[2]]; }
+    const L = Math.hypot(n[0], n[1], n[2]) || 1; n = [n[0] / L, n[1] / L, n[2] / L];
+    const ax = Math.abs(n[0]), ay = Math.abs(n[1]), az = Math.abs(n[2]);
+    for(const P of [A, B, C]){
+      pos.push(P[0], P[1], P[2]); nor.push(n[0], n[1], n[2]);
+      if(ax >= ay && ax >= az) uv.push(P[2] / d + 0.5, P[1] / h + 0.5);
+      else if(ay >= az)        uv.push(P[0] / w + 0.5, P[2] / d + 0.5);
+      else                     uv.push(P[0] / w + 0.5, P[1] / h + 0.5);
+    }
+  };
+  const quad = (A, B, C, D) => { tri(A, B, C); tri(A, C, D); };
+  for(let a = 0; a < 3; a++){                      // faces principais
+    const b = (a + 1) % 3, e = (a + 2) % 3;
+    for(const sa of sinais){
+      const k = (sb, se) => { const s = [0, 0, 0]; s[a] = sa; s[b] = sb; s[e] = se; return pt(s, a); };
+      quad(k(-1, -1), k(1, -1), k(1, 1), k(-1, 1));
+    }
+  }
+  for(let a = 0; a < 3; a++){                      // tiras de aresta
+    for(let b = a + 1; b < 3; b++){
+      const e = 3 - a - b;
+      for(const sa of sinais) for(const sb of sinais){
+        const k = (se, eixo) => { const s = [0, 0, 0]; s[a] = sa; s[b] = sb; s[e] = se; return pt(s, eixo); };
+        quad(k(-1, a), k(-1, b), k(1, b), k(1, a));
+      }
+    }
+  }
+  for(const s of cantos) tri(pt(s, 0), pt(s, 1), pt(s, 2));   // cantos
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3));
+  g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+  return g;
+}
+
 // Troca os materiais de um GLB por plástico acetinado (cor e textura preservadas).
 function _plastificarGLB(T, raiz){
   const conv = m => {
@@ -50614,7 +50666,7 @@ function init3D(state){
   const waterRippleMeshes = [];
   const deepWaterRippleMeshes = [];
   const whirlpoolMeshes = [];
-  const wallGeo  = new T.BoxGeometry(TW, WH, TW);
+  const wallGeo  = _ESTILO_PLASTICO ? _caixaChanfrada(T, TW, WH, TW, 0.05) : new T.BoxGeometry(TW, WH, TW);   // plástico: arestas chanfradas
   function makeDuneWallGeo(gx, gy){
     const r = _rng(((gx * 73856093) ^ (gy * 19349663) ^ 0xD00DE) >>> 0);
     const segs = 14;

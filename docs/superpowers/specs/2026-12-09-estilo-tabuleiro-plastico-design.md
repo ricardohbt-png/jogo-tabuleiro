@@ -6,7 +6,7 @@ O autor quer que o 3D lembre um tabuleiro físico: **chão de papelão impresso*
 ## Objetivos / não-objetivos
 - Objetivo: opção ligável pelo jogador, sem mudar regras, servidor nem arte (PNG/GLB).
 - Objetivo: não pesar mais que o estilo original (a GPU do autor é o gargalo conhecido).
-- Não-objetivo (por ora): bordas chanfradas, mapa de ambiente com reflexos, sombras de contato.
+- Não-objetivo (por ora): mapa de ambiente com reflexos, sombras de contato, borda de papelão nas salas. (Bordas chanfradas nas paredes: feitas, abordagem B.)
 - Anti-objetivo: perder a legibilidade de água, lava, gelo e demais terrenos especiais.
 
 ## Abordagens consideradas
@@ -20,6 +20,7 @@ O autor escolheu fazer uma cópia em estilo A e avaliar antes de ir além.
 - Chão: pisos `pedra*` viram papelão kraft (textura de canvas com fibras, manchas e filete de impressão). Grama, terra e areia ganham véu kraft, escurecimento, fibras e o mesmo filete; os demais terrenos ficam intactos.
 - Paredes: `MeshStandardMaterial` liso (roughness 0,42), sem textura de tijolo, cor do material escurecida a 60%.
 - Decorações GLB: material trocado por `MeshStandardMaterial` (roughness 0,34, metal quase zero); emissivos e transparentes ficam como estão.
+- Paredes e entulho: caixa com arestas chanfradas de 0,05 (`_caixaChanfrada`), 44 triângulos por parede, mesma instância e mesmo material.
 - Luz: exposição a 80%; tocha do herói 4,5 e halo de visão 11 (original 5,5 e 14).
 - Material físico com `clearcoat` foi testado e descartado: deixou o render ~38% mais lento numa mansão com 173 decorações.
 
