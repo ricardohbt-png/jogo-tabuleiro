@@ -102,5 +102,57 @@ check('o chanfro tem 45° (normal da tira de aresta com duas componentes iguais)
 })());
 check('só o estilo plástico usa a caixa chanfrada', /const wallGeo\s*=\s*_ESTILO_PLASTICO\s*\?\s*_caixaChanfrada/.test(SRC) && /: new T\.BoxGeometry\(TW, WH, TW\)/.test(SRC));
 
+
+// ── [5] Reflexos (mapa de ambiente) e sombras de contato ─────────────────────────
+{
+  // _envPlastico é variável de módulo: executa a função real com ela definida no mesmo escopo.
+  const rodar = (envExiste, mats) => {
+    const meshes = mats.map(m => ({ isMesh: true, material: m }));
+    const raiz = { traverse: fn => meshes.forEach(fn) };
+    const corpo = 'let _envPlastico = ' + (envExiste ? '{ id: "env" }' : 'null') + ';\n'
+      + U.funcao(SRC, '_envPlasticoAplicar') + '\n_envPlasticoAplicar(raiz);';
+    new Function('_ENV_INTENSIDADE', 'raiz', corpo)(0.5, raiz);
+    return mats;
+  };
+  const mp = { _plastico: true, envMap: null }, mo = { envMap: null };
+  rodar(true, [mp, mo]);
+  check('o mapa de ambiente vai só para material plastificado', !!mp.envMap && mp.envMap.id === 'env' && mp.envMapIntensity === 0.5 && mp.needsUpdate === true && mo.envMap === null);
+  const mq = { _plastico: true, envMap: null };
+  rodar(false, [mq]);
+  check('sem mapa de ambiente (sem PMREM) o material fica como está', mq.envMap === null);
+}
+check('as paredes plásticas recebem o mapa de ambiente', /MeshStandardMaterial\(\{ roughness:0\.42, metalness:0, envMap:_envPlastico/.test(SRC));
+check('o reflexo é por material (envMap explícito), não scene.environment', !/scene\.environment\s*=/.test(SRC));
+check('o ambiente só nasce no estilo plástico e é reaplicado aos GLB em cache', /if\(_ESTILO_PLASTICO\)\{ try\{ _envPlastico = _criarEnvPlastico/.test(SRC) && /_envPlasticoAplicar\(t\)/.test(SRC));
+
+{
+  class V3 { set(x, y, z) { this.v = [x, y, z]; return this; } }
+  class Mat4 { compose(P, Q, S) { this.p = P.v; this.s = S.v; return this; } }
+  class Inst {
+    constructor(geo, mat, cap) { this.geometry = geo; this.material = mat; this.cap = cap; this.mats = []; this.count = 0; this.instanceMatrix = { count: cap, setUsage() {}, needsUpdate: false }; this.userData = {}; }
+    setMatrixAt(i, m) { this.mats[i] = { p: m.p, s: m.s }; }
+  }
+  const T = {
+    InstancedMesh: Inst, Matrix4: Mat4, Vector3: V3, Quaternion: class {}, DynamicDrawUsage: 1,
+    PlaneGeometry: class { rotateX() {} dispose() {} }, MeshBasicMaterial: class { constructor(o) { Object.assign(this, o); } dispose() {} },
+  };
+  const cena = { removes: [], add() {}, remove(o) { this.removes.push(o); } };
+  const g3 = { T, scene: cena };
+  const { api } = U.executar(SRC, ['_aoAtualizar'], { g3, _aoTextura: () => ({ tex: 1 }) });
+  api._aoAtualizar('aoX', [{ x: 1, y: 0.2, z: 2, w: 1, h: 1 }, { x: 5, y: 0.2, z: 6, w: 2, h: 3 }]);
+  const inst = g3.aoX;
+  check('cria uma instância por peça, com o halo 0,64 maior que o footprint', !!inst && inst.count === 2 && inst.mats[1].s[0] === 2.64 && inst.mats[1].s[2] === 3.64);
+  check('a sombra de contato é transparente, sem escrever profundidade', inst.material.transparent === true && inst.material.depthWrite === false);
+  check('o halo fica na posição da peça', inst.mats[0].p[0] === 1 && inst.mats[0].p[2] === 2);
+  api._aoAtualizar('aoX', []);
+  check('lista vazia zera a contagem sem desenhar nada', g3.aoX.count === 0);
+  const antes = g3.aoX;
+  api._aoAtualizar('aoX', new Array(200).fill(0).map((_, i) => ({ x: i, y: 0, z: 0, w: 1, h: 1 })));
+  check('lista maior que a capacidade recria a instância e remove a antiga da cena', g3.aoX !== antes && cena.removes.includes(antes) && g3.aoX.count === 200);
+  check('sem g3 não faz nada (3D ainda não iniciado)', (() => { const { api: a2 } = U.executar(SRC, ['_aoAtualizar'], { g3: null }); try { a2._aoAtualizar('aoX', [{ x: 0, y: 0, z: 0, w: 1, h: 1 }]); return true; } catch (e) { return false; } })());
+}
+check('as sombras de contato só são montadas no estilo plástico', (() => { const f = U.funcao(SRC, '_rebuildTileInstances'); const i = f.indexOf("_aoAtualizar('aoParedes'"); return i > 0 && f.lastIndexOf('if(_ESTILO_PLASTICO)', i) > 0; })() && /if\(_ESTILO_PLASTICO\) _aoAtualizar\('aoDecor', _aoDec\)/.test(SRC));
+check('decoração pisável, de chão e de parede não projeta sombra de contato', /!d\.pisavel && d\.special !== 'floor' && d\.special !== 'wall'/.test(SRC));
+
 console.log(FAIL ? `\n❌ ${FAIL} falha(s)` : '\n✅ tudo certo');
 process.exit(FAIL ? 1 : 0);
