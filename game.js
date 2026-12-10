@@ -9301,9 +9301,24 @@ const _ESTILO_PLASTICO = (() => {
   } catch (e) { return false; }
 })();
 
+// Atlas das peças de papelão: a arte impressa ocupa o quadrado de cima (v de 0,2 a 1) e a
+// borda do papelão (flautas do miolo ondulado entre duas capas lisas) a faixa de baixo
+// (v de 0 a 0,2), usada nas laterais e nos chanfros da peça.
+const ATLAS_BORDA = 0.2;
+function _pintarBordaPapelao(c, W, y0, hh){
+  const k = W / 512, liner = hh * 0.16;
+  c.fillStyle = '#a98558'; c.fillRect(0, y0, W, hh);
+  for(let x = 0, i = 0; x < W; x += 3 * k, i++){      // flautas do miolo (vistas de topo)
+    c.fillStyle = i % 2 ? 'rgba(92,62,34,.40)' : 'rgba(222,192,148,.32)';
+    c.fillRect(x, y0 + liner, 1.6 * k, hh - 2 * liner);
+  }
+  c.fillStyle = 'rgba(74,48,26,.50)'; c.fillRect(0, y0, W, liner); c.fillRect(0, y0 + hh - liner, W, liner);   // capas lisas
+  c.fillStyle = 'rgba(236,208,166,.30)'; c.fillRect(0, y0 + liner, W, Math.max(1, k));
+}
+
 // Textura de papelão kraft: fibras, manchas leves e filete de impressão na borda.
 function _texPapelao(T){
-  const S = 512, cv = document.createElement('canvas'); cv.width = cv.height = S;
+  const S = 512, HB = S * ATLAS_BORDA / (1 - ATLAS_BORDA), cv = document.createElement('canvas'); cv.width = S; cv.height = S + HB;
   const c = cv.getContext('2d');
   c.fillStyle = '#b8966b'; c.fillRect(0, 0, S, S);
   let seed = 90210; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
@@ -9326,8 +9341,10 @@ function _texPapelao(T){
   }
   c.strokeStyle = 'rgba(70,46,24,.55)'; c.lineWidth = 6; c.strokeRect(3, 3, S - 6, S - 6);   // filete de impressão
   c.strokeStyle = 'rgba(224,196,150,.35)'; c.lineWidth = 2; c.strokeRect(10, 10, S - 20, S - 20);
+  _pintarBordaPapelao(c, S, S, HB);
   const tex = new T.CanvasTexture(cv);
   tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.anisotropy = 4;
+  tex._atlas = true;
   return tex;
 }
 
@@ -9337,8 +9354,8 @@ const _papelaoSobreCache = new Map();
 function _sobreporPapelao(T, tex){
   if(!tex || !tex.image || !tex.image.width) return tex;
   if(_papelaoSobreCache.has(tex)) return _papelaoSobreCache.get(tex);
-  const S = tex.image.width, cv = document.createElement('canvas'); cv.width = cv.height = S;
-  const c = cv.getContext('2d'); c.drawImage(tex.image, 0, 0, S, tex.image.height ? tex.image.height : S);
+  const S = tex.image.width, HB = S * ATLAS_BORDA / (1 - ATLAS_BORDA), cv = document.createElement('canvas'); cv.width = S; cv.height = S + HB;
+  const c = cv.getContext('2d'); c.drawImage(tex.image, 0, 0, S, S);
   const k = S / 256;
   c.fillStyle = 'rgba(176,140,96,.12)'; c.fillRect(0, 0, S, S);     // véu kraft
   c.globalCompositeOperation = 'multiply'; c.fillStyle = 'rgb(176,178,168)'; c.fillRect(0, 0, S, S); c.globalCompositeOperation = 'source-over';   // escurece o desenho
@@ -9359,7 +9376,9 @@ function _sobreporPapelao(T, tex){
   }
   c.strokeStyle = 'rgba(70,46,24,.50)'; c.lineWidth = 2.2 * k; c.strokeRect(1.1 * k, 1.1 * k, S - 2.2 * k, S - 2.2 * k);   // filete de impressão
   c.strokeStyle = 'rgba(224,196,150,.32)'; c.lineWidth = 1 * k; c.strokeRect(3.6 * k, 3.6 * k, S - 7.2 * k, S - 7.2 * k);
+  _pintarBordaPapelao(c, S, S, HB);
   const out = new T.CanvasTexture(cv);
+  out._atlas = true;
   out.wrapS = tex.wrapS; out.wrapT = tex.wrapT; out.anisotropy = tex.anisotropy || 4;
   out.repeat.copy(tex.repeat); out.offset.copy(tex.offset);
   if(tex.encoding !== undefined) out.encoding = tex.encoding;
@@ -9371,7 +9390,7 @@ function _sobreporPapelao(T, tex){
 // Caixa com todas as arestas chanfradas (peça de plástico moldada): 6 faces,
 // 12 tiras de aresta e 8 triângulos de canto, com normal plana por face para o
 // chanfro pegar um fio de luz. UV planar, equivalente ao de um BoxGeometry.
-function _caixaChanfrada(T, w, h, d, c){
+function _caixaChanfrada(T, w, h, d, c, atlas){
   const ext = [w / 2, h / 2, d / 2];
   const pt = (s, a) => [0, 1, 2].map(i => s[i] * (ext[i] - (i === a ? 0 : c)));
   const sinais = [-1, 1];
@@ -9390,7 +9409,11 @@ function _caixaChanfrada(T, w, h, d, c){
     const ax = Math.abs(n[0]), ay = Math.abs(n[1]), az = Math.abs(n[2]);
     for(const P of [A, B, C]){
       pos.push(P[0], P[1], P[2]); nor.push(n[0], n[1], n[2]);
-      if(ax >= ay && ax >= az) uv.push(P[2] / d + 0.5, P[1] / h + 0.5);
+      if(atlas){                                  // topo e fundo: arte (v de 0,2 a 1); laterais e chanfros: borda (v de 0 a 0,2)
+        if(ay > 0.95) uv.push(P[0] / w + 0.5, ATLAS_BORDA + (P[2] / d + 0.5) * (1 - ATLAS_BORDA));
+        else uv.push(ax >= az ? P[2] / d + 0.5 : P[0] / w + 0.5, (P[1] / h + 0.5) * ATLAS_BORDA);
+      }
+      else if(ax >= ay && ax >= az) uv.push(P[2] / d + 0.5, P[1] / h + 0.5);
       else if(ay >= az)        uv.push(P[0] / w + 0.5, P[2] / d + 0.5);
       else                     uv.push(P[0] / w + 0.5, P[1] / h + 0.5);
     }
@@ -50702,6 +50725,8 @@ function init3D(state){
   }
 
   const floorGeo = new T.BoxGeometry(TW, TH, TW);
+  // Plástico: a peça de piso de papelão tem borda chanfrada com as flautas do papelão à mostra.
+  const floorGeoPapel = _ESTILO_PLASTICO ? _caixaChanfrada(T, TW, TH, TW, 0.03, true) : null;
   // Pisos comuns mantêm a fresta de peça de tabuleiro. A água, por outro
   // lado, encosta exatamente na célula vizinha para parecer uma superfície
   // contínua, mesmo quando é construída com várias casas do mapa.
@@ -51456,7 +51481,8 @@ function init3D(state){
           skyMats.push(mat);
         }
         mesh = new T.Mesh((isWater3 || isWhirlpool3 || isDeepWhirlpool3 || isLava3 || isSwamp3 || isSky3)
-          ? (isSky3 ? skyFloorGeo : isLava3 ? lavaFloorGeo : isSwamp3 ? swampFloorGeo : waterFloorGeo) : floorGeo, mat);
+          ? (isSky3 ? skyFloorGeo : isLava3 ? lavaFloorGeo : isSwamp3 ? swampFloorGeo : waterFloorGeo)
+          : (floorGeoPapel && mat.map && mat.map._atlas) ? floorGeoPapel : floorGeo, mat);
         const terrainTop = TH + elev3 * TERRENO_ELEVACAO_STEP_3D;
         const terrainHeight = elev3 >= 0 ? Math.max(TH * 0.5, terrainTop) : TH;
         mesh.scale.y = terrainHeight / TH;

@@ -154,5 +154,39 @@ check('o ambiente só nasce no estilo plástico e é reaplicado aos GLB em cache
 check('as sombras de contato só são montadas no estilo plástico', (() => { const f = U.funcao(SRC, '_rebuildTileInstances'); const i = f.indexOf("_aoAtualizar('aoParedes'"); return i > 0 && f.lastIndexOf('if(_ESTILO_PLASTICO)', i) > 0; })() && /if\(_ESTILO_PLASTICO\) _aoAtualizar\('aoDecor', _aoDec\)/.test(SRC));
 check('decoração pisável, de chão e de parede não projeta sombra de contato', /!d\.pisavel && d\.special !== 'floor' && d\.special !== 'wall'/.test(SRC));
 
+
+// ── [6] Borda de papelão nas peças de piso (atlas: arte em cima, borda embaixo) ─────────
+{
+  const ATLAS = 0.2;
+  const { api: apiA } = U.executar(SRC, ['_caixaChanfrada'], { ATLAS_BORDA: ATLAS });
+  const g = apiA._caixaChanfrada(TG, 0.97, 0.22, 0.97, 0.03, true);
+  const P2 = g.attrs.position.array, N2 = g.attrs.normal.array, UV2 = g.attrs.uv.array;
+  const nt = P2.length / 9;
+  check('piso: 44 triângulos e UV sempre dentro de 0 a 1', nt === 44 && Array.from(UV2).every(v => v >= -1e-6 && v <= 1 + 1e-6));
+  let topoOk = true, ladoOk = true, topos = 0, lados = 0;
+  for (let t = 0; t < nt; t++) {
+    const ny = Math.abs(N2[t * 9 + 1]);
+    for (let k = 0; k < 3; k++) {
+      const v = UV2[t * 6 + k * 2 + 1];
+      if (ny > 0.95) { topos++; if (v < ATLAS - 1e-6) topoOk = false; }
+      else { lados++; if (v > ATLAS + 1e-6) ladoOk = false; }
+    }
+  }
+  check('topo e fundo leem a arte impressa (v de 0,2 a 1)', topos > 0 && topoOk);
+  check('laterais e chanfros leem a borda do papelão (v de 0 a 0,2)', lados > 0 && ladoOk);
+  const sem = apiA._caixaChanfrada(TG, 0.97, 0.22, 0.97, 0.03, false);
+  check('sem atlas o UV continua o planar de antes (parede)', Array.from(sem.attrs.uv.array).some(v => v > ATLAS + 0.1));
+
+  // a faixa da borda é pintada só dentro da própria faixa
+  const chamadas = [];
+  const ctx2 = { fillStyle: '', fillRect: (x, y, w, h) => chamadas.push([x, y, w, h]) };
+  const { api: apiB } = U.executar(SRC, ['_pintarBordaPapelao'], {});
+  apiB._pintarBordaPapelao(ctx2, 512, 512, 128);
+  check('a borda é desenhada só na faixa de baixo do atlas', chamadas.length > 10 && chamadas.every(([x, y, w, h]) => y >= 512 && y + h <= 640 + 1e-6 && x >= 0 && x + w <= 512 + 1e-6));
+}
+check('o piso de papelão usa a geometria chanfrada só quando a textura é do atlas', /floorGeoPapel\s*&&\s*mat\.map\s*&&\s*mat\.map\._atlas/.test(SRC));
+check('as texturas de papelão se marcam como atlas (r128 não tem userData em Texture)', /tex\._atlas = true/.test(SRC) && /out\._atlas = true/.test(SRC) && !/\.userData\.atlas/.test(SRC));
+check('a geometria de piso chanfrada só existe no estilo plástico', /const floorGeoPapel = _ESTILO_PLASTICO \? _caixaChanfrada\(T, TW, TH, TW, 0\.03, true\) : null/.test(SRC));
+
 console.log(FAIL ? `\n❌ ${FAIL} falha(s)` : '\n✅ tudo certo');
 process.exit(FAIL ? 1 : 0);
