@@ -11903,6 +11903,22 @@ window.LANG_INTERFACE = {
     "en": "All",
     "pt": "Todas"
   },
+  "ui.menu.estilo": {
+    "en": "Visual style",
+    "pt": "Estilo visual"
+  },
+  "ui.menu.estilo.original": {
+    "en": "Original",
+    "pt": "Original"
+  },
+  "ui.menu.estilo.plastico": {
+    "en": "Plastic board game",
+    "pt": "Tabuleiro de plástico"
+  },
+  "ui.menu.estilo_dica": {
+    "en": "Cardboard floors, plastic walls and decorations. Reloads the page.",
+    "pt": "Chão de papelão, paredes e decorações de plástico. Recarrega a página."
+  },
   "ui.menu.intencao_dica": {
     "en": "Shows arrows for who each monster would attack right now. Press T to cycle.",
     "pt": "Mostra setas de quem cada monstro atacaria agora. Tecla T alterna."

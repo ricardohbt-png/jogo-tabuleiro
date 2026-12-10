@@ -9288,6 +9288,104 @@ function _setVisaoCompPref(on){
   if(st) renderMap(st);
 }
 
+// ── Estilo visual "tabuleiro de plástico" (PROTÓTIPO, opcional) ───────────────
+// Chão = papelão impresso; paredes e decorações = plástico acetinado. Liga com
+// ?estilo=plastico na URL (fica salvo) e desliga com ?estilo=original. O estilo
+// original continua sendo o padrão e nada muda sem a opção.
+const _ESTILO_KEY = 'lfh_estilo_visual';
+const _ESTILO_PLASTICO = (() => {
+  try {
+    const q = new URLSearchParams(location.search).get('estilo');
+    if (q === 'plastico' || q === 'original') localStorage.setItem(_ESTILO_KEY, q);
+    return localStorage.getItem(_ESTILO_KEY) === 'plastico';
+  } catch (e) { return false; }
+})();
+
+// Textura de papelão kraft: fibras, manchas leves e filete de impressão na borda.
+function _texPapelao(T){
+  const S = 512, cv = document.createElement('canvas'); cv.width = cv.height = S;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#b8966b'; c.fillRect(0, 0, S, S);
+  let seed = 90210; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  for(let i = 0; i < 260; i++){                       // manchas largas e suaves
+    const x = rnd() * S, y = rnd() * S, r = 20 + rnd() * 60;
+    const g = c.createRadialGradient(x, y, 0, x, y, r);
+    const claro = rnd() > 0.5;
+    g.addColorStop(0, claro ? 'rgba(214,186,146,.16)' : 'rgba(110,80,48,.12)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  for(let i = 0; i < 2600; i++){                      // fibras curtas
+    const x = rnd() * S, y = rnd() * S, a = (rnd() - 0.5) * 0.9, l = 4 + rnd() * 14;
+    c.strokeStyle = rnd() > 0.5 ? 'rgba(236,212,172,.30)' : 'rgba(92,64,36,.22)';
+    c.lineWidth = 0.6 + rnd() * 0.8;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke();
+  }
+  for(let y = 0; y < S; y += 7){                      // ondulação do miolo ondulado
+    c.fillStyle = 'rgba(80,56,30,.06)'; c.fillRect(0, y, S, 2);
+  }
+  c.strokeStyle = 'rgba(70,46,24,.55)'; c.lineWidth = 6; c.strokeRect(3, 3, S - 6, S - 6);   // filete de impressão
+  c.strokeStyle = 'rgba(224,196,150,.35)'; c.lineWidth = 2; c.strokeRect(10, 10, S - 20, S - 20);
+  const tex = new T.CanvasTexture(cv);
+  tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.anisotropy = 4;
+  return tex;
+}
+
+// Textura de terreno "impressa em papelão": mantém o desenho (grama, terra) e
+// sobrepõe fibras e um véu kraft leve. Cache por textura de origem.
+const _papelaoSobreCache = new Map();
+function _sobreporPapelao(T, tex){
+  if(!tex || !tex.image || !tex.image.width) return tex;
+  if(_papelaoSobreCache.has(tex)) return _papelaoSobreCache.get(tex);
+  const S = tex.image.width, cv = document.createElement('canvas'); cv.width = cv.height = S;
+  const c = cv.getContext('2d'); c.drawImage(tex.image, 0, 0, S, tex.image.height ? tex.image.height : S);
+  const k = S / 256;
+  c.fillStyle = 'rgba(176,140,96,.12)'; c.fillRect(0, 0, S, S);     // véu kraft
+  c.globalCompositeOperation = 'multiply'; c.fillStyle = 'rgb(176,178,168)'; c.fillRect(0, 0, S, S); c.globalCompositeOperation = 'source-over';   // escurece o desenho
+  let seed = 4242; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  for(let i = 0; i < 70; i++){                                         // manchas largas do papel
+    const x = rnd() * S, y = rnd() * S, r = (14 + rnd() * 40) * k;
+    const g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, rnd() > 0.5 ? 'rgba(220,190,148,.14)' : 'rgba(96,66,38,.12)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  const n = Math.round(S * S / 55);
+  for(let i = 0; i < n; i++){                                          // fibras bem visíveis
+    const x = rnd() * S, y = rnd() * S, a = (rnd() - 0.5) * 0.9, l = (6 + rnd() * 18) * k;
+    c.strokeStyle = rnd() > 0.5 ? 'rgba(240,216,178,.40)' : 'rgba(84,58,32,.30)';
+    c.lineWidth = (1 + rnd() * 1.1) * k;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke();
+  }
+  c.strokeStyle = 'rgba(70,46,24,.50)'; c.lineWidth = 2.2 * k; c.strokeRect(1.1 * k, 1.1 * k, S - 2.2 * k, S - 2.2 * k);   // filete de impressão
+  c.strokeStyle = 'rgba(224,196,150,.32)'; c.lineWidth = 1 * k; c.strokeRect(3.6 * k, 3.6 * k, S - 7.2 * k, S - 7.2 * k);
+  const out = new T.CanvasTexture(cv);
+  out.wrapS = tex.wrapS; out.wrapT = tex.wrapT; out.anisotropy = tex.anisotropy || 4;
+  out.repeat.copy(tex.repeat); out.offset.copy(tex.offset);
+  if(tex.encoding !== undefined) out.encoding = tex.encoding;
+  if(tex.colorSpace) out.colorSpace = tex.colorSpace;
+  _papelaoSobreCache.set(tex, out);
+  return out;
+}
+
+// Troca os materiais de um GLB por plástico acetinado (cor e textura preservadas).
+function _plastificarGLB(T, raiz){
+  const conv = m => {
+    if(!m || !m.isMeshStandardMaterial || m.isMeshPhysicalMaterial || m.transparent) return m;
+    if(m.emissive && m.emissiveIntensity > 0.3 && (m.emissive.r + m.emissive.g + m.emissive.b) > 0.05) return m;   // chama/luz
+    const p = new T.MeshStandardMaterial({
+      color: m.color.clone(), map: m.map, normalMap: m.normalMap, vertexColors: m.vertexColors,
+      side: m.side, roughness: 0.34, metalness: Math.min(0.1, (m.metalness || 0) * 0.2),
+    });
+    p.name = m.name;
+    return p;
+  };
+  raiz.traverse(o => {
+    if(!o.isMesh) return;
+    o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material);
+  });
+}
+
 // ── Intenção dos monstros ────────────────────────────────────────────────────
 // O servidor prevê (prever_intencoes); aqui só se desenha. Modos: off | grupo
 // (padrão: só quem alcança alguém) | todas. Preferência por navegador.
@@ -40343,6 +40441,10 @@ function _audioPanelEnsure(){
     +       '<option value="off" data-i18n="ui.menu.intencao.off">Desligada</option>'
     +       '<option value="grupo" data-i18n="ui.menu.intencao.grupo">Ameaças ao meu grupo</option>'
     +       '<option value="todas" data-i18n="ui.menu.intencao.todas">Todas</option></select></label>'
+    +     '<label class="cfg-access-check"><span data-i18n="ui.menu.estilo">Estilo visual</span> <select id="cfg-estilo-sel">'
+    +       '<option value="original" data-i18n="ui.menu.estilo.original">Original</option>'
+    +       '<option value="plastico" data-i18n="ui.menu.estilo.plastico">Tabuleiro de plástico</option></select></label>'
+    +     '<small data-i18n="ui.menu.estilo_dica" style="display:block;margin:2px 0 6px;opacity:.7;font-size:.7rem;">Chão de papelão, paredes e decorações de plástico. Recarrega a página.</small>'
     +     '<label class="cfg-access-check"><span data-i18n="ui.menu.bussola">Direção ao encerrar o turno</span> <select id="cfg-bussola-sel">'
     +       '<option value="combate" data-i18n="ui.menu.bussola.combate">Só em combate</option>'
     +       '<option value="sempre" data-i18n="ui.menu.bussola.sempre">Sempre</option>'
@@ -40452,6 +40554,14 @@ function _audioPanelEnsure(){
   };
   wrap.querySelector('#cfg-intencao-sel').value = _intencaoModo;
   wrap.querySelector('#cfg-intencao-sel').onchange = (e) => { _setIntencaoModo(e.target.value); };
+  wrap.querySelector('#cfg-estilo-sel').value = _ESTILO_PLASTICO ? 'plastico' : 'original';
+  wrap.querySelector('#cfg-estilo-sel').onchange = (e) => {
+    try {
+      localStorage.setItem(_ESTILO_KEY, e.target.value === 'plastico' ? 'plastico' : 'original');
+      const u = new URL(location.href); u.searchParams.delete('estilo');   // o parâmetro da URL tem prioridade sobre a escolha
+      location.href = u.toString();
+    } catch(err) { location.reload(); }
+  };
   wrap.querySelector('#cfg-avisos-cond-sel').value = _avisosCondModo;
   wrap.querySelector('#cfg-avisos-cond-sel').onchange = (e) => { _setAvisosCondModo(e.target.value); };
   wrap.querySelector('#cfg-bussola-sel').value = _bussolaModo;
@@ -50281,7 +50391,7 @@ function init3D(state){
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type    = T.PCFShadowMap   /* PCF simples: ~igual visualmente, bem mais barato que PCFSoft */;
   renderer.toneMapping       = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = AMB.exposure;
+  renderer.toneMappingExposure = _ESTILO_PLASTICO ? AMB.exposure * 0.8 : AMB.exposure;
   // Absolute-fill so canvas covers the full map-wrap area (including 8px padding)
   Object.assign(renderer.domElement.style, {
     display: 'block', position: 'absolute',
@@ -50332,15 +50442,20 @@ function init3D(state){
   // Textures are in mid-gray range so material.color tints them to final hue.
   // wallBaseMat uses the same texture as roughnessMap so block faces catch light
   // differently from mortar gaps — creates tactile stone surface feel.
-  const floorBaseMat = new T.MeshStandardMaterial({
-    map:floorTex, bumpMap:floorTex, bumpScale:VC.floor.bumpScale ?? 0.035,
-    roughness:VC.floor.roughness ?? 0.86, metalness:0.03
-  });
-  const wallBaseMat  = new T.MeshStandardMaterial({
-    map:wallTex, bumpMap:wallTex, roughnessMap:wallTex,
-    bumpScale:VC.wall.bumpScale ?? 0.045,
-    roughness:VC.wall.roughness ?? 0.88, metalness:0.04
-  });
+  const _papelaoTex = _ESTILO_PLASTICO ? _texPapelao(T) : null;
+  const floorBaseMat = _ESTILO_PLASTICO
+    ? new T.MeshStandardMaterial({ map:_papelaoTex, bumpMap:_papelaoTex, bumpScale:0.02, roughness:0.97, metalness:0 })
+    : new T.MeshStandardMaterial({
+        map:floorTex, bumpMap:floorTex, bumpScale:VC.floor.bumpScale ?? 0.035,
+        roughness:VC.floor.roughness ?? 0.86, metalness:0.03
+      });
+  const wallBaseMat  = _ESTILO_PLASTICO
+    ? new T.MeshStandardMaterial({ roughness:0.42, metalness:0 })
+    : new T.MeshStandardMaterial({
+        map:wallTex, bumpMap:wallTex, roughnessMap:wallTex,
+        bumpScale:VC.wall.bumpScale ?? 0.045,
+        roughness:VC.wall.roughness ?? 0.88, metalness:0.04
+      });
 
   // Textura de canvas por material (cache por id). Usa os MESMOS painters do 2D
   // para a aparência 2D/3D coincidir. Materiais "de pedra" (cinza/normal/negra)
@@ -50631,7 +50746,7 @@ function init3D(state){
   scene.add(pawnLight);
 
   // Player-carried torch — warm flicker, follows player each frame.
-  const torch = new T.PointLight(0xff9520, 5.5, 14.0, 1.8);
+  const torch = new T.PointLight(0xff9520, _ESTILO_PLASTICO ? 4.5 : 5.5, 14.0, 1.8);
   // SEM sombra: sombra de PointLight é um cubemap — 6 renders da cena inteira por
   // frame — e esta luz acompanha o peão, então nada é reaproveitável entre frames.
   // Medido no mapa 44×40 revelado: 4,8 ms/frame (21% do quadro) e 561 draw calls
@@ -50642,7 +50757,7 @@ function init3D(state){
   // Vision lamp — bright white-warm fill ensuring clear sight within ~3 tiles.
   // No shadows (performance), positioned at eye-level so it lights miniatures well.
   // Decay=1.6 gives smooth falloff: bright at <2 tiles, dim at 4, invisible at 5.
-  const visionLamp = new T.PointLight(0xfff8e8, 14.0, 9.0, 1.4);  // large bright halo around player
+  const visionLamp = new T.PointLight(0xfff8e8, _ESTILO_PLASTICO ? 11.0 : 14.0, 9.0, 1.4);  // large bright halo around player
   scene.add(visionLamp);
 
   // ── WALL-SCONCE ANCHORS (posições de luz; iluminadas pelo POOL fixo) ─────────
@@ -51055,8 +51170,10 @@ function init3D(state){
         const isSwamp3 = mid3==='pantano';
         const isPitch3 = mid3==='piche';
         const isSky3 = mid3==='ceu_abismo';
-        const baseFtex = makeMaterialTex(mid3);
-        const ftex = isSky3 && baseFtex ? baseFtex.clone() : baseFtex;
+        const baseFtex = (_ESTILO_PLASTICO && (mid3 === 'grama' || mid3 === 'terra' || mid3 === 'areia_deserto'))
+          ? _sobreporPapelao(T, makeMaterialTex(mid3)) : makeMaterialTex(mid3);
+        const _pedraPapelao = _ESTILO_PLASTICO && /^pedra/.test(mid3);   // plástico: pisos de pedra viram papelão
+        const ftex = _pedraPapelao ? null : (isSky3 && baseFtex ? baseFtex.clone() : baseFtex);
         if(isSky3 && ftex){
           const period = 10;
           ftex.repeat.set(1 / period, 1 / period);
@@ -51073,6 +51190,8 @@ function init3D(state){
           mat = floorBaseMat.clone();
           const jit = jitQ * VC.floor.baseVariance;
           mat.color.setRGB(mc[0]+jit, mc[1]+jit, mc[2]+jit);
+          if(_ESTILO_PLASTICO && !ftex) mat.color.setRGB(0.38 + jit, 0.38 + jit, 0.38 + jit);
+          if(_pedraPapelao && mid3 === 'pedra_negra') mat.color.multiplyScalar(0.65);   // papelão mais escuro/queimado   // papelão mantém a cor kraft
           if(ftex){
             mat.map = ftex; mat.color.setRGB(1,1,1);
             mat.bumpMap = ftex;
@@ -51230,6 +51349,7 @@ function init3D(state){
           // Cor base por material (default pedra_normal); jitter por casa preserva o relevo.
           const jw = jwQ*VC.wall.variance;
           mat.color.setRGB(wc[0]+jw, wc[1]+jw, wc[2]+jw);
+          if(_ESTILO_PLASTICO && !wtex) mat.color.multiplyScalar(0.60);   // plástico liso: sem a textura de tijolo, escurece para não estourar
           if(wtex){
             mat.map = wtex; mat.color.setRGB(1,1,1); mat.bumpMap = wtex;
             mat.bumpScale = (matId3 === 'duna_deserto' || matId3 === 'duna_neve') ? 0.018
@@ -54603,6 +54723,7 @@ function _loadDecorGLB(T, path, cb, assetType='decor'){   // assetType: rótulo 
         template.traverse(o => {
           if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
         });
+        if(_ESTILO_PLASTICO && assetType === 'decor') _plastificarGLB(T, template);
         _decorGLBCache[path] = template;
         _decorGLBQueue[path].forEach(fn => fn(template));
         delete _decorGLBQueue[path];
