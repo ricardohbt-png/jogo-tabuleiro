@@ -137,7 +137,9 @@ LICAO_VERBOS  = ("mover_ate", "abrir_porta", "atacar", "matar",
                  # Mecanismo (decoração) que desliga armadilhas autoradas.
                  "desativar_armadilha",
                  # end_turn com uma direção válida escolhida na bússola.
-                 "escolher_direcao")
+                 "escolher_direcao",
+                 # Clique direito num inimigo abre a ficha (Conhecimento das Lendas do Bardo).
+                 "inspecionar_monstro")
 # Verbos cujo alvo é uma casa [x,y]; nos demais o alvo é uma string
 # (tipo do monstro, para atacar/matar; id do item, para pegar/equipar).
 LICAO_VERBOS_CASA = ("mover_ate", "abrir_porta", "guiar_refem")
@@ -23849,6 +23851,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             level, source = _bestiary_level(kills), "bestiary"
         await self.send_to(pid, {"type": "monster_knowledge_state", "monster_id": str(monster["id"]),
                                  "level": level, "knowledge_source": source})
+        # Lição do Campo de Treinamento; sem lição pendente é um no-op.
+        await self._licao_evento(player, "inspecionar_monstro", alvo=monster.get("type"))
 
     async def handle_open_quarto(self, pid, owner=None):
         p = self.players.get(pid)

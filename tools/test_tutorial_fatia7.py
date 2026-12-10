@@ -45,7 +45,7 @@ class BonecoPalhaTests(unittest.TestCase):
     def test_sala_dos_consumiveis_tem_palha_para_o_oleo_e_bonecos_para_o_veneno(self):
         sala = next(r for r in D["rooms"] if r["id"] == SALA_CONSUMIVEIS)
         dentro = lambda pos: sala["x"] <= pos[0] < sala["x"] + sala["w"] and sala["y"] <= pos[1] < sala["y"] + sala["h"]
-        palha = [m for m in D["monsters"] if m["type"] == "boneco_palha"]
+        palha = [m for m in D["monsters"] if m["type"] == "boneco_palha" and m["room_id"] != 43]  # a 43 é a sala do Bardo (fatia 24)
         treino = [m for m in D["monsters"] if m["type"] == "boneco_treino_veneno" and dentro(m["pos"])]
         self.assertGreaterEqual(len(palha), 2)                # folga se um morrer a golpe de espada
         self.assertGreaterEqual(len(treino), 3)               # folga para o veneno
@@ -74,7 +74,7 @@ class OleoNoServidorTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(p["licao_atual"], "fala_30")
         p["bag"] = [{"id": "frasco_oleo", "name": "Frasco de Óleo Incendiário", "emoji": "🔥",
                      "item_slot": "bag", "effect": "throwable"}]
-        palha = next(m for m in r.monsters.values() if m["type"] == "boneco_palha" and m["hp"] > 0)
+        palha = next(m for m in r.monsters.values() if m["type"] == "boneco_palha" and m["hp"] > 0 and m["room_id"] == SALA_CONSUMIVEIS)
         # pior caso do jogador: acerta sem crítico e rola o mínimo de dano
         with patch.object(S.random, "randint", return_value=10), patch.object(S, "roll_dice", return_value=1):
             await r.handle_throw_item(p["id"], {"item_id": "frasco_oleo", "target_id": palha["id"]})

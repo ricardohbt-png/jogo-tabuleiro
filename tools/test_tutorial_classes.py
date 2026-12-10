@@ -19,7 +19,7 @@ POR_CLASSE = {
               "treino_veneno", "treino_veneno_golpe", "treino_criar"],
     "cleric": ["fala_11", "fala_12", "treino_cura", "treino_cura_area", "treino_purificar", "treino_ressuscitar"],
     "bard": ["fala_13", "fala_14", "treino_cancao", "treino_cancao_manter", "treino_cancao_parar",
-             "treino_provocar", "treino_harpa", "treino_nota_cortante", "treino_alaude"],
+             "treino_provocar", "treino_harpa", "treino_nota_cortante", "treino_alaude", "treino_lendas"],
     "paladin": ["fala_15", "fala_16", "treino_refem", "treino_protetor", "treino_maos", "treino_sagrado",
                 "treino_sagrado_golpe", "treino_regen", "treino_luz"],
 }
