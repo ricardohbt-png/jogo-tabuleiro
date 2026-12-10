@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Mini servidor de upload p/ capturas do visualizador 3D (uso em dev apenas)."""
 import base64
+import os
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
@@ -10,12 +12,20 @@ DESTINO.mkdir(exist_ok=True)
 
 class H(BaseHTTPRequestHandler):
     def do_POST(self):
-        nome = self.path.strip('/').replace('..', '').replace('/', '_') or 'shot'
+        # só letras, números, ponto, hífen e sublinhado: nada de separador de pasta nem '..'
+        nome = re.sub(r'[^A-Za-z0-9_-]', '_', self.path.strip('/')) or 'shot'
         tam = int(self.headers.get('Content-Length', 0))
         dados = self.rfile.read(tam).decode()
         if ',' in dados:
             dados = dados.split(',', 1)[1]
-        (DESTINO / f"{nome}.jpg").write_bytes(base64.b64decode(dados))
+        base = os.path.realpath(str(DESTINO))
+        alvo = os.path.realpath(os.path.join(base, nome + '.jpg'))
+        if not alvo.startswith(base + os.sep):   # nunca grava fora da pasta de capturas
+            self.send_response(400)
+            self.end_headers()
+            return
+        with open(alvo, 'wb') as arq:
+            arq.write(base64.b64decode(dados))
         self.send_response(200)
         self.send_header('Access-Control-Allow-Origin', '*')
         self.end_headers()

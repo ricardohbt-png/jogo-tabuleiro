@@ -26,11 +26,34 @@ function _escRe(texto) {
   return String(texto).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+// Uma barra que abre literal de regex (e não divisão): vem depois de ( , = : [ ! & | ? { } ; + - * % < > ~ ^,
+// de return/typeof/case ou no começo. Sem isto, /"/g (aspas dentro do regex) era lido como início de string.
+function _abreRegex(src, k) {
+  if (src[k] !== '/' || src[k + 1] === '/' || src[k + 1] === '*') return false;
+  let j = k - 1;
+  while (j >= 0 && ' \t\r\n'.includes(src[j])) j--;
+  if (j < 0) return true;
+  if ('(,=:[!&|?{};+-*%<>~^'.includes(src[j])) return true;
+  return /(?:^|[^\w$])(?:return|typeof|case|in|of)$/.test(src.slice(Math.max(0, j - 8), j + 1));
+}
+
 // Pula string/template/comentário a partir de `i` (que aponta para o caractere de abertura).
 function _pular(src, i) {
   const c = src[i], d = src[i + 1];
   if (c === '/' && d === '/') { const j = src.indexOf('\n', i); return j < 0 ? src.length : j; }
   if (c === '/' && d === '*') { const j = src.indexOf('*/', i + 2); return j < 0 ? src.length : j + 2; }
+  if (c === '/') {                               // literal de regex: pula até a barra de fecho (fora de [...]) e os flags
+    let emClasse = false;
+    for (let k = i + 1; k < src.length; k++) {
+      const e = src[k];
+      if (e === '\\') { k++; continue; }
+      if (e === '\n') return i + 1;
+      if (emClasse) { if (e === ']') emClasse = false; continue; }
+      if (e === '[') { emClasse = true; continue; }
+      if (e === '/') { k++; while (/[a-z]/i.test(src[k] || '')) k++; return k; }
+    }
+    return i + 1;
+  }
   if (c === "'" || c === '"') {
     for (let k = i + 1; k < src.length; k++) {
       if (src[k] === '\\') { k++; continue; }
@@ -46,7 +69,7 @@ function _pular(src, i) {
         let prof = 1; k += 2;
         while (k < src.length && prof) {
           const e = src[k];
-          if (e === "'" || e === '"' || e === '`' || (e === '/' && (src[k + 1] === '/' || src[k + 1] === '*'))) { k = _pular(src, k); continue; }
+          if (e === "'" || e === '"' || e === '`' || (e === '/' && (src[k + 1] === '/' || src[k + 1] === '*' || _abreRegex(src, k)))) { k = _pular(src, k); continue; }
           if (e === '{') prof++; else if (e === '}') prof--;
           k++;
         }
@@ -76,7 +99,7 @@ function funcao(src, nome) {
   let chaves = 0;
   for (; k < src.length; k++) {
     const c = src[k];
-    if (c === "'" || c === '"' || c === '`' || (c === '/' && (src[k + 1] === '/' || src[k + 1] === '*'))) { k = _pular(src, k) - 1; continue; }
+    if (c === "'" || c === '"' || c === '`' || (c === '/' && (src[k + 1] === '/' || src[k + 1] === '*' || _abreRegex(src, k)))) { k = _pular(src, k) - 1; continue; }
     if (c === '{') chaves++;
     else if (c === '}' && --chaves === 0) return src.slice(comeco, k + 1);
   }
@@ -91,7 +114,7 @@ function bloco(src, marco) {
   let k = src.indexOf('{', i), chaves = 0;
   for (; k < src.length; k++) {
     const c = src[k];
-    if (c === "'" || c === '"' || c === '`' || (c === '/' && (src[k + 1] === '/' || src[k + 1] === '*'))) { k = _pular(src, k) - 1; continue; }
+    if (c === "'" || c === '"' || c === '`' || (c === '/' && (src[k + 1] === '/' || src[k + 1] === '*' || _abreRegex(src, k)))) { k = _pular(src, k) - 1; continue; }
     if (c === '{') chaves++;
     else if (c === '}' && --chaves === 0) return src.slice(src.indexOf('{', i), k + 1);
   }
@@ -104,7 +127,7 @@ function parenteses(src, idx) {
   const ini = k;
   for (; k < src.length; k++) {
     const c = src[k];
-    if (c === "'" || c === '"' || c === '`' || (c === '/' && (src[k + 1] === '/' || src[k + 1] === '*'))) { k = _pular(src, k) - 1; continue; }
+    if (c === "'" || c === '"' || c === '`' || (c === '/' && (src[k + 1] === '/' || src[k + 1] === '*' || _abreRegex(src, k)))) { k = _pular(src, k) - 1; continue; }
     if (c === '(') prof++;
     else if (c === ')' && --prof === 0) return src.slice(ini, k + 1);
   }
@@ -128,7 +151,7 @@ function constante(src, nome) {
   const ini = k;
   for (; k < src.length; k++) {
     const c = src[k];
-    if (c === "'" || c === '"' || c === '`' || (c === '/' && (src[k + 1] === '/' || src[k + 1] === '*'))) { k = _pular(src, k) - 1; continue; }
+    if (c === "'" || c === '"' || c === '`' || (c === '/' && (src[k + 1] === '/' || src[k + 1] === '*' || _abreRegex(src, k)))) { k = _pular(src, k) - 1; continue; }
     if ('([{'.includes(c)) prof++;
     else if (')]}'.includes(c)) prof--;
     else if ((c === ';' || c === '\n') && prof === 0 && src.slice(ini, k).trim()) break;

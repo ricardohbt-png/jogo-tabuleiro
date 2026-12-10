@@ -37,17 +37,20 @@
   // Lista o que cada objeto e cada monstro resolveu como arte 3D. É a resposta
   // para "por que isso não apareceu?": ou o modelo carregou, ou falhou, ou o
   // tipo não tem modelo e caiu no PNG/forma genérica.
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
   function renderModelos(msg) {
     if (!active) return;
     const linha = (it, kind) => {
       const [icone, rotulo] = ESTADO_ROTULO[it.arte.estado] || ["?", it.arte.estado];
       const alvo = it.arte.caminho ? it.arte.caminho.split("/").pop() : "—";
       const http = it.arte.motivo ? " — " + it.arte.motivo : "";
-      return '<div class="ed3d-mrow ed3d-' + it.arte.estado + '">' +
-        '<span class="ed3d-mico">' + icone + '</span>' +
-        '<b>' + it.nome + '</b> <span class="ed3d-mpos">(' + it.pos.join(",") + ')</span>' +
-        '<span class="ed3d-marte" title="' + (it.arte.caminho || "") + '">' + alvo + '</span>' +
-        '<span class="ed3d-mest">' + rotulo + http + '</span></div>';
+      return '<div class="ed3d-mrow ed3d-' + esc(it.arte.estado) + '">' +
+        '<span class="ed3d-mico">' + esc(icone) + '</span>' +
+        '<b>' + esc(it.nome) + '</b> <span class="ed3d-mpos">(' + it.pos.map(esc).join(",") + ')</span>' +
+        '<span class="ed3d-marte" title="' + esc(it.arte.caminho || "") + '">' + esc(alvo) + '</span>' +
+        '<span class="ed3d-mest">' + esc(rotulo + http) + '</span></div>';
     };
     const box = active.el.querySelector(".ed3d-modelos-corpo");
     const partes = [];

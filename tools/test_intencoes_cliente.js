@@ -104,7 +104,7 @@ for (const k of ["ui.menu.intencao", "ui.menu.intencao.off", "ui.menu.intencao.g
                  "ui.menu.intencao_dica", "ui.ajuda.intencao",
                  "ui.intencao.tooltip.corpo", "ui.intencao.tooltip.distancia", "ui.intencao.tooltip.ameaca",
                  "ui.intencao.provavel", "ui.intencao.um_aliado", "ui.intencao.modo_toast"]) {
-  const m = lang.match(new RegExp('"' + k.replace(/\./g, "\\.") + '":\\s*\\{([\\s\\S]*?)\\n  \\}'));
+  const m = lang.match(new RegExp('"' + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '":\\s*\\{([\\s\\S]*?)\\n  \\}'));
   check("chave " + k + " com pt e en", !!m && /"pt"/.test(m[1]) && /"en"/.test(m[1]));
 }
 

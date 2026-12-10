@@ -116,7 +116,7 @@ check("crostas 3D em cache por estado", /function _reacoesCrostas3D[^]*?_reacoes
 check("_reacoes3DDispose zera _reacoesAnims", /function _reacoes3DDispose[^]*?_reacoesAnims\.length = 0/.test(jogoSrc));
 const lang = fs.readFileSync(path.join(raiz, "src", "lang", "interface.js"), "utf8").replace(/\r?\n/g, " ");
 for (const k of ["ui.reacao.casa.piche", "ui.reacao.casa.piche_chamas", "ui.reacao.casa.agua", "ui.reacao.casa.pantano", "ui.reacao.casa.crosta"])
-  check("chave " + k + " pt+en", new RegExp('"' + k.replace(/\./g, "\\.") + '":\\s*\\{[^]{0,200}?"pt"[^]{0,200}?"en"|"' + k.replace(/\./g, "\\.") + '":\\s*\\{[^]{0,200}?"en"[^]{0,200}?"pt"').test(lang));
+  check("chave " + k + " pt+en", new RegExp('"' + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '":\\s*\\{[^]{0,200}?"pt"[^]{0,200}?"en"|"' + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '":\\s*\\{[^]{0,200}?"en"[^]{0,200}?"pt"').test(lang));
 const _pt = k => { const j = lang.indexOf('"' + k + '"'); const m = /"pt":\s*"([^"]*)"/.exec(lang.slice(j, j + 400)); return m ? m[1] : ""; };
 check("pt de agua menciona fogo", /fogo/i.test(_pt("ui.reacao.casa.agua")));
 check("pt de pantano menciona fogo", /fogo/i.test(_pt("ui.reacao.casa.pantano")));

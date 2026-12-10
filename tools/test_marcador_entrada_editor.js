@@ -37,7 +37,7 @@ check('o meta nasce com escada', /marcador_entrada:\s*"escada"/.test(js.slice(iM
 
 console.log('\n[3] Textos PT/EN');
 for (const k of ['ui.editor.topo.marcador', 'ui.editor.topo.marcador_dica', 'ui.editor.topo.marcador.escada', 'ui.editor.topo.marcador.poste']) {
-  const m = lang.match(new RegExp('"' + k.replace(/\./g, '\\.') + '": \\{([\\s\\S]*?)\\n  \\}'));
+  const m = lang.match(new RegExp('"' + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '": \\{([\\s\\S]*?)\\n  \\}'));
   check(k + ' tem pt e en', !!m && /"pt":/.test(m[1]) && /"en":/.test(m[1]));
 }
 

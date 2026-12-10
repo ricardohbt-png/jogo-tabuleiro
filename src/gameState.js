@@ -1639,6 +1639,8 @@ const GS = (() => {
     // players[] durante city/dungeon, o lookup por nome em lobby_state/
     // city_state/game_state (`if (!myPid) ...`) nunca o encontraria sozinho.
     if (s.pid) { myPid = s.pid; connPid = s.pid; }
+    // Só reconecta em ws:/wss: (a sessão vem do localStorage, que o usuário controla).
+    if (!/^wss?:\/\//i.test(String(s.url || ''))) return false;
     ws = new WebSocket(s.url);
     ws.onopen = () => {
       _coopVisionPreferenceSent = null;
