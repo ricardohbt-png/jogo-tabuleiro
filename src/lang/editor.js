@@ -25,6 +25,10 @@ window.LANG_EDITOR = {
     "en": "Switch off a trap with a mechanism",
     "pt": "Desligar uma armadilha com um mecanismo"
   },
+  "ui.editor.masmorra.licao.inspecionar_monstro": {
+    "en": "Open an enemy's full sheet (right-click)",
+    "pt": "Abrir a ficha completa de um inimigo (clique direito)"
+  },
   "ui.editor.masmorra.licao.explodir_gas": {
     "en": "Set off the gas with fire",
     "pt": "Detonar o gás com fogo"

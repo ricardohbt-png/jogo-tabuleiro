@@ -2917,6 +2917,17 @@
       "source_id": "mob_16"
     },
     {
+      "type": "boneco_palha",
+      "pos": [
+        13,
+        26
+      ],
+      "room_id": 43,
+      "boss": false,
+      "target": false,
+      "source_id": "mob_bardo_palha"
+    },
+    {
       "type": "boneco_treino",
       "pos": [
         36,
@@ -8641,6 +8652,47 @@
       ]
     },
     {
+      "id": "treino_lendas",
+      "pos": [
+        10,
+        23
+      ],
+      "falante": {
+        "nome": "Mestre de Armas",
+        "emoji": "🎓",
+        "retrato": "assets/portraits/mestre_de_armas.png"
+      },
+      "texto": "Um bardo conhece as lendas de toda criatura. Enquanto você estiver vivo na masmorra, o grupo pode clicar com o botão direito num inimigo e ler a ficha completa dele, fraquezas incluídas. Experimente no boneco de palha.",
+      "trigger": {
+        "tipo": "sala"
+      },
+      "classe": "bard",
+      "sala_exclusiva": true,
+      "tarefa": {
+        "tipo": "inspecionar_monstro",
+        "vezes": 1,
+        "texto_curto": "Clique com o botão direito no boneco de palha",
+        "alvo": "boneco_palha"
+      },
+      "ordem": 12,
+      "guia": [
+        {
+          "id": "lendas",
+          "texto": "ui.tutorial.guia.treino_lendas.lendas.texto",
+          "porque": "ui.tutorial.guia.treino_lendas.lendas.porque"
+        },
+        {
+          "id": "clique",
+          "texto": "ui.tutorial.guia.treino_lendas.clique.texto",
+          "porque": "ui.tutorial.guia.treino_lendas.clique.porque",
+          "ui": "monstro:boneco_palha",
+          "dica": [
+            "ui.tutorial.guia.treino_lendas.clique.dica.1"
+          ]
+        }
+      ]
+    },
+    {
       "id": "treino_atalhos_paladin",
       "pos": [
         33,
@@ -9419,7 +9471,7 @@
         "tipo": "sala"
       },
       "classe": "bard",
-      "ordem": 12,
+      "ordem": 13,
       "tarefa": {
         "tipo": "mover_ate",
         "alvo": [

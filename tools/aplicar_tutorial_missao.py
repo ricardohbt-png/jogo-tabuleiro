@@ -278,4 +278,7 @@ def aplicar(definicao):
     # Fatia 23: o Ladino aprende o Ataque Furtivo pelas costas, sem se esconder.
     from aplicar_fatia23_tutorial import aplicar as _aplicar_fatia23
     _aplicar_fatia23(definicao)
+    # Fatia 24: o Bardo aprende o Conhecimento das Lendas (clique direito mostra a ficha).
+    from aplicar_fatia24_tutorial import aplicar as _aplicar_fatia24
+    _aplicar_fatia24(definicao)
     return definicao

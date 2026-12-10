@@ -1192,6 +1192,26 @@ window.LANG_TUTORIAL_GUIA = {
     "en": "Open your bag with [[atalho:inventario]] and double-click the Old Harp.",
     "pt": "Abra a bolsa com [[atalho:inventario]] e dê dois cliques na Harpa Velha."
   },
+  "ui.tutorial.guia.treino_lendas.clique.dica.1": {
+    "en": "Hover the dummy and press the right button without dragging the camera.",
+    "pt": "Passe o mouse no boneco e aperte o botão direito sem arrastar a câmera."
+  },
+  "ui.tutorial.guia.treino_lendas.clique.porque": {
+    "en": "Dry straw burns: fire deals double damage to it. Without a living Bard, that detail only shows after many victories.",
+    "pt": "A palha seca queima: fogo causa o dobro de dano nele. Sem um Bardo vivo, esse dado só aparece depois de muitas vitórias."
+  },
+  "ui.tutorial.guia.treino_lendas.clique.texto": {
+    "en": "Right-click the straw dummy and read its weaknesses.",
+    "pt": "Clique com o botão direito no boneco de palha e leia as fraquezas."
+  },
+  "ui.tutorial.guia.treino_lendas.lendas.porque": {
+    "en": "Knowing the target's [[vulnerabilidade]] and [[resistencia]] helps you pick the right strike.",
+    "pt": "Conhecer a [[vulnerabilidade]] e a [[resistencia]] do alvo ajuda a escolher o golpe certo."
+  },
+  "ui.tutorial.guia.treino_lendas.lendas.texto": {
+    "en": "Your Legend Lore passive shows any enemy's sheet while you are alive.",
+    "pt": "Sua passiva Conhecimento das Lendas mostra a ficha de qualquer inimigo enquanto você estiver vivo."
+  },
   "ui.tutorial.guia.treino_luz.luz.porque": {
     "en": "See your vision, attack, damage and defense change.",
     "pt": "Veja visão, acerto, dano e defesa mudarem."

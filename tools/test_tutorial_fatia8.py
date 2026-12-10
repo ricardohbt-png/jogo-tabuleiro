@@ -46,7 +46,7 @@ class OleoMostraACorTests(unittest.IsolatedAsyncioTestCase):
         p["dex"] = 16
         p["bag"] = [{"id": "frasco_oleo", "name": "Frasco de Óleo Incendiário", "emoji": "🔥",
                      "item_slot": "bag", "effect": "throwable"}]
-        palha = next(m for m in r.monsters.values() if m["type"] == "boneco_palha")
+        palha = next(m for m in r.monsters.values() if m["type"] == "boneco_palha" and m.get("room_id") != 43)  # a 43 é a do Bardo (fatia 24)
         r.messages.clear()
         with patch.object(S.random, "randint", return_value=10), patch.object(S, "roll_dice", return_value=6):
             await r.handle_throw_item(p["id"], {"item_id": "frasco_oleo", "target_id": palha["id"]})
@@ -65,7 +65,7 @@ class OleoMostraACorTests(unittest.IsolatedAsyncioTestCase):
         p["pos"] = list(POS_CONSUMIVEIS); p["action_done"] = False
         await r._verificar_falas(p, r._room_containing_point(p["pos"]))
         p["bag"] = [{"id": "frasco_oleo", "name": "F", "emoji": "🔥", "item_slot": "bag", "effect": "throwable"}]
-        palha = next(m for m in r.monsters.values() if m["type"] == "boneco_palha")
+        palha = next(m for m in r.monsters.values() if m["type"] == "boneco_palha" and m.get("room_id") != 43)  # a 43 é a do Bardo (fatia 24)
         with patch.object(S.random, "randint", return_value=10), patch.object(S, "roll_dice", return_value=1):
             await r.handle_throw_item(p["id"], {"item_id": "frasco_oleo", "target_id": palha["id"]})
         self.assertIn("fala_30", p["licoes_feitas"])
