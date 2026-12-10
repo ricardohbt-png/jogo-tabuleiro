@@ -26289,7 +26289,9 @@ let _masterHistorySeq = 0;
 // gameState para jogadores/test-heroes; misturar o monstro nele faria a
 // reconciliação autoritativa tratar o monstro como um jogador.
 let _masterMonsterMovePreview = null;
-function _esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').split('"').join('&quot;').split("'").join('&#39;'); }
+function _esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+// Texto dentro de aspas simples de um JS inline (onclick="f('...')"): barra e aspa escapadas; o chamador ainda passa por _esc para o atributo HTML.
+function _jsAspas(s){ return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
 
 function _masterActionResultLabel(msg){
   if(msg.natural_critical || msg.crit) return t('ui.hud.critico_2');
@@ -29454,9 +29456,11 @@ function _habilidadesEspelhadas(){
     if(m && !/[\p{L}\p{N}]/u.test(m[1])){ emoji = m[1]; nome = m[2]; }
     const img = nomeEl.querySelector('img.ability-icon');
     const idAb = nomeEl.dataset.abilityId;
-    const icone = img ? img.outerHTML
-      : (idAb && ABILITY_ICON_ASSETS[idAb]) ? abilityIconHtml(idAb, emoji || '✦')
-      : (emoji || '✦');
+    // O ícone é remontado do id da habilidade, nunca copiado do DOM (o outerHTML do botão original
+    // poderia carregar atributos de evento); o emoji lido do texto sai escapado.
+    const idIcone = (img && img.dataset.abilityId) || idAb;
+    const emojiSeguro = _esc(emoji || '✦');
+    const icone = (idIcone && ABILITY_ICON_ASSETS[idIcone]) ? abilityIconHtml(idIcone, emojiSeguro) : emojiSeguro;
     const custo = (orig.querySelector('.skill-cost')?.textContent || '').replace(/\s+/g, ' ').trim();
     const rec = orig.classList.contains('skill-cooldown') ? (custo.match(/(\d+)\s*r/) || [])[1] : null;
     out.push({orig, nome, icone, custo, alcance: Number(orig.dataset.alcance) || 0, areaRaio: Number(orig.dataset.areaRaio) || 0, desc: (orig.querySelector('.skill-desc')?.textContent || '').trim(),
@@ -30753,7 +30757,7 @@ function renderMyPanel(state){
   const _tempestadePendenciaBtn = (_tempestadePendencia
     && _tempestadeControlePrincipalValido(state, GS.myPid, me)) ? `
     <button class="btn-action" data-gamepad-action="activate" tabindex="0"
-      onclick="_reabrirSelecaoPosicoesTempestade('${String(_tempestadePendencia.id).replace(/'/g, "\\'")}')"
+      onclick="_reabrirSelecaoPosicoesTempestade('${_esc(_jsAspas(_tempestadePendencia.id))}')"
       style="display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 6px;border-color:#4fc3f7;">
       <span style="color:#9de8f4;">🌪️ ${t('ui.magia.tempestade_posicionamento_titulo')}</span>
       <small style="color:#bdd4da;font-size:.7rem;font-weight:bold;">${t('ui.magia.tempestade_posicionamento_instrucao', {count:Number(_tempestadePendencia.ciclones_pendentes) || 0})}</small>
@@ -39924,11 +39928,24 @@ function _reconciliarEfeitosVisuaisLocais(state){
 // helpers transformam o mesmo registro de efeito em uma imagem utilizável nos
 // dois renderizadores, sem criar um segundo estado local de habilidades.
 const _efeitoIconImgs2D = new Map();
+// Texto visível de um trecho de HTML. Usa um <template> (documento inerte: nada carrega nem executa);
+// sem DOM (testes), tira as tags repetidamente até estabilizar, para "<<b>b>" não sobrar como tag.
+function _textoDeHtml(html){
+  const h = String(html || '');
+  if(typeof document !== 'undefined' && document.createElement){
+    const t = document.createElement('template');
+    t.innerHTML = h;
+    return String(t.content.textContent || '').trim();
+  }
+  let atual = h, antes;
+  do { antes = atual; atual = atual.replace(/<[^>]*>/g, ''); } while(atual !== antes);
+  return atual.replace(/[<>]/g, '').trim();
+}
 function _efeitoIconInfo(efeito){
   const html = String(efeito?.icon || '');
   const src = html.match(/<img[^>]*\bsrc=["']([^"']+)["']/i)?.[1] || null;
   const dataFallback = html.match(/data-fallback=["']([^"']*)["']/i)?.[1];
-  const texto = html.replace(/<[^>]*>/g, '').trim();
+  const texto = _textoDeHtml(html);
   return {src, fallback: dataFallback || texto || '✦'};
 }
 function _efeitoIconImg2D(src){
@@ -64311,7 +64328,7 @@ function _renderAcaoTempestade(heroi) {
     posicionamento = `<div style="margin:8px 0 14px;padding:9px 10px;border:1px solid #4fc3f799;background:rgba(79,195,247,.10);">
       <div style="color:#9de8f4;font-size:10px;letter-spacing:1px;margin-bottom:5px;">${t('ui.magia.tempestade_posicionamento_titulo')}</div>
       <div style="color:#bdd4da;font-size:9px;line-height:1.5;margin-bottom:8px;">${t('ui.magia.tempestade_posicionamento_instrucao', {count: quantidade})}</div>
-      <button data-gamepad-action="activate" tabindex="0" onclick="_reabrirSelecaoPosicoesTempestade('${String(pendente.id).replace(/'/g, "\\'")}')" style="width:100%;padding:7px;background:#183746;color:#e7faff;border:1px solid #8bd7e8;border-radius:5px;cursor:pointer;font-family:'Cinzel',serif;font-size:10px;letter-spacing:1px;">${t('ui.magia.tempestade_posicionamento_confirmar')}</button>
+      <button data-gamepad-action="activate" tabindex="0" onclick="_reabrirSelecaoPosicoesTempestade('${_esc(_jsAspas(pendente.id))}')" style="width:100%;padding:7px;background:#183746;color:#e7faff;border:1px solid #8bd7e8;border-radius:5px;cursor:pointer;font-family:'Cinzel',serif;font-size:10px;letter-spacing:1px;">${t('ui.magia.tempestade_posicionamento_confirmar')}</button>
     </div>`;
     if (!pendente.ativada_em) return posicionamento;
   }

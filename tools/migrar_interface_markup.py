@@ -30,7 +30,7 @@ DICIONARIO = os.path.join(RAIZ, "src", "lang", "interface.js")
 from migrar_interface import (area_de, donos, slug, ler_dicionario, gravar)
 
 # <tag atributos>texto</tag> — sem nenhuma tag no meio do texto.
-RE_ELEMENTO = re.compile(r"<([a-zA-Z][\w-]*)((?:[^<>]|\\\"|\\')*?)>([^<>]+)</\1>")
+RE_ELEMENTO = re.compile(r"<([a-zA-Z][\w-]*)((?:[^<>\\]|\\.)*?)>([^<>]+)</\1>")
 # title="texto" — o texto de tooltip e interface como qualquer outro, e o
 # _i18nApply ja varre [data-i18n-title].
 RE_TITLE = re.compile(r'title="([^"$]{3,120})"')

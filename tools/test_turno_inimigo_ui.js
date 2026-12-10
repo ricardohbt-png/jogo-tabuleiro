@@ -66,7 +66,7 @@ const chaves = ['ui.turno_inimigo.atacou', 'ui.turno_inimigo.atacou_generico', '
   'ui.menu.ritmo_muito_lento', 'ui.menu.ritmo_passo', 'ui.menu.ritmo_auto_off', 'ui.menu.ritmo_auto_n',
   'ui.menu.ritmo_so_host', 'ui.menu.ritmo_nota_host', 'ui.menu.ritmo_nota_outro'];
 for (const k of chaves) {
-  const bloco = lang.match(new RegExp('"' + k.replace(/\./g, '\\.') + '": \\{([\\s\\S]*?)\\n  \\}'));
+  const bloco = lang.match(new RegExp('"' + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '": \\{([\\s\\S]*?)\\n  \\}'));
   check(k + ' tem pt e en', !!bloco && /"pt":/.test(bloco[1]) && /"en":/.test(bloco[1]));
 }
 

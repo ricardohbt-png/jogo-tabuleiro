@@ -346,7 +346,7 @@
     var matsLabel = (item.corrosion_materials || []).length ? item.corrosion_materials.join("+") : "nenhum";
     parts.push("🛡️ corrosão " + (item.corrosao_resistente || 0) + "+" + (item.corrosao_niveis_penalidade || 2) + " (" + matsLabel + ")");
     var topo = artURL
-      ? '<img class="ie-card-img" src="' + artURL + '" alt="">'
+      ? '<img class="ie-card-img" src="' + esc(artURL) + '" alt="">'
       : '<div class="ie-card-emoji">' + esc(item.emoji) + '</div>';
     root.querySelector("#ie-preview").innerHTML =
       '<div class="ie-card">' + topo +
@@ -466,7 +466,7 @@
       parts.push("🛡️ corrosão " + (item.corrosao_resistente || 0) + "+" + (item.corrosao_niveis_penalidade || 2) + " (" + matsLabel + ")");
     }
     if (!parts.length) parts.push("(sem bônus)");
-    var topo = artURL ? '<img class="ie-card-img" src="' + artURL + '" alt="">'
+    var topo = artURL ? '<img class="ie-card-img" src="' + esc(artURL) + '" alt="">'
       : '<div class="ie-card-emoji">' + esc(item.emoji) + '</div>';
     root.querySelector("#ie-preview").innerHTML =
       '<div class="ie-card">' + topo +
@@ -572,7 +572,7 @@
     root.querySelector("#ie-price-sug").textContent = "sugerido: " + L.suggestPricePotion(item) + " 🪙";
     var parts = [POTION_LABELS[item.effect] || item.effect, "valor " + item.value];
     if (item.max_uses) parts.push(item.max_uses + " doses");
-    var topo = artURL ? '<img class="ie-card-img" src="' + artURL + '" alt="">'
+    var topo = artURL ? '<img class="ie-card-img" src="' + esc(artURL) + '" alt="">'
       : '<div class="ie-card-emoji">' + esc(item.emoji) + '</div>';
     root.querySelector("#ie-preview").innerHTML =
       '<div class="ie-card">' + topo +
@@ -701,7 +701,7 @@
     if (item.dano) parts.push(item.dano + " " + (THROW_ELEM_LABELS[item.elemento] || item.elemento));
     if (item.save_cd) parts.push("Reflexos CD " + item.save_cd);
     if (item.em_chamas) parts.push("🔥 chamas " + item.chamas_dur + (item.chamas_agua_apaga ? "" : " (água não apaga)"));
-    var topo = artURL ? '<img class="ie-card-img" src="' + artURL + '" alt="">'
+    var topo = artURL ? '<img class="ie-card-img" src="' + esc(artURL) + '" alt="">'
       : '<div class="ie-card-emoji">' + esc(item.emoji) + '</div>';
     root.querySelector("#ie-preview").innerHTML =
       '<div class="ie-card">' + topo +
@@ -899,7 +899,7 @@
     if (item.atributos && item.atributos.length)
       parts.push(item.atributos.map(function (p) { return p[1] + " " + p[0]; }).join(", "));
     if (item.penalidade_ataque) parts.push(item.penalidade_ataque + " ataque (cego)");
-    var topo = artURL ? '<img class="ie-card-img" src="' + artURL + '" alt="">'
+    var topo = artURL ? '<img class="ie-card-img" src="' + esc(artURL) + '" alt="">'
       : '<div class="ie-card-emoji">' + esc(item.emoji) + '</div>';
     root.querySelector("#ie-preview").innerHTML =
       '<div class="ie-card">' + topo +
@@ -1119,7 +1119,7 @@
     if (item.throw_range) parts.push("↗️ arremesso " + item.throw_range);
     parts.push("🛡️ corrosão " + (item.corrosao_resistente || 0) + "+" + (item.corrosao_niveis_penalidade || 2) + " (" + (item.material || "metal") + ")");
     var topo = artURL
-      ? '<img class="ie-card-img" src="' + artURL + '" alt="">'
+      ? '<img class="ie-card-img" src="' + esc(artURL) + '" alt="">'
       : '<div class="ie-card-emoji">' + esc(item.emoji) + '</div>';
     root.querySelector("#ie-preview").innerHTML =
       '<div class="ie-card">' + topo +

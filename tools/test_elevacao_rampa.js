@@ -66,7 +66,7 @@ for (const [nome, f] of FN) {
   if (!/\bterrainSet\b/.test(f.corpo)) continue;
   const declara = /\b(?:let|const|var)\s+terrainSet\b/.test(f.corpo);
   const parametro = new RegExp(
-    `function\\s+${nome.replace(/\$/g, "\\$")}\\s*\\([^)]*\\bterrainSet\\b`).test(f.corpo);
+    `function\\s+${nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\\([^)]*\\bterrainSet\\b`).test(f.corpo);
   if (!declara && !parametro) orfas.push(`${nome} (linha ${f.ini})`);
 }
 check("nenhuma função usa terrainSet sem declarar/receber: "

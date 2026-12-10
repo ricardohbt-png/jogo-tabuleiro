@@ -62,6 +62,9 @@
     inp.click();
   }
 
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
   function openHistoryEditor(st, ctxLabel, onChange) {
     const ov = document.createElement("div"); ov.className = "hist-overlay";
     function close() { ov.remove(); onChange(); }
@@ -71,7 +74,7 @@
       ov.innerHTML =
         `<div class="hist-panel">
            <div class="hist-head">
-             <span class="hist-title">📖 História — ${ctxLabel}</span>
+             <span class="hist-title">📖 História — ${esc(ctxLabel)}</span>
              <span class="hist-spacer"></span>
              <span class="hist-count">${n} slide${n === 1 ? "" : "s"}</span>
              <button class="hist-preview">▶ pré-visualizar</button>
@@ -79,8 +82,8 @@
            <div class="hist-audio">
              🎵 áudio (loop)
              <button class="hist-audio-pick">${audioName ? "trocar" : "escolher"}</button>
-             ${audioName ? `<span class="hist-audio-name">${audioName}</span><span class="hist-audio-x">✕</span>` : ""}
-             ${st._audioStatus ? `<span class="hist-up-status">${st._audioStatus}</span>` : ""}
+             ${audioName ? `<span class="hist-audio-name">${esc(audioName)}</span><span class="hist-audio-x">✕</span>` : ""}
+             ${st._audioStatus ? `<span class="hist-up-status">${esc(st._audioStatus)}</span>` : ""}
              <span class="hist-audio-hint">toca em loop durante a história</span>
            </div>
            <div class="hist-slides"></div>
@@ -116,14 +119,14 @@
       const videoName = s._videoFile || (s.video ? s.video.split("/").pop() : "");
       card.innerHTML =
         `<div class="hist-thumb">${(s._url || s.image)
-            ? `<img src="${s._url || s.image}" alt="">` : `<span class="hist-noimg">sem imagem</span>`}
-           <div class="hist-imgname">${imgName || ""}</div>
-           ${s._upStatus ? `<div class="hist-up-status">${s._upStatus}</div>` : ""}</div>
+            ? `<img src="${esc(s._url || s.image)}" alt="">` : `<span class="hist-noimg">sem imagem</span>`}
+           <div class="hist-imgname">${esc(imgName)}</div>
+           ${s._upStatus ? `<div class="hist-up-status">${esc(s._upStatus)}</div>` : ""}</div>
          <div class="hist-fields">
            <div class="hist-row1">
              <button class="hist-img-pick">${imgName ? "trocar imagem" : "escolher imagem"}</button>
              <button class="hist-video-pick">${videoName ? "trocar vídeo" : "escolher vídeo"}</button>
-             ${videoName ? `<span class="hist-audio-name">🎬 ${videoName}</span><span class="hist-video-x">✕</span>` : ""}
+             ${videoName ? `<span class="hist-audio-name">🎬 ${esc(videoName)}</span><span class="hist-video-x">✕</span>` : ""}
              <span class="hist-fit">
                <span class="fit-opt ${s.fit !== "contain" ? "on" : ""}" data-fit="cover">cobrir</span>
                <span class="fit-opt ${s.fit === "contain" ? "on" : ""}" data-fit="contain">inteira</span>
