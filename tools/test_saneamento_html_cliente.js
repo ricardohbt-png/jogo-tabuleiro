@@ -31,7 +31,7 @@ check('_textoDeHtml não deixa tag reconstruída por remoção', !/<[a-z]/i.test
 check('_textoDeHtml aceita vazio e null', api._textoDeHtml('') === '' && api._textoDeHtml(null) === '');
 {
   // Com DOM: usa <template> (documento inerte) e devolve o texto
-  const tpl = { innerHTML: '', content: { get textContent() { return tpl.innerHTML.replace(/<[^>]*>/g, ''); } } };
+  const tpl = { innerHTML: '', content: { get textContent() { return tpl.innerHTML.slice(tpl.innerHTML.lastIndexOf('>') + 1); } } };
   const { api: a2 } = U.executar(SRC, ['_textoDeHtml'], { document: { createElement: () => tpl } });
   check('com DOM o texto sai de um <template>', a2._textoDeHtml('<img src=x onerror=alert(1)>ok') === 'ok');
 }
