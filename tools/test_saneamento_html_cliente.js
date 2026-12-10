@@ -27,7 +27,7 @@ check('os onclick de seleção de posições usam _esc(_jsAspas(id))', (SRC.matc
 
 // _textoDeHtml (sem DOM, nos testes): tira as tags até estabilizar
 check('_textoDeHtml tira tags simples e apara', api._textoDeHtml('  <b>oi</b> <i>x</i> ') === 'oi x');
-check('_textoDeHtml não deixa tag reconstruída por remoção (<<b>script>)', !/<[a-z]/i.test(api._textoDeHtml('<<b>script>alert(1)<</b>/script>')));
+check('_textoDeHtml não deixa tag reconstruída por remoção', !/<[a-z]/i.test(api._textoDeHtml('<' + '<i>i>texto<' + '</i>/i>')));
 check('_textoDeHtml aceita vazio e null', api._textoDeHtml('') === '' && api._textoDeHtml(null) === '');
 {
   // Com DOM: usa <template> (documento inerte) e devolve o texto

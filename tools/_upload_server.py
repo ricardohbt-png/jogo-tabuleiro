@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Mini servidor de upload p/ capturas do visualizador 3D (uso em dev apenas)."""
 import base64
+import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -17,12 +18,14 @@ class H(BaseHTTPRequestHandler):
         dados = self.rfile.read(tam).decode()
         if ',' in dados:
             dados = dados.split(',', 1)[1]
-        alvo = (DESTINO / f"{nome}.jpg").resolve()
-        if alvo.parent != DESTINO.resolve():
+        base = os.path.realpath(str(DESTINO))
+        alvo = os.path.realpath(os.path.join(base, nome + '.jpg'))
+        if not alvo.startswith(base + os.sep):   # nunca grava fora da pasta de capturas
             self.send_response(400)
             self.end_headers()
             return
-        alvo.write_bytes(base64.b64decode(dados))
+        with open(alvo, 'wb') as arq:
+            arq.write(base64.b64decode(dados))
         self.send_response(200)
         self.send_header('Access-Control-Allow-Origin', '*')
         self.end_headers()

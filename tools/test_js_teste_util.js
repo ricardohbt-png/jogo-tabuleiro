@@ -47,5 +47,18 @@ check('lista chamadas em ordem, sem as de dentro de string/comentário', ch.incl
 check('chamaAntes respeita a ordem', U.chamaAntes('a(); b(); c();', 'a', 'c') && !U.chamaAntes('a(); b(); c();', 'c', 'a'));
 check('palavras-chave não contam como chamada', !U.chamadas('if (x) { while (y) {} }').length);
 
+console.log(String.fromCharCode(10) + '[5] literais de regex com aspas e chaves');
+const BS = String.fromCharCode(92), NL = String.fromCharCode(10);
+const RX = [
+  'function esc(s){ return String(s).replace(/"/g, "&quot;").replace(/' + BS + "'/g, " + '"&#39;"); }',
+  'function chavesNoRegex(s){ return s.replace(/[{}]/g, "").replace(/a' + BS + '/b/g, "x"); }',
+  'function divisao(a, b){ const m = a / b; return m / 2; }',
+  'function depois(){ return 1; }',
+].join(NL);
+check('regex com aspa dupla e simples não abre string', U.funcao(RX, 'esc').endsWith('}') && U.funcao(RX, 'esc').includes('&#39;'));
+check('regex com chaves na classe e barra escapada', U.funcao(RX, 'chavesNoRegex').includes('"x"'));
+check('divisão não é lida como regex', U.funcao(RX, 'divisao').includes('m / 2'));
+check('a função seguinte continua achável', U.funcao(RX, 'depois').includes('return 1'));
+
 console.log(`\n${PASS} ok, ${FAIL} falha(s)`);
 process.exit(FAIL ? 1 : 0);
