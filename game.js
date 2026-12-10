@@ -9420,6 +9420,83 @@ function _caixaChanfrada(T, w, h, d, c){
   return g;
 }
 
+// ── Reflexos: mapa de ambiente procedural (uma "sala" com céu e janelas de luz) ──
+// Só as paredes e as decorações plastificadas o usam (envMap explícito, não
+// scene.environment), então o piso, os terrenos e os peões não pagam a leitura.
+let _envPlastico = null;
+function _criarEnvPlastico(T, renderer){
+  if(!T.PMREMGenerator) return null;
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128;
+  const c = cv.getContext('2d');
+  const g = c.createLinearGradient(0, 0, 0, 128);
+  g.addColorStop(0, '#dfe6f2'); g.addColorStop(0.46, '#9aa2b0'); g.addColorStop(0.54, '#6e6a66'); g.addColorStop(1, '#2c2620');
+  c.fillStyle = g; c.fillRect(0, 0, 256, 128);
+  const tex = new T.CanvasTexture(cv);
+  if(T.EquirectangularReflectionMapping) tex.mapping = T.EquirectangularReflectionMapping;
+  const cena = new T.Scene();
+  cena.add(new T.Mesh(new T.SphereGeometry(50, 32, 16), new T.MeshBasicMaterial({ map: tex, side: T.BackSide })));
+  const luz = (x, y, z, w, h, k) => {                       // janelas de luz (valores acima de 1: HDR)
+    const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(k, k, k * 0.96), side: T.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); cena.add(m);
+  };
+  luz(18, 26, 14, 22, 14, 5);
+  luz(-24, 14, 8, 10, 16, 2.6);
+  luz(4, 12, -26, 24, 6, 2.0);
+  const pm = new T.PMREMGenerator(renderer);
+  const rt = pm.fromScene(cena, 0.035);
+  pm.dispose(); tex.dispose();
+  return rt.texture;
+}
+const _ENV_INTENSIDADE = 0.55;
+function _envPlasticoAplicar(raiz){
+  if(!_envPlastico) return;
+  raiz.traverse(o => {
+    if(!o.isMesh) return;
+    for(const m of (Array.isArray(o.material) ? o.material : [o.material])){
+      if(m && m._plastico && m.envMap !== _envPlastico){ m.envMap = _envPlastico; m.envMapIntensity = _ENV_INTENSIDADE; m.needsUpdate = true; }
+    }
+  });
+}
+
+// ── Sombras de contato: halo escuro e suave no chão em volta de cada parede e
+// decoração (uma InstancedMesh por grupo: um desenho só, mesma visibilidade da peça).
+let _aoTex = null;
+function _aoTextura(T){
+  if(_aoTex) return _aoTex;
+  const S = 128, cv = document.createElement('canvas'); cv.width = cv.height = S;
+  const c = cv.getContext('2d');
+  const lado = S / 1.64;                                   // o miolo (sob a peça) ocupa 1/1,64 do quadro
+  c.shadowColor = 'rgba(0,0,0,0.80)'; c.shadowBlur = 26; c.shadowOffsetX = S * 4;
+  c.fillStyle = '#000';
+  c.fillRect((S - lado) / 2 - S * 4, (S - lado) / 2, lado, lado);
+  _aoTex = new T.CanvasTexture(cv);
+  return _aoTex;
+}
+// lista: [{x, y, z, w, h}] (centro no mundo, tamanho do footprint em casas)
+function _aoAtualizar(nome, lista){
+  if(!g3) return;
+  const T = g3.T, scene = g3.scene;
+  let inst = g3[nome];
+  if(!lista.length){ if(inst) inst.count = 0; return; }
+  if(!inst || inst.instanceMatrix.count < lista.length){
+    if(inst){ scene.remove(inst); inst.geometry.dispose(); inst.material.dispose(); }
+    const geo = new T.PlaneGeometry(1, 1); geo.rotateX(-Math.PI / 2);
+    const mat = new T.MeshBasicMaterial({ map: _aoTextura(T), transparent: true, depthWrite: false, opacity: 0.62,
+      polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    inst = new T.InstancedMesh(geo, mat, Math.max(32, lista.length * 2));
+    inst.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    inst.frustumCulled = false; inst.renderOrder = 2; inst.userData.noRay = true;
+    scene.add(inst); g3[nome] = inst;
+  }
+  const M = new T.Matrix4(), S = new T.Vector3(), Q = new T.Quaternion(), P = new T.Vector3();
+  for(let i = 0; i < lista.length; i++){
+    const a = lista[i];
+    P.set(a.x, a.y, a.z); S.set((a.w + 0.64), 1, (a.h + 0.64));
+    M.compose(P, Q, S); inst.setMatrixAt(i, M);
+  }
+  inst.count = lista.length; inst.instanceMatrix.needsUpdate = true;
+}
+
 // Troca os materiais de um GLB por plástico acetinado (cor e textura preservadas).
 function _plastificarGLB(T, raiz){
   const conv = m => {
@@ -9429,13 +9506,14 @@ function _plastificarGLB(T, raiz){
       color: m.color.clone(), map: m.map, normalMap: m.normalMap, vertexColors: m.vertexColors,
       side: m.side, roughness: 0.34, metalness: Math.min(0.1, (m.metalness || 0) * 0.2),
     });
-    p.name = m.name;
+    p.name = m.name; p._plastico = true;
     return p;
   };
   raiz.traverse(o => {
     if(!o.isMesh) return;
     o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material);
   });
+  _envPlasticoAplicar(raiz);
 }
 
 // ── Intenção dos monstros ────────────────────────────────────────────────────
@@ -50494,6 +50572,9 @@ function init3D(state){
   // Textures are in mid-gray range so material.color tints them to final hue.
   // wallBaseMat uses the same texture as roughnessMap so block faces catch light
   // differently from mortar gaps — creates tactile stone surface feel.
+  if(_envPlastico){ try{ _envPlastico.dispose(); }catch(e){} _envPlastico = null; }
+  if(_ESTILO_PLASTICO){ try{ _envPlastico = _criarEnvPlastico(T, renderer); }catch(e){ console.warn('[estilo plástico] sem mapa de ambiente:', e); _envPlastico = null; } }
+  if(_envPlastico) for(const k in _decorGLBCache){ const t = _decorGLBCache[k]; if(t && t !== 'erro' && t.traverse) _envPlasticoAplicar(t); }
   const _papelaoTex = _ESTILO_PLASTICO ? _texPapelao(T) : null;
   const floorBaseMat = _ESTILO_PLASTICO
     ? new T.MeshStandardMaterial({ map:_papelaoTex, bumpMap:_papelaoTex, bumpScale:0.02, roughness:0.97, metalness:0 })
@@ -50502,7 +50583,7 @@ function init3D(state){
         roughness:VC.floor.roughness ?? 0.86, metalness:0.03
       });
   const wallBaseMat  = _ESTILO_PLASTICO
-    ? new T.MeshStandardMaterial({ roughness:0.42, metalness:0 })
+    ? new T.MeshStandardMaterial({ roughness:0.42, metalness:0, envMap:_envPlastico, envMapIntensity:_ENV_INTENSIDADE })
     : new T.MeshStandardMaterial({
         map:wallTex, bumpMap:wallTex, roughnessMap:wallTex,
         bumpScale:VC.wall.bumpScale ?? 0.045,
@@ -55157,6 +55238,15 @@ function _rebuildTileInstances(){
   }
   // Grupo que sumiu (nevoa fechou, material trocou) para de desenhar.
   for(const [chave, inst] of pool) if(!usados.has(chave)) inst.count = 0;
+  if(_ESTILO_PLASTICO){                                     // sombra de contato das paredes visíveis
+    const ao = [];
+    for(const k in g3.tileMeshes){
+      const m = g3.tileMeshes[k];
+      if(!m || !m.visible || !m.castShadow || (m.userData && m.userData.isFloor)) continue;
+      ao.push({ x: m.position.x, y: 0.236, z: m.position.z, w: 1, h: 1 });
+    }
+    _aoAtualizar('aoParedes', ao);
+  }
 }
 
 // Mesma ideia do _rebuildTileInstances, para os detalhes de parede (arcos,
@@ -55881,6 +55971,7 @@ function renderMap3D(state){
     const decors = GS.decorations;
     const stoneRoadOccupied = new Set(decors.filter(d => d.type === 'caminho_pedras_terra').map(d => d.pos.join(',')));
     const vistosDec = new Set();
+    const _aoDec = [];
     for (const d of decors) {
       vistosDec.add(d.id);
       const tiles = GS.decorTilesOf(d);
@@ -55899,6 +55990,8 @@ function renderMap3D(state){
         / Math.max(1, tiles.length);
       const dFloorY = dElevation * TERRENO_ELEVACAO_STEP_3D;
       const visivel = tiles.some(([tx2, ty2]) => exploredSet.has(`${tx2},${ty2}`));
+      if(_ESTILO_PLASTICO && visivel && !d.pisavel && d.special !== 'floor' && d.special !== 'wall')
+        _aoDec.push({ x: worldX, y: 0.22 + dFloorY + 0.014, z: worldZ, w: wCells, h: hCells });
 
       let mesh = g3.decorMeshes[d.id];
 
@@ -56049,6 +56142,8 @@ function renderMap3D(state){
         badge.position.set(0, 1.25, 0);
       }
     }
+
+    if(_ESTILO_PLASTICO) _aoAtualizar('aoDecor', _aoDec);   // sombras de contato das decorações visíveis
 
     // Remove meshes for decorations that no longer exist
     for (const id of Object.keys(g3.decorMeshes)) {
