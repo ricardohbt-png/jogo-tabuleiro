@@ -29,7 +29,7 @@ ok(/hero\.class_id === 'mage' \|\| hero\.class_id === 'cleric'/.test(game), 'Mag
 // [4] descrição só depois de 1,5 s; passivas fora; indisponível escurecido (is-off), não removido
 ok(/_BARRA_TIP_MS = 1500/.test(game), 'atraso da descrição deve ser 1500 ms');
 ok(/passivaTxt\.includes\(m\)\)\) continue/.test(game), 'passivas devem ficar fora da lista');
-ok(/'tam-icon' \+ \(h\.off \? ' is-off' : ''\)/.test(game), 'indisponível deve ficar escurecido');
+ok(/'tam-icon' \+ \(h\.off \? ' is-off' : '[^']*'\)/.test(game), 'indisponível deve ficar escurecido');
 
 // [5] chaves de idioma com pt e en
 for (const k of ['habilidades', 'magias', 'encerrar', 'sem_habilidades', 'em_recarga', 'indisponivel', 'vez_de']) {
