@@ -331,13 +331,13 @@ GUIA = {
     "fala_res": [
         P("ler", ("Este boneco reduz em 5 o dano de armas cortantes.",
                   "This dummy reduces slashing weapon damage by 5.")),
-        P("atacar", ("Acerte o boneco com uma espada e compare o dano.",
-                     "Hit the dummy with a sword and compare the damage."),
+        P("atacar", ("Acerte o boneco com uma arma cortante e compare o dano.",
+                     "Hit the dummy with a slashing weapon and compare the damage."),
           porque=("A resistência aparece em azul, com RESISTIDO. Só um golpe cortante conclui esta etapa.",
                   "Resistance appears in blue with RESISTED. Only a slashing hit completes this step."),
           ui="monstro:boneco_treino",
-          dica=[("Se usou outra arma, equipe uma espada e tente de novo.",
-                 "If you used another weapon, equip a sword and try again.")]),
+          dica=[("Sem arma cortante? Pegue a espada no baú marcado, equipe-a e tente de novo.",
+                 "No slashing weapon? Take the sword from the marked chest, equip it and try again.")]),
     ],
     "fala_retirada": [
         P("retirar", ("Mova todos os heróis até a saída marcada. O relatório pode esperar.",

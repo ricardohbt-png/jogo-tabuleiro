@@ -156,7 +156,10 @@ class ConteudoTests(unittest.TestCase):
         sala48 = [m for m in d["monsters"] if m.get("room_id") == 48]
         self.assertEqual([(m["type"], m["pos"]) for m in sala48], [("boneco_treino", [51, 15])])
         bau = next(c for c in d["chests"] if c["pos"] == [49, 17])
-        self.assertEqual([i["id"] for i in bau["items"]], ["cajado_madeira"])
+        self.assertEqual([i["id"] for i in bau["items"] if not i.get("tutorial_class")], ["cajado_madeira"])
+        # Quem não começa com arma cortante (fala_res) pega uma espada curta no baú; guerreiro e paladino já têm.
+        self.assertEqual(sorted((i["tutorial_class"], i["id"]) for i in bau["items"] if i.get("tutorial_class")),
+                         [("bard", "sword"), ("cleric", "sword"), ("mage", "sword"), ("rogue", "sword")])
         editor = (RAIZ / "tools/editor.js").read_text(encoding="utf-8")
         self.assertIn("out.continua_sem =", editor)
         self.assertIn("continua_sem: Array.isArray(f.continua_sem)", editor)

@@ -705,16 +705,16 @@ window.LANG_TUTORIAL_GUIA = {
     "pt": "Ataque um boneco com a arma equipada e observe o acerto e o dano."
   },
   "ui.tutorial.guia.fala_res.atacar.dica.1": {
-    "en": "If you used another weapon, equip a sword and try again.",
-    "pt": "Se usou outra arma, equipe uma espada e tente de novo."
+    "en": "No slashing weapon? Take the sword from the marked chest, equip it and try again.",
+    "pt": "Sem arma cortante? Pegue a espada no baú marcado, equipe-a e tente de novo."
   },
   "ui.tutorial.guia.fala_res.atacar.porque": {
     "en": "Resistance appears in blue with RESISTED. Only a slashing hit completes this step.",
     "pt": "A resistência aparece em azul, com RESISTIDO. Só um golpe cortante conclui esta etapa."
   },
   "ui.tutorial.guia.fala_res.atacar.texto": {
-    "en": "Hit the dummy with a sword and compare the damage.",
-    "pt": "Acerte o boneco com uma espada e compare o dano."
+    "en": "Hit the dummy with a slashing weapon and compare the damage.",
+    "pt": "Acerte o boneco com uma arma cortante e compare o dano."
   },
   "ui.tutorial.guia.fala_res.ler.texto": {
     "en": "This dummy reduces slashing weapon damage by 5.",

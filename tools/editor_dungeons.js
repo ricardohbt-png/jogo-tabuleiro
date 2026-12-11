@@ -16272,6 +16272,22 @@ window.EDITOR_DUNGEONS = [
           "items": [
             {
               "id": "cajado_madeira"
+            },
+            {
+              "id": "sword",
+              "tutorial_class": "mage"
+            },
+            {
+              "id": "sword",
+              "tutorial_class": "rogue"
+            },
+            {
+              "id": "sword",
+              "tutorial_class": "cleric"
+            },
+            {
+              "id": "sword",
+              "tutorial_class": "bard"
             }
           ],
           "key_objective": false
@@ -19666,7 +19682,7 @@ window.EDITOR_DUNGEONS = [
             "retrato": "assets/portraits/mestre_de_armas.png",
             "cena": "assets/tela de transição/tutorial/mestre_resistencia_vulnerabilidade.png"
           },
-          "texto": "O boneco de treino reduz em 5 o dano cortante. Acerte-o com uma espada e observe o número azul com RESISTIDO.",
+          "texto": "O boneco de treino reduz em 5 o dano cortante. Acerte-o com qualquer arma cortante (espada, machado...) e observe o número azul com RESISTIDO. Se a sua arma não for cortante, pegue a espada no baú marcado.",
           "trigger": {
             "tipo": "sala"
           },
@@ -213747,7 +213763,7 @@ window.EDITOR_DUNGEONS = [
               "id": "health_potion"
             },
             {
-              "id": "shortsword"
+              "id": "sword"
             }
           ],
           "key_objective": false

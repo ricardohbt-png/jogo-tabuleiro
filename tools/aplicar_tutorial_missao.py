@@ -175,7 +175,7 @@ def aplicar(definicao):
             "trigger": {"tipo": "sala"},
             "continua_sem": ["fala_atalhos"],
             "continua_sem_ativas": ["fala_atalhos"],
-            "texto": "O boneco de treino reduz em 5 o dano cortante. Acerte-o com uma espada e observe o número azul com RESISTIDO.",
+            "texto": "O boneco de treino reduz em 5 o dano cortante. Acerte-o com qualquer arma cortante (espada, machado...) e observe o número azul com RESISTIDO. Se a sua arma não for cortante, pegue a espada no baú marcado.",
             "falante": {**MESTRE, "cena": "assets/tela de transição/tutorial/mestre_resistencia_vulnerabilidade.png"},
             "tarefa": {"tipo": "atacar", "alvo": "boneco_treino", "vezes": 1,
                        "requer_categoria_arma": "cortante", "requer_sala_alvo": 48,
