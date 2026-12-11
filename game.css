@@ -1599,20 +1599,21 @@ input:focus { outline: none; border-color: var(--gold); }
   /* o navegador NÃO sequestra os gestos sobre o tabuleiro — nós tratamos */
   #dungeon-canvas, #map-wrap canvas, #city-3d-canvas { touch-action: none; }
 
-  /* Painel lateral → gaveta vinda da direita */
+  /* Painel lateral → gaveta inferior em retrato (paisagem móvel reverte para lateral). */
   #side-panel-tools { display:none; }
   #side-panel-edge { display:none !important; }
   #gm-log-layout-controls { display:none; }
   #gm-log-edge { display:none !important; }
   #side-panel {
-    position: fixed; top: 0; right: 0; bottom: 0;
-    width: min(90vw, 360px); z-index: 320;
-    background: var(--bg); border-left: 1px solid var(--border);
-    box-shadow: -6px 0 26px rgba(0,0,0,.6);
-    transform: translateX(102%); transition: transform .26s ease;
+    position: fixed; top: auto; right: 0; bottom: 0; left: 0;
+    width: 100%; height: min(88dvh, 760px); max-height: 88dvh; z-index: 320;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--bg); border: 0; border-top: 1px solid var(--border);
+    border-radius: 16px 16px 0 0; box-shadow: 0 -6px 26px rgba(0,0,0,.6);
+    transform: translateY(102%); transition: transform .26s ease;
   }
-  #side-panel.open { transform: translateX(0); }
-  #players-panel { max-height: 26vh; }
+  #side-panel.open { transform: translateY(0); }
+  #players-panel { max-height: 20dvh; }
 
   /* Fileira de menus do jogador (Personagem/Inventário/Habilidades/Magias),
      lado a lado no canto inferior. Botão de fechar + fundo escuro da gaveta. */
@@ -1631,9 +1632,9 @@ input:focus { outline: none; border-color: var(--gold); }
   #ficha-backdrop.open { display: block; }
   #ficha-close-btn {
     display: flex; align-items: center; justify-content: center;
-    width: 100%; padding: 9px; font-size: .85rem; font-weight: bold;
+    width: 100%; min-height: 48px; padding: 9px; font-size: .9rem; font-weight: bold;
     background: var(--bg3); color: var(--text); border-bottom: 1px solid var(--border);
-    flex-shrink: 0;
+    flex-shrink: 0; touch-action: manipulation;
   }
 
   /* ── Modais/painéis cabem na tela e rolam ── */
@@ -2514,12 +2515,20 @@ body.preview-mode #map-panel { width:100%; }
 #turn-actions-bar[hidden] { display: none; }
 .tam-slot { position: relative; display: flex; }
 .tam-tab {
+  position: relative;
   display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px;
   border: 1px solid #ead4a577; border-radius: var(--radius);
   background: linear-gradient(120deg, #28374988, #27314055); backdrop-filter: blur(5px);
   color: #fff5e4; font: 700 .72rem var(--font-title); text-shadow: 0 1px 3px #111a24; cursor: pointer;
 }
 .tam-tab:hover:not(:disabled), .tam-tab[aria-expanded="true"] { border-color: #e6be70; background: linear-gradient(120deg, #3b4f69aa, #35456088); }
+.tam-tab.is-context-ready:not(:disabled) { border-color: #8bd49a; box-shadow: 0 0 0 1px #8bd49a66, inset 0 -2px 0 #8bd49a66; }
+.tam-tab.is-context-ready:not(:disabled)::after {
+  content: "✓"; position: absolute; top: -5px; right: -5px; width: 15px; height: 15px;
+  display: grid; place-items: center; border: 1px solid #a1e4aa; border-radius: 50%;
+  background: #183927; color: #c9ffd0; font: 700 10px/1 system-ui, sans-serif;
+}
+.tam-tab.is-context-unavailable:not(:disabled) { border-style: dashed; opacity: .72; }
 .tam-tab:disabled { opacity: .45; cursor: default; }
 /* Altura do monstro voador na barra do Mestre: valor + descer/subir, sem menu. */
 .tam-altura { display: inline-flex; flex: 0 0 auto; align-items: stretch; border: 1px solid #6fa8dc; border-radius: 6px; overflow: hidden;
@@ -2551,6 +2560,7 @@ body.preview-mode #map-panel { width:100%; }
 .tam-icon .tam-glyph { display: grid; place-items: center; font-size: 30px; line-height: 1; }
 .tam-icon img { width: 44px; height: 44px; object-fit: contain; }
 .tam-icon.is-off { filter: grayscale(.85) brightness(.6); cursor: default; }
+.tam-icon.is-ready:not(.is-active) { border-color: #83c88d99; box-shadow: inset 0 -2px 0 #83c88d66; }
 .tam-icon.is-active { border-color: #ffd34d; box-shadow: 0 0 0 1px #ffd34d, 0 0 8px #ffd34d88; }
 .tam-badge {
   position: absolute; right: 2px; bottom: 1px; min-width: 15px; padding: 0 3px; border-radius: 8px;
@@ -2840,3 +2850,124 @@ body.modo-mestre .tam-tab[aria-expanded="true"] { background: linear-gradient(12
   }
 }
 @media (min-width: 821px) { #battlefield-hud-toggle, .bussola-touch-controls { display: none !important; } }
+
+/* Gavetas inferiores para menus densos e estado de mira legível ao toque. */
+@media (max-width: 680px), (orientation: landscape) and (max-height: 560px) and (pointer: coarse) {
+  #menu-magias-overlay, #menu-habilidades-overlay {
+    align-items: flex-end; justify-content: stretch; padding: 0;
+  }
+  #menu-magias-overlay > .menu-magias-layout {
+    width: 100%; max-width: 100%; max-height: 92dvh; margin-top: auto;
+    overflow-y: auto; overscroll-behavior: contain; padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    border: 1px solid #9e63c866; border-bottom: 0; border-radius: 16px 16px 0 0;
+    background: linear-gradient(145deg, #100d17f5, #080a0ef7);
+    box-shadow: 0 -12px 36px #000b; transform: translateY(100%); transition: transform .22s ease;
+  }
+  #menu-magias-overlay.open > .menu-magias-layout { transform: translateY(0); }
+  #menu-magias-overlay .menu-magias { border-radius: 10px; }
+  #menu-habilidades-overlay > .menu-habilidades {
+    width: 100%; max-width: 100%; max-height: 92dvh; margin-top: auto;
+    border: 1px solid #c8a95188; border-bottom: 0; border-radius: 16px 16px 0 0;
+    box-shadow: 0 -12px 36px #000b; padding-bottom: env(safe-area-inset-bottom);
+    transform: translateY(100%); transition: transform .22s ease;
+  }
+  #menu-habilidades-overlay.open > .menu-habilidades { transform: translateY(0); }
+  #menu-magias-overlay .mm-header button,
+  #menu-habilidades-overlay .mh-header button { min-width: 44px; min-height: 44px; touch-action: manipulation; }
+  #menu-magias-overlay .mm-header,
+  #menu-habilidades-overlay .mh-header { position: sticky; top: 0; z-index: 3; background: #100d17f5; }
+  #menu-magias-overlay .mm-body,
+  #menu-habilidades-overlay .mh-body { overscroll-behavior: contain; }
+  body.aim-session-active #player-fabs { display: none !important; }
+  #aim-session-hud {
+    left: max(8px, env(safe-area-inset-left)) !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
+    bottom: calc(env(safe-area-inset-bottom) + 10px) !important;
+    transform: none !important; width: auto; max-width: none !important; box-sizing: border-box;
+    align-items: stretch !important; gap: 8px !important; padding: 10px !important;
+    border-radius: 12px; font-family: system-ui, sans-serif !important;
+  }
+  #aim-session-hud .aim-session-copy { flex: 1 1 auto; gap: 5px !important; }
+  #aim-session-hud .aim-session-title { font-size: 14px !important; letter-spacing: .2px !important; }
+  #aim-session-hud .aim-session-instruction { font-size: 13px !important; line-height: 1.35 !important; }
+  #aim-session-hud .aim-session-guide { gap: 6px 10px !important; font-size: 11px !important; }
+  #aim-session-hud .aim-session-status { min-height: 18px !important; padding: 4px 6px; border-radius: 5px; background: #0005; font-size: 12px !important; }
+  #aim-session-hud .aim-session-actions { align-self: center; }
+  #aim-session-hud button { min-width: 48px; min-height: 48px; padding: 8px 10px !important; border-radius: 8px !important;
+    font: 700 13px/1.2 system-ui, sans-serif !important; letter-spacing: 0 !important; touch-action: manipulation; }
+}
+@media (max-width: 390px) {
+  #aim-session-hud { flex-direction: column; }
+  #aim-session-hud .aim-session-actions { width: 100%; }
+  #aim-session-hud .aim-session-actions button { flex: 1 1 0; }
+}
+
+/* Em paisagem num celular, priorizar espaço vertical: painéis abrem pela direita. */
+@media (orientation: landscape) and (max-height: 560px) and (pointer: coarse) {
+  body { height: 100dvh; }
+  #map-header { gap: 4px; padding: 3px 7px; flex-wrap: nowrap; }
+  #map-header h2, #orbit-hint { display: none !important; }
+  #gm-log { height: 58px; }
+  #battlefield-left-hud {
+    inset: calc(env(safe-area-inset-top) + 5px) auto auto calc(env(safe-area-inset-left) + 5px);
+    width: min(236px, calc(100vw - 62px)); max-height: calc(100dvh - 16px); gap: 4px;
+  }
+  #battlefield-hud-toggle, .bussola-touch-controls { display: grid !important; }
+  #battlefield-left-hud #initiative-track { width: 100%; max-width: 100%; min-width: 0; }
+  #initiative-track-actors { flex-direction: row; width: 100%; max-width: 100%; overflow-x: auto; overflow-y: hidden; gap: 4px; padding: 2px; }
+  #initiative-track-actors .initiative-actor { width: 34px; height: 34px; min-width: 34px; max-width: 34px; flex: 0 0 34px; padding: 1px; }
+  #initiative-track-actors .initiative-portrait { width: 30px; height: 30px; }
+  #battlefield-turn-tools { width: 100%; min-width: 0; margin-top: 0; gap: 4px; }
+  #battlefield-layout:not(.mobile-hud-expanded) #turn-hero-hud > :not(.turn-hero-main),
+  #battlefield-layout:not(.mobile-hud-expanded) #turn-hero-hud .turn-mon-stats,
+  #battlefield-layout:not(.mobile-hud-expanded) #servos-fichas,
+  #battlefield-layout:not(.mobile-hud-expanded) #servos-hab-pop { display: none; }
+  #battlefield-layout:not(.mobile-hud-expanded) .tam-tab span { display: none; }
+  #battlefield-layout.mobile-hud-expanded #battlefield-left-hud { width: min(340px, calc(100vw - 12px)); }
+  #battlefield-layout.mobile-hud-expanded #battlefield-turn-tools {
+    max-height: 72dvh; overflow-x: hidden; overflow-y: auto; padding: 6px;
+    border: 1px solid #ead4a577; border-radius: 9px; background: #182332ee;
+    box-shadow: 0 8px 22px #0009; overscroll-behavior: contain;
+  }
+  #side-panel {
+    top: 0; right: 0; bottom: 0; left: auto; width: min(42vw, 380px);
+    height: 100dvh; max-height: 100dvh; padding-bottom: env(safe-area-inset-bottom);
+    border: 0; border-left: 1px solid var(--border); border-radius: 14px 0 0 14px;
+    box-shadow: -6px 0 26px rgba(0,0,0,.6); transform: translateX(102%);
+  }
+  #side-panel.open { transform: translateX(0); }
+  #player-fabs { display: flex; right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); gap: 6px; }
+  #player-fabs button { width: 44px; height: 44px; font-size: 18px; }
+  body.drawer-open #player-fabs { display: none; }
+  #ficha-backdrop { display: none; position: fixed; inset: 0; z-index: 310; background: #0008; }
+  #ficha-backdrop.open { display: block; }
+  #ficha-close-btn { display: flex; min-height: 46px; touch-action: manipulation; }
+  #menu-magias-overlay, #menu-habilidades-overlay { align-items: stretch; justify-content: flex-end; padding: 0; }
+  #menu-magias-overlay > .menu-magias-layout {
+    width: min(72vw, 780px); max-width: 84vw; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto;
+    flex-direction: column; align-items: stretch; overflow-y: auto; overscroll-behavior: contain;
+    padding: 8px max(8px, env(safe-area-inset-right)) 8px 8px;
+    border: 1px solid #9e63c866; border-right: 0; border-radius: 14px 0 0 14px;
+    background: linear-gradient(145deg, #100d17f5, #080a0ef7); transform: translateX(100%); transition: transform .22s ease;
+  }
+  #menu-magias-overlay.open > .menu-magias-layout { transform: translateX(0); }
+  #menu-magias-overlay > .menu-magias-layout .menu-magias { width: 100%; max-width: none; max-height: none; }
+  #menu-habilidades-overlay > .menu-habilidades {
+    width: min(72vw, 780px); max-width: 84vw; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto;
+    border: 1px solid #c8a95188; border-right: 0; border-radius: 14px 0 0 14px;
+    padding-bottom: env(safe-area-inset-bottom); transform: translateX(100%); transition: transform .22s ease;
+  }
+  #menu-habilidades-overlay.open > .menu-habilidades { transform: translateX(0); }
+  #aim-session-hud {
+    left: max(8px, env(safe-area-inset-left)) !important; right: max(8px, env(safe-area-inset-right)) !important;
+    bottom: calc(env(safe-area-inset-bottom) + 8px) !important; transform: none !important;
+    max-width: none !important; width: auto; align-items: center !important;
+  }
+  #aim-session-hud .aim-session-title { font-size: 13px !important; }
+  #aim-session-hud .aim-session-instruction { font-size: 12px !important; }
+  #aim-session-hud button { min-width: 44px; min-height: 44px; touch-action: manipulation; }
+  #active-effects-hud { right: 8px; bottom: 60px; max-width: 150px; }
+  .bussola-touch-controls { left: auto; right: max(8px, env(safe-area-inset-right)); bottom: calc(env(safe-area-inset-bottom) + 8px); transform: none; }
+  .bussola-touch-grid { grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(3, 42px); }
+  .bussola-touch-controls button { min-width: 42px; min-height: 42px; }
+}

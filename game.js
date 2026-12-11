@@ -1353,9 +1353,10 @@ function initCity3D(){
   const H = canvas.offsetHeight || window.innerHeight;
 
   const renderer = new T.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const perfCity = _perfCfg();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, perfCity.pixelRatio));
   renderer.setSize(W, H);
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = perfCity.sombras;
   renderer.shadowMap.type = T.PCFShadowMap   /* PCF simples: ~igual visualmente, bem mais barato que PCFSoft */;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
@@ -1458,6 +1459,7 @@ function initCity3D(){
     fV, aspect,
     zoomTween: null,
   };
+  _aplicarQualidade3D();
 
   renderer.domElement.addEventListener('mousemove',  _cityMouseMove);
   renderer.domElement.addEventListener('click',      _cityClick);
@@ -24959,11 +24961,14 @@ function _aimRenderLegend(session) {
     + 'background:rgba(10,8,5,.94);border:1px solid ' + (session.color || '#c8a951') + ';'
     + 'box-shadow:0 8px 26px rgba(0,0,0,.48);color:#e9dfc5;font-family:Cinzel,serif;z-index:1100;';
   const copy = document.createElement('div');
+  copy.className = 'aim-session-copy';
   copy.style.cssText = 'min-width:0;display:grid;gap:2px;';
   const title = document.createElement('strong');
+  title.className = 'aim-session-title';
   title.style.cssText = 'color:' + (session.color || '#c8a951') + ';font-size:11px;letter-spacing:1.3px;';
   title.textContent = session.title || t('ui.mira.mira');
   const instruction = document.createElement('span');
+  instruction.className = 'aim-session-instruction';
   instruction.style.cssText = 'font-size:10px;line-height:1.25;color:#d4c9ae;';
   instruction.textContent = session.instruction || t('ui.mira.selecione_um_alvo_no_tabuleiro');
   const status = document.createElement('span');
@@ -24971,6 +24976,7 @@ function _aimRenderLegend(session) {
   status.style.cssText = 'min-height:12px;font-size:9px;line-height:1.2;color:#94dfb0;';
   status.textContent = session.status || '';
   const guide = document.createElement('span');
+  guide.className = 'aim-session-guide';
   guide.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;font-size:8px;line-height:1.2;color:#cfc2a5;';
   const chip = (color, label) => {
     const item = document.createElement('span');
@@ -24983,13 +24989,16 @@ function _aimRenderLegend(session) {
   chip('#ff8b92', t('ui.mira.bloqueado'));
   copy.append(title, instruction, guide, status);
   const cancel = document.createElement('button');
+  cancel.className = 'aim-session-cancel';
   cancel.type = 'button';
   cancel.style.cssText = 'flex:0 0 auto;border:1px solid ' + (session.color || '#c8a951') + ';'
     + 'border-radius:4px;background:rgba(255,255,255,.05);color:#f2dfad;padding:6px 8px;'
     + 'font:700 10px Cinzel,serif;letter-spacing:.7px;cursor:pointer;';
-  cancel.textContent = t('ui.mira.esc_cancelar');
+  cancel.textContent = window.matchMedia?.('(max-width: 680px), (orientation: landscape) and (max-height: 560px) and (pointer: coarse)').matches
+    ? t('ui.geral.cancelar') : t('ui.mira.esc_cancelar');
   cancel.onclick = () => _aimEnd({ message: session.cancelText });
   const actions = document.createElement('div');
+  actions.className = 'aim-session-actions';
   actions.style.cssText = 'display:flex;flex:0 0 auto;gap:6px;align-items:center;';
   if (session.confirm) {
     const confirm = document.createElement('button');
@@ -25253,6 +25262,7 @@ function _aimEnd({ silent = false, message = null, reason = 'cancel' } = {}) {
   _limparSpellHLMira();
   _aimSetBoardCursor('default');
   document.getElementById('aim-session-hud')?.remove();
+  document.body.classList.remove('aim-session-active');
   _syncDiceDismissable();   // dados ainda na tela voltam a poder ser dispensados
   if (!silent && (message || session.cancelText)) toast(message || session.cancelText, '#888');
   return true;
@@ -25318,6 +25328,7 @@ function _aimStart(spec) {
   };
   session.modosNoInicio = _aimModeSnapshot();   // base da proxima troca de mira
   _aimSessionState.current = session;
+  document.body.classList.add('aim-session-active');
   // Os dados da rolagem anterior ainda podem estar na tela: o dice-canvas não
   // pode interceptar o mouse durante a mira (ver _setDiceDismissable).
   _setDiceDismissable(false);
@@ -29469,7 +29480,7 @@ function _barraLigarTip(el, titulo, corpoHTML){
   el.addEventListener('blur', _barraEsconderTip);
 }
 
-function _habilidadesEspelhadas(){
+function _habilidadesEspelhadas(heroOverride = GS.me){
   const lista = document.getElementById('skills-list');
   if(!lista) return [];
   const passivaTxt = [t('ui.hud.passiva'), t('ui.hud.passiva_2')].map(x => String(x).toLowerCase());
@@ -29500,7 +29511,7 @@ function _habilidadesEspelhadas(){
   }
   // Habilidade de CLASSE do Pedro: não mora na lista do painel (só na ficha, no H e nos
   // atalhos), então entra aqui direto. Ação principal: esmaecida fora da vez ou já gasta.
-  const me = GS.me;
+  const me = heroOverride || GS.me;
   if(me && me.class_id === 'mage'){
     const off = !GS.isMyTurn || me.alive === false || !!me.action_done;
     const extra = (nome, desc, versao) => ({
@@ -29516,13 +29527,13 @@ function _habilidadesEspelhadas(){
   return out;
 }
 
-function _barraPopHabilidades(pop){
-  const itens = _habilidadesEspelhadas();
+function _barraPopHabilidades(pop, hero){
+  const itens = _habilidadesEspelhadas(hero);
   if(!itens.length){ pop.innerHTML = `<p class="tam-vazio">${_esc(t('ui.menuacoes.sem_habilidades'))}</p>`; return; }
   pop.replaceChildren(...itens.map(h => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'tam-icon' + (h.off ? ' is-off' : '') + (h.ativa ? ' is-active' : '') + (h.rec ? ' is-cd' : '');
+    b.className = 'tam-icon' + (h.off ? ' is-off' : ' is-ready') + (h.ativa ? ' is-active' : '') + (h.rec ? ' is-cd' : '');
     b.dataset.gamepadAction = 'activate';
     b.setAttribute('aria-label', h.nome);
     b.setAttribute('aria-disabled', h.off ? 'true' : 'false');
@@ -29561,13 +29572,17 @@ function _barraPopMagias(pop, hero){
     grupo.innerHTML = `<span class="tam-grupo-rotulo">${_esc(_labelCirculo(c) || c)}</span>`;
     for(const m of doCirculo){
       const livre = podeAgir && (slots[m.circulo]?.livres || 0) > 0;
+      const pronta = livre && _barraMagiaDisponivel(hero, m, slots);
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'tam-icon' + (livre ? '' : ' is-off');
+      b.className = 'tam-icon' + (pronta ? ' is-ready' : ' is-off');
       b.dataset.gamepadAction = 'activate';
       b.setAttribute('aria-label', m.nome);
+      b.setAttribute('aria-disabled', pronta ? 'false' : 'true');
       b.innerHTML = `<span class="tam-glyph">${magiaIconHTML(m, 34)}</span>`;
-      const motivo = !livre ? `<div class="tam-motivo">${_esc(t('ui.magia.sem_slot'))}</div>` : '';
+      const motivo = !livre ? `<div class="tam-motivo">${_esc(t('ui.magia.sem_slot'))}</div>`
+        : !GRIMORIO_IMPLEMENTADAS_CLIENT.has(m.id) ? `<div class="tam-motivo">${_esc(t('ui.magia.em_desenvolvimento', {icone:m.icone, nome:m.nome}))}</div>`
+        : !pronta ? `<div class="tam-motivo">${_esc(t('ui.hud.acao_principal_ja_usada'))}</div>` : '';
       _barraLigarTip(b, _esc(m.nome), `${m.custo ? `<div class="tam-custo">${_esc(_custoRecursosTextoVisivel(hero, m.custo))}</div>` : ''}${motivo}`);
       const alc = _alcancePreviaMagia(m, hero);
       const areaC = _areaCentradaPreviaMagia(m, hero);
@@ -29616,9 +29631,10 @@ function _renderBarraAcoes(state, hero){
   const bar = document.getElementById('turn-actions-bar');
   if(!bar) return;
   if(!hero){
-    _barraFechar(); bar.hidden = true; bar.replaceChildren(); delete bar.dataset.pronta; delete bar.dataset.modo;
+    _barraFechar(); bar.hidden = true; bar.replaceChildren(); delete bar._contextHero; delete bar.dataset.pronta; delete bar.dataset.modo;
     return;
   }
+  bar._contextHero = hero;
   if(bar.dataset.modo === 'mestre'){ delete bar.dataset.modo; delete bar.dataset.pronta; bar.replaceChildren(); }
   bar.hidden = false;
   const temMagias = hero.class_id === 'mage' || hero.class_id === 'cleric';
@@ -29648,21 +29664,47 @@ function _renderBarraAcoes(state, hero){
       espBtn.addEventListener(ev, () => { if(GS.gameState) updateInitiativeTrack(GS.gameState); });
   }
   bar.querySelector('.tam-end').disabled = !!document.getElementById('btn-end-turn')?.disabled;
-  _barraSincronizar();
+  _barraSincronizar(hero);
 }
-function _barraSincronizar(){
+function _barraAtualizarEstadoVisual(button, disponivel){
+  if(!button) return;
+  button.classList.toggle('is-context-ready', !!disponivel);
+  button.classList.toggle('is-context-unavailable', !disponivel);
+  const nome = button.querySelector('span')?.textContent.trim() || button.textContent.trim();
+  const estado = t(disponivel ? 'ui.recursos.disponivel' : 'ui.menuacoes.status_indisponivel');
+  button.setAttribute('aria-label', `${nome}: ${estado}`);
+}
+function _barraMagiaDisponivel(hero, magia, slots = _slotsMenuMagias(hero)){
+  return !!hero && GS.isMyTurn && GS.gameState?.phase === 'playing'
+    && hero.alive !== false && !hero.action_done
+    && GRIMORIO_IMPLEMENTADAS_CLIENT.has(magia.id)
+    && (slots[magia.circulo]?.livres || 0) > 0;
+}
+function _barraSincronizar(heroOverride = null){
   const bar = document.getElementById('turn-actions-bar');
   if(!bar || bar.hidden || bar.dataset.modo === 'mestre') return;
   const fim = bar.querySelector('.tam-end');
   if(fim) fim.disabled = !!document.getElementById('btn-end-turn')?.disabled;
   const st = GS.gameState;
-  const hero = st && (st.players || []).find(p => p.id === GS.myPid);
+  const hero = heroOverride || bar._contextHero || (st && (st.players || []).find(p => String(p.id) === String(GS.myPid)));
+  const tabMagias = bar.querySelector('[data-menu="magias"]');
+  if(tabMagias){
+    const magiasConhecidas = hero ? _magiasConhecidasIds(hero).map(id => GRIMORIO_CLIENT[id]).filter(Boolean) : [];
+    const slotsMagia = hero ? _slotsMenuMagias(hero) : {};
+    const disponivel = magiasConhecidas.some(m => _barraMagiaDisponivel(hero, m, slotsMagia));
+    _barraAtualizarEstadoVisual(tabMagias, disponivel);
+  }
+  const tabHabilidades = bar.querySelector('[data-menu="habilidades"]');
+  if(tabHabilidades)
+    _barraAtualizarEstadoVisual(tabHabilidades, !!GS.isMyTurn && _habilidadesEspelhadas(hero).some(h => !h.off));
   // Verde mais forte quando a ação principal já foi usada: dica de que dá para encerrar.
   if(fim) fim.classList.toggle('is-pronto', !!hero?.action_done);
   // Desfazer/Esperar: o servidor diz quando valem (nada mudou desde o passo / começo da vez).
   const desf = bar.querySelector('.tam-desfazer'), esp = bar.querySelector('.tam-esperar');
   if(desf) desf.disabled = !hero?.pode_desfazer || !GS.isMyTurn;
   if(esp) esp.disabled = !hero?.pode_esperar || !GS.isMyTurn;
+  _barraAtualizarEstadoVisual(desf, !!desf && !desf.disabled);
+  _barraAtualizarEstadoVisual(esp, !!esp && !esp.disabled);
   if(esp){
     const antes = esp.disabled ? [] : _nomesAntesDeVoltar(st);
     esp.title = antes.length ? t('ui.menuacoes.esperar_dica_fila', {nomes: antes}) : t('ui.menuacoes.esperar_dica');
@@ -29672,7 +29714,7 @@ function _barraSincronizar(){
     pop.hidden = !aberto;
     if(!aberto || !hero) continue;
     _previaAlcanceLimpar();
-    if(pop.dataset.menu === 'habilidades') _barraPopHabilidades(pop);
+    if(pop.dataset.menu === 'habilidades') _barraPopHabilidades(pop, hero);
     else _barraPopMagias(pop, hero);
   }
 }
@@ -32950,7 +32992,7 @@ function _bussolaAbrir(){
   };
   const fInicial = GS.facingDe(GS.me);
   let control = null;
-  if(window.matchMedia?.('(max-width: 820px)').matches){
+  if(window.matchMedia?.('(max-width: 820px), (orientation: landscape) and (max-height: 560px) and (pointer: coarse)').matches){
     const rotulos = [
       {dx:-1,dy:-1,glyph:'↖',label:'ui.direcao.noroeste'},
       {dx:0,dy:-1,glyph:'↑',label:'ui.direcao.norte'},
@@ -39181,10 +39223,28 @@ const PERF_PRESETS = {
   alta:  { sombras:true,  shadowMap:2048, luzes:8, pixelRatio:2,    wetFloor:true,  poeira:true  },
   media: { sombras:true,  shadowMap:1024, luzes:4, pixelRatio:1,    wetFloor:false, poeira:false },
   baixa: { sombras:false, shadowMap:512,  luzes:2, pixelRatio:0.75, wetFloor:false, poeira:false },
+  movel: { sombras:false, shadowMap:512,  luzes:2, pixelRatio:1,    wetFloor:false, poeira:false },
 };
+const _perfLightShadowDefaults = new WeakMap();
 let _perfLevel = 'alta';
 try{ const v = localStorage.getItem('lfh_perf'); if(v && PERF_PRESETS[v]) _perfLevel = v; }catch(e){}
 function _perfCfg(){ return PERF_PRESETS[_perfLevel] || PERF_PRESETS.alta; }
+
+function _aplicarQualidadeRenderizadorAux(renderer, scene, cfg){
+  if(!renderer) return;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, cfg.pixelRatio));
+  renderer.shadowMap.enabled = cfg.sombras;
+  scene?.traverse?.(obj => {
+    if(!obj.isLight || !obj.shadow) return;
+    if(!_perfLightShadowDefaults.has(obj)) _perfLightShadowDefaults.set(obj, !!obj.castShadow);
+    obj.castShadow = cfg.sombras && _perfLightShadowDefaults.get(obj);
+    if(obj.shadow.mapSize.width !== cfg.shadowMap || obj.shadow.mapSize.height !== cfg.shadowMap){
+      obj.shadow.mapSize.width = obj.shadow.mapSize.height = cfg.shadowMap;
+      if(obj.shadow.map){ obj.shadow.map.dispose(); obj.shadow.map = null; }
+    }
+    obj.shadow.needsUpdate = true;
+  });
+}
 
 function _setPerfLevel(v){
   if(!PERF_PRESETS[v]) return;
@@ -39197,8 +39257,8 @@ function _setPerfLevel(v){
 // Aplica o preset ao renderer atual. Seguro chamar sem cena (sai cedo) e
 // idempotente -- init3D chama no fim, e o painel chama a cada troca.
 function _aplicarQualidade3D(){
-  if(typeof g3 === 'undefined' || !g3 || !g3.renderer) return;
   const cfg = _perfCfg();
+  if(typeof g3 !== 'undefined' && g3 && g3.renderer){
   // 1) sombra: o passe inteiro some no nivel baixo
   g3.renderer.shadowMap.enabled = cfg.sombras;
   if(g3.showcase){
@@ -39228,6 +39288,13 @@ function _aplicarQualidade3D(){
     if(!o.material) return;
     (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if(m) m.needsUpdate = true; });
   });
+  }
+  if(typeof _city3 !== 'undefined' && _city3?.renderer){
+    _aplicarQualidadeRenderizadorAux(_city3.renderer, _city3.scene, cfg);
+    _cityOnResize();
+  }
+  if(typeof csf !== 'undefined' && csf?.renderer)
+    _aplicarQualidadeRenderizadorAux(csf.renderer, csf.scene, cfg);
 }
 
 // ── Medidor de FPS ──────────────────────────────────────────────────────────
@@ -40735,8 +40802,8 @@ function _audioPanelEnsure(){
     +   '</div>'
     +   '</section>'
     +   '<div class="cfg-access-title" data-i18n="ui.menu.desempenho">🖥️ Desempenho</div>'
-    +   '<label class="cfg-access-line cfg-speed-line"><span data-i18n="ui.menu.qualidade">⚙ Qualidade</span><select id="perf-nivel" style="background:rgba(13,26,13,.9);color:#cfe9cf;border:1px solid #2a4a2a;border-radius:5px;padding:3px 5px;font-family:inherit;font-size:.78rem;"><option value="alta" data-i18n="ui.menu.qual_alta">Alta</option><option value="media" data-i18n="ui.menu.qual_media">Média</option><option value="baixa" data-i18n="ui.menu.qual_baixa">Baixa</option></select></label>'
-    +   '<small data-i18n="ui.menu.qual_dica" style="display:block;margin:2px 0 6px;opacity:.7;font-size:.7rem;">Baixa desliga sombras e reduz luzes e resolução — use se a masmorra 3D estiver travando.</small>'
+    +   '<label class="cfg-access-line cfg-speed-line"><span data-i18n="ui.menu.qualidade">⚙ Qualidade</span><select id="perf-nivel" style="background:rgba(13,26,13,.9);color:#cfe9cf;border:1px solid #2a4a2a;border-radius:5px;padding:3px 5px;font-family:inherit;font-size:.78rem;"><option value="alta" data-i18n="ui.menu.qual_alta">Alta</option><option value="media" data-i18n="ui.menu.qual_media">Média</option><option value="baixa" data-i18n="ui.menu.qual_baixa">Baixa</option><option value="movel" data-i18n="ui.menu.qual_movel">Leve móvel</option></select></label>'
+    +   '<small data-i18n="ui.menu.qual_dica" style="display:block;margin:2px 0 6px;opacity:.7;font-size:.7rem;">Leve móvel reduz sombras e efeitos nas cenas 3D e mantém a escala em 1×, sem usar o servidor.</small>'
     +   '<label class="cfg-access-check"><input id="perf-fps" type="checkbox"> <span data-i18n="ui.menu.mostrar_fps">Mostrar FPS</span></label>'
     +   '<div class="cfg-access-title">♿ Acessibilidade</div>'
     +   '<div class="cfg-access-line"><span data-i18n="ui.audio.numeros">🔠 Números</span><span id="acc-font-val">' + Math.round(_accessFontScale * 100) + '%</span></div>'
@@ -59869,9 +59936,10 @@ function initClassSelectFull(){
   // Renderer (canvas ocupa a tela inteira; a câmera é deslocada para enquadrar
   // os peões só na faixa visível à esquerda do painel)
   const renderer = new T.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const perfClass = _perfCfg();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, perfClass.pixelRatio));
   renderer.setSize(W, H);
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = perfClass.sombras;
   renderer.shadowMap.type    = T.PCFShadowMap   /* PCF simples: ~igual visualmente, bem mais barato que PCFSoft */;
   renderer.toneMapping       = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.4;
@@ -59990,6 +60058,7 @@ function initClassSelectFull(){
     tweens:       [],
     raycaster:    new T.Raycaster(),
   };
+  _aplicarQualidade3D();
 
   renderer.domElement.addEventListener('mousemove',  _csfMouseMove);
   renderer.domElement.addEventListener('click',      _csfClick);

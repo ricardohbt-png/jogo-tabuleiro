@@ -12437,6 +12437,7 @@ window.LANG_INTERFACE = {
   "ui.menuacoes.sem_habilidades": {"en":"No abilities to use right now.","pt":"Nenhuma habilidade para usar agora."},
   "ui.menuacoes.em_recarga": {"en":"Recharging: {n} round(s)","pt":"Em recarga: {n} rodada(s)"},
   "ui.menuacoes.indisponivel": {"en":"Unavailable right now (action, resource or condition).","pt":"Indisponível agora (ação, recurso ou condição)."},
+  "ui.menuacoes.status_indisponivel": {"en":"Unavailable right now.","pt":"Indisponível agora."},
   "ui.menuacoes.vez_de": {"en":"Turn:","pt":"Vez de"},
   "ui.status.card.titulo": {"en":"Conditions","pt":"Condições"},
   "ui.status.card.medo": {"en":"Frightened","pt":"Amedrontado"},
