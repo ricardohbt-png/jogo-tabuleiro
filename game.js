@@ -39260,6 +39260,22 @@ document.addEventListener('click', e => {
 }, true);
 
 const _ACCESS_KEY = 'lfh_accessibility';
+const _MOBILE_UI_SCALE_KEY = 'lfh_mobile_ui_scale';
+let _mobileUiScale = 1;
+try {
+  const savedScale = Number(localStorage.getItem(_MOBILE_UI_SCALE_KEY));
+  if(Number.isFinite(savedScale) && savedScale >= .85 && savedScale <= 1.25) _mobileUiScale = savedScale;
+} catch(e) {}
+function _aplicarEscalaInterfaceMovel(){
+  document.documentElement.style.setProperty('--mobile-ui-font-size', `${Math.round(_mobileUiScale * 100)}%`);
+}
+function _setEscalaInterfaceMovel(percent){
+  const next = Number(percent) / 100;
+  if(!Number.isFinite(next)) return;
+  _mobileUiScale = Math.max(.85, Math.min(1.25, next));
+  _aplicarEscalaInterfaceMovel();
+  try { localStorage.setItem(_MOBILE_UI_SCALE_KEY, String(_mobileUiScale)); } catch(e) {}
+}
 function _accessLoadPrefs(){
   try{
     const o = JSON.parse(localStorage.getItem(_ACCESS_KEY) || '{}');
@@ -40879,6 +40895,9 @@ function _audioPanelEnsure(){
     +   '<small data-i18n="ui.menu.qual_dica" style="display:block;margin:2px 0 6px;opacity:.7;font-size:.7rem;">Leve móvel reduz sombras e efeitos nas cenas 3D e mantém a escala em 1×, sem usar o servidor.</small>'
     +   '<label class="cfg-access-check"><input id="perf-fps" type="checkbox"> <span data-i18n="ui.menu.mostrar_fps">Mostrar FPS</span></label>'
     +   '<div class="cfg-access-title">♿ Acessibilidade</div>'
+    +   '<div class="cfg-access-line mobile-ui-scale-line"><span data-i18n="ui.mobile_ui.scale">Tamanho da interface</span><span id="mobile-ui-scale-val">' + Math.round(_mobileUiScale * 100) + '%</span></div>'
+    +   '<input id="mobile-ui-scale" class="mobile-ui-scale-control" type="range" min="85" max="125" step="5" value="' + Math.round(_mobileUiScale * 100) + '" style="width:100%;">'
+    +   '<small class="mobile-ui-scale-note" data-i18n="ui.mobile_ui.dica">Ajusta a interface sem mudar o zoom do tabuleiro.</small>'
     +   '<div class="cfg-access-line"><span data-i18n="ui.audio.numeros">🔠 Números</span><span id="acc-font-val">' + Math.round(_accessFontScale * 100) + '%</span></div>'
     +   '<input id="acc-font" type="range" min="100" max="200" step="10" value="' + Math.round(_accessFontScale * 100) + '" style="width:100%;">'
     +   '<div class="cfg-access-line"><span>⏱ Mensagens</span><span id="acc-duration-val">' + Math.round(_accessDurationScale * 100) + '%</span></div>'
@@ -41068,6 +41087,13 @@ function _audioPanelEnsure(){
     button.onclick = () => _gamepadStartBindingCapture(button.dataset.gamepadBind);
   });
   _gamepadRenderPrefs();
+  const mobileUiScale = wrap.querySelector('#mobile-ui-scale');
+  const mobileUiScaleVal = wrap.querySelector('#mobile-ui-scale-val');
+  mobileUiScale.value = String(Math.round(_mobileUiScale * 100));
+  mobileUiScale.oninput = () => {
+    mobileUiScaleVal.textContent = mobileUiScale.value + '%';
+    _setEscalaInterfaceMovel(mobileUiScale.value);
+  };
   const fSl = wrap.querySelector('#acc-font'), fVal = wrap.querySelector('#acc-font-val');
   fSl.oninput = () => { fVal.textContent = fSl.value + '%'; _setAccessFontScale(fSl.value / 100); };
   const durSl = wrap.querySelector('#acc-duration'), durVal = wrap.querySelector('#acc-duration-val');
@@ -41225,6 +41251,7 @@ function _mmHookFirstGesture(){
   _aplicarCatalogosEstaticos();   // idioma salvo já vale para os catálogos do cliente
   _audioLoadPrefs();
   _accessLoadPrefs();
+  _aplicarEscalaInterfaceMovel();
   _audioPanelEnsure();
   _i18nApply(document.body);
   // DEPOIS do _i18nApply, e não antes: o #btn-rejoin tem data-i18n com o rótulo

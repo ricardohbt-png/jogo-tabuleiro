@@ -89,7 +89,7 @@ window.LANG_STRINGS = {
   "ui.menu.qual_media":  { "pt": "Média", "en": "Medium" },
   "ui.menu.qual_baixa":  { "pt": "Baixa", "en": "Low" },
   "ui.menu.qual_movel":  { "pt": "Leve móvel", "en": "Mobile light" },
-  "ui.menu.qual_dica":   { "pt": "Leve móvel reduz sombras e efeitos nas cenas 3D e mantém a escala em 1×, sem usar o servidor.", "en": "Mobile light reduces shadows and effects in 3D scenes and caps rendering at 1×, without using the server." },
+  "ui.menu.qual_dica":   { "pt": "Leve móvel reduz sombras e efeitos nas cenas 3D e limita a renderização a 1×; o tamanho da interface é ajustável à parte, sem usar o servidor.", "en": "Mobile light reduces shadows and effects in 3D scenes and caps rendering at 1×; interface size is adjusted separately without using the server." },
   "ui.menu.mostrar_fps": { "pt": "Mostrar FPS", "en": "Show FPS" },
   "ui.menu.joystick": { "pt": "🎮 Joystick", "en": "🎮 Controller" },
   "ui.menu.joystick_map": { "pt": "Mapa de controles e atalhos", "en": "Controls and shortcuts map" },

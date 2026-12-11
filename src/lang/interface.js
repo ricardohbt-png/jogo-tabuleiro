@@ -12472,6 +12472,8 @@ window.LANG_INTERFACE = {
   "ui.mobile_help.direcao_texto": {"en":"When ending your turn in combat, use the on-screen compass to choose one of eight directions, then confirm.","pt":"Ao encerrar o turno em combate, use a bússola na tela para escolher uma das oito direções e confirme."},
   "ui.mobile_help.painel_texto": {"en":"The ☰ button expands or collapses the turn panel. Tap ? here to reopen this guide.","pt":"O botão ☰ expande ou recolhe o painel do turno. Toque em ? aqui para abrir esta ajuda novamente."},
   "ui.mobile_help.entendi": {"en":"Got it","pt":"Entendi"},
+  "ui.mobile_ui.scale": {"en":"Interface size","pt":"Tamanho da interface"},
+  "ui.mobile_ui.dica": {"en":"Changes interface text and rem-based sizing; the board zoom stays independent.","pt":"Ajusta textos e tamanhos da interface; o zoom do tabuleiro continua independente."},
   "ui.hud.recolher_painel": {"en":"Collapse turn panel","pt":"Recolher painel do turno"},
   "ui.direcao.norte": {"en":"North","pt":"Norte"},
   "ui.direcao.nordeste": {"en":"Northeast","pt":"Nordeste"},

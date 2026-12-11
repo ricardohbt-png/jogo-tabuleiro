@@ -4,6 +4,10 @@
 
 `#battlefield-touch-help` abre a ajuda de toque em qualquer partida. Na primeira entrada em `screen-game`, `_mostrarAjudaGestosCelularUmaVez` mostra a janela só em dispositivos com `pointer: coarse`; o fechamento grava `lfh_mobile_touch_help_seen` no `localStorage`. Se o armazenamento estiver indisponível, a proteção em memória impede reabertura automática na mesma sessão. A ajuda distingue toque/arrasto/zoom do tabuleiro 2D, toque e gestos de câmera 3D, a bússola de oito direções ao encerrar turno e o botão ☰ do painel. Textos PT/EN em `src/lang/interface.js`; CSS da janela e botão no HUD em `game.css`. Sem tráfego ou estado no servidor.
 
+### Escala e rolagem móvel (2026-12-11)
+
+O controle **Tamanho da interface** em Acessibilidade altera a raiz tipográfica de celulares (85–125%, passos de 5%), guardada localmente em `lfh_mobile_ui_scale`. Isso redimensiona a tipografia e medidas CSS em `rem`; não altera o canvas nem o zoom do tabuleiro. `game.css` limita diálogos móveis à altura dinâmica (`dvh`) menos as áreas seguras, contém o overscroll e habilita rolagem inercial nos painéis e gavetas principais. Leve móvel controla resolução/efeitos gráficos separadamente da escala de interface.
+
 ### Barra de ações contextual (2026-12-10)
 
 `#turn-actions-bar` continua mantendo Magias, Habilidades, Itens, Desfazer, Esperar e Encerrar. As abas Magias/Habilidades recebem classes `is-context-ready`/`is-context-unavailable` a cada `_barraSincronizar`; Magias só conta como pronta se houver uma magia implementada, slot disponível e ação principal livre, conforme `_barraMagiaDisponivel`/`castarMagia`; Habilidades espelham `#skills-list`. Desfazer/Esperar refletem os campos autoritativos `pode_desfazer`/`pode_esperar`. Os ícones de magia/habilidade usam `is-ready` ou `is-off`, e o estado também é exposto por `aria-label`/`aria-disabled` (`ui.menuacoes.status_indisponivel`). A indicação é somente visual: menus seguem consultáveis e nenhum comando/recurso/regra mudou; Itens permanece neutro porque abrir o inventário não consome ação. CSS em `game.css`; não calcular disponibilidade por uma regra paralela.
