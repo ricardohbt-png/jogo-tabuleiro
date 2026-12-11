@@ -94,9 +94,9 @@ lesson('warrior','treino_mira',3,'mira_certeira',
 lesson('warrior','treino_golpe',4,'golpe_devastador',
        'Encerre o turno se já usou sua ação. Arme Golpe Devastador e ataque o alvo 💥. Observe como a habilidade modifica os dados de dano.', 'Ataque com Golpe Devastador')
 lesson('warrior','treino_furia',5,'furia_berserker',
-       'Arme Fúria Berserker e ataque o alvo 🔥. Não encerre o turno depois desse golpe: a Fúria permite um ataque adicional.', 'Faça o primeiro ataque com Fúria')
+       'Arme Fúria Berserker e ataque o alvo 🔥. Não encerre o turno depois desse golpe: a Fúria permite um segundo golpe no mesmo alvo.', 'Faça o primeiro ataque com Fúria')
 lesson('warrior','treino_furia_extra',6,'furia_berserker',
-       'Use o ataque extra agora, antes de encerrar o turno. O boneco comum próximo também serve de alvo. Se você já passou a vez, arme Fúria novamente e faça os dois ataques.', 'Use o ataque extra da Fúria',verb='ataque_extra')
+       'Use o ataque extra agora, antes de encerrar o turno. Ataque o mesmo alvo da Fúria, pois os dois golpes caem nele. Se você já passou a vez, arme Fúria novamente e faça os dois ataques no mesmo alvo.', 'Use o ataque extra da Fúria',verb='ataque_extra')
 lesson('warrior','treino_guerreiro_fim',7,None,
        'Você praticou as três habilidades. Confira a comida e a água consumidas e encerre seu turno. Ao aprender especializações na Guilda, volte para novos exercícios.', 'Encerre o turno para concluir',verb='encerrar_turno')
 

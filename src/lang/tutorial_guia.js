@@ -1053,8 +1053,8 @@ window.LANG_TUTORIAL_GUIA = {
     "pt": "Arme Fortalecer Magia e lance uma magia de dano."
   },
   "ui.tutorial.guia.treino_furia.furia.porque": {
-    "en": "Fury grants an extra attack: do not end your turn after this hit.",
-    "pt": "A Fúria dá um ataque extra: não encerre o turno depois deste golpe."
+    "en": "Fury grants a second hit on the same target: do not end your turn after this one.",
+    "pt": "A Fúria dá um segundo golpe no mesmo alvo: não encerre o turno depois deste."
   },
   "ui.tutorial.guia.treino_furia.furia.texto": {
     "en": "Click Berserker Fury and attack the dummy.",
@@ -1065,8 +1065,8 @@ window.LANG_TUTORIAL_GUIA = {
     "pt": "Se já passou a vez, arme a Fúria de novo e ataque duas vezes."
   },
   "ui.tutorial.guia.treino_furia_extra.extra.porque": {
-    "en": "The extra attack only works this turn; any dummy is a valid target.",
-    "pt": "O ataque extra só vale neste turno; qualquer boneco serve de alvo."
+    "en": "The extra attack only works this turn and lands on the same target as Fury.",
+    "pt": "O ataque extra só vale neste turno e cai no mesmo alvo da Fúria."
   },
   "ui.tutorial.guia.treino_furia_extra.extra.texto": {
     "en": "Attack again now, before ending your turn.",
