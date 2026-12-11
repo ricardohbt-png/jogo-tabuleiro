@@ -395,6 +395,7 @@ document.body.innerHTML = `
     <div id="battlefield-layout">
       <div id="battlefield-left-hud">
         <button id="battlefield-hud-toggle" type="button" data-i18n-title="ui.hud.expandir_painel" title="Expandir controles" aria-label="Expandir controles" aria-controls="battlefield-turn-tools" aria-expanded="false" onclick="toggleBattlefieldHudExpanded()"><span aria-hidden="true">☰</span></button>
+        <button id="battlefield-touch-help" type="button" data-i18n-title="ui.mobile_help.abrir" title="Ajuda de gestos" aria-label="Ajuda de gestos" onclick="showMobileTouchHelp()"><span aria-hidden="true">?</span></button>
         <div id="initiative-track" role="group" hidden>
           <div id="initiative-track-actors" role="list" tabindex="0"></div>
         </div>
@@ -997,6 +998,7 @@ function showScreen(id){
   }
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   $(id).classList.add('active');
+  if(id === 'screen-game') requestAnimationFrame(_mostrarAjudaGestosCelularUmaVez);
   // O cartão do tour da Fazenda mora no body: fora da cidade ele sai (o
   // próximo city_state o recria se o passeio continuar).
   if(id !== 'screen-city') document.getElementById('refugio-tour-card')?.remove();
@@ -29626,6 +29628,77 @@ function toggleBattlefieldHudExpanded(){
   if(icon) icon.textContent = expanded ? '×' : '☰';
 }
 window.toggleBattlefieldHudExpanded = toggleBattlefieldHudExpanded;
+
+// Ajuda de gestos para a primeira partida em tela tátil. A preferência fica
+// neste navegador; o botão ? continua disponível para consultar a qualquer hora.
+let _ajudaGestosAberta = false;
+let _ajudaGestosMostradaNestaSessao = false;
+const _AJUDA_GESTOS_KEY = 'lfh_mobile_touch_help_seen';
+function _dispositivoComToque(){
+  return !!(window.matchMedia?.('(pointer: coarse)').matches
+    || window.matchMedia?.('(orientation: landscape) and (max-height: 560px) and (pointer: coarse)').matches);
+}
+function _mostrarAjudaGestosCelularUmaVez(){
+  if(!_dispositivoComToque() || _ajudaGestosMostradaNestaSessao || _ajudaGestosAberta) return;
+  let visto = false;
+  try { visto = localStorage.getItem(_AJUDA_GESTOS_KEY) === '1'; } catch(e) {}
+  if(!visto) showMobileTouchHelp();
+}
+function showMobileTouchHelp(){
+  if(!_dispositivoComToque()) return;
+  const helpButton = document.getElementById('battlefield-touch-help');
+  if(helpButton){
+    const label = t('ui.mobile_help.abrir');
+    helpButton.setAttribute('aria-label', label);
+    helpButton.title = label;
+  }
+  let dialog = document.getElementById('mobile-touch-help');
+  if(!dialog){
+    dialog = document.createElement('section');
+    dialog.id = 'mobile-touch-help';
+    dialog.className = 'mobile-touch-help-backdrop';
+    dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.setAttribute('aria-labelledby', 'mobile-touch-help-title');
+    dialog.innerHTML = `<div class="mobile-touch-help-card">
+      <button class="mobile-touch-help-close" type="button" aria-label="${_esc(t('ui.mobile_help.fechar'))}">×</button>
+      <h2 id="mobile-touch-help-title"></h2>
+      <section><h3>${_esc(t('ui.mobile_help.two_d_titulo'))}</h3><p id="mobile-touch-help-2d"></p></section>
+      <section><h3>${_esc(t('ui.mobile_help.three_d_titulo'))}</h3><p id="mobile-touch-help-3d"></p></section>
+      <section><h3>${_esc(t('ui.mobile_help.direcao_titulo'))}</h3><p id="mobile-touch-help-direcao"></p></section>
+      <p class="mobile-touch-help-panel" id="mobile-touch-help-painel"></p>
+      <button class="mobile-touch-help-done" type="button"></button>
+    </div>`;
+    dialog.querySelector('.mobile-touch-help-close').addEventListener('click', _fecharAjudaGestos);
+    dialog.querySelector('.mobile-touch-help-done').addEventListener('click', _fecharAjudaGestos);
+    dialog.addEventListener('click', e => { if(e.target === dialog) _fecharAjudaGestos(); });
+    document.addEventListener('keydown', _ajudaGestosEsc);
+    document.body.appendChild(dialog);
+  }
+  dialog.querySelector('#mobile-touch-help-title').textContent = t('ui.mobile_help.titulo');
+  dialog.querySelector('#mobile-touch-help-2d').textContent = t('ui.mobile_help.two_d_texto');
+  dialog.querySelector('#mobile-touch-help-3d').textContent = t('ui.mobile_help.three_d_texto');
+  dialog.querySelector('#mobile-touch-help-direcao').textContent = t('ui.mobile_help.direcao_texto');
+  dialog.querySelector('#mobile-touch-help-painel').textContent = t('ui.mobile_help.painel_texto');
+  dialog.querySelector('.mobile-touch-help-done').textContent = t('ui.mobile_help.entendi');
+  dialog.querySelector('.mobile-touch-help-close').setAttribute('aria-label', t('ui.mobile_help.fechar'));
+  dialog.hidden = false;
+  _ajudaGestosAberta = true;
+  _ajudaGestosMostradaNestaSessao = true;
+  requestAnimationFrame(() => dialog.querySelector('.mobile-touch-help-done')?.focus());
+}
+function _ajudaGestosEsc(e){
+  if(e.key === 'Escape' && _ajudaGestosAberta){ e.preventDefault(); _fecharAjudaGestos(); }
+}
+function _fecharAjudaGestos(){
+  const dialog = document.getElementById('mobile-touch-help');
+  if(!dialog || !_ajudaGestosAberta) return;
+  dialog.hidden = true;
+  _ajudaGestosAberta = false;
+  try { localStorage.setItem(_AJUDA_GESTOS_KEY, '1'); } catch(e) {}
+  document.getElementById('battlefield-touch-help')?.focus({preventScroll:true});
+}
+window.showMobileTouchHelp = showMobileTouchHelp;
 
 function _renderBarraAcoes(state, hero){
   const bar = document.getElementById('turn-actions-bar');
