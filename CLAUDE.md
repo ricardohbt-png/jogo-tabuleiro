@@ -8,6 +8,10 @@
 
 O controle **Tamanho da interface** em Acessibilidade altera a raiz tipográfica de celulares (85–125%, passos de 5%), guardada localmente em `lfh_mobile_ui_scale`. Isso redimensiona a tipografia e medidas CSS em `rem`; não altera o canvas nem o zoom do tabuleiro. `game.css` limita diálogos móveis à altura dinâmica (`dvh`) menos as áreas seguras, contém o overscroll e habilita rolagem inercial nos painéis e gavetas principais. Leve móvel controla resolução/efeitos gráficos separadamente da escala de interface.
 
+### HUD móvel recolhível (2026-12-11)
+
+Em telas táteis até 820 px, `#battlefield-left-hud` fica ancorado no canto inferior esquerdo, respeitando `safe-area-inset`. O HUD começa recolhido e deixa apenas `#battlefield-hud-toggle`; o botão alterna o painel completo, incluindo iniciativa, ajuda de gestos e `#battlefield-turn-tools`. Aberto, o conteúdo cresce para cima (`column-reverse`) e rola dentro da altura disponível. A regra também vale para paisagem baixa. O HUD desktop não muda; nenhuma ação ou dado é enviado ao servidor por esta alternância.
+
 ### Barra de ações contextual (2026-12-10)
 
 `#turn-actions-bar` continua mantendo Magias, Habilidades, Itens, Desfazer, Esperar e Encerrar. As abas Magias/Habilidades recebem classes `is-context-ready`/`is-context-unavailable` a cada `_barraSincronizar`; Magias só conta como pronta se houver uma magia implementada, slot disponível e ação principal livre, conforme `_barraMagiaDisponivel`/`castarMagia`; Habilidades espelham `#skills-list`. Desfazer/Esperar refletem os campos autoritativos `pode_desfazer`/`pode_esperar`. Os ícones de magia/habilidade usam `is-ready` ou `is-off`, e o estado também é exposto por `aria-label`/`aria-disabled` (`ui.menuacoes.status_indisponivel`). A indicação é somente visual: menus seguem consultáveis e nenhum comando/recurso/regra mudou; Itens permanece neutro porque abrir o inventário não consome ação. CSS em `game.css`; não calcular disponibilidade por uma regra paralela.

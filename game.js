@@ -394,7 +394,7 @@ document.body.innerHTML = `
     <div id="gamepad-shortcuts-hud" aria-label="Atalhos do controle" hidden></div>
     <div id="battlefield-layout">
       <div id="battlefield-left-hud">
-        <button id="battlefield-hud-toggle" type="button" data-i18n-title="ui.hud.expandir_painel" title="Expandir controles" aria-label="Expandir controles" aria-controls="battlefield-turn-tools" aria-expanded="false" onclick="toggleBattlefieldHudExpanded()"><span aria-hidden="true">☰</span></button>
+        <button id="battlefield-hud-toggle" type="button" data-i18n-title="ui.hud.expandir_painel" title="Expandir controles" aria-label="Expandir controles" aria-controls="initiative-track battlefield-turn-tools battlefield-touch-help" aria-expanded="false" onclick="toggleBattlefieldHudExpanded()"><span aria-hidden="true">☰</span></button>
         <button id="battlefield-touch-help" type="button" data-i18n-title="ui.mobile_help.abrir" title="Ajuda de gestos" aria-label="Ajuda de gestos" onclick="showMobileTouchHelp()"><span aria-hidden="true">?</span></button>
         <div id="initiative-track" role="group" hidden>
           <div id="initiative-track-actors" role="list" tabindex="0"></div>

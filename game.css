@@ -2780,10 +2780,11 @@ body.modo-mestre .tam-tab[aria-expanded="true"] { background: linear-gradient(12
 /* ── HUD compacto e controles táteis do tabuleiro ── */
 @media (max-width: 820px) {
   #battlefield-left-hud {
-    inset: calc(env(safe-area-inset-top) + 7px) auto auto calc(env(safe-area-inset-left) + 7px);
+    inset: auto auto calc(env(safe-area-inset-bottom) + 7px) calc(env(safe-area-inset-left) + 7px);
     width: min(270px, calc(100vw - 78px));
     max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
     gap: 5px;
+    flex-direction: column-reverse;
   }
   #battlefield-hud-toggle {
     display: grid; place-items: center; pointer-events: auto;
@@ -2801,6 +2802,9 @@ body.modo-mestre .tam-tab[aria-expanded="true"] { background: linear-gradient(12
     touch-action: manipulation;
   }
   #battlefield-left-hud #initiative-track { width: 100%; max-width: 100%; min-width: 0; }
+  #battlefield-layout:not(.mobile-hud-expanded) #initiative-track,
+  #battlefield-layout:not(.mobile-hud-expanded) #battlefield-turn-tools,
+  #battlefield-layout:not(.mobile-hud-expanded) #battlefield-touch-help { display: none !important; }
   #initiative-track-actors {
     flex-direction: row; width: 100%; max-width: 100%;
     overflow-x: auto; overflow-y: hidden; gap: 5px;
@@ -2828,7 +2832,8 @@ body.modo-mestre .tam-tab[aria-expanded="true"] { background: linear-gradient(12
     width: min(360px, calc(100vw - 20px));
   }
   #battlefield-layout.mobile-hud-expanded #battlefield-turn-tools {
-    max-height: min(58dvh, 480px); overflow-x: hidden; overflow-y: auto;
+    max-height: min(72dvh, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 120px));
+    overflow-x: hidden; overflow-y: auto;
     padding: 7px; border: 1px solid #ead4a577; border-radius: 9px;
     background: linear-gradient(120deg, #182332ee, #27271fee);
     box-shadow: 0 8px 22px #0009; overscroll-behavior: contain;
@@ -2947,8 +2952,10 @@ body.modo-mestre .tam-tab[aria-expanded="true"] { background: linear-gradient(12
   #map-header h2, #orbit-hint { display: none !important; }
   #gm-log { height: 58px; }
   #battlefield-left-hud {
-    inset: calc(env(safe-area-inset-top) + 5px) auto auto calc(env(safe-area-inset-left) + 5px);
-    width: min(236px, calc(100vw - 62px)); max-height: calc(100dvh - 16px); gap: 4px;
+    inset: auto auto calc(env(safe-area-inset-bottom) + 5px) calc(env(safe-area-inset-left) + 5px);
+    width: min(236px, calc(100vw - 62px));
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px); gap: 4px;
+    flex-direction: column-reverse;
   }
   #battlefield-hud-toggle, #battlefield-touch-help, .bussola-touch-controls { display: grid !important; }
   #battlefield-touch-help {
@@ -2969,7 +2976,8 @@ body.modo-mestre .tam-tab[aria-expanded="true"] { background: linear-gradient(12
   #battlefield-layout:not(.mobile-hud-expanded) .tam-tab span { display: none; }
   #battlefield-layout.mobile-hud-expanded #battlefield-left-hud { width: min(340px, calc(100vw - 12px)); }
   #battlefield-layout.mobile-hud-expanded #battlefield-turn-tools {
-    max-height: 72dvh; overflow-x: hidden; overflow-y: auto; padding: 6px;
+    max-height: min(72dvh, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 120px));
+    overflow-x: hidden; overflow-y: auto; padding: 6px;
     border: 1px solid #ead4a577; border-radius: 9px; background: #182332ee;
     box-shadow: 0 8px 22px #0009; overscroll-behavior: contain;
   }
