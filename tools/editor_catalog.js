@@ -9762,7 +9762,7 @@ window.EDITOR_CATALOG = {
       "source_id": "guerreiro_mestre_combate",
       "name": "Mestre de Combate",
       "icon": "✦",
-      "descricao": "Permite armar as TRÊS habilidades no mesmo turno.",
+      "descricao": "Permite armar as TRÊS habilidades no mesmo turno. Ao matar com Fúria Berserker, pode redirecionar uma vez os ataques restantes para um inimigo adjacente no alcance da arma.",
       "action_type": "passiva",
       "monster_effect": "passiva_combate",
       "guild_category": "especializacao"
@@ -19128,6 +19128,16 @@ window.EDITOR_CATALOG = {
       "descricao": "Depois de se mover no seu turno, seu primeiro ataque corpo a corpo que acertar causa +1d4 de dano de fogo. Erros não consomem o efeito. Recarga de 4 rodadas; reações não ativam. O rastro de fogo durante o movimento é apenas visual."
     },
     {
+      "id": "botas_investida",
+      "name": "Botas de Investida",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_investida.png",
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "descricao": "Após avançar de 1 a 3 casas em linha reta no seu turno, seu próximo ataque corpo a corpo que acertar causa +1d4 de dano e empurra o alvo 1 casa. Erros não consomem o efeito. Recarga de 5 rodadas. Uso de todos os heróis."
+    },
+    {
       "id": "botas_passo_espectral",
       "name": "Botas do Passo Espectral",
       "emoji": "👢",
@@ -26663,6 +26673,21 @@ window.EDITOR_CATALOG = {
       "loot_capaz": false,
       "special": null,
       "image": "capim_alto.png"
+    },
+    {
+      "type": "capim_seco",
+      "nome": "Capim seco",
+      "emoji": "🌾",
+      "size": [
+        1,
+        1
+      ],
+      "gira": true,
+      "alto": false,
+      "pisavel": true,
+      "loot_capaz": false,
+      "special": null,
+      "image": "capim_seco.png"
     },
     {
       "type": "tronco_podre_fungos",

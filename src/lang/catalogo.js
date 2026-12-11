@@ -354,6 +354,10 @@ window.LANG_CATALOGO = {
     "en": "Tall Grass",
     "pt": "Capim alto"
   },
+  "cat.decor.capim_seco.nome": {
+    "en": "Dry Grass",
+    "pt": "Capim seco"
+  },
   "cat.decor.capim_amarelado.nome": {
     "en": "Yellowed Grass",
     "pt": "Capim amarelado"
@@ -907,8 +911,8 @@ window.LANG_CATALOGO = {
     "pt": "Golpe Devastador III"
   },
   "cat.guilda.guerreiro_mestre_combate.desc": {
-    "en": "Lets you arm all THREE abilities in the same turn.",
-    "pt": "Permite armar as TRÊS habilidades no mesmo turno."
+    "en": "Lets you arm all THREE abilities in the same turn. After a Berserker Rage kill, you may redirect the remaining attacks once to an adjacent enemy within weapon range.",
+    "pt": "Permite armar as TRÊS habilidades no mesmo turno. Ao matar com Fúria Berserker, pode redirecionar uma vez os ataques restantes para um inimigo adjacente no alcance da arma."
   },
   "cat.guilda.guerreiro_mestre_combate.nome": {
     "en": "Combat Master",
@@ -3345,6 +3349,14 @@ window.LANG_CATALOGO = {
   "cat.item.botas_passada_flamejante.nome": {
     "en": "Flamebound Stride Boots",
     "pt": "Botas da Passada Flamejante"
+  },
+  "cat.item.botas_investida.desc": {
+    "en": "After moving 1 to 3 tiles in a straight line on your turn, your next successful melee attack deals +1d4 damage and pushes the target 1 tile. Misses do not consume the effect. 5-round cooldown. Usable by every hero.",
+    "pt": "Após avançar de 1 a 3 casas em linha reta no seu turno, seu próximo ataque corpo a corpo que acertar causa +1d4 de dano e empurra o alvo 1 casa. Erros não consomem o efeito. Recarga de 5 rodadas. Pode ser usada por todos os heróis."
+  },
+  "cat.item.botas_investida.nome": {
+    "en": "Charging Boots",
+    "pt": "Botas de Investida"
   },
   "cat.item.botas_passo_espectral.desc": {
     "en": "+1 movement while equipped. Grants Ghost Step: for 1d4 rounds, +2 movement and lets you move through object-occupied tiles (not walls or creatures). Costs 4 hunger/4 thirst; 5-round cooldown.",

@@ -335,6 +335,7 @@
       "virotes_cristal_fragmentacao"
     ],
     "mercador": [
+      "botas_investida",
       "veneno_fungo_acre",
       "veneno_dor_escarlate",
       "veneno_ardonia_negra",
@@ -895,6 +896,7 @@
       "virotes_cristal_fragmentacao"
     ],
     "mercador": [
+      "botas_investida",
       "veneno_fungo_acre",
       "veneno_dor_escarlate",
       "veneno_ardonia_negra",
@@ -1455,6 +1457,7 @@
       "virotes_cristal_fragmentacao"
     ],
     "mercador": [
+      "botas_investida",
       "veneno_fungo_acre",
       "veneno_dor_escarlate",
       "veneno_ardonia_negra",
@@ -2015,6 +2018,7 @@
       "virotes_cristal_fragmentacao"
     ],
     "mercador": [
+      "botas_investida",
       "veneno_fungo_acre",
       "veneno_dor_escarlate",
       "veneno_ardonia_negra",
@@ -2600,6 +2604,7 @@
       "virotes_cristal_fragmentacao"
     ],
     "mercador": [
+      "botas_investida",
       "grimorio_bola_fogo",
       "grimorio_relampago",
       "grimorio_raio_congelante",
@@ -3082,6 +3087,7 @@
       "cleanse"
     ],
     "mercador": [
+      "botas_investida",
       "veneno_fungo_acre",
       "veneno_dor_escarlate",
       "veneno_ardonia_negra",
@@ -3280,6 +3286,7 @@
   },
   "sal_do_sul": {
     "mercador": [
+      "botas_investida",
       "veneno_fungo_acre",
       "veneno_dor_escarlate",
       "veneno_ardonia_negra",
@@ -3840,6 +3847,7 @@
   },
   "rio_salgado": {
     "mercador": [
+      "botas_investida",
       "veneno_fungo_acre",
       "veneno_dor_escarlate",
       "veneno_ardonia_negra",

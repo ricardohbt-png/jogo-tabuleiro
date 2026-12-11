@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import math
 import random
+import sys
 from pathlib import Path
 
 import bpy
@@ -184,12 +185,18 @@ def thorn_bush(rng):
         thorn("Espinho de silhueta %d" % i, p, p + d * 0.13, 0.021, thorn_m)
 
 
-def tall_grass(rng):
-    greens = [mat("Capim | verde sombra", (0.045, 0.15, 0.045)),
-              mat("Capim | verde folha", (0.09, 0.26, 0.055)),
-              mat("Capim | verde claro", (0.20, 0.36, 0.075)),
-              mat("Capim | verde frio", (0.055, 0.20, 0.10)),
-              mat("Capim | pontas douradas", (0.38, 0.42, 0.12))]
+def tall_grass(rng, dry=False):
+    greens = ([mat("Capim seco | sombra marrom", (0.18, 0.095, 0.035)),
+               mat("Capim seco | folha ocre", (0.36, 0.20, 0.055)),
+               mat("Capim seco | palha dourada", (0.68, 0.46, 0.14)),
+               mat("Capim seco | folha tostada", (0.48, 0.29, 0.075)),
+               mat("Capim seco | pontas amarelas", (0.78, 0.59, 0.23))]
+              if dry else
+              [mat("Capim | verde sombra", (0.045, 0.15, 0.045)),
+               mat("Capim | verde folha", (0.09, 0.26, 0.055)),
+               mat("Capim | verde claro", (0.20, 0.36, 0.075)),
+               mat("Capim | verde frio", (0.055, 0.20, 0.10)),
+               mat("Capim | pontas douradas", (0.38, 0.42, 0.12))])
     roots = []
     for i in range(44):
         a = rng.uniform(0, math.tau)
@@ -220,6 +227,11 @@ def tall_grass(rng):
               (x * 0.55 + tip[0] * 0.45, y * 0.55 + tip[1] * 0.45, tip[2] * 0.42),
               (x * 0.20 + tip[0] * 0.80, y * 0.20 + tip[1] * 0.80, tip[2] * 0.82), tip],
               rng.uniform(0.021, 0.034), rng.choice(greens[:4]))
+
+
+def tall_grass_dry(rng):
+    # Mesma geometria e mesma semente de capim_alto; só muda a paleta.
+    return tall_grass(rng, dry=True)
 
 
 def point_at(obj, target):
@@ -306,7 +318,11 @@ def export_one(slug, build):
 def build():
     export_one("moita_espinhosa", thorn_bush)
     export_one("capim_alto", tall_grass)
+    export_one("capim_seco", tall_grass_dry)
 
 
 if __name__ == "__main__":
-    build()
+    if "--capim-seco" in sys.argv:
+        export_one("capim_seco", tall_grass_dry)
+    else:
+        build()

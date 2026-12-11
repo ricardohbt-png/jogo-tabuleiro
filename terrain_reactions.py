@@ -32,6 +32,9 @@ RX_BARRIL_PICHE_DURACAO = 4  # igual ao piche deixado pelo Frasco de Piche
 RX_BARRIL_POVORA_RAIO = 4
 RX_BARRIL_POVORA_DANO = "6d6"
 RX_BARRIL_POVORA_CD = 15
+RX_MESA_QUIMICA_RAIO = 2
+RX_MESA_QUIMICA_DANO = "2d8"
+RX_MESA_QUIMICA_CD = 15
 RX_BARRIL_DESTILADO_RAIO = 2
 RX_BARRIL_DESTILADO_DANO_CHEIO = "2d6"
 RX_BARRIL_DESTILADO_DANO_RESTANTE = "1d6"
@@ -40,6 +43,14 @@ RX_FENO_TETO = 24          # montes de feno encostados que pegam fogo juntos
 RX_DURACAO_FENO = 3        # rodadas em chamas antes de virar fuligem
 RX_DADO_FENO = "1d4"       # dano da fogueira
 RX_DURACAO_ARBUSTO_SECO = 3  # como o feno, contando a rodada da ignição
+RX_DECORACOES_INFLAMAVEIS = {
+    "cestos_feira": 4, "saco_grao": 4, "caixa_ferramentas": 4,
+    "cerca_reta": 6, "cerca_curva": 6, "cerca_quebrada": 6,
+    "porteira_aberta": 6, "porteira_fechada": 6,
+    "barril": 6, "barril_cerveja": 6,
+    "carroca": 6, "carrinho_entregas": 6,
+    "barraca_mercador": 8,
+}
 RX_PALHA_TETO = 24
 RX_DURACAO_PALHA = 2       # a rodada da ignição conta como a primeira
 RX_DADO_PALHA = "1d4"
@@ -81,6 +92,7 @@ REACOES = [
     {"id": "incendiar_piche", "elemento": RX_FIRE,      "estado": "piche",     "efeito": "_rx_incendiar_piche", "ativa": True},
     {"id": "explodir_barril_piche", "elemento": RX_FIRE, "estado": "barril_piche", "efeito": "_rx_explodir_barril_piche", "ativa": True},
     {"id": "explodir_barril_polvora", "elemento": RX_FIRE, "estado": "barril_polvora", "efeito": "_rx_explodir_barril_polvora", "ativa": True},
+    {"id": "explodir_mesa_quimica", "elemento": RX_FIRE, "estado": "mesa_quimica", "efeito": "_rx_explodir_mesa_quimica", "ativa": True},
     {"id": "explodir_barril_destilado", "elemento": RX_FIRE, "estado": "barril_destilado", "efeito": "_rx_explodir_barril_destilado", "ativa": True},
     {"id": "congelar_agua",   "elemento": RX_COLD,      "estado": "agua",      "efeito": "_rx_congelar_agua",   "ativa": True},
     {"id": "crosta_de_lava",  "elemento": RX_COLD,      "estado": "lava",      "efeito": "_rx_crosta_lava",     "ativa": True},
@@ -88,6 +100,7 @@ REACOES = [
     {"id": "derreter_gelo",   "elemento": RX_FIRE,      "estado": "gelo",      "efeito": "_rx_derreter_gelo",   "ativa": True},
     {"id": "incendiar_feno",  "elemento": RX_FIRE,      "estado": "feno",      "efeito": "_rx_incendiar_feno",  "ativa": True},
     {"id": "incendiar_arbusto_seco", "elemento": RX_FIRE, "estado": "arbusto_seco", "efeito": "_rx_incendiar_arbusto_seco", "ativa": True},
+    {"id": "incendiar_decoracao", "elemento": RX_FIRE, "estado": "decoracao_inflamavel", "efeito": "_rx_incendiar_decoracao", "ativa": True},
     {"id": "incendiar_chao_palha", "elemento": RX_FIRE, "estado": "palha_seca", "efeito": "_rx_incendiar_chao_palha", "ativa": True},
     {"id": "incendiar_carroca_feno", "elemento": RX_FIRE, "estado": "carroca_feno", "efeito": "_rx_incendiar_carroca_feno", "ativa": True},
     {"id": "incendiar_espantalho", "elemento": RX_FIRE, "estado": "espantalho", "efeito": "_rx_incendiar_espantalho", "ativa": True},
@@ -178,6 +191,8 @@ class TerrainReactions:
             return self._rx_barril_piche_em(tile, adjacente=True) is not None
         if estado == "barril_polvora":
             return self._rx_barril_polvora_em(tile, adjacente=True) is not None
+        if estado == "mesa_quimica":
+            return self._rx_mesa_quimica_em(tile, adjacente=True) is not None
         if estado == "barril_destilado":
             return self._rx_barril_destilado_em(tile, adjacente=True) is not None
         if estado == "lava":
@@ -190,6 +205,8 @@ class TerrainReactions:
             return self._rx_feno_em(tile) is not None
         if estado == "arbusto_seco":
             return self._rx_arbusto_seco_em(tile) is not None
+        if estado == "decoracao_inflamavel":
+            return self._rx_decoracao_inflamavel_em(tile) is not None
         if estado == "chao_palha":
             return self._rx_chao_palha_em(tile) is not None
         if estado == "palha_seca":
@@ -246,6 +263,20 @@ class TerrainReactions:
                 encontrados.append(d)
         return encontrados
 
+    def _rx_mesa_quimica_em(self, tile, adjacente=False):
+        """Mesa de química ainda intacta na casa ou nas casas laterais."""
+        x, y = int(tile[0]), int(tile[1])
+        for d in getattr(self, "decorations", []):
+            if d.get("type") != "mesa_quimica" or d.get("detonando"):
+                continue
+            ocupadas = {(int(tx), int(ty)) for tx, ty in self._decor_tiles(d)}
+            if (x, y) in ocupadas:
+                return d
+            if adjacente and any((x + dx, y + dy) in ocupadas
+                                 for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0))):
+                return d
+        return None
+
     def _rx_barril_destilado_em(self, tile, adjacente=False):
         """Barril de destilado ainda com bebidas na casa ou nas casas laterais."""
         return next(iter(self._rx_barris_destilado_em(tile, adjacente=adjacente)), None)
@@ -269,9 +300,10 @@ class TerrainReactions:
         return encontrados
 
     def _rx_chao_palha_em(self, tile):
-        """Chão de Palha ou Capim Amarelado intacto na casa."""
+        """Chão de Palha ou variações de capim seco intactas na casa."""
         for d in getattr(self, "decorations", []):
-            if (d.get("type") in ("chao_palha", "capim_amarelado") and not d.get("queimando")
+            if (d.get("type") in ("chao_palha", "capim_amarelado", "capim_seco")
+                    and not d.get("queimando")
                     and list(tile) in [list(t) for t in self._decor_tiles(d)]):
                 return d
         return None
@@ -284,10 +316,20 @@ class TerrainReactions:
                 return d
         return None
 
-    def _rx_arvore_seca_em(self, tile):
-        """Árvore seca ou choupana de palha ainda intacta que ocupa a casa."""
+    def _rx_decoracao_inflamavel_em(self, tile):
+        """Objeto de madeira, tecido ou fibras intacto que pode queimar."""
         for d in getattr(self, "decorations", []):
-            if (d.get("type") in ("arvore_seca", "choupana_palha_escura", "cabana_palha_velha")
+            if (d.get("type") in RX_DECORACOES_INFLAMAVEIS
+                    and not int(d.get("fire_stage", 0) or 0)
+                    and list(tile) in [list(t) for t in self._decor_tiles(d)]):
+                return d
+        return None
+
+    def _rx_arvore_seca_em(self, tile):
+        """Estrutura seca ou de madeira intacta que ocupa a casa."""
+        for d in getattr(self, "decorations", []):
+            if (d.get("type") in ("arvore_seca", "choupana_palha_escura", "cabana_palha_velha",
+                                   "galinheiro", "cabana_rustica")
                     and not int(d.get("fire_stage", 0) or 0)
                     and list(tile) in [list(t) for t in self._decor_tiles(d)]):
                 return d
@@ -606,6 +648,57 @@ class TerrainReactions:
                 "fuligem", sorted(fuligem, key=lambda t: (t[1], t[0])),
                 areas[0][0] if areas else [0, 0])
 
+    async def _rx_explodir_mesa_quimica(self, tiles, origem, pend, prof):
+        """Fogo detona mesas de química próximas: 2d8 físico em raio 2, Reflexos CD 15."""
+        mesas = {}
+        for tile in tiles:
+            d = self._rx_mesa_quimica_em(tile, adjacente=True)
+            if d is not None:
+                mesas[d["id"]] = d
+        if not mesas:
+            return
+
+        ids = set(mesas)
+        self.decorations = [d for d in self.decorations if d.get("id") not in ids]
+        self._rebuild_decor_index()
+        if getattr(self, "_rx_escopo", None) is not None:
+            self._rx_escopo["mudou"] = True
+
+        fuligem = set()
+        origem_pos = None
+        for d in mesas.values():
+            centro = [int(d["pos"][0]), int(d["pos"][1])]
+            if origem_pos is None:
+                origem_pos = centro
+            area = [list(t) for t in self._rx_tiles_area(
+                centro[0], centro[1], raio=RX_MESA_QUIMICA_RAIO)]
+            fuligem.update((int(x), int(y)) for x, y in area)
+            await self.broadcast({
+                "type": "explosion_area", "cx": centro[0], "cy": centro[1],
+                "tiles": area, "raio": RX_MESA_QUIMICA_RAIO, "duracao_ms": 2200,
+            })
+            await self.gm_say(self._rx_T("narracao.reacao.mesa_quimica_explode"))
+            bruto = self._rolar_dado(RX_MESA_QUIMICA_DANO)
+            await self.broadcast({
+                "type": "dice_roll", "die": RX_MESA_QUIMICA_DANO, "value": bruto,
+                "label": self._rx_T("dado.mesa_quimica_explosao"),
+                "damage_type": "physical",
+            })
+            for alvo in self._alvos_no_inverno(area):
+                if not self._vivo(alvo):
+                    continue
+                sucesso, *_ = await self._save_mostrado(
+                    alvo, "reflexos", RX_MESA_QUIMICA_CD, mitigacao="half_damage")
+                dano = max(1, bruto // 2) if sucesso else bruto
+                dano = self._apply_damage_types(dano, ["physical"], alvo)
+                if dano > 0:
+                    await self._dano_em_alvo(alvo, dano, "physical", origem.get("caster_id"))
+
+        if fuligem:
+            await self._rx_anunciar(
+                "fuligem", sorted(fuligem, key=lambda t: (t[1], t[0])),
+                origem_pos or [0, 0])
+
     async def _rx_explodir_barril_destilado(self, tiles, origem, pend, prof):
         """Fogo detona destilados restantes, com menos dano após retirar metade do loot."""
         barris = {}
@@ -778,6 +871,53 @@ class TerrainReactions:
         self.decorations = [d for d in self.decorations if d.get("id") not in ids]
         self._rebuild_decor_index()
         await self._rx_anunciar("fuligem", zona.get("tiles", []), (zona.get("tiles") or [[0, 0]])[0])
+        await self.gm_say(self._rx_T("narracao.reacao.arvore_seca_virou_carvao"))
+
+    async def _rx_incendiar_decoracao(self, tiles, origem, pend, prof):
+        """Queima objetos de madeira/tecido em estágios e destrói seu conteúdo."""
+        decoracoes = {}
+        for tile in tiles:
+            d = self._rx_decoracao_inflamavel_em(tile)
+            if d is not None:
+                decoracoes[d["id"]] = d
+        for d in decoracoes.values():
+            footprint = [list(t) for t in self._decor_tiles(d)]
+            centro = [int(d["pos"][0]), int(d["pos"][1])]
+            duracao = RX_DECORACOES_INFLAMAVEIS[d["type"]]
+            zona_id = self._rx_id("decoracao_inflamavel")
+            d["fire_stage"] = 1
+            d["fire_ignited_round"] = int(self.round_num)
+            d["fire_zone_id"] = zona_id
+            # Conteúdo de recipientes/caixas não pode ser recolhido durante o incêndio.
+            d["loot"] = {"gold": 0, "items": []}
+            d["tem_loot"] = False
+            self.zonas_especiais.append({
+                "id": zona_id, "tipo": "chamas_piche", "decoracao_inflamavel": True,
+                "decor_id": d["id"], "tiles": footprint, "tile": centro,
+                "criado_em": int(self.round_num), "expira_em": int(self.round_num) + duracao,
+                "duracao_fogo": duracao, "dado": RX_DADO_FENO,
+                "feno": True, "dano_adjacente": 1, "ativa": True,
+                "caster": origem.get("caster_id"), "ignicao": {}, "fire_stage": 1,
+            })
+            await self._rx_anunciar("incendio", footprint, centro)
+            await self.broadcast({
+                "type": "spell_animation", "spell_id": "ignicao_piche", "phase": "start",
+                "animation_id": f"ignicao_decor_{self.round_num}_{centro[0]}_{centro[1]}_{self._rx_id('anim')}",
+                "origin": centro, "center": centro, "tiles": footprint, "one_shot": True,
+            })
+            zona = self.zonas_especiais[-1]
+            for alvo in self._alvos_no_inverno(footprint):
+                await self._rx_fogo_piche(alvo, zona, "ignição")
+                pos = alvo.get("pos") or [0, 0]
+                zona["ignicao"][str(alvo.get("id"))] = [self.round_num, int(pos[0]), int(pos[1])]
+
+    async def _rx_decoracao_inflamavel_acabou(self, zona):
+        """Remove o objeto consumido pelo fogo e deixa fuligem em toda a pegada."""
+        decor_id = zona.get("decor_id")
+        self.decorations = [d for d in self.decorations if d.get("id") != decor_id]
+        self._rebuild_decor_index()
+        tiles = zona.get("tiles", [])
+        await self._rx_anunciar("fuligem_estrutura", tiles, zona.get("tile") or (tiles or [[0, 0]])[0])
         await self.gm_say(self._rx_T("narracao.reacao.arvore_seca_virou_carvao"))
 
     async def _rx_incendiar_chao_palha(self, tiles, origem, pend, prof):
@@ -1116,6 +1256,37 @@ class TerrainReactions:
                 sorted(anchors, key=lambda t: (t[1], t[0])),
                 {"caster_id": zona.get("caster")}, {}, 0)
 
+    async def _rx_mesa_quimica_ao_redor_das_chamas(self, zona):
+        """Detona mesas de química tocadas por uma zona persistente de fogo."""
+        if (not zona.get("ativa")
+                or self.round_num < int(zona.get("criado_em", self.round_num) or self.round_num)):
+            return
+        tipo = zona.get("tipo")
+        if tipo == "chamas_piche":
+            fontes = zona.get("tiles") or []
+        elif tipo == "arvore_seca_fogo":
+            fontes = zona.get("tree_tiles") or [zona.get("tile") or [0, 0]]
+        elif tipo == "prisao_chamas":
+            fontes = zona.get("flame_tiles") or zona.get("tiles") or []
+        elif tipo == "bola_fogo":
+            fontes = self._rx_tiles_area(zona.get("cx", 0), zona.get("cy", 0),
+                                         raio=zona.get("raio", 2), lado=zona.get("area_lado"))
+        elif tipo == "molochus_chamas":
+            fontes = self._rx_tiles_area(zona.get("cx", 0), zona.get("cy", 0),
+                                         raio=zona.get("raio", 1))
+        else:
+            return
+
+        anchors = set()
+        for x, y in fontes:
+            mesa = self._rx_mesa_quimica_em((int(x), int(y)), adjacente=True)
+            if mesa is not None:
+                anchors.add(tuple(mesa.get("pos") or (int(x), int(y))))
+        if anchors:
+            await self._rx_explodir_mesa_quimica(
+                sorted(anchors, key=lambda t: (t[1], t[0])),
+                {"caster_id": zona.get("caster")}, {}, 0)
+
     async def _rx_barril_destilado_ao_redor_das_chamas(self, zona):
         """Detona destilados com loot tocados por fogo persistente ortogonalmente."""
         if (not zona.get("ativa")
@@ -1161,7 +1332,7 @@ class TerrainReactions:
         inflamaveis = {
             "barris_piche": {}, "barris_polvora": {}, "barris_destilado": {},
             "feno": {}, "arbustos": {}, "palha": {}, "arvores": {},
-            "carrocas": {}, "espantalhos": {},
+            "carrocas": {}, "espantalhos": {}, "decoracoes": {}, "mesas_quimica": {},
         }
         for x, y in fontes:
             for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
@@ -1170,12 +1341,14 @@ class TerrainReactions:
                     ("barris_piche", self._rx_barril_piche_em),
                     ("barris_polvora", self._rx_barril_polvora_em),
                     ("barris_destilado", self._rx_barril_destilado_em),
+                    ("mesas_quimica", self._rx_mesa_quimica_em),
                     ("feno", self._rx_feno_em),
                     ("arbustos", self._rx_arbusto_seco_em),
                     ("palha", self._rx_chao_palha_em),
                     ("arvores", self._rx_arvore_seca_em),
                     ("carrocas", self._rx_carroca_feno_em),
                     ("espantalhos", self._rx_espantalho_em),
+                    ("decoracoes", self._rx_decoracao_inflamavel_em),
                 ):
                     decor = buscar(tile)
                     if decor is not None:
@@ -1191,6 +1364,9 @@ class TerrainReactions:
         if inflamaveis["barris_destilado"]:
             await self._rx_explodir_barril_destilado(
                 sorted(inflamaveis["barris_destilado"].values()), origem, {}, 0)
+        if inflamaveis["mesas_quimica"]:
+            await self._rx_explodir_mesa_quimica(
+                sorted(inflamaveis["mesas_quimica"].values()), origem, {}, 0)
         if inflamaveis["feno"]:
             await self._rx_incendiar_feno(sorted(inflamaveis["feno"].values()), origem, {}, 0)
         if inflamaveis["arbustos"]:
@@ -1203,6 +1379,8 @@ class TerrainReactions:
             await self._rx_incendiar_carroca_feno(sorted(inflamaveis["carrocas"].values()), origem, {}, 0)
         if inflamaveis["espantalhos"]:
             await self._rx_incendiar_espantalho(sorted(inflamaveis["espantalhos"].values()), origem, {}, 0)
+        if inflamaveis["decoracoes"]:
+            await self._rx_incendiar_decoracao(sorted(inflamaveis["decoracoes"].values()), origem, {}, 0)
 
     async def _rx_espantalho_ao_redor_das_chamas(self, zona):
         """Acende espantalhos intactos tocados por uma zona persistente de fogo."""
@@ -1267,6 +1445,38 @@ class TerrainReactions:
         if anchors:
             await self._rx_incendiar_arbusto_seco(sorted(anchors, key=lambda t: (t[1], t[0])),
                                                   {"caster_id": zona.get("caster")}, {}, 0)
+
+    async def _rx_decoracao_inflamavel_ao_redor_das_chamas(self, zona):
+        """Acende objetos inflamáveis na rodada seguinte se o fogo tocar sua borda."""
+        if (not zona.get("ativa")
+                or self.round_num <= int(zona.get("criado_em", self.round_num) or self.round_num)):
+            return
+        tipo = zona.get("tipo")
+        if tipo == "chamas_piche":
+            fontes = zona.get("tiles") or []
+        elif tipo == "arvore_seca_fogo":
+            fontes = zona.get("tree_tiles") or [zona.get("tile") or [0, 0]]
+        elif tipo == "prisao_chamas":
+            fontes = zona.get("flame_tiles") or zona.get("tiles") or []
+        elif tipo == "bola_fogo":
+            fontes = self._rx_tiles_area(zona.get("cx", 0), zona.get("cy", 0),
+                                         raio=zona.get("raio", 2), lado=zona.get("area_lado"))
+        elif tipo == "molochus_chamas":
+            fontes = self._rx_tiles_area(zona.get("cx", 0), zona.get("cy", 0),
+                                         raio=zona.get("raio", 1))
+        else:
+            return
+
+        anchors = set()
+        for x, y in fontes:
+            for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
+                decor = self._rx_decoracao_inflamavel_em((int(x) + dx, int(y) + dy))
+                if decor is not None:
+                    anchors.add(tuple(decor.get("pos") or (int(x) + dx, int(y) + dy)))
+        if anchors:
+            await self._rx_incendiar_decoracao(
+                sorted(anchors, key=lambda t: (t[1], t[0])),
+                {"caster_id": zona.get("caster")}, {}, 0)
 
     async def _rx_crosta_lava(self, tiles, origem, pend, prof):
         zid = self._rx_id("crosta")
