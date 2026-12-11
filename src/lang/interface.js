@@ -305,6 +305,10 @@ window.LANG_INTERFACE = {
     "en": "Gunpowder barrel explosion",
     "pt": "Explosão do barril de pólvora"
   },
+  "dado.mesa_quimica_explosao": {
+    "en": "Alchemical table explosion",
+    "pt": "Explosão da mesa de química"
+  },
   "dado.chamas_vivas_ira_rocha": {
     "en": "🌋 Living Flames — Wrath of the Burning Rock",
     "pt": "🌋 Chamas Vivas — Ira da Rocha Ardente"
@@ -4320,6 +4324,10 @@ window.LANG_INTERFACE = {
     "en": "Berserker Rage",
     "pt": "Fúria Berserker"
   },
+  "ui.hud.furia_recarga": {
+    "en": "Cooldown: {n} rounds",
+    "pt": "Recarga: {n} rodadas"
+  },
   "ui.hud.furtivo_1": {
     "en": "+{n}d4 only while invisible/hidden",
     "pt": "+{n}d4 apenas se estiver invisível/oculto"
@@ -4833,8 +4841,8 @@ window.LANG_INTERFACE = {
     "pt": "ÁREA"
   },
   "ui.hud.revela_a_ficha_completa_de_qualquer_inimig": {
-    "en": "Reveals the full stat block of any enemy on hover.",
-    "pt": "Revela a ficha completa de qualquer inimigo ao passar o mouse."
+    "en": "While the Bard is alive in the dungeon, the party can open any enemy's full stat block with right-click.",
+    "pt": "Enquanto o Bardo estiver vivo na masmorra, o grupo pode abrir a ficha completa dos inimigos com clique direito."
   },
   "ui.hud.sair": {
     "en": "exit",
@@ -6488,9 +6496,17 @@ window.LANG_INTERFACE = {
     "en": "🛒 Buy",
     "pt": "🛒 Comprar"
   },
+  "ui.loja.aba.pocoes": {
+    "en": "🧪 Potions",
+    "pt": "🧪 Poções"
+  },
   "ui.loja.aba.equipamentos": {
     "en": "⚔️ Equipment",
     "pt": "⚔️ Equipamentos"
+  },
+  "ui.loja.aba.outros_itens": {
+    "en": "📦 Other Items",
+    "pt": "📦 Outros itens"
   },
   "ui.loja.aba.consumiveis": {
     "en": "🧪 Consumables",
@@ -10186,8 +10202,8 @@ window.LANG_INTERFACE = {
     "pt": "Ação principal. +1 nos atributos escolhidos para aliados no raio de 5 quadrados. Custo variável por turno."
   },
   "ui.selecao.skill.desc.conhecimento_lendas": {
-    "en": "Passive — always on. Reveals AC, exact HP, damage, level and treasure of any enemy on hover.",
-    "pt": "Passiva — sempre ativa. Revela CA, HP exato, dano, nível e tesouro de qualquer inimigo ao passar o mouse."
+    "en": "Passive — while the Bard is alive in the dungeon, right-click an enemy to open its full stat block for the party. Hover still shows a summary.",
+    "pt": "Passiva — enquanto o Bardo estiver vivo na masmorra, clique com o botão direito em um inimigo para abrir sua ficha completa para o grupo. Ao passar o mouse, continua aparecendo apenas um resumo."
   },
   "ui.selecao.skill.desc.criar_armadilha": {
     "en": "Main action. 8 trap types on your square or an adjacent one. 🍖-2 💧-1 + gold cost.",
@@ -12443,6 +12459,18 @@ window.LANG_INTERFACE = {
   "ui.menuacoes.esperar_dica_fila": {"en":"Act after the others this round (X): you come back after {nomes}.","pt":"Age depois dos outros nesta rodada (X): você volta depois de {nomes}."},
   "ui.hud.volta_aqui": {"en":"comes back here if you wait","pt":"volta aqui se esperar"},
   "ui.ajuda.desfazer_esperar": {"en":"<b>Undo / Wait:</b> <b>Ctrl+Z</b> takes back your last move if nothing has changed since (new fog, a hit, an action or an opened door blocks it). <b>X</b> (or the ⏳ button) sends your turn to the end of the round, only before moving or acting, once per round.","pt":"<b>Desfazer / Esperar:</b> <b>Ctrl+Z</b> desfaz o último movimento se nada mudou desde então (névoa nova, dano, ação ou porta aberta bloqueiam). <b>X</b> (ou o botão ⏳) manda a sua vez para o fim da rodada, só antes de andar ou agir, uma vez por rodada."},
+  "ui.hud.expandir_painel": {"en":"Expand turn panel","pt":"Expandir painel do turno"},
+  "ui.hud.recolher_painel": {"en":"Collapse turn panel","pt":"Recolher painel do turno"},
+  "ui.direcao.norte": {"en":"North","pt":"Norte"},
+  "ui.direcao.nordeste": {"en":"Northeast","pt":"Nordeste"},
+  "ui.direcao.leste": {"en":"East","pt":"Leste"},
+  "ui.direcao.sudeste": {"en":"Southeast","pt":"Sudeste"},
+  "ui.direcao.sul": {"en":"South","pt":"Sul"},
+  "ui.direcao.sudoeste": {"en":"Southwest","pt":"Sudoeste"},
+  "ui.direcao.oeste": {"en":"West","pt":"Oeste"},
+  "ui.direcao.noroeste": {"en":"Northwest","pt":"Noroeste"},
+  "ui.direcao.confirmar": {"en":"Confirm facing","pt":"Confirmar direção"},
+  "ui.direcao.cancelar": {"en":"Cancel direction","pt":"Cancelar"},
   "ui.menu.bussola": {"en":"Facing when ending turn","pt":"Direção ao encerrar o turno"},
   "ui.menu.bussola.combate": {"en":"Only in combat","pt":"Só em combate"},
   "ui.menu.bussola.sempre": {"en":"Always","pt":"Sempre"},

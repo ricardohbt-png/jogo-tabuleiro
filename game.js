@@ -394,6 +394,7 @@ document.body.innerHTML = `
     <div id="gamepad-shortcuts-hud" aria-label="Atalhos do controle" hidden></div>
     <div id="battlefield-layout">
       <div id="battlefield-left-hud">
+        <button id="battlefield-hud-toggle" type="button" data-i18n-title="ui.hud.expandir_painel" title="Expandir controles" aria-label="Expandir controles" aria-controls="battlefield-turn-tools" aria-expanded="false" onclick="toggleBattlefieldHudExpanded()"><span aria-hidden="true">☰</span></button>
         <div id="initiative-track" role="group" hidden>
           <div id="initiative-track-actors" role="list" tabindex="0"></div>
         </div>
@@ -752,6 +753,7 @@ const DECOR_GLB_MODELS = {
   'moita_espinhosa.png': 'assets/objetos/moita_espinhosa.glb',
   'moita.png': 'assets/objetos/moita.glb',
   'capim_alto.png': 'assets/objetos/capim_alto.glb',
+  'capim_seco.png': 'assets/objetos/capim_seco.glb',
   'tronco_podre_fungos.png': 'assets/objetos/tronco_podre_fungos.glb',
   'tocos_alagados.png': 'assets/objetos/tocos_alagados.glb',
   'juncos.png': 'assets/objetos/juncos.glb',
@@ -888,6 +890,7 @@ const DECOR_GLB_TYPES = {
   moita: 'assets/objetos/moita.glb',
   grade_esgoto: 'assets/objetos/grade_esgoto.glb',
   capim_alto: 'assets/objetos/capim_alto.glb',
+  capim_seco: 'assets/objetos/capim_seco.glb',
   tronco_podre_fungos: 'assets/objetos/tronco_podre_fungos.glb',
   tocos_alagados: 'assets/objetos/tocos_alagados.glb',
   juncos: 'assets/objetos/juncos.glb',
@@ -3202,7 +3205,7 @@ function openShop(pointId, type, sceneOverride){
     : shopId==='arcanus'
     ? ['grimorios','consumiveis','pergaminhos']
     : shopId==='templo'
-    ? ['comprar','equipamentos','servicos']
+    ? ['pocoes','equipamentos','outros_itens','servicos']
     : shopId==='taverna'
     ? ['alimentos']
     : []).map(k => t('ui.loja.aba.' + k));
@@ -3520,11 +3523,16 @@ function _renderShopItems(){
   } else if(GS.activeShop==='templo') {
     const temploItems=shops.templo||[];
     const servicos=new Set(['full_heal','bless','cleanse']);
-    items=aba===1
-      ? temploItems.filter(item=>!!item.item_slot)
-      : aba===2
-        ? temploItems.filter(item=>servicos.has(item.effect))
-        : temploItems.filter(item=>!servicos.has(item.effect) && !item.item_slot);
+    const equipavel=item=>!!item.item_slot && item.item_slot!=='bag';
+    const categoria=['pocoes','equipamentos','outros_itens','servicos'][aba];
+    items=categoria==='pocoes'
+      ? temploItems.filter(item=>item.item_type==='potion')
+      : categoria==='equipamentos'
+        ? temploItems.filter(equipavel)
+        : categoria==='servicos'
+          ? temploItems.filter(item=>servicos.has(item.effect))
+          : temploItems.filter(item=>!servicos.has(item.effect)
+              && item.item_type!=='potion' && !equipavel(item));
   } else {
     items=shops[GS.activeShop]||[];
   }
@@ -3534,7 +3542,8 @@ function _renderShopItems(){
   const list=$('shop-items-list'); if(!list) return;
   // Cura Completa do Templo é serviço de GRUPO: o preço vem dos PV que faltam (plano puro do GS).
   const planoCura=GS.planoCuraGrupoTemplo(GS.cityState, GS.myPid);
-  if(!items.length && (GS.activeShop==='mercador' || GS.activeShop==='arcanus')){
+  if(!items.length && (GS.activeShop==='mercador' || GS.activeShop==='arcanus'
+      || GS.activeShop==='templo')){
     // Cada cidade vende um conjunto: uma aba pode ficar sem itens ali.
     list.innerHTML=`<div class="shop-vazio" style="padding:18px 6px;text-align:center;color:var(--text2);font-size:.8rem;">${t('ui.loja.aba_vazia')}</div>`;
     return;
@@ -25750,7 +25759,7 @@ function _atualizarZonasMagia(state) {
                                   tiles: z.flame_tiles || z.tiles || [], tipo: z.tipo,
                                   visualId: z.animation_id || z.visual_id || z.id || null }));
   window._spellHL.arvoreSecaFogos = ((state && state.decorations) || [])
-    .filter(d => d && ['arvore_seca', 'choupana_palha_escura', 'cabana_palha_velha', 'espantalho'].includes(d.type) && Number(d.fire_stage) > 0)
+    .filter(d => d && ['arvore_seca', 'choupana_palha_escura', 'cabana_palha_velha', 'galinheiro', 'cabana_rustica', 'cestos_feira', 'saco_grao', 'caixa_ferramentas', 'cerca_reta', 'cerca_curva', 'cerca_quebrada', 'porteira_aberta', 'porteira_fechada', 'barril', 'barril_cerveja', 'carroca', 'carrinho_entregas', 'barraca_mercador', 'espantalho'].includes(d.type) && Number(d.fire_stage) > 0)
     .map(d => {
       const size = Array.isArray(d.size) ? d.size : [1, 1];
       const facing = Array.isArray(d.facing) ? d.facing : null;
@@ -29589,6 +29598,20 @@ function _barraPopMagias(pop, hero){
   pop.replaceChildren(...partes);
 }
 
+function toggleBattlefieldHudExpanded(){
+  const layout = document.getElementById('battlefield-layout');
+  const button = document.getElementById('battlefield-hud-toggle');
+  if(!layout || !button) return;
+  const expanded = layout.classList.toggle('mobile-hud-expanded');
+  const label = t(expanded ? 'ui.hud.recolher_painel' : 'ui.hud.expandir_painel');
+  button.setAttribute('aria-expanded', String(expanded));
+  button.setAttribute('aria-label', label);
+  button.title = label;
+  const icon = button.querySelector('span');
+  if(icon) icon.textContent = expanded ? '×' : '☰';
+}
+window.toggleBattlefieldHudExpanded = toggleBattlefieldHudExpanded;
+
 function _renderBarraAcoes(state, hero){
   const bar = document.getElementById('turn-actions-bar');
   if(!bar) return;
@@ -30928,6 +30951,13 @@ function renderMyPanel(state){
         desc = _esp.includes('guerreiro_furia_3')
           ? t('ui.hud.2_ataques_extras_neste_turno')
           : t('ui.hud.1_ataque_extra_neste_turno');
+      if (sk.id === 'furia_berserker') {
+        const recarga = _esp.includes('guerreiro_furia_3') ? 5 : 3;
+        const restante = GS.tecnicaRestante(me, 'furia_berserker');
+        desc += ` · ${restante
+          ? t('ui.menuacoes.em_recarga', {n: restante})
+          : t('ui.hud.furia_recarga', {n: recarga})}`;
+      }
     }
     const btn = document.createElement('button');
 
@@ -30936,7 +30966,10 @@ function renderMyPanel(state){
     // pode armar mesmo sem ter o recurso, esgotando fome/sede até 0 (risco de
     // exaustão). Quem administra o recurso é o jogador.
     const selected = _wSel(sk.id);
-    const podeMarcar = GS.isMyTurn && me.alive && state.phase === 'playing';
+    const recargaFuria = sk.id === 'furia_berserker'
+      ? GS.tecnicaRestante(me, 'furia_berserker') : 0;
+    const podeMarcar = GS.isMyTurn && me.alive && state.phase === 'playing'
+      && (!recargaFuria || selected);
     btn.className = 'skill-btn' + (selected ? ' skill-active' : '');
     btn.disabled = !podeMarcar;
     btn.innerHTML = `
@@ -32852,14 +32885,22 @@ function _bussolaAtualizar(){
   const f = _bussola.f;
   _facingPreview = { pid: GS.myPid, f };
   _bussolaGirarPeao(f);
+  if(_bussola.control){
+    for(const button of _bussola.control.querySelectorAll('[data-facing-dx]')){
+      const selected = Number(button.dataset.facingDx) === f[0] && Number(button.dataset.facingDy) === f[1];
+      button.classList.toggle('is-selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    }
+  }
   if(typeof _agendarChamas2D === 'function') _agendarChamas2D();
 }
 function _bussolaFechar(confirmar){
   if(!_bussola) return;
-  const { el, onKey, onWheel, f } = _bussola;
+  const { el, onKey, onWheel, control, f } = _bussola;
   document.removeEventListener('keydown', onKey, true);
   document.removeEventListener('wheel', onWheel, true);
   if(el) el.remove();
+  if(control) control.remove();
   _bussola = null; _facingPreview = null;
   if(confirmar){
     _bussolaMarcarVista();   // a dica de primeira vez some depois da primeira confirmação
@@ -32884,7 +32925,8 @@ function _bussolaAbrir(){
     document.body.appendChild(el);
   }
   const mapa = { ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1],
-    ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0] };
+    ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0],
+    q: [-1, -1], Q: [-1, -1], e: [1, -1], E: [1, -1], z: [-1, 1], Z: [-1, 1], c: [1, 1], C: [1, 1] };
   const onKey = e => {
     if(e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); _bussolaFechar(false); return; }
     if(e.key === 'Enter' || e.key === ' '){
@@ -32906,7 +32948,58 @@ function _bussolaAbrir(){
     _bussola.f = GS.girarDirecao(_bussola.f, e.deltaY > 0 ? 1 : -1);
     _bussolaAtualizar();
   };
-  _bussola = { el, onKey, onWheel, f: GS.facingDe(GS.me), padDir: '' };
+  const fInicial = GS.facingDe(GS.me);
+  let control = null;
+  if(window.matchMedia?.('(max-width: 820px)').matches){
+    const rotulos = [
+      {dx:-1,dy:-1,glyph:'↖',label:'ui.direcao.noroeste'},
+      {dx:0,dy:-1,glyph:'↑',label:'ui.direcao.norte'},
+      {dx:1,dy:-1,glyph:'↗',label:'ui.direcao.nordeste'},
+      {dx:-1,dy:0,glyph:'←',label:'ui.direcao.oeste'},
+      {dx:1,dy:0,glyph:'→',label:'ui.direcao.leste'},
+      {dx:-1,dy:1,glyph:'↙',label:'ui.direcao.sudoeste'},
+      {dx:0,dy:1,glyph:'↓',label:'ui.direcao.sul'},
+      {dx:1,dy:1,glyph:'↘',label:'ui.direcao.sudeste'},
+    ];
+    control = document.createElement('div');
+    control.id = 'bussola-toque';
+    control.className = 'bussola-touch-controls';
+    control.setAttribute('role', 'group');
+    control.setAttribute('aria-label', t('ui.menu.bussola'));
+    const grid = document.createElement('div');
+    grid.className = 'bussola-touch-grid';
+    const porPos = new Map(rotulos.map(d => [`${d.dx},${d.dy}`, d]));
+    for(let dy=-1; dy<=1; dy++) for(let dx=-1; dx<=1; dx++){
+      const d = porPos.get(`${dx},${dy}`);
+      const button = document.createElement('button');
+      button.type = 'button';
+      if(d){
+        button.dataset.facingDx = String(dx); button.dataset.facingDy = String(dy);
+        button.textContent = d.glyph; button.setAttribute('aria-label', t(d.label));
+        button.setAttribute('aria-pressed', 'false');
+      } else {
+        button.className = 'bussola-touch-confirm'; button.textContent = '✓';
+        button.setAttribute('aria-label', t('ui.direcao.confirmar'));
+      }
+      grid.appendChild(button);
+    }
+    const cancel = document.createElement('button');
+    cancel.type = 'button'; cancel.className = 'bussola-touch-cancel';
+    cancel.textContent = t('ui.direcao.cancelar');
+    cancel.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); _bussolaFechar(false); });
+    control.addEventListener('click', e => {
+      const confirm = e.target.closest?.('.bussola-touch-confirm');
+      if(confirm){ e.preventDefault(); e.stopPropagation(); _bussolaFechar(true); return; }
+      const button = e.target.closest?.('button[data-facing-dx]');
+      if(!button) return;
+      e.preventDefault(); e.stopPropagation();
+      _bussola.f = [Number(button.dataset.facingDx), Number(button.dataset.facingDy)];
+      _bussolaAtualizar();
+    });
+    control.append(grid, cancel);
+    document.getElementById('battlefield-layout')?.appendChild(control);
+  }
+  _bussola = { el, onKey, onWheel, control, f: fInicial, padDir: '' };
   document.addEventListener('keydown', onKey, true);
   document.addEventListener('wheel', onWheel, { capture: true, passive: false });
   _bussolaAtualizar();
@@ -41024,7 +41117,11 @@ let _mouseRightHeld = false;
 let _rightClickPointer = null;
 let _mouseAltitudeWheelAt = 0;
 
-document.addEventListener('mouseup', event => {
+function _is3DRightClickInspect(button, gesture, pointerId){
+  return button === 2 && !!gesture && gesture.pointerId === pointerId && !gesture.moved;
+}
+
+document.addEventListener('pointerup', event => {
   if(event.button === 2) _mouseRightHeld = false;
 });
 
@@ -44709,7 +44806,7 @@ let _masterMonsterHoverId = null;
 // to avoid firing a tile-click immediately after a camera drag/pan ends.
 let _orbitDragMoved = false;
 let _guiaCameraDrag = null;
-document.addEventListener('mouseup', e => {
+document.addEventListener('pointerup', e => {
   if(_guiaCameraDrag && e.button === _guiaCameraDrag.button) _guiaCameraDrag = null;
 });
 // Experimento visual atual: quase sem fresta. O botão do HUD permite voltar
@@ -52153,26 +52250,8 @@ function init3D(state){
   try{ renderer.compile(scene, camera); }catch(e){ console.warn('renderer.compile:', e); }
   startLoop3D();
 
-  // ── Drag-guard listeners (detect any button drag → block next click) ──────
-  // OrbitControls handles the actual camera movement; we only need to know
-  // "did the pointer travel while a button was held?" to suppress tile clicks.
+  // ── Gestos 3D: arrastar botão direito desloca câmera; clique inspeciona ────
   const domEl = renderer.domElement;
-  domEl.addEventListener('mousedown', e=>{
-    if(e.button!==2)return;
-    _rightClickPointer={x:e.clientX,y:e.clientY,moved:false};
-    const gesture=_rightClickPointer;
-    setTimeout(()=>{if(_rightClickPointer===gesture)_rightClickPointer=null;},800);
-  });
-  domEl.addEventListener('mousemove', e=>{
-    if(_rightClickPointer&&(Number(e.buttons)&2)&&Math.hypot(e.clientX-_rightClickPointer.x,e.clientY-_rightClickPointer.y)>=6)
-      _rightClickPointer.moved=true;
-  });
-  domEl.addEventListener('contextmenu', e=>{
-    e.preventDefault();
-    const gesture=_rightClickPointer; _rightClickPointer=null;
-    if(e.button!==2||!gesture||gesture.moved)return;
-    const tile=get3DTilePlane(e); if(tile)_abrirInspecaoMonstro(tile[0],tile[1]);
-  });
   // Com o botão direito pressionado, o scroll vira um passo vertical. Fora
   // desse gesto, o OrbitControls continua controlando o zoom normalmente.
   domEl.addEventListener('wheel', _handleAltitudeWheel, { passive:false, capture:true });
@@ -52181,31 +52260,37 @@ function init3D(state){
     if(Number(e.deltaY) < 0) _guiaCameraInteracao('aproximar');
     else if(Number(e.deltaY) > 0) _guiaCameraInteracao('afastar');
   }, { passive:true, capture:true });
-  domEl.addEventListener('mousedown',  e  => {
+  domEl.addEventListener('pointerdown',  e  => {
     _orbitDragMoved = false;
     if(e.button === 0 || e.button === 2)
       _guiaCameraDrag = {button:e.button, x:e.clientX, y:e.clientY, avancou:false};
     if(e.button === 2) {
       _mouseRightHeld = true;
-      _rightClickPointer = {x:e.clientX, y:e.clientY, moved:false};
-      const gesture = _rightClickPointer;
-      setTimeout(() => { if(_rightClickPointer === gesture) _rightClickPointer = null; }, 800);
+      _rightClickPointer = {pointerId:e.pointerId, x:e.clientX, y:e.clientY, moved:false};
     }
   });
-  domEl.addEventListener('mouseup',    e  => {
-    if(e.button === 2) _mouseRightHeld = false;
+  domEl.addEventListener('pointerup',    e  => {
+    if(e.button !== 2) return;
+    _mouseRightHeld = false;
+    const gesture = _rightClickPointer;
+    _rightClickPointer = null;
+    if(_guiaCameraDrag?.button === e.button) _guiaCameraDrag = null;
+    if(_is3DRightClickInspect(e.button, gesture, e.pointerId)) _inspecionarMonstroNoPonteiro3D(e);
+  });
+  domEl.addEventListener('pointercancel', e => {
+    if(_rightClickPointer?.pointerId === e.pointerId){
+      _rightClickPointer = null;
+      _mouseRightHeld = false;
+    }
+    if(_guiaCameraDrag?.button === e.button) _guiaCameraDrag = null;
+    _orbitDragMoved = false;
   });
   domEl.addEventListener('contextmenu', e  => {
     e.preventDefault();
-    const gesture = _rightClickPointer;
-    _rightClickPointer = null;
-    if(e.button !== 2 || !gesture || gesture.moved) return;
-    const tile = get3DTilePlane(e);
-    if(tile) _abrirInspecaoMonstro(tile[0], tile[1]);
   });
-  domEl.addEventListener('mousemove',  e  => {
+  domEl.addEventListener('pointermove',  e  => {
     if(e.buttons) _orbitDragMoved = true;
-    if(_rightClickPointer && (Number(e.buttons) & 2) &&
+    if(_rightClickPointer && e.pointerId === _rightClickPointer.pointerId && (Number(e.buttons) & 2) &&
        Math.hypot(e.clientX-_rightClickPointer.x,e.clientY-_rightClickPointer.y)>=6)
       _rightClickPointer.moved = true;
     if(!_guiaCameraDrag || _guiaCameraDrag.avancou) return;
@@ -60841,6 +60926,33 @@ function get3DTile(e){
     if(bridgeHit) return [bx, by];
   }
   return [obj.userData.gridX, obj.userData.gridY];
+}
+
+function _inspecionarMonstroNoPonteiro3D(e){
+  if(!g3 || !e) return false;
+  const {T, renderer, raycaster, camera, entityGroup} = g3;
+  if(!T || !renderer || !raycaster || !camera || !entityGroup) return false;
+  const rect = renderer.domElement.getBoundingClientRect();
+  if(!rect.width || !rect.height) return false;
+  const mx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  const my = ((e.clientY - rect.top) / rect.height) * -2 + 1;
+  raycaster.setFromCamera(new T.Vector2(mx, my), camera);
+  const state = GS.gameState;
+  const meshes = (state?.monsters || []).filter(m => m && m.hp > 0)
+    .map(m => getMonsterMesh(m.id)).filter(mesh => mesh?.visible);
+  for(const hit of raycaster.intersectObjects(meshes, true)){
+    let node = hit.object;
+    while(node && node !== entityGroup){
+      const monId = node.userData?.monId;
+      if(monId != null){
+        const monster = (state?.monsters || []).find(m => String(m.id) === String(monId) && m.hp > 0);
+        if(monster?.pos) return _abrirInspecaoMonstro(monster.pos[0], monster.pos[1]);
+        break;
+      }
+      node = node.parent;
+    }
+  }
+  return false;
 }
 
 function get3DInteractiveDecorAtPointer(e){

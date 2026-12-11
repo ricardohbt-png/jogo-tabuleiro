@@ -12,6 +12,14 @@ window.LANG_NARRACAO = {
     "pt": "🔥 A passada de **{heroi}** incendeia o golpe e causa **{dano}** de dano de fogo extra!",
     "en": "🔥 **{heroi}**'s flaming stride ignites the strike for **{dano}** extra fire damage!"
   },
+  "narracao.botas_investida_acerta": {
+    "pt": "💨 A investida de **{heroi}** causa **{dano}** de dano extra!",
+    "en": "💨 **{heroi}**'s charge deals **{dano}** extra damage!"
+  },
+  "narracao.botas_investida_empurra": {
+    "pt": "👢 A força da investida empurra **{alvo}** uma casa para trás!",
+    "en": "👢 The charge's force pushes **{alvo}** back 1 tile!"
+  },
   "narracao.comando_harpia_ataque": {
     "pt": "Sob o Comando da Harpia, **{heroi}** é forçado a atacar **{aliado}**.",
     "en": "Under the Harpy's Command, **{heroi}** is forced to attack **{aliado}**."
@@ -1730,6 +1738,10 @@ window.LANG_NARRACAO = {
   "narracao.furia_berserker_ataque_extra_disponivel": {
     "en": "🔥 **{heroi}** — Berserker Rage: extra attack available! Attack again.",
     "pt": "🔥 **{heroi}** — Fúria Berserker: ataque extra disponível! Ataque novamente."
+  },
+  "narracao.furia_berserker_redirecionar_ataques": {
+    "en": "🔥 **{heroi}** may direct the remaining Berserker Rage attacks to another adjacent enemy in weapon range.",
+    "pt": "🔥 **{heroi}** pode direcionar os ataques restantes da Fúria Berserker contra outro inimigo adjacente dentro do alcance da arma."
   },
   "narracao.furia_bestial_sofre_de_dano": {
     "en": "🦷 **Bestial Fury**: **{alvo}** takes +**{extra}** damage!",
@@ -3451,6 +3463,10 @@ window.LANG_NARRACAO = {
   "narracao.reacao.barril_polvora_explode": {
     "en": "💥 The gunpowder barrel explodes with a deafening blast!",
     "pt": "💥 O barril de pólvora explode com um estrondo ensurdecedor!"
+  },
+  "narracao.reacao.mesa_quimica_explode": {
+    "en": "💥 The alchemical table explodes in a violent reaction!",
+    "pt": "💥 A mesa de química explode numa reação violenta!"
   },
   "narracao.reacao.derreter": {
     "en": "🔥 The ice melts into water!",

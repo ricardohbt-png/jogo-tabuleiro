@@ -245,6 +245,13 @@
       loot_capaz: false, special: null, image: "capim_alto.png",
     });
   }
+  if (!(CAT.decorations || []).some(d => d && d.type === "capim_seco")) {
+    CAT.decorations = (CAT.decorations || []).concat({
+      type: "capim_seco", nome: nomeCat("decor", "capim_seco", "Capim seco"), emoji: "🌾",
+      size: [1, 1], gira: true, alto: false, pisavel: true,
+      loot_capaz: false, special: null, image: "capim_seco.png",
+    });
+  }
   if (!(CAT.decorations || []).some(d => d && d.type === "tronco_podre_fungos")) {
     CAT.decorations = (CAT.decorations || []).concat({
       type: "tronco_podre_fungos", nome: nomeCat("decor", "tronco_podre_fungos", "Tronco podre com fungos"), emoji: "🍄",

@@ -4870,7 +4870,7 @@ GUILD_CATALOG = {
         "id": "guerreiro_mestre_combate", "categoria": "especializacao", "classe": "warrior",
         "linha": "guerreiro_combate", "nivel": 4, "requer": "guerreiro_combinar_2", "exclusiva": False,
         "preco": 300, "nome": "Mestre de Combate", "icon": "🏆",
-        "desc": "Permite armar as TRÊS habilidades no mesmo turno.",
+        "desc": "Permite armar as TRÊS habilidades no mesmo turno. Ao matar com Fúria Berserker, pode redirecionar uma vez os ataques restantes para um inimigo adjacente no alcance da arma.",
     },
     "guerreiro_mira_3": {
         "id": "guerreiro_mira_3", "categoria": "especializacao", "classe": "warrior",
@@ -5492,7 +5492,7 @@ CLASSES = {
         "habilidade_passiva": {
             "id": "conhecimento_lendas",
             "name": "Conhecimento das Lendas",
-            "description": "Revela a ficha completa de qualquer inimigo ao passar o mouse",
+            "description": "Enquanto o Bardo estiver vivo na masmorra, o grupo pode abrir a ficha completa de inimigos com clique direito",
             "icon": "📖",
             "tipo": "passiva",
         },
@@ -9663,6 +9663,8 @@ SHOP_MERCHANT = [
      "descricao": "Enquanto equipada, ignora as penalidades de movimento da água rasa e profunda, areia do deserto e pântano. Armaduras ainda afetam o custo de movimento na água."},
     {"id": "botas_passada_flamejante", "name": "Botas da Passada Flamejante", "emoji": "👢", "icon": "assets/itens/botas_passada_flamejante.png", "price": 700, "item_type": "boots", "kind": "boots", "item_slot": "boots", "magical": True,
      "descricao": "Depois de se mover no seu turno, seu primeiro ataque corpo a corpo que acertar causa +1d4 de dano de fogo. Erros não consomem o efeito. Recarga de 4 rodadas; reações não ativam. O rastro de fogo durante o movimento é apenas visual."},
+    {"id": "botas_investida", "name": "Botas de Investida", "emoji": "👢", "icon": "assets/itens/botas_investida.png", "price": 800, "item_type": "boots", "kind": "boots", "item_slot": "boots", "magical": True,
+     "descricao": "Após avançar de 1 a 3 casas em linha reta no seu turno, seu próximo ataque corpo a corpo que acertar causa +1d4 de dano e empurra o alvo 1 casa. Erros não consomem o efeito. Recarga de 5 rodadas. Uso de todos os heróis."},
     {"id": "botas_passo_espectral", "name": "Botas do Passo Espectral", "emoji": "👢", "icon": "assets/itens/botas_passo_espectral.png", "price": 850, "item_type": "boots", "kind": "boots", "item_slot": "boots", "effect": "spd", "value": 1, "magical": True,
      "granted_ability": "guild_tecnica_passo_fantasma",
      "descricao": "+1 de movimento enquanto equipadas. Concedem a técnica Passo Fantasma: por 1d4 rodadas, +2 de movimento e atravessa casas ocupadas por objetos (não paredes nem criaturas). Custo 4 de fome/4 de sede; recarga de 5 rodadas."},
@@ -12611,6 +12613,7 @@ DECOR_MODEL3D = {
     "moita_espinhosa": "assets/objetos/moita_espinhosa.glb",
     "moita": "assets/objetos/moita.glb",
     "capim_alto": "assets/objetos/capim_alto.glb",
+    "capim_seco": "assets/objetos/capim_seco.glb",
     "tronco_podre_fungos": "assets/objetos/tronco_podre_fungos.glb",
     "tocos_alagados": "assets/objetos/tocos_alagados.glb",
     "juncos": "assets/objetos/juncos.glb",
@@ -12860,6 +12863,8 @@ DECOR_TYPES = {
     # Capim ornamental alto visualmente, mas atravessável e sem oclusão da névoa.
     "capim_alto": _decor("Capim alto", "🌾", [1, 1], gira=True, pisavel=True,
                            loot_capaz=False, image="capim_alto.png"),
+    "capim_seco": _decor("Capim seco", "🌾", [1, 1], gira=True, pisavel=True,
+                           loot_capaz=False, image="capim_seco.png"),
     "tronco_podre_fungos": _decor("Tronco podre com fungos", "🍄", [2, 1],
                                     gira=True, loot_capaz=False,
                                     image="tronco_podre_fungos.png"),
@@ -23841,6 +23846,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 for tile in self._monster_tiles(monster)) for source in sources):
             return
         bard = any(p.get("class_id") == "bard" and p.get("alive", True) and p.get("hp", 0) > 0
+                   and not p.get("fora_masmorra")
                    for p in self.players.values() if not p.get("is_master"))
         if player.get("is_master") or getattr(self, "test_mode", False):
             level, source = 3, "master"
@@ -27082,6 +27088,63 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return False
         return int(botas.get("passada_flamejante_ready_round", 0) or 0) <= int(self.round_num or 0)
 
+    def _registrar_passo_investida(self, p, dx, dy):
+        """Guarda o trecho reto percorrido neste turno para as Botas de Investida."""
+        botas = ((p or {}).get("gear") or {}).get("boots") or {}
+        if botas.get("id") != "botas_investida":
+            return
+        rodada = int(self.round_num or 0)
+        direcao = [int(dx), int(dy)]
+        if (int(p.get("investida_movimento_rodada", -1)) == rodada
+                and p.get("investida_direcao") == direcao):
+            p["investida_casas_retas"] = int(p.get("investida_casas_retas", 0) or 0) + 1
+        else:
+            p["investida_movimento_rodada"] = rodada
+            p["investida_direcao"] = direcao
+            p["investida_casas_retas"] = 1
+
+    def _botas_investida_prontas(self, p):
+        botas = ((p or {}).get("gear") or {}).get("boots") or {}
+        return (botas.get("id") == "botas_investida"
+                and int(p.get("investida_movimento_rodada", -1)) == int(self.round_num or 0)
+                and 1 <= int(p.get("investida_casas_retas", 0) or 0) <= 3
+                and int(botas.get("investida_ready_round", 0) or 0) <= int(self.round_num or 0))
+
+    async def _aplicar_botas_investida(self, p, alvo, pos):
+        """No próximo acerto corpo a corpo, causa 1d4 e empurra 1 casa."""
+        if not self._botas_investida_prontas(p):
+            return 0
+        botas = ((p or {}).get("gear") or {}).get("boots") or {}
+        bruto = self._rolar_dado("1d4")
+        dano = self._apply_damage_types(bruto, [DMG_PHYSICAL], alvo)
+        dano = self._reduzir_dano_barreira_arcana(alvo, dano, DMG_PHYSICAL)
+        self._registrar_dano_combate(alvo, dano, [DMG_PHYSICAL], impact_pos=pos)
+        alvo["hp"] = max(0, int(alvo.get("hp", 0) or 0) - dano)
+        botas["investida_ready_round"] = int(self.round_num or 0) + 5
+        p["investida_casas_retas"] = 0
+        await self.broadcast({"type": "dice_roll", "die": "d4", "value": bruto,
+                              "label": nome_item(botas), "modifier": dano - bruto,
+                              "total": dano, "damage_type": DMG_PHYSICAL,
+                              "dice_theme": "charge_boots"})
+        await self._registrar_dano_desbloqueio_metamorfose(p, alvo, dano)
+        await self._harpia_reagir_dano(alvo, dano, p.get("id"))
+        empurrou = False
+        if self._vivo(alvo):
+            origem = list(p.get("pos") or [0, 0])
+            destino = list(pos or alvo.get("pos") or origem)
+            dx = 1 if destino[0] > origem[0] else -1 if destino[0] < origem[0] else 0
+            dy = 1 if destino[1] > origem[1] else -1 if destino[1] < origem[1] else 0
+            antes_empurrao = list(alvo.get("pos") or [])
+            if dx or dy:
+                await self._empurrar(alvo, dx, dy, 1)
+                empurrou = list(alvo.get("pos") or []) != antes_empurrao
+        await self.gm_say(T("narracao.botas_investida_acerta",
+                            heroi=p.get("name", "Herói"), dano=dano))
+        if empurrou:
+            await self.gm_say(T("narracao.botas_investida_empurra",
+                                alvo=nome_criatura(alvo)))
+        return dano
+
     async def _aplicar_passada_flamejante(self, p, alvo, pos):
         """Aplica o bônus das botas somente em um acerto corpo a corpo básico."""
         botas = ((p or {}).get("gear") or {}).get("boots") or {}
@@ -27251,6 +27314,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not p.get("alive"):
             await self._push_se(_push)
             return
+        self._registrar_passo_investida(p, dx, dy)
         self._apply_swamp_entry_penalty(p)
         # O custo de sobrevivÃªncia do movimento Ã© cobrado UMA vez por turno,
         # na 1Âª casa andada, com adicional conforme o terreno de destino.
@@ -29734,7 +29798,23 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self._avisar_controle_de_monstro(pid)
             return
         p = self.players[pid]
-        if not p["alive"] or self._acao_bloqueada(p): return
+        furia_pendente = int(p.get("skill_ataques_extras", 0) or 0) > 0
+        if not p["alive"] or self._acao_bloqueada(p, permitir_furia=furia_pendente): return
+        furia_alvo = p.get("furia_alvo_id")
+        furia_redirecionando = bool(
+            furia_pendente and furia_alvo is not None
+            and str(target_id) != str(furia_alvo)
+        )
+        if furia_redirecionando and not (
+                p.get("furia_troca_disponivel")
+                and not p.get("furia_troca_usada")
+                and tem_espec(p, "guerreiro_mestre_combate")):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_invalido")})
+            return
+        if furia_redirecionando and target_id not in self.monsters:
+            await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_invalido")})
+            return
+        furia_ativada_nesta_acao = False
         if target_id in self.players and (p.get("controle_inimigo") or {}).get("ativo"):
             # Herói sob controle inimigo: o alvo é um aliado (só neste estado).
             if await self._heroi_ataca_aliado(p, self.players[target_id]):
@@ -29786,6 +29866,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
         if target_id in self.monsters:
             target = self.monsters[target_id]
+            if furia_redirecionando and not self._is_adjacent_to_monster(p["pos"], target):
+                await self.send_to(pid, {"type": "error",
+                    "msg": T("erro.alvo_fora_de_alcance_aproxime_ortogonal", alvo=target["name"])})
+                return
             if not p.get("is_master") and self._ocultacao_impede_mira(p, target):
                 await self.send_to(pid, {"type": "error",
                     "msg": T("erro.alvo_oculto_nas_sombras")})
@@ -29919,6 +30003,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # A pose acompanha a casa do alvo escolhida pelo jogador, inclusive
             # quando o monstro ocupa mais de uma casa. Só chega aqui depois das
             # validações, portanto ataques recusados não alteram a orientação.
+            if furia_redirecionando:
+                p["furia_alvo_id"] = str(target_id)
+                p["furia_troca_disponivel"] = False
+                p["furia_troca_usada"] = True
             self._face_toward(p, target_tile)
 
             # Um ataque válido revela a posição do herói mesmo quando ele sai
@@ -29960,6 +30048,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     and getattr(self, "test_combat", {}).get("active")
                     and p.get("_teste_furia_consumida_round") == self.round_num)
                 _buffs_para_resolver = list(buffs) if isinstance(buffs, (list, tuple, set)) else []
+                # Os ataques extras da Fúria formam uma sequência no mesmo alvo;
+                # não se pode rearmá-la nem pagar seu custo novamente no meio.
+                if furia_pendente:
+                    _buffs_para_resolver = [sid for sid in _buffs_para_resolver
+                                            if sid != "furia_berserker"]
                 if _teste_furia_ja_consumida:
                     _buffs_para_resolver = [sid for sid in _buffs_para_resolver
                                             if sid != "furia_berserker"]
@@ -29969,6 +30062,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     sel = sel[:teto]
                     await self.gm_say(T("narracao.so_pode_combinar_habilidade_s_por_turno", heroi=p['name'], teto=teto))
                 furia_sel = next((s for s in sel if s.get("id") == "furia_berserker"), None)
+                pronta_em = int((p.get("technique_cooldowns") or {}).get("furia_berserker", 0) or 0)
+                if furia_sel and pronta_em > self.round_num:
+                    await self.send_to(pid, {"type": "error",
+                        "msg": T("erro.tecnica_em_recarga",
+                                 tecnica=self._nome_habilidade(p, "furia_berserker"),
+                                 rodadas=pronta_em - self.round_num)})
+                    return
                 furia_total = 2
                 if furia_sel:
                     try:
@@ -30002,7 +30102,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     elif sid == "golpe_devastador":
                         p["skill_dobrar_dano"] = True
                     elif sid == "furia_berserker":
+                        furia_ativada_nesta_acao = True
                         p["skill_ataques_extras"] = max(1, furia_total - 1)
+                        p["furia_alvo_id"] = str(target_id)
+                        p["furia_troca_disponivel"] = False
+                        p["furia_troca_usada"] = False
+                        recarga = 5 if tem_espec(p, "guerreiro_furia_3") else 3
+                        p.setdefault("technique_cooldowns", {})["furia_berserker"] = self.round_num + recarga
                         # No simulador do Mestre a ficha local pode reenviar a
                         # seleção enquanto ainda há ataques extras pendentes.
                         # A Fúria, porém, é preparada uma única vez por turno;
@@ -30324,6 +30430,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     await self._harpia_reagir_dano(target, dmg, pid)
                     if w_range is None and not dano_interno:
                         dmg += await self._aplicar_passada_flamejante(p, target, target_tile)
+                        dmg += await self._aplicar_botas_investida(p, target, target_tile)
                     if _ammo_explosive:
                         raw_explosion = roll_dice("1d6")
                         explosion = self._apply_damage_types(raw_explosion, [DMG_PHYSICAL], target)
@@ -30543,6 +30650,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                            "damage_type": DMG_PHYSICAL})
                     tgt["hp"] -= odmg
                     odmg += await self._aplicar_passada_flamejante(p, tgt, tgt.get("pos"))
+                    odmg += await self._aplicar_botas_investida(p, tgt, tgt.get("pos"))
                     await self._aplicar_dano_critico_elemental_arma(
                         p, tgt, off, ocrit, impact_pos=tgt.get("pos"))
                     await self._registrar_dano_desbloqueio_metamorfose(p, tgt, odmg)
@@ -30582,15 +30690,35 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.gm_say(
                 T("narracao.obtem_um_19_20_natural_com_o_machado_dup", heroi=p['name']))
 
+        sequencia_furia = furia_pendente or furia_ativada_nesta_acao
+        if furia_pendente and p.get("skill_ataques_extras", 0) > 0:
+            p["skill_ataques_extras"] -= 1
+        # O evento do treino vem DEPOIS do decremento: o último ataque extra é o que zera o contador.
         if p.get("training_furia_round") == self.round_num and p.get("skill_ataques_extras", 0) == 0:
             await self._licao_evento(p, "ataque_extra", alvo="furia_berserker")
-        if p.get("skill_ataques_extras", 0) > 0:
-            p["skill_ataques_extras"] -= 1
-            await self.gm_say(T("narracao.furia_berserker_ataque_extra_disponivel", heroi=p['name']))
-        elif p.get("machado_duplo_ataque_extra"):
-            p["action_done"] = False
-        else:
-            p["action_done"] = True
+        if sequencia_furia and p.get("skill_ataques_extras", 0) > 0:
+            alvo_furia = self.monsters.get(p.get("furia_alvo_id"))
+            if alvo_furia and alvo_furia.get("hp", 0) > 0:
+                await self.gm_say(T("narracao.furia_berserker_ataque_extra_disponivel", heroi=p['name']))
+            elif tem_espec(p, "guerreiro_mestre_combate") and not p.get("furia_troca_usada"):
+                p["furia_troca_disponivel"] = True
+                await self.gm_say(T("narracao.furia_berserker_redirecionar_ataques",
+                                    heroi=p["name"]))
+            else:
+                p["skill_ataques_extras"] = 0
+                p.pop("furia_alvo_id", None)
+                p.pop("furia_troca_disponivel", None)
+                p.pop("furia_troca_usada", None)
+                p["action_done"] = True
+        if p.get("skill_ataques_extras", 0) == 0:
+            p.pop("furia_alvo_id", None)
+            p.pop("furia_troca_disponivel", None)
+            p.pop("furia_troca_usada", None)
+        if p.get("skill_ataques_extras", 0) == 0:
+            if p.get("machado_duplo_ataque_extra"):
+                p["action_done"] = False
+            else:
+                p["action_done"] = True
         await self.push_state()
 
     async def handle_lightning_line_weapon(self, pid, target_id, target_pos=None, slot="weapon"):
@@ -42895,10 +43023,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.gm_say(T("narracao.lanca_lentidao_alvo_s_afetado_s_por_roda", caster=caster['name'], n=n, dur=dur))
 
     # â”€â”€ Batch 3: buffs sustentados (Invisibilidade, RegeneraÃ§Ã£o) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-    def _acao_bloqueada(self, p):
+    def _acao_bloqueada(self, p, permitir_furia=False):
         """True se p não pode fazer outra ação principal. Velocidade e a técnica
         Oportunidade concedem 1 ação extra: ao tentar agir já tendo agido, consomem
         o crédito disponível e liberam a ação."""
+        if int(p.get("skill_ataques_extras", 0) or 0) > 0 and not permitir_furia:
+            return True  # Fúria: concluir a sequência antes de outra ação.
         if self.active_scene:
             return True
         if p.get("bau_engolido"):
@@ -46770,6 +46900,17 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     self._rebuild_decor_index()
                     await self._rx_anunciar("fuligem_estrutura", footprint, tile)
             elif z.get("tipo") == "chamas_piche":
+                if z.get("decoracao_inflamavel"):
+                    elapsed = max(0, int(self.round_num) - int(z.get("criado_em", self.round_num)))
+                    duracao = max(1, int(z.get("duracao_fogo", 1) or 1))
+                    stage = 1 if elapsed < duracao / 3 else 2 if elapsed < (duracao * 2) / 3 else 3
+                    z["fire_stage"] = stage
+                    d = self._decor_by_id(z.get("decor_id"))
+                    if d:
+                        d["fire_stage"] = stage
+                    else:
+                        z["ativa"] = False
+                        continue
                 if z.get("carroca_feno"):
                     # A ignição conta como rodada 1: o feno queima nas rodadas
                     # 1–2; nas rodadas 3–4 a carroça inteira arde e causa calor ao redor.
@@ -46789,6 +46930,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     z["ativa"] = False
                     if z.get("carroca_feno"):
                         await self._rx_carroca_feno_acabou(z)
+                    elif z.get("decoracao_inflamavel"):
+                        await self._rx_decoracao_inflamavel_acabou(z)
                     elif z.get("chao_palha"):
                         await self._rx_chao_palha_acabou(z)
                     elif z.get("barril_piche"):
@@ -46884,9 +47027,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self._rx_monte_feno_ao_redor_das_chamas(zona)
             await self._rx_barril_piche_ao_redor_das_chamas(zona)
             await self._rx_barril_polvora_ao_redor_das_chamas(zona)
+            await self._rx_mesa_quimica_ao_redor_das_chamas(zona)
             await self._rx_barril_destilado_ao_redor_das_chamas(zona)
             await self._rx_arbusto_seco_ao_redor_das_chamas(zona)
             await self._rx_espantalho_ao_redor_das_chamas(zona)
+            await self._rx_decoracao_inflamavel_ao_redor_das_chamas(zona)
         await self._rx_fontes_decorativas_acender_inflamaveis()
         self.zonas_especiais = [z for z in self.zonas_especiais if z.get("ativa")]
 
@@ -52671,6 +52816,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         p["skill_bonus_dano"]   = 0
         p["skill_dobrar_dano"]  = False
         p["skill_ataques_extras"] = 0
+        p.pop("furia_alvo_id", None)
+        p.pop("furia_troca_disponivel", None)
+        p.pop("furia_troca_usada", None)
         p["machado_duplo_ataque_extra"] = False
         p["tecnica_buff_dano_arma"] = 0   # buff de tÃ©cnica de turno (Brutalidade) expira
         p["tecnica_mira_perfeita"] = False   # Mira Perfeita nÃ£o usada expira no fim do turno
@@ -53029,7 +53177,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     return
         for zona in list(self.zonas_especiais):
             if (zona.get("tipo") != "chamas_piche" or not zona.get("ativa")
-                    or not zona.get("feno") or zona.get("carroca_feno")
+                    or not (zona.get("feno") or zona.get("decoracao_inflamavel"))
+                    or zona.get("carroca_feno")
                     or zona.get("chao_palha")):
                 continue
             if await self._arvore_seca_aplicar_calor_adjacente(alvo, zona):
@@ -55573,7 +55722,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     "fire_zone_id": d.get("fire_zone_id")}
                    if d.get("type") == "carroca_feno" and d.get("burn_stage") else {}),
                 **({"fire_stage": d.get("fire_stage")}
-                   if d.get("type") in ("arvore_seca", "choupana_palha_escura", "cabana_palha_velha", "espantalho")
+                   if d.get("type") in ("arvore_seca", "choupana_palha_escura", "cabana_palha_velha",
+                                         "galinheiro", "cabana_rustica", "cestos_feira", "saco_grao",
+                                         "caixa_ferramentas", "cerca_reta", "cerca_curva", "cerca_quebrada",
+                                         "porteira_aberta", "porteira_fechada", "barril", "barril_cerveja",
+                                         "carroca", "carrinho_entregas", "barraca_mercador", "espantalho")
                    and d.get("fire_stage") else {}),
             })
         return out
@@ -67568,7 +67721,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                             lampada_vigilia_arcana_rodadas=max(
                                 0, int(p.get("lampada_vigilia_arcana_expira_em", 0) or 0)
                                 - int(self.round_num or 1)))
-            for _privado in ("_metamorfose_original", "_teste_furia_consumida_round"):
+            for _privado in ("_metamorfose_original", "_teste_furia_consumida_round", "furia_alvo_id",
+                             "furia_troca_disponivel", "furia_troca_usada"):
                 snapshot.pop(_privado, None)
             protegido = self._protetor_target(p.get("protetor_alvo"))
             if self._eh_refem(protegido):   # foto antiga guardava o apelido: manda o id
