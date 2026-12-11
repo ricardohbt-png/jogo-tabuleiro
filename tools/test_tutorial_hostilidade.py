@@ -55,7 +55,7 @@ class LayoutTests(unittest.TestCase):
         baus = {tuple(c["pos"]): [i["id"] for i in c["items"]] for c in D["chests"]}
         self.assertEqual(baus[(35, 16)], ["granada_superior"])
         self.assertEqual(sala_de([35, 16])["id"], 46)
-        self.assertEqual(baus[(49, 17)], ["cajado_madeira"])
+        self.assertEqual(baus[(49, 17)], ["cajado_madeira", "sword", "sword", "sword", "sword"])
         self.assertEqual(sala_de([49, 17])["id"], 48)
 
     def test_lutadores_hostis_a_todos(self):
