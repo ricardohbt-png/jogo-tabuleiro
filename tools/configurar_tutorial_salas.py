@@ -238,9 +238,9 @@ d['monsters'] = [m for m in d['monsters']
                  if m.get('room_id') != 48 and 'esqueleto' not in str(m.get('type', '')).lower()]
 d['monsters'].append({'type': 'boneco_treino', 'pos': [51, 15], 'room_id': 48,
                       'boss': False, 'target': False})
-next(c for c in d['chests'] if c['pos'] == [49, 17])['items'] = [{'id': 'cajado_madeira'}]
+next(c for c in d['chests'] if c['pos'] == [49, 17])['items'] = [{'id': 'cajado_madeira'}] + [{'id': 'sword', 'tutorial_class': _c} for _c in ('mage', 'rogue', 'cleric', 'bard')]  # arma cortante p/ quem não tem (fala_res)
 for _fid, _ordem, _texto, _curto in [
-    ('fala_res', 20, 'O boneco de treino reduz em 5 o dano cortante. Acerte-o com uma espada e observe o número azul com RESISTIDO.',
+    ('fala_res', 20, 'O boneco de treino reduz em 5 o dano cortante. Acerte-o com qualquer arma cortante (espada, machado...) e observe o número azul com RESISTIDO. Se a sua arma não for cortante, pegue a espada no baú marcado.',
      'Acerte o boneco com uma arma cortante'),
     ('fala_vuln', 21, 'Agora pegue e equipe o Cajado de Madeira no baú. Ele causa dano contundente: o boneco é vulnerável e recebe +2. Acerte-o e observe o número vermelho com VULNERÁVEL.',
      'Acerte o boneco com o cajado')]:
