@@ -20348,7 +20348,7 @@ window.EDITOR_DUNGEONS = [
             "emoji": "🎓",
             "retrato": "assets/portraits/mestre_de_armas.png"
           },
-          "texto": "Arme Fúria Berserker e ataque o alvo 🔥. Não encerre o turno depois desse golpe: a Fúria permite um ataque adicional.",
+          "texto": "Arme Fúria Berserker e ataque o alvo 🔥. Não encerre o turno depois desse golpe: a Fúria permite um segundo golpe no mesmo alvo.",
           "trigger": {
             "tipo": "sala"
           },
@@ -20381,7 +20381,7 @@ window.EDITOR_DUNGEONS = [
             "emoji": "🎓",
             "retrato": "assets/portraits/mestre_de_armas.png"
           },
-          "texto": "Use o ataque extra agora, antes de encerrar o turno. O boneco comum próximo também serve de alvo. Se você já passou a vez, arme Fúria novamente e faça os dois ataques.",
+          "texto": "Use o ataque extra agora, antes de encerrar o turno. Ataque o mesmo alvo da Fúria, pois os dois golpes caem nele. Se você já passou a vez, arme Fúria novamente e faça os dois ataques no mesmo alvo.",
           "trigger": {
             "tipo": "sala"
           },

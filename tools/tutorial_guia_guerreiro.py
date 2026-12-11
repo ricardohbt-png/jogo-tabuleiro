@@ -38,15 +38,15 @@ GUIA = {
     ],
     "treino_furia": [
         P("furia", ("Clique em Fúria Berserker e ataque o boneco.", "Click Berserker Fury and attack the dummy."),
-          porque=("A Fúria dá um ataque extra: não encerre o turno depois deste golpe.",
-                  "Fury grants an extra attack: do not end your turn after this hit."),
+          porque=("A Fúria dá um segundo golpe no mesmo alvo: não encerre o turno depois deste.",
+                  "Fury grants a second hit on the same target: do not end your turn after this one."),
           ui="habilidade:furia_berserker"),
     ],
     "treino_furia_extra": [
         P("extra", ("Ataque outra vez agora, antes de encerrar o turno.", "Attack again now, before ending your turn."),
-          porque=("O ataque extra só vale neste turno; qualquer boneco serve de alvo.",
-                  "The extra attack only works this turn; any dummy is a valid target."),
-          ui="monstro:boneco_treino",
+          porque=("O ataque extra só vale neste turno e cai no mesmo alvo da Fúria.",
+                  "The extra attack only works this turn and lands on the same target as Fury."),
+          ui="monstro:boneco_furia",
           dica=[("Se já passou a vez, arme a Fúria de novo e ataque duas vezes.", "If you already passed, arm Fury again and attack twice.")]),
     ],
     "treino_guerreiro_fim": [
