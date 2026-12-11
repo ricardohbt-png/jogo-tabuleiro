@@ -37,5 +37,6 @@
 - [x] Ancorar o HUD na parte inferior esquerda em retrato e paisagem baixa, com `column-reverse` para o painel crescer para cima.
 - [x] No estado recolhido, ocultar iniciativa, ajuda e ferramentas; manter somente o botão de alternância.
 - [x] No estado expandido, limitar altura e rolar conteúdo internamente.
+- [x] Fazer popups de Magias/Habilidades rolarem dentro da viewport, preservando o scroll da lista entre sincronizações.
 - [x] Atualizar `aria-controls` para refletir os elementos que o botão abre/recolhe.
 - [x] Registrar comportamento em `CLAUDE.md` e revisar o diff.

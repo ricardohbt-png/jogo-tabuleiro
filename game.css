@@ -3065,3 +3065,26 @@ body.modo-mestre .tam-tab[aria-expanded="true"] { background: linear-gradient(12
   #gamepad-keyboard-overlay { max-height:100dvh; }
   #menu-magias-overlay, #menu-habilidades-overlay { overscroll-behavior:contain; }
 }
+
+/* No HUD móvel, o popup rola por dentro e não amplia o scroll do painel pai.
+   Isso evita o salto do scroll quando a lista fecha após tocar numa habilidade. */
+@media (max-width: 820px) {
+  #battlefield-layout #battlefield-left-hud:has(.tam-pop-movel-flutuante) { z-index: 110; }
+  #battlefield-layout.mobile-hud-expanded #battlefield-turn-tools:has(.tam-pop-movel-flutuante) {
+    overflow: visible;
+  }
+  #battlefield-layout.mobile-hud-expanded #turn-actions-bar .tam-pop.tam-pop-movel-flutuante {
+    --tam-pop-safe-top: env(safe-area-inset-top, 0px);
+    --tam-pop-safe-bottom: env(safe-area-inset-bottom, 0px);
+    position: fixed;
+    z-index: 120;
+    width: max-content;
+    max-width: calc(100vw - 16px);
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+}

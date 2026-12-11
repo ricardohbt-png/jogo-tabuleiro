@@ -29398,6 +29398,60 @@ function renderHeroVitals(hero, {guide = false, completa = true} = {}){
 let _barraMenuAberto = null;      // 'habilidades' | 'magias' | null
 let _barraTipTimer = null;
 const _BARRA_TIP_MS = 1500;
+function _barraLimparPosicaoPopMovel(pop){
+  if(!pop) return;
+  pop.classList.remove('tam-pop-movel-flutuante');
+  ['position','left','top','bottom','max-height','overflow-x','overflow-y','overscroll-behavior','touch-action','-webkit-overflow-scrolling']
+    .forEach(prop => pop.style.removeProperty(prop));
+}
+function _barraPosicionarPopMovel(pop){
+  const layout = document.getElementById('battlefield-layout');
+  const mobile = !!layout?.classList.contains('mobile-hud-expanded')
+    && !!window.matchMedia?.('(max-width: 820px)').matches;
+  if(!mobile || !pop || pop.hidden){ _barraLimparPosicaoPopMovel(pop); return; }
+  const tab = document.querySelector(`#turn-actions-bar .tam-tab[data-menu="${pop.dataset.menu}"]`);
+  if(!tab){ _barraLimparPosicaoPopMovel(pop); return; }
+
+  // O popover flutuante fica fora da área rolável do painel. Assim esconder a
+  // lista após selecionar uma habilidade não reduz o scrollHeight do pai e
+  // não faz o navegador saltar de volta para o topo.
+  pop.classList.add('tam-pop-movel-flutuante');
+  pop.style.position = 'fixed';
+  pop.style.top = '0px'; pop.style.bottom = 'auto'; pop.style.left = '8px';
+  pop.style.maxHeight = 'none';
+  pop.style.overflowX = 'hidden'; pop.style.overflowY = 'auto';
+  pop.style.overscrollBehavior = 'contain'; pop.style.touchAction = 'pan-y';
+  pop.style.webkitOverflowScrolling = 'touch';
+  const rect = tab.getBoundingClientRect();
+  const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+  const viewportHeight = window.visualViewport?.height || window.innerHeight;
+  const css = getComputedStyle(pop);
+  const safeTop = parseFloat(css.getPropertyValue('--tam-pop-safe-top')) || 0;
+  const safeBottom = parseFloat(css.getPropertyValue('--tam-pop-safe-bottom')) || 0;
+  const gap = 8;
+  const roomAbove = Math.max(0, rect.top - safeTop - gap);
+  const roomBelow = Math.max(0, viewportHeight - safeBottom - gap - rect.bottom);
+  const abrirAcima = roomAbove >= roomBelow;
+  const room = abrirAcima ? roomAbove : roomBelow;
+  const maxHeight = Math.max(64, Math.min(pop.scrollHeight || 64, room));
+  const width = Math.min(pop.getBoundingClientRect().width || pop.scrollWidth || 0, viewportWidth - gap * 2);
+  const left = Math.max(gap, Math.min(viewportWidth - width - gap, rect.left));
+  pop.style.left = `${left}px`;
+  pop.style.maxHeight = `${maxHeight}px`;
+  if(abrirAcima){
+    pop.style.top = 'auto';
+    pop.style.bottom = `${Math.max(0, viewportHeight - rect.top + 6)}px`;
+  }else{
+    pop.style.top = `${rect.bottom + 6}px`;
+    pop.style.bottom = 'auto';
+  }
+}
+function _barraReposicionarPopMovel(){
+  const pop = document.querySelector('#turn-actions-bar .tam-pop:not([hidden])');
+  if(pop) _barraPosicionarPopMovel(pop);
+}
+window.addEventListener('resize', _barraReposicionarPopMovel, {passive:true});
+window.visualViewport?.addEventListener('resize', _barraReposicionarPopMovel, {passive:true});
 
 function _barraEsconderTip(){
   clearTimeout(_barraTipTimer); _barraTipTimer = null;
@@ -29451,7 +29505,7 @@ function _barraFechar(){
   _barraMenuAberto = null;
   _previaAlcanceLimpar();
   _barraEsconderTip();
-  document.querySelectorAll('#turn-actions-bar .tam-pop').forEach(p => p.hidden = true);
+  document.querySelectorAll('#turn-actions-bar .tam-pop').forEach(p => { p.hidden = true; _barraLimparPosicaoPopMovel(p); });
   document.querySelectorAll('#turn-actions-bar .tam-tab').forEach(b => b.setAttribute('aria-expanded', 'false'));
 }
 // Etiqueta junto do ícone: o nome sai na hora; a descrição, depois de 1,5 s.
@@ -29532,6 +29586,7 @@ function _habilidadesEspelhadas(heroOverride = GS.me){
 function _barraPopHabilidades(pop, hero){
   const itens = _habilidadesEspelhadas(hero);
   if(!itens.length){ pop.innerHTML = `<p class="tam-vazio">${_esc(t('ui.menuacoes.sem_habilidades'))}</p>`; return; }
+  const scrollTop = pop.scrollTop;
   pop.replaceChildren(...itens.map(h => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -29558,11 +29613,13 @@ function _barraPopHabilidades(pop, hero){
     };
     return b;
   }));
+  pop.scrollTop = scrollTop;
 }
 
 function _barraPopMagias(pop, hero){
   const magias = _magiasConhecidasIds(hero).map(id => GRIMORIO_CLIENT[id]).filter(Boolean);
   if(!magias.length){ pop.innerHTML = `<p class="tam-vazio">${_esc(t('ui.magia.nenhuma_conhecida'))}</p>`; return; }
+  const scrollTop = pop.scrollTop;
   const slots = _slotsMenuMagias(hero);
   const podeAgir = !!GS.isMyTurn;
   const partes = [];
@@ -29613,6 +29670,7 @@ function _barraPopMagias(pop, hero){
     partes.push(grupo);
   }
   pop.replaceChildren(...partes);
+  pop.scrollTop = scrollTop;
 }
 
 function toggleBattlefieldHudExpanded(){
@@ -29620,6 +29678,7 @@ function toggleBattlefieldHudExpanded(){
   const button = document.getElementById('battlefield-hud-toggle');
   if(!layout || !button) return;
   const expanded = layout.classList.toggle('mobile-hud-expanded');
+  if(!expanded) _barraFechar();
   const label = t(expanded ? 'ui.hud.recolher_painel' : 'ui.hud.expandir_painel');
   button.setAttribute('aria-expanded', String(expanded));
   button.setAttribute('aria-label', label);
@@ -29789,6 +29848,7 @@ function _barraSincronizar(heroOverride = null){
     _previaAlcanceLimpar();
     if(pop.dataset.menu === 'habilidades') _barraPopHabilidades(pop, hero);
     else _barraPopMagias(pop, hero);
+    _barraPosicionarPopMovel(pop);
   }
 }
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && _barraMenuAberto) _barraFechar(); });
