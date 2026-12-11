@@ -8,6 +8,10 @@
 
 O controle **Tamanho da interface** em Acessibilidade altera a raiz tipográfica de celulares (85–125%, passos de 5%), guardada localmente em `lfh_mobile_ui_scale`. Isso redimensiona a tipografia e medidas CSS em `rem`; não altera o canvas nem o zoom do tabuleiro. `game.css` limita diálogos móveis à altura dinâmica (`dvh`) menos as áreas seguras, contém o overscroll e habilita rolagem inercial nos painéis e gavetas principais. Leve móvel controla resolução/efeitos gráficos separadamente da escala de interface.
 
+### Arrastar itens no inventário móvel (2026-12-11)
+
+Os slots de bolsa, equipamento, cintos e baú continuam sendo a origem/alvo do HTML drag-and-drop; no celular, segurar e arrastar um slot move o item e soltar num slot compatível reutiliza as validações e ações existentes. Os PNGs de item no inventário são explicitamente não arrastáveis e sem callout do navegador, para que o navegador não abra a imagem; toque longo/contextmenu em ponteiro coarse não ativa consumíveis. Botão direito no computador mantém a ativação rápida. Implementação em `src/ui/inventoryModal.js`; não altera servidor nem regras de itens.
+
 ### HUD móvel recolhível (2026-12-11)
 
 Em telas táteis até 820 px, `#battlefield-left-hud` fica ancorado no canto inferior esquerdo, respeitando `safe-area-inset`. O HUD começa recolhido e deixa apenas `#battlefield-hud-toggle`; o botão alterna o painel completo, incluindo iniciativa, ajuda de gestos e `#battlefield-turn-tools`. Aberto, o conteúdo cresce para cima (`column-reverse`) e rola dentro da altura disponível. A regra também vale para paisagem baixa. O HUD desktop não muda; nenhuma ação ou dado é enviado ao servidor por esta alternância.

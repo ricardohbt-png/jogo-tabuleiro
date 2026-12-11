@@ -173,6 +173,7 @@ const InventoryModal = (() => {
 .inv-slot-empty-icon{opacity:.35;}
 .inv-slot-emoji,.inv-bagslot-emoji{display:flex;align-items:center;justify-content:center;width:100%;height:100%;}
 .inv-slot-emoji img,.inv-bagslot-emoji img{width:90%;height:90%;object-fit:contain;display:block;}
+.inv-slot-emoji img,.inv-bagslot-emoji img,.storage-slot-icon img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;pointer-events:none;}
 .inv-ammo-count{position:absolute;right:-5px;bottom:-5px;z-index:5;min-width:19px;height:19px;padding:0 4px;
   display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid #ffe29a;border-radius:10px;
   background:#3b2410;color:#fff0bd;font:700 11px/1 Georgia,serif;box-shadow:0 1px 4px rgba(0,0,0,.9);pointer-events:none;}
@@ -286,8 +287,11 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
 @media(max-width:680px){#inv-modal-overlay{align-items:flex-end;overflow:hidden;padding:0;box-sizing:border-box;}#inv-modal-overlay .inv-frame{flex:0 1 auto;width:100%;max-width:100%;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:16px 16px 0 0;transform:translateY(100%);transition:transform .22s ease;}#inv-modal-overlay.open .inv-frame{transform:translateY(0);}#inv-modal-overlay .inv-frame.inv-combined-frame{width:100%;}#inv-modal-overlay .inv-modal{box-sizing:border-box;max-height:none;padding:14px 12px calc(16px + env(safe-area-inset-bottom));clip-path:none;border-radius:16px 16px 0 0;}#inv-modal-overlay .inv-logo-wrap{display:none;}#inv-modal-overlay .inv-combined-body,#inv-modal-overlay .inv-combined-body.stats-hidden,#inv-modal-overlay .inv-combined-body.shortcuts-hidden,#inv-modal-overlay .inv-combined-body.stats-hidden.shortcuts-hidden{display:flex;flex-direction:column;align-items:stretch;}#inv-modal-overlay .inv-stats-panel{order:0;margin-top:0;max-height:none;}#inv-modal-overlay .inv-main{order:1;min-width:0;}#inv-modal-overlay .inv-shortcuts{order:2;margin-top:0;max-height:none;}#inv-modal-overlay .inv-header{margin:4px 0 12px;gap:8px;}#inv-modal-overlay .inv-title{font-size:14px;line-height:1.3;}#inv-modal-overlay .inv-header-actions{gap:4px;}#inv-modal-overlay .inv-header-actions button,#inv-modal-overlay .inv-close{display:grid;place-items:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:6px;font-size:16px;touch-action:manipulation;}#inv-modal-overlay .inv-combined-body.stats-hidden .inv-main{order:0;}#inv-modal-overlay .inv-combined-body.shortcuts-hidden .inv-main{order:1;}#inv-modal-overlay .storage-modal{width:100%!important;max-width:100%!important;}#inv-modal-overlay .storage-modal .inv-modal{max-width:100%;}#inv-modal-overlay .storage-modal .storage-main{max-height:none;}}
 `;
   function _itemIconHTML(item, fallbackEmoji){
-    return (typeof itemIconHTML === 'function') ? itemIconHTML(item, fallbackEmoji)
+    const html = (typeof itemIconHTML === 'function') ? itemIconHTML(item, fallbackEmoji)
          : (item && item.emoji) || fallbackEmoji || '';
+    // A miniatura não pode virar o objeto do gesto nativo do navegador no
+    // celular; o slot pai é que participa do arrastar-e-soltar.
+    return typeof html === 'string' ? html.replace(/<img\b/gi, '<img draggable="false"') : html;
   }
 
   function _ammoCountBadgeHTML(item){
@@ -876,7 +880,11 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
           slot.addEventListener('keydown', e => {
             if(e.key === 'Enter' || e.key === ' '){e.preventDefault(); slot.click();}
           });
-          slot.addEventListener('contextmenu', e => {e.preventDefault(); _activateBeltItem(gearSlot, pocketIndex);});
+          slot.addEventListener('contextmenu', e => {
+            e.preventDefault();
+            if(window.matchMedia?.('(pointer: coarse)').matches) return;
+            _activateBeltItem(gearSlot, pocketIndex);
+          });
           if(item){
             slot.draggable = true;
             slot.addEventListener('dragstart', e => {
@@ -955,6 +963,9 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
         // Direito: usar/ativar (regra única). preventDefault tira o menu do browser.
         slot.addEventListener('contextmenu', (e) => {
           e.preventDefault();
+          // Toque longo em celular deve deixar o slot iniciar o arrasto; no
+          // computador, o botão direito continua sendo o atalho de ativação.
+          if(window.matchMedia?.('(pointer: coarse)').matches) return;
           _activateBagItem(i);
         });
       }
