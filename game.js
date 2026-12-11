@@ -3586,7 +3586,7 @@ function _renderShopItems(){
     if(item.effect === 'scroll') aplicarTooltipPergaminho(rows[idx], item);
     else aplicarTooltipAoItemDados(rows[idx], item);
   });
-  if(shopKey === 'templo' && aba===2 && myP && (myP.maldicoes||[]).length){
+  if(shopKey === 'templo' && aba===3 && myP && (myP.maldicoes||[]).length){
     // Os nomes das maldições saíram do mapa {id: 'texto'} e viraram chaves
     // ui.maldicao.<id> — maldição não é família de catálogo (ver CLAUDE.md,
     // etapa 4c), então não há cat.* e o caminho é o _rotulo.
@@ -3597,7 +3597,7 @@ function _renderShopItems(){
   }
   // Ressurreição: com o grupo na cidade ou, com ele ainda na masmorra, para quem
   // saiu pela escada e está comprando (o ressuscitado volta junto com ele).
-  if(shopKey === 'templo' && aba===2 && myP?.alive
+  if(shopKey === 'templo' && aba===3 && myP?.alive
       && (GS.cityState.phase==='city' || GS.faseForaDe(myP)==='cidade')){
     const herois=GS.cityState.players.filter(p=>p.class_id&&!p.is_master&&!p.test_hero);
     const mortos=herois.filter(p=>!p.alive&&p.id!==GS.myPid);
