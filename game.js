@@ -395,6 +395,8 @@ document.body.innerHTML = `
     <div id="battlefield-layout">
       <div id="battlefield-left-hud">
         <button id="battlefield-hud-toggle" type="button" data-i18n-title="ui.hud.expandir_painel" title="Expandir controles" aria-label="Expandir controles" aria-controls="initiative-track battlefield-turn-tools battlefield-touch-help" aria-expanded="false" onclick="toggleBattlefieldHudExpanded()"><span aria-hidden="true">☰</span></button>
+        <button id="mobile-mini-sheet-restore" type="button" hidden aria-label="Mostrar ficha compacta" title="Mostrar ficha compacta" onclick="toggleMobileMiniSheet(true)"><span aria-hidden="true">👤</span></button>
+        <section id="mobile-mini-sheet" hidden aria-label="Ficha compacta do herói"></section>
         <button id="battlefield-touch-help" type="button" data-i18n-title="ui.mobile_help.abrir" title="Ajuda de gestos" aria-label="Ajuda de gestos" onclick="showMobileTouchHelp()"><span aria-hidden="true">?</span></button>
         <div id="initiative-track" role="group" hidden>
           <div id="initiative-track-actors" role="list" tabindex="0"></div>
@@ -430,6 +432,7 @@ document.body.innerHTML = `
         <button id="fab-inventario" data-guia="botao:inventario" onclick="if(GS.myPid) InventoryModal.toggle(GS.myPid)" data-i18n-title="ui.hud.inventario_title" title="Inventário">🎒</button>
         <button id="fab-habilidades" data-guia="botao:habilidades" data-guia-acao="abrir-menu" data-gamepad-action="activate" data-i18n-title="ui.hud.habilidades" onclick="if(GS.myPid) abrirMenuHabilidades(GS.myPid)" title="Habilidades">📖</button>
         <button id="fab-magias" data-guia="botao:magias" data-guia-acao="abrir-menu" data-gamepad-action="activate" data-i18n-title="ui.ficha.magias_title" onclick="if(GS.myPid) abrirMenuMagias(GS.myPid)" title="Magias" style="display:none">✨</button>
+        <button id="fab-end-turn" class="fab-end-turn" type="button" title="Encerrar turno" aria-label="Encerrar turno" disabled onclick="document.getElementById('btn-end-turn')?.click()">⏭</button>
       </div>
     </div>
     <canvas id="dice-canvas"></canvas>
@@ -5846,6 +5849,12 @@ function _atualizarBotaoEncerrarTurno(state){
   } else if(!span.hasAttribute('data-i18n')){
     span.setAttribute('data-i18n', 'ui.hud.encerrar_turno');
     span.textContent = t('ui.hud.encerrar_turno');
+  }
+  const fabFim = document.getElementById('fab-end-turn');
+  if(fabFim){
+    fabFim.disabled = btn.disabled;
+    fabFim.title = span.textContent || t('ui.hud.encerrar_turno');
+    fabFim.setAttribute('aria-label', fabFim.title);
   }
 }
 
@@ -29688,6 +29697,50 @@ function toggleBattlefieldHudExpanded(){
 }
 window.toggleBattlefieldHudExpanded = toggleBattlefieldHudExpanded;
 
+const _MOBILE_MINI_SHEET_HIDDEN_KEY = 'lfh_mobile_mini_sheet_hidden';
+function _mobileMiniSheetHidden(){
+  try { return localStorage.getItem(_MOBILE_MINI_SHEET_HIDDEN_KEY) === '1'; }
+  catch(e) { return false; }
+}
+function toggleMobileMiniSheet(visible){
+  try { localStorage.setItem(_MOBILE_MINI_SHEET_HIDDEN_KEY, visible ? '0' : '1'); }
+  catch(e) {}
+  const sheet = document.getElementById('mobile-mini-sheet');
+  const restore = document.getElementById('mobile-mini-sheet-restore');
+  if(sheet && sheet.dataset.ready === 'true') sheet.hidden = !visible;
+  if(restore) restore.hidden = visible || sheet?.dataset.ready !== 'true';
+}
+window.toggleMobileMiniSheet = toggleMobileMiniSheet;
+
+function _renderMobileMiniSheet(state){
+  const sheet = document.getElementById('mobile-mini-sheet');
+  const restore = document.getElementById('mobile-mini-sheet-restore');
+  if(!sheet || !restore) return;
+  const player = (state?.players || []).find(p => String(p.id) === String(GS.myPid));
+  const disponivel = !!(player && player.class_id && state?.phase === 'playing' && !GS.isMaster());
+  const mostrar = !_mobileMiniSheetHidden();
+  const rotuloMostrar = t('ui.mobile_minificha.mostrar');
+  restore.title = rotuloMostrar;
+  restore.setAttribute('aria-label', rotuloMostrar);
+  if(!disponivel){
+    sheet.hidden = true;
+    restore.hidden = true;
+    sheet.dataset.ready = 'false';
+    return;
+  }
+  const path = HERO_PORTRAIT_PATHS[player.class_id];
+  const retrato = path
+    ? `<img src="${_esc(_assetURL(path))}" alt="">`
+    : _esc(player.emoji || '🛡️');
+  sheet.setAttribute('aria-label', t('ui.mobile_minificha.titulo', {nome: player.name || ''}));
+  sheet.innerHTML = `<div class="mobile-mini-sheet-portrait">${retrato}</div>
+    <div class="mobile-mini-sheet-vitals">${renderHeroVitals(player, {guide:false, completa:true})}</div>
+    <button type="button" class="mobile-mini-sheet-hide" title="${_esc(t('ui.mobile_minificha.ocultar'))}" aria-label="${_esc(t('ui.mobile_minificha.ocultar'))}" onclick="toggleMobileMiniSheet(false)"><span aria-hidden="true">×</span></button>`;
+  sheet.dataset.ready = 'true';
+  sheet.hidden = !mostrar;
+  restore.hidden = mostrar;
+}
+
 // Ajuda de gestos para a primeira partida em tela tátil. A preferência fica
 // neste navegador; o botão ? continua disponível para consultar a qualquer hora.
 let _ajudaGestosAberta = false;
@@ -30442,6 +30495,7 @@ function _barraMestreTecla(e){
 document.addEventListener('keydown', _barraMestreTecla);
 
 function renderTurnHeroHud(state){
+  _renderMobileMiniSheet(state);
   _renderServosFichas(state);
   const hud = $('turn-hero-hud');
   if(!hud) return;
@@ -33077,6 +33131,7 @@ function _bussolaFechar(confirmar){
   if(el) el.remove();
   if(control) control.remove();
   _bussola = null; _facingPreview = null;
+  document.body.classList.remove('direction-choice-active');
   if(confirmar){
     _bussolaMarcarVista();   // a dica de primeira vez some depois da primeira confirmação
     const ok = GS.endTurn(f);
@@ -33091,6 +33146,7 @@ function _bussolaJaVista(){ try{ return localStorage.getItem(_BUSSOLA_VISTA_KEY)
 function _bussolaMarcarVista(){ try{ localStorage.setItem(_BUSSOLA_VISTA_KEY, '1'); }catch(e){} }
 function _bussolaAbrir(){
   if(_bussola) return;
+  document.body.classList.add('direction-choice-active');
   // Sem quadro: só uma dica discreta (e só até a primeira confirmação).
   let el = null;
   if(!_bussolaJaVista()){

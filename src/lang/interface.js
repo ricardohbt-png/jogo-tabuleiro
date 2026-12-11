@@ -12669,6 +12669,9 @@ window.LANG_INTERFACE = {
   "ui.dano_tipo.holy": {"en":"holy","pt":"sagrado"},
   "ui.dano_tipo.poison": {"en":"poison","pt":"veneno"},
   "ui.dano_tipo.physical": {"en":"physical","pt":"físico"},
-  "ui.dano_tipo.necrotic": {"en":"necrotic","pt":"necrótico"}
+  "ui.dano_tipo.necrotic": {"en":"necrotic","pt":"necrótico"},
+  "ui.mobile_minificha.titulo": {"en":"Quick hero sheet: {nome}","pt":"Ficha rápida do herói: {nome}"},
+  "ui.mobile_minificha.ocultar": {"en":"Hide quick hero sheet","pt":"Ocultar ficha rápida"},
+  "ui.mobile_minificha.mostrar": {"en":"Show quick hero sheet","pt":"Mostrar ficha rápida"}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);
