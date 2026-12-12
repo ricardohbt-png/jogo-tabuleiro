@@ -14818,8 +14818,9 @@ def new_id():
 _STARTING_ARMOR = {
     "warrior": {"id": "leather", "name": "Armadura de Couro", "emoji": "🥋",
                 "item_slot": "armor", "effect": "def_", "value": 2, "ac_bonus": 2},
-    "mage":    {"id": "cloak",   "name": "Manto",             "emoji": "🧣",
-                "item_slot": "armor", "effect": "def_", "value": 1, "ac_bonus": 1},
+    "mage":    {"id": "manto_linho_engomado", "name": "Manto de Linho Engomado", "emoji": "🧣",
+                "icon": "assets/itens/manto_linho_engomado.png",
+                "item_slot": "armor", "effect": "def_", "value": 2, "ac_bonus": 2},
     "rogue":   {"id": "leather", "name": "Armadura de Couro", "emoji": "🥋",
                 "item_slot": "armor", "effect": "def_", "value": 2, "ac_bonus": 2},
     "cleric":  {"id": "leather", "name": "Armadura de Couro", "emoji": "🥋",
@@ -14829,6 +14830,9 @@ _STARTING_ARMOR = {
     "paladin": {"id": "chainmail","name": "Cota de Malha",    "emoji": "🪖",
                 "item_slot": "armor", "effect": "def_", "value": 4, "ac_bonus": 4},
 }
+
+# Anel inicial por classe (o Paladino começa com Anel de Proteção: +1 CA).
+_STARTING_RING = {"paladin": "anel_protecao"}
 
 # MÃ£o secundÃ¡ria inicial (dual-wield) por classe â€” EQUIPAMENTOS_INICIAIS.
 # Item de off_hand com `die`/`stat` â†’ habilita o ataque de mÃ£o secundÃ¡ria no
@@ -14955,6 +14959,8 @@ def make_player(pid, name, cls_id, slot):
     sb = cls["saves_base"]
     starting_armor_item = deepcopy(_STARTING_ARMOR.get(cls_id))
     starting_offhand_item = deepcopy(_STARTING_OFFHAND.get(cls_id))
+    _ring_id = _STARTING_RING.get(cls_id)
+    starting_ring_item = deepcopy(_DUNGEON_ITEM_CATALOG[_ring_id]) if _ring_id else None
     # Equipamento inicial vale o mesmo que o item da loja (venda = buy_price // 3).
     for _it in (starting_armor_item, starting_offhand_item):
         if _it:
@@ -14962,7 +14968,8 @@ def make_player(pid, name, cls_id, slot):
     # Fórmula universal: base 10 + modificador de DES + armadura corporal.
     ac_base_start = 10 + mod(d) + _armor_ac_bonus(starting_armor_item)
     offhand_ac = int((starting_offhand_item or {}).get("value", 0) or 0) if (starting_offhand_item or {}).get("effect") == "def_" else 0
-    ac_start = ac_base_start + offhand_ac
+    ring_ac = int((starting_ring_item or {}).get("value", 0) or 0) if (starting_ring_item or {}).get("effect") == "def_" else 0
+    ac_start = ac_base_start + offhand_ac + ring_ac
     level_bonus = 1  # +1 per level to attacks and saves; starts at +1 (level 1)
 
     # HP final jÃ¡ estÃ¡ em cls["hp"] (base + bÃ´nus CON calculados nas fichas).
@@ -15019,7 +15026,7 @@ def make_player(pid, name, cls_id, slot):
             "armor":    starting_armor_item,   # corpo
             "head":     None,                  # elmo / tiara / capuz
             "boots":    None,                  # bota (slot dedicado)
-            "ring1":    None,                  # anel
+            "ring1":    starting_ring_item,    # anel
             "ring2":    None,                  # anel
             "item1":    None,                  # item ativo (mochila/luvas/cinto)
             "item2":    None,                  # item ativo

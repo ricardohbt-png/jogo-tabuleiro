@@ -38,6 +38,10 @@ A trilha do Bardo no Campo de Treinamento ganhou `treino_lendas` (ordem 12, logo
 
 O baú de armas da abertura (`d['chests'][0]` em `tools/configurar_tutorial_salas.py`) entrega itens de treino por classe, com `tutorial_class`: Guerreiro, Chapéu do Explorador; Paladino, Escudo Grande e Chapéu do Aventureiro; Mago, Tiara Arcana e Anel de Proteção; Ladino, Bolsa de Bugigangas Mortais Pequena; Clérigo, Alforje de Explorador e Anel da Precisão; Bardo, Anel do Caminhante Incansável. As lições `fala_1`/`fala_2` falam em "item" (a tarefa aceita qualquer item) e o passo de equipar destaca o botão da bolsa, não um slot de arma. Todo herói já começa com arma equipada, então as lições de combate seguem iguais; a lição de resistência (`fala_res`) aceita qualquer arma cortante e o baú da sala 48 oferece uma `sword` a Mago, Ladino, Clérigo e Bardo. A de Fúria Berserker pede os dois golpes no mesmo alvo (destaque em `boneco_furia`). Teste: `python -X utf8 tools/test_tutorial_conteudo.py`.
 
+### Equipamento inicial: Mago e Paladino (2026-12-11)
+
+O Mago nasce com Manto de Linho Engomado (+2 CA, em vez do Manto de +1; CA inicial 13) e o Paladino com Anel de Proteção no `ring1` (+1 CA; `_STARTING_RING`, CA inicial 15). Quem já tem o personagem salvo não muda. O Manto de Linho Engomado conta como armadura real para a Corrosão Viva e a IA (`_tem_armadura` só exclui `cloak`); os testes do Devorador usam `mago_de_manto` para exercitar o Manto comum.
+
 ### Capim seco (2026-12-09)
 
 `capim_seco` é uma variante visual 1×1, atravessável e girável de `capim_alto`; os dois usam a mesma semente e geometria no gerador `tools/create_decoracoes_floresta_glb.py`, com paleta amarela/ocre/marrom no seco. PNG/GLB/BLEND têm origem no mesmo gerador. A reação de fogo do Chão de Palha é compartilhada por `_rx_chao_palha_em` em `terrain_reactions.py`: queima, propagação e remoção/fuligem aplicam-se também ao Capim Seco. Catálogo do editor por `tools/export_catalog.py`; modelo cliente em `DECOR_GLB_TYPES`.
