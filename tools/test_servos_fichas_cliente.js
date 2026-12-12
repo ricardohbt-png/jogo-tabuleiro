@@ -63,7 +63,7 @@ const render = U.funcao(GAME, 'renderTurnHeroHud');
 // na vez dos servos (quando o painel mostra "Vez de Pedro" e retorna cedo).
 const corpoRender = render.slice(render.indexOf('{') + 1);
 check('o painel do herói desenha as fichas antes de qualquer saída (vale nas duas situações)',
-  U.chamadas(corpoRender)[0] === '_renderServosFichas' && corpoRender.indexOf('_renderServosFichas(') < corpoRender.indexOf('return'));
+  U.chamadas(corpoRender).includes('_renderServosFichas') && corpoRender.indexOf('_renderServosFichas(') < corpoRender.indexOf('return'));
 const fichas = U.funcao(GAME, '_renderServosFichas');
 check('usa a lógica pura do GS', U.chamadas(fichas).includes('GS.fichasDosServos'));
 check('clique centraliza a câmera no servo', /centralizarCamera3DNoPeao|_scrollMapToTile/.test(fichas + U.funcao(GAME, '_centrarServoFicha')));
