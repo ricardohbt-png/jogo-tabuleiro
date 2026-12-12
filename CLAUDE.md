@@ -1,5 +1,19 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Mapas da cidade e do mundo em telas táteis (2026-12-12)
+
+Em telas com ponteiro tátil e até 820 px, os nomes dos locais usam unidades relativas ao
+quadro do mapa (`cqw`), com limites mínimos/máximos e fallback em `vw`; nomes longos são
+truncados para manter a ilustração visível. Pontos próximos recebem lado e leve deslocamento
+vertical para reduzir colisões, com pequenos traços conectores. Os marcadores preservam área
+de toque mínima de 44 px; no celular, um primeiro toque abre um cartão fixo com nome, detalhe,
+ação e fechar, mantendo a ação original atrás de uma confirmação explícita. No computador,
+clique continua abrindo diretamente. Mapas da cidade, mapa-múndi e prévias de local/aventura
+ganharam zoom por botões e gesto de pinça; o arraste move a imagem quando ampliada. Controles e
+cartões ficam fora da camada transformada; zoom, pan e seleção são estado apenas do cliente, sem
+mensagens ou carga adicionais no servidor. Implementação em `game.js`, `game.css` e textos PT/EN
+em `src/lang/interface.js`.
+
 ### Ajuda de gestos para celular (2026-12-10)
 
 `#battlefield-touch-help` abre a ajuda de toque em qualquer partida. Na primeira entrada em `screen-game`, `_mostrarAjudaGestosCelularUmaVez` mostra a janela só em dispositivos com `pointer: coarse`; o fechamento grava `lfh_mobile_touch_help_seen` no `localStorage`. Se o armazenamento estiver indisponível, a proteção em memória impede reabertura automática na mesma sessão. A ajuda distingue toque/arrasto/zoom do tabuleiro 2D, toque e gestos de câmera 3D, a bússola de oito direções ao encerrar turno e o botão ☰ do painel. Textos PT/EN em `src/lang/interface.js`; CSS da janela e botão no HUD em `game.css`. Sem tráfego ou estado no servidor.

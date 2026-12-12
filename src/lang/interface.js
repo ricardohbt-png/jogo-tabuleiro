@@ -9017,6 +9017,46 @@ window.LANG_INTERFACE = {
     "en": "Travelling",
     "pt": "Em viagem"
   },
+  "ui.mapas.adventure_hint": {
+    "en": "Check the expedition requirements and details.",
+    "pt": "Confira os requisitos e detalhes da expedição."
+  },
+  "ui.mapas.expedition_options": {
+    "en": "View expedition",
+    "pt": "Ver expedição"
+  },
+  "ui.mapas.location_hint": {
+    "en": "Check the available routes and travel costs.",
+    "pt": "Consulte as rotas disponíveis e os custos de viagem."
+  },
+  "ui.mapas.open_location": {
+    "en": "Open location",
+    "pt": "Abrir local"
+  },
+  "ui.mapas.point_action_hint": {
+    "en": "Select to see what is available here.",
+    "pt": "Selecione para ver o que há neste local."
+  },
+  "ui.mapas.route_options": {
+    "en": "View travel options",
+    "pt": "Ver opções de viagem"
+  },
+  "ui.mapas.selection_close": {
+    "en": "Close selection",
+    "pt": "Fechar seleção"
+  },
+  "ui.mapas.zoom_in": {
+    "en": "Zoom in",
+    "pt": "Aumentar zoom"
+  },
+  "ui.mapas.zoom_out": {
+    "en": "Zoom out",
+    "pt": "Diminuir zoom"
+  },
+  "ui.mapas.zoom_reset": {
+    "en": "Reset map view",
+    "pt": "Voltar à visão geral"
+  },
   "ui.mundo.entrada_masmorra": {
     "en": "Dungeon entrance",
     "pt": "Entrada de masmorra"

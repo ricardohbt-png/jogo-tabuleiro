@@ -1962,6 +1962,175 @@ function destroyCity3D(){
 
 // ■  CITY SCREEN (modo imagem) — overlay em DOM sobre #screen-city
 
+function _mapasEmToque(){
+  return !!window.matchMedia?.('(max-width: 820px) and (pointer: coarse)').matches;
+}
+
+// Zoom e arraste ficam no conteúdo do mapa. Controles e cartões permanecem
+// fixos no quadro, e os botões dos pontos continuam recebendo toques normais.
+function _instalarZoomMapa(frame, content){
+  if(!frame || !content) return null;
+  content.classList.add('map-panzoom-content');
+  const controls = document.createElement('div');
+  controls.className = 'map-zoom-controls';
+  const buttons = [
+    ['in', '+', 'ui.mapas.zoom_in'],
+    ['out', '−', 'ui.mapas.zoom_out'],
+    ['reset', '↺', 'ui.mapas.zoom_reset'],
+  ];
+  for(const [action, icon, labelKey] of buttons){
+    const button = document.createElement('button');
+    button.type = 'button'; button.dataset.mapZoom = action;
+    button.textContent = icon; button.title = t(labelKey); button.setAttribute('aria-label', t(labelKey));
+    controls.appendChild(button);
+  }
+  frame.appendChild(controls);
+
+  const state = {scale:1, x:0, y:0, pointers:new Map(), gesture:null, moved:false, suppressClickUntil:0};
+  const bound = (value, min, max) => Math.max(min, Math.min(max, value));
+  const apply = () => {
+    const rect = frame.getBoundingClientRect();
+    const maxX = Math.max(0, (state.scale - 1) * rect.width / 2);
+    const maxY = Math.max(0, (state.scale - 1) * rect.height / 2);
+    state.x = bound(state.x, -maxX, maxX); state.y = bound(state.y, -maxY, maxY);
+    content.style.transform = `translate3d(${state.x}px,${state.y}px,0) scale(${state.scale})`;
+    frame.classList.toggle('map-zoomed', state.scale > 1.001);
+  };
+  const reset = () => { state.scale=1; state.x=0; state.y=0; state.gesture=null; apply(); };
+  const zoom = factor => { state.scale=bound(state.scale*factor,1,3); apply(); };
+  const points = () => [...state.pointers.values()];
+  const beginGesture = () => {
+    const p = points(); state.moved = false;
+    if(p.length >= 2){
+      const dx=p[1].x-p[0].x, dy=p[1].y-p[0].y;
+      state.gesture={kind:'pinch',distance:Math.max(1,Math.hypot(dx,dy)),scale:state.scale,x:state.x,y:state.y,
+        midX:(p[0].x+p[1].x)/2,midY:(p[0].y+p[1].y)/2};
+    } else if(p.length === 1 && state.scale > 1.001){
+      state.gesture={kind:'pan',x:p[0].x,y:p[0].y,offsetX:state.x,offsetY:state.y};
+    } else state.gesture=null;
+  };
+  frame.addEventListener('pointerdown', e => {
+    if(!_mapasEmToque() || e.button !== 0 || e.target.closest('button, a, input, textarea, select')) return;
+    state.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    try{ frame.setPointerCapture(e.pointerId); }catch(err){}
+    beginGesture();
+  });
+  frame.addEventListener('pointermove', e => {
+    if(!state.pointers.has(e.pointerId)) return;
+    state.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    const p=points(), g=state.gesture;
+    if(!g) return;
+    if(g.kind==='pinch' && p.length>=2){
+      const dx=p[1].x-p[0].x, dy=p[1].y-p[0].y;
+      const midX=(p[0].x+p[1].x)/2, midY=(p[0].y+p[1].y)/2;
+      const nextScale=bound(g.scale*Math.hypot(dx,dy)/g.distance,1,3);
+      state.x=g.x+(midX-g.midX); state.y=g.y+(midY-g.midY); state.scale=nextScale;
+      state.moved=true; e.preventDefault(); apply();
+    } else if(g.kind==='pan' && p.length===1){
+      const dx=p[0].x-g.x, dy=p[0].y-g.y;
+      if(Math.abs(dx)+Math.abs(dy)>5) state.moved=true;
+      state.x=g.offsetX+dx; state.y=g.offsetY+dy;
+      e.preventDefault(); apply();
+    }
+  },{passive:false});
+  const endPointer = e => {
+    if(!state.pointers.has(e.pointerId)) return;
+    state.pointers.delete(e.pointerId);
+    if(state.moved) state.suppressClickUntil=Date.now()+350;
+    beginGesture();
+  };
+  frame.addEventListener('pointerup',endPointer); frame.addEventListener('pointercancel',endPointer);
+  frame.addEventListener('click',e=>{
+    if(Date.now()<state.suppressClickUntil && e.target.closest('.city-hotspot,.worldmap-marker')){
+      e.preventDefault(); e.stopImmediatePropagation();
+    }
+  },true);
+  controls.addEventListener('click',e=>{
+    const action=e.target.closest('[data-map-zoom]')?.dataset.mapZoom;
+    if(action==='in') zoom(1.25); else if(action==='out') zoom(.8); else if(action==='reset') reset();
+  });
+  apply();
+  return {reset,zoom};
+}
+
+function _ajustarLadoRotulo(marker, x){
+  if(marker) marker.dataset.labelSide = Number(x) > 58 ? 'left' : 'right';
+}
+
+function _organizarRotulosMapa(container, selector){
+  if(!container) return;
+  const points=[...container.querySelectorAll(selector)].filter(marker=>marker.style.display!=='none').map(marker=>({
+    marker,x:Number.parseFloat(marker.style.left)||0,y:Number.parseFloat(marker.style.top)||0,
+  }));
+  for(const point of points){
+    const close=points.filter(other=>other!==point&&Math.abs(other.x-point.x)<34&&Math.abs(other.y-point.y)<12)
+      .sort((a,b)=>a.y-b.y||a.x-b.x);
+    let side=point.x>58?'left':'right', lane='center';
+    if(close.length){
+      const group=[point,...close].sort((a,b)=>a.y-b.y||a.x-b.x);
+      const rank=group.findIndex(item=>item.marker===point);
+      if(point.x<25) side='right'; else if(point.x>75) side='left'; else side=rank%2?'left':'right';
+      lane=rank%2?'up':'down';
+    }
+    point.marker.dataset.labelSide=side;
+    point.marker.dataset.labelLane=lane;
+  }
+}
+
+function _limparSelecaoMapaCidade(){
+  if(!_cityImg) return;
+  _cityImg.selectedMarker?.classList.remove('map-point-selected');
+  _cityImg.selectedMarker=null;
+  _cityImg.selectionCard?.remove();
+  _cityImg.selectionCard=null;
+}
+
+function _mostrarSelecaoMapaCidade(marker, pointId, type, name, description){
+  if(!_cityImg) return;
+  _limparSelecaoMapaCidade();
+  marker?.classList.add('map-point-selected'); _cityImg.selectedMarker=marker || null;
+  const card=document.createElement('section'); card.className='map-selection-card city-map-selection-card';
+  card.setAttribute('role','region'); card.setAttribute('aria-live','polite');
+  const copy=document.createElement('div'); copy.className='map-selection-copy';
+  const title=document.createElement('b'); title.textContent=name; copy.appendChild(title);
+  if(description){const detail=document.createElement('small');detail.textContent=description;copy.appendChild(detail);}
+  const close=document.createElement('button'); close.type='button'; close.className='map-selection-close';
+  close.textContent='×'; close.title=t('ui.mapas.selection_close'); close.setAttribute('aria-label',close.title);
+  close.onclick=_limparSelecaoMapaCidade;
+  const action=document.createElement('button'); action.type='button'; action.className='map-selection-action';
+  action.textContent=type==='dungeon'?t('ui.cidade.ir_aventura'):type==='caravana'?t('ui.cidade.mapa_mundi'):t('ui.mapas.open_location');
+  action.onclick=()=>{_limparSelecaoMapaCidade();_cityHotspotClick(pointId,type);};
+  card.append(copy,action,close); _cityImg.stage.appendChild(card); _cityImg.selectionCard=card;
+}
+
+function _cityMapPointTap(marker, pointId, type, name, description){
+  if(!_mapasEmToque()){_cityHotspotClick(pointId,type);return;}
+  _mostrarSelecaoMapaCidade(marker,pointId,type,name,description);
+}
+
+function _mostrarSelecaoMapaMundi(frame, marker, name, description, actionLabel, onAction){
+  frame.querySelectorAll('.worldmap-marker.map-point-selected').forEach(item=>item.classList.remove('map-point-selected'));
+  marker.classList.add('map-point-selected');
+  frame.querySelector('.worldmap-selection-card')?.remove();
+  const info=frame.querySelector('.worldmap-info'); if(info) info.hidden=true;
+  const card=document.createElement('section'); card.className='map-selection-card worldmap-selection-card';
+  card.setAttribute('role','region'); card.setAttribute('aria-live','polite');
+  const copy=document.createElement('div'); copy.className='map-selection-copy';
+  const title=document.createElement('b'); title.textContent=name; copy.appendChild(title);
+  if(description){const detail=document.createElement('small');detail.textContent=description;copy.appendChild(detail);}
+  const close=document.createElement('button'); close.type='button'; close.className='map-selection-close';
+  close.textContent='×'; close.title=t('ui.mapas.selection_close'); close.setAttribute('aria-label',close.title);
+  close.onclick=()=>{card.remove();marker.classList.remove('map-point-selected');if(info)info.hidden=false;};
+  const action=document.createElement('button'); action.type='button'; action.className='map-selection-action';
+  action.textContent=actionLabel; action.onclick=()=>onAction?.();
+  card.append(copy,action,close); frame.appendChild(card);
+}
+
+function _worldMapPointTap(frame, marker, name, description, actionLabel, onAction){
+  if(!_mapasEmToque()){onAction?.();return;}
+  _mostrarSelecaoMapaMundi(frame,marker,name,description,actionLabel,onAction);
+}
+
 function initCityImage(){
   if(_cityImg) return;
   const host = document.getElementById('screen-city');
@@ -1976,12 +2145,13 @@ function initCityImage(){
   frame.id = 'city-frame';
   stage.appendChild(frame);
 
+  const content = document.createElement('div'); content.className='city-map-content';
   const img = document.createElement('img');
   img.id = 'city-img';
   img.src = _assetURL('assets/city/alva_e_luz.jpg');
   img.alt = t('ui.cidade.cidade_de_alva_e_luz');
   img.draggable = false;
-  frame.appendChild(img);
+  content.appendChild(img);
 
   const life = document.createElement('div');
   life.id = 'city-life';
@@ -1993,7 +2163,7 @@ function initCityImage(){
     '<div class="city-flicker" style="left:83%;top:38%;animation-delay:1.1s"></div>' +
     '<div class="city-flicker" style="left:60%;top:55%;animation-delay:.4s"></div>' +
     '<div class="city-gateglow" style="left:23%;top:84%"></div>';
-  frame.appendChild(life);
+  content.appendChild(life);
 
   const hotWrap = document.createElement('div');
   hotWrap.id = 'city-hotspots';
@@ -2004,6 +2174,7 @@ function initCityImage(){
     btn.className = 'city-hotspot city-building city-map-point' + (bd.hero ? ' hero' : '') + (bd.id==='dungeon' ? ' dungeon' : '');
     btn.style.left = bd.hx + '%';
     btn.style.top  = bd.hy + '%';
+    _ajustarLadoRotulo(btn,bd.hx);
     btn.dataset.cityBuilding = bd.id;
     btn.dataset.cityPoint = bd.id;
     const _rot = _predioNome(bd.id) + ' — ' + _predioAcao(bd.id);
@@ -2014,7 +2185,7 @@ function initCityImage(){
       '<span class="ch-glow" aria-hidden="true"></span>' +
       '<span class="ch-pin"><span class="ch-emoji">' + bd.emoji + '</span>' +
       '<span class="ch-name">' + label + '</span></span>';
-    btn.addEventListener('click', () => _cityHotspotClick(bd.id, bd.id));
+    btn.addEventListener('click', () => _cityMapPointTap(btn,bd.id,bd.id,label,_predioAcao(bd.id)));
     hotWrap.appendChild(btn);
   }
   const caravan = document.createElement('button');
@@ -2022,10 +2193,11 @@ function initCityImage(){
   caravan.dataset.cityCaravan = 'true';
   caravan.dataset.cityPoint = 'caravana';
   caravan.style.left = '42%'; caravan.style.top = '63%';
+  _ajustarLadoRotulo(caravan,42);
   caravan.setAttribute('aria-label', t('ui.cidade.caravana_titulo'));
   caravan.title = t('ui.cidade.caravana_titulo');
   caravan.innerHTML = '<span class="ch-glow" aria-hidden="true"></span><span class="ch-pin"><span class="ch-emoji">🧭</span><span class="ch-name">' + t('ui.cidade.ponto.caravana') + '</span></span>';
-  caravan.addEventListener('click', showWorldMap);
+  caravan.addEventListener('click', () => _cityMapPointTap(caravan,'caravana','caravana',t('ui.cidade.ponto.caravana'),t('ui.cidade.mapa_mundi')));
   hotWrap.appendChild(caravan);
   hotWrap.addEventListener('pointerdown', e => {
     if(!_cityPointDraft) return;
@@ -2053,13 +2225,15 @@ function initCityImage(){
     if(marker){ marker.style.left = x + '%'; marker.style.top = y + '%'; }
   });
   ['pointerup','pointercancel'].forEach(eventName => hotWrap.addEventListener(eventName, () => { _cityPointDraggingId = null; }));
-  frame.appendChild(hotWrap);
+  content.appendChild(hotWrap);
+  frame.appendChild(content);
+  const mapZoom=_instalarZoomMapa(frame,content);
   host.appendChild(stage);
 
   const tb = document.getElementById('city-time-badge');
   if(tb) tb.style.display = 'none';
 
-  _cityImg = { stage, frame, img, life, hotWrap, raf:0 };
+  _cityImg = { stage, frame, content, img, life, hotWrap, mapZoom, raf:0, selectedMarker:null, selectionCard:null };
   _gamepadFocusMapPoint('#city-hotspots .city-hotspot');
 }
 
@@ -2362,6 +2536,8 @@ function _refreshCityLocation(msg){
   const world = msg && msg.world;
   const location = world && (world.locations || []).find(l => l.id === world.location);
   if(!location) return;
+  const locationChanged = !!(_cityImg.locationId && _cityImg.locationId !== location.id);
+  if(locationChanged){_limparSelecaoMapaCidade();_cityImg.mapZoom?.reset();}
   _resetCityExtraHotspotsForLocation(location.id);
   // O quadro da entrada de masmorra é montado a partir de um snapshot do
   // destino; um city_state novo pode mudar progresso, requisito ou anfitrião,
@@ -2407,6 +2583,7 @@ function _refreshCityLocation(msg){
     marker.style.display = pointAllowed(type, point) ? '' : 'none';
     if(Number.isFinite(Number(point.x)) && Number.isFinite(Number(point.y))){
       marker.style.left = point.x + '%'; marker.style.top = point.y + '%';
+      _ajustarLadoRotulo(marker,point.x);
     }
   });
   // Pontos criados no editor de cidades. Os prédios nativos continuam usando
@@ -2423,6 +2600,7 @@ function _refreshCityLocation(msg){
     const btn = document.createElement('button'); btn.type='button';
     btn.className='city-hotspot city-building city-map-point' + (point.type === 'dungeon' ? ' dungeon' : '');
     btn.dataset.cityBuilding=point.type; btn.dataset.cityPoint=id; btn.dataset.cityExtra='1'; btn.style.left=point.x+'%'; btn.style.top=point.y+'%';
+    _ajustarLadoRotulo(btn,point.x);
     // `point.name` é do AUTOR (editor de cidades) e vence — conteúdo autoral
     // não é traduzido. Sem ele, cai no rótulo do tipo.
     const label=point.name || _rotulo(point.type, 'ui.cidade.ponto', point.type);
@@ -2431,8 +2609,10 @@ function _refreshCityLocation(msg){
     // O emoji do próprio ponto (escolhido no editor) manda sobre o do tipo.
     const emoji = point.emoji || meta.emoji;
     btn.innerHTML='<span class="ch-glow" aria-hidden="true"></span><span class="ch-pin"><span class="ch-emoji">'+emoji+'</span><span class="ch-name">'+label+'</span></span>';
-    btn.addEventListener('click',()=>_cityHotspotClick(id, point.type)); _cityImg.hotWrap.appendChild(btn);
+    const description=_predioAcao(point.type) || t('ui.mapas.point_action_hint');
+    btn.addEventListener('click',()=>_cityMapPointTap(btn,id,point.type,label,description)); _cityImg.hotWrap.appendChild(btn);
   });
+  _organizarRotulosMapa(_cityImg.hotWrap,'.city-hotspot[data-city-point]');
   const cityHost = _cityImg.stage.parentElement;
   let nav = cityHost.querySelector('#city-world-nav');
   if(!nav){
@@ -2537,7 +2717,8 @@ function showWorldLocationPreview(world, loc){
   const preview = (world.travel_options || {})[loc.id] || route || {fome:0, sede:0, chance:10, tarifa:10};
   _worldMapEl.innerHTML = '';
   const frame = document.createElement('div'); frame.id = 'worldmap-location-frame';
-  const img = document.createElement('img'); img.src = _assetURL(loc.imagem); img.alt = loc.nome; frame.appendChild(img);
+  const content=document.createElement('div');content.className='worldmap-map-content';
+  const img = document.createElement('img'); img.src = _assetURL(loc.imagem); img.alt = loc.nome; content.appendChild(img);frame.appendChild(content);
   const title = document.createElement('div'); title.className = 'worldmap-location-title'; title.textContent = loc.nome; frame.appendChild(title);
   const back = document.createElement('button'); back.className = 'worldmap-back'; back.textContent = t('ui.mundo.voltar_mapa'); back.onclick = showWorldMap; frame.appendChild(back);
   const panel = document.createElement('div'); panel.className = 'worldmap-location-info';
@@ -2568,7 +2749,7 @@ function showWorldLocationPreview(world, loc){
     panel.innerHTML = `<b>${t('ui.mundo.local_distante')}</b><small>${t('ui.mundo.local_distante_desc')}</small>`;
   }
   frame.appendChild(panel);
-  _worldMapEl.appendChild(frame);
+  _worldMapEl.appendChild(frame);_instalarZoomMapa(frame,content);
   _gamepadFocusMapPoint('.worldmap-travel:not([disabled])', '.worldmap-back');
 }
 
@@ -2702,14 +2883,15 @@ function showWorldAdventurePreview(world, adventure){
   if(!_worldMapEl) return;
   _worldMapEl.innerHTML = '';
   const frame = document.createElement('div'); frame.id = 'worldmap-location-frame';
-  const img = document.createElement('img'); img.src = _assetURL(world.map_image); img.alt = t('ui.mundo.alt_mapa_simples'); frame.appendChild(img);
+  const content=document.createElement('div');content.className='worldmap-map-content';
+  const img = document.createElement('img'); img.src = _assetURL(world.map_image); img.alt = t('ui.mundo.alt_mapa_simples'); content.appendChild(img);frame.appendChild(content);
   const title = document.createElement('div'); title.className = 'worldmap-location-title'; title.textContent = '⚔ ' + adventure.nome; frame.appendChild(title);
   const back = document.createElement('button'); back.className = 'worldmap-back'; back.textContent = t('ui.mundo.voltar_mapa'); back.onclick = showWorldMap; frame.appendChild(back);
   const panel = document.createElement('div'); panel.className = 'worldmap-location-info';
   const info = _adventureInfo(adventure);
   panel.innerHTML = info.html;
   if(!info.completed) panel.appendChild(_adventureGoButton(adventure, world));
-  frame.appendChild(panel); _worldMapEl.appendChild(frame);
+  frame.appendChild(panel); _worldMapEl.appendChild(frame);_instalarZoomMapa(frame,content);
   _gamepadFocusMapPoint('.worldmap-travel:not([disabled])', '.worldmap-back');
 }
 
@@ -2740,8 +2922,9 @@ function showWorldMap(){
   _worldMapEl.dataset.location = world.location;
   _worldMapEl.innerHTML = '';
   const frame = document.createElement('div'); frame.id = 'worldmap-frame';
+  const content=document.createElement('div');content.className='worldmap-map-content';
   const img = document.createElement('img'); img.src = _assetURL(world.map_image); img.alt = t('ui.mundo.alt_mapa');
-  frame.appendChild(img);
+  content.appendChild(img);frame.appendChild(content);
   const title = document.createElement('div'); title.className = 'worldmap-title'; title.textContent = t('ui.mundo.titulo'); frame.appendChild(title);
   const back = document.createElement('button'); back.className = 'worldmap-back'; back.textContent = t('ui.mundo.voltar_cidade'); back.onclick = hideWorldMap; frame.appendChild(back);
   if(false && GS.souAnfitriao(GS.cityState.host)){
@@ -2793,6 +2976,7 @@ function showWorldMap(){
     const point = editing ? _worldMapEditPoints[loc.id] : loc;
     marker.className = 'worldmap-marker' + (loc.id === world.location ? ' current' : '') + (!editing && !route && loc.id !== world.location ? ' locked' : '') + (editing ? ' editing' : '');
     marker.style.left = point.x + '%'; marker.style.top = point.y + '%';
+    _ajustarLadoRotulo(marker,point.x);
     marker.disabled = false;
     marker.dataset.worldLocation = loc.id; marker.dataset.worldName = loc.nome;
     marker.setAttribute('aria-label', loc.nome);
@@ -2807,22 +2991,27 @@ function showWorldMap(){
         marker.setPointerCapture?.(e.pointerId);
         e.preventDefault();
       };
-      frame.appendChild(marker);
+      content.appendChild(marker);
       return;
     }
-    marker.onclick = () => showWorldLocationPreview(world, loc);
-    frame.appendChild(marker);
+    const description=loc.id===world.location?t('ui.mundo.local_atual_desc'):route?t('ui.mapas.location_hint'):t('ui.mundo.local_distante_desc');
+    marker.onclick = () => _worldMapPointTap(frame,marker,loc.nome,description,t('ui.mapas.route_options'),()=>showWorldLocationPreview(world,loc));
+    content.appendChild(marker);
   });
   // Destino "só na cidade" (ex.: Campo de Treinamento) entra pelo ponto da
   // ilustração da cidade; no mapa-múndi ele não vira marcador.
   if(!editing) (world.adventures || []).filter(a => !a.so_na_cidade && !(_mapaOcultaConcluidas() && _destinoConcluido(a))).forEach(adventure => {
     const marker = document.createElement('button'); marker.type = 'button';
     marker.className = 'worldmap-marker adventure'; marker.style.left = adventure.x + '%'; marker.style.top = adventure.y + '%';
+    _ajustarLadoRotulo(marker,adventure.x);
     marker.dataset.worldName = adventure.nome; marker.setAttribute('aria-label', adventure.nome); marker.title = adventure.nome;
     marker.innerHTML = '<span class="wm-rose">⚔</span><span class="wm-name">' + adventure.nome + '</span>';
-    marker.onclick = () => showWorldAdventurePreview(world, adventure); frame.appendChild(marker);
+    const done=_destinoConcluido(adventure);
+    marker.onclick = () => _worldMapPointTap(frame,marker,adventure.nome,done?t('ui.mundo.rota_concluida'):t('ui.mapas.adventure_hint'),t('ui.mapas.expedition_options'),()=>showWorldAdventurePreview(world,adventure));
+    content.appendChild(marker);
   });
-  _worldMapEl.appendChild(frame);
+  _organizarRotulosMapa(content,'.worldmap-marker');
+  _worldMapEl.appendChild(frame);_instalarZoomMapa(frame,content);
   _gamepadFocusMapPoint('.worldmap-marker.current', '.worldmap-marker');
 }
 
