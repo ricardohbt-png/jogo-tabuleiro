@@ -146,12 +146,12 @@ def aplicar(definicao):
         },
         "fala_1": {
             "ordem": 4, "pos": [5, 16],
-            "texto": "O baú contém armas para praticar. Pegue uma compatível com seu herói.",
-            "tarefa": {"tipo": "pegar_item", "vezes": 1, "texto_curto": "Pegue uma arma do baú"},
+            "texto": "O baú contém itens para praticar. Pegue o item compatível com seu herói.",
+            "tarefa": {"tipo": "pegar_item", "vezes": 1, "texto_curto": "Pegue um item do baú"},
         },
         "fala_2": {
             "ordem": 5, "pos": [5, 16],
-            "texto": "Abra a bolsa e equipe a arma que pegou. Equipar é uma ação livre.",
+            "texto": "Abra a bolsa e equipe o item que pegou. Equipar é uma ação livre.",
         },
         "fala_3": {
             "ordem": 6, "pos": [6, 15],

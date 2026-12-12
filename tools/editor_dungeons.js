@@ -16118,27 +16118,39 @@ window.EDITOR_DUNGEONS = [
           "gold": 0,
           "items": [
             {
-              "id": "sword",
+              "id": "chapeu_explorador",
               "tutorial_class": "warrior"
             },
             {
-              "id": "dagger",
+              "id": "circlet",
               "tutorial_class": "mage"
             },
             {
-              "id": "lanca_curta",
+              "id": "anel_protecao",
+              "tutorial_class": "mage"
+            },
+            {
+              "id": "bolsa_bugigangas_pequena",
               "tutorial_class": "rogue"
             },
             {
-              "id": "bordao",
+              "id": "alforge_explorador",
               "tutorial_class": "cleric"
             },
             {
-              "id": "lanca_curta",
+              "id": "ring_str",
+              "tutorial_class": "cleric"
+            },
+            {
+              "id": "anel_caminhante_incansavel",
               "tutorial_class": "bard"
             },
             {
-              "id": "sword",
+              "id": "escudo_g",
+              "tutorial_class": "paladin"
+            },
+            {
+              "id": "chapeu_aventureiro",
               "tutorial_class": "paladin"
             }
           ],
@@ -18725,7 +18737,7 @@ window.EDITOR_DUNGEONS = [
             "emoji": "🛡️",
             "retrato": "assets/portraits/mestre_de_armas.png"
           },
-          "texto": "O baú contém armas para praticar. Pegue uma compatível com seu herói.",
+          "texto": "O baú contém itens para praticar. Pegue o item compatível com seu herói.",
           "trigger": {
             "tipo": "proximidade",
             "raio": 3
@@ -18734,7 +18746,7 @@ window.EDITOR_DUNGEONS = [
           "tarefa": {
             "tipo": "pegar_item",
             "vezes": 1,
-            "texto_curto": "Pegue uma arma do baú",
+            "texto_curto": "Pegue um item do baú",
             "alvo": null
           },
           "guia": [
@@ -18760,7 +18772,7 @@ window.EDITOR_DUNGEONS = [
             "emoji": "🛡️",
             "retrato": "assets/portraits/mestre_de_armas.png"
           },
-          "texto": "Abra a bolsa e equipe a arma que pegou. Equipar é uma ação livre.",
+          "texto": "Abra a bolsa e equipe o item que pegou. Equipar é uma ação livre.",
           "trigger": {
             "tipo": "proximidade",
             "raio": 3
@@ -18769,7 +18781,7 @@ window.EDITOR_DUNGEONS = [
           "tarefa": {
             "tipo": "equipar",
             "vezes": 1,
-            "texto_curto": "Equipe a arma que pegou",
+            "texto_curto": "Equipe o item que pegou",
             "alvo": null
           },
           "guia": [
@@ -18785,10 +18797,6 @@ window.EDITOR_DUNGEONS = [
                 {
                   "acao": "abrir_interface",
                   "alvo": "inventario"
-                },
-                {
-                  "acao": "focar",
-                  "alvo": "slot:weapon"
                 }
               ]
             },
@@ -18796,19 +18804,9 @@ window.EDITOR_DUNGEONS = [
               "id": "equipar",
               "texto": "ui.tutorial.guia.fala_2.equipar.texto",
               "porque": "ui.tutorial.guia.fala_2.equipar.porque",
-              "ui": "slot:weapon",
+              "ui": "botao:inventario",
               "dica": [
                 "ui.tutorial.guia.fala_2.equipar.dica.1"
-              ],
-              "demonstracao": [
-                {
-                  "acao": "focar",
-                  "alvo": "slot:weapon"
-                },
-                {
-                  "acao": "prever_equipamento",
-                  "alvo": "slot:weapon"
-                }
               ]
             }
           ]
@@ -20415,7 +20413,7 @@ window.EDITOR_DUNGEONS = [
               "id": "extra",
               "texto": "ui.tutorial.guia.treino_furia_extra.extra.texto",
               "porque": "ui.tutorial.guia.treino_furia_extra.extra.porque",
-              "ui": "monstro:boneco_treino",
+              "ui": "monstro:boneco_furia",
               "dica": [
                 "ui.tutorial.guia.treino_furia_extra.extra.dica.1"
               ]
@@ -213763,7 +213761,7 @@ window.EDITOR_DUNGEONS = [
               "id": "health_potion"
             },
             {
-              "id": "sword"
+              "id": "shortsword"
             }
           ],
           "key_objective": false

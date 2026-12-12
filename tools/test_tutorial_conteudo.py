@@ -311,7 +311,6 @@ class GeradorTests(unittest.TestCase):
         demo = [
             {"acao": "focar", "alvo": "botao:inventario"},
             {"acao": "abrir_interface", "alvo": "inventario"},
-            {"acao": "focar", "alvo": "slot:weapon"},
         ]
         tarefa_golpe = json.loads(json.dumps(
             next(f for f in self.d["falas"] if f["id"] == "treino_golpe")["tarefa"]))
@@ -329,11 +328,9 @@ class GeradorTests(unittest.TestCase):
         passo = next(p for p in fala["guia"] if p["id"] == "abrir")
         passo_antigo = next(p for p in fala["guia"] if p["id"] == "equipar")
         self.assertEqual(passo["demonstracao"], demo)
-        self.assertEqual(passo_antigo["ui"], "slot:weapon")
-        self.assertEqual(passo_antigo["demonstracao"], [
-            {"acao": "focar", "alvo": "slot:weapon"},
-            {"acao": "prever_equipamento", "alvo": "slot:weapon"},
-        ])
+        # O item do baú varia por classe (o Paladino pega um escudo): sem destaque de slot de arma.
+        self.assertEqual(passo_antigo["ui"], "botao:inventario")
+        self.assertNotIn("demonstracao", passo_antigo)
 
         golpe = next(p for p in G.guia_todos()["treino_golpe"] if p["id"] == "golpe")
         self.assertEqual(golpe["demonstracao"], [
@@ -372,10 +369,10 @@ class DemonstracaoFantasmaContentTests(unittest.TestCase):
             {"acao": "prever_movimento", "alvo": "casa:[5,15]"},
         ])
 
-    def test_demo_fantasma_rota_de_equipamento(self):
-        self._assert_rota("fala_2", "equipar", [
-            {"acao": "focar", "alvo": "slot:weapon"},
-            {"acao": "prever_equipamento", "alvo": "slot:weapon"},
+    def test_demo_fantasma_rota_de_abrir_bolsa(self):
+        self._assert_rota("fala_2", "abrir", [
+            {"acao": "focar", "alvo": "botao:inventario"},
+            {"acao": "abrir_interface", "alvo": "inventario"},
         ])
 
     def test_demo_fantasma_rota_de_habilidade(self):
