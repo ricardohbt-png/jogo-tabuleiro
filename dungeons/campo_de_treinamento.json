@@ -7717,7 +7717,7 @@
         "emoji": "🎓",
         "retrato": "assets/portraits/mestre_de_armas.png"
       },
-      "texto": "Encerre a vez de Pedro para abrir a fase dos servos. Use Comandar para que seu morto animado se mova e ataque um boneco.",
+      "texto": "Encerre a vez de Pedro para abrir a fase dos servos. Use Comandar para que seu morto animado se mova e ataque um boneco (ou escolha o servo e clique no boneco ao lado dele).",
       "trigger": {
         "tipo": "sala"
       },

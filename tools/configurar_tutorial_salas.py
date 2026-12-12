@@ -121,7 +121,7 @@ for order, ident, label, kind, explanation in [
 lesson('mage','treino_reviver',9,'animar_mortos',
        'O cadáver de treinamento está no chão. Aproxime-se, use Reviver os Mortos e selecione o cadáver. Se a tentativa falhar, tente novamente em outro turno.', 'Anime o cadáver de treinamento')
 lesson('mage','treino_comando',10,None,
-       'Encerre a vez de Pedro para abrir a fase dos servos. Use Comandar para que seu morto animado se mova e ataque um boneco.', 'Comande o servo de treinamento',verb='comandar_servo')
+       'Encerre a vez de Pedro para abrir a fase dos servos. Use Comandar para que seu morto animado se mova e ataque um boneco (ou escolha o servo e clique no boneco ao lado dele).', 'Comande o servo de treinamento',verb='comandar_servo')
 
 lesson('rogue','treino_atalhos_rogue',2,'detectar_armadilhas',
        'Abra H e vincule Detectar Armadilhas ao espaço 1. Use 1 para ativá-la; Esc cancela uma mira pendente. Habilidades alternáveis podem ser desligadas com o mesmo atalho; efeitos com duração fixa acabam sozinhos.', 'Vincule Detectar Armadilhas ao atalho 1',verb='configurar_atalho')

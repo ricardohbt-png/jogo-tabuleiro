@@ -34387,6 +34387,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if a.get("acted"):
                 await self.send_to(pid, {"type": "error", "msg": T("erro.servo_ja_atacou_neste_turno")}); return
             a["acted"] = True
+            await self._licao_evento(p, "comandar_servo")
             await self._elemental_raio_atacar(a, linha, alvos_linha, pid)
             await self.push_state()
             return
@@ -34413,6 +34414,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
         # O ataque de um lacaio também revela sua posição e desperta os
         # monstros da sala, assim como o ataque de um jogador.
+        # Tutorial: mandar o servo atacar na mão vale como comandá-lo.
+        await self._licao_evento(p, "comandar_servo")
         self._face_toward(a, m["pos"])
         self._monster_register_attack_alert(a, m)
 
