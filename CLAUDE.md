@@ -42,6 +42,10 @@ O baú de armas da abertura (`d['chests'][0]` em `tools/configurar_tutorial_sala
 
 O Mago nasce com Manto de Linho Engomado (+2 CA, em vez do Manto de +1; CA inicial 13) e o Paladino com Anel de Proteção no `ring1` (+1 CA; `_STARTING_RING`, CA inicial 15). Quem já tem o personagem salvo não muda. O Manto de Linho Engomado conta como armadura real para a Corrosão Viva e a IA (`_tem_armadura` só exclui `cloak`); os testes do Devorador usam `mago_de_manto` para exercitar o Manto comum.
 
+### Lojas ordenadas por preço (2026-12-11)
+
+`_city_state_payload` passa cada lista de loja (Ferreiro: armas, armaduras e munição; Mercador, Arcanus, Templo e Taverna) por `_por_preco_crescente`: do mais barato ao mais caro, estável (preço igual mantém a ordem de cadastro), com o preço já ajustado pela cidade. As abas só filtram a lista recebida, então cada uma sai ordenada por dentro; `city_shops.json` e o editor não mudam e a aba Vender não é tocada. Teste: `python -X utf8 tools/test_loja_ordem_preco.py`.
+
 ### Capim seco (2026-12-09)
 
 `capim_seco` é uma variante visual 1×1, atravessável e girável de `capim_alto`; os dois usam a mesma semente e geometria no gerador `tools/create_decoracoes_floresta_glb.py`, com paleta amarela/ocre/marrom no seco. PNG/GLB/BLEND têm origem no mesmo gerador. A reação de fogo do Chão de Palha é compartilhada por `_rx_chao_palha_em` em `terrain_reactions.py`: queima, propagação e remoção/fuligem aplicam-se também ao Capim Seco. Catálogo do editor por `tools/export_catalog.py`; modelo cliente em `DECOR_GLB_TYPES`.

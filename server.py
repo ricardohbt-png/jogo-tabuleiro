@@ -13286,6 +13286,13 @@ def _save_city_shops():
     with open(temp, "w", encoding="utf-8") as f: json.dump(CITY_SHOPS, f, ensure_ascii=False, indent=2)
     os.replace(temp, CITY_SHOPS_FILE)
 
+def _por_preco_crescente(itens):
+    """Itens da loja do mais barato ao mais caro. Estável: preço igual mantém a
+    ordem em que a loja os cadastrou, então as abas (que só filtram) ficam
+    ordenadas por dentro e a ordem do city_shops.json não muda."""
+    return sorted(itens, key=lambda i: i.get("price") if isinstance(i.get("price"), (int, float)) else 0)
+
+
 def _city_shop_items(city_id, shop_id):
     ids = set(CITY_SHOPS.get(city_id, {}).get(shop_id, []))
     return [item for item in CITY_SHOP_SOURCES.get(shop_id, []) if item["id"] in ids]
@@ -18577,13 +18584,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                              if self.active_scene else None),
             "story": self._story_encadeada,   # encerramento da etapa; de-dup por key no cliente
             "shops": {
-                "ferreiro": {"weapons": self._itens_da_loja("ferreiro_weapon"),
-                             "armors": self._itens_da_loja("ferreiro_armor"),
-                             "ammo": self._itens_da_loja("ferreiro_ammo")},
-                "mercador": self._itens_da_loja("mercador") + [self._ajustar_preco(s) for s in self.shop_scrolls],
-                "arcanus": self._itens_da_loja("arcanus") + [self._ajustar_preco(s) for s in self.shop_scrolls],
-                "templo":   self._itens_da_loja("templo"),
-                "taverna":  self._itens_da_loja("taverna"),
+                "ferreiro": {"weapons": _por_preco_crescente(self._itens_da_loja("ferreiro_weapon")),
+                             "armors": _por_preco_crescente(self._itens_da_loja("ferreiro_armor")),
+                             "ammo": _por_preco_crescente(self._itens_da_loja("ferreiro_ammo"))},
+                "mercador": _por_preco_crescente(self._itens_da_loja("mercador") + [self._ajustar_preco(s) for s in self.shop_scrolls]),
+                "arcanus": _por_preco_crescente(self._itens_da_loja("arcanus") + [self._ajustar_preco(s) for s in self.shop_scrolls]),
+                "templo":   _por_preco_crescente(self._itens_da_loja("templo")),
+                "taverna":  _por_preco_crescente(self._itens_da_loja("taverna")),
             },
             "guild": {
                 "catalog": list(GUILD_CATALOG.values()),
