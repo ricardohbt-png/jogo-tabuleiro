@@ -981,8 +981,8 @@ window.LANG_TUTORIAL_GUIA = {
     "pt": "Servos animados agem depois do seu turno."
   },
   "ui.tutorial.guia.treino_comando.comandar.texto": {
-    "en": "Click Command: the servant moves and attacks a dummy.",
-    "pt": "Clique em Comandar: o servo anda e ataca um boneco."
+    "en": "Click Command, or pick the servant and click the dummy next to it.",
+    "pt": "Clique em Comandar, ou escolha o servo e clique no boneco ao lado dele."
   },
   "ui.tutorial.guia.treino_criar.criar.porque": {
     "en": "Pit is already unlocked; the other formulas come from the Guild.",

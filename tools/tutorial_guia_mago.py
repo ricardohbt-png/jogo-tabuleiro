@@ -58,7 +58,7 @@ GUIA = {
     "treino_comando": [
         P("abrir_fase", ("Encerre a vez de Pedro para abrir a fase dos servos.", "End Pedro's turn to open the servants phase."),
           ui="botao:encerrar_turno"),
-        P("comandar", ("Clique em Comandar: o servo anda e ataca um boneco.", "Click Command: the servant moves and attacks a dummy."),
+        P("comandar", ("Clique em Comandar, ou escolha o servo e clique no boneco ao lado dele.", "Click Command, or pick the servant and click the dummy next to it."),
           porque=("Servos animados agem depois do seu turno.", "Animated servants act after your turn.")),
     ],
     "porta_mage": [

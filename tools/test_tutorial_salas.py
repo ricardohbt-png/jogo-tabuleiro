@@ -334,6 +334,18 @@ class TrainingTests(unittest.IsolatedAsyncioTestCase):
         await r.handle_desativar_cancao(p['id'])
         self.assertEqual(p['licao_atual'],'treino_provocar')
 
+    async def test_servo_atacando_na_mao_conclui_a_licao_de_comandar(self):
+        """Mandar o servo atacar o boneco (sem o botão Comandar) também cumpre treino_comando."""
+        r,p=room('mage');await lesson(r,p,'treino_reviver')
+        with patch.object(S.random,'randint',return_value=1):
+            await r.handle_animar_mortos(p['id'],{'cadaver_id':'treino_cadaver_mago'})
+            self.assertEqual(p['licao_atual'],'treino_comando')
+            await r.handle_end_turn(p['id'])
+            boneco=next(m for m in r.monsters.values() if m.get('training_class')=='mage' and m['pos']==[24,24])
+            servo=p['animados'][0]
+            await r.handle_atacar_animado(p['id'],servo['id'],boneco['id'])
+        self.assertIn('treino_comando',p['licoes_feitas'])
+
     async def test_mage_revives_real_corpse(self):
         r,p=room('mage');await lesson(r,p,'treino_reviver')
         with patch.object(S.random,'randint',return_value=1):

@@ -20770,7 +20770,7 @@ window.EDITOR_DUNGEONS = [
             "emoji": "🎓",
             "retrato": "assets/portraits/mestre_de_armas.png"
           },
-          "texto": "Encerre a vez de Pedro para abrir a fase dos servos. Use Comandar para que seu morto animado se mova e ataque um boneco.",
+          "texto": "Encerre a vez de Pedro para abrir a fase dos servos. Use Comandar para que seu morto animado se mova e ataque um boneco (ou escolha o servo e clique no boneco ao lado dele).",
           "trigger": {
             "tipo": "sala"
           },
@@ -214765,4 +214765,4 @@ window.EDITOR_DUNGEONS = [
     }
   }
 ];
-// GERADO por tools/export_catalog.py — não editar à mão.
+// GERADO ao salvar no editor (e por tools/export_catalog.py).
