@@ -29901,7 +29901,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 await self._training_check_entry(pid, p, *target["pos"])
                 return
             _so_hab = target.get("so_habilidade")
-            if _so_hab and _so_hab not in set(buffs or []):
+            # Os golpes seguintes da Fúria já armada seguem no mesmo alvo sem
+            # reenviar a habilidade (furia_pendente): contam como Fúria.
+            _na_sequencia_da_furia = bool(furia_pendente and _so_hab == "furia_berserker")
+            if _so_hab and _so_hab not in set(buffs or []) and not _na_sequencia_da_furia:
                 await self.send_to(pid, {"type": "error",
                     "msg": T("erro.alvo_so_cai_com_a_habilidade",
                              habilidade=self._nome_habilidade(p, _so_hab))})

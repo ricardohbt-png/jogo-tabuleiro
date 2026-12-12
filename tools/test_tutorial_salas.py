@@ -261,6 +261,30 @@ class TrainingTests(unittest.IsolatedAsyncioTestCase):
             await r.handle_attack(p['id'],m['id'])
             self.assertIn('treino_furia_extra',p['licoes_feitas'])
 
+    async def test_furia_segundo_golpe_no_boneco_da_furia_conclui_a_licao(self):
+        """O boneco da lição só cai com Fúria; o 2º golpe da sequência (sem rearmar) tem de valer."""
+        for rolagem in (20, 1):
+            with self.subTest(rolagem=rolagem):
+                r,p=room('warrior');await lesson(r,p,'treino_furia',[20,4])
+                m=next(m for m in r.monsters.values() if m['type']=='boneco_furia')
+                p['pos']=[m['pos'][0]-1,m['pos'][1]]
+                with patch.object(S.random,'randint',return_value=rolagem):
+                    await r.handle_attack(p['id'],m['id'],buffs=['furia_berserker'])
+                    self.assertEqual(p['licao_atual'],'treino_furia_extra')
+                    self.assertFalse(p['action_done'])
+                    r.messages.clear()
+                    await r.handle_attack(p['id'],m['id'])
+                self.assertEqual([x for x in r.messages if x.get('type')=='error'],[])
+                self.assertIn('treino_furia_extra',p['licoes_feitas'])
+                self.assertTrue(p['action_done'])
+                # sem Fúria armada nem sequência, o boneco continua recusando
+                r2,p2=room('warrior');await lesson(r2,p2,'treino_furia',[20,4])
+                m2=next(m for m in r2.monsters.values() if m['type']=='boneco_furia')
+                p2['pos']=[m2['pos'][0]-1,m2['pos'][1]]
+                await r2.handle_attack(p2['id'],m2['id'])
+                self.assertTrue([x for x in r2.messages if x.get('type')=='error'])
+                self.assertEqual(p2['licao_atual'],'treino_furia')
+
     async def test_rogue_detection_disarm_and_repeat(self):
         r,p=room('rogue');await lesson(r,p,'treino_detectar',[9,8])
         await r.handle_detectar_armadilhas(p['id'],{})
