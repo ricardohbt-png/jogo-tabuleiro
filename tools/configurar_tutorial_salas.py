@@ -36,9 +36,9 @@ for f in d['falas']:
         f['tarefa']['texto_curto'] = 'Ande até a casa 5,15'
     if f['id'] in ['fala_1', 'fala_2']:
         f['tarefa'].pop('alvo', None)
-        f['tarefa']['texto_curto'] = 'Pegue uma arma do baú' if f['id'] == 'fala_1' else 'Equipe a arma que pegou'
-        f['texto'] = ('O baú contém armas para praticar. Pegue uma arma compatível com seu herói; ela vai para a bolsa.'
-                      if f['id'] == 'fala_1' else 'Abra a bolsa, selecione a arma que pegou e equipe-a. Equipar é uma ação livre.')
+        f['tarefa']['texto_curto'] = 'Pegue um item do baú' if f['id'] == 'fala_1' else 'Equipe o item que pegou'
+        f['texto'] = ('O baú contém itens para praticar. Pegue o item compatível com seu herói; ele vai para a bolsa.'
+                      if f['id'] == 'fala_1' else 'Abra a bolsa, selecione o item que pegou e equipe-o. Equipar é uma ação livre.')
     if f['id'] == 'fala_4':
         f['tarefa']['alvo'] = [13, 15]
         f['tarefa']['texto_curto'] = 'Atravesse a porta para a sala de combate'
@@ -47,12 +47,15 @@ for f in d['falas']:
 
 # O baú do átrio oferece somente a arma de treino da classe de cada herói.
 d['chests'][0]['items'] = [
-    {'id': 'sword', 'tutorial_class': 'warrior'},
-    {'id': 'dagger', 'tutorial_class': 'mage'},
-    {'id': 'lanca_curta', 'tutorial_class': 'rogue'},
-    {'id': 'bordao', 'tutorial_class': 'cleric'},
-    {'id': 'lanca_curta', 'tutorial_class': 'bard'},
-    {'id': 'sword', 'tutorial_class': 'paladin'},
+    {'id': 'chapeu_explorador', 'tutorial_class': 'warrior'},
+    {'id': 'circlet', 'tutorial_class': 'mage'},
+    {'id': 'anel_protecao', 'tutorial_class': 'mage'},
+    {'id': 'bolsa_bugigangas_pequena', 'tutorial_class': 'rogue'},
+    {'id': 'alforge_explorador', 'tutorial_class': 'cleric'},
+    {'id': 'ring_str', 'tutorial_class': 'cleric'},
+    {'id': 'anel_caminhante_incansavel', 'tutorial_class': 'bard'},
+    {'id': 'escudo_g', 'tutorial_class': 'paladin'},
+    {'id': 'chapeu_aventureiro', 'tutorial_class': 'paladin'},
 ]
 # O depósito oferece duas refeições, uma ração e um cantil por herói. O estoque
 # cobre seis heróis; a serialização e os handlers aplicam cotas pessoais.

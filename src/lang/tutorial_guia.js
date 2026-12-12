@@ -173,16 +173,16 @@ window.LANG_TUTORIAL_GUIA = {
     "pt": "Ande até ficar ao lado do baú e clique nele."
   },
   "ui.tutorial.guia.fala_1.pegar.dica.2": {
-    "en": "Click the weapon to take it.",
-    "pt": "Clique na arma para pegá-la."
+    "en": "Click the item to take it.",
+    "pt": "Clique no item para pegá-lo."
   },
   "ui.tutorial.guia.fala_1.pegar.porque": {
-    "en": "Each hero can only use certain weapons; the chest has one for every class.",
-    "pt": "Cada herói só usa certas armas; o baú tem uma para cada classe."
+    "en": "Each hero can only use certain items; the chest has one for every class.",
+    "pt": "Cada herói só usa certos itens; o baú tem um para cada classe."
   },
   "ui.tutorial.guia.fala_1.pegar.texto": {
-    "en": "Open the chest and take a weapon; it goes to your bag.",
-    "pt": "Abra o baú e pegue uma arma; ela vai para a bolsa."
+    "en": "Open the chest and take an item; it goes to your bag.",
+    "pt": "Abra o baú e pegue um item; ele vai para a bolsa."
   },
   "ui.tutorial.guia.fala_10.matar.porque": {
     "en": "Your trade is the [[furtivo]]: hidden, the same strike hurts far more.",
@@ -293,16 +293,16 @@ window.LANG_TUTORIAL_GUIA = {
     "pt": "Abra a bolsa no botão da mochila ou com [[atalho:inventario]]."
   },
   "ui.tutorial.guia.fala_2.equipar.dica.1": {
-    "en": "The weapon is in the bag, among the inventory squares.",
-    "pt": "A arma está na bolsa, entre os quadrados do inventário."
+    "en": "The item is in the bag, among the inventory squares.",
+    "pt": "O item está na bolsa, entre os quadrados do inventário."
   },
   "ui.tutorial.guia.fala_2.equipar.porque": {
     "en": "Equipping is a [[acao_livre]]: it costs nothing from your [[turno]].",
     "pt": "Equipar é [[acao_livre]]: não gasta nada do seu [[turno]]."
   },
   "ui.tutorial.guia.fala_2.equipar.texto": {
-    "en": "Click the weapon and equip it.",
-    "pt": "Clique na arma e equipe-a."
+    "en": "Click the item and equip it.",
+    "pt": "Clique no item e equipe-o."
   },
   "ui.tutorial.guia.fala_29.pegar.dica.1": {
     "en": "Click each chest item until the list is empty.",
