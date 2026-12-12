@@ -3942,6 +3942,14 @@ window.LANG_CATALOGO = {
     "en": "Arcane Circlet",
     "pt": "Tiara Arcana"
   },
+  "cat.item.tiara_arcana_aprimorada.desc": {
+    "en": "+2 Armor Class and +5 maximum Hit Points while equipped. Usable by Mage, Cleric, Rogue, Ranger and Bard.",
+    "pt": "+2 de Classe de Armadura e +5 de vida máxima enquanto equipada. Uso exclusivo de Mago, Clérigo, Ladino, Patrulheiro e Bardo."
+  },
+  "cat.item.tiara_arcana_aprimorada.nome": {
+    "en": "Empowered Arcane Circlet",
+    "pt": "Tiara Arcana Aprimorada"
+  },
   "cat.item.cirio_alva.desc": {
     "en": "While equipped in the shield hand, grants +1 vision and continuously reveals shadow-hidden creatures to the party within 3 squares of the bearer. Requires line of sight and does not end concealment; the target becomes hidden again outside the radius. Usable by all heroes.",
     "pt": "Enquanto equipado na mão do escudo, concede +1 casa de visão e revela continuamente para o grupo criaturas ocultas nas sombras num raio de 3 casas ao redor do portador. A revelação respeita linha de visão e não encerra a ocultação; o alvo volta a ficar oculto ao sair do raio."
@@ -6617,6 +6625,14 @@ window.LANG_CATALOGO = {
   "cat.item.oculos_revelacao.nome": {
     "en": "Glasses of Revelation",
     "pt": "Óculos da Revelação"
+  },
+  "cat.item.bolsa_bugigangas_pequena.desc": {
+    "en": "Stores up to 2 traps of one type after a successful disarm. Each stored charge lets you place that trap type without paying gold.",
+    "pt": "Guarda até 2 armadilhas de um único tipo após desarmá-las com sucesso. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro."
+  },
+  "cat.item.bolsa_bugigangas_pequena.nome": {
+    "en": "Deadly Trinkets Satchel (Small)",
+    "pt": "Bolsa de Bugigangas Mortais Pequena"
   },
   "cat.item.bolsa_bugigangas_simples.desc": {
     "en": "Stores up to 4 traps of each of 2 types after a successful disarm. Each stored charge lets you place that trap type without paying gold.",

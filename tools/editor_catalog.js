@@ -18775,6 +18775,30 @@ window.EDITOR_CATALOG = {
       "descricao": "+1 de Classe de Armadura e +2 de vida máxima enquanto equipada."
     },
     {
+      "id": "tiara_arcana_aprimorada",
+      "name": "Tiara Arcana Aprimorada",
+      "emoji": "👑",
+      "icon": "assets/itens/tiara_arcana_aprimorada.png",
+      "allowed_classes": [
+        "mage",
+        "cleric",
+        "rogue",
+        "ranger",
+        "bard"
+      ],
+      "magical": true,
+      "item_slot": "head",
+      "effect": "def_",
+      "value": 2,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 5
+        }
+      ],
+      "descricao": "+2 de Classe de Armadura e +5 de vida máxima enquanto equipada. Uso exclusivo de Mago, Clérigo, Ladino, Patrulheiro e Bardo."
+    },
+    {
       "id": "amulet_alcance_arcano",
       "name": "Amuleto do Alcance Arcano",
       "emoji": "📿",
@@ -18935,6 +18959,20 @@ window.EDITOR_CATALOG = {
       "effect": "perception_bonus",
       "value": 2,
       "descricao": "+2 em Percepção. Enquanto Detectar Armadilhas estiver ativo, permite testar uma vez por rodada para perceber inimigos escondidos próximos e tentar detectar inimigos invisíveis com penalidade de -4. O sucesso revela o alvo para o Ladino até o fim da rodada. Exclusivo do Ladino."
+    },
+    {
+      "id": "bolsa_bugigangas_pequena",
+      "name": "Bolsa de Bugigangas Mortais Pequena",
+      "emoji": "👜",
+      "icon": "assets/itens/bolsa_bugigangas_pequena.png",
+      "allowed_classes": [
+        "rogue"
+      ],
+      "item_slot": "item",
+      "effect": "trap_satchel",
+      "descricao": "Guarda automaticamente até 2 armadilhas de um único tipo após desarmá-las com sucesso. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro.",
+      "max_trap_types": 1,
+      "max_traps_per_type": 2
     },
     {
       "id": "bolsa_bugigangas_simples",
