@@ -15,6 +15,17 @@ server._sortear_material_arma_monstro = lambda i, *a, **k: i
 server._sortear_material_armadura_monstro = lambda i, *a, **k: i
 from server import GameRoom, make_player, make_monster, MONSTER_DEFS
 
+def mago_de_manto(pid, nome, slot):
+    """O Mago nasce com Manto de Linho Engomado (armadura real); estes testes são do Manto comum."""
+    m = make_player(pid, nome, "mage", slot)
+    meta = server.ARMOR_CATALOG.get("cloak", {})
+    m["gear"]["armor"] = {"id": "cloak", "name": "Manto", "emoji": "🧣", "item_slot": "armor",
+                          "effect": "def_", "value": 1, "ac_bonus": 1,
+                          "armor_category": meta.get("armor_category"),
+                          "corrosion_materials": list(meta.get("corrosion_materials", []))}
+    server._recalculate_ac(m)
+    return m
+
 def dev_def():
     return next(m for m in MONSTER_DEFS if m["type"] == "devorador_organico")
 
@@ -68,7 +79,7 @@ async def main():
     # ── Corrosão de manto (tecido, 0 CA) e arma de madeira (mago) ──────────────
     print("\n[2] Toque Putrefato — manto + cajado de madeira (mage)")
     r = setup(); d = mk_dev(r)
-    mg = make_player("p2", "Pedro", "mage", 1); r.players["p2"] = mg
+    mg = mago_de_manto("p2", "Pedro", 1); r.players["p2"] = mg
     check("mago sem armadura real (manto)", r._tem_armadura(mg) is False)
     await r._aplicar_toque_putrefato(d, mg)   # degrada manto (prioridade armadura)
     check("manto não dá pen de CA", r._corrosao_ca_pen(mg) == 0)
@@ -89,7 +100,7 @@ async def main():
     print("\n[3] Corrosão Viva (DoT acumulativo)")
     r = setup(); d = mk_dev(r)
     w = make_player("p1", "Victor", "warrior", 0); r.players["p1"] = w
-    mg = make_player("p2", "Pedro", "mage", 1); r.players["p2"] = mg
+    mg = mago_de_manto("p2", "Pedro", 1); r.players["p2"] = mg
     await r._aplicar_corrosao_viva(d, w)
     check("warrior c/ couro: imune à Corrosão Viva", not w.get("corrosao_viva"))
     await r._aplicar_corrosao_viva(d, mg)
@@ -126,7 +137,7 @@ async def main():
     check("reset repara dano nível 1 (ca_pen 0)", r._corrosao_ca_pen(w) == 0)
     # (b) item destruído (nível 3) é PERMANENTE — não volta no reset
     r = setup(); d = mk_dev(r)
-    mg = make_player("p2", "Pedro", "mage", 1); r.players["p2"] = mg
+    mg = mago_de_manto("p2", "Pedro", 1); r.players["p2"] = mg
     for _ in range(6):  # destrói manto e cajado
         await r._aplicar_toque_putrefato(d, mg)
     check("antes do reset: desarmado", mg["weapon"]["id"] == "unarmed")
@@ -139,7 +150,7 @@ async def main():
     print("\n[6] IA do Devorador (smoke test, sem exceções)")
     r = setup(); d = mk_dev(r)
     w = make_player("p1", "Victor", "warrior", 0); w["pos"] = [5, 6]; r.players["p1"] = w
-    mg = make_player("p2", "Pedro", "mage", 1); mg["pos"] = [8, 8]; r.players["p2"] = mg
+    mg = mago_de_manto("p2", "Pedro", 1); mg["pos"] = [8, 8]; r.players["p2"] = mg
     r.player_order = ["p1", "p2"]
     targets = [{"kind": "player", "obj": w}, {"kind": "player", "obj": mg}]
     try:
@@ -845,7 +856,7 @@ async def main():
     # Material Orgânico: mago (manto + cajado) é imune à corrosão metálica
     r = setup(); dm = make_monster(dmdef, {"id": 1, "cx": 5, "cy": 5}); dm["pos"] = [5, 5]
     r.monsters[dm["id"]] = dm
-    mg = make_player("p2", "Pedro", "mage", 1); r.players["p2"] = mg
+    mg = mago_de_manto("p2", "Pedro", 1); r.players["p2"] = mg
     await r._aplicar_mordida_corrosiva(dm, mg)
     check("Material Orgânico: manto/cajado não sofrem corrosão metálica",
           r._corr(mg)["armadura_lvl"] == 0 and r._corr(mg)["arma_lvl"] == 0)
