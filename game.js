@@ -29424,33 +29424,7 @@ function _avisoControleMonstro(state){
 }
 
 function _animadoManualAbilityList(animado){
-  if(!animado) return [];
-  const idsAtivosMesmoSePassivos = new Set([
-    'mestre_dos_mortos', 'sopro_dragao', 'explosao_vapor', 'amaldicoar_monstro',
-    'golpe_brutal', 'desaparecer_nas_sombras', 'mira_certeira',
-    'furia_berserker', 'investida_heroica', 'regeneracao_runica',
-    'passo_fantasma_runico', 'provocacao_runica', 'nuvem_acida',
-    'sacudida_brutal', 'engolir', 'cuspir_acido'
-  ]);
-  const saidos = new Set();
-  const lista = [];
-  for(const ab of (animado.special_abilities || [])){
-    if(!ab || !ab.id || saidos.has(ab.id)) continue;
-    const ativo = ab.action_type !== 'passiva' || idsAtivosMesmoSePassivos.has(ab.id)
-      || ab.save != null || ab.dc != null;
-    if(!ativo) continue;
-    saidos.add(ab.id);
-    lista.push(ab);
-  }
-  // Algumas fichas declaram magias em monster_spells, sem repetir a entrada em
-  // special_abilities. Elas também devem aparecer no modo manual.
-  for(const spell of (animado.monster_spells || [])){
-    const sid = spell && spell.id;
-    if(!sid || saidos.has(sid)) continue;
-    saidos.add(sid);
-    lista.push({ ...spell, id:sid, action_type:'magia', nome:spell.nome || sid });
-  }
-  return lista;
+  return GS.habilidadesDoServo(animado, GRIMORIO_CLIENT, GRIMORIO_IMPLEMENTADAS_CLIENT);
 }
 
 function _renderAnimadoManualControls(state, me){
@@ -29482,11 +29456,7 @@ function _renderAnimadoManualControls(state, me){
 }
 
 function _animadoAbilityNeedsTarget(ab){
-  if(!ab) return true;
-  return !new Set([
-    'golpe_brutal', 'desaparecer_nas_sombras', 'mestre_dos_mortos',
-    'regeneracao_runica', 'passo_fantasma_runico', 'provocacao_runica'
-  ]).has(ab.id) && ab.target !== 'self' && ab.alvo !== 'self';
+  return GS.habilidadeServoPedeAlvo(ab, GRIMORIO_CLIENT);
 }
 
 function selecionarHabilidadeAnimado(animadoId, abilityId){
@@ -62186,7 +62156,8 @@ function handleTileClick(tx, ty, opts){
               return;
             }
             const ataqueA = (a.attacks || [])[0] || {};
-            const alcanceA = Number(ataqueA.range || 0);
+            const alcanceA = Math.max(0, ...(a.senhor_da_morte ? a.attacks || [] : [ataqueA])
+              .map(atk => Number(atk.range || 0)));
             // Mesma regra do realce (e do servidor): corpo a corpo e CARDINAL.
             // Antes esta copia aceitava a diagonal e mandava um ataque que o
             // servidor recusava por falta de adjacencia.
