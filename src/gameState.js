@@ -4365,10 +4365,13 @@ const GS = (() => {
   function animadoAttackTargetTiles(animado) {
     if (!gameState || !animado || !animado.pos || animado.vida_atual <= 0) return [];
     const [ax, ay] = animado.pos;
-    const atk = (animado.attacks || [])[0] || {};
+    // Senhor da Morte usa todos os ataques da ficha; o resto, só o primeiro.
+    const todos = animado.attacks || [];
+    const ataques = animado.senhor_da_morte && todos.length ? todos : [todos[0] || {}];
+    const out = [], seen = new Set();
+    for (const atk of ataques) {
     const alcance = Number(atk.range || 0);
     const emLinha = !!atk.range_shape;
-    const out = [], seen = new Set();
     for (const monster of gameState.monsters || []) {
       if (!monster || monster.hp <= 0) continue;
       for (const [tx, ty] of monsterTiles(monster)) {
@@ -4389,7 +4392,50 @@ const GS = (() => {
         if (ok && !seen.has(key)) { seen.add(key); out.push({ x: tx, y: ty, targetId: monster.id }); }
       }
     }
+    }
     return out;
+  }
+
+  // Habilidades que o dono pode ativar no servo do Senhor da Morte — espelho de
+  // GameRoom._habilidade_do_servo (mudou a lista no servidor, mude aqui).
+  const SERVO_SEM_ALVO = ['golpe_brutal', 'desaparecer_nas_sombras', 'regeneracao_runica',
+    'passo_fantasma_runico', 'provocacao_runica', 'sacudida_brutal', 'engolir', 'soltar_presa',
+    'golpe_devastador_urso_pardo', 'mira_certeira', 'investida_heroica'];
+  const SERVO_PROPRIAS = new Set([...SERVO_SEM_ALVO, 'sopro_dragao', 'explosao_vapor', 'nuvem_acida',
+    'cuspir_acido', 'cauda_varredora', 'turbilhao', 'arremesso', 'arremesso_colossal', 'furia_berserker']);
+  const SERVO_BLOQUEADAS = new Set(['mestre_dos_mortos', 'amaldicoar_monstro']);
+
+  function habilidadesDoServo(animado, grimorio, implementadas) {
+    if (!animado) return [];
+    const magias = new Set((animado.monster_spells || []).map(s => s && s.id).filter(Boolean));
+    const serve = ab => {
+      if (magias.has(ab.id) || ab.action_type === 'magia') {
+        const tipo = grimorio?.[ab.id]?.tipo;
+        return !(implementadas && !implementadas.has(ab.id))
+          && !['utilidade', 'reacao', 'alvo_jogador'].includes(tipo);
+      }
+      if (SERVO_BLOQUEADAS.has(ab.id)) return false;
+      if (SERVO_PROPRIAS.has(ab.id) || ab.source === 'heroi' || ab.source === 'guilda') return true;
+      return ab.action_type !== 'passiva' && ab.save != null && ab.dc != null;
+    };
+    const vistos = new Set(), lista = [];
+    const junta = ab => {
+      if (!ab || !ab.id || vistos.has(ab.id) || !serve(ab)) return;
+      vistos.add(ab.id); lista.push(ab);
+    };
+    (animado.special_abilities || []).forEach(ab =>
+      junta(ab && magias.has(ab.id) ? { ...ab, action_type: 'magia' } : ab));
+    (animado.monster_spells || []).forEach(s =>
+      s && junta({ ...s, action_type: 'magia', nome: s.nome || grimorio?.[s.id]?.nome || s.id,
+                   icone: s.icone || grimorio?.[s.id]?.icone }));
+    return lista;
+  }
+
+  function habilidadeServoPedeAlvo(ab, grimorio) {
+    if (!ab) return true;
+    if (SERVO_SEM_ALVO.includes(ab.id) || ab.target === 'self' || ab.alvo === 'self') return false;
+    if (ab.id === 'abencoar') return false;
+    return !['buff_self', 'area_centrada'].includes(grimorio?.[ab.id]?.tipo);
   }
 
   function animadoAttackRangeTiles(animado) {
@@ -5175,6 +5221,8 @@ const GS = (() => {
     esperarVez,
     fichasDosServos,
     ataquesDoServo,
+    habilidadesDoServo,
+    habilidadeServoPedeAlvo,
     condicoesDe,
     chaveAvisoCondicao,
     decidirAviso,

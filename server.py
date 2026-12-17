@@ -16945,6 +16945,22 @@ _CENA_CATEGORIA_POR_SLOT = {"weapon": "arma", "off_hand": "escudo", "armor": "ar
 _CENA_CAMPOS_MAGICOS = ("bonuses", "spell_id", "hide_bonus", "extra_spell_circle", "granted_ability",
                         "magic_ids", "spell_dc", "reflex_save_bonus", "save_bonus")
 
+# Servos do Senhor da Morte (ver GameRoom._habilidade_do_servo). O cliente
+# espelha estas listas em src/gameState.js.
+SERVO_HABILIDADES_SEM_ALVO = frozenset({
+    "golpe_brutal", "desaparecer_nas_sombras", "regeneracao_runica", "passo_fantasma_runico",
+    "provocacao_runica", "sacudida_brutal", "engolir", "soltar_presa",
+    "golpe_devastador_urso_pardo", "mira_certeira", "investida_heroica",
+})
+SERVO_HABILIDADES_PROPRIAS = SERVO_HABILIDADES_SEM_ALVO | frozenset({
+    "sopro_dragao", "explosao_vapor", "nuvem_acida", "cuspir_acido", "cauda_varredora",
+    "turbilhao", "arremesso", "arremesso_colossal", "furia_berserker",
+})
+# Só miram heróis ou erguem inimigos: nas mãos do servo seriam contra o grupo.
+SERVO_HABILIDADES_BLOQUEADAS = frozenset({"mestre_dos_mortos", "amaldicoar_monstro"})
+SERVO_MAGIAS_EM_SI = frozenset({"buff_self", "area_centrada"})
+SERVO_MAGIAS_BENEFICAS = frozenset({"abencoar"})
+
 class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _tutorial_api(self):
         return sys.modules[__name__]
@@ -32065,6 +32081,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 animado["ability_cooldowns"] = {}
                 animado["spell_uses"] = deepcopy(ficha_original.get("spell_uses", {}))
                 animado["spell_cooldowns"] = {}
+                if animado.get("spell_slots_per_combat") is not None:
+                    animado["spell_slots_remaining"] = animado["spell_slots_per_combat"]
                 animado["monster_ability_uses"] = deepcopy(ficha_original.get("monster_ability_uses", {}))
                 animado["monster_ability_cooldowns"] = {}
                 # A ficha preservada vem do cadáver e, portanto, costuma trazer
@@ -34373,6 +34391,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         eh_elemental = a.get("tipo") == "elemental" and bool(a.get("tipo_elemental"))
         eh_eletrico = a.get("especial") == "linha_3q"
         ataque = (a.get("attacks") or [{}])[0]
+        completo = bool(a.get("senhor_da_morte")) or eh_elemental
         if self._elemental_raio_eletrico(a):
             alvo_pos = target_pos
             if not isinstance(alvo_pos, (list, tuple)) or len(alvo_pos) < 2:
@@ -34395,10 +34414,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         m = self.monsters.get(target_id)
         if not m or m["hp"] <= 0:
             await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_invalido")}); return
-        if eh_elemental:
-            if not self._animado_attack_in_range(a, m, ataque):
+        if completo:
+            # Ficha completa: vale o alcance de QUALQUER ataque da criatura
+            # (o motor depois só desfere os que alcançam).
+            ataques = a.get("attacks") or [{}]
+            if not any(self._animado_attack_in_range(a, m, atk) for atk in ataques):
                 await self.send_to(pid, {"type": "error",
-                    "msg": T("erro.alvo_fora_de_alcance") if ataque.get("range")
+                    "msg": T("erro.alvo_fora_de_alcance") if any(atk.get("range") for atk in ataques)
                            else T("erro.servo_nao_esta_adjacente_ao_alvo")}); return
         elif eh_eletrico:
             if not self._em_linha_cardinal(a["pos"], m["pos"], 3):
@@ -34494,9 +34516,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 "msg": T("erro.o_rodamoinho_profundo_prende_este_servo_3")})
             return
 
-        ability = next((ab for ab in a.get("special_abilities", [])
-                        if ab.get("id") == ability_id), None)
-        if not ability or not self._habilidade_ativavel_manual(ability):
+        ability = self._habilidade_do_servo(a, ability_id)
+        if not ability:
             await self.send_to(pid, {"type": "error", "msg": T("erro.habilidade_nao_ativavel_manualmente_ia_a")})
             return
         custo = self._custo_acao_ability(ability)
@@ -34519,8 +34540,23 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             used = await self._ativar_golpe_brutal(a)
         elif ability_id == "desaparecer_nas_sombras":
             used = await self._ativar_desaparecer_sombras(a)
-        elif ability_id == "mestre_dos_mortos":
-            used = bool(await self._conjurar_mestre_dos_mortos(a, "esqueleto_humano"))
+        elif ability_id in {"sacudida_brutal", "engolir", "soltar_presa"}:
+            executor = {"sacudida_brutal": self._tirano_sacudida, "engolir": self._tirano_engolir,
+                        "soltar_presa": self._harpia_soltar_presa}[ability_id]
+            used = bool(await executor(a))
+        elif ability_id == "golpe_devastador_urso_pardo":
+            used = self._ativar_habilidade_nativa(a, ability)
+            if used:
+                a["_urso_pardo_devastador_mordida"] = True
+                await self.gm_say(T("narracao.desfere_golpe_devastador", monstro=nome_criatura(a)))
+        elif ability_id == "mira_certeira" and a.get("type") == "gigante_guerra":
+            used = await self._gigante_ativar_mira(a)
+        elif ability_id == "investida_heroica" and a.get("type") in {"gigante_guerra", "harpia"}:
+            executor = (self._gigante_ativar_investida_heroica if a["type"] == "gigante_guerra"
+                        else self._harpia_ativar_investida_heroica)
+            used = await executor(a)
+            if used:
+                a["moves_left"] = int(a.get("moves_left", 0) or 0) + int(a.get("movimento", 3) or 3)
         elif ability_id == "regeneracao_runica":
             used = await self._runico_ativar_regeneracao(a)
         elif ability_id == "passo_fantasma_runico":
@@ -34532,7 +34568,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not used and ability.get("action_type") == "magia":
             magia = GRIMORIO.get(ability_id)
             cfg = self._spell_cfg(a, ability_id)
-            if magia and cfg and magia.get("tipo") in {"buff_self", "area_centrada"}:
+            if magia and cfg and (magia.get("tipo") in SERVO_MAGIAS_EM_SI
+                                  or ability_id in SERVO_MAGIAS_BENEFICAS):
                 if not self._magia_monstro_disponivel(a, ability_id):
                     await self.send_to(pid, {"type": "error", "msg": T("erro.magia_sem_usos_ou_em_recarga")})
                     return
@@ -34547,6 +34584,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             elif custo == "bonus":
                 a["bonus_acted"] = True
             await self.push_state()
+            return
+        # Habilidade sem alvo que não pôde sair (recarga, sem presa, PV cheios):
+        # nada de cair no ramo com alvo e gastar o turno sem efeito.
+        if ability_id in SERVO_HABILIDADES_SEM_ALVO:
+            await self.send_to(pid, {"type": "error", "msg": T("erro.habilidade_sem_usos_ou_em_recarga")})
             return
 
         alvo = self.monsters.get(target_id) if target_id else None
@@ -34603,6 +34645,33 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             used = self._ativar_habilidade_nativa(a, ability)
             if used:
                 await self._criar_nuvem_acida(a, alvo["pos"], ability)
+        elif ability_id == "arremesso":
+            if not a.get("pode_arremessar") or not self._goblin_arremesso_alcanca(a, alvo):
+                await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_fora_de_alcance")})
+                return
+            await self._goblin_arremesso_em(a, alvo_obj)
+            used = True
+        elif ability_id == "arremesso_colossal":
+            arremesso = {
+                "name": ability.get("name", "Arremesso Colossal"),
+                "atk_bonus": int(ability.get("attack_bonus", 7) or 7),
+                "damage": ability.get("damage", "2d6"),
+                "damage_types": [DMG_PHYSICAL], "num_attacks": 1,
+                "range": max(1, int(ability.get("range", 8) or 8)), "attack_attribute": "dex",
+                "damage_attribute": "str_", "apply_attribute_damage": True,
+            }
+            if not self._animado_attack_in_range(a, alvo, arremesso):
+                await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_fora_de_alcance")})
+                return
+            await self._execute_one_monster_attack(a, arremesso, alvo_obj)
+            used = True
+        elif ability_id == "furia_berserker" and a.get("type") in {"gigante_guerra", "harpia"}:
+            if not any(self._animado_attack_in_range(a, alvo, atk) for atk in a.get("attacks") or []):
+                await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_fora_de_alcance")})
+                return
+            executor = (self._gigante_ativar_furia if a["type"] == "gigante_guerra"
+                        else self._harpia_ativar_furia)
+            used = await executor(a, alvo_obj)
         elif ability.get("save") is not None and ability.get("dc") is not None:
             alcance = ability.get("range")
             distancia = max(abs(a["pos"][0] - alvo["pos"][0]), abs(a["pos"][1] - alvo["pos"][1]))
@@ -34614,8 +34683,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 return
             used = await self._use_monster_ability(a, ability, alvo_obj)
         else:
-            used = self._ativar_editor_ability(a, ability) if ability.get("source") in {"heroi", "guilda"} \
-                else self._ativar_habilidade_nativa(a, ability)
+            used = self._ativar_editor_ability(a, ability)
 
         if not used:
             await self.send_to(pid, {"type": "error", "msg": T("erro.habilidade_sem_usos_ou_em_recarga")})
@@ -53006,6 +53074,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 p["fome"] = max(0, p.get("fome", 10) - custo)
                 p["sede"] = max(0, p.get("sede", 10) - custo)
                 for a in animados_vivos:               # orÃ§amento p/ a janela de controle
+                    self._recargas_do_servo(a)
                     a["moves_left"] = self._water_turn_moves(a, a.get("movimento", 3))
                     await self._testar_rodamoinho_profundo_inicio_turno(a)
                     if a.get("_rodamoinho_profundo_bloqueado_turno"):
@@ -58101,6 +58170,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     return
                 if target_obj["kind"] == "prisoner" and (not target.get("alive") or target.get("hp", 0) <= 0):
                     return
+                # Servo comandado na mão: a IA não o aproximou, então cada
+                # ataque da ficha só sai se alcançar o alvo.
+                if ((m.get("senhor_da_morte") or (m.get("owner") and m.get("tipo") == "elemental"))
+                        and not self._animado_attack_in_range(m, target, atk_def)):
+                    continue
                 if self._monster_attack_adaptively_suppressed(m, target_obj, atk_def):
                     continue
                 if self._monster_attack_expected_damage(target, atk_def) <= 0:
@@ -59479,6 +59553,38 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         elif custo == "bonus":
             m["_master_bonus_acted"] = True
         self._reiniciar_timer_manual()
+
+    def _habilidade_do_servo(self, a, ability_id):
+        """A habilidade que o dono pode ativar no servo, ou None. Junta as da
+        ficha com as magias de `monster_spells`; só passam as que têm efeito
+        do lado do dono (o resto gastaria o turno sem fazer nada)."""
+        ability = next((ab for ab in a.get("special_abilities", [])
+                        if ab.get("id") == ability_id), None)
+        magia = GRIMORIO.get(ability_id)
+        if self._spell_cfg(a, ability_id) or (ability and ability.get("action_type") == "magia"):
+            if (not magia or ability_id not in GRIMORIO_IMPLEMENTADAS
+                    or magia.get("tipo") in {"utilidade", "reacao", "alvo_jogador"}):
+                return None
+            return {**(ability or {}), "id": ability_id, "action_type": "magia",
+                    "name": (ability or {}).get("name") or magia.get("nome", ability_id)}
+        if not ability or ability_id in SERVO_HABILIDADES_BLOQUEADAS:
+            return None
+        if ability_id in SERVO_HABILIDADES_PROPRIAS:
+            return ability
+        if ability.get("source") in {"heroi", "guilda"}:
+            return ability
+        if ability.get("action_type") != "passiva" and ability.get("save") is not None \
+                and ability.get("dc") is not None:
+            return ability
+        return None
+
+    def _recargas_do_servo(self, a):
+        """Recargas da ficha do servo andam 1 a cada vez dele (servo não passa
+        pelo prólogo de turno dos monstros)."""
+        for campo in ("ability_cooldowns", "monster_ability_cooldowns"):
+            recargas = a.get(campo) or {}
+            for aid in recargas:
+                recargas[aid] = max(0, int(recargas[aid] or 0) - 1)
 
     def _habilidade_ativavel_manual(self, ability):
         """O mestre ativa: (a) habilidades save+dc (via _use_monster_ability),
@@ -62728,6 +62834,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     m["kobold_mago_slot_arquimago_pronto_em"] = self.round_num + 20
 
     def _magia_de_lado_xama(self, m, sid):
+        if m.get("owner"):
+            return False    # servo do herói: usa o grimório comum, do lado do dono
         return sid in {"abencoar", "amaldicoar"} and (
             m.get("type") in {"goblin_xama", "xama_goblin_customizado"}
             or m.get("ai_type") == "goblin_xama")
@@ -62752,7 +62860,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return False
         if sid == "visao_escuro" and not await self._alvo_visao_do_oculto(m, magia, data):
             return False
-        if m.get("type") == "harpia" and sid == "comando":
+        if m.get("type") == "harpia" and sid == "comando" and not m.get("owner"):
             if (m.get("_sem_magia_turno") or self._em_silencio(m)
                     or not self._alvo_comando_harpia(m, self.players.get(data.get("target_id")), magia)):
                 return False

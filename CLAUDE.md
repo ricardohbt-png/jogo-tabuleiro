@@ -1,5 +1,9 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Servo do Senhor da Morte: ataques e habilidades da criatura (2026-12-17)
+
+O servo com ficha completa ataca à distância: vale o alcance de qualquer ataque (`handle_atacar_animado`) e `_monster_execute_attacks` só desfere os que alcançam. Animar Mortos básico continua corpo a corpo. As habilidades vêm de `_habilidade_do_servo` (ficha + `monster_spells`); só passam as que têm efeito do lado do dono. **Novidade de habilidade de monstro que só a IA executa não aparece no servo**: acrescente o executor em `handle_usar_habilidade_animado`, o id em `SERVO_HABILIDADES_PROPRIAS` e o espelho `GS.habilidadesDoServo` (`src/gameState.js`). Ficam de fora: provocação e instrumento do Bardo, esconder-se, armadilha do Bandido, dominar/conjurar mortos e a maldição que só mira heróis. As recargas do servo andam 1 por vez dele (`_recargas_do_servo`). Testes: `python -X utf8 tools/test_servo_senhor_morte.py` e `node tools/test_servo_senhor_morte_cliente.js`.
+
 ### Mapas da cidade e do mundo em telas táteis (2026-12-12)
 
 Em telas com ponteiro tátil e até 820 px, os nomes dos locais usam unidades relativas ao
