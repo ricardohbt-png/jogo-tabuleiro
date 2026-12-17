@@ -22561,7 +22561,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                    if res == "equipped"
                    else f"🔨 **{p['name']}** comprou **{item['name']}** (guardada na bolsa).")
 
-        elif shop in ("mercador", "ferreiro_ammo"):
+        elif shop in ("mercador", "arcanus", "ferreiro_ammo"):
             loja_emoji = "🔨" if shop == "ferreiro_ammo" else "🛒"
             slot = item.get("item_slot", "bag")
             if slot == "ammo":
