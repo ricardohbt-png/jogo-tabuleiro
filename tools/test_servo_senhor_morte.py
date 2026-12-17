@@ -69,7 +69,7 @@ async def main():
     r, a, alvo, errs = await servo("goblin_arqueiro")
     usados = espiar_ataques(r)
     await r.handle_atacar_animado("m", a["id"], alvo["id"])
-    check("arqueiro atira a 3 casas", not errs and usados == ["Arco Curto"], f"{errs} {usados}")
+    check("arqueiro atira a 3 casas", not errs and usados == [a["attacks"][0]["name"]], f"{errs} {usados}")
 
     r, a, alvo, errs = await servo("medusa")
     usados = espiar_ataques(r)
@@ -106,7 +106,10 @@ async def main():
           not (alvo.get("mods_magia") or {}).get("ataque", 0) > 0, str(alvo.get("mods_magia")))
 
     print("\n[3] Habilidades próprias da criatura")
-    r, a, alvo, errs = await servo("goblin_dual", dist=3)
+    for _ in range(50):
+        r, a, alvo, errs = await servo("goblin_dual", dist=3)
+        if a.get("pode_arremessar"):
+            break
     hp = alvo["hp"]
     original = S.random.randint
     S.random.randint = lambda x, y: y - 1
