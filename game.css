@@ -1018,6 +1018,11 @@ input:focus { outline: none; border-color: var(--gold); }
 .cena-npc img.cena-mask{position:absolute;max-width:none;max-height:none;object-fit:fill;opacity:0;transition:opacity .16s ease;}
 .cena-npc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none;}
 .cena-npc span{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);max-width:145px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 6px;border-radius:4px;background:#120c09d9;border:1px solid #b89350;color:#ffe7ad;font-size:11px;opacity:0;transition:opacity .16s ease;}
+.pista-marca{font-style:normal;line-height:1;pointer-events:none;filter:drop-shadow(0 0 4px #ffd36b) drop-shadow(0 1px 2px #000);}
+.cena-npc>.pista-marca{position:absolute;left:50%;top:4px;transform:translateX(-50%);display:grid;place-items:center;width:clamp(28px,3.6vw,40px);height:clamp(28px,3.6vw,40px);font-size:clamp(16px,2.2vw,24px);border:2px solid #f4c867;border-radius:50%;background:#21180cee;box-shadow:0 0 12px 3px #f4c86799;filter:none;}
+.cena-dialogo-texto>.pista-marca{margin-inline-start:6px;}
+.worldmap-marker .wm-rose{position:relative;}
+.wm-rose>.pista-marca{position:absolute;right:-9px;top:-11px;display:grid;place-items:center;width:20px;height:20px;font-size:12px;border:1px solid #f4c867;border-radius:50%;background:#3a1408;box-shadow:0 0 8px 3px #f4c867aa;filter:none;}
 .cena-npc:hover,.cena-npc:focus-visible{filter:drop-shadow(0 0 8px #ffd36b);transform:scale(1.1);z-index:2;outline:0;}.cena-npc:hover img.cena-mask,.cena-npc:focus-visible img.cena-mask,.cena-npc:hover span,.cena-npc:focus-visible span{opacity:1;}
 .cena-back{align-self:flex-start;margin:0 0 7px;padding:5px 10px;border:1px solid #8b693a;border-radius:5px;background:#21170f;color:#f0c770;font:inherit;font-size:.8rem;cursor:pointer;}.cena-back:hover{background:#382714;}
 .cena-hint{margin:7px 0 0;text-align:center;color:var(--text2);font-size:.75rem;}.cena-dialogo{margin-top:9px;padding:9px 11px;border:1px solid #806037;border-radius:6px;background:#17100be8;color:#e7d8bc;font-size:.82rem;}.cena-dialogo b{color:#f0c770;}.cena-dialogo p{margin:4px 0 0;line-height:1.4;}.cena-vazia{padding:18px;text-align:center;color:var(--text2);}

@@ -1790,6 +1790,10 @@ longo, preservando a próxima recarga natural. Ícone transparente:
 
 ## Visão Geral
 
+### Marcas de pista (2026-12-17)
+
+❗ onde há conversa que leva a algo novo: ponto da cidade, personagem da cena, botão da conversa e cidade no mapa-múndi. O servidor decide (`_conversa_tem_pista`): conversa disponível agora que concede um fato que o grupo ainda não tem e que outra conversa (de qualquer cidade) ou um destino exige (`_fatos_que_abrem`). O autor ajusta por conversa com `pista`: `sempre`/`nunca` (editor de cidades; ausente = automático). Só booleanos `tem_pista` viajam; no mapa-múndi vale só cena ligada a um ponto. Cliente: `_marcaDePista`. Testes: `python -X utf8 tools/test_marcas_de_pista.py` e `node tools/test_marcas_de_pista_cliente.js`. Caderno de pistas e rumores ficam para as próximas etapas.
+
 ### Ambiente Bruma tenebrosa (2026-10-18)
 
 O preset autorado `bruma_tenebrosa` é cosmético e selecionável no editor de
