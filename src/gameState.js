@@ -2844,6 +2844,9 @@ const GS = (() => {
   function useWindLineWeapon(slot, targetId, targetPos) {
     send({ type: 'wind_line_weapon', slot, target_id: targetId, target_pos: targetPos });
   }
+  function useTempestadeStaff(slot, targetId, targetPos) {
+    send({ type: 'cajado_tempestade_weapon', slot, target_id: targetId, target_pos: targetPos });
+  }
   function useHorizonShockWeapon(targetId, targetPos) {
     send({ type: 'horizon_shock_weapon', target_id: targetId, target_pos: targetPos });
   }
@@ -5259,6 +5262,7 @@ const GS = (() => {
     throwWeapon,
     useLightningLineWeapon,
     useWindLineWeapon,
+    useTempestadeStaff,
     useHorizonShockWeapon,
     useThunderPulseWeapon,
     useSolarFlareWeapon,

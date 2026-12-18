@@ -354,13 +354,13 @@ window.LANG_CATALOGO = {
     "en": "Tall Grass",
     "pt": "Capim alto"
   },
-  "cat.decor.capim_seco.nome": {
-    "en": "Dry Grass",
-    "pt": "Capim seco"
-  },
   "cat.decor.capim_amarelado.nome": {
     "en": "Yellowed Grass",
     "pt": "Capim amarelado"
+  },
+  "cat.decor.capim_seco.nome": {
+    "en": "Dry Grass",
+    "pt": "Capim seco"
   },
   "cat.decor.carrinho_entregas.nome": {
     "en": "Delivery Cart",
@@ -2398,6 +2398,54 @@ window.LANG_CATALOGO = {
     "en": "Absinthe",
     "pt": "Absinto"
   },
+  "cat.item.adaga_retorno.desc": {
+    "en": "Returning Dagger: magical 1d4 piercing damage, using Strength or Dexterity. Can be used in the off hand and thrown up to 3 squares. It automatically returns to the thrower’s hand whether it hits or misses. Available to all six classes.",
+    "pt": "Adaga do Retorno: adaga mágica de 1d4 perfurante, usando Força ou Destreza; pode ser usada na mão secundária e arremessada até 3 casas. Retorna automaticamente à mão após o arremesso, acerte ou erre. Ferro encantado: retorna automaticamente à mão após ser arremessada, acertando ou errando. Disponível para todas as classes."
+  },
+  "cat.item.adaga_retorno.nome": {
+    "en": "Returning Dagger",
+    "pt": "Adaga do Retorno"
+  },
+  "cat.item.adaga_retorno_aco_damasco.desc": {
+    "en": "Damascus Steel Returning Dagger: magical 1d4 piercing damage, +1 to attack; returns after a throw whether it hits or misses. Damascus Steel tolerates 1 corrosion level without penalty. Available to all six classes.",
+    "pt": "Adaga do Retorno de Aço Damasco: adaga mágica de 1d4 perfurante, usando Força ou Destreza; pode ser usada na mão secundária e arremessada até 3 casas. Retorna automaticamente à mão após o arremesso, acerte ou erre. Aço Damasco: +1 no acerto; tolera 1 nível de corrosão sem penalidade. Disponível para todas as classes."
+  },
+  "cat.item.adaga_retorno_aco_damasco.nome": {
+    "en": "Damascus Steel Returning Dagger",
+    "pt": "Adaga do Retorno de Aço Damasco"
+  },
+  "cat.item.adaga_retorno_cristal_actus.desc": {
+    "en": "Actus Crystal Returning Dagger: magical 1d4 piercing damage with natural critical hits on 19–20; returns after a throw whether it hits or misses. Available to all six classes.",
+    "pt": "Adaga do Retorno de Cristal Actus: adaga mágica de 1d4 perfurante, usando Força ou Destreza; pode ser usada na mão secundária e arremessada até 3 casas. Retorna automaticamente à mão após o arremesso, acerte ou erre. Cristal Actus: bordas quase transparentes ampliam a margem de crítico para 19–20. Disponível para todas as classes."
+  },
+  "cat.item.adaga_retorno_cristal_actus.nome": {
+    "en": "Actus Crystal Returning Dagger",
+    "pt": "Adaga do Retorno de Cristal Actus"
+  },
+  "cat.item.adaga_retorno_liga_titanio.desc": {
+    "en": "Titanium Alloy Returning Dagger: magical 1d4 piercing damage; returns after a throw whether it hits or misses. It withstands 2 corrosion levels without penalty. Available to all six classes.",
+    "pt": "Adaga do Retorno de Liga de Titânio: adaga mágica de 1d4 perfurante, usando Força ou Destreza; pode ser usada na mão secundária e arremessada até 3 casas. Retorna automaticamente à mão após o arremesso, acerte ou erre. Liga de Titânio: tolera 2 níveis de corrosão sem penalidade. Disponível para todas as classes."
+  },
+  "cat.item.adaga_retorno_liga_titanio.nome": {
+    "en": "Titanium Alloy Returning Dagger",
+    "pt": "Adaga do Retorno de Liga de Titânio"
+  },
+  "cat.item.adaga_retorno_obsidiana_ferro.desc": {
+    "en": "Iron Obsidian Returning Dagger: magical 1d4 piercing damage, +1 damage; returns after a throw whether it hits or misses. The first corrosive strike destroys it. Available to all six classes.",
+    "pt": "Adaga do Retorno de Obsidiana de Ferro: adaga mágica de 1d4 perfurante, usando Força ou Destreza; pode ser usada na mão secundária e arremessada até 3 casas. Retorna automaticamente à mão após o arremesso, acerte ou erre. Obsidiana de Ferro: +1 de dano; o primeiro golpe corrosivo destrói a arma. Disponível para todas as classes."
+  },
+  "cat.item.adaga_retorno_obsidiana_ferro.nome": {
+    "en": "Iron Obsidian Returning Dagger",
+    "pt": "Adaga do Retorno de Obsidiana de Ferro"
+  },
+  "cat.item.adaga_retorno_prata.desc": {
+    "en": "Silver Returning Dagger: magical 1d4 piercing damage; returns after a throw whether it hits or misses. Silver can harm creatures resistant to normal weapons; it withstands 1 corrosion level without penalty and breaks at the second. Available to all six classes.",
+    "pt": "Adaga do Retorno de Prata: adaga mágica de 1d4 perfurante, usando Força ou Destreza; pode ser usada na mão secundária e arremessada até 3 casas. Retorna automaticamente à mão após o arremesso, acerte ou erre. Prata: fere criaturas resistentes a armas comuns; tolera 1 nível de corrosão sem penalidade e se parte no segundo. Disponível para todas as classes."
+  },
+  "cat.item.adaga_retorno_prata.nome": {
+    "en": "Silver Returning Dagger",
+    "pt": "Adaga do Retorno de Prata"
+  },
   "cat.item.agua_benta.nome": {
     "en": "Holy Water",
     "pt": "Água Benta"
@@ -2449,6 +2497,30 @@ window.LANG_CATALOGO = {
   "cat.item.alabarda_liga_titanio.nome": {
     "en": "Titanium Alloy Halberd",
     "pt": "Alabarda de Liga de Titânio"
+  },
+  "cat.item.alabarda_magica_mais_1.desc": {
+    "en": "Magical halberd with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 528 gold.",
+    "pt": "Alabarda: 1d10 de dano perfurante, usando Força. Alcance: 2 casas em linha reta. Requer as duas mãos. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.alabarda_magica_mais_1.nome": {
+    "en": "Halberd +1",
+    "pt": "Alabarda Mágica +1"
+  },
+  "cat.item.alabarda_magica_mais_2.desc": {
+    "en": "Magical halberd with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1528 gold.",
+    "pt": "Alabarda: 1d10 de dano perfurante, usando Força. Alcance: 2 casas em linha reta. Requer as duas mãos. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.alabarda_magica_mais_2.nome": {
+    "en": "Halberd +2",
+    "pt": "Alabarda Mágica +2"
+  },
+  "cat.item.alabarda_magica_mais_3.desc": {
+    "en": "Magical halberd with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3528 gold.",
+    "pt": "Alabarda: 1d10 de dano perfurante, usando Força. Alcance: 2 casas em linha reta. Requer as duas mãos. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.alabarda_magica_mais_3.nome": {
+    "en": "Halberd +3",
+    "pt": "Alabarda Mágica +3"
   },
   "cat.item.alabarda_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Halberd: 1d10 piercing damage, using Strength. Range: 2 squares in a straight line. Requires both hands. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
@@ -2810,6 +2882,30 @@ window.LANG_CATALOGO = {
     "en": "Black Ash Shortbow",
     "pt": "Arco Curto de Freixo Negro"
   },
+  "cat.item.arco_curto_magica_mais_1.desc": {
+    "en": "Magical shortbow with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 512 gold.",
+    "pt": "Arco Curto: 1d6 de dano perfurante, usando Destreza. Alcance: 6 casas em linha reta ou 3 na diagonal. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.arco_curto_magica_mais_1.nome": {
+    "en": "Shortbow +1",
+    "pt": "Arco Curto Mágica +1"
+  },
+  "cat.item.arco_curto_magica_mais_2.desc": {
+    "en": "Magical shortbow with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1512 gold.",
+    "pt": "Arco Curto: 1d6 de dano perfurante, usando Destreza. Alcance: 6 casas em linha reta ou 3 na diagonal. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.arco_curto_magica_mais_2.nome": {
+    "en": "Shortbow +2",
+    "pt": "Arco Curto Mágica +2"
+  },
+  "cat.item.arco_curto_magica_mais_3.desc": {
+    "en": "Magical shortbow with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3512 gold.",
+    "pt": "Arco Curto: 1d6 de dano perfurante, usando Destreza. Alcance: 6 casas em linha reta ou 3 na diagonal. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.arco_curto_magica_mais_3.nome": {
+    "en": "Shortbow +3",
+    "pt": "Arco Curto Mágica +3"
+  },
   "cat.item.armadura_bronze_bastiao_dourado.desc": {
     "en": "Magical bronze armor: grants +5 AC and reduces each instance of physical damage received by 2 while equipped.",
     "pt": "Armadura de bronze mágica: concede +5 CA e reduz em 2 cada instância de dano físico recebido enquanto equipada."
@@ -2885,6 +2981,14 @@ window.LANG_CATALOGO = {
   "cat.item.banquete_viagem.nome": {
     "en": "Travel Banquet",
     "pt": "Banquete de Viagem"
+  },
+  "cat.item.bastao_inverno_eterno.desc": {
+    "en": "Legendary magical staff dealing 1d6 bludgeoning damage using Strength or Dexterity. Grants +2 to attack rolls, damage, and spell save DC, plus resistance to cold damage. While equipped, Mages and Clerics may cast Winter's Call and Freezing Ray once every 10 rounds each, spending the normal spell slot. If the wielder knows the cast spell, they may empower it: Freezing Ray deals +2d8 cold damage or Winter's Call gains 2 squares of area.",
+    "pt": "Raridade: Lendária. Bastão mágico de 1d6 contundente usando Força ou Destreza, com +2 no acerto, +2 no dano, +2 na CD das magias e resistência a dano de frio. Enquanto equipado, permite conjurar Chamado do Inverno e Raio Congelante, cada um uma vez a cada 10 rodadas, gastando o espaço de magia normal. Se o personagem já conhecer a magia escolhida, pode fortalecer essa conjuração: Raio Congelante causa +2d8 de frio ou Chamado do Inverno amplia a área em 2 casas. Uso exclusivo de Mago e Clérigo."
+  },
+  "cat.item.bastao_inverno_eterno.nome": {
+    "en": "Staff of Eternal Winter",
+    "pt": "Bastão do Inverno Eterno"
   },
   "cat.item.bastsword.desc": {
     "en": "Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 19–20.",
@@ -2982,6 +3086,30 @@ window.LANG_CATALOGO = {
     "en": "Magic Titanium Alloy Bastard Sword +1",
     "pt": "Espada Bastarda de Liga de Titânio Mágico +1"
   },
+  "cat.item.bastsword_magica_mais_1.desc": {
+    "en": "Magical bastard sword with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 525 gold.",
+    "pt": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.bastsword_magica_mais_1.nome": {
+    "en": "Bastard Sword +1",
+    "pt": "Espada Bastarda Mágica +1"
+  },
+  "cat.item.bastsword_magica_mais_2.desc": {
+    "en": "Magical bastard sword with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1525 gold.",
+    "pt": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.bastsword_magica_mais_2.nome": {
+    "en": "Bastard Sword +2",
+    "pt": "Espada Bastarda Mágica +2"
+  },
+  "cat.item.bastsword_magica_mais_3.desc": {
+    "en": "Magical bastard sword with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3525 gold.",
+    "pt": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.bastsword_magica_mais_3.nome": {
+    "en": "Bastard Sword +3",
+    "pt": "Espada Bastarda Mágica +3"
+  },
   "cat.item.bastsword_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Bastard Sword: 1d10 slashing damage, using Strength. Natural critical on 19–20. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Espada Bastarda de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
@@ -3077,6 +3205,30 @@ window.LANG_CATALOGO = {
   "cat.item.besta_freixo_negro.nome": {
     "en": "Black Ash Crossbow",
     "pt": "Besta de Freixo Negro"
+  },
+  "cat.item.besta_magica_mais_1.desc": {
+    "en": "Magical crossbow with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 518 gold.",
+    "pt": "Besta: 1d8 de dano perfurante, usando Destreza. Alcance: 8 casas em linha reta. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.besta_magica_mais_1.nome": {
+    "en": "Crossbow +1",
+    "pt": "Besta Mágica +1"
+  },
+  "cat.item.besta_magica_mais_2.desc": {
+    "en": "Magical crossbow with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1518 gold.",
+    "pt": "Besta: 1d8 de dano perfurante, usando Destreza. Alcance: 8 casas em linha reta. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.besta_magica_mais_2.nome": {
+    "en": "Crossbow +2",
+    "pt": "Besta Mágica +2"
+  },
+  "cat.item.besta_magica_mais_3.desc": {
+    "en": "Magical crossbow with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3518 gold.",
+    "pt": "Besta: 1d8 de dano perfurante, usando Destreza. Alcance: 8 casas em linha reta. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.besta_magica_mais_3.nome": {
+    "en": "Crossbow +3",
+    "pt": "Besta Mágica +3"
   },
   "cat.item.besta_pesada.desc": {
     "en": "Heavy Crossbow: a nonmagical weapon dealing 1d10 piercing damage using Dexterity, with a range of 12 squares in a straight orthogonal line. Requires two hands, accepts all bolt types, and is exclusive to Warriors, Paladins, Clerics, and Rogues.",
@@ -3210,6 +3362,38 @@ window.LANG_CATALOGO = {
     "en": "Crystal Ball of Clairvoyance",
     "pt": "Bola de Cristal da Clarividência"
   },
+  "cat.item.bolsa_bugigangas_avancada.desc": {
+    "en": "Stores up to 6 traps of each of 6 types after a successful disarm. Each stored charge lets you place that trap type without paying gold.",
+    "pt": "Guarda automaticamente até 6 armadilhas de cada um de 6 tipos diferentes após desarmá-las. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro."
+  },
+  "cat.item.bolsa_bugigangas_avancada.nome": {
+    "en": "Deadly Trinkets Satchel (Advanced)",
+    "pt": "Bolsa de Bugigangas Mortais Avançada"
+  },
+  "cat.item.bolsa_bugigangas_intermediaria.desc": {
+    "en": "Stores up to 4 traps of each of 4 types after a successful disarm. Each stored charge lets you place that trap type without paying gold.",
+    "pt": "Guarda automaticamente até 4 armadilhas de cada um de 4 tipos diferentes após desarmá-las. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro."
+  },
+  "cat.item.bolsa_bugigangas_intermediaria.nome": {
+    "en": "Deadly Trinkets Satchel (Intermediate)",
+    "pt": "Bolsa de Bugigangas Mortais Intermediária"
+  },
+  "cat.item.bolsa_bugigangas_pequena.desc": {
+    "en": "Stores up to 2 traps of one type after a successful disarm. Each stored charge lets you place that trap type without paying gold.",
+    "pt": "Guarda automaticamente até 2 armadilhas de um único tipo após desarmá-las com sucesso. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro."
+  },
+  "cat.item.bolsa_bugigangas_pequena.nome": {
+    "en": "Deadly Trinkets Satchel (Small)",
+    "pt": "Bolsa de Bugigangas Mortais Pequena"
+  },
+  "cat.item.bolsa_bugigangas_simples.desc": {
+    "en": "Stores up to 4 traps of each of 2 types after a successful disarm. Each stored charge lets you place that trap type without paying gold.",
+    "pt": "Guarda automaticamente até 4 armadilhas de cada um de 2 tipos diferentes após desarmá-las. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro."
+  },
+  "cat.item.bolsa_bugigangas_simples.nome": {
+    "en": "Deadly Trinkets Satchel (Simple)",
+    "pt": "Bolsa de Bugigangas Mortais Simples"
+  },
   "cat.item.bomba_flash.nome": {
     "en": "Flash Bomb",
     "pt": "Bomba de Flash"
@@ -3273,6 +3457,30 @@ window.LANG_CATALOGO = {
   "cat.item.bordao_magica.nome": {
     "en": "Magic Quarterstaff +1",
     "pt": "Bordão Mágica +1"
+  },
+  "cat.item.bordao_magica_mais_1.desc": {
+    "en": "Magical quarterstaff with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 508 gold.",
+    "pt": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.bordao_magica_mais_1.nome": {
+    "en": "Quarterstaff +1",
+    "pt": "Bordão Mágica +1"
+  },
+  "cat.item.bordao_magica_mais_2.desc": {
+    "en": "Magical quarterstaff with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1508 gold.",
+    "pt": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.bordao_magica_mais_2.nome": {
+    "en": "Quarterstaff +2",
+    "pt": "Bordão Mágica +2"
+  },
+  "cat.item.bordao_magica_mais_3.desc": {
+    "en": "Magical quarterstaff with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3508 gold.",
+    "pt": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.bordao_magica_mais_3.nome": {
+    "en": "Quarterstaff +3",
+    "pt": "Bordão Mágica +3"
   },
   "cat.item.bordao_prata.desc": {
     "en": "Silver Quarterstaff: 1d6 bludgeoning damage, using Strength or Dexterity. On a natural 20, the target makes a Fortitude save or is stunned. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
@@ -3342,6 +3550,14 @@ window.LANG_CATALOGO = {
     "en": "Stoneguard Boots",
     "pt": "Botas da Guarda de Pedra"
   },
+  "cat.item.botas_investida.desc": {
+    "en": "After moving 1 to 3 tiles in a straight line on your turn, your next successful melee attack deals +1d4 damage and pushes the target 1 tile. Misses do not consume the effect. 5-round cooldown. Usable by every hero.",
+    "pt": "Após avançar de 1 a 3 casas em linha reta no seu turno, seu próximo ataque corpo a corpo que acertar causa +1d4 de dano e empurra o alvo 1 casa. Erros não consomem o efeito. Recarga de 5 rodadas. Uso de todos os heróis."
+  },
+  "cat.item.botas_investida.nome": {
+    "en": "Charging Boots",
+    "pt": "Botas de Investida"
+  },
   "cat.item.botas_passada_flamejante.desc": {
     "en": "After moving on your turn, your first successful melee attack deals +1d4 fire damage. Misses do not consume the effect. 4-round cooldown; reactions do not trigger it. The movement trail is visual only.",
     "pt": "Depois de se mover no seu turno, seu primeiro ataque corpo a corpo que acertar causa +1d4 de dano de fogo. Erros não consomem o efeito. Recarga de 4 rodadas; reações não ativam. O rastro de fogo durante o movimento é apenas visual."
@@ -3349,14 +3565,6 @@ window.LANG_CATALOGO = {
   "cat.item.botas_passada_flamejante.nome": {
     "en": "Flamebound Stride Boots",
     "pt": "Botas da Passada Flamejante"
-  },
-  "cat.item.botas_investida.desc": {
-    "en": "After moving 1 to 3 tiles in a straight line on your turn, your next successful melee attack deals +1d4 damage and pushes the target 1 tile. Misses do not consume the effect. 5-round cooldown. Usable by every hero.",
-    "pt": "Após avançar de 1 a 3 casas em linha reta no seu turno, seu próximo ataque corpo a corpo que acertar causa +1d4 de dano e empurra o alvo 1 casa. Erros não consomem o efeito. Recarga de 5 rodadas. Pode ser usada por todos os heróis."
-  },
-  "cat.item.botas_investida.nome": {
-    "en": "Charging Boots",
-    "pt": "Botas de Investida"
   },
   "cat.item.botas_passo_espectral.desc": {
     "en": "+1 movement while equipped. Grants Ghost Step: for 1d4 rounds, +2 movement and lets you move through object-occupied tiles (not walls or creatures). Costs 4 hunger/4 thirst; 5-round cooldown.",
@@ -3610,6 +3818,30 @@ window.LANG_CATALOGO = {
     "en": "Bronze Armor of Damascus Steel",
     "pt": "Armadura de Bronze de Aço Damasco"
   },
+  "cat.item.bronze_armor_aco_damasco_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+6 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Bronze de Aço Damasco: armadura mundana com CA +5. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +1 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.bronze_armor_aco_damasco_magica_mais_1.nome": {
+    "en": "Bronze Armor of Damascus Steel +1",
+    "pt": "Armadura de Bronze de Aço Damasco Mágica +1"
+  },
+  "cat.item.bronze_armor_aco_damasco_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+7 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Bronze de Aço Damasco: armadura mundana com CA +5. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +2 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.bronze_armor_aco_damasco_magica_mais_2.nome": {
+    "en": "Bronze Armor of Damascus Steel +2",
+    "pt": "Armadura de Bronze de Aço Damasco Mágica +2"
+  },
+  "cat.item.bronze_armor_aco_damasco_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+8 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Bronze de Aço Damasco: armadura mundana com CA +5. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +3 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.bronze_armor_aco_damasco_magica_mais_3.nome": {
+    "en": "Bronze Armor of Damascus Steel +3",
+    "pt": "Armadura de Bronze de Aço Damasco Mágica +3"
+  },
   "cat.item.bronze_armor_liga_titanio.desc": {
     "en": "Bronze Armor of Titanium Alloy: nonmagical armor with AC +5. It withstands 2 corrosion levels without penalty; the next three levels impose the normal penalties and level 6 destroys it. It also reduces each instance of physical damage received by 1 while equipped, stacking with other damage reduction.",
     "pt": "Armadura de Bronze de Liga de Titânio: armadura mundana com CA +5. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada."
@@ -3618,6 +3850,54 @@ window.LANG_CATALOGO = {
     "en": "Bronze Armor of Titanium Alloy",
     "pt": "Armadura de Bronze de Liga de Titânio"
   },
+  "cat.item.bronze_armor_liga_titanio_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+6 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Bronze de Liga de Titânio: armadura mundana com CA +5. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +1 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.bronze_armor_liga_titanio_magica_mais_1.nome": {
+    "en": "Bronze Armor of Titanium Alloy +1",
+    "pt": "Armadura de Bronze de Liga de Titânio Mágica +1"
+  },
+  "cat.item.bronze_armor_liga_titanio_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+7 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Bronze de Liga de Titânio: armadura mundana com CA +5. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +2 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.bronze_armor_liga_titanio_magica_mais_2.nome": {
+    "en": "Bronze Armor of Titanium Alloy +2",
+    "pt": "Armadura de Bronze de Liga de Titânio Mágica +2"
+  },
+  "cat.item.bronze_armor_liga_titanio_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+8 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Bronze de Liga de Titânio: armadura mundana com CA +5. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +3 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.bronze_armor_liga_titanio_magica_mais_3.nome": {
+    "en": "Bronze Armor of Titanium Alloy +3",
+    "pt": "Armadura de Bronze de Liga de Titânio Mágica +3"
+  },
+  "cat.item.bronze_armor_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+6 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +1 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.bronze_armor_magica_mais_1.nome": {
+    "en": "Bronze Armor +1",
+    "pt": "Armadura de Bronze Mágica +1"
+  },
+  "cat.item.bronze_armor_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+7 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +2 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.bronze_armor_magica_mais_2.nome": {
+    "en": "Bronze Armor +2",
+    "pt": "Armadura de Bronze Mágica +2"
+  },
+  "cat.item.bronze_armor_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+8 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +3 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.bronze_armor_magica_mais_3.nome": {
+    "en": "Bronze Armor +3",
+    "pt": "Armadura de Bronze Mágica +3"
+  },
   "cat.item.bronze_armor_obsidiana_ferro.desc": {
     "en": "Bronze Armor of Iron Obsidian: nonmagical armor that grants AC +6. Its brittle structure has only one total corrosion level; the first corrosive strike destroys it.",
     "pt": "Armadura de Bronze de Obsidiana de Ferro: armadura mundana que concede +6 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói."
@@ -3625,6 +3905,30 @@ window.LANG_CATALOGO = {
   "cat.item.bronze_armor_obsidiana_ferro.nome": {
     "en": "Bronze Armor of Iron Obsidian",
     "pt": "Armadura de Bronze de Obsidiana de Ferro"
+  },
+  "cat.item.bronze_armor_obsidiana_ferro_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+7 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Bronze de Obsidiana de Ferro: armadura mundana que concede +6 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +1 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.bronze_armor_obsidiana_ferro_magica_mais_1.nome": {
+    "en": "Bronze Armor of Iron Obsidian +1",
+    "pt": "Armadura de Bronze de Obsidiana de Ferro Mágica +1"
+  },
+  "cat.item.bronze_armor_obsidiana_ferro_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+8 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Bronze de Obsidiana de Ferro: armadura mundana que concede +6 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +2 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.bronze_armor_obsidiana_ferro_magica_mais_2.nome": {
+    "en": "Bronze Armor of Iron Obsidian +2",
+    "pt": "Armadura de Bronze de Obsidiana de Ferro Mágica +2"
+  },
+  "cat.item.bronze_armor_obsidiana_ferro_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+9 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Bronze de Obsidiana de Ferro: armadura mundana que concede +6 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +3 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.bronze_armor_obsidiana_ferro_magica_mais_3.nome": {
+    "en": "Bronze Armor of Iron Obsidian +3",
+    "pt": "Armadura de Bronze de Obsidiana de Ferro Mágica +3"
   },
   "cat.item.cajado_madeira.desc": {
     "en": "Wooden Staff: 1d6 bludgeoning damage, using Strength or Dexterity. Range: any adjacent square.",
@@ -3641,6 +3945,54 @@ window.LANG_CATALOGO = {
   "cat.item.cajado_madeira_basalto_oxis.nome": {
     "en": "Oxis Basalt Wooden Staff",
     "pt": "Cajado de Madeira de Basalto Óxis"
+  },
+  "cat.item.cajado_madeira_magica_mais_1.desc": {
+    "en": "Magical wooden staff with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 510 gold.",
+    "pt": "Cajado de Madeira: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.cajado_madeira_magica_mais_1.nome": {
+    "en": "Wooden Staff +1",
+    "pt": "Cajado de Madeira Mágica +1"
+  },
+  "cat.item.cajado_madeira_magica_mais_2.desc": {
+    "en": "Magical wooden staff with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1510 gold.",
+    "pt": "Cajado de Madeira: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.cajado_madeira_magica_mais_2.nome": {
+    "en": "Wooden Staff +2",
+    "pt": "Cajado de Madeira Mágica +2"
+  },
+  "cat.item.cajado_madeira_magica_mais_3.desc": {
+    "en": "Magical wooden staff with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3510 gold.",
+    "pt": "Cajado de Madeira: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.cajado_madeira_magica_mais_3.nome": {
+    "en": "Wooden Staff +3",
+    "pt": "Cajado de Madeira Mágica +3"
+  },
+  "cat.item.cajado_olhar_astral.desc": {
+    "en": "Very rare magical staff dealing 1d6 bludgeoning damage using Strength or Dexterity. Grants +1 to attack rolls and damage, and +1 to spell save DC while equipped. Usable by Mages and Clerics.",
+    "pt": "Raridade: Muito rara. Cajado mágico de 1d6 contundente, usando Força ou Destreza, com +1 no acerto, +1 no dano e +1 na CD das magias enquanto equipado. Uso exclusivo de Mago e Clérigo."
+  },
+  "cat.item.cajado_olhar_astral.nome": {
+    "en": "Staff of Astral Sight",
+    "pt": "Cajado do Olhar Astral"
+  },
+  "cat.item.cajado_olhar_astral_mais_2.desc": {
+    "en": "Legendary upgraded staff dealing 1d6 bludgeoning damage using Strength or Dexterity. Grants +2 to attack rolls and damage, and +2 to spell save DC while equipped. Usable by Mages and Clerics.",
+    "pt": "Raridade: Lendária. Versão aprimorada do Cajado do Olhar Astral: causa 1d6 contundente usando Força ou Destreza, concede +2 no acerto, +2 no dano e +2 na CD das magias enquanto equipado. Uso exclusivo de Mago e Clérigo."
+  },
+  "cat.item.cajado_olhar_astral_mais_2.nome": {
+    "en": "Staff of Astral Sight +2",
+    "pt": "Cajado do Olhar Astral +2"
+  },
+  "cat.item.cajado_tempestade.desc": {
+    "en": "Legendary magical staff dealing 1d6 bludgeoning damage using Strength or Dexterity, with +1 to attack rolls and damage. Once every 15 rounds, fires a lightning ray along a 4-square path using the ricochet rule of the Lightning spell. Each impact deals 2d8 lightning damage (Reflex DC 13 halves); repeated crossings can strike a creature again. Water conducts the discharge to nearby creatures. Mage only.",
+    "pt": "Raridade: Lendária. Cajado mágico de 1d6 contundente, usando Força ou Destreza, com +1 no acerto e no dano. Uma vez a cada 15 rodadas, dispara um raio elétrico de até 4 casas que ricocheteia em paredes e bordas, causando 2d8 por impacto (Reflexos CD 13 reduz à metade). Impactos repetidos podem atingir novamente a mesma criatura. Se o caminho atravessar água, a eletricidade se espalha pela água conforme a reação Choque. Uso exclusivo de Mago."
+  },
+  "cat.item.cajado_tempestade.nome": {
+    "en": "Staff of the Storm",
+    "pt": "Cajado da Tempestade"
   },
   "cat.item.caldo_revigorante.desc": {
     "en": "Portable nourishing broth. Restores 5 HP, 10 hunger, and 10 thirst.",
@@ -3702,6 +4054,30 @@ window.LANG_CATALOGO = {
     "en": "Chainmail of Damascus Steel",
     "pt": "Cota de Malha de Aço Damasco"
   },
+  "cat.item.chainmail_aco_damasco_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+5 total). It preserves the source armor's other effects and properties.",
+    "pt": "Cota de Malha de Aço Damasco: armadura mundana com CA +4. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +1 CA (CA total +5); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.chainmail_aco_damasco_magica_mais_1.nome": {
+    "en": "Chainmail of Damascus Steel +1",
+    "pt": "Cota de Malha de Aço Damasco Mágica +1"
+  },
+  "cat.item.chainmail_aco_damasco_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+6 total). It preserves the source armor's other effects and properties.",
+    "pt": "Cota de Malha de Aço Damasco: armadura mundana com CA +4. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +2 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.chainmail_aco_damasco_magica_mais_2.nome": {
+    "en": "Chainmail of Damascus Steel +2",
+    "pt": "Cota de Malha de Aço Damasco Mágica +2"
+  },
+  "cat.item.chainmail_aco_damasco_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+7 total). It preserves the source armor's other effects and properties.",
+    "pt": "Cota de Malha de Aço Damasco: armadura mundana com CA +4. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +3 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.chainmail_aco_damasco_magica_mais_3.nome": {
+    "en": "Chainmail of Damascus Steel +3",
+    "pt": "Cota de Malha de Aço Damasco Mágica +3"
+  },
   "cat.item.chainmail_liga_titanio.desc": {
     "en": "Chainmail of Titanium Alloy: nonmagical armor with AC +4. It withstands 2 corrosion levels without penalty; the next three levels impose the normal penalties and level 6 destroys it. It also reduces each instance of physical damage received by 1 while equipped, stacking with other damage reduction.",
     "pt": "Cota de Malha de Liga de Titânio: armadura mundana com CA +4. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada."
@@ -3710,6 +4086,54 @@ window.LANG_CATALOGO = {
     "en": "Chainmail of Titanium Alloy",
     "pt": "Cota de Malha de Liga de Titânio"
   },
+  "cat.item.chainmail_liga_titanio_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+5 total). It preserves the source armor's other effects and properties.",
+    "pt": "Cota de Malha de Liga de Titânio: armadura mundana com CA +4. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +1 CA (CA total +5); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.chainmail_liga_titanio_magica_mais_1.nome": {
+    "en": "Chainmail of Titanium Alloy +1",
+    "pt": "Cota de Malha de Liga de Titânio Mágica +1"
+  },
+  "cat.item.chainmail_liga_titanio_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+6 total). It preserves the source armor's other effects and properties.",
+    "pt": "Cota de Malha de Liga de Titânio: armadura mundana com CA +4. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +2 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.chainmail_liga_titanio_magica_mais_2.nome": {
+    "en": "Chainmail of Titanium Alloy +2",
+    "pt": "Cota de Malha de Liga de Titânio Mágica +2"
+  },
+  "cat.item.chainmail_liga_titanio_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+7 total). It preserves the source armor's other effects and properties.",
+    "pt": "Cota de Malha de Liga de Titânio: armadura mundana com CA +4. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +3 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.chainmail_liga_titanio_magica_mais_3.nome": {
+    "en": "Chainmail of Titanium Alloy +3",
+    "pt": "Cota de Malha de Liga de Titânio Mágica +3"
+  },
+  "cat.item.chainmail_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+5 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +1 CA (CA total +5); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.chainmail_magica_mais_1.nome": {
+    "en": "Chainmail +1",
+    "pt": "Cota de Malha Mágica +1"
+  },
+  "cat.item.chainmail_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+6 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +2 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.chainmail_magica_mais_2.nome": {
+    "en": "Chainmail +2",
+    "pt": "Cota de Malha Mágica +2"
+  },
+  "cat.item.chainmail_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+7 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +3 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.chainmail_magica_mais_3.nome": {
+    "en": "Chainmail +3",
+    "pt": "Cota de Malha Mágica +3"
+  },
   "cat.item.chainmail_obsidiana_ferro.desc": {
     "en": "Chainmail of Iron Obsidian: nonmagical armor that grants AC +5. Its brittle structure has only one total corrosion level; the first corrosive strike destroys it.",
     "pt": "Cota de Malha de Obsidiana de Ferro: armadura mundana que concede +5 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói."
@@ -3717,6 +4141,30 @@ window.LANG_CATALOGO = {
   "cat.item.chainmail_obsidiana_ferro.nome": {
     "en": "Chainmail of Iron Obsidian",
     "pt": "Cota de Malha de Obsidiana de Ferro"
+  },
+  "cat.item.chainmail_obsidiana_ferro_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+6 total). It preserves the source armor's other effects and properties.",
+    "pt": "Cota de Malha de Obsidiana de Ferro: armadura mundana que concede +5 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +1 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.chainmail_obsidiana_ferro_magica_mais_1.nome": {
+    "en": "Chainmail of Iron Obsidian +1",
+    "pt": "Cota de Malha de Obsidiana de Ferro Mágica +1"
+  },
+  "cat.item.chainmail_obsidiana_ferro_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+7 total). It preserves the source armor's other effects and properties.",
+    "pt": "Cota de Malha de Obsidiana de Ferro: armadura mundana que concede +5 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +2 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.chainmail_obsidiana_ferro_magica_mais_2.nome": {
+    "en": "Chainmail of Iron Obsidian +2",
+    "pt": "Cota de Malha de Obsidiana de Ferro Mágica +2"
+  },
+  "cat.item.chainmail_obsidiana_ferro_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+8 total). It preserves the source armor's other effects and properties.",
+    "pt": "Cota de Malha de Obsidiana de Ferro: armadura mundana que concede +5 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +3 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.chainmail_obsidiana_ferro_magica_mais_3.nome": {
+    "en": "Chainmail of Iron Obsidian +3",
+    "pt": "Cota de Malha de Obsidiana de Ferro Mágica +3"
   },
   "cat.item.chapeu_arquimago.desc": {
     "en": "Grants one extra 1st-circle spell slot with its own 20-round recharge. Stacks with the Arcane Staff.",
@@ -3854,6 +4302,30 @@ window.LANG_CATALOGO = {
     "en": "Magic Whip +1",
     "pt": "Chicote Mágica +1"
   },
+  "cat.item.chicote_magica_mais_1.desc": {
+    "en": "Magical whip with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 508 gold.",
+    "pt": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.chicote_magica_mais_1.nome": {
+    "en": "Whip +1",
+    "pt": "Chicote Mágica +1"
+  },
+  "cat.item.chicote_magica_mais_2.desc": {
+    "en": "Magical whip with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1508 gold.",
+    "pt": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.chicote_magica_mais_2.nome": {
+    "en": "Whip +2",
+    "pt": "Chicote Mágica +2"
+  },
+  "cat.item.chicote_magica_mais_3.desc": {
+    "en": "Magical whip with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3508 gold.",
+    "pt": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.chicote_magica_mais_3.nome": {
+    "en": "Whip +3",
+    "pt": "Chicote Mágica +3"
+  },
   "cat.item.chicote_prata.desc": {
     "en": "Silver Whip: 1d4 slashing damage, using Dexterity. Range: 2 squares in a straight line. Can be used in the off hand for an extra attack, replacing the shield. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
     "pt": "Chicote de Prata: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Prata: suporta 1 nível de corrosão sem penalidade e é destruída no segundo, podendo causar dano a inimigos resistentes a armas normais."
@@ -3942,14 +4414,6 @@ window.LANG_CATALOGO = {
     "en": "Arcane Circlet",
     "pt": "Tiara Arcana"
   },
-  "cat.item.tiara_arcana_aprimorada.desc": {
-    "en": "+2 Armor Class and +5 maximum Hit Points while equipped. Usable by Mage, Cleric, Rogue, Ranger and Bard.",
-    "pt": "+2 de Classe de Armadura e +5 de vida máxima enquanto equipada. Uso exclusivo de Mago, Clérigo, Ladino, Patrulheiro e Bardo."
-  },
-  "cat.item.tiara_arcana_aprimorada.nome": {
-    "en": "Empowered Arcane Circlet",
-    "pt": "Tiara Arcana Aprimorada"
-  },
   "cat.item.cirio_alva.desc": {
     "en": "While equipped in the shield hand, grants +1 vision and continuously reveals shadow-hidden creatures to the party within 3 squares of the bearer. Requires line of sight and does not end concealment; the target becomes hidden again outside the radius. Usable by all heroes.",
     "pt": "Enquanto equipado na mão do escudo, concede +1 casa de visão e revela continuamente para o grupo criaturas ocultas nas sombras num raio de 3 casas ao redor do portador. A revelação respeita linha de visão e não encerra a ocultação; o alvo volta a ficar oculto ao sair do raio."
@@ -3973,6 +4437,30 @@ window.LANG_CATALOGO = {
   "cat.item.cloak.nome": {
     "en": "Cloak",
     "pt": "Manto"
+  },
+  "cat.item.cloak_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+2 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +1 CA (CA total +2); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.cloak_magica_mais_1.nome": {
+    "en": "Cloak +1",
+    "pt": "Manto Mágica +1"
+  },
+  "cat.item.cloak_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+3 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +2 CA (CA total +3); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.cloak_magica_mais_2.nome": {
+    "en": "Cloak +2",
+    "pt": "Manto Mágica +2"
+  },
+  "cat.item.cloak_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+4 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +3 CA (CA total +4); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.cloak_magica_mais_3.nome": {
+    "en": "Cloak +3",
+    "pt": "Manto Mágica +3"
   },
   "cat.item.cola_alquimica.nome": {
     "en": "Alchemical Glue",
@@ -4046,54 +4534,6 @@ window.LANG_CATALOGO = {
     "en": "Dagger",
     "pt": "Adaga"
   },
-  "cat.item.adaga_retorno.desc": {
-    "en": "Returning Dagger: magical 1d4 piercing damage, using Strength or Dexterity. Can be used in the off hand and thrown up to 3 squares. It automatically returns to the thrower’s hand whether it hits or misses. Available to all six classes.",
-    "pt": "Adaga do Retorno: adaga mágica de 1d4 perfurante, usando Força ou Destreza. Pode ser usada na mão secundária e arremessada até 3 casas. Retorna automaticamente à mão de quem a arremessou, acerte ou erre. Disponível para as seis classes."
-  },
-  "cat.item.adaga_retorno.nome": {
-    "en": "Returning Dagger",
-    "pt": "Adaga do Retorno"
-  },
-  "cat.item.adaga_retorno_prata.desc": {
-    "en": "Silver Returning Dagger: magical 1d4 piercing damage; returns after a throw whether it hits or misses. Silver can harm creatures resistant to normal weapons; it withstands 1 corrosion level without penalty and breaks at the second. Available to all six classes.",
-    "pt": "Adaga do Retorno de Prata: adaga mágica de 1d4 perfurante; retorna após o arremesso, acerte ou erre. A prata fere criaturas resistentes a armas comuns, tolera 1 nível de corrosão sem penalidade e se parte no segundo. Disponível para as seis classes."
-  },
-  "cat.item.adaga_retorno_prata.nome": {
-    "en": "Silver Returning Dagger",
-    "pt": "Adaga do Retorno de Prata"
-  },
-  "cat.item.adaga_retorno_aco_damasco.desc": {
-    "en": "Damascus Steel Returning Dagger: magical 1d4 piercing damage, +1 to attack; returns after a throw whether it hits or misses. Damascus Steel tolerates 1 corrosion level without penalty. Available to all six classes.",
-    "pt": "Adaga do Retorno de Aço Damasco: adaga mágica de 1d4 perfurante, +1 no acerto; retorna após o arremesso, acerte ou erre. O Aço Damasco tolera 1 nível de corrosão sem penalidade. Disponível para as seis classes."
-  },
-  "cat.item.adaga_retorno_aco_damasco.nome": {
-    "en": "Damascus Steel Returning Dagger",
-    "pt": "Adaga do Retorno de Aço Damasco"
-  },
-  "cat.item.adaga_retorno_obsidiana_ferro.desc": {
-    "en": "Iron Obsidian Returning Dagger: magical 1d4 piercing damage, +1 damage; returns after a throw whether it hits or misses. The first corrosive strike destroys it. Available to all six classes.",
-    "pt": "Adaga do Retorno de Obsidiana de Ferro: adaga mágica de 1d4 perfurante, +1 de dano; retorna após o arremesso, acerte ou erre. O primeiro golpe corrosivo a destrói. Disponível para as seis classes."
-  },
-  "cat.item.adaga_retorno_obsidiana_ferro.nome": {
-    "en": "Iron Obsidian Returning Dagger",
-    "pt": "Adaga do Retorno de Obsidiana de Ferro"
-  },
-  "cat.item.adaga_retorno_liga_titanio.desc": {
-    "en": "Titanium Alloy Returning Dagger: magical 1d4 piercing damage; returns after a throw whether it hits or misses. It withstands 2 corrosion levels without penalty. Available to all six classes.",
-    "pt": "Adaga do Retorno de Liga de Titânio: adaga mágica de 1d4 perfurante; retorna após o arremesso, acerte ou erre. Tolera 2 níveis de corrosão sem penalidade. Disponível para as seis classes."
-  },
-  "cat.item.adaga_retorno_liga_titanio.nome": {
-    "en": "Titanium Alloy Returning Dagger",
-    "pt": "Adaga do Retorno de Liga de Titânio"
-  },
-  "cat.item.adaga_retorno_cristal_actus.desc": {
-    "en": "Actus Crystal Returning Dagger: magical 1d4 piercing damage with natural critical hits on 19–20; returns after a throw whether it hits or misses. Available to all six classes.",
-    "pt": "Adaga do Retorno de Cristal Actus: adaga mágica de 1d4 perfurante, com crítico natural em 19–20; retorna após o arremesso, acerte ou erre. Disponível para as seis classes."
-  },
-  "cat.item.adaga_retorno_cristal_actus.nome": {
-    "en": "Actus Crystal Returning Dagger",
-    "pt": "Adaga do Retorno de Cristal Actus"
-  },
   "cat.item.dagger_aco_damasco.desc": {
     "en": "Damascus Steel Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Nonmagical Damascus Steel variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
     "pt": "Adaga de Aço Damasco: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Variante não mágica de Aço Damasco; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
@@ -4149,6 +4589,30 @@ window.LANG_CATALOGO = {
   "cat.item.dagger_magica.nome": {
     "en": "Magic Dagger +1",
     "pt": "Adaga Mágica +1"
+  },
+  "cat.item.dagger_magica_mais_1.desc": {
+    "en": "Magical dagger with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 505 gold.",
+    "pt": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.dagger_magica_mais_1.nome": {
+    "en": "Dagger +1",
+    "pt": "Adaga Mágica +1"
+  },
+  "cat.item.dagger_magica_mais_2.desc": {
+    "en": "Magical dagger with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1505 gold.",
+    "pt": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.dagger_magica_mais_2.nome": {
+    "en": "Dagger +2",
+    "pt": "Adaga Mágica +2"
+  },
+  "cat.item.dagger_magica_mais_3.desc": {
+    "en": "Magical dagger with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3505 gold.",
+    "pt": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.dagger_magica_mais_3.nome": {
+    "en": "Dagger +3",
+    "pt": "Adaga Mágica +3"
   },
   "cat.item.dagger_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Dagger: 1d4 piercing damage, using Strength or Dexterity. Can also be thrown up to 3 squares. Can be used in the off hand for an extra attack, replacing the shield. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
@@ -4250,6 +4714,30 @@ window.LANG_CATALOGO = {
     "en": "Large Shield of Damascus Steel",
     "pt": "Escudo Grande de Aço Damasco"
   },
+  "cat.item.escudo_g_aco_damasco_magico_mais_1.desc": {
+    "en": "Magical shield with an additional +1 AC (+3 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Aço Damasco: escudo mundano que mantém CA +2 e redução base 2. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +1 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_g_aco_damasco_magico_mais_1.nome": {
+    "en": "Large Shield of Damascus Steel +1",
+    "pt": "Escudo Grande de Aço Damasco Mágico +1"
+  },
+  "cat.item.escudo_g_aco_damasco_magico_mais_2.desc": {
+    "en": "Magical shield with an additional +2 AC (+4 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Aço Damasco: escudo mundano que mantém CA +2 e redução base 2. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +2 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_g_aco_damasco_magico_mais_2.nome": {
+    "en": "Large Shield of Damascus Steel +2",
+    "pt": "Escudo Grande de Aço Damasco Mágico +2"
+  },
+  "cat.item.escudo_g_aco_damasco_magico_mais_3.desc": {
+    "en": "Magical shield with an additional +3 AC (+5 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Aço Damasco: escudo mundano que mantém CA +2 e redução base 2. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +3 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_g_aco_damasco_magico_mais_3.nome": {
+    "en": "Large Shield of Damascus Steel +3",
+    "pt": "Escudo Grande de Aço Damasco Mágico +3"
+  },
   "cat.item.escudo_g_liga_titanio.desc": {
     "en": "Mundane shield. Grants +2 AC and reduces each incoming damage instance by 2. Tolerates 2 corrosion levels without penalty; the next 3 levels apply normal penalties, and the shield breaks on level 6. Also reduces each instance of physical damage by 1; this stacks with other reductions.",
     "pt": "Escudo Grande de Liga de Titânio: escudo mundano com CA +2 e redução base 2. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções."
@@ -4258,6 +4746,54 @@ window.LANG_CATALOGO = {
     "en": "Large Shield of Titanium Alloy",
     "pt": "Escudo Grande de Liga de Titânio"
   },
+  "cat.item.escudo_g_liga_titanio_magico_mais_1.desc": {
+    "en": "Magical shield with an additional +1 AC (+3 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Liga de Titânio: escudo mundano com CA +2 e redução base 2. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +1 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_g_liga_titanio_magico_mais_1.nome": {
+    "en": "Large Shield of Titanium Alloy +1",
+    "pt": "Escudo Grande de Liga de Titânio Mágico +1"
+  },
+  "cat.item.escudo_g_liga_titanio_magico_mais_2.desc": {
+    "en": "Magical shield with an additional +2 AC (+4 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Liga de Titânio: escudo mundano com CA +2 e redução base 2. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +2 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_g_liga_titanio_magico_mais_2.nome": {
+    "en": "Large Shield of Titanium Alloy +2",
+    "pt": "Escudo Grande de Liga de Titânio Mágico +2"
+  },
+  "cat.item.escudo_g_liga_titanio_magico_mais_3.desc": {
+    "en": "Magical shield with an additional +3 AC (+5 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Liga de Titânio: escudo mundano com CA +2 e redução base 2. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +3 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_g_liga_titanio_magico_mais_3.nome": {
+    "en": "Large Shield of Titanium Alloy +3",
+    "pt": "Escudo Grande de Liga de Titânio Mágico +3"
+  },
+  "cat.item.escudo_g_magico_mais_1.desc": {
+    "en": "Magical shield with an additional +1 AC (+3 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Bônus de CA +2. Reduz em 2 o dano de cada ataque ou efeito de dano recebido, sem limite por rodada. Também reduz dano de magias e armadilhas; quando um sucesso em Reflexos reduzir o dano à metade, aplique primeiro a metade e depois esta redução. Encantamento mágico adicional de +1 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_g_magico_mais_1.nome": {
+    "en": "Large Shield +1",
+    "pt": "Escudo Grande Mágico +1"
+  },
+  "cat.item.escudo_g_magico_mais_2.desc": {
+    "en": "Magical shield with an additional +2 AC (+4 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Bônus de CA +2. Reduz em 2 o dano de cada ataque ou efeito de dano recebido, sem limite por rodada. Também reduz dano de magias e armadilhas; quando um sucesso em Reflexos reduzir o dano à metade, aplique primeiro a metade e depois esta redução. Encantamento mágico adicional de +2 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_g_magico_mais_2.nome": {
+    "en": "Large Shield +2",
+    "pt": "Escudo Grande Mágico +2"
+  },
+  "cat.item.escudo_g_magico_mais_3.desc": {
+    "en": "Magical shield with an additional +3 AC (+5 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Bônus de CA +2. Reduz em 2 o dano de cada ataque ou efeito de dano recebido, sem limite por rodada. Também reduz dano de magias e armadilhas; quando um sucesso em Reflexos reduzir o dano à metade, aplique primeiro a metade e depois esta redução. Encantamento mágico adicional de +3 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_g_magico_mais_3.nome": {
+    "en": "Large Shield +3",
+    "pt": "Escudo Grande Mágico +3"
+  },
   "cat.item.escudo_g_obsidiana_ferro.desc": {
     "en": "Mundane shield. Grants +3 AC and reduces each incoming damage instance by 2. Its fragile structure means the first corrosive hit destroys it.",
     "pt": "Escudo Grande de Obsidiana de Ferro: escudo mundano que concede CA +3. Obsidiana de Ferro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo."
@@ -4265,6 +4801,30 @@ window.LANG_CATALOGO = {
   "cat.item.escudo_g_obsidiana_ferro.nome": {
     "en": "Large Shield of Iron Obsidian",
     "pt": "Escudo Grande de Obsidiana de Ferro"
+  },
+  "cat.item.escudo_g_obsidiana_ferro_magico_mais_1.desc": {
+    "en": "Magical shield with an additional +1 AC (+4 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Obsidiana de Ferro: escudo mundano que concede CA +3. Obsidiana de Ferro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +1 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_g_obsidiana_ferro_magico_mais_1.nome": {
+    "en": "Large Shield of Iron Obsidian +1",
+    "pt": "Escudo Grande de Obsidiana de Ferro Mágico +1"
+  },
+  "cat.item.escudo_g_obsidiana_ferro_magico_mais_2.desc": {
+    "en": "Magical shield with an additional +2 AC (+5 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Obsidiana de Ferro: escudo mundano que concede CA +3. Obsidiana de Ferro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +2 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_g_obsidiana_ferro_magico_mais_2.nome": {
+    "en": "Large Shield of Iron Obsidian +2",
+    "pt": "Escudo Grande de Obsidiana de Ferro Mágico +2"
+  },
+  "cat.item.escudo_g_obsidiana_ferro_magico_mais_3.desc": {
+    "en": "Magical shield with an additional +3 AC (+6 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Obsidiana de Ferro: escudo mundano que concede CA +3. Obsidiana de Ferro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +3 CA (CA total +6); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_g_obsidiana_ferro_magico_mais_3.nome": {
+    "en": "Large Shield of Iron Obsidian +3",
+    "pt": "Escudo Grande de Obsidiana de Ferro Mágico +3"
   },
   "cat.item.escudo_g_retalhacao_trovejante.desc": {
     "en": "Magical large metal shield: +3 AC and damage reduction 2. Manto de Raios (main action): for 5 rounds, every creature that hits you with an attack takes 1d6 lightning damage. 20-round cooldown; activation costs 1 hunger and 1 thirst.",
@@ -4298,6 +4858,30 @@ window.LANG_CATALOGO = {
     "en": "Reinforced Large Wooden Shield of Red Cedar",
     "pt": "Escudo Grande de Madeira Reforçado de Cedro Rubro"
   },
+  "cat.item.escudo_madeira_grande_cedro_rubro_magico_mais_1.desc": {
+    "en": "Magical shield with an additional +1 AC (+4 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Madeira Reforçado de Cedro Rubro: escudo mundano que concede CA +3. Cedro Rubro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +1 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_madeira_grande_cedro_rubro_magico_mais_1.nome": {
+    "en": "Large Reinforced Wooden Shield of Red Cedar +1",
+    "pt": "Escudo Grande de Madeira Reforçado de Cedro Rubro Mágico +1"
+  },
+  "cat.item.escudo_madeira_grande_cedro_rubro_magico_mais_2.desc": {
+    "en": "Magical shield with an additional +2 AC (+5 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Madeira Reforçado de Cedro Rubro: escudo mundano que concede CA +3. Cedro Rubro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +2 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_madeira_grande_cedro_rubro_magico_mais_2.nome": {
+    "en": "Large Reinforced Wooden Shield of Red Cedar +2",
+    "pt": "Escudo Grande de Madeira Reforçado de Cedro Rubro Mágico +2"
+  },
+  "cat.item.escudo_madeira_grande_cedro_rubro_magico_mais_3.desc": {
+    "en": "Magical shield with an additional +3 AC (+6 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Madeira Reforçado de Cedro Rubro: escudo mundano que concede CA +3. Cedro Rubro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +3 CA (CA total +6); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_madeira_grande_cedro_rubro_magico_mais_3.nome": {
+    "en": "Large Reinforced Wooden Shield of Red Cedar +3",
+    "pt": "Escudo Grande de Madeira Reforçado de Cedro Rubro Mágico +3"
+  },
   "cat.item.escudo_madeira_grande_cerne_tita.desc": {
     "en": "Mundane shield. Grants +2 AC and reduces each incoming damage instance by 1. Tolerates 2 corrosion levels without penalty; the next 3 levels apply normal penalties, and the shield breaks on level 6. Also reduces each instance of physical damage by 1; this stacks with other reductions.",
     "pt": "Escudo Grande de Madeira Reforçado de Cerne de Titã: escudo mundano com CA +2 e redução base 1. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções."
@@ -4306,6 +4890,30 @@ window.LANG_CATALOGO = {
     "en": "Reinforced Large Wooden Shield of Titanheart Wood",
     "pt": "Escudo Grande de Madeira Reforçado de Cerne de Titã"
   },
+  "cat.item.escudo_madeira_grande_cerne_tita_magico_mais_1.desc": {
+    "en": "Magical shield with an additional +1 AC (+3 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Madeira Reforçado de Cerne de Titã: escudo mundano com CA +2 e redução base 1. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +1 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_madeira_grande_cerne_tita_magico_mais_1.nome": {
+    "en": "Large Reinforced Wooden Shield of Titanheart +1",
+    "pt": "Escudo Grande de Madeira Reforçado de Cerne de Titã Mágico +1"
+  },
+  "cat.item.escudo_madeira_grande_cerne_tita_magico_mais_2.desc": {
+    "en": "Magical shield with an additional +2 AC (+4 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Madeira Reforçado de Cerne de Titã: escudo mundano com CA +2 e redução base 1. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +2 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_madeira_grande_cerne_tita_magico_mais_2.nome": {
+    "en": "Large Reinforced Wooden Shield of Titanheart +2",
+    "pt": "Escudo Grande de Madeira Reforçado de Cerne de Titã Mágico +2"
+  },
+  "cat.item.escudo_madeira_grande_cerne_tita_magico_mais_3.desc": {
+    "en": "Magical shield with an additional +3 AC (+5 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Madeira Reforçado de Cerne de Titã: escudo mundano com CA +2 e redução base 1. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +3 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_madeira_grande_cerne_tita_magico_mais_3.nome": {
+    "en": "Large Reinforced Wooden Shield of Titanheart +3",
+    "pt": "Escudo Grande de Madeira Reforçado de Cerne de Titã Mágico +3"
+  },
   "cat.item.escudo_madeira_grande_freixo_negro.desc": {
     "en": "Mundane shield. Grants +2 AC and reduces each incoming damage instance by 1. Tolerates 1 corrosion level without penalty; the next 2 levels apply normal penalties, and the shield breaks on level 4.",
     "pt": "Escudo Grande de Madeira Reforçado de Freixo Negro: escudo mundano que mantém CA +2 e redução base 1. Freixo Negro tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte."
@@ -4313,6 +4921,54 @@ window.LANG_CATALOGO = {
   "cat.item.escudo_madeira_grande_freixo_negro.nome": {
     "en": "Reinforced Large Wooden Shield of Black Ash",
     "pt": "Escudo Grande de Madeira Reforçado de Freixo Negro"
+  },
+  "cat.item.escudo_madeira_grande_freixo_negro_magico_mais_1.desc": {
+    "en": "Magical shield with an additional +1 AC (+3 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Madeira Reforçado de Freixo Negro: escudo mundano que mantém CA +2 e redução base 1. Freixo Negro tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +1 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_madeira_grande_freixo_negro_magico_mais_1.nome": {
+    "en": "Large Reinforced Wooden Shield of Black Ash +1",
+    "pt": "Escudo Grande de Madeira Reforçado de Freixo Negro Mágico +1"
+  },
+  "cat.item.escudo_madeira_grande_freixo_negro_magico_mais_2.desc": {
+    "en": "Magical shield with an additional +2 AC (+4 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Madeira Reforçado de Freixo Negro: escudo mundano que mantém CA +2 e redução base 1. Freixo Negro tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +2 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_madeira_grande_freixo_negro_magico_mais_2.nome": {
+    "en": "Large Reinforced Wooden Shield of Black Ash +2",
+    "pt": "Escudo Grande de Madeira Reforçado de Freixo Negro Mágico +2"
+  },
+  "cat.item.escudo_madeira_grande_freixo_negro_magico_mais_3.desc": {
+    "en": "Magical shield with an additional +3 AC (+5 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Grande de Madeira Reforçado de Freixo Negro: escudo mundano que mantém CA +2 e redução base 1. Freixo Negro tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +3 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_madeira_grande_freixo_negro_magico_mais_3.nome": {
+    "en": "Large Reinforced Wooden Shield of Black Ash +3",
+    "pt": "Escudo Grande de Madeira Reforçado de Freixo Negro Mágico +3"
+  },
+  "cat.item.escudo_madeira_grande_magico_mais_1.desc": {
+    "en": "Magical shield with an additional +1 AC (+3 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo grande de madeira reforçado. Concede +2 CA e reduz em 1 cada instância de dano recebido. Pode ser usado por Clérigo, Guerreiro e Paladino; pode ser corroído pelo Devorador Orgânico. Encantamento mágico adicional de +1 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_madeira_grande_magico_mais_1.nome": {
+    "en": "Large Reinforced Wooden Shield +1",
+    "pt": "Escudo Grande de Madeira Reforçado Mágico +1"
+  },
+  "cat.item.escudo_madeira_grande_magico_mais_2.desc": {
+    "en": "Magical shield with an additional +2 AC (+4 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo grande de madeira reforçado. Concede +2 CA e reduz em 1 cada instância de dano recebido. Pode ser usado por Clérigo, Guerreiro e Paladino; pode ser corroído pelo Devorador Orgânico. Encantamento mágico adicional de +2 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_madeira_grande_magico_mais_2.nome": {
+    "en": "Large Reinforced Wooden Shield +2",
+    "pt": "Escudo Grande de Madeira Reforçado Mágico +2"
+  },
+  "cat.item.escudo_madeira_grande_magico_mais_3.desc": {
+    "en": "Magical shield with an additional +3 AC (+5 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo grande de madeira reforçado. Concede +2 CA e reduz em 1 cada instância de dano recebido. Pode ser usado por Clérigo, Guerreiro e Paladino; pode ser corroído pelo Devorador Orgânico. Encantamento mágico adicional de +3 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_madeira_grande_magico_mais_3.nome": {
+    "en": "Large Reinforced Wooden Shield +3",
+    "pt": "Escudo Grande de Madeira Reforçado Mágico +3"
   },
   "cat.item.escudo_madeira_retalhacao_trovejante.desc": {
     "en": "Magical large wooden shield: +3 AC and damage reduction 1. Manto de Raios (main action): for 5 rounds, every creature that hits you with an attack takes 1d6 lightning damage. 20-round cooldown; activation costs 1 hunger and 1 thirst. Can be corroded by the Organic Devourer.",
@@ -4346,6 +5002,30 @@ window.LANG_CATALOGO = {
     "en": "Small Shield of Red Cedar",
     "pt": "Escudo Pequeno de Cedro Rubro"
   },
+  "cat.item.escudo_p_cedro_rubro_magico_mais_1.desc": {
+    "en": "Magical shield with an additional +1 AC (+3 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Pequeno de Cedro Rubro: escudo mundano que concede CA +2. Cedro Rubro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +1 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_p_cedro_rubro_magico_mais_1.nome": {
+    "en": "Small Shield of Red Cedar +1",
+    "pt": "Escudo Pequeno de Cedro Rubro Mágico +1"
+  },
+  "cat.item.escudo_p_cedro_rubro_magico_mais_2.desc": {
+    "en": "Magical shield with an additional +2 AC (+4 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Pequeno de Cedro Rubro: escudo mundano que concede CA +2. Cedro Rubro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +2 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_p_cedro_rubro_magico_mais_2.nome": {
+    "en": "Small Shield of Red Cedar +2",
+    "pt": "Escudo Pequeno de Cedro Rubro Mágico +2"
+  },
+  "cat.item.escudo_p_cedro_rubro_magico_mais_3.desc": {
+    "en": "Magical shield with an additional +3 AC (+5 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Pequeno de Cedro Rubro: escudo mundano que concede CA +2. Cedro Rubro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +3 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_p_cedro_rubro_magico_mais_3.nome": {
+    "en": "Small Shield of Red Cedar +3",
+    "pt": "Escudo Pequeno de Cedro Rubro Mágico +3"
+  },
   "cat.item.escudo_p_cerne_tita.desc": {
     "en": "Mundane shield. Grants +1 AC and reduces each incoming damage instance by 1. Tolerates 2 corrosion levels without penalty; the next 3 levels apply normal penalties, and the shield breaks on level 6. The small shield gains no extra physical damage reduction.",
     "pt": "Escudo Pequeno de Cerne de Titã: escudo mundano com CA +1 e redução base 1. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. O modelo pequeno não recebe redução física adicional."
@@ -4354,6 +5034,30 @@ window.LANG_CATALOGO = {
     "en": "Small Shield of Titanheart Wood",
     "pt": "Escudo Pequeno de Cerne de Titã"
   },
+  "cat.item.escudo_p_cerne_tita_magico_mais_1.desc": {
+    "en": "Magical shield with an additional +1 AC (+2 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Pequeno de Cerne de Titã: escudo mundano com CA +1 e redução base 1. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. O modelo pequeno não recebe redução física adicional. Encantamento mágico adicional de +1 CA (CA total +2); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_p_cerne_tita_magico_mais_1.nome": {
+    "en": "Small Shield of Titanheart +1",
+    "pt": "Escudo Pequeno de Cerne de Titã Mágico +1"
+  },
+  "cat.item.escudo_p_cerne_tita_magico_mais_2.desc": {
+    "en": "Magical shield with an additional +2 AC (+3 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Pequeno de Cerne de Titã: escudo mundano com CA +1 e redução base 1. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. O modelo pequeno não recebe redução física adicional. Encantamento mágico adicional de +2 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_p_cerne_tita_magico_mais_2.nome": {
+    "en": "Small Shield of Titanheart +2",
+    "pt": "Escudo Pequeno de Cerne de Titã Mágico +2"
+  },
+  "cat.item.escudo_p_cerne_tita_magico_mais_3.desc": {
+    "en": "Magical shield with an additional +3 AC (+4 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Pequeno de Cerne de Titã: escudo mundano com CA +1 e redução base 1. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. O modelo pequeno não recebe redução física adicional. Encantamento mágico adicional de +3 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_p_cerne_tita_magico_mais_3.nome": {
+    "en": "Small Shield of Titanheart +3",
+    "pt": "Escudo Pequeno de Cerne de Titã Mágico +3"
+  },
   "cat.item.escudo_p_freixo_negro.desc": {
     "en": "Mundane shield. Grants +1 AC and reduces each incoming damage instance by 1. Tolerates 1 corrosion level without penalty; the next 2 levels apply normal penalties, and the shield breaks on level 4.",
     "pt": "Escudo Pequeno de Freixo Negro: escudo mundano que mantém CA +1 e redução base 1. Freixo Negro tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte."
@@ -4361,6 +5065,54 @@ window.LANG_CATALOGO = {
   "cat.item.escudo_p_freixo_negro.nome": {
     "en": "Small Shield of Black Ash",
     "pt": "Escudo Pequeno de Freixo Negro"
+  },
+  "cat.item.escudo_p_freixo_negro_magico_mais_1.desc": {
+    "en": "Magical shield with an additional +1 AC (+2 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Pequeno de Freixo Negro: escudo mundano que mantém CA +1 e redução base 1. Freixo Negro tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +1 CA (CA total +2); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_p_freixo_negro_magico_mais_1.nome": {
+    "en": "Small Shield of Black Ash +1",
+    "pt": "Escudo Pequeno de Freixo Negro Mágico +1"
+  },
+  "cat.item.escudo_p_freixo_negro_magico_mais_2.desc": {
+    "en": "Magical shield with an additional +2 AC (+3 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Pequeno de Freixo Negro: escudo mundano que mantém CA +1 e redução base 1. Freixo Negro tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +2 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_p_freixo_negro_magico_mais_2.nome": {
+    "en": "Small Shield of Black Ash +2",
+    "pt": "Escudo Pequeno de Freixo Negro Mágico +2"
+  },
+  "cat.item.escudo_p_freixo_negro_magico_mais_3.desc": {
+    "en": "Magical shield with an additional +3 AC (+4 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Pequeno de Freixo Negro: escudo mundano que mantém CA +1 e redução base 1. Freixo Negro tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +3 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_p_freixo_negro_magico_mais_3.nome": {
+    "en": "Small Shield of Black Ash +3",
+    "pt": "Escudo Pequeno de Freixo Negro Mágico +3"
+  },
+  "cat.item.escudo_p_magico_mais_1.desc": {
+    "en": "Magical shield with an additional +1 AC (+2 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Bônus de CA +1. Reduz em 1 o dano de cada ataque ou efeito de dano recebido, sem limite por rodada. Também reduz dano de magias e armadilhas; quando um sucesso em Reflexos reduzir o dano à metade, aplique primeiro a metade e depois esta redução. Encantamento mágico adicional de +1 CA (CA total +2); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_p_magico_mais_1.nome": {
+    "en": "Small Shield +1",
+    "pt": "Escudo Pequeno Mágico +1"
+  },
+  "cat.item.escudo_p_magico_mais_2.desc": {
+    "en": "Magical shield with an additional +2 AC (+3 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Bônus de CA +1. Reduz em 1 o dano de cada ataque ou efeito de dano recebido, sem limite por rodada. Também reduz dano de magias e armadilhas; quando um sucesso em Reflexos reduzir o dano à metade, aplique primeiro a metade e depois esta redução. Encantamento mágico adicional de +2 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_p_magico_mais_2.nome": {
+    "en": "Small Shield +2",
+    "pt": "Escudo Pequeno Mágico +2"
+  },
+  "cat.item.escudo_p_magico_mais_3.desc": {
+    "en": "Magical shield with an additional +3 AC (+4 total). It retains damage reduction 1, corrosion rules, and other properties of its source shield.",
+    "pt": "Bônus de CA +1. Reduz em 1 o dano de cada ataque ou efeito de dano recebido, sem limite por rodada. Também reduz dano de magias e armadilhas; quando um sucesso em Reflexos reduzir o dano à metade, aplique primeiro a metade e depois esta redução. Encantamento mágico adicional de +3 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_p_magico_mais_3.nome": {
+    "en": "Small Shield +3",
+    "pt": "Escudo Pequeno Mágico +3"
   },
   "cat.item.escudo_p_retalhacao_trovejante.desc": {
     "en": "Magical small shield: +2 AC and damage reduction 1. Manto de Raios (main action): for 5 rounds, every creature that hits you with an attack takes 1d6 lightning damage. 20-round cooldown; activation costs 1 hunger and 1 thirst.",
@@ -4394,6 +5146,30 @@ window.LANG_CATALOGO = {
     "en": "Roman Tower Shield of Damascus Steel",
     "pt": "Escudo Torre Romano de Aço Damasco"
   },
+  "cat.item.escudo_torre_aco_damasco_magico_mais_1.desc": {
+    "en": "Magical shield with an additional +1 AC (+4 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Torre Romano de Aço Damasco: escudo mundano que mantém CA +3 e redução base 2. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +1 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_torre_aco_damasco_magico_mais_1.nome": {
+    "en": "Roman Tower Shield of Damascus Steel +1",
+    "pt": "Escudo Torre Romano de Aço Damasco Mágico +1"
+  },
+  "cat.item.escudo_torre_aco_damasco_magico_mais_2.desc": {
+    "en": "Magical shield with an additional +2 AC (+5 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Torre Romano de Aço Damasco: escudo mundano que mantém CA +3 e redução base 2. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +2 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_torre_aco_damasco_magico_mais_2.nome": {
+    "en": "Roman Tower Shield of Damascus Steel +2",
+    "pt": "Escudo Torre Romano de Aço Damasco Mágico +2"
+  },
+  "cat.item.escudo_torre_aco_damasco_magico_mais_3.desc": {
+    "en": "Magical shield with an additional +3 AC (+6 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Torre Romano de Aço Damasco: escudo mundano que mantém CA +3 e redução base 2. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +3 CA (CA total +6); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_torre_aco_damasco_magico_mais_3.nome": {
+    "en": "Roman Tower Shield of Damascus Steel +3",
+    "pt": "Escudo Torre Romano de Aço Damasco Mágico +3"
+  },
   "cat.item.escudo_torre_liga_titanio.desc": {
     "en": "Mundane shield. Grants +3 AC and reduces each incoming damage instance by 2. Tolerates 2 corrosion levels without penalty; the next 3 levels apply normal penalties, and the shield breaks on level 6. Also reduces each instance of physical damage by 1; this stacks with other reductions.",
     "pt": "Escudo Torre Romano de Liga de Titânio: escudo mundano com CA +3 e redução base 2. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções."
@@ -4402,6 +5178,54 @@ window.LANG_CATALOGO = {
     "en": "Roman Tower Shield of Titanium Alloy",
     "pt": "Escudo Torre Romano de Liga de Titânio"
   },
+  "cat.item.escudo_torre_liga_titanio_magico_mais_1.desc": {
+    "en": "Magical shield with an additional +1 AC (+4 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Torre Romano de Liga de Titânio: escudo mundano com CA +3 e redução base 2. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +1 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_torre_liga_titanio_magico_mais_1.nome": {
+    "en": "Roman Tower Shield of Titanium Alloy +1",
+    "pt": "Escudo Torre Romano de Liga de Titânio Mágico +1"
+  },
+  "cat.item.escudo_torre_liga_titanio_magico_mais_2.desc": {
+    "en": "Magical shield with an additional +2 AC (+5 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Torre Romano de Liga de Titânio: escudo mundano com CA +3 e redução base 2. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +2 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_torre_liga_titanio_magico_mais_2.nome": {
+    "en": "Roman Tower Shield of Titanium Alloy +2",
+    "pt": "Escudo Torre Romano de Liga de Titânio Mágico +2"
+  },
+  "cat.item.escudo_torre_liga_titanio_magico_mais_3.desc": {
+    "en": "Magical shield with an additional +3 AC (+6 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Torre Romano de Liga de Titânio: escudo mundano com CA +3 e redução base 2. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +3 CA (CA total +6); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_torre_liga_titanio_magico_mais_3.nome": {
+    "en": "Roman Tower Shield of Titanium Alloy +3",
+    "pt": "Escudo Torre Romano de Liga de Titânio Mágico +3"
+  },
+  "cat.item.escudo_torre_magico_mais_1.desc": {
+    "en": "Magical shield with an additional +1 AC (+4 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo torre metálico, exclusivo do Paladino. Concede +3 CA e reduz em 2 cada instância de dano recebido. Pode ser corroído pelo Devorador de Metal. Encantamento mágico adicional de +1 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_torre_magico_mais_1.nome": {
+    "en": "Roman Tower Shield +1",
+    "pt": "Escudo Torre Romano Mágico +1"
+  },
+  "cat.item.escudo_torre_magico_mais_2.desc": {
+    "en": "Magical shield with an additional +2 AC (+5 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo torre metálico, exclusivo do Paladino. Concede +3 CA e reduz em 2 cada instância de dano recebido. Pode ser corroído pelo Devorador de Metal. Encantamento mágico adicional de +2 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_torre_magico_mais_2.nome": {
+    "en": "Roman Tower Shield +2",
+    "pt": "Escudo Torre Romano Mágico +2"
+  },
+  "cat.item.escudo_torre_magico_mais_3.desc": {
+    "en": "Magical shield with an additional +3 AC (+6 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo torre metálico, exclusivo do Paladino. Concede +3 CA e reduz em 2 cada instância de dano recebido. Pode ser corroído pelo Devorador de Metal. Encantamento mágico adicional de +3 CA (CA total +6); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_torre_magico_mais_3.nome": {
+    "en": "Roman Tower Shield +3",
+    "pt": "Escudo Torre Romano Mágico +3"
+  },
   "cat.item.escudo_torre_obsidiana_ferro.desc": {
     "en": "Mundane shield. Grants +4 AC and reduces each incoming damage instance by 2. Its fragile structure means the first corrosive hit destroys it.",
     "pt": "Escudo Torre Romano de Obsidiana de Ferro: escudo mundano que concede CA +4. Obsidiana de Ferro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo."
@@ -4409,6 +5233,30 @@ window.LANG_CATALOGO = {
   "cat.item.escudo_torre_obsidiana_ferro.nome": {
     "en": "Roman Tower Shield of Iron Obsidian",
     "pt": "Escudo Torre Romano de Obsidiana de Ferro"
+  },
+  "cat.item.escudo_torre_obsidiana_ferro_magico_mais_1.desc": {
+    "en": "Magical shield with an additional +1 AC (+5 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Torre Romano de Obsidiana de Ferro: escudo mundano que concede CA +4. Obsidiana de Ferro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +1 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_torre_obsidiana_ferro_magico_mais_1.nome": {
+    "en": "Roman Tower Shield of Iron Obsidian +1",
+    "pt": "Escudo Torre Romano de Obsidiana de Ferro Mágico +1"
+  },
+  "cat.item.escudo_torre_obsidiana_ferro_magico_mais_2.desc": {
+    "en": "Magical shield with an additional +2 AC (+6 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Torre Romano de Obsidiana de Ferro: escudo mundano que concede CA +4. Obsidiana de Ferro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +2 CA (CA total +6); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_torre_obsidiana_ferro_magico_mais_2.nome": {
+    "en": "Roman Tower Shield of Iron Obsidian +2",
+    "pt": "Escudo Torre Romano de Obsidiana de Ferro Mágico +2"
+  },
+  "cat.item.escudo_torre_obsidiana_ferro_magico_mais_3.desc": {
+    "en": "Magical shield with an additional +3 AC (+7 total). It retains damage reduction 2, corrosion rules, and other properties of its source shield.",
+    "pt": "Escudo Torre Romano de Obsidiana de Ferro: escudo mundano que concede CA +4. Obsidiana de Ferro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +3 CA (CA total +7); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+  },
+  "cat.item.escudo_torre_obsidiana_ferro_magico_mais_3.nome": {
+    "en": "Roman Tower Shield of Iron Obsidian +3",
+    "pt": "Escudo Torre Romano de Obsidiana de Ferro Mágico +3"
   },
   "cat.item.escudo_torre_vinculo_espinhoso.desc": {
     "en": "Magical metal tower shield, Paladin only: +4 AC and damage reduction 2. Grants the Cursed Bond of Pain without using a spell slot; it keeps the normal Will save, four-bond limit, and -1 penalty to the target's next attack. This shield's bond lasts 5 rounds; cooldown 25 rounds. Activation costs 1 hunger and 1 thirst. Can be corroded by the Metal Devourer.",
@@ -4473,6 +5321,30 @@ window.LANG_CATALOGO = {
   "cat.item.espada2m_magica.nome": {
     "en": "Magic Two-Handed Sword +1",
     "pt": "Espada de 2 Mãos Mágica +1"
+  },
+  "cat.item.espada2m_magica_mais_1.desc": {
+    "en": "Magical greatsword with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 535 gold.",
+    "pt": "Espada de 2 Mãos: 2d6 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 19–20. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.espada2m_magica_mais_1.nome": {
+    "en": "Greatsword +1",
+    "pt": "Espada de 2 Mãos Mágica +1"
+  },
+  "cat.item.espada2m_magica_mais_2.desc": {
+    "en": "Magical greatsword with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1535 gold.",
+    "pt": "Espada de 2 Mãos: 2d6 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 19–20. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.espada2m_magica_mais_2.nome": {
+    "en": "Greatsword +2",
+    "pt": "Espada de 2 Mãos Mágica +2"
+  },
+  "cat.item.espada2m_magica_mais_3.desc": {
+    "en": "Magical greatsword with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3535 gold.",
+    "pt": "Espada de 2 Mãos: 2d6 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 19–20. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.espada2m_magica_mais_3.nome": {
+    "en": "Greatsword +3",
+    "pt": "Espada de 2 Mãos Mágica +3"
   },
   "cat.item.espada2m_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Two-Handed Sword: 2d6 slashing damage, using Strength. Requires both hands. Natural critical on 19–20. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
@@ -4738,6 +5610,30 @@ window.LANG_CATALOGO = {
     "en": "Full Plate Armor of Damascus Steel",
     "pt": "Armadura Completa de Aço Damasco"
   },
+  "cat.item.fullplate_aco_damasco_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+9 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura Completa de Aço Damasco: armadura mundana com CA +8. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +1 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.fullplate_aco_damasco_magica_mais_1.nome": {
+    "en": "Full Plate Armor of Damascus Steel +1",
+    "pt": "Armadura Completa de Aço Damasco Mágica +1"
+  },
+  "cat.item.fullplate_aco_damasco_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+10 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura Completa de Aço Damasco: armadura mundana com CA +8. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +2 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.fullplate_aco_damasco_magica_mais_2.nome": {
+    "en": "Full Plate Armor of Damascus Steel +2",
+    "pt": "Armadura Completa de Aço Damasco Mágica +2"
+  },
+  "cat.item.fullplate_aco_damasco_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+11 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura Completa de Aço Damasco: armadura mundana com CA +8. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +3 CA (CA total +11); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.fullplate_aco_damasco_magica_mais_3.nome": {
+    "en": "Full Plate Armor of Damascus Steel +3",
+    "pt": "Armadura Completa de Aço Damasco Mágica +3"
+  },
   "cat.item.fullplate_liga_titanio.desc": {
     "en": "Full Plate Armor of Titanium Alloy: nonmagical armor with AC +8. It withstands 2 corrosion levels without penalty; the next three levels impose the normal penalties and level 6 destroys it. It also reduces each instance of physical damage received by 1 while equipped, stacking with other damage reduction.",
     "pt": "Armadura Completa de Liga de Titânio: armadura mundana com CA +8. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada."
@@ -4746,6 +5642,54 @@ window.LANG_CATALOGO = {
     "en": "Full Plate Armor of Titanium Alloy",
     "pt": "Armadura Completa de Liga de Titânio"
   },
+  "cat.item.fullplate_liga_titanio_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+9 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura Completa de Liga de Titânio: armadura mundana com CA +8. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +1 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.fullplate_liga_titanio_magica_mais_1.nome": {
+    "en": "Full Plate Armor of Titanium Alloy +1",
+    "pt": "Armadura Completa de Liga de Titânio Mágica +1"
+  },
+  "cat.item.fullplate_liga_titanio_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+10 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura Completa de Liga de Titânio: armadura mundana com CA +8. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +2 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.fullplate_liga_titanio_magica_mais_2.nome": {
+    "en": "Full Plate Armor of Titanium Alloy +2",
+    "pt": "Armadura Completa de Liga de Titânio Mágica +2"
+  },
+  "cat.item.fullplate_liga_titanio_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+11 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura Completa de Liga de Titânio: armadura mundana com CA +8. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +3 CA (CA total +11); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.fullplate_liga_titanio_magica_mais_3.nome": {
+    "en": "Full Plate Armor of Titanium Alloy +3",
+    "pt": "Armadura Completa de Liga de Titânio Mágica +3"
+  },
+  "cat.item.fullplate_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+9 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +1 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.fullplate_magica_mais_1.nome": {
+    "en": "Full Plate Armor +1",
+    "pt": "Armadura Completa Mágica +1"
+  },
+  "cat.item.fullplate_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+10 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +2 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.fullplate_magica_mais_2.nome": {
+    "en": "Full Plate Armor +2",
+    "pt": "Armadura Completa Mágica +2"
+  },
+  "cat.item.fullplate_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+11 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +3 CA (CA total +11); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.fullplate_magica_mais_3.nome": {
+    "en": "Full Plate Armor +3",
+    "pt": "Armadura Completa Mágica +3"
+  },
   "cat.item.fullplate_obsidiana_ferro.desc": {
     "en": "Full Plate Armor of Iron Obsidian: nonmagical armor that grants AC +9. Its brittle structure has only one total corrosion level; the first corrosive strike destroys it.",
     "pt": "Armadura Completa de Obsidiana de Ferro: armadura mundana que concede +9 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói."
@@ -4753,6 +5697,30 @@ window.LANG_CATALOGO = {
   "cat.item.fullplate_obsidiana_ferro.nome": {
     "en": "Full Plate Armor of Iron Obsidian",
     "pt": "Armadura Completa de Obsidiana de Ferro"
+  },
+  "cat.item.fullplate_obsidiana_ferro_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+10 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura Completa de Obsidiana de Ferro: armadura mundana que concede +9 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +1 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.fullplate_obsidiana_ferro_magica_mais_1.nome": {
+    "en": "Full Plate Armor of Iron Obsidian +1",
+    "pt": "Armadura Completa de Obsidiana de Ferro Mágica +1"
+  },
+  "cat.item.fullplate_obsidiana_ferro_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+11 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura Completa de Obsidiana de Ferro: armadura mundana que concede +9 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +2 CA (CA total +11); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.fullplate_obsidiana_ferro_magica_mais_2.nome": {
+    "en": "Full Plate Armor of Iron Obsidian +2",
+    "pt": "Armadura Completa de Obsidiana de Ferro Mágica +2"
+  },
+  "cat.item.fullplate_obsidiana_ferro_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+12 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura Completa de Obsidiana de Ferro: armadura mundana que concede +9 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +3 CA (CA total +12); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.fullplate_obsidiana_ferro_magica_mais_3.nome": {
+    "en": "Full Plate Armor of Iron Obsidian +3",
+    "pt": "Armadura Completa de Obsidiana de Ferro Mágica +3"
   },
   "cat.item.gancho_corrente.desc": {
     "en": "Mundane one-handed hook: 1d6 piercing using Dexterity, 3-square straight-line reach with line of sight. Once every 10 rounds, a hit forces Fortitude DC 13; on a failure, pull the target up to 2 squares toward you. Obstacles and creatures block the pull; a target pulled into an abyss suffers the normal fall rules. Usable by Bard, Rogue, Paladin, and Warrior.",
@@ -5090,6 +6058,30 @@ window.LANG_CATALOGO = {
     "en": "Black Ash Hand Crossbow",
     "pt": "Besta de Mão de Freixo Negro"
   },
+  "cat.item.hand_crossbow_magica_mais_1.desc": {
+    "en": "Magical hand crossbow with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 510 gold.",
+    "pt": "Besta de Mão: 1d4 de dano perfurante, usando Destreza. Alcance: 4 casas em linha reta. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.hand_crossbow_magica_mais_1.nome": {
+    "en": "Hand Crossbow +1",
+    "pt": "Besta de Mão Mágica +1"
+  },
+  "cat.item.hand_crossbow_magica_mais_2.desc": {
+    "en": "Magical hand crossbow with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1510 gold.",
+    "pt": "Besta de Mão: 1d4 de dano perfurante, usando Destreza. Alcance: 4 casas em linha reta. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.hand_crossbow_magica_mais_2.nome": {
+    "en": "Hand Crossbow +2",
+    "pt": "Besta de Mão Mágica +2"
+  },
+  "cat.item.hand_crossbow_magica_mais_3.desc": {
+    "en": "Magical hand crossbow with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3510 gold.",
+    "pt": "Besta de Mão: 1d4 de dano perfurante, usando Destreza. Alcance: 4 casas em linha reta. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.hand_crossbow_magica_mais_3.nome": {
+    "en": "Hand Crossbow +3",
+    "pt": "Besta de Mão Mágica +3"
+  },
   "cat.item.health_potion.nome": {
     "en": "Healing Potion",
     "pt": "Poção de Cura"
@@ -5418,6 +6410,30 @@ window.LANG_CATALOGO = {
     "en": "Magic Short Spear +1",
     "pt": "Lança Curta Mágica +1"
   },
+  "cat.item.lanca_curta_magica_mais_1.desc": {
+    "en": "Magical short spear with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 507 gold.",
+    "pt": "Lança Curta: 1d6 de dano perfurante, usando Força. Também pode ser arremessada até 4 casas. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.lanca_curta_magica_mais_1.nome": {
+    "en": "Short Spear +1",
+    "pt": "Lança Curta Mágica +1"
+  },
+  "cat.item.lanca_curta_magica_mais_2.desc": {
+    "en": "Magical short spear with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1507 gold.",
+    "pt": "Lança Curta: 1d6 de dano perfurante, usando Força. Também pode ser arremessada até 4 casas. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.lanca_curta_magica_mais_2.nome": {
+    "en": "Short Spear +2",
+    "pt": "Lança Curta Mágica +2"
+  },
+  "cat.item.lanca_curta_magica_mais_3.desc": {
+    "en": "Magical short spear with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3507 gold.",
+    "pt": "Lança Curta: 1d6 de dano perfurante, usando Força. Também pode ser arremessada até 4 casas. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.lanca_curta_magica_mais_3.nome": {
+    "en": "Short Spear +3",
+    "pt": "Lança Curta Mágica +3"
+  },
   "cat.item.lanca_curta_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Short Spear: 1d6 piercing damage, using Strength. Can also be thrown up to 4 squares. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Lança Curta de Obsidiana de Ferro: 1d6 de dano perfurante, usando Força. Também pode ser arremessada até 4 casas. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
@@ -5498,6 +6514,22 @@ window.LANG_CATALOGO = {
     "en": "Magic Huge Spear +1",
     "pt": "Lança Enorme Mágica +1"
   },
+  "cat.item.lanca_enorme_magica_mais_2.desc": {
+    "en": "Magical huge spear with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1530 gold.",
+    "pt": "Lança Enorme: causa 1d10 perfurante + Força, alcança 2 casas em linha ortogonal ou 1 casa na diagonal e pode ser arremessada até 3 casas. Exige duas mãos de heróis; ogros conseguem empunhá-la com uma mão. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.lanca_enorme_magica_mais_2.nome": {
+    "en": "Huge Spear +2",
+    "pt": "Lança Enorme Mágica +2"
+  },
+  "cat.item.lanca_enorme_magica_mais_3.desc": {
+    "en": "Magical huge spear with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3530 gold.",
+    "pt": "Lança Enorme: causa 1d10 perfurante + Força, alcança 2 casas em linha ortogonal ou 1 casa na diagonal e pode ser arremessada até 3 casas. Exige duas mãos de heróis; ogros conseguem empunhá-la com uma mão. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.lanca_enorme_magica_mais_3.nome": {
+    "en": "Huge Spear +3",
+    "pt": "Lança Enorme Mágica +3"
+  },
   "cat.item.lanca_enorme_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Huge Spear: Deals 1d10 piercing + Strength, reaches 2 squares in an orthogonal line or 1 square diagonally, and can be thrown up to 3 squares. Heroes need both hands; ogres can wield it in one hand. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive hit destroys the weapon.",
     "pt": "Lança Enorme de Obsidiana de Ferro: causa 1d10 perfurante + Força, alcança 2 casas em linha ortogonal ou 1 casa na diagonal e pode ser arremessada até 3 casas. Exige duas mãos de heróis; ogros conseguem empunhá-la com uma mão. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
@@ -5546,6 +6578,30 @@ window.LANG_CATALOGO = {
     "en": "Colossal Long Spear",
     "pt": "Lança Longa Colossal"
   },
+  "cat.item.lanca_magica_mais_1.desc": {
+    "en": "Magical spear with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 514 gold.",
+    "pt": "Lança: 1d8 de dano perfurante, usando Força. Alcance: 2 casas ortogonais à frente ou 1 casa diagonal adjacente. Também pode ser arremessada até 4 casas. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.lanca_magica_mais_1.nome": {
+    "en": "Spear +1",
+    "pt": "Lança Mágica +1"
+  },
+  "cat.item.lanca_magica_mais_2.desc": {
+    "en": "Magical spear with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1514 gold.",
+    "pt": "Lança: 1d8 de dano perfurante, usando Força. Alcance: 2 casas ortogonais à frente ou 1 casa diagonal adjacente. Também pode ser arremessada até 4 casas. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.lanca_magica_mais_2.nome": {
+    "en": "Spear +2",
+    "pt": "Lança Mágica +2"
+  },
+  "cat.item.lanca_magica_mais_3.desc": {
+    "en": "Magical spear with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3514 gold.",
+    "pt": "Lança: 1d8 de dano perfurante, usando Força. Alcance: 2 casas ortogonais à frente ou 1 casa diagonal adjacente. Também pode ser arremessada até 4 casas. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.lanca_magica_mais_3.nome": {
+    "en": "Spear +3",
+    "pt": "Lança Mágica +3"
+  },
   "cat.item.lanca_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Spear: 1d8 piercing damage, using Strength. Range: 2 orthogonal squares ahead or 1 adjacent diagonal square. Can also be thrown up to 4 squares. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Lança de Obsidiana de Ferro: 1d8 de dano perfurante, usando Força. Alcance: 2 casas ortogonais à frente ou 1 casa diagonal adjacente. Também pode ser arremessada até 4 casas. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
@@ -5566,6 +6622,30 @@ window.LANG_CATALOGO = {
     "en": "Leather Armor",
     "pt": "Armadura de Couro"
   },
+  "cat.item.leather_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+3 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +1 CA (CA total +3); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.leather_magica_mais_1.nome": {
+    "en": "Leather Armor +1",
+    "pt": "Armadura de Couro Mágica +1"
+  },
+  "cat.item.leather_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+4 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +2 CA (CA total +4); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.leather_magica_mais_2.nome": {
+    "en": "Leather Armor +2",
+    "pt": "Armadura de Couro Mágica +2"
+  },
+  "cat.item.leather_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+5 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +3 CA (CA total +5); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.leather_magica_mais_3.nome": {
+    "en": "Leather Armor +3",
+    "pt": "Armadura de Couro Mágica +3"
+  },
   "cat.item.leather_mail.nome": {
     "en": "Leather Armor Reinforced with Chainmail",
     "pt": "Armadura de Couro Revestido com Malha"
@@ -5578,6 +6658,30 @@ window.LANG_CATALOGO = {
     "en": "Leather Armor Reinforced with Chainmail of Damascus Steel",
     "pt": "Armadura de Couro Revestido com Malha de Aço Damasco"
   },
+  "cat.item.leather_mail_aco_damasco_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+7 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro Revestido com Malha de Aço Damasco: armadura mundana com CA +6. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +1 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.leather_mail_aco_damasco_magica_mais_1.nome": {
+    "en": "Leather Mail Armor of Damascus Steel +1",
+    "pt": "Armadura de Couro Revestido com Malha de Aço Damasco Mágica +1"
+  },
+  "cat.item.leather_mail_aco_damasco_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+8 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro Revestido com Malha de Aço Damasco: armadura mundana com CA +6. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +2 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.leather_mail_aco_damasco_magica_mais_2.nome": {
+    "en": "Leather Mail Armor of Damascus Steel +2",
+    "pt": "Armadura de Couro Revestido com Malha de Aço Damasco Mágica +2"
+  },
+  "cat.item.leather_mail_aco_damasco_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+9 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro Revestido com Malha de Aço Damasco: armadura mundana com CA +6. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +3 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.leather_mail_aco_damasco_magica_mais_3.nome": {
+    "en": "Leather Mail Armor of Damascus Steel +3",
+    "pt": "Armadura de Couro Revestido com Malha de Aço Damasco Mágica +3"
+  },
   "cat.item.leather_mail_liga_titanio.desc": {
     "en": "Leather Armor Reinforced with Chainmail of Titanium Alloy: nonmagical armor with AC +6. It withstands 2 corrosion levels without penalty; the next three levels impose the normal penalties and level 6 destroys it. It also reduces each instance of physical damage received by 1 while equipped, stacking with other damage reduction.",
     "pt": "Armadura de Couro Revestido com Malha de Liga de Titânio: armadura mundana com CA +6. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada."
@@ -5586,6 +6690,54 @@ window.LANG_CATALOGO = {
     "en": "Leather Armor Reinforced with Chainmail of Titanium Alloy",
     "pt": "Armadura de Couro Revestido com Malha de Liga de Titânio"
   },
+  "cat.item.leather_mail_liga_titanio_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+7 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro Revestido com Malha de Liga de Titânio: armadura mundana com CA +6. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +1 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.leather_mail_liga_titanio_magica_mais_1.nome": {
+    "en": "Leather Mail Armor of Titanium Alloy +1",
+    "pt": "Armadura de Couro Revestido com Malha de Liga de Titânio Mágica +1"
+  },
+  "cat.item.leather_mail_liga_titanio_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+8 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro Revestido com Malha de Liga de Titânio: armadura mundana com CA +6. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +2 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.leather_mail_liga_titanio_magica_mais_2.nome": {
+    "en": "Leather Mail Armor of Titanium Alloy +2",
+    "pt": "Armadura de Couro Revestido com Malha de Liga de Titânio Mágica +2"
+  },
+  "cat.item.leather_mail_liga_titanio_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+9 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro Revestido com Malha de Liga de Titânio: armadura mundana com CA +6. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +3 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.leather_mail_liga_titanio_magica_mais_3.nome": {
+    "en": "Leather Mail Armor of Titanium Alloy +3",
+    "pt": "Armadura de Couro Revestido com Malha de Liga de Titânio Mágica +3"
+  },
+  "cat.item.leather_mail_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+7 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +1 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.leather_mail_magica_mais_1.nome": {
+    "en": "Leather Mail Armor +1",
+    "pt": "Armadura de Couro Revestido com Malha Mágica +1"
+  },
+  "cat.item.leather_mail_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+8 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +2 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.leather_mail_magica_mais_2.nome": {
+    "en": "Leather Mail Armor +2",
+    "pt": "Armadura de Couro Revestido com Malha Mágica +2"
+  },
+  "cat.item.leather_mail_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+9 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +3 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.leather_mail_magica_mais_3.nome": {
+    "en": "Leather Mail Armor +3",
+    "pt": "Armadura de Couro Revestido com Malha Mágica +3"
+  },
   "cat.item.leather_mail_obsidiana_ferro.desc": {
     "en": "Leather Armor Reinforced with Chainmail of Iron Obsidian: nonmagical armor that grants AC +7. Its brittle structure has only one total corrosion level; the first corrosive strike destroys it.",
     "pt": "Armadura de Couro Revestido com Malha de Obsidiana de Ferro: armadura mundana que concede +7 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói."
@@ -5593,6 +6745,30 @@ window.LANG_CATALOGO = {
   "cat.item.leather_mail_obsidiana_ferro.nome": {
     "en": "Leather Armor Reinforced with Chainmail of Iron Obsidian",
     "pt": "Armadura de Couro Revestido com Malha de Obsidiana de Ferro"
+  },
+  "cat.item.leather_mail_obsidiana_ferro_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+8 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro Revestido com Malha de Obsidiana de Ferro: armadura mundana que concede +7 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +1 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.leather_mail_obsidiana_ferro_magica_mais_1.nome": {
+    "en": "Leather Mail Armor of Iron Obsidian +1",
+    "pt": "Armadura de Couro Revestido com Malha de Obsidiana de Ferro Mágica +1"
+  },
+  "cat.item.leather_mail_obsidiana_ferro_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+9 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro Revestido com Malha de Obsidiana de Ferro: armadura mundana que concede +7 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +2 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.leather_mail_obsidiana_ferro_magica_mais_2.nome": {
+    "en": "Leather Mail Armor of Iron Obsidian +2",
+    "pt": "Armadura de Couro Revestido com Malha de Obsidiana de Ferro Mágica +2"
+  },
+  "cat.item.leather_mail_obsidiana_ferro_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+10 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro Revestido com Malha de Obsidiana de Ferro: armadura mundana que concede +7 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +3 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.leather_mail_obsidiana_ferro_magica_mais_3.nome": {
+    "en": "Leather Mail Armor of Iron Obsidian +3",
+    "pt": "Armadura de Couro Revestido com Malha de Obsidiana de Ferro Mágica +3"
   },
   "cat.item.leather_plate.nome": {
     "en": "Leather and Plate Armor",
@@ -5606,6 +6782,30 @@ window.LANG_CATALOGO = {
     "en": "Leather and Plate Armor of Damascus Steel",
     "pt": "Armadura de Couro e Placas de Aço Damasco"
   },
+  "cat.item.leather_plate_aco_damasco_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+4 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro e Placas de Aço Damasco: armadura mundana com CA +3. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +1 CA (CA total +4); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.leather_plate_aco_damasco_magica_mais_1.nome": {
+    "en": "Leather and Plate Armor of Damascus Steel +1",
+    "pt": "Armadura de Couro e Placas de Aço Damasco Mágica +1"
+  },
+  "cat.item.leather_plate_aco_damasco_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+5 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro e Placas de Aço Damasco: armadura mundana com CA +3. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +2 CA (CA total +5); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.leather_plate_aco_damasco_magica_mais_2.nome": {
+    "en": "Leather and Plate Armor of Damascus Steel +2",
+    "pt": "Armadura de Couro e Placas de Aço Damasco Mágica +2"
+  },
+  "cat.item.leather_plate_aco_damasco_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+6 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro e Placas de Aço Damasco: armadura mundana com CA +3. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +3 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.leather_plate_aco_damasco_magica_mais_3.nome": {
+    "en": "Leather and Plate Armor of Damascus Steel +3",
+    "pt": "Armadura de Couro e Placas de Aço Damasco Mágica +3"
+  },
   "cat.item.leather_plate_liga_titanio.desc": {
     "en": "Leather and Plate Armor of Titanium Alloy: nonmagical armor with AC +3. It withstands 2 corrosion levels without penalty; the next three levels impose the normal penalties and level 6 destroys it.",
     "pt": "Armadura de Couro e Placas de Liga de Titânio: armadura mundana com CA +3. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça."
@@ -5614,6 +6814,54 @@ window.LANG_CATALOGO = {
     "en": "Leather and Plate Armor of Titanium Alloy",
     "pt": "Armadura de Couro e Placas de Liga de Titânio"
   },
+  "cat.item.leather_plate_liga_titanio_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+4 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro e Placas de Liga de Titânio: armadura mundana com CA +3. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Encantamento mágico adicional de +1 CA (CA total +4); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.leather_plate_liga_titanio_magica_mais_1.nome": {
+    "en": "Leather and Plate Armor of Titanium Alloy +1",
+    "pt": "Armadura de Couro e Placas de Liga de Titânio Mágica +1"
+  },
+  "cat.item.leather_plate_liga_titanio_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+5 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro e Placas de Liga de Titânio: armadura mundana com CA +3. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Encantamento mágico adicional de +2 CA (CA total +5); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.leather_plate_liga_titanio_magica_mais_2.nome": {
+    "en": "Leather and Plate Armor of Titanium Alloy +2",
+    "pt": "Armadura de Couro e Placas de Liga de Titânio Mágica +2"
+  },
+  "cat.item.leather_plate_liga_titanio_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+6 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro e Placas de Liga de Titânio: armadura mundana com CA +3. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Encantamento mágico adicional de +3 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.leather_plate_liga_titanio_magica_mais_3.nome": {
+    "en": "Leather and Plate Armor of Titanium Alloy +3",
+    "pt": "Armadura de Couro e Placas de Liga de Titânio Mágica +3"
+  },
+  "cat.item.leather_plate_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+4 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +1 CA (CA total +4); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.leather_plate_magica_mais_1.nome": {
+    "en": "Leather and Plate Armor +1",
+    "pt": "Armadura de Couro e Placas Mágica +1"
+  },
+  "cat.item.leather_plate_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+5 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +2 CA (CA total +5); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.leather_plate_magica_mais_2.nome": {
+    "en": "Leather and Plate Armor +2",
+    "pt": "Armadura de Couro e Placas Mágica +2"
+  },
+  "cat.item.leather_plate_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+6 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +3 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.leather_plate_magica_mais_3.nome": {
+    "en": "Leather and Plate Armor +3",
+    "pt": "Armadura de Couro e Placas Mágica +3"
+  },
   "cat.item.leather_plate_obsidiana_ferro.desc": {
     "en": "Leather and Plate Armor of Iron Obsidian: nonmagical armor that grants AC +4. Its brittle structure has only one total corrosion level; the first corrosive strike destroys it.",
     "pt": "Armadura de Couro e Placas de Obsidiana de Ferro: armadura mundana que concede +4 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói."
@@ -5621,6 +6869,30 @@ window.LANG_CATALOGO = {
   "cat.item.leather_plate_obsidiana_ferro.nome": {
     "en": "Leather and Plate Armor of Iron Obsidian",
     "pt": "Armadura de Couro e Placas de Obsidiana de Ferro"
+  },
+  "cat.item.leather_plate_obsidiana_ferro_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+5 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro e Placas de Obsidiana de Ferro: armadura mundana que concede +4 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +1 CA (CA total +5); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.leather_plate_obsidiana_ferro_magica_mais_1.nome": {
+    "en": "Leather and Plate Armor of Iron Obsidian +1",
+    "pt": "Armadura de Couro e Placas de Obsidiana de Ferro Mágica +1"
+  },
+  "cat.item.leather_plate_obsidiana_ferro_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+6 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro e Placas de Obsidiana de Ferro: armadura mundana que concede +4 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +2 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.leather_plate_obsidiana_ferro_magica_mais_2.nome": {
+    "en": "Leather and Plate Armor of Iron Obsidian +2",
+    "pt": "Armadura de Couro e Placas de Obsidiana de Ferro Mágica +2"
+  },
+  "cat.item.leather_plate_obsidiana_ferro_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+7 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro e Placas de Obsidiana de Ferro: armadura mundana que concede +4 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +3 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.leather_plate_obsidiana_ferro_magica_mais_3.nome": {
+    "en": "Leather and Plate Armor of Iron Obsidian +3",
+    "pt": "Armadura de Couro e Placas de Obsidiana de Ferro Mágica +3"
   },
   "cat.item.leite.desc": {
     "en": "+5 hunger and +5 thirst.",
@@ -5661,6 +6933,30 @@ window.LANG_CATALOGO = {
   "cat.item.longbow_freixo_negro.nome": {
     "en": "Black Ash Longbow",
     "pt": "Arco Longo de Freixo Negro"
+  },
+  "cat.item.longbow_magica_mais_1.desc": {
+    "en": "Magical longbow with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 516 gold.",
+    "pt": "Arco Longo: 1d8 de dano perfurante, usando Destreza. Alcance: 10 casas em linha reta ou 5 na diagonal. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.longbow_magica_mais_1.nome": {
+    "en": "Longbow +1",
+    "pt": "Arco Longo Mágica +1"
+  },
+  "cat.item.longbow_magica_mais_2.desc": {
+    "en": "Magical longbow with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1516 gold.",
+    "pt": "Arco Longo: 1d8 de dano perfurante, usando Destreza. Alcance: 10 casas em linha reta ou 5 na diagonal. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.longbow_magica_mais_2.nome": {
+    "en": "Longbow +2",
+    "pt": "Arco Longo Mágica +2"
+  },
+  "cat.item.longbow_magica_mais_3.desc": {
+    "en": "Magical longbow with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3516 gold.",
+    "pt": "Arco Longo: 1d8 de dano perfurante, usando Destreza. Alcance: 10 casas em linha reta ou 5 na diagonal. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.longbow_magica_mais_3.nome": {
+    "en": "Longbow +3",
+    "pt": "Arco Longo Mágica +3"
   },
   "cat.item.longsword.desc": {
     "en": "Long Sword: 1d8 slashing damage, using Strength. Natural critical on 19–20.",
@@ -5757,6 +7053,30 @@ window.LANG_CATALOGO = {
   "cat.item.longsword_magica.nome": {
     "en": "Magic Longsword +1",
     "pt": "Espada Longa Mágica +1"
+  },
+  "cat.item.longsword_magica_mais_1.desc": {
+    "en": "Magical longsword with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 516 gold.",
+    "pt": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.longsword_magica_mais_1.nome": {
+    "en": "Longsword +1",
+    "pt": "Espada Longa Mágica +1"
+  },
+  "cat.item.longsword_magica_mais_2.desc": {
+    "en": "Magical longsword with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1516 gold.",
+    "pt": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.longsword_magica_mais_2.nome": {
+    "en": "Longsword +2",
+    "pt": "Espada Longa Mágica +2"
+  },
+  "cat.item.longsword_magica_mais_3.desc": {
+    "en": "Magical longsword with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3516 gold.",
+    "pt": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.longsword_magica_mais_3.nome": {
+    "en": "Longsword +3",
+    "pt": "Espada Longa Mágica +3"
   },
   "cat.item.longsword_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Longsword: 1d8 slashing damage, using Strength. Natural critical on 19–20. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
@@ -5861,6 +7181,30 @@ window.LANG_CATALOGO = {
   "cat.item.maca_magica.nome": {
     "en": "Magic Mace +1",
     "pt": "Maça Mágica +1"
+  },
+  "cat.item.maca_magica_mais_1.desc": {
+    "en": "Magical mace with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 510 gold.",
+    "pt": "Maça: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.maca_magica_mais_1.nome": {
+    "en": "Mace +1",
+    "pt": "Maça Mágica +1"
+  },
+  "cat.item.maca_magica_mais_2.desc": {
+    "en": "Magical mace with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1510 gold.",
+    "pt": "Maça: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.maca_magica_mais_2.nome": {
+    "en": "Mace +2",
+    "pt": "Maça Mágica +2"
+  },
+  "cat.item.maca_magica_mais_3.desc": {
+    "en": "Magical mace with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3510 gold.",
+    "pt": "Maça: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.maca_magica_mais_3.nome": {
+    "en": "Mace +3",
+    "pt": "Maça Mágica +3"
   },
   "cat.item.maca_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Mace: 1d6 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
@@ -6062,6 +7406,30 @@ window.LANG_CATALOGO = {
     "en": "Titanium Alloy Axe",
     "pt": "Machado de Liga de Titânio"
   },
+  "cat.item.machado_basico_magica_mais_1.desc": {
+    "en": "Magical iron axe with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 512 gold.",
+    "pt": "Machado de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.machado_basico_magica_mais_1.nome": {
+    "en": "Iron Axe +1",
+    "pt": "Machado de Ferro Mágica +1"
+  },
+  "cat.item.machado_basico_magica_mais_2.desc": {
+    "en": "Magical iron axe with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1512 gold.",
+    "pt": "Machado de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.machado_basico_magica_mais_2.nome": {
+    "en": "Iron Axe +2",
+    "pt": "Machado de Ferro Mágica +2"
+  },
+  "cat.item.machado_basico_magica_mais_3.desc": {
+    "en": "Magical iron axe with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3512 gold.",
+    "pt": "Machado de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.machado_basico_magica_mais_3.nome": {
+    "en": "Iron Axe +3",
+    "pt": "Machado de Ferro Mágica +3"
+  },
   "cat.item.machado_basico_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Axe: 1d6 slashing damage, using Strength. Can also be thrown up to 2 squares. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Machado de Obsidiana de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
@@ -6198,6 +7566,30 @@ window.LANG_CATALOGO = {
     "en": "Magic Double Axe +1",
     "pt": "Machado Duplo Mágica +1"
   },
+  "cat.item.machado_duplo_magica_mais_1.desc": {
+    "en": "Magical double-headed axe with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 522 gold.",
+    "pt": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.machado_duplo_magica_mais_1.nome": {
+    "en": "Double-Headed Axe +1",
+    "pt": "Machado Duplo Mágica +1"
+  },
+  "cat.item.machado_duplo_magica_mais_2.desc": {
+    "en": "Magical double-headed axe with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1522 gold.",
+    "pt": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.machado_duplo_magica_mais_2.nome": {
+    "en": "Double-Headed Axe +2",
+    "pt": "Machado Duplo Mágica +2"
+  },
+  "cat.item.machado_duplo_magica_mais_3.desc": {
+    "en": "Magical double-headed axe with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3522 gold.",
+    "pt": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.machado_duplo_magica_mais_3.nome": {
+    "en": "Double-Headed Axe +3",
+    "pt": "Machado Duplo Mágica +3"
+  },
   "cat.item.machado_duplo_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Double-Headed Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Machado Duplo de Obsidiana de Ferro: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
@@ -6278,6 +7670,30 @@ window.LANG_CATALOGO = {
     "en": "Titanium Alloy Orc War Axe",
     "pt": "Machado de Guerra Órquico de Liga de Titânio"
   },
+  "cat.item.machado_orc_magica_mais_1.desc": {
+    "en": "Magical orcish war axe with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 526 gold.",
+    "pt": "Machado de Guerra Órquico: 1d12 de dano cortante, usando Força. Requer as duas mãos. 20 natural: dano multiplicado por 3. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.machado_orc_magica_mais_1.nome": {
+    "en": "Orcish War Axe +1",
+    "pt": "Machado de Guerra Órquico Mágica +1"
+  },
+  "cat.item.machado_orc_magica_mais_2.desc": {
+    "en": "Magical orcish war axe with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1526 gold.",
+    "pt": "Machado de Guerra Órquico: 1d12 de dano cortante, usando Força. Requer as duas mãos. 20 natural: dano multiplicado por 3. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.machado_orc_magica_mais_2.nome": {
+    "en": "Orcish War Axe +2",
+    "pt": "Machado de Guerra Órquico Mágica +2"
+  },
+  "cat.item.machado_orc_magica_mais_3.desc": {
+    "en": "Magical orcish war axe with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3526 gold.",
+    "pt": "Machado de Guerra Órquico: 1d12 de dano cortante, usando Força. Requer as duas mãos. 20 natural: dano multiplicado por 3. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.machado_orc_magica_mais_3.nome": {
+    "en": "Orcish War Axe +3",
+    "pt": "Machado de Guerra Órquico Mágica +3"
+  },
   "cat.item.machado_orc_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Orc War Axe: 1d12 slashing damage, using Strength. Requires both hands. Natural 20: damage multiplied by 3. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Machado de Guerra Órquico de Obsidiana de Ferro: 1d12 de dano cortante, usando Força. Requer as duas mãos. 20 natural: dano multiplicado por 3. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
@@ -6342,6 +7758,30 @@ window.LANG_CATALOGO = {
     "en": "Titanium Alloy Flail",
     "pt": "Mangual de Liga de Titânio"
   },
+  "cat.item.mangual_magica_mais_1.desc": {
+    "en": "Magical flail with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 520 gold.",
+    "pt": "Mangual: 1d8 de dano contundente, usando Força. Alcance: qualquer uma das 8 casas adjacentes, incluindo diagonais. 20 natural: dano multiplicado por 2.5. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.mangual_magica_mais_1.nome": {
+    "en": "Flail +1",
+    "pt": "Mangual Mágica +1"
+  },
+  "cat.item.mangual_magica_mais_2.desc": {
+    "en": "Magical flail with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1520 gold.",
+    "pt": "Mangual: 1d8 de dano contundente, usando Força. Alcance: qualquer uma das 8 casas adjacentes, incluindo diagonais. 20 natural: dano multiplicado por 2.5. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.mangual_magica_mais_2.nome": {
+    "en": "Flail +2",
+    "pt": "Mangual Mágica +2"
+  },
+  "cat.item.mangual_magica_mais_3.desc": {
+    "en": "Magical flail with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3520 gold.",
+    "pt": "Mangual: 1d8 de dano contundente, usando Força. Alcance: qualquer uma das 8 casas adjacentes, incluindo diagonais. 20 natural: dano multiplicado por 2.5. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.mangual_magica_mais_3.nome": {
+    "en": "Flail +3",
+    "pt": "Mangual Mágica +3"
+  },
   "cat.item.mangual_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Flail: 1d8 bludgeoning damage, using Strength. Range: any of the 8 adjacent squares, including diagonals. Natural 20: damage multiplied by 2.5. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
     "pt": "Mangual de Obsidiana de Ferro: 1d8 de dano contundente, usando Força. Alcance: qualquer uma das 8 casas adjacentes, incluindo diagonais. 20 natural: dano multiplicado por 2.5. Variante não mágica de Obsidiana de Ferro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
@@ -6390,6 +7830,14 @@ window.LANG_CATALOGO = {
     "en": "Stiffened Linen Cloak",
     "pt": "Manto de Linho Engomado"
   },
+  "cat.item.manto_misericordia_celestial.desc": {
+    "en": "Cleric only. Light magical mantle granting +3 AC and +8 maximum HP. Once every 15 rounds, optionally adds 1d8 healing to each ally actually healed by Mass Heal. Independently, once every 10 rounds, optionally adds 2d8 healing to one ally healed by Heal. The two powers have separate cooldowns. Can be corroded by the Organic Devourer.",
+    "pt": "Exclusivo do Clérigo. Manto mágico leve que concede +3 de CA e +8 de vida máxima. Uma vez a cada 15 rodadas, pode acrescentar 1d8 à cura de cada aliado efetivamente curado por Cura em Massa. Separadamente, uma vez a cada 10 rodadas, pode acrescentar 2d8 à Cura de um aliado. As duas ativações são opcionais e têm recargas independentes. Pode ser corroído pelo Devorador Orgânico."
+  },
+  "cat.item.manto_misericordia_celestial.nome": {
+    "en": "Mantle of Celestial Mercy",
+    "pt": "Manto da Misericórdia Celestial"
+  },
   "cat.item.manto_seda_aracne.desc": {
     "en": "Mundane cloak woven from Aracne Silk. Grants +1 AC, +1 to Reflex saves, and reduces each instance of physical damage taken by 1 while equipped, stacking with other reductions. It is organic and tolerates 1 corrosion level without penalty; the next 2 levels apply normal penalties, and level 4 destroys it.",
     "pt": "Manto mundano tecido com Seda de Aracne. Concede +1 CA, +1 nos testes de Reflexos e reduz em 1 cada instância de dano físico recebido, acumulando com outras reduções. Tolera 1 nível de corrosão orgânica sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o quarto nível destrói o manto."
@@ -6405,6 +7853,14 @@ window.LANG_CATALOGO = {
   "cat.item.manto_segunda_vida.nome": {
     "en": "Cloak of Second Life",
     "pt": "Manto da Segunda Vida"
+  },
+  "cat.item.manto_veu_arcano.desc": {
+    "en": "Mage only. Light magical cloak granting +2 AC, +5 maximum HP, and +1 spell save DC while equipped. Can be corroded by the Organic Devourer.",
+    "pt": "Exclusivo do Mago. Manto mágico leve que concede +2 de CA, +5 de vida máxima e +1 na CD das magias enquanto equipado. Pode ser corroído pelo Devorador Orgânico."
+  },
+  "cat.item.manto_veu_arcano.nome": {
+    "en": "Cloak of the Arcane Veil",
+    "pt": "Manto do Véu Arcano"
   },
   "cat.item.maravilha_aventureiro_maior.desc": {
     "en": "While equipped, increases backpack capacity by 12 slots, provides 4 utility pockets for throwables, potions, poisons, rations, water bottles or flasks, beer mugs, wine, rum, absinthe, and mead, holding up to 8 identical units each, and 2 quiver slots for up to 40 arrows or bolts each. Contents remain stored when unequipped.",
@@ -6477,6 +7933,30 @@ window.LANG_CATALOGO = {
   "cat.item.marreta_magica.nome": {
     "en": "Magic Sledgehammer +1",
     "pt": "Marreta Mágica +1"
+  },
+  "cat.item.marreta_magica_mais_1.desc": {
+    "en": "Magical sledgehammer with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 545 gold.",
+    "pt": "Marreta: 2d8 de dano contundente, usando Força. Requer as duas mãos. Ignora 1 ponto total de redução de dano por golpe. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.marreta_magica_mais_1.nome": {
+    "en": "Sledgehammer +1",
+    "pt": "Marreta Mágica +1"
+  },
+  "cat.item.marreta_magica_mais_2.desc": {
+    "en": "Magical sledgehammer with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1545 gold.",
+    "pt": "Marreta: 2d8 de dano contundente, usando Força. Requer as duas mãos. Ignora 1 ponto total de redução de dano por golpe. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.marreta_magica_mais_2.nome": {
+    "en": "Sledgehammer +2",
+    "pt": "Marreta Mágica +2"
+  },
+  "cat.item.marreta_magica_mais_3.desc": {
+    "en": "Magical sledgehammer with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3545 gold.",
+    "pt": "Marreta: 2d8 de dano contundente, usando Força. Requer as duas mãos. Ignora 1 ponto total de redução de dano por golpe. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.marreta_magica_mais_3.nome": {
+    "en": "Sledgehammer +3",
+    "pt": "Marreta Mágica +3"
   },
   "cat.item.marreta_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Sledgehammer: 2d8 bludgeoning damage, using Strength. Requires both hands. Ignores 1 total point of damage reduction per hit. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
@@ -6586,6 +8066,30 @@ window.LANG_CATALOGO = {
     "en": "Monster Leather and Plate Armor of Damascus Steel",
     "pt": "Armadura de Couro de Monstro e Placas de Aço Damasco"
   },
+  "cat.item.monster_leather_plate_aco_damasco_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+8 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro de Monstro e Placas de Aço Damasco: armadura mundana com CA +7. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +1 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.monster_leather_plate_aco_damasco_magica_mais_1.nome": {
+    "en": "Monster Leather and Plate Armor of Damascus Steel +1",
+    "pt": "Armadura de Couro de Monstro e Placas de Aço Damasco Mágica +1"
+  },
+  "cat.item.monster_leather_plate_aco_damasco_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+9 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro de Monstro e Placas de Aço Damasco: armadura mundana com CA +7. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +2 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.monster_leather_plate_aco_damasco_magica_mais_2.nome": {
+    "en": "Monster Leather and Plate Armor of Damascus Steel +2",
+    "pt": "Armadura de Couro de Monstro e Placas de Aço Damasco Mágica +2"
+  },
+  "cat.item.monster_leather_plate_aco_damasco_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+10 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro de Monstro e Placas de Aço Damasco: armadura mundana com CA +7. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +3 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.monster_leather_plate_aco_damasco_magica_mais_3.nome": {
+    "en": "Monster Leather and Plate Armor of Damascus Steel +3",
+    "pt": "Armadura de Couro de Monstro e Placas de Aço Damasco Mágica +3"
+  },
   "cat.item.monster_leather_plate_liga_titanio.desc": {
     "en": "Monster Leather and Plate Armor of Titanium Alloy: nonmagical armor with AC +7. It withstands 2 corrosion levels without penalty; the next three levels impose the normal penalties and level 6 destroys it. It also reduces each instance of physical damage received by 1 while equipped, stacking with other damage reduction.",
     "pt": "Armadura de Couro de Monstro e Placas de Liga de Titânio: armadura mundana com CA +7. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada."
@@ -6593,6 +8097,54 @@ window.LANG_CATALOGO = {
   "cat.item.monster_leather_plate_liga_titanio.nome": {
     "en": "Monster Leather and Plate Armor of Titanium Alloy",
     "pt": "Armadura de Couro de Monstro e Placas de Liga de Titânio"
+  },
+  "cat.item.monster_leather_plate_liga_titanio_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+8 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro de Monstro e Placas de Liga de Titânio: armadura mundana com CA +7. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +1 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.monster_leather_plate_liga_titanio_magica_mais_1.nome": {
+    "en": "Monster Leather and Plate Armor of Titanium Alloy +1",
+    "pt": "Armadura de Couro de Monstro e Placas de Liga de Titânio Mágica +1"
+  },
+  "cat.item.monster_leather_plate_liga_titanio_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+9 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro de Monstro e Placas de Liga de Titânio: armadura mundana com CA +7. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +2 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.monster_leather_plate_liga_titanio_magica_mais_2.nome": {
+    "en": "Monster Leather and Plate Armor of Titanium Alloy +2",
+    "pt": "Armadura de Couro de Monstro e Placas de Liga de Titânio Mágica +2"
+  },
+  "cat.item.monster_leather_plate_liga_titanio_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+10 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro de Monstro e Placas de Liga de Titânio: armadura mundana com CA +7. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +3 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.monster_leather_plate_liga_titanio_magica_mais_3.nome": {
+    "en": "Monster Leather and Plate Armor of Titanium Alloy +3",
+    "pt": "Armadura de Couro de Monstro e Placas de Liga de Titânio Mágica +3"
+  },
+  "cat.item.monster_leather_plate_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+8 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +1 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.monster_leather_plate_magica_mais_1.nome": {
+    "en": "Monster Leather and Plate Armor +1",
+    "pt": "Armadura de Couro de Monstro e Placas Mágica +1"
+  },
+  "cat.item.monster_leather_plate_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+9 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +2 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.monster_leather_plate_magica_mais_2.nome": {
+    "en": "Monster Leather and Plate Armor +2",
+    "pt": "Armadura de Couro de Monstro e Placas Mágica +2"
+  },
+  "cat.item.monster_leather_plate_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+10 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +3 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.monster_leather_plate_magica_mais_3.nome": {
+    "en": "Monster Leather and Plate Armor +3",
+    "pt": "Armadura de Couro de Monstro e Placas Mágica +3"
   },
   "cat.item.monster_leather_plate_obsidiana_ferro.desc": {
     "en": "Monster Leather and Plate Armor of Iron Obsidian: nonmagical armor that grants AC +8. Its brittle structure has only one total corrosion level; the first corrosive strike destroys it.",
@@ -6602,13 +8154,29 @@ window.LANG_CATALOGO = {
     "en": "Monster Leather and Plate Armor of Iron Obsidian",
     "pt": "Armadura de Couro de Monstro e Placas de Obsidiana de Ferro"
   },
-  "cat.item.oculos_terceiro_olho.desc": {
-    "en": "+5 Perception while equipped.",
-    "pt": "+5 em Percepção enquanto equipado."
+  "cat.item.monster_leather_plate_obsidiana_ferro_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+9 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro de Monstro e Placas de Obsidiana de Ferro: armadura mundana que concede +8 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +1 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
   },
-  "cat.item.oculos_terceiro_olho.nome": {
-    "en": "Third Eye Glasses",
-    "pt": "Óculos do Terceiro Olho"
+  "cat.item.monster_leather_plate_obsidiana_ferro_magica_mais_1.nome": {
+    "en": "Monster Leather and Plate Armor of Iron Obsidian +1",
+    "pt": "Armadura de Couro de Monstro e Placas de Obsidiana de Ferro Mágica +1"
+  },
+  "cat.item.monster_leather_plate_obsidiana_ferro_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+10 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro de Monstro e Placas de Obsidiana de Ferro: armadura mundana que concede +8 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +2 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.monster_leather_plate_obsidiana_ferro_magica_mais_2.nome": {
+    "en": "Monster Leather and Plate Armor of Iron Obsidian +2",
+    "pt": "Armadura de Couro de Monstro e Placas de Obsidiana de Ferro Mágica +2"
+  },
+  "cat.item.monster_leather_plate_obsidiana_ferro_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+11 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Couro de Monstro e Placas de Obsidiana de Ferro: armadura mundana que concede +8 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +3 CA (CA total +11); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.monster_leather_plate_obsidiana_ferro_magica_mais_3.nome": {
+    "en": "Monster Leather and Plate Armor of Iron Obsidian +3",
+    "pt": "Armadura de Couro de Monstro e Placas de Obsidiana de Ferro Mágica +3"
   },
   "cat.item.oculos_olheiro.desc": {
     "en": "+2 Perception. While Detect Traps is active, lets the Rogue test once per round to spot nearby hidden enemies. Success reveals the target to the Rogue until the end of the round. Exclusive to the Rogue.",
@@ -6626,37 +8194,13 @@ window.LANG_CATALOGO = {
     "en": "Glasses of Revelation",
     "pt": "Óculos da Revelação"
   },
-  "cat.item.bolsa_bugigangas_pequena.desc": {
-    "en": "Stores up to 2 traps of one type after a successful disarm. Each stored charge lets you place that trap type without paying gold.",
-    "pt": "Guarda até 2 armadilhas de um único tipo após desarmá-las com sucesso. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro."
+  "cat.item.oculos_terceiro_olho.desc": {
+    "en": "+5 Perception while equipped.",
+    "pt": "+5 em Percepção enquanto equipado."
   },
-  "cat.item.bolsa_bugigangas_pequena.nome": {
-    "en": "Deadly Trinkets Satchel (Small)",
-    "pt": "Bolsa de Bugigangas Mortais Pequena"
-  },
-  "cat.item.bolsa_bugigangas_simples.desc": {
-    "en": "Stores up to 4 traps of each of 2 types after a successful disarm. Each stored charge lets you place that trap type without paying gold.",
-    "pt": "Guarda até 4 armadilhas de cada um de 2 tipos diferentes após desarmá-las. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro."
-  },
-  "cat.item.bolsa_bugigangas_simples.nome": {
-    "en": "Deadly Trinkets Satchel (Simple)",
-    "pt": "Bolsa de Bugigangas Mortais Simples"
-  },
-  "cat.item.bolsa_bugigangas_intermediaria.desc": {
-    "en": "Stores up to 4 traps of each of 4 types after a successful disarm. Each stored charge lets you place that trap type without paying gold.",
-    "pt": "Guarda até 4 armadilhas de cada um de 4 tipos diferentes após desarmá-las. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro."
-  },
-  "cat.item.bolsa_bugigangas_intermediaria.nome": {
-    "en": "Deadly Trinkets Satchel (Intermediate)",
-    "pt": "Bolsa de Bugigangas Mortais Intermediária"
-  },
-  "cat.item.bolsa_bugigangas_avancada.desc": {
-    "en": "Stores up to 6 traps of each of 6 types after a successful disarm. Each stored charge lets you place that trap type without paying gold.",
-    "pt": "Guarda até 6 armadilhas de cada um de 6 tipos diferentes após desarmá-las. Cada carga permite posicionar uma armadilha daquele tipo sem gastar ouro."
-  },
-  "cat.item.bolsa_bugigangas_avancada.nome": {
-    "en": "Deadly Trinkets Satchel (Advanced)",
-    "pt": "Bolsa de Bugigangas Mortais Avançada"
+  "cat.item.oculos_terceiro_olho.nome": {
+    "en": "Third Eye Glasses",
+    "pt": "Óculos do Terceiro Olho"
   },
   "cat.item.oleo_dissolvente.desc": {
     "en": "Dissolves stone: cures petrification and protects for 1d4 rounds.",
@@ -6698,6 +8242,30 @@ window.LANG_CATALOGO = {
     "en": "Plate Armor of Damascus Steel",
     "pt": "Armadura de Placas de Aço Damasco"
   },
+  "cat.item.plate_aco_damasco_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+7 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Placas de Aço Damasco: armadura mundana com CA +6. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +1 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.plate_aco_damasco_magica_mais_1.nome": {
+    "en": "Plate Armor of Damascus Steel +1",
+    "pt": "Armadura de Placas de Aço Damasco Mágica +1"
+  },
+  "cat.item.plate_aco_damasco_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+8 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Placas de Aço Damasco: armadura mundana com CA +6. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +2 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.plate_aco_damasco_magica_mais_2.nome": {
+    "en": "Plate Armor of Damascus Steel +2",
+    "pt": "Armadura de Placas de Aço Damasco Mágica +2"
+  },
+  "cat.item.plate_aco_damasco_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+9 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Placas de Aço Damasco: armadura mundana com CA +6. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +3 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.plate_aco_damasco_magica_mais_3.nome": {
+    "en": "Plate Armor of Damascus Steel +3",
+    "pt": "Armadura de Placas de Aço Damasco Mágica +3"
+  },
   "cat.item.plate_liga_titanio.desc": {
     "en": "Plate Armor of Titanium Alloy: nonmagical armor with AC +6. It withstands 2 corrosion levels without penalty; the next three levels impose the normal penalties and level 6 destroys it. It also reduces each instance of physical damage received by 1 while equipped, stacking with other damage reduction.",
     "pt": "Armadura de Placas de Liga de Titânio: armadura mundana com CA +6. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada."
@@ -6706,6 +8274,54 @@ window.LANG_CATALOGO = {
     "en": "Plate Armor of Titanium Alloy",
     "pt": "Armadura de Placas de Liga de Titânio"
   },
+  "cat.item.plate_liga_titanio_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+7 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Placas de Liga de Titânio: armadura mundana com CA +6. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +1 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.plate_liga_titanio_magica_mais_1.nome": {
+    "en": "Plate Armor of Titanium Alloy +1",
+    "pt": "Armadura de Placas de Liga de Titânio Mágica +1"
+  },
+  "cat.item.plate_liga_titanio_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+8 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Placas de Liga de Titânio: armadura mundana com CA +6. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +2 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.plate_liga_titanio_magica_mais_2.nome": {
+    "en": "Plate Armor of Titanium Alloy +2",
+    "pt": "Armadura de Placas de Liga de Titânio Mágica +2"
+  },
+  "cat.item.plate_liga_titanio_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+9 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Placas de Liga de Titânio: armadura mundana com CA +6. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +3 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.plate_liga_titanio_magica_mais_3.nome": {
+    "en": "Plate Armor of Titanium Alloy +3",
+    "pt": "Armadura de Placas de Liga de Titânio Mágica +3"
+  },
+  "cat.item.plate_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+7 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +1 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.plate_magica_mais_1.nome": {
+    "en": "Plate Armor +1",
+    "pt": "Armadura de Placas Mágica +1"
+  },
+  "cat.item.plate_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+8 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +2 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.plate_magica_mais_2.nome": {
+    "en": "Plate Armor +2",
+    "pt": "Armadura de Placas Mágica +2"
+  },
+  "cat.item.plate_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+9 total). It preserves the source armor's other effects and properties.",
+    "pt": "Encantamento mágico adicional de +3 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.plate_magica_mais_3.nome": {
+    "en": "Plate Armor +3",
+    "pt": "Armadura de Placas Mágica +3"
+  },
   "cat.item.plate_obsidiana_ferro.desc": {
     "en": "Plate Armor of Iron Obsidian: nonmagical armor that grants AC +7. Its brittle structure has only one total corrosion level; the first corrosive strike destroys it.",
     "pt": "Armadura de Placas de Obsidiana de Ferro: armadura mundana que concede +7 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói."
@@ -6713,6 +8329,30 @@ window.LANG_CATALOGO = {
   "cat.item.plate_obsidiana_ferro.nome": {
     "en": "Plate Armor of Iron Obsidian",
     "pt": "Armadura de Placas de Obsidiana de Ferro"
+  },
+  "cat.item.plate_obsidiana_ferro_magica_mais_1.desc": {
+    "en": "Magical armor that grants an additional +1 AC over its source piece (+8 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Placas de Obsidiana de Ferro: armadura mundana que concede +7 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +1 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+  },
+  "cat.item.plate_obsidiana_ferro_magica_mais_1.nome": {
+    "en": "Plate Armor of Iron Obsidian +1",
+    "pt": "Armadura de Placas de Obsidiana de Ferro Mágica +1"
+  },
+  "cat.item.plate_obsidiana_ferro_magica_mais_2.desc": {
+    "en": "Magical armor that grants an additional +2 AC over its source piece (+9 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Placas de Obsidiana de Ferro: armadura mundana que concede +7 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +2 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+  },
+  "cat.item.plate_obsidiana_ferro_magica_mais_2.nome": {
+    "en": "Plate Armor of Iron Obsidian +2",
+    "pt": "Armadura de Placas de Obsidiana de Ferro Mágica +2"
+  },
+  "cat.item.plate_obsidiana_ferro_magica_mais_3.desc": {
+    "en": "Magical armor that grants an additional +3 AC over its source piece (+10 total). It preserves the source armor's other effects and properties.",
+    "pt": "Armadura de Placas de Obsidiana de Ferro: armadura mundana que concede +7 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +3 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+  },
+  "cat.item.plate_obsidiana_ferro_magica_mais_3.nome": {
+    "en": "Plate Armor of Iron Obsidian +3",
+    "pt": "Armadura de Placas de Obsidiana de Ferro Mágica +3"
   },
   "cat.item.pocao_barreira_arcana.desc": {
     "en": "Bonus action. Reduces all damage received by 5 for 1d6+2 rounds. Can coexist with elemental protections.",
@@ -7078,6 +8718,30 @@ window.LANG_CATALOGO = {
     "en": "Oxis Basalt Arcane Staff",
     "pt": "Cajado Arcano de Basalto Óxis"
   },
+  "cat.item.staff_magica_mais_1.desc": {
+    "en": "Magical arcane staff with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 510 gold.",
+    "pt": "Cajado Arcano: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.staff_magica_mais_1.nome": {
+    "en": "Arcane Staff +1",
+    "pt": "Cajado Arcano Mágica +1"
+  },
+  "cat.item.staff_magica_mais_2.desc": {
+    "en": "Magical arcane staff with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1510 gold.",
+    "pt": "Cajado Arcano: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.staff_magica_mais_2.nome": {
+    "en": "Arcane Staff +2",
+    "pt": "Cajado Arcano Mágica +2"
+  },
+  "cat.item.staff_magica_mais_3.desc": {
+    "en": "Magical arcane staff with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3510 gold.",
+    "pt": "Cajado Arcano: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.staff_magica_mais_3.nome": {
+    "en": "Arcane Staff +3",
+    "pt": "Cajado Arcano Mágica +3"
+  },
   "cat.item.suco_fruta.nome": {
     "en": "Fruit Juice",
     "pt": "Suco de Fruta"
@@ -7145,6 +8809,30 @@ window.LANG_CATALOGO = {
   "cat.item.sword_magica.nome": {
     "en": "Magic Serrated Iron Shortsword +1",
     "pt": "Espada Curta de Ferro Serrilhado Mágica +1"
+  },
+  "cat.item.sword_magica_mais_1.desc": {
+    "en": "Magical serrated iron short sword with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 540 gold.",
+    "pt": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.sword_magica_mais_1.nome": {
+    "en": "Serrated Iron Short Sword +1",
+    "pt": "Espada Curta de Ferro Serrilhado Mágica +1"
+  },
+  "cat.item.sword_magica_mais_2.desc": {
+    "en": "Magical serrated iron short sword with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1540 gold.",
+    "pt": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.sword_magica_mais_2.nome": {
+    "en": "Serrated Iron Short Sword +2",
+    "pt": "Espada Curta de Ferro Serrilhado Mágica +2"
+  },
+  "cat.item.sword_magica_mais_3.desc": {
+    "en": "Magical serrated iron short sword with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3540 gold.",
+    "pt": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.sword_magica_mais_3.nome": {
+    "en": "Serrated Iron Short Sword +3",
+    "pt": "Espada Curta de Ferro Serrilhado Mágica +3"
   },
   "cat.item.sword_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Serrated Shortsword: 1d6 slashing using Strength, +3 damage. Critical only on a natural 20. Destroyed by the first corrosion.",
@@ -7241,6 +8929,14 @@ window.LANG_CATALOGO = {
   "cat.item.talisma_despertar_inteligencia.nome": {
     "en": "Intelligence Awakening Talisman",
     "pt": "Talismã do Despertar: Inteligência"
+  },
+  "cat.item.tiara_arcana_aprimorada.desc": {
+    "en": "+2 Armor Class and +5 maximum Hit Points while equipped. Usable by Mage, Cleric, Rogue, Ranger and Bard.",
+    "pt": "+2 de Classe de Armadura e +5 de vida máxima enquanto equipada. Uso exclusivo de Mago, Clérigo, Ladino, Patrulheiro e Bardo."
+  },
+  "cat.item.tiara_arcana_aprimorada.nome": {
+    "en": "Empowered Arcane Circlet",
+    "pt": "Tiara Arcana Aprimorada"
   },
   "cat.item.tiara_expansao_arcana.desc": {
     "en": "+1 square of radius to area spells while equipped. Stacks with the Arcane Staff. Usable only by Mage and Cleric.",
@@ -7481,6 +9177,30 @@ window.LANG_CATALOGO = {
   "cat.item.warhammer_magica.nome": {
     "en": "Magic Warhammer +1",
     "pt": "Martelo de Guerra Mágica +1"
+  },
+  "cat.item.warhammer_magica_mais_1.desc": {
+    "en": "Magical warhammer with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 518 gold.",
+    "pt": "Martelo de Guerra: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.warhammer_magica_mais_1.nome": {
+    "en": "Warhammer +1",
+    "pt": "Martelo de Guerra Mágica +1"
+  },
+  "cat.item.warhammer_magica_mais_2.desc": {
+    "en": "Magical warhammer with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1518 gold.",
+    "pt": "Martelo de Guerra: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.warhammer_magica_mais_2.nome": {
+    "en": "Warhammer +2",
+    "pt": "Martelo de Guerra Mágica +2"
+  },
+  "cat.item.warhammer_magica_mais_3.desc": {
+    "en": "Magical warhammer with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3518 gold.",
+    "pt": "Martelo de Guerra: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+  },
+  "cat.item.warhammer_magica_mais_3.nome": {
+    "en": "Warhammer +3",
+    "pt": "Martelo de Guerra Mágica +3"
   },
   "cat.item.warhammer_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Warhammer: 1d8 bludgeoning damage, using Strength. Natural 20: damage multiplied by 3. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",

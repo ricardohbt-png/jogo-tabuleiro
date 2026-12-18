@@ -341,6 +341,14 @@ window.LANG_INTERFACE = {
     "en": "Mass Heal",
     "pt": "Cura em Área"
   },
+  "dado.manto_misericordia_cura": {
+    "en": "Celestial Mantle healing",
+    "pt": "Cura do Manto Celestial"
+  },
+  "dado.manto_misericordia_area": {
+    "en": "Celestial Mantle for {alvo}",
+    "pt": "Manto Celestial para {alvo}"
+  },
   "dado.cuspir_acido_de": {
     "en": "{nome} — Spit Acid",
     "pt": "{nome} — Cuspir Ácido"
@@ -1344,6 +1352,62 @@ window.LANG_INTERFACE = {
   "ui.item.relampago_de_mao_mira": {
     "en": "Choose an enemy in a straight line up to 4 squares. Allies along the path are hit too.",
     "pt": "Escolha um inimigo em linha reta até 4 casas. Aliados na trajetória também serão atingidos."
+  },
+  "ui.item.cajado_tempestade_habilidade": {
+    "en": "Ricocheting Lightning",
+    "pt": "Relâmpago Ricocheteante"
+  },
+  "ui.item.cajado_tempestade_desc": {
+    "en": "Once every 15 rounds, fire lightning along a 4-square path using the spell Lightning's ricochet rule. Each impact deals 2d8 lightning damage (Reflex DC 13 halves). A creature can be struck again if the path crosses it after a bounce. Water conducts the discharge to nearby creatures.",
+    "pt": "Uma vez a cada 15 rodadas, dispare um raio por um percurso de até 4 casas usando o ricochete da magia Relâmpago. Cada impacto causa 2d8 de dano elétrico (Reflexos CD 13 reduz à metade). Uma criatura pode ser atingida novamente se o raio cruzar sua casa após ricochetear. A água conduz a descarga para criaturas próximas."
+  },
+  "ui.item.cajado_tempestade_mira": {
+    "en": "Choose a visible enemy in a straight line up to 4 squares. The discharge may bounce and strike allies along its path.",
+    "pt": "Escolha um inimigo visível em linha reta até 4 casas. A descarga pode ricochetear e atingir aliados no caminho."
+  },
+  "ui.item.cajado_tempestade_cancelada": {
+    "en": "Lightning staff aiming cancelled.",
+    "pt": "Mira do cajado cancelada."
+  },
+  "ui.item.cajado_tempestade_fora_alcance": {
+    "en": "Choose an enemy within 4 squares in a straight line.",
+    "pt": "Escolha um inimigo a até 4 casas em linha reta."
+  },
+  "ui.item.cajado_tempestade_parede": {
+    "en": "A wall blocks the line to the chosen enemy.",
+    "pt": "Uma parede bloqueia a linha até o inimigo escolhido."
+  },
+  "ui.item.bastao_inverno_habilidade": {
+    "en": "Eternal Winter",
+    "pt": "Inverno Eterno"
+  },
+  "ui.item.bastao_inverno_desc": {
+    "en": "While equipped, cast Winter's Call or Freezing Ray once every 10 rounds each, using the normal spell slot. If you know that spell, you may empower this cast.",
+    "pt": "Enquanto equipado, conjure Chamado do Inverno ou Raio Congelante uma vez a cada 10 rodadas cada, gastando o espaço de magia normal. Se conhecer a magia, você pode fortalecer essa conjuração."
+  },
+  "ui.item.bastao_inverno_pronto": {
+    "en": "Ready",
+    "pt": "Pronto"
+  },
+  "ui.item.bastao_inverno_recarga": {
+    "en": "Recharge in {n} round(s)",
+    "pt": "Recarga em {n} rodada(s)"
+  },
+  "ui.item.bastao_inverno_sem_slot": {
+    "en": "No spell slot available",
+    "pt": "Sem espaço de magia disponível"
+  },
+  "ui.item.bastao_inverno_pergunta_fortalecer": {
+    "en": "Empower {magia} with the staff? {efeito}",
+    "pt": "Fortalecer {magia} com o bastão? {efeito}"
+  },
+  "ui.item.bastao_inverno_bonus_raio": {
+    "en": "It deals +2d8 cold damage.",
+    "pt": "Ela causa +2d8 de dano de frio."
+  },
+  "ui.item.bastao_inverno_bonus_area": {
+    "en": "Its area grows by 2 squares.",
+    "pt": "A área aumenta em 2 casas."
   },
   "ui.item.choque_trovao_pulso": {
     "en": "Thunder Pulse",
@@ -2426,6 +2490,18 @@ window.LANG_INTERFACE = {
   "ui.clerigo.cura_area_previa": {
     "en": "Green squares show the area; highlighted allies can receive healing.",
     "pt": "Casas verdes mostram a área; aliados destacados podem receber cura."
+  },
+  "ui.clerigo.manto_cura_2d8": {
+    "en": "Use Mantle: +2d8 to one ally (10-round cooldown)",
+    "pt": "Usar o Manto: +2d8 para um aliado (recarga de 10 rodadas)"
+  },
+  "ui.clerigo.manto_area_1d8": {
+    "en": "Use Mantle: +1d8 for each healed ally (15-round cooldown)",
+    "pt": "Usar o Manto: +1d8 para cada aliado curado (recarga de 15 rodadas)"
+  },
+  "ui.clerigo.manto_recarga": {
+    "en": "Mantle recharges in {n} rounds",
+    "pt": "Manto recarrega em {n} rodadas"
   },
   "ui.clerigo.cura_area_titulo": {
     "en": "🌟 AREA HEAL",
@@ -5169,6 +5245,18 @@ window.LANG_INTERFACE = {
   "narracao.reliquario_misericordia_ativa": {
     "en": "{curador} invokes the Reliquary of Mercy. {alvos} gain a barrier that reduces physical damage by 3 for 2 rounds.",
     "pt": "{curador} invoca o Relicário da Misericórdia. {alvos} recebem uma barreira que reduz em 3 o dano físico por 2 rodadas."
+  },
+  "narracao.manto_misericordia_cura": {
+    "en": "The Mantle of Celestial Mercy adds {bonus} healing to {alvo}.",
+    "pt": "O Manto da Misericórdia Celestial acrescenta {bonus} de cura para {alvo}."
+  },
+  "narracao.manto_misericordia_area": {
+    "en": "The Mantle of Celestial Mercy adds 1d8 healing to each ally healed by Mass Heal: {alvos}.",
+    "pt": "O Manto da Misericórdia Celestial acrescenta 1d8 de cura a cada aliado curado pela Cura em Massa: {alvos}."
+  },
+  "erro.manto_misericordia_recarga": {
+    "en": "The Mantle of Celestial Mercy is unavailable or still recharging.",
+    "pt": "O Manto da Misericórdia Celestial está indisponível ou ainda recarregando."
   },
   "narracao.reliquario_misericordia_termina": {
     "en": "The Mercy Barrier around {alvo} fades.",

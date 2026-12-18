@@ -1,5 +1,17 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Armaduras comuns mágicas +1 a +3
+
+`SHOP_ARMORS` gera variantes mágicas das armaduras comuns e das sete famílias com variantes de material. O encantamento soma +1, +2 ou +3 à CA da peça de origem e mantém classe permitida, categoria, material, corrosão e demais efeitos. Escudos e armaduras nomeadas/especiais não entram nessa família. Acréscimos de preço sobre a origem: 550, 1.500 e 3.500 moedas, respectivamente; a Cota de Malha +1 existente (650 contra 100 da cota comum) ancora o primeiro valor. As imagens douradas em `assets/itens/magicas/*_magica.png` são baseadas nas nove silhuetas originais; cada arte é compartilhada pelos três níveis e pelas variantes de material da mesma família. `city_shops.json` lista as variantes nos oito ferreiros, `src/lang/catalogo.js` contém nomes e descrições PT/EN e `tools/export_catalog.py` exporta `armor_magic_bonus` ao editor. Teste: `python -X utf8 tools/test_armaduras_magicas.py`.
+
+### Escudos comuns mágicos +1 a +3
+
+`SHOP_ARMORS` também gera três níveis de encantamento para os quatro escudos comuns e suas doze variantes de material. O bônus soma à CA de origem, sem alterar redução de dano, classe permitida, material, corrosão ou outros efeitos. Escudos mágicos nomeados permanecem separados. Os acréscimos de preço são os mesmos das armaduras: 550, 1.500 e 3.500 moedas. Quatro PNGs dourados em `assets/itens/magicas/escudo_*_magico.png` derivam das silhuetas originais e são compartilhados pelos níveis e materiais de cada família. Todos os níveis estão nos oito ferreiros; o exportador inclui `shield_magic_bonus`. Teste: `python -X utf8 tools/test_escudos_magicos.py`.
+
+### Armas padrão mágicas +1 a +3
+
+`SHOP_WEAPONS` gera os bônus genéricos +1, +2 e +3 para 25 armas padrão, com acréscimos de 500, 1.500 e 3.500 moedas ao preço-base. `Espada Mágica` (+1/+2/+3) reaproveita os três itens existentes para Espada Curta; `Lança Enorme Mágica` existente é o +1 da Lança Enorme, com +2/+3 novos. As variantes mantêm perfil, habilidade, corrosão e restrições da arma-base; `WEAPONS` recebe a cópia de combate correspondente. `weapon_magic_bonus` é exportado ao editor. As armas do catálogo usam PNGs dourados em `assets/itens/magicas/armas/`, derivados das artes de origem e sem alterar os arquivos originais. Os 25 PNGs das armas-base mágicas ficam diretamente na pasta e as demais 221 artes únicas ficam em `catalogo/`; `_magic_weapon_icon` associa as variantes +1 a +3 e `_gilded_catalog_weapon_icon` associa os demais itens do ferreiro. Teste: `python -X utf8 tools/test_armas_magicas_padrao.py`.
+
 ### Servo do Senhor da Morte: ataques e habilidades da criatura (2026-12-17)
 
 O servo com ficha completa ataca à distância: vale o alcance de qualquer ataque (`handle_atacar_animado`) e `_monster_execute_attacks` só desfere os que alcançam. Animar Mortos básico continua corpo a corpo. As habilidades vêm de `_habilidade_do_servo` (ficha + `monster_spells`); só passam as que têm efeito do lado do dono. **Novidade de habilidade de monstro que só a IA executa não aparece no servo**: acrescente o executor em `handle_usar_habilidade_animado`, o id em `SERVO_HABILIDADES_PROPRIAS` e o espelho `GS.habilidadesDoServo` (`src/gameState.js`). Ficam de fora: provocação e instrumento do Bardo, esconder-se, armadilha do Bandido, dominar/conjurar mortos e a maldição que só mira heróis. As recargas do servo andam 1 por vez dele (`_recargas_do_servo`). Testes: `python -X utf8 tools/test_servo_senhor_morte.py` e `node tools/test_servo_senhor_morte_cliente.js`.
@@ -1017,6 +1029,10 @@ As versões menores `anel_vitalidade_menor` e `amuleto_sorte_menor` custam 125 m
 
 `manto_segunda_vida` custa 400 moedas e mantém o perfil leve do manto de linho engomado: +2 CA e corrosão orgânica normal. Concede também +5 de vida máxima enquanto equipado pelo efeito reversível `maxhp`; usa `assets/itens/manto_segunda_vida.png` e está nos cinco ferreiros.
 
+`manto_veu_arcano` custa 1.400 moedas e é exclusivo do Mago. Manto mágico leve com +2 CA, +5 PV máximos e +1 na CD das magias enquanto equipado; usa `assets/itens/manto_veu_arcano.png` e mantém corrosão orgânica. Os efeitos `maxhp` e `spell_dc` usam os bônus reversíveis comuns de equipamento; está nos ferreiros.
+
+`manto_misericordia_celestial` custa 3.500 moedas e é exclusivo do Clérigo. Manto mágico leve com +3 CA e +8 PV máximos enquanto equipado. Cada poder é opcional e tem recarga própria, armazenada no item equipado: Cura acrescenta 2d8 a um aliado ferido, uma vez a cada 10 rodadas; Cura em Massa acrescenta 1d8 separadamente a cada aliado ferido efetivamente curado, uma vez a cada 15 rodadas. A recarga começa somente se pelo menos um aliado recuperar PV; a escolha e o estado da recarga aparecem nos painéis de Cura e Cura em Área. Mantém corrosão orgânica e usa `assets/itens/manto_misericordia_celestial.png`; é vendido nos ferreiros.
+
 `manto_coracao_rubro` custa 140 moedas, é uma armadura leve com +1 CA e +2 de vida máxima enquanto equipada; mantém a corrosão orgânica do manto comum. Usa `assets/itens/manto_coracao_rubro.png` e é vendido nos cinco ferreiros. O bônus de vida usa `bonuses` e o fluxo reversível de equipamento.
 
 `couro_do_vigor` é armadura mágica leve de 155 moedas, com +2 CA e +2 vida máxima enquanto equipada. Preserva as classes e a corrosão orgânica da Armadura de Couro; usa `assets/itens/couro_do_vigor.png` e está nos cinco ferreiros. O bônus de vida usa `maxhp` no fluxo reversível de equipamento.
@@ -1055,6 +1071,10 @@ As versões menores `anel_vitalidade_menor` e `amuleto_sorte_menor` custam 125 m
 
 `relampago_de_mao` é uma lança curta mágica Muito Rara, custa 2.000 moedas, causa 1d6 perfurante + Força, dá +1 no acerto e no dano e pode ser arremessada a 4 casas; o arremesso comum a devolve imediatamente à mão. Uma habilidade concedida pela arma, `Descarga em Linha`, usa ação principal e tem recarga de 10 rodadas guardada na instância equipada. O jogador seleciona um inimigo em linha reta ortogonal ou diagonal até 4 casas; criaturas em cada casa atravessada, inclusive aliados, fazem Reflexos CD 13 para metade de 3d6 elétrico. O inimigo escolhido também recebe um ataque normal da lança se acertar. Paredes bloqueiam a trajetória; o evento visual reaproveita raio e som de `spell_animation` `relampago`. Classes: Bardo, Ladino, Paladino e Guerreiro. Está nos cinco ferreiros e no catálogo do editor; `return_on_throw`, `lightning_line` e `lightning_line_cooldown` são preservados ao comprar e reequipar.
 
+### Cajado da Tempestade
+
+`cajado_tempestade` custa 3.500 moedas, é exclusivo do Mago e concede +1 no acerto e no dano; causa 1d6 contundente usando Força ou Destreza. `Relâmpago Ricocheteante` usa ação principal e tem recarga de 15 rodadas guardada na arma equipada. A mira seleciona inimigo visível em linha até 4 casas. A trajetória reutiliza `_caminho_relampago_detalhado`: paredes e bordas fazem o raio retornar no mesmo orçamento total de 4 passos, e cada passagem por uma criatura causa 2d8 elétrico com Reflexos CD 13 para metade, inclusive impactos repetidos após ricochete. O registro das casas atingidas invoca a reação `choque_na_poca`, propagando a eletricidade pela água próxima. Usa `assets/itens magicos/cajado_tempestade.png` e está no estoque dos ferreiros; `tempestade_staff` e `tempestade_staff_cooldown` são preservados pelo catálogo/exportação.
+
 ### Adagas do Retorno (2026-12-09)
 
 Seis versões vendidas em todos os ferreiros: `adaga_retorno` (ferro, 800), prata (1.500), Aço Damasco (950), Obsidiana de Ferro (900), Liga de Titânio (1.000) e Cristal Actus (1.100). Todas são mágicas, causam 1d4 perfurante, usam Finesse, podem ser usadas na mão secundária, têm alcance de arremesso 3 e retornam à mão mesmo ao errar. A prata fere criaturas resistentes a armas comuns; Damasco dá +1 no acerto; Obsidiana dá +1 no dano e quebra no primeiro nível de corrosão; Titânio tolera 2 níveis; Actus tem crítico 19–20. Todas as seis classes podem comprá-las/equipá-las. Ícone transparente compartilhado: `assets/itens/adaga_retorno.png`. `return_on_throw` já é tratado pelo fluxo comum de arremesso.
@@ -1066,6 +1086,12 @@ Seis versões vendidas em todos os ferreiros: `adaga_retorno` (ferro, 800), prat
 ### Espada Mágica (2026-10-31)
 
 `espada_magica`, `espada_magica_mais_2` e `espada_magica_mais_3` usam `assets/itens magicos/espada_magica.png`, causam 1d6 cortante com Força, mantêm crítico natural 19–20 e podem ser usadas por Bardo, Ladino, Paladino e Guerreiro. Concedem, respectivamente, +1/+1 por 500 moedas (Incomum), +2/+2 por 1.500 (Rara) e +3/+3 por 3.500 (Muito rara), sem efeito adicional. Estão à venda nos cinco ferreiros e no catálogo do editor; o fluxo de compra/equipamento preserva `magical`, `atk_bonus` e `damage_bonus`.
+
+### Cajados do Olhar Astral
+
+`cajado_olhar_astral` custa 3.000 moedas e concede +1 no acerto, +1 no dano e +1 na CD das magias enquanto equipado; `cajado_olhar_astral_mais_2` custa 5.000 e concede +2 em cada bônus. Ambos causam 1d6 contundente, têm finesse e alcance de cajado, são exclusivos de Mago e Clérigo e usam os PNGs próprios em `assets/itens magicos/`. O bônus de CD usa `bonuses` com efeito `spell_dc`, aplicado e revertido pelo fluxo comum de equipamento. As duas versões são vendidas nos ferreiros e entram no catálogo do editor.
+
+`bastao_inverno_eterno` custa 11.000 moedas e é exclusivo de Mago e Clérigo. Causa 1d6 contundente, concede +2 no acerto, +2 no dano, +2 na CD das magias e resistência à metade do dano de frio. Enquanto equipado, permite conjurar `chamado_inverno` e `raio_congelante`, cada qual uma vez a cada 10 rodadas, pelo fluxo normal de magia e gastando seu espaço e recursos normais. Quando o personagem conhece a magia, pode escolher fortalecer aquela conjuração. Raio Congelante recebe +2d8 de frio e Chamado do Inverno aumenta sua área em 2 casas. A recarga só inicia após uma conjuração válida. O acesso do bastão permite a ambos os usuários lançar essas duas magias, respeitando suas regras e mira originais. Usa `assets/itens magicos/bastao_inverno_eterno.png`, está nos oito ferreiros e seus campos especiais são exportados para o catálogo do editor.
 
 ### Lâmina Trovejante (2026-11-11)
 

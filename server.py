@@ -1800,6 +1800,10 @@ WEAPONS = {
     "staff":         {"id": "staff",         "name": "Cajado Arcano",        "die": "1d6",  "stat": "str_", "finesse": True, "reach": "cajado", "categoria": "contundente",
                       "staff_spell_damage_bonus": 2, "staff_area_dimension_bonus": 1,
                       "staff_extra_spell_circle": "primeiro", "staff_extra_spell_cooldown": 20},
+    "cajado_tempestade": {"id": "cajado_tempestade", "name": "Cajado da Tempestade", "die": "1d6", "stat": "str_", "finesse": True, "reach": "cajado", "categoria": "contundente", "magical": True, "atk_bonus": 1, "damage_bonus": 1, "tempestade_staff": True, "tempestade_staff_cooldown": 15, "allowed_classes": ["mage"]},
+    "cajado_olhar_astral": {"id": "cajado_olhar_astral", "name": "Cajado do Olhar Astral", "die": "1d6", "stat": "str_", "finesse": True, "reach": "cajado", "categoria": "contundente", "magical": True, "atk_bonus": 1, "damage_bonus": 1, "bonuses": [{"effect": "spell_dc", "value": 1}], "allowed_classes": ["mage", "cleric"]},
+    "cajado_olhar_astral_mais_2": {"id": "cajado_olhar_astral_mais_2", "name": "Cajado do Olhar Astral +2", "die": "1d6", "stat": "str_", "finesse": True, "reach": "cajado", "categoria": "contundente", "magical": True, "atk_bonus": 2, "damage_bonus": 2, "bonuses": [{"effect": "spell_dc", "value": 2}], "allowed_classes": ["mage", "cleric"]},
+    "bastao_inverno_eterno": {"id": "bastao_inverno_eterno", "name": "Bastão do Inverno Eterno", "die": "1d6", "stat": "str_", "finesse": True, "reach": "cajado", "categoria": "contundente", "magical": True, "atk_bonus": 2, "damage_bonus": 2, "bastao_inverno_eterno": True, "bastao_inverno_cooldown": 10, "allowed_classes": ["mage", "cleric"]},
     "shortsword":    {"id": "shortsword",    "name": "Espada Curta",         "die": "1d6",  "stat": "str_", "crit_min_nat_roll": 19, "categoria": "cortante"},
     "sword":         {"id": "sword",         "name": "Espada Curta de Ferro Serrilhado", "die": "1d6", "stat": "str_", "dmg_bonus": 2, "corrosao_resistente": 1, "categoria": "cortante"},
     "rapieira_do_dueto": {"id": "rapieira_do_dueto", "name": "Rapieira do Dueto", "die": "1d6", "stat": "dex", "categoria": "perfurante", "bardo_lira_counter_d4": True, "icon": "assets/itens/rapieira_duelista.png", "allowed_classes": ["bard"]},
@@ -8587,6 +8591,45 @@ SHOP_WEAPONS.append({
     "descricao": "Raridade: Muito rara. Alabarda mágica de duas mãos +2 no acerto e no dano; causa 1d10 perfurante + Força, tem alcance 2 e crítico natural com 19–20. Uso de Paladino e Guerreiro."
 })
 
+SHOP_WEAPONS.append({
+    "id": "cajado_tempestade", "name": "Cajado da Tempestade",
+    "emoji": "🪄", "icon": "assets/itens magicos/cajado_tempestade.png",
+    "die": "1d6", "stat": "str_", "finesse": True, "reach": "cajado",
+    "categoria": "contundente", "price": 3500, "magical": True,
+    "atk_bonus": 1, "damage_bonus": 1,
+    "tempestade_staff": True, "tempestade_staff_cooldown": 15,
+    "allowed_classes": ["mage"],
+    "descricao": "Raridade: Lendária. Cajado mágico de 1d6 contundente, usando Força ou Destreza, com +1 no acerto e no dano. Uma vez a cada 15 rodadas, dispara um raio elétrico de até 4 casas que ricocheteia em paredes e bordas, causando 2d8 por impacto (Reflexos CD 13 reduz à metade). Impactos repetidos podem atingir novamente a mesma criatura. Se o caminho atravessar água, a eletricidade se espalha pela água conforme a reação Choque. Uso exclusivo de Mago."
+})
+
+SHOP_WEAPONS.extend([
+    {"id": "cajado_olhar_astral", "name": "Cajado do Olhar Astral",
+     "emoji": "🪄", "icon": "assets/itens magicos/cajado_olhar_astral.png",
+     "die": "1d6", "stat": "str_", "finesse": True, "reach": "cajado",
+     "categoria": "contundente", "price": 3000, "magical": True,
+     "atk_bonus": 1, "damage_bonus": 1,
+     "bonuses": [{"effect": "spell_dc", "value": 1}],
+     "allowed_classes": ["mage", "cleric"],
+     "descricao": "Raridade: Muito rara. Cajado mágico de 1d6 contundente, usando Força ou Destreza, com +1 no acerto, +1 no dano e +1 na CD das magias enquanto equipado. Uso exclusivo de Mago e Clérigo."},
+    {"id": "cajado_olhar_astral_mais_2", "name": "Cajado do Olhar Astral +2",
+     "emoji": "🪄", "icon": "assets/itens magicos/cajado_olhar_astral_mais_2.png",
+     "die": "1d6", "stat": "str_", "finesse": True, "reach": "cajado",
+     "categoria": "contundente", "price": 5000, "magical": True,
+     "atk_bonus": 2, "damage_bonus": 2,
+     "bonuses": [{"effect": "spell_dc", "value": 2}],
+     "allowed_classes": ["mage", "cleric"],
+     "descricao": "Raridade: Lendária. Versão aprimorada do Cajado do Olhar Astral: causa 1d6 contundente usando Força ou Destreza, concede +2 no acerto, +2 no dano e +2 na CD das magias enquanto equipado. Uso exclusivo de Mago e Clérigo."},
+    {"id": "bastao_inverno_eterno", "name": "Bastão do Inverno Eterno",
+     "emoji": "❄️", "icon": "assets/itens magicos/bastao_inverno_eterno.png",
+     "die": "1d6", "stat": "str_", "finesse": True, "reach": "cajado",
+     "categoria": "contundente", "price": 11000, "magical": True,
+     "atk_bonus": 2, "damage_bonus": 2,
+     "bonuses": [{"effect": "spell_dc", "value": 2}, {"effect": "resist", "type": "cold", "value": 0}],
+     "bastao_inverno_eterno": True, "bastao_inverno_cooldown": 10,
+     "allowed_classes": ["mage", "cleric"],
+     "descricao": "Raridade: Lendária. Bastão mágico de 1d6 contundente usando Força ou Destreza, com +2 no acerto, +2 no dano, +2 na CD das magias e resistência a dano de frio. Enquanto equipado, permite conjurar Chamado do Inverno e Raio Congelante, cada um uma vez a cada 10 rodadas, gastando o espaço de magia normal. Se o personagem já conhecer a magia escolhida, pode fortalecer essa conjuração: Raio Congelante causa +2d8 de frio ou Chamado do Inverno amplia a área em 2 casas. Uso exclusivo de Mago e Clérigo."},
+])
+
 SHOP_WEAPONS.extend([
     {"id": "bordao_horizonte_partido", "name": "Bordão do Horizonte Partido",
      "emoji": "🌅", "icon": "assets/itens magicos/bordao_horizonte_partido.png",
@@ -9152,6 +9195,104 @@ for _spec in _ADAGA_RETORNO_VARIANTES:
     WEAPONS[_item["id"]] = _combat_item
     CORROSAO_ARMA_METAL.add(_item["id"])
 
+# Bônus mágicos genéricos nas armas padrão. As armas nomeadas/especiais mantêm
+# seus efeitos próprios; a Espada Mágica já tem seus três níveis e a Lança
+# Enorme Mágica existente é o nível +1 da respectiva arma-base.
+_MAGIC_WEAPON_SOURCE_IDS = (
+    "dagger", "chicote", "hand_crossbow", "lanca_curta", "bordao",
+    "cajado_madeira", "staff", "maca", "shortsword", "sword",
+    "machado_basico", "arco_curto", "lanca", "lanca_enorme", "longsword",
+    "longbow", "warhammer", "besta", "mangual", "machado_duplo",
+    "bastsword", "machado_orc", "alabarda", "espada2m", "marreta",
+)
+_MAGIC_WEAPON_PRICE_SURCHARGES = {1: 500, 2: 1500, 3: 3500}
+_SHOP_WEAPONS_BY_ID = {item["id"]: item for item in SHOP_WEAPONS}
+def _magic_weapon_icon(source_id):
+    """Use the gilded PNG when present and fall back to the original artwork."""
+    _candidate = f"assets/itens/magicas/armas/{source_id}_magica.png"
+    _absolute = os.path.join(os.path.dirname(os.path.abspath(__file__)), _candidate)
+    if os.path.isfile(_absolute):
+        return _candidate
+    _source = next((item for item in SHOP_WEAPONS if item["id"] == source_id), {})
+    return _source.get("icon") or f"assets/itens/{source_id}.png"
+
+_LANCA_ENORME_MAGIC_ICON = _magic_weapon_icon("lanca_enorme")
+_SHOP_WEAPONS_BY_ID["lanca_enorme_magica"]["icon"] = _LANCA_ENORME_MAGIC_ICON
+_SHOP_WEAPONS_BY_ID["lanca_enorme_magica"]["weapon_magic_bonus"] = 1
+WEAPONS["lanca_enorme_magica"]["icon"] = _LANCA_ENORME_MAGIC_ICON
+WEAPONS["lanca_enorme_magica"]["weapon_magic_bonus"] = 1
+_SHORTSWORD_MAGIC_IDS = {1: "espada_magica", 2: "espada_magica_mais_2", 3: "espada_magica_mais_3"}
+for _tier, _existing_id in _SHORTSWORD_MAGIC_IDS.items():
+    _existing_shop = _SHOP_WEAPONS_BY_ID[_existing_id]
+    _existing_shop["icon"] = _magic_weapon_icon("shortsword")
+    _existing_shop["weapon_magic_bonus"] = _tier
+    WEAPONS[_existing_id]["icon"] = _existing_shop["icon"]
+    WEAPONS[_existing_id]["weapon_magic_bonus"] = _tier
+for _source_id in _MAGIC_WEAPON_SOURCE_IDS:
+    _source_shop = _SHOP_WEAPONS_BY_ID[_source_id]
+    _source_combat = WEAPONS[_source_id]
+    _tiers = (() if _source_id == "shortsword" else
+              (2, 3) if _source_id == "lanca_enorme" else (1, 2, 3))
+    for _magic_bonus in _tiers:
+        _magic_weapon = deepcopy(_source_shop)
+        _magic_weapon_id = f"{_source_id}_magica_mais_{_magic_bonus}"
+        _magic_weapon["id"] = _magic_weapon_id
+        _magic_weapon["name"] = f"{_source_shop['name']} Mágica +{_magic_bonus}"
+        _magic_weapon["icon"] = _magic_weapon_icon(_source_id)
+        _magic_weapon["price"] = (
+            int(_source_shop.get("price", 0) or 0)
+            + _MAGIC_WEAPON_PRICE_SURCHARGES[_magic_bonus]
+        )
+        _magic_weapon["magical"] = True
+        _magic_weapon["atk_bonus"] = int(_source_shop.get("atk_bonus", 0) or 0) + _magic_bonus
+        _magic_weapon["damage_bonus"] = (
+            int(_source_shop.get("damage_bonus", 0) or 0) + _magic_bonus
+        )
+        _magic_weapon["weapon_magic_bonus"] = _magic_bonus
+        _base_description = _source_shop.get("descricao", "")
+        _magic_weapon["descricao"] = (
+            f"{_base_description} " if _base_description else ""
+        ) + (
+            f"Encantamento mágico: +{_magic_bonus} no acerto e no dano. "
+            "Mantém o perfil, as propriedades e as restrições da arma-base."
+        )
+        SHOP_WEAPONS.append(_magic_weapon)
+        _combat_weapon = deepcopy(_source_combat)
+        _combat_weapon.update({key: deepcopy(value) for key, value in _magic_weapon.items()
+                               if key not in {"price", "emoji"}})
+        WEAPONS[_magic_weapon_id] = _combat_weapon
+        if _source_id in CORROSAO_ARMA_METAL:
+            CORROSAO_ARMA_METAL.add(_magic_weapon_id)
+        if _source_id in CORROSAO_ARMA_MADEIRA:
+            CORROSAO_ARMA_MADEIRA.add(_magic_weapon_id)
+
+
+def _gilded_catalog_weapon_icon(source_icon):
+    """Return the gold-glow catalog copy for a weapon image when available."""
+    if not isinstance(source_icon, str) or not source_icon.lower().endswith(".png"):
+        return source_icon
+    if source_icon.replace("\\", "/").startswith("assets/itens/magicas/armas/"):
+        return source_icon
+    _normalized = source_icon.replace("\\", "/")
+    _digest = hashlib.sha1(_normalized.casefold().encode("utf-8")).hexdigest()[:10]
+    _candidate = (
+        f"assets/itens/magicas/armas/catalogo/"
+        f"{os.path.splitext(os.path.basename(_normalized))[0]}_{_digest}_dourada.png"
+    )
+    _absolute = os.path.join(os.path.dirname(os.path.abspath(__file__)), _candidate)
+    return _candidate if os.path.isfile(_absolute) else source_icon
+
+
+# Gold-glow copies keep the existing weapon compositions and leave source PNGs intact.
+for _catalog_weapon in SHOP_WEAPONS:
+    _catalog_weapon_icon = _catalog_weapon.get("icon") or f"assets/itens/{_catalog_weapon['id']}.png"
+    _gilded_icon = _gilded_catalog_weapon_icon(_catalog_weapon_icon)
+    if _gilded_icon != _catalog_weapon_icon:
+        _catalog_weapon["icon"] = _gilded_icon
+        if _catalog_weapon["id"] in WEAPONS:
+            WEAPONS[_catalog_weapon["id"]]["icon"] = _gilded_icon
+
+
 SHOP_ARMORS = [
     # â”€â”€ ProteÃ§Ãµes / Escudos (slot acessÃ³rio â€” somam com armadura) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     {"id": "escudo_p",     "name": "Escudo Pequeno",     "emoji": "🛡️", "icon": "assets/itens/escudo_p.png", "ac_bonus": 1, "damage_reduction": 1, "price": 20, "kind": "shield", "corrosion_materials": ["organic"],
@@ -9255,6 +9396,18 @@ SHOP_ARMORS = [
      "allowed_classes": ["mage", "cleric"],
      "bonuses": [{"effect": "magic_save_bonus", "value": 1}],
      "descricao": "Exclusiva de Mago e Clérigo. Concede +2 de CA total e +1 nos testes de resistência contra magias."},
+    {"id": "manto_veu_arcano", "name": "Manto do Véu Arcano", "emoji": "🧥",
+     "icon": "assets/itens/manto_veu_arcano.png", "ac_bonus": 2, "price": 1400, "kind": "armor",
+     "armor_category": "leve", "corrosion_materials": ["organic"], "magical": True,
+     "allowed_classes": ["mage"],
+     "bonuses": [{"effect": "maxhp", "value": 5}, {"effect": "spell_dc", "value": 1}],
+     "descricao": "Exclusivo do Mago. Manto mágico leve que concede +2 de CA, +5 de vida máxima e +1 na CD das magias enquanto equipado. Pode ser corroído pelo Devorador Orgânico."},
+    {"id": "manto_misericordia_celestial", "name": "Manto da Misericórdia Celestial", "emoji": "🕊️",
+     "icon": "assets/itens/manto_misericordia_celestial.png", "ac_bonus": 3, "price": 3500, "kind": "armor",
+     "armor_category": "leve", "corrosion_materials": ["organic"], "magical": True,
+     "allowed_classes": ["cleric"],
+     "bonuses": [{"effect": "maxhp", "value": 8}],
+     "descricao": "Exclusivo do Clérigo. Manto mágico leve que concede +3 de CA e +8 de vida máxima. Uma vez a cada 15 rodadas, pode acrescentar 1d8 à cura de cada aliado efetivamente curado por Cura em Massa. Separadamente, uma vez a cada 10 rodadas, pode acrescentar 2d8 à Cura de um aliado. As duas ativações são opcionais e têm recargas independentes. Pode ser corroído pelo Devorador Orgânico."},
     {"id": "leather",      "name": "Armadura de Couro",  "emoji": "🥋",  "ac_bonus": 2, "price": 30, "kind": "armor",
      "armor_category": "leve", "corrosion_materials": ["organic"],
      "allowed_classes": ["cleric", "bard", "rogue", "paladin", "warrior"]},
@@ -9438,6 +9591,44 @@ for _base_id in _ARMOR_MATERIAL_BASE_IDS:
             })
         SHOP_ARMORS.append(_armor)
 
+# Versões com encantamento de CA para as armaduras comuns. O bônus é adicional
+# ao valor da peça de origem, inclusive quando ela já ganha CA pelo material.
+# Peças nomeadas e armaduras mágicas especiais mantêm seus próprios efeitos.
+_MAGIC_ARMOR_SOURCE_IDS = (
+    "cloak", "leather", *_ARMOR_MATERIAL_BASE_IDS,
+    *(f"{base_id}_{material_id}"
+      for base_id in _ARMOR_MATERIAL_BASE_IDS
+      for material_id, _ in _ARMOR_MATERIALS),
+)
+_MAGIC_ARMOR_PRICE_SURCHARGES = {1: 550, 2: 1500, 3: 3500}
+_SHOP_ARMORS_BY_ID = {item["id"]: item for item in SHOP_ARMORS}
+for _source_id in _MAGIC_ARMOR_SOURCE_IDS:
+    _source = _SHOP_ARMORS_BY_ID[_source_id]
+    _image_source_id = _source_id
+    for _material_base_id in _ARMOR_MATERIAL_BASE_IDS:
+        for _material_id, _ in _ARMOR_MATERIALS:
+            if _source_id == f"{_material_base_id}_{_material_id}":
+                _image_source_id = _material_base_id
+                break
+    for _magic_bonus, _surcharge in _MAGIC_ARMOR_PRICE_SURCHARGES.items():
+        _magic_armor = deepcopy(_source)
+        _magic_armor["id"] = f"{_source_id}_magica_mais_{_magic_bonus}"
+        _magic_armor["name"] = f"{_source['name']} Mágica +{_magic_bonus}"
+        _magic_armor["icon"] = f"assets/itens/magicas/{_image_source_id}_magica.png"
+        _magic_armor["ac_bonus"] = int(_source.get("ac_bonus", 0) or 0) + _magic_bonus
+        _magic_armor["price"] = int(_source.get("price", 0) or 0) + _surcharge
+        _magic_armor["magical"] = True
+        _magic_armor["armor_magic_bonus"] = _magic_bonus
+        _base_description = _source.get("descricao", "")
+        _magic_armor["descricao"] = (
+            f"{_base_description} " if _base_description else ""
+        ) + (
+            f"Encantamento mágico adicional de +{_magic_bonus} CA "
+            f"(CA total +{_magic_armor['ac_bonus']}); mantém os demais efeitos e "
+            f"propriedades da peça de origem. Acréscimo de preço: {_surcharge} moedas."
+        )
+        SHOP_ARMORS.append(_magic_armor)
+
 _SHIELD_MATERIALS_METAL = (
     ("aco_damasco", "Aço Damasco", 3, 2),
     ("obsidiana_ferro", "Obsidiana de Ferro", 2, 1),
@@ -9505,6 +9696,41 @@ for _shield_base_id, _shield_materials in _SHIELD_VARIANT_BASES:
                 ),
             })
         SHOP_ARMORS.append(_shield)
+
+# Encantamentos de CA para escudos comuns e suas variantes de material.
+# Escudos mágicos nomeados conservam efeitos e preços próprios.
+_MAGIC_SHIELD_PRICE_SURCHARGES = {1: 550, 2: 1500, 3: 3500}
+_MAGIC_SHIELD_SOURCE_IDS = []
+_MAGIC_SHIELD_IMAGE_SOURCE = {}
+for _shield_base_id, _shield_materials in _SHIELD_VARIANT_BASES:
+    _MAGIC_SHIELD_SOURCE_IDS.append(_shield_base_id)
+    _MAGIC_SHIELD_IMAGE_SOURCE[_shield_base_id] = _shield_base_id
+    for _material_id, _material_name, _price_num, _price_den in _shield_materials:
+        _material_shield_id = f"{_shield_base_id}_{_material_id}"
+        _MAGIC_SHIELD_SOURCE_IDS.append(_material_shield_id)
+        _MAGIC_SHIELD_IMAGE_SOURCE[_material_shield_id] = _shield_base_id
+_SHOP_ARMORS_BY_ID = {item["id"]: item for item in SHOP_ARMORS}
+for _source_id in _MAGIC_SHIELD_SOURCE_IDS:
+    _source = _SHOP_ARMORS_BY_ID[_source_id]
+    _image_source_id = _MAGIC_SHIELD_IMAGE_SOURCE[_source_id]
+    for _magic_bonus, _surcharge in _MAGIC_SHIELD_PRICE_SURCHARGES.items():
+        _magic_shield = deepcopy(_source)
+        _magic_shield["id"] = f"{_source_id}_magico_mais_{_magic_bonus}"
+        _magic_shield["name"] = f"{_source['name']} Mágico +{_magic_bonus}"
+        _magic_shield["icon"] = f"assets/itens/magicas/{_image_source_id}_magico.png"
+        _magic_shield["ac_bonus"] = int(_source.get("ac_bonus", 0) or 0) + _magic_bonus
+        _magic_shield["price"] = int(_source.get("price", 0) or 0) + _surcharge
+        _magic_shield["magical"] = True
+        _magic_shield["shield_magic_bonus"] = _magic_bonus
+        _base_description = _source.get("descricao", "")
+        _magic_shield["descricao"] = (
+            f"{_base_description} " if _base_description else ""
+        ) + (
+            f"Encantamento mágico adicional de +{_magic_bonus} CA "
+            f"(CA total +{_magic_shield['ac_bonus']}); mantém redução de dano, "
+            "corrosão e demais propriedades do escudo de origem."
+        )
+        SHOP_ARMORS.append(_magic_shield)
 
 ARMOR_CATALOG = {item["id"]: item for item in SHOP_ARMORS if item.get("kind") == "armor"}
 
@@ -31086,6 +31312,118 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             self._consumir_recursos(p, "apenas_acao")
             await self.push_state()
 
+    async def handle_tempestade_staff(self, pid, target_id, target_pos=None, slot="weapon"):
+        """Dispara o Cajado da Tempestade com a trajetória ricocheteante do Relâmpago."""
+        if not self._is_turn(pid):
+            await self._avisar_controle_de_monstro(pid)
+            return
+        p = self.players.get(pid)
+        if not p or not p.get("alive") or self._acao_bloqueada(p):
+            return
+        if p.get("petrificado"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.voce_esta_petrificado_e_nao_pode_agir")})
+            return
+        if p.get("paralisado"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.voce_esta_paralisado_e_nao_pode_agir")})
+            return
+        if p.get("dormindo"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.voce_esta_dormindo_e_nao_pode_agir")})
+            return
+        if slot != "weapon":
+            await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_invalido")})
+            return
+        gear_item = (p.get("gear") or {}).get("weapon")
+        if not isinstance(gear_item, dict):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_invalido")})
+            return
+        weapon = {**(p.get("weapon") or {}), **gear_item}
+        if weapon.get("id") != "cajado_tempestade" or not weapon.get("tempestade_staff"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_invalido")})
+            return
+        allowed = _weapon_allowed_classes(weapon)
+        if allowed and p.get("class_id") not in allowed:
+            await self.send_to(pid, {"type": "error", "msg": T("erro.sua_classe_nao_pode_usar_item", item=nome_item(weapon))})
+            return
+        round_num = int(self.round_num or 1)
+        pronta_em = int(gear_item.get("tempestade_staff_ready_round", 0) or 0)
+        if pronta_em > round_num:
+            await self.send_to(pid, {"type": "error", "msg": T(
+                "erro.tecnica_em_recarga", tecnica=T("ui.item.cajado_tempestade_habilidade"),
+                rodadas=pronta_em-round_num)})
+            return
+        target = next((m for m in self.monsters.values()
+                       if str(m.get("id")) == str(target_id) and m.get("hp", 0) > 0), None)
+        if not target:
+            await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_invalido")})
+            return
+        try:
+            tx, ty = (int(target_pos[0]), int(target_pos[1])) if isinstance(target_pos, (list, tuple)) else tuple(target["pos"])
+        except (TypeError, ValueError, IndexError):
+            tx, ty = target["pos"]
+        if [tx, ty] not in self._monster_tiles(target):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_invalido")})
+            return
+        ox, oy = p["pos"]
+        dx, dy = tx - ox, ty - oy
+        distance = max(abs(dx), abs(dy))
+        sx = 0 if dx == 0 else (1 if dx > 0 else -1)
+        sy = 0 if dy == 0 else (1 if dy > 0 else -1)
+        if (distance < 1 or distance > 4
+                or (dx != 0 and dy != 0 and abs(dx) != abs(dy))):
+            await self.send_to(pid, {"type": "error", "msg": T("ui.item.cajado_tempestade_fora_alcance")})
+            return
+        if not self._tem_linha_de_visao([ox, oy], [tx, ty]):
+            await self.send_to(pid, {"type": "error", "msg": T("ui.item.cajado_tempestade_parede")})
+            return
+
+        sequencia, caminho_visual, ricochetes = self._caminho_relampago_detalhado(
+            [ox, oy], sx, sy, 4)
+        if (tx, ty) not in sequencia:
+            await self.send_to(pid, {"type": "error", "msg": T("ui.item.cajado_tempestade_fora_alcance")})
+            return
+
+        animation_id = f"cajado_tempestade_{pid}_{round_num}_{ox}_{oy}"
+        async with self.evento_elemental({"tipo": "arma", "caster_id": pid}):
+            self._rx_origem_atual(cd=13, caster_id=pid)
+            await self.broadcast({
+                "type": "spell_animation", "spell_id": "relampago",
+                "animation_id": animation_id, "caster_id": pid,
+                "origin": [ox, oy], "path": [[x, y] for x, y in sequencia],
+                "visual_path": caminho_visual, "bounces": ricochetes,
+                "step_ms": 145, "tail_ms": 420,
+            })
+            impactos = 0
+            for x, y in sequencia:
+                alvo = next((m for m in self.monsters.values()
+                             if m.get("hp", 0) > 0 and [x, y] in self._monster_tiles(m)), None)
+                if alvo is None:
+                    alvo = next((hero for hero in self.players.values()
+                                 if hero.get("alive") and not self._fosso_protegido(hero)
+                                 and hero.get("pos") == [x, y]), None)
+                if alvo is None:
+                    alvo = next((a for a in self._all_animados()
+                                 if a.get("vida_atual", 0) > 0 and a.get("pos") == [x, y]), None)
+                if alvo is None or (self._eh_jogador(alvo)
+                                    and await self._reacao_anti_magia(alvo, p)):
+                    continue
+                dano = await self._rolar_dano_mostrado(2, 8, T("dado.dano_eletrico"), DMG_LIGHTNING)
+                passou, *_ = await self._save_mostrado(alvo, "reflexos", 13, mitigacao="half_damage")
+                if passou:
+                    dano = max(1, dano // 2)
+                await self._aplicar_dano_alvo(alvo, dano, "eletricidade", pid)
+                impactos += 1
+            if not impactos:
+                dano_condutor = int(self._rolar_dado("2d8"))
+                await self._rx_registrar(DMG_LIGHTNING, sequencia, dano=dano_condutor)
+            else:
+                await self._rx_registrar(DMG_LIGHTNING, sequencia)
+
+            gear_item["tempestade_staff_ready_round"] = round_num + int(
+                weapon.get("tempestade_staff_cooldown", 15) or 15)
+            p["action_done"] = True
+            self._consumir_recursos(p, "apenas_acao")
+            await self.push_state()
+
     async def handle_wind_line_weapon(self, pid, target_id, target_pos=None, slot="weapon"):
         """Rajada em linha concedida pela Alabarda do Vendaval."""
         if not self._is_turn(pid):
@@ -31973,6 +32311,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error", "msg": T("erro.voce_nao_esta_em_chamas")}); return
         if self._acao_bloqueada(p):
             await self.send_to(pid, {"type": "error", "msg": T("erro.acao_principal_ja_usada_neste_turno")}); return
+
         p["em_chamas_rodadas"] = 0
         p["action_done"] = True
         self._consumir_recursos(p, 'apenas_acao')
@@ -35366,6 +35705,14 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if self._acao_bloqueada(p):
             await self.send_to(pid, {"type": "error", "msg": T("erro.acao_principal_ja_usada_neste_turno")}); return
 
+        usar_manto = bool((data or {}).get("usar_manto_misericordia_cura"))
+        gear = p.get("gear") or {}
+        manto = gear.get("armor") if isinstance(gear.get("armor"), dict) else None
+        rodada = int(self.round_num or 1)
+        if usar_manto and (not manto or manto.get("id") != "manto_misericordia_celestial"
+                or int(manto.get("manto_misericordia_cura_ready_round", 0) or 0) > rodada):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.manto_misericordia_recarga")}); return
+
         num_dados = max(1, min(self._cura_teto(p), int((data or {}).get("num_dados", 1))))
         alcance   = max(0, min(2, int((data or {}).get("alcance_extra", 0))))
         custo_sede = num_dados          # -1 sede por dado
@@ -35404,7 +35751,19 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         cura = max(1, sum(dados) + bonus_int)
         await self.broadcast({"type": "dice_roll", "die": "d8", "value": sum(dados), "label": T("dado.cura")})
 
+        bonus_manto = 0
+        if usar_manto and alvo.get("hp", 0) < alvo.get("max_hp", 0):
+            dados_manto = [random.randint(1, 8) for _ in range(2)]
+            bonus_manto = sum(dados_manto)
+            cura += bonus_manto
+            await self.broadcast({"type": "dice_roll", "die": "d8", "value": bonus_manto,
+                                  "label": T("dado.manto_misericordia_cura")})
+
         cura_real = self._curar_hp(alvo, cura, "Cura")
+        if usar_manto and cura_real > 0:
+            manto["manto_misericordia_cura_ready_round"] = rodada + 10
+            await self.gm_say(T("narracao.manto_misericordia_cura",
+                                alvo=nome_criatura(alvo), bonus=bonus_manto))
         barreira_misericordia = self._ativar_reliquario_misericordia(
             p, [alvo] if cura_real > 0 else [])
         if barreira_misericordia:
@@ -35441,6 +35800,14 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if self._acao_bloqueada(p):
             await self.send_to(pid, {"type": "error", "msg": T("erro.acao_principal_ja_usada_neste_turno")}); return
 
+        usar_manto = bool((data or {}).get("usar_manto_misericordia_area"))
+        gear = p.get("gear") or {}
+        manto = gear.get("armor") if isinstance(gear.get("armor"), dict) else None
+        rodada = int(self.round_num or 1)
+        if usar_manto and (not manto or manto.get("id") != "manto_misericordia_celestial"
+                or int(manto.get("manto_misericordia_area_ready_round", 0) or 0) > rodada):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.manto_misericordia_recarga")}); return
+
         nivel = self._massa_nivel(p)
         num_dados = max(1, min(nivel, int((data or {}).get("num_dados", 1))))
         custo_fome = num_dados * 4
@@ -35473,17 +35840,31 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
         curados = []
         alvos_curados = []
+        bonus_manto_alvos = []
         for aliado in self._training_heal_targets(p):
             if not aliado.get("alive"): continue
             if aliado["id"] == pid and p.get("ultimo_esforco_ativo"): continue
             if not self._no_raio(p, aliado, raio): continue
             # A onda curativa nÃ£o atravessa paredes â€” sÃ³ aliados visÃ­veis
             if not self._tem_linha_de_visao(p["pos"], aliado["pos"]): continue
-            cura_real = self._curar_hp(aliado, cura, "Cura em Massa")
+            bonus_manto = 0
+            if usar_manto and aliado.get("hp", 0) < aliado.get("max_hp", 0):
+                bonus_manto = random.randint(1, 8)
+                await self.broadcast({"type": "dice_roll", "die": "d8", "value": bonus_manto,
+                                      "label": T("dado.manto_misericordia_area",
+                                                 alvo=nome_criatura(aliado))})
+            cura_real = self._curar_hp(aliado, cura + bonus_manto, "Cura em Massa")
             if cura_real > 0:
                 await self._training_event(p, "curar", aliado, cura_real)
                 curados.append(f"{aliado['name']}(+{cura_real})")
                 alvos_curados.append(aliado)
+                if bonus_manto:
+                    bonus_manto_alvos.append(f"{nome_criatura(aliado)}(+{bonus_manto})")
+
+        if usar_manto and alvos_curados:
+            manto["manto_misericordia_area_ready_round"] = rodada + 15
+            await self.gm_say(T("narracao.manto_misericordia_area",
+                                alvos=", ".join(bonus_manto_alvos)))
 
         barreira_misericordia = self._ativar_reliquario_misericordia(p, alvos_curados)
         if barreira_misericordia:
@@ -38099,6 +38480,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                          "silver", "corrosion_max", "corrosion_free_levels",
                          "staff_spell_damage_bonus", "staff_area_dimension_bonus",
                          "staff_extra_spell_circle", "staff_extra_spell_cooldown",
+                         "tempestade_staff", "tempestade_staff_cooldown",
+                         "bastao_inverno_eterno", "bastao_inverno_cooldown",
                          "wind_line", "wind_line_cooldown",
                          "horizon_shock", "horizon_shock_cooldown", "horizon_shock_power",
                          "bronze_serpent_bind", "bronze_serpent_cooldown", "bronze_serpent_ready_round",
@@ -40382,16 +40765,38 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         magia = GRIMORIO.get(magia_id)
         if not magia:
             await self.send_to(pid, {"type": "error", "msg": T("erro.magia_desconhecida")}); return
+        bastao_inverno = bool((data or {}).get("bastao_inverno"))
+        bastao_spell = magia_id in ("chamado_inverno", "raio_congelante")
+        bastao_item = (p.get("gear") or {}).get("weapon") if bastao_inverno else None
+        if bastao_inverno and (not bastao_spell or not isinstance(bastao_item, dict)
+                or bastao_item.get("id") != "bastao_inverno_eterno"
+                or p.get("class_id") not in ("mage", "cleric")):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.item_nao_encontrado")}); return
+        bastao_ready_key = ("bastao_inverno_chamado_ready_round" if magia_id == "chamado_inverno"
+                            else "bastao_inverno_raio_ready_round")
+        round_atual = int(self.round_num or 1)
+        if bastao_inverno:
+            pronto_em = int(bastao_item.get(bastao_ready_key, 0) or 0)
+            if pronto_em > round_atual:
+                await self.send_to(pid, {"type": "error", "msg": T(
+                    "erro.tecnica_em_recarga", tecnica=nome_item(bastao_item), rodadas=pronto_em-round_atual)}); return
         magia_teste_livre = magia_id in MAGIAS_TESTE_LIVRE
         magias_livro = _grimorio_magias_equipado(p)
         magia_do_livro = magia_id in magias_livro
+        magia_conhecida = (magia_id in p.get("magias_conhecidas", []) or magia_do_livro)
         if (magia_id not in p.get("magias_conhecidas", [])
-                and not magia_do_livro and not magia_teste_livre):
+                and not magia_do_livro and not magia_teste_livre and not (bastao_inverno and bastao_spell)):
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.personagem_nao_conhece_magia", personagem=p["name"], magia=nome_de("magia", magia_id))}); return
-        if magia_do_livro and p.get("class_id") not in magia.get("classe", []):
+        if magia_do_livro and p.get("class_id") not in magia.get("classe", []) and not bastao_inverno:
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.sua_classe_nao_pode_usar_item", item=nome_de("magia", magia_id))}); return
+        bastao_fortalecido = bool((data or {}).get("bastao_inverno_fortalecido")
+                                  and bastao_inverno and magia_conhecida)
+        data = dict(data or {})
+        data.pop("bastao_inverno_fortalecido", None)
+        if bastao_fortalecido:
+            data["_bastao_inverno_fortalecido"] = True
         if magia_id not in GRIMORIO_IMPLEMENTADAS:
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.magia_ainda_em_desenvolvimento", icone=magia["icone"], magia=nome_de("magia", magia_id))}); return
@@ -40698,6 +41103,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 p["action_done"] = acao_antes_magia
         else:
             await self._licao_evento(p, "usar_magia", alvo=magia_id)
+            if bastao_inverno:
+                bastao_item[bastao_ready_key] = round_atual + int(
+                    bastao_item.get("bastao_inverno_cooldown", 10) or 10)
         # Metamagia aplicada neste lançamento (as partes vêm de _resolver_metamagia,
         # que só lista o que era aplicável E coube no teto).
         for _parte in partes:
@@ -43680,7 +44088,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
     def _preparar_congelamento_chamado_inverno_turno(self, caster):
         """Rola uma vez por turno do clérigo quantos alvos pode congelar."""
-        if (not caster or caster.get("class_id") != "cleric" or not caster.get("alive")
+        if (not caster or caster.get("class_id") not in ("cleric", "mage") or not caster.get("alive")
                 or caster.get("paralisado") or caster.get("petrificado")
                 or caster.get("perde_turno")):
             return
@@ -43688,6 +44096,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if (zona.get("tipo") != "chamado_inverno" or not zona.get("ativa")
                     or zona.get("permanente")
                     or str(zona.get("caster")) != str(caster.get("id"))):
+                continue
+            if caster.get("class_id") != "cleric" and not zona.get("bastao_inverno"):
                 continue
             if self.round_num < int(zona.get("congelamento_disponivel_em", 0) or 0):
                 continue
@@ -43754,6 +44164,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return False, ("erro.uma_parede_bloqueia_a_trajetoria_do_cham", {})
         lado_base = int(magia.get("area_lado", 4) or 4) + (nivel // int(magia.get("area_lado_niveis", 2) or 2))
         lado = self._equipamento_area_magia_lado(caster, magia) or lado_base
+        if data.get("_bastao_inverno_fortalecido"):
+            lado += 2
         tiles = self._inverno_area_tiles(cx, cy, lado)
         if not tiles:
             return False, ("erro.a_area_escolhida_nao_contem_piso_valido", {})
@@ -43808,6 +44220,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             "material": terreno, "duracao": None if permanente else dur,
             "expira_em": expira_em, "permanente": permanente, "ativa": True,
             "caster": caster.get("id"), "material_bases": material_bases,
+            "bastao_inverno": bool(data.get("bastao_inverno")),
             "congelamento_disponivel_em": None if permanente else self.round_num + 1,
             "congelamento_cd": None if permanente else self._dif_magia(caster, magia),
             "congelamento_rodada": None,
@@ -43844,7 +44257,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 or self.animados_phase_pid == pid or self.last_stand_pid == pid):
             return
         caster = self.players.get(pid)
-        if (not caster or not caster.get("alive") or caster.get("class_id") != "cleric"
+        if (not caster or not caster.get("alive")
                 or caster.get("paralisado") or caster.get("petrificado")
                 or caster.get("perde_turno")):
             return
@@ -43853,6 +44266,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                      and str(z.get("id")) == str(zone_id)
                      and str(z.get("caster")) == str(pid)), None)
         if not zona or zona.get("permanente"):
+            return
+        if caster.get("class_id") != "cleric" and not (
+                caster.get("class_id") == "mage" and zona.get("bastao_inverno")):
             return
         rodada = self.round_num
         if (rodada < int(zona.get("congelamento_disponivel_em", 0) or 0)
@@ -44995,7 +45411,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         zona = next((z for z in reversed(self.zonas_especiais)
                      if z.get("ativa") and str(z.get("id")) == str(zone_id)
                      and str(z.get("caster")) == str(pid)), None)
-        if not zona or classes_por_tipo.get(zona.get("tipo")) != caster.get("class_id"):
+        classe_ok = bool(zona and (
+            classes_por_tipo.get(zona.get("tipo")) == caster.get("class_id")
+            or (zona.get("tipo") == "chamado_inverno" and zona.get("bastao_inverno")
+                and caster.get("class_id") == "mage")))
+        if not zona or not classe_ok:
             return
         # Chamado permanente é um efeito deliberadamente sem duração; a opção
         # de encerramento antecipado vale apenas para as conjurações temporárias.
@@ -46240,6 +46660,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         nd   = 3 + ((nivel - 1) // 2) * 2
         dano = int((await self._rolar_dano_mostrado(nd, 4, "❄️ Dano", DMG_COLD)) * dmg_mult + 0.5) \
             + int(caster.get("_cajado_arcano_dano_bonus", 0) or 0)
+        if (data or {}).get("_bastao_inverno_fortalecido"):
+            dano += await self._rolar_dano_mostrado(2, 8, "❄️ Poder do Inverno Eterno", DMG_COLD)
         # Raio Congelante causa dano elemental de frio: passa pelo funil de
         # imunidades, resistências e fraquezas (ex.: Vela de Fogo recebe
         # o multiplicador de gelo da ficha personalizada).
@@ -67477,6 +67899,24 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     "cooldown_remaining": restante,
                     "granted_origem": "weapon",
                 })
+            if item.get("tempestade_staff"):
+                pronta_em = int(item.get("tempestade_staff_ready_round", 0) or 0)
+                restante = max(0, pronta_em - int(self.round_num or 0))
+                out.append({
+                    "id": f"cajado_tempestade_{slot}",
+                    "source": "arma",
+                    "name": T("ui.item.cajado_tempestade_habilidade"),
+                    "icon": "⚡",
+                    "image": item.get("icon", "assets/itens magicos/cajado_tempestade.png"),
+                    "tipo": "acao_principal",
+                    "target": "enemy",
+                    "description": T("ui.item.cajado_tempestade_desc"),
+                    "throw_slot": slot,
+                    "weapon_id": item.get("id"),
+                    "recarga_rodadas": int(item.get("tempestade_staff_cooldown", 15) or 15),
+                    "cooldown_remaining": restante,
+                    "granted_origem": "weapon",
+                })
             if item.get("horizon_shock") and slot == "weapon":
                 pronta_em = int(item.get("horizon_shock_ready_round", 0) or 0)
                 restante = max(0, pronta_em - int(self.round_num or 0))
@@ -69563,6 +70003,10 @@ async def handler(ws):
 
                 elif t == "wind_line_weapon":
                     if room: await room.handle_wind_line_weapon(
+                        pid, msg.get("target_id"), msg.get("target_pos"), msg.get("slot", "weapon"))
+
+                elif t == "cajado_tempestade_weapon":
+                    if room: await room.handle_tempestade_staff(
                         pid, msg.get("target_id"), msg.get("target_pos"), msg.get("slot", "weapon"))
 
                 elif t == "horizon_shock_weapon":
@@ -72087,6 +72531,9 @@ def _custom_weapon_combat_dict(item):
             "granted_ability", "corrosao_resistente", "corrosao_niveis_penalidade",
             "material", "ammo", "reach", "range", "throw_range", "maldicao_id", "maldicao_prende",
             "extra_attack_on_crit_min_nat") if k in item}
+    out["icon"] = _gilded_catalog_weapon_icon(
+        item.get("icon") or f"assets/itens/{item['id']}.png"
+    )
     out["custom"] = True
     return out
 
@@ -72096,6 +72543,9 @@ def _custom_weapon_inventory_dict(item):
            "item_slot": "weapon", "effect": "atk", "value": 0, "custom": True,
            "price": item["price"], "descricao": _descricao_arma_catalogo(item)}
     inv.update(_custom_weapon_combat_dict(item))
+    inv["icon"] = inv.get("icon") or _gilded_catalog_weapon_icon(
+        item.get("icon") or f"assets/itens/{item['id']}.png"
+    )
     if item["allowed_classes"]:
         inv["allowed_classes"] = list(item["allowed_classes"])
     return inv

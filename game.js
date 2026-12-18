@@ -22585,7 +22585,8 @@ function abrirPainelCura(){
   const me = GS.me;
   if(!_clericPodeAgir(me)) return;
 
-  let numDados = 1, alcanceExtra = 0;
+  let numDados = 1, alcanceExtra = 0, usarManto = false;
+  const mantoMisericordia = me.gear?.armor?.id === 'manto_misericordia_celestial' ? me.gear.armor : null;
   const painel = document.createElement('div');
   painel.id = 'painel-cura';
   painel.style.cssText = `position:fixed;bottom:180px;left:50%;transform:translateX(-50%);
@@ -22596,6 +22597,8 @@ function abrirPainelCura(){
     const bonusInt = getBonusAtributo(me.int_ ?? 10);
     const alcance  = 1 + alcanceExtra * 3;
     const custoFome = alcanceExtra, custoSede = numDados;
+    const rodada = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 1) || 1;
+    const recargaManto = mantoMisericordia ? Math.max(0, Number(mantoMisericordia.manto_misericordia_cura_ready_round || 0) - rodada) : 0;
     painel.innerHTML = `
       <div style="font-family:'Cinzel Decorative',serif;color:#44cc88;font-size:13px;margin-bottom:12px;text-align:center;">${t('ui.clerigo.cura_titulo')}</div>
       <div style="color:#8a7a5a;font-size:9px;letter-spacing:2px;margin-bottom:8px;">${t('ui.clerigo.cura_dados')}</div>
@@ -22617,6 +22620,7 @@ function abrirPainelCura(){
         <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="color:#8a7a5a;font-size:10px;" data-i18n="ui.pergaminho.alcance">Alcance</span><span style="color:#44cc88;font-size:11px;">${t('ui.clerigo.n_quadrados', {n: alcance})}</span></div>
         <div style="display:flex;justify-content:space-between;"><span style="color:#8a7a5a;font-size:10px;" data-i18n="ui.acoes.custo">Custo</span><span style="color:#ff851b;font-size:11px;">${custoFome>0?`🍖-${custoFome} `:''}💧-${custoSede}</span></div>
       </div>
+      ${mantoMisericordia ? `<button onclick="window._curaToggleManto()" ${recargaManto>0?'disabled':''} style="width:100%;padding:8px;margin-bottom:12px;background:${usarManto?'rgba(255,215,120,0.18)':'transparent'};border:1px solid ${recargaManto>0?'#444':'#d8b568'};color:${recargaManto>0?'#777':'#e4c783'};font-family:'Cinzel',serif;font-size:10px;cursor:${recargaManto>0?'default':'pointer'};">${recargaManto>0?t('ui.clerigo.manto_recarga',{n:recargaManto}):`${usarManto?'☑':'☐'} ${t('ui.clerigo.manto_cura_2d8')}`}</button>` : ''}
       <div style="display:flex;gap:6px;">
         <button onclick="document.getElementById('painel-cura').remove()" style="flex:1;padding:8px;background:transparent;border:1px solid #4a4a4a;color:#8a7a5a;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;cursor:pointer;" data-i18n="ui.geral.cancelar_caixa">CANCELAR</button>
         <button onclick="window._curaConfirmar()" style="flex:2;padding:8px;background:rgba(68,204,136,0.15);border:1px solid #44cc88;color:#44cc88;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;cursor:pointer;" data-i18n="ui.hud.curar_2">🙌 CURAR</button>
@@ -22625,6 +22629,7 @@ function abrirPainelCura(){
 
   window._curaSetDados   = (n) => { numDados = n; render(); };
   window._curaSetAlcance = (v) => { alcanceExtra = v; render(); };
+  window._curaToggleManto = () => { usarManto = !usarManto; render(); };
   window._curaConfirmar  = () => {
     const meNow = GS.me;
     const alcance = 1 + alcanceExtra * 3;
@@ -22633,7 +22638,7 @@ function abrirPainelCura(){
     const alvos = _aliadosVivosNoRaioCleric(meNow, alcance, true);
     document.getElementById('painel-cura')?.remove();
     if(!alvos.length){ toast(t('ui.hud.nenhum_aliado_no_alcance'), 'var(--orange)'); return; }
-    const enviar = (id) => send({ type:'cura', target_id:id, num_dados:numDados, alcance_extra:alcanceExtra });
+    const enviar = (id) => send({ type:'cura', target_id:id, num_dados:numDados, alcance_extra:alcanceExtra, usar_manto_misericordia_cura:usarManto });
     if(alvos.length === 1){ enviar(alvos[0].id); return; }
     openTargetModal(t('ui.clerigo.cura_modal_titulo', {n: numDados, alcance}), alvos, 'player', enviar);
   };
@@ -22649,7 +22654,8 @@ function abrirPainelCuraArea(){
   const me = GS.me;
   if(!_clericPodeAgir(me)) return;
 
-  let numDados = 1;
+  let numDados = 1, usarManto = false;
+  const mantoMisericordia = me.gear?.armor?.id === 'manto_misericordia_celestial' ? me.gear.armor : null;
   const _mNivel = GS.clericMassaNivel(), _mRaio = 2 * _mNivel;
   const preview = {
     casterId: String(me.id), radius: _mRaio,
@@ -22670,6 +22676,8 @@ function abrirPainelCuraArea(){
   function render(){
     const bonusInt = getBonusAtributo(me.int_ ?? 10);
     const custo = numDados * 4;
+    const rodada = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 1) || 1;
+    const recargaManto = mantoMisericordia ? Math.max(0, Number(mantoMisericordia.manto_misericordia_area_ready_round || 0) - rodada) : 0;
     painel.innerHTML = `
       <div style="font-family:'Cinzel Decorative',serif;color:#44cc88;font-size:13px;margin-bottom:12px;text-align:center;">${t('ui.clerigo.cura_area_titulo')}</div>
       <div style="color:#8a7a5a;font-size:9px;letter-spacing:2px;margin-bottom:8px;text-align:center;">${t('ui.clerigo.cura_area_sub', {raio:_mRaio})}</div>
@@ -22685,6 +22693,7 @@ function abrirPainelCuraArea(){
         <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="color:#8a7a5a;font-size:10px;">${t('ui.instrumento.raio')}</span><span style="color:#44cc88;font-size:11px;">${t('ui.instrumento.quadrados', {n:_mRaio})}</span></div>
         <div style="display:flex;justify-content:space-between;"><span style="color:#8a7a5a;font-size:10px;">${t('ui.instrumento.custo')}</span><span style="color:#ff851b;font-size:11px;">🍖-${custo} 💧-${custo}</span></div>
       </div>
+      ${mantoMisericordia ? `<button onclick="window._curaAreaToggleManto()" ${recargaManto>0?'disabled':''} style="width:100%;padding:8px;margin-bottom:12px;background:${usarManto?'rgba(255,215,120,0.18)':'transparent'};border:1px solid ${recargaManto>0?'#444':'#d8b568'};color:${recargaManto>0?'#777':'#e4c783'};font-family:'Cinzel',serif;font-size:10px;cursor:${recargaManto>0?'default':'pointer'};">${recargaManto>0?t('ui.clerigo.manto_recarga',{n:recargaManto}):`${usarManto?'☑':'☐'} ${t('ui.clerigo.manto_area_1d8')}`}</button>` : ''}
       <div style="display:flex;gap:6px;">
         <button onclick="window._curaAreaCancelar()" style="flex:1;padding:8px;background:transparent;border:1px solid #4a4a4a;color:#8a7a5a;font-family:'Cinzel',serif;font-size:10px;cursor:pointer;" data-i18n="ui.geral.cancelar_caixa">CANCELAR</button>
         <button onclick="window._curaAreaConfirmar()" style="flex:2;padding:8px;background:rgba(68,204,136,0.15);border:1px solid #44cc88;color:#44cc88;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;cursor:pointer;">${t('ui.clerigo.curar_area_botao')}</button>
@@ -22703,6 +22712,7 @@ function abrirPainelCuraArea(){
       window._curaAreaCancelar = null;
       window._curaAreaSetDados = null;
       window._curaAreaConfirmar = null;
+      window._curaAreaToggleManto = null;
     }
     limparPreview();
     painel.remove();
@@ -22715,10 +22725,11 @@ function abrirPainelCuraArea(){
   window._curaAreaCancelar = cancelar;
   document.addEventListener('keydown', onEscape, true);
   window._curaAreaSetDados  = (n) => { numDados = n; render(); };
+  window._curaAreaToggleManto = () => { usarManto = !usarManto; render(); };
   window._curaAreaConfirmar = () => {
     const meNow = GS.me, custo = numDados * 4;
     if((meNow.fome||0) < custo || (meNow.sede||0) < custo){ toast(t('ui.clerigo.recursos_insuficientes', {n: custo}), 'var(--orange)'); return; }
-    send({ type:'cura_area', num_dados:numDados });
+    send({ type:'cura_area', num_dados:numDados, usar_manto_misericordia_area:usarManto });
     cancelar();
   };
 
@@ -23650,6 +23661,55 @@ function _renderAcaoChamadoInverno(heroi) {
   </div>`;
 }
 
+function _renderAcoesBastaoInverno(heroi) {
+  const item = heroi?.gear?.weapon;
+  if (!item || item.id !== 'bastao_inverno_eterno'
+      || !['mage', 'cleric'].includes(heroi.class_id)
+      || String(heroi.id) !== String(GS.myPid)) return '';
+  const round = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 1) || 1;
+  const spells = [
+    ['chamado_inverno', 'bastao_inverno_chamado_ready_round'],
+    ['raio_congelante', 'bastao_inverno_raio_ready_round'],
+  ];
+  const slotLimits = _slotsMaxParaHeroi(heroi);
+  const cooldowns = heroi.slots_cooldown || {};
+  const remainingByCircle = heroi.slots_remaining || {};
+  return `<div style="margin:8px 0 14px;padding:9px 10px;border:1px solid #83c8d899;background:rgba(90,170,210,.10);">
+    <div style="color:#9de8f4;font-size:10px;letter-spacing:1px;margin-bottom:5px;">❄️ ${t('ui.item.bastao_inverno_habilidade')}</div>
+    <div style="color:#c6d8dd;font-size:9px;line-height:1.5;margin-bottom:8px;">${t('ui.item.bastao_inverno_desc')}</div>
+    <div style="display:grid;gap:6px;">${spells.map(([id, key]) => {
+      const remaining = Math.max(0, Number(item[key] || 0) - round);
+      const ready = remaining === 0;
+      const circle = GRIMORIO_CLIENT[id]?.circulo || 'primeiro';
+      const waiting = Array.isArray(remainingByCircle[circle])
+        ? remainingByCircle[circle].length
+        : (cooldowns[circle] || []).filter(r => Number(r) > round).length;
+      const hasSlot = !!heroi.slots_livres_treino || (Number(slotLimits[circle]) || 0) > waiting;
+      const enabled = ready && hasSlot && GS.isMyTurn && !heroi.action_done && GS.gameState?.phase === 'playing';
+      const status = !ready ? t('ui.item.bastao_inverno_recarga', {n:remaining})
+        : hasSlot ? t('ui.item.bastao_inverno_pronto') : t('ui.item.bastao_inverno_sem_slot');
+      return `<button ${enabled ? `data-gamepad-action="activate" tabindex="0" onclick="_usarBastaoInverno('${id}')"` : 'disabled'} style="padding:8px;background:${enabled?'#183746':'#20282d'};color:${enabled?'#e7faff':'#89969a'};border:1px solid ${enabled?'#8bd7e8':'#485156'};border-radius:5px;cursor:${enabled?'pointer':'not-allowed'};text-align:left;font-family:'Cinzel',serif;font-size:10px;">
+        ${id === 'chamado_inverno' ? '🌨️' : '❄️'} ${_esc(GRIMORIO_CLIENT[id]?.nome || id)} <small>${status}</small>
+      </button>`;
+    }).join('')}</div>
+  </div>`;
+}
+
+function _usarBastaoInverno(magiaId) {
+  const me = GS.me;
+  const item = me?.gear?.weapon;
+  if (!me || item?.id !== 'bastao_inverno_eterno'
+      || !['chamado_inverno', 'raio_congelante'].includes(magiaId)) return;
+  const known = (me.magias_conhecidas || []).includes(magiaId)
+    || (me.magias_grimorio || []).includes(magiaId);
+  const fortalecer = known && window.confirm(t('ui.item.bastao_inverno_pergunta_fortalecer', {
+    magia: GRIMORIO_CLIENT[magiaId]?.nome || magiaId,
+    efeito: magiaId === 'raio_congelante' ? t('ui.item.bastao_inverno_bonus_raio') : t('ui.item.bastao_inverno_bonus_area'),
+  }));
+  castarMagia(magiaId, {bastaoInverno:true, bastaoInvernoFortalecido:fortalecer});
+}
+window._usarBastaoInverno = _usarBastaoInverno;
+
 const _magiasEncerraveisInfo = {
   chamado_inverno: {classe:'cleric', nome:'cat.magia.chamado_inverno.nome', icone:'❄️'},
   senhor_das_aguas: {classe:'cleric', nome:'cat.magia.senhor_das_aguas.nome', icone:'🌊'},
@@ -23664,7 +23724,9 @@ function _zonasMagicasQuePossoEncerrar(heroi, state = GS.gameState) {
   if (!noTurno || state.animados_turn) return [];
   return (state.zonas_especiais || []).filter(z => {
     const info = z && _magiasEncerraveisInfo[z.tipo];
-    if (!info || !z.ativa || info.classe !== heroi.class_id
+    const classeValida = info && (info.classe === heroi.class_id
+      || (z.tipo === 'chamado_inverno' && z.bastao_inverno && heroi.class_id === 'mage'));
+    if (!info || !z.ativa || !classeValida
         || String(z.caster) !== String(heroi.id) || !z.id) return false;
     if (z.tipo === 'chamado_inverno' && z.permanente) return false;
     if (z.tipo === 'tempestade_ciclones' && z.ciclones_pendentes && !z.ativada_em) return false;
@@ -23690,13 +23752,14 @@ function _renderAcoesEncerrarMagias(heroi) {
 }
 
 function _chamadoInvernoZonaDisponivel(heroi, state = GS.gameState) {
-  if (!state || !heroi || heroi.class_id !== 'cleric'
+  if (!state || !heroi || !['cleric', 'mage'].includes(heroi.class_id)
       || String(heroi.id) !== String(GS.myPid)
       || !(GS.isMyTurn || String(state.current_turn) === String(heroi.id))
       || state.animados_turn || heroi.paralisado || heroi.petrificado || heroi.perde_turno) return null;
   const rodada = Number(state.round ?? state.round_num ?? 1) || 1;
   return (state.zonas_especiais || []).slice().reverse().find(z =>
     z && z.tipo === 'chamado_inverno' && z.ativa && !z.permanente
+      && (heroi.class_id === 'cleric' || (heroi.class_id === 'mage' && z.bastao_inverno))
       && String(z.caster) === String(heroi.id)
       && Number(z.congelamento_rodada) === rodada
       && Number(z.congelamento_alvos_restantes) > 0
@@ -23940,6 +24003,7 @@ function renderMagiasFichaEmJogo(heroi, cls) {
       ${_renderAcaoSenhorDasAguas(heroi)}
       ${_renderAcaoIraRocha(heroi)}
       ${_renderAcaoChamadoInverno(heroi)}
+      ${_renderAcoesBastaoInverno(heroi)}
       ${_renderAcaoTempestade(heroi)}
       ${_renderAcoesEncerrarMagias(heroi)}
       ${renderCirculoMagias('primeiro', t('ui.magia.circulo_caixa.primeiro'))}
@@ -24026,7 +24090,7 @@ function _meVivoNaVez() {
   return me;
 }
 
-function castarMagia(magiaId) {
+function castarMagia(magiaId, options = {}) {
   const m = GRIMORIO_CLIENT[magiaId];
   if (!m) return;
   const me = _meVivoNaVez();
@@ -24037,7 +24101,7 @@ function castarMagia(magiaId) {
   // Conjurar Elemental: escolhe um dos seis tipos do bestiário antes de lançar.
   if (magiaId === 'conjurar_elemental') { _abrirPickerElemental(); return; }
   if (magiaId === 'metamorfose') { _abrirPickerMetamorfose(); return; }
-  if (magiaId === 'chamado_inverno') { _abrirPickerChamadoInverno(); return; }
+  if (magiaId === 'chamado_inverno') { _abrirPickerChamadoInverno(options); return; }
   if (magiaId === 'senhor_das_aguas') { _abrirPickerSenhorDasAguas(); return; }
   if (magiaId === 'prisao_chamas') { _abrirPickerPrisaoChamas(); return; }
   if (magiaId === 'teleporte') { _iniciarMiraTeleporteAlvo(); return; }
@@ -24069,7 +24133,7 @@ function castarMagia(magiaId) {
   else if (tipo === 'alvo_jogador')                               alvoTipo = 'player_target';
   else if (['alvo_aliado', 'buff_aliado', 'toque'].includes(tipo)) alvoTipo = 'ally';
   else                                                            alvoTipo = 'tile'; // area / area_fixa / area_persistente
-  _iniciarModoMagia(magiaId, alvoTipo);
+  _iniciarModoMagia(magiaId, alvoTipo, null, options);
 }
 
 // Metamorfose usa uma seleção explícita para permitir alvo próprio, aliado ou
@@ -24196,7 +24260,7 @@ function _abrirPickerSenhorDasAguas(){
     _iniciarModoMagia('senhor_das_aguas','tile');
   });
 }
-function _abrirPickerChamadoInverno(){
+function _abrirPickerChamadoInverno(options = {}){
   const me = GS.me;
   if(!me) return;
   _fecharPickerChamadoInverno();
@@ -24226,7 +24290,7 @@ function _abrirPickerChamadoInverno(){
     box.querySelectorAll('[data-inverno-duracao]').forEach(o=>o.onclick=()=>{
       _chamadoInvernoPermanente=o.dataset.invernoDuracao==='permanente';
       ov.remove();
-      _iniciarModoMagia('chamado_inverno','tile');
+      _iniciarModoMagia('chamado_inverno','tile',null,options);
     });
   });
 }
@@ -24415,9 +24479,13 @@ function _iniciarModoMagia(magiaId, alvoTipo, scrollItemId, options = {}) {
     ? ((_me?.class_id === 'mage' || _me?.class_id === 'cleric')
       ? _areaLadoMiraMagia(magiaId, _def, _me, false) : 4)
     : null;
+  let areaLado = areaBola ?? _areaLadoMiraMagia(magiaId, _def, _me, !!scrollItemId);
+  if (magiaId === 'chamado_inverno' && options.bastaoInvernoFortalecido) areaLado += 2;
   window._modoMagia = { magiaId, alvoTipo, alvoLivre: !!(_def && _def.alvoLivre),
-                        areaLado: areaBola ?? _areaLadoMiraMagia(magiaId, _def, _me, !!scrollItemId),
+                        areaLado,
                         crystalBall: !!options.crystalBall,
+                        bastaoInverno: !!options.bastaoInverno,
+                        bastaoInvernoFortalecido: !!options.bastaoInvernoFortalecido,
                         scrollItemId: scrollItemId || null };
   // Realce: alcance (azul) fixo no caster; área (verde) segue o cursor.
   if (alvoTipo === 'adjacent_tile') {
@@ -24582,6 +24650,10 @@ function _clickTileMagia(tx, ty) {
   // Tamanho ESCOLHIDO (2/3/4), não `mode.areaLado`: com o Cajado Arcano a
   // prévia já inclui o +1, e o servidor recusa lado 5.
   if (magiaId === 'prisao_chamas') fields.lado = _prisaoChamasLadoEscolhido();
+  if (mode.bastaoInverno) {
+    fields.bastao_inverno = true;
+    if (mode.bastaoInvernoFortalecido) fields.bastao_inverno_fortalecido = true;
+  }
   if (mode.crystalBall) {
     GS.useCrystalBall(fields.tx, fields.ty);
     toast(t('ui.magia.lancada', {icone: '🔮', nome: t('cat.item.bola_cristal_clarividencia.nome')}), '#c8a951');
@@ -35360,10 +35432,17 @@ function ativarHabilidadeDoMenu(skillId){
   const weaponThrowSlot = _weaponThrowSlotFromSkillId(skillId);
   const lightningSlot = /^relampago_de_mao_(weapon|off_hand)$/.exec(String(skillId || ''))?.[1];
   const windLineSlot = /^alabarda_vendaval_(weapon|off_hand)$/.exec(String(skillId || ''))?.[1];
+  const tempestadeStaffSlot = /^cajado_tempestade_(weapon|off_hand)$/.exec(String(skillId || ''))?.[1];
   if(windLineSlot){
     fecharMenuHabilidades();
     fecharMenuMagias();
     beginWindLineWeapon(windLineSlot);
+    return;
+  }
+  if(tempestadeStaffSlot){
+    fecharMenuHabilidades();
+    fecharMenuMagias();
+    beginTempestadeStaff(tempestadeStaffSlot);
     return;
   }
   const horizonShockSlot = /^bordao_horizonte_(weapon|off_hand)$/.exec(String(skillId || ''))?.[1];
@@ -35898,7 +35977,7 @@ function _weaponThrowSkillEntries(player){
     ['off_hand', player.gear?.off_hand],
   ];
   for(const [slot, item] of slots){
-    if(!item || !item.die || (!item.throw_range && !item.lightning_line && !item.thunder_pulse && !item.solar_flare && !item.wind_line && !item.horizon_shock && !item.repeating_crossbow)) continue;
+    if(!item || !item.die || (!item.throw_range && !item.lightning_line && !item.tempestade_staff && !item.thunder_pulse && !item.solar_flare && !item.wind_line && !item.horizon_shock && !item.repeating_crossbow)) continue;
     const nome = item.name || item.id || 'arma';
     const atributo = _weaponAttributeKey(player, item, true) === 'str_'
       ? t('ui.arremesso.forca') : t('ui.arremesso.destreza');
@@ -35951,6 +36030,14 @@ function _weaponThrowSkillEntries(player){
         granted_origem:'weapon',
       });
     }
+    if(item.tempestade_staff){
+      add({
+        id:`cajado_tempestade_${slot}`, source:'arma',
+        name:t('ui.item.cajado_tempestade_habilidade'), icon:'⚡',
+        tipo:'acao_principal', target:'enemy', throw_slot:slot, weapon_id:item.id,
+        description:t('ui.item.cajado_tempestade_desc'), granted_origem:'weapon',
+      });
+    }
     if(item.horizon_shock && slot === 'weapon'){
       add({
         id:`bordao_horizonte_${slot}`, source:'arma', name:t('ui.item.horizonte_ruptura_habilidade'),
@@ -35989,6 +36076,8 @@ function _weaponThrowSkillBtn(me, skill){
     return _repeatingCrossbowWeaponSkillBtn(me, skill);
   if(String(skill?.id || '').startsWith('alabarda_vendaval_'))
     return _windLineWeaponSkillBtn(me, skill);
+  if(String(skill?.id || '').startsWith('cajado_tempestade_'))
+    return _tempestadeStaffSkillBtn(me, skill);
   if(String(skill?.id || '').startsWith('bordao_horizonte_'))
     return _horizonShockWeaponSkillBtn(me, skill);
   if(String(skill?.id || '').startsWith('relampago_de_mao_'))
@@ -36307,6 +36396,64 @@ function _clickTileLightningLineWeapon(tx, ty){
   }
   GS.useLightningLineWeapon(mode.slot, monster.id, [tx,ty]);
   _aimEnd({silent:true, reason:'resolved'});
+}
+
+function _tempestadeStaffSkillBtn(me, skill){
+  const slot = skill.throw_slot || String(skill.id).replace('cajado_tempestade_', '');
+  const item = slot === 'off_hand' ? me.gear?.off_hand : (me.gear?.weapon || me.weapon);
+  const round = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 1) || 1;
+  const prontaEm = Number(item?.tempestade_staff_ready_round || 0) || 0;
+  const restante = Math.max(0, prontaEm - round);
+  const targets = (GS.gameState?.monsters || []).some(monster => monster?.hp > 0
+    && GS.monsterTiles(monster).some(([x,y]) => {
+      const dx=x-me.pos[0], dy=y-me.pos[1], d=Math.max(Math.abs(dx),Math.abs(dy));
+      return d>=1 && d<=4 && (dx===0 || dy===0 || Math.abs(dx)===Math.abs(dy))
+        && GS.hasLineOfSight(GS.gameState, me.pos[0], me.pos[1], x, y);
+    }));
+  const podeUsar = !!(item?.id==='cajado_tempestade' && GS.isMyTurn && me.alive
+    && GS.gameState?.phase==='playing' && !me.action_done && restante===0 && targets);
+  const btn=document.createElement('button');
+  btn.className='skill-btn'+(restante>0?' skill-cooldown':'');
+  btn.disabled=!podeUsar;
+  const recarga=restante>0?` <small style="color:#e07060;font-size:.65rem;">⏱️ ${t('ui.tecnica.recarrega_em',{n:restante})}</small>`:'';
+  btn.innerHTML=`<div class="skill-info"><div class="skill-name">${abilityIconHtml(skill,'⚡')} ${t('ui.item.cajado_tempestade_habilidade')}${recarga}</div>
+    <div class="skill-desc">${skill.description||t('ui.item.cajado_tempestade_desc')}</div></div>
+    <div class="skill-cost">${restante>0?`${restante}r`:'⚡'}</div>`;
+  btn.onclick=()=>beginTempestadeStaff(slot);
+  return btn;
+}
+
+function beginTempestadeStaff(slot='weapon'){
+  getAudioContext();
+  const state=GS.gameState, me=GS.me;
+  const item=slot==='off_hand'?me?.gear?.off_hand:(me?.gear?.weapon||me?.weapon);
+  if(!state||!me||item?.id!=='cajado_tempestade') return;
+  const range=new Set(), targets=new Set(), origin=me.pos||[0,0];
+  for(let y=0;y<state.map_h;y++) for(let x=0;x<state.map_w;x++){
+    const dx=x-origin[0],dy=y-origin[1],d=Math.max(Math.abs(dx),Math.abs(dy));
+    if(d<1||d>4||(dx!==0&&dy!==0&&Math.abs(dx)!==Math.abs(dy))) continue;
+    if(!GS.hasLineOfSight(state,origin[0],origin[1],x,y)) continue;
+    range.add(`${x},${y}`);
+    if((state.monsters||[]).some(m=>m?.hp>0&&GS.monsterTiles(m).some(([mx,my])=>mx===x&&my===y))) targets.add(`${x},${y}`);
+  }
+  if(!targets.size){toast(t('ui.arremesso.sem_inimigo_a_vista',{n:4}));return;}
+  window._modoCajadoTempestade={slot,range,targets};
+  _aimStart({kind:'cajado_tempestade',title:`⚡ ${t('ui.item.cajado_tempestade_habilidade')}`,
+    instruction:t('ui.item.cajado_tempestade_mira'),color:'#7edfff',
+    targetLabel:t('ui.instrumento.inimigo'),range,area:targets,
+    cancelText:t('ui.item.cajado_tempestade_cancelada'),
+    cleanup:()=>{window._modoCajadoTempestade=null;}});
+}
+
+function _clickTileTempestadeStaff(tx,ty){
+  const mode=window._modoCajadoTempestade,state=GS.gameState;
+  if(!mode||!state) return;
+  const monster=(state.monsters||[]).find(m=>m?.hp>0&&GS.monsterTiles(m).some(([x,y])=>x===tx&&y===ty));
+  if(!monster||!mode.targets.has(`${tx},${ty}`)){
+    _aimSetStatus(t('ui.item.cajado_tempestade_mira'),'#ffb168');return;
+  }
+  GS.useTempestadeStaff(mode.slot,monster.id,[tx,ty]);
+  _aimEnd({silent:true,reason:'resolved'});
 }
 
 function _crystalBallSkillBtn(me, skill){
@@ -62099,6 +62246,7 @@ function handleTileClick(tx, ty, opts){
   if(window._modoBordaoHorizonte){ _clickTileHorizonShockWeapon(tx, ty); return; }
   if(window._modoBestaRepetidora){ _clickTileRepeatingCrossbow(tx, ty); return; }
   if(window._modoRelampagoDeMao){ _clickTileLightningLineWeapon(tx, ty); return; }
+  if(window._modoCajadoTempestade){ _clickTileTempestadeStaff(tx, ty); return; }
   if(window._modoSenhorDasAguas){ _clickTileSenhorDasAguas(tx, ty); return; }
   if(window._modoCongelamentoInverno){ _clickTileCongelamentoInverno(tx, ty); return; }
   if(window._modoIraRocha){ _clickTileIraRocha(tx, ty); return; }

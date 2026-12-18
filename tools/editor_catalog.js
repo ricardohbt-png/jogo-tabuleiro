@@ -11913,7 +11913,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/sword.png",
+      "icon": "assets/itens/magicas/armas/catalogo/sword_0ec8b99182_dourada.png",
       "corrosion_max": 2,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -12020,6 +12020,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
+      "icon": "assets/itens/magicas/armas/catalogo/dagger_0131775c8c_dourada.png",
       "throw_range": 3,
       "categoria": "perfurante",
       "descricao": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo."
@@ -12031,6 +12032,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
+      "icon": "assets/itens/magicas/armas/catalogo/chicote_457d3d73e9_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12047,6 +12049,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d4",
       "stat": "dex",
+      "icon": "assets/itens/magicas/armas/catalogo/hand_crossbow_1d91117fa7_dourada.png",
       "range": 4,
       "categoria": "perfurante",
       "descricao": "Besta de Mão: 1d4 de dano perfurante, usando Destreza. Alcance: 4 casas em linha reta."
@@ -12057,7 +12060,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/besta_do_duelista.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_do_duelista_46d2109a56_dourada.png",
       "range": 4,
       "categoria": "perfurante",
       "descricao": "Besta do Duelista: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Disparo Duplo quando pareada com outra Besta de Mão ou Besta do Duelista."
@@ -12068,6 +12071,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_993a9dbb17_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12085,6 +12089,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
+      "icon": "assets/itens/magicas/armas/catalogo/bordao_d6cab6b0e2_dourada.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -12102,6 +12107,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
+      "icon": "assets/itens/magicas/armas/catalogo/cajado_madeira_bca1eba42a_dourada.png",
       "reach": "cajado",
       "categoria": "contundente",
       "descricao": "Cajado de Madeira: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente."
@@ -12113,6 +12119,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
+      "icon": "assets/itens/magicas/armas/catalogo/staff_44eecb37db_dourada.png",
       "allowed_classes": [
         "mage",
         "cleric",
@@ -12131,6 +12138,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_ddec4113a0_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12147,6 +12155,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/shortsword_3f1c494d6f_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12163,7 +12172,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🗡️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/rapieira_duelista.png",
+      "icon": "assets/itens/magicas/armas/catalogo/rapieira_duelista_bc885ca1d4_dourada.png",
       "allowed_classes": [
         "bard"
       ],
@@ -12177,6 +12186,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d6",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_basico_28be2e5da2_dourada.png",
       "allowed_classes": [
         "warrior",
         "rogue",
@@ -12196,7 +12206,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/machadinha_arremesso_ana.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machadinha_arremesso_ana_255724f65d_dourada.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -12215,6 +12225,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d6",
       "stat": "dex",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_curto_8a911530e0_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12231,7 +12242,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/arco_composto_curto.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_composto_curto_14a19c100d_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12249,6 +12260,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d8",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_ebfd5461bf_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12265,7 +12277,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/lanca_enorme.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_c2a15f8fd3_dourada.png",
       "reach": "lanca",
       "throw_range": 3,
       "categoria": "perfurante",
@@ -12277,6 +12289,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/longsword_809d1c26d0_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12291,6 +12304,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
+      "icon": "assets/itens/magicas/armas/catalogo/longbow_6550b8d24c_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12305,7 +12319,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "icon": "assets/itens/arco_composto_longo.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_composto_longo_33d27c3914_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12321,7 +12335,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "icon": "assets/itens/arco_bruto_do_combatente.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_bruto_do_combatente_0d3183c44b_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12338,6 +12352,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/warhammer_9af1fc32ac_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -12353,6 +12368,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_89c7ec1ec4_dourada.png",
       "allowed_classes": [
         "cleric",
         "rogue",
@@ -12371,7 +12387,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/besta_pesada.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_pesada_3681492db0_dourada.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -12389,7 +12405,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/besta_repetidora_media.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_repetidora_media_fa726bbde1_dourada.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -12409,7 +12425,7 @@ window.EDITOR_CATALOG = {
       "die": "1d8",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/besta_repetidora_poderosa.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_repetidora_poderosa_aba3288026_dourada.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -12428,7 +12444,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/get_over_here.png",
+      "icon": "assets/itens/magicas/armas/catalogo/get_over_here_5142baa0c3_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12449,7 +12465,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/get_over_here.png",
+      "icon": "assets/itens/magicas/armas/catalogo/get_over_here_5142baa0c3_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12470,6 +12486,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/mangual_d138ccd5f1_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -12486,6 +12503,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_9b16d66172_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12500,6 +12518,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/bastsword_3a66989149_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12515,6 +12534,7 @@ window.EDITOR_CATALOG = {
       "die": "1d12",
       "stat": "str_",
       "two_handed": true,
+      "icon": "assets/itens/magicas/armas/catalogo/machado_orc_84a616a1c1_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12530,6 +12550,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
+      "icon": "assets/itens/magicas/armas/catalogo/alabarda_cf7705aa3f_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12545,6 +12566,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
+      "icon": "assets/itens/magicas/armas/catalogo/espada2m_ac750681f9_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12560,6 +12582,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
+      "icon": "assets/itens/magicas/armas/catalogo/marreta_01b66b994d_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12576,6 +12599,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
+      "icon": "assets/itens/magicas/armas/catalogo/dagger_prata_131550f845_dourada.png",
       "corrosion_max": 2,
       "throw_range": 3,
       "categoria": "perfurante",
@@ -12590,6 +12614,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
+      "icon": "assets/itens/magicas/armas/catalogo/chicote_prata_ae1843820b_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12609,6 +12634,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_prata_bdc2cc5d79_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12629,6 +12655,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
+      "icon": "assets/itens/magicas/armas/catalogo/bordao_prata_bc0a65d9ec_dourada.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -12648,6 +12675,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_prata_987c31473f_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12667,6 +12695,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/shortsword_prata_8ebbc8a96e_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12686,7 +12715,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/sword_prata.png",
+      "icon": "assets/itens/magicas/armas/catalogo/sword_prata_760e996f1e_dourada.png",
       "corrosion_max": 2,
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 1,
@@ -12701,7 +12730,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🗡️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/rapieira_duelista_prata.png",
+      "icon": "assets/itens/magicas/armas/catalogo/rapieira_duelista_prata_af481debef_dourada.png",
       "allowed_classes": [
         "bard"
       ],
@@ -12718,6 +12747,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d6",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_basico_prata_18eab9b45f_dourada.png",
       "allowed_classes": [
         "warrior",
         "rogue",
@@ -12740,7 +12770,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/machadinha_ana_prata.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machadinha_ana_prata_67de1b838e_dourada.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -12761,6 +12791,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d8",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_prata_cc0b372669_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12780,7 +12811,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/lanca_enorme_prata.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_prata_c413a36bc8_dourada.png",
       "corrosion_max": 2,
       "material": "metal",
       "reach": "lanca",
@@ -12796,6 +12827,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/longsword_prata_1489f03707_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12813,6 +12845,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/warhammer_prata_67cc675cc5_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -12831,7 +12864,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/gancho_corrente_prata.png",
+      "icon": "assets/itens/magicas/armas/catalogo/gancho_corrente_prata_1e60e056cd_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12855,7 +12888,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/gancho_escorpiao_superior_prata.png",
+      "icon": "assets/itens/magicas/armas/catalogo/gancho_escorpiao_superior_prata_d765399dcf_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12879,6 +12912,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/mangual_prata_0c902b5baf_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -12898,6 +12932,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_prata_29143cb1db_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12915,6 +12950,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/bastsword_prata_98e9671be8_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12933,6 +12969,7 @@ window.EDITOR_CATALOG = {
       "die": "1d12",
       "stat": "str_",
       "two_handed": true,
+      "icon": "assets/itens/magicas/armas/catalogo/machado_orc_prata_e46b7b2257_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12951,6 +12988,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
+      "icon": "assets/itens/magicas/armas/catalogo/alabarda_prata_c5e530e490_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12969,6 +13007,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
+      "icon": "assets/itens/magicas/armas/catalogo/espada2m_prata_f442710d78_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12987,6 +13026,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
+      "icon": "assets/itens/magicas/armas/catalogo/marreta_prata_81dcbe4da4_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -13005,7 +13045,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens magicos/vai_e_volta.png",
+      "icon": "assets/itens/magicas/armas/catalogo/vai_e_volta_7e2b3ccf22_dourada.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -13029,7 +13069,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens magicos/vai_e_volta.png",
+      "icon": "assets/itens/magicas/armas/catalogo/vai_e_volta_7e2b3ccf22_dourada.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -13053,7 +13093,7 @@ window.EDITOR_CATALOG = {
       "die": "1d12",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens magicos/lamina_de_kriswoo.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lamina_de_kriswoo_692f4066b3_dourada.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -13074,7 +13114,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens magicos/punhal_do_assassino.png",
+      "icon": "assets/itens/magicas/armas/catalogo/punhal_do_assassino_7b1c8c0b72_dourada.png",
       "throw_range": 3,
       "categoria": "perfurante",
       "atk_bonus": 1,
@@ -13091,7 +13131,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens magicos/punhal_do_assassino.png",
+      "icon": "assets/itens/magicas/armas/catalogo/punhal_do_assassino_7b1c8c0b72_dourada.png",
       "throw_range": 3,
       "categoria": "perfurante",
       "atk_bonus": 2,
@@ -13106,7 +13146,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens magicos/espada_vorpal.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_vorpal_c46298d211_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -13124,7 +13164,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens magicos/espada_vorpal.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_vorpal_c46298d211_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -13143,7 +13183,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "dex",
       "off_hand_weapon": true,
-      "icon": "assets/itens magicos/chicote_flamejante.png",
+      "icon": "assets/itens/magicas/armas/catalogo/chicote_flamejante_ec99d670f8_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -13166,7 +13206,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "dex",
       "off_hand_weapon": true,
-      "icon": "assets/itens/chicote_do_encore.png",
+      "icon": "assets/itens/magicas/armas/catalogo/chicote_do_encore_e0398e4d68_dourada.png",
       "allowed_classes": [
         "bard"
       ],
@@ -13184,7 +13224,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "dex",
       "off_hand_weapon": true,
-      "icon": "assets/itens magicos/ferroada.png",
+      "icon": "assets/itens/magicas/armas/catalogo/ferroada_f683af8d7f_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -13204,7 +13244,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens magicos/maca_do_zero_absoluto.png",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_do_zero_absoluto_069b53f066_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -13230,7 +13270,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚡",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens magicos/relampago_de_mao.png",
+      "icon": "assets/itens/magicas/armas/catalogo/relampago_de_mao_d9ba0949ec_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -13251,7 +13291,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens magicos/espada_magica.png",
+      "icon": "assets/itens/magicas/armas/shortsword_magica.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -13260,6 +13300,7 @@ window.EDITOR_CATALOG = {
       ],
       "crit_min_nat_roll": 19,
       "categoria": "cortante",
+      "weapon_magic_bonus": 1,
       "atk_bonus": 1,
       "damage_bonus": 1,
       "magical": true,
@@ -13271,7 +13312,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens magicos/espada_magica.png",
+      "icon": "assets/itens/magicas/armas/shortsword_magica.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -13280,6 +13321,7 @@ window.EDITOR_CATALOG = {
       ],
       "crit_min_nat_roll": 19,
       "categoria": "cortante",
+      "weapon_magic_bonus": 2,
       "atk_bonus": 2,
       "damage_bonus": 2,
       "magical": true,
@@ -13291,7 +13333,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens magicos/espada_magica.png",
+      "icon": "assets/itens/magicas/armas/shortsword_magica.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -13300,6 +13342,7 @@ window.EDITOR_CATALOG = {
       ],
       "crit_min_nat_roll": 19,
       "categoria": "cortante",
+      "weapon_magic_bonus": 3,
       "atk_bonus": 3,
       "damage_bonus": 3,
       "magical": true,
@@ -13311,7 +13354,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚡",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens magicos/lamina_trovejante.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lamina_trovejante_03b85a2fb6_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -13338,7 +13381,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔥",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens magicos/espada_maligna_das_chamas.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_maligna_das_chamas_cb78ce7fbc_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -13366,7 +13409,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔥",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens magicos/espada_maligna_das_chamas.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_maligna_das_chamas_cb78ce7fbc_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -13394,7 +13437,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚡",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens magicos/choque_do_trovao.png",
+      "icon": "assets/itens/magicas/armas/catalogo/choque_do_trovao_71ae5f1953_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -13422,7 +13465,7 @@ window.EDITOR_CATALOG = {
       "emoji": "☀️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens magicos/mangual_sol_cativo.png",
+      "icon": "assets/itens/magicas/armas/catalogo/mangual_sol_cativo_6cff1573e2_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -13450,7 +13493,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🌌",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens magicos/mangual_elo_astral.png",
+      "icon": "assets/itens/magicas/armas/catalogo/mangual_elo_astral_ac2362b9fc_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -13472,7 +13515,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens magicos/marreta_quebra_couracas.png",
+      "icon": "assets/itens/magicas/armas/catalogo/marreta_quebra_couracas_6f049b7fa5_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -13490,7 +13533,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens magicos/espada_ruptura.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_ruptura_a424f94fb6_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -13510,7 +13553,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens magicos/bordao_serpente_bronze.png",
+      "icon": "assets/itens/magicas/armas/catalogo/bordao_serpente_bronze_c4a6dcadd0_dourada.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -13532,7 +13575,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/espada_bastarda_veredito_radiante_mais_1.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_veredito_radiante_mais_1_4449da4253_dourada.png",
       "allowed_classes": [
         "paladin"
       ],
@@ -13553,7 +13596,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/espada_bastarda_veredito_radiante_mais_3.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_veredito_radiante_mais_3_9eeaf9fe5c_dourada.png",
       "allowed_classes": [
         "paladin"
       ],
@@ -13576,7 +13619,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens magicos/bordao_punho_sismico.png",
+      "icon": "assets/itens/magicas/armas/catalogo/bordao_punho_sismico_3a04a589a5_dourada.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -13600,7 +13643,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens magicos/bordao_punho_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/bordao_punho_ferro_c60a948c85_dourada.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -13623,7 +13666,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens magicos/alabarda_do_vendaval.png",
+      "icon": "assets/itens/magicas/armas/catalogo/alabarda_do_vendaval_b9757ead4d_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -13644,7 +13687,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens magicos/alabarda_do_eclipse.png",
+      "icon": "assets/itens/magicas/armas/catalogo/alabarda_do_eclipse_fab6fa2971_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -13658,13 +13701,115 @@ window.EDITOR_CATALOG = {
       "descricao": "Raridade: Muito rara. Alabarda mágica de duas mãos +2 no acerto e no dano; causa 1d10 perfurante + Força, tem alcance 2 e crítico natural com 19–20. Uso de Paladino e Guerreiro."
     },
     {
+      "id": "cajado_tempestade",
+      "name": "Cajado da Tempestade",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/magicas/armas/catalogo/cajado_tempestade_b296efb819_dourada.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "reach": "cajado",
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "tempestade_staff": true,
+      "tempestade_staff_cooldown": 15,
+      "descricao": "Raridade: Lendária. Cajado mágico de 1d6 contundente, usando Força ou Destreza, com +1 no acerto e no dano. Uma vez a cada 15 rodadas, dispara um raio elétrico de até 4 casas que ricocheteia em paredes e bordas, causando 2d8 por impacto (Reflexos CD 13 reduz à metade). Impactos repetidos podem atingir novamente a mesma criatura. Se o caminho atravessar água, a eletricidade se espalha pela água conforme a reação Choque. Uso exclusivo de Mago."
+    },
+    {
+      "id": "cajado_olhar_astral",
+      "name": "Cajado do Olhar Astral",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/magicas/armas/catalogo/cajado_olhar_astral_e0050d8a69_dourada.png",
+      "allowed_classes": [
+        "mage",
+        "cleric"
+      ],
+      "reach": "cajado",
+      "categoria": "contundente",
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "spell_dc",
+          "value": 1
+        }
+      ],
+      "descricao": "Raridade: Muito rara. Cajado mágico de 1d6 contundente, usando Força ou Destreza, com +1 no acerto, +1 no dano e +1 na CD das magias enquanto equipado. Uso exclusivo de Mago e Clérigo."
+    },
+    {
+      "id": "cajado_olhar_astral_mais_2",
+      "name": "Cajado do Olhar Astral +2",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/magicas/armas/catalogo/cajado_olhar_astral_mais_2_70d226a2c9_dourada.png",
+      "allowed_classes": [
+        "mage",
+        "cleric"
+      ],
+      "reach": "cajado",
+      "categoria": "contundente",
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "spell_dc",
+          "value": 2
+        }
+      ],
+      "descricao": "Raridade: Lendária. Versão aprimorada do Cajado do Olhar Astral: causa 1d6 contundente usando Força ou Destreza, concede +2 no acerto, +2 no dano e +2 na CD das magias enquanto equipado. Uso exclusivo de Mago e Clérigo."
+    },
+    {
+      "id": "bastao_inverno_eterno",
+      "name": "Bastão do Inverno Eterno",
+      "emoji": "❄️",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/magicas/armas/catalogo/bastao_inverno_eterno_6907821e90_dourada.png",
+      "allowed_classes": [
+        "mage",
+        "cleric"
+      ],
+      "reach": "cajado",
+      "categoria": "contundente",
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "bastao_inverno_eterno": true,
+      "bastao_inverno_cooldown": 10,
+      "bonuses": [
+        {
+          "effect": "spell_dc",
+          "value": 2
+        },
+        {
+          "effect": "resist",
+          "type": "cold",
+          "value": 0
+        }
+      ],
+      "descricao": "Raridade: Lendária. Bastão mágico de 1d6 contundente usando Força ou Destreza, com +2 no acerto, +2 no dano, +2 na CD das magias e resistência a dano de frio. Enquanto equipado, permite conjurar Chamado do Inverno e Raio Congelante, cada um uma vez a cada 10 rodadas, gastando o espaço de magia normal. Se o personagem já conhecer a magia escolhida, pode fortalecer essa conjuração: Raio Congelante causa +2d8 de frio ou Chamado do Inverno amplia a área em 2 casas. Uso exclusivo de Mago e Clérigo."
+    },
+    {
       "id": "bordao_horizonte_partido",
       "name": "Bordão do Horizonte Partido",
       "emoji": "🌅",
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens magicos/bordao_horizonte_partido.png",
+      "icon": "assets/itens/magicas/armas/catalogo/bordao_horizonte_partido_f0035a18b6_dourada.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -13687,7 +13832,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens magicos/bordao_horizonte_despedacado.png",
+      "icon": "assets/itens/magicas/armas/catalogo/bordao_horizonte_despedacado_3ddd321c95_dourada.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -13710,7 +13855,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🙏",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/maca_voto_guardiao.png",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_voto_guardiao_6154478168_dourada.png",
       "allowed_classes": [
         "cleric"
       ],
@@ -13727,7 +13872,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/espada_juramento_inquebrantavel.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_juramento_inquebrantavel_bd4bab2d81_dourada.png",
       "allowed_classes": [
         "paladin"
       ],
@@ -13746,7 +13891,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/espada_juramento_inquebrantavel_prata.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_juramento_inquebrantavel_prata_ab64d94fc9_dourada.png",
       "allowed_classes": [
         "paladin"
       ],
@@ -13770,7 +13915,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/adaga_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/adaga_aco_damasco_e152eeb98f_dourada.png",
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 2,
       "material": "metal",
@@ -13785,7 +13930,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/espada_curta_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_curta_aco_damasco_f83ed1e5c8_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -13806,7 +13951,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/sword_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/sword_aco_damasco_031b26bced_dourada.png",
       "corrosion_max": 3,
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 1,
@@ -13821,7 +13966,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/espada_longa_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_aco_damasco_023fbe6e6e_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -13840,7 +13985,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/espada_bastarda_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_aco_damasco_2f84d61b9d_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -13860,7 +14005,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/espada_2m_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_2m_aco_damasco_9095fd6856_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -13879,7 +14024,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/machado_ferro_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_ferro_aco_damasco_9e6307e839_dourada.png",
       "allowed_classes": [
         "warrior",
         "rogue",
@@ -13903,7 +14048,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/machadinha_arremesso_ana_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machadinha_arremesso_ana_aco_damasco_8a616fa663_dourada.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -13926,7 +14071,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_aco_damasco_e6729ea644_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -13946,7 +14091,7 @@ window.EDITOR_CATALOG = {
       "die": "1d12",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/machado_orc_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_orc_aco_damasco_a4983da204_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -13965,7 +14110,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/maca_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_aco_damasco_21a19d1bfa_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -13986,7 +14131,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🙏",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/maca_voto_guardiao_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_voto_guardiao_aco_damasco_20f4ff061a_dourada.png",
       "allowed_classes": [
         "cleric"
       ],
@@ -14007,7 +14152,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/espada_juramento_inquebrantavel_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_juramento_inquebrantavel_aco_damasco_a55bca8832_dourada.png",
       "allowed_classes": [
         "paladin"
       ],
@@ -14030,7 +14175,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/martelo_guerra_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/martelo_guerra_aco_damasco_7d66d7d31f_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -14050,7 +14195,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/mangual_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/mangual_aco_damasco_d4177810dd_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -14072,7 +14217,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/marreta_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/marreta_aco_damasco_2a568ee06e_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14091,7 +14236,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/lanca_curta_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_aco_damasco_028e13c973_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14112,7 +14257,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/lanca_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_aco_damasco_d93f171f10_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14133,7 +14278,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/lanca_enorme_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_aco_damasco_26e2979c3b_dourada.png",
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 2,
       "material": "metal",
@@ -14150,7 +14295,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/alabarda_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/alabarda_aco_damasco_557b43d34c_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14169,7 +14314,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🗡️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/rapieira_duelista_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/rapieira_duelista_aco_damasco_1207e809a7_dourada.png",
       "allowed_classes": [
         "bard"
       ],
@@ -14187,7 +14332,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/gancho_corrente_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/gancho_corrente_aco_damasco_47662b0eb7_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14212,7 +14357,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/gancho_escorpiao_superior_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/gancho_escorpiao_superior_aco_damasco_4408939364_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14237,7 +14382,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/arco_curto_freixo_negro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_curto_freixo_negro_9181843e42_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14258,7 +14403,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/arco_composto_curto_freixo_negro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_composto_curto_freixo_negro_edb1fc2187_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14280,7 +14425,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/arco_longo_freixo_negro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_longo_freixo_negro_2c71acba69_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14299,7 +14444,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "icon": "assets/itens/arco_composto_longo_freixo_negro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_composto_longo_freixo_negro_e784f0754c_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14319,7 +14464,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "icon": "assets/itens/arco_bruto_combatente_freixo_negro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_bruto_combatente_freixo_negro_7b3e5c575c_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14340,7 +14485,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d4",
       "stat": "dex",
-      "icon": "assets/itens/besta_mao_freixo_negro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_mao_freixo_negro_e1fc7512e2_dourada.png",
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 2,
       "material": "madeira",
@@ -14355,7 +14500,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/besta_duelista_freixo_negro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_duelista_freixo_negro_ef7192732c_dourada.png",
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 2,
       "material": "madeira",
@@ -14370,7 +14515,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/besta_freixo_negro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_freixo_negro_ef8587104b_dourada.png",
       "allowed_classes": [
         "cleric",
         "rogue",
@@ -14393,7 +14538,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/besta_pesada_freixo_negro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_pesada_freixo_negro_85de9f9df7_dourada.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -14415,7 +14560,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/besta_repetidora_patrulha_freixo_negro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_repetidora_patrulha_freixo_negro_d050fc00f0_dourada.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -14439,7 +14584,7 @@ window.EDITOR_CATALOG = {
       "die": "1d8",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/besta_repetidora_guerra_freixo_negro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_repetidora_guerra_freixo_negro_ecc7ca32a8_dourada.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -14464,7 +14609,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/adaga_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/adaga_obsidiana_ferro_c35bc5550f_dourada.png",
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -14480,7 +14625,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/espada_curta_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_curta_obsidiana_ferro_f3bf3cf8eb_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14502,7 +14647,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/sword_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/sword_obsidiana_ferro_92164faf1d_dourada.png",
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -14517,7 +14662,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/espada_longa_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_obsidiana_ferro_7372ef5932_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14537,7 +14682,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/espada_bastarda_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_obsidiana_ferro_9cf60af6b1_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14558,7 +14703,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/espada_2m_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_2m_obsidiana_ferro_77481e6918_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14578,7 +14723,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/machado_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_obsidiana_ferro_48d82470f4_dourada.png",
       "allowed_classes": [
         "warrior",
         "rogue",
@@ -14603,7 +14748,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/machadinha_arremesso_ana_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machadinha_arremesso_ana_obsidiana_ferro_4098e841fe_dourada.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -14626,7 +14771,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_obsidiana_ferro_6783df05de_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14647,7 +14792,7 @@ window.EDITOR_CATALOG = {
       "die": "1d12",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/machado_orc_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_orc_obsidiana_ferro_b7d98c74fd_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14667,7 +14812,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/maca_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_obsidiana_ferro_9350d68bc0_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14689,7 +14834,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🙏",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/maca_voto_guardiao_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_voto_guardiao_obsidiana_ferro_641fbe3a12_dourada.png",
       "allowed_classes": [
         "cleric"
       ],
@@ -14711,7 +14856,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/espada_juramento_inquebrantavel_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_juramento_inquebrantavel_obsidiana_ferro_45fd80180b_dourada.png",
       "allowed_classes": [
         "paladin"
       ],
@@ -14735,7 +14880,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/martelo_guerra_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/martelo_guerra_obsidiana_ferro_f3919f6c5c_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -14756,7 +14901,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/mangual_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/mangual_obsidiana_ferro_62e42a3595_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -14779,7 +14924,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/marreta_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/marreta_obsidiana_ferro_c505893198_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14799,7 +14944,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/lanca_curta_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_obsidiana_ferro_974d0f93d4_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14821,7 +14966,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/lanca_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_obsidiana_ferro_9a22cbc473_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14843,7 +14988,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/lanca_enorme_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_obsidiana_ferro_264311f552_dourada.png",
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -14861,7 +15006,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/alabarda_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/alabarda_obsidiana_ferro_d81d3b64f9_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14881,7 +15026,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🗡️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/rapieira_duelista_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/rapieira_duelista_obsidiana_ferro_b4871bf388_dourada.png",
       "allowed_classes": [
         "bard"
       ],
@@ -14900,7 +15045,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/gancho_corrente_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/gancho_corrente_obsidiana_ferro_92aad622b5_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14926,7 +15071,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/gancho_escorpiao_superior_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/gancho_escorpiao_superior_obsidiana_ferro_b63674d657_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14952,7 +15097,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/arco_curto_cedro_rubro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_curto_cedro_rubro_8aebb47b34_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14974,7 +15119,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/arco_composto_curto_cedro_rubro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_composto_curto_cedro_rubro_d307047296_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14997,7 +15142,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/arco_longo_cedro_rubro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_longo_cedro_rubro_a0f4bb5aae_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15017,7 +15162,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "icon": "assets/itens/arco_composto_longo_cedro_rubro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_composto_longo_cedro_rubro_b95db41fc1_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15038,7 +15183,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "icon": "assets/itens/arco_bruto_combatente_cedro_rubro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_bruto_combatente_cedro_rubro_2a11d25196_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15060,7 +15205,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d4",
       "stat": "dex",
-      "icon": "assets/itens/besta_mao_cedro_rubro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_mao_cedro_rubro_4ded46bc2c_dourada.png",
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -15076,7 +15221,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/besta_duelista_cedro_rubro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_duelista_cedro_rubro_092a9a00be_dourada.png",
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -15092,7 +15237,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/besta_cedro_rubro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_cedro_rubro_0867e4a3c9_dourada.png",
       "allowed_classes": [
         "cleric",
         "rogue",
@@ -15116,7 +15261,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/besta_pesada_cedro_rubro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_pesada_cedro_rubro_8de77b5947_dourada.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -15139,7 +15284,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/besta_repetidora_patrulha_cedro_rubro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_repetidora_patrulha_cedro_rubro_825c92a0f6_dourada.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -15164,7 +15309,7 @@ window.EDITOR_CATALOG = {
       "die": "1d8",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/besta_repetidora_guerra_cedro_rubro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_repetidora_guerra_cedro_rubro_5849a12990_dourada.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -15190,7 +15335,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/adaga_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/adaga_liga_titanio_9fe11538c6_dourada.png",
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 3,
       "material": "metal",
@@ -15204,7 +15349,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/espada_curta_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_curta_liga_titanio_e7e2a1ecfd_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15224,7 +15369,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/sword_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/sword_liga_titanio_b6f4a0d9a8_dourada.png",
       "corrosion_max": 4,
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 1,
@@ -15238,7 +15383,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/espada_longa_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_liga_titanio_aae89f5257_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15256,7 +15401,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/espada_bastarda_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_liga_titanio_e7cca33e18_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15275,7 +15420,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/espada_2m_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_2m_liga_titanio_6b6de20d7a_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15293,7 +15438,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/machado_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_liga_titanio_246452f514_dourada.png",
       "allowed_classes": [
         "warrior",
         "rogue",
@@ -15316,7 +15461,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/machadinha_arremesso_ana_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machadinha_arremesso_ana_liga_titanio_c6d8778805_dourada.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -15338,7 +15483,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_liga_titanio_8194c71fa2_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15357,7 +15502,7 @@ window.EDITOR_CATALOG = {
       "die": "1d12",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/machado_orc_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_orc_liga_titanio_6533a35f51_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15375,7 +15520,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/maca_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_liga_titanio_f75dcf43f3_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15395,7 +15540,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🙏",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/maca_voto_guardiao_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_voto_guardiao_liga_titanio_9881d22b0b_dourada.png",
       "allowed_classes": [
         "cleric"
       ],
@@ -15415,7 +15560,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/espada_juramento_inquebrantavel_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_juramento_inquebrantavel_liga_titanio_9a99652df3_dourada.png",
       "allowed_classes": [
         "paladin"
       ],
@@ -15437,7 +15582,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/martelo_guerra_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/martelo_guerra_liga_titanio_22aa036a35_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -15456,7 +15601,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/mangual_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/mangual_liga_titanio_955c987791_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -15477,7 +15622,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/marreta_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/marreta_liga_titanio_02f2a83133_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15495,7 +15640,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/lanca_curta_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_liga_titanio_ab9ddb949e_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15515,7 +15660,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/lanca_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_liga_titanio_d7287c5f62_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15535,7 +15680,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/lanca_enorme_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_liga_titanio_2c3207ad3a_dourada.png",
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 3,
       "material": "metal",
@@ -15551,7 +15696,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/alabarda_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/alabarda_liga_titanio_464d5029bf_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15569,7 +15714,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🗡️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/rapieira_duelista_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/rapieira_duelista_liga_titanio_b258100bf8_dourada.png",
       "allowed_classes": [
         "bard"
       ],
@@ -15586,7 +15731,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/gancho_corrente_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/gancho_corrente_liga_titanio_c57f3777cf_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15610,7 +15755,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/gancho_escorpiao_superior_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/gancho_escorpiao_superior_liga_titanio_6735e1414c_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15634,7 +15779,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/arco_curto_cerne_tita.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_curto_cerne_tita_6660e2e2c2_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15654,7 +15799,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/arco_composto_curto_cerne_tita.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_composto_curto_cerne_tita_ed399756ad_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15675,7 +15820,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/arco_longo_cerne_tita.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_longo_cerne_tita_0ec0fb37d4_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15693,7 +15838,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "icon": "assets/itens/arco_composto_longo_cerne_tita.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_composto_longo_cerne_tita_7477b60ab2_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15712,7 +15857,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "icon": "assets/itens/arco_bruto_combatente_cerne_tita.png",
+      "icon": "assets/itens/magicas/armas/catalogo/arco_bruto_combatente_cerne_tita_0c3904d182_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15732,7 +15877,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d4",
       "stat": "dex",
-      "icon": "assets/itens/besta_mao_cerne_tita.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_mao_cerne_tita_53657d53d3_dourada.png",
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 3,
       "material": "madeira",
@@ -15746,7 +15891,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/besta_duelista_cerne_tita.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_duelista_cerne_tita_bc3dc31a6e_dourada.png",
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 3,
       "material": "madeira",
@@ -15760,7 +15905,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/besta_cerne_tita.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_cerne_tita_1e5400efb1_dourada.png",
       "allowed_classes": [
         "cleric",
         "rogue",
@@ -15782,7 +15927,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/besta_pesada_cerne_tita.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_pesada_cerne_tita_dca4d8d08e_dourada.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -15803,7 +15948,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/besta_repetidora_patrulha_cerne_tita.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_repetidora_patrulha_cerne_tita_b7eff020f8_dourada.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -15826,7 +15971,7 @@ window.EDITOR_CATALOG = {
       "die": "1d8",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/besta_repetidora_guerra_cerne_tita.png",
+      "icon": "assets/itens/magicas/armas/catalogo/besta_repetidora_guerra_cerne_tita_68eaf8543b_dourada.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -15848,7 +15993,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🙏",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/maca_voto_guardiao_prata.png",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_voto_guardiao_prata_c3ed92cfb6_dourada.png",
       "allowed_classes": [
         "cleric"
       ],
@@ -15869,10 +16014,11 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/lanca_enorme.png",
+      "icon": "assets/itens/magicas/armas/lanca_enorme_magica.png",
       "reach": "lanca",
       "throw_range": 3,
       "categoria": "perfurante",
+      "weapon_magic_bonus": 1,
       "atk_bonus": 1,
       "damage_bonus": 1,
       "magical": true,
@@ -15885,7 +16031,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/lanca_enorme_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_aco_damasco_26e2979c3b_dourada.png",
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 2,
       "material": "metal",
@@ -15904,7 +16050,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/lanca_enorme_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_obsidiana_ferro_264311f552_dourada.png",
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -15924,7 +16070,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/lanca_enorme_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_liga_titanio_2c3207ad3a_dourada.png",
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 3,
       "material": "metal",
@@ -15943,7 +16089,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/lanca_enorme.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_c2a15f8fd3_dourada.png",
       "corrosion_max": 2,
       "reach": "lanca",
       "throw_range": 3,
@@ -15963,7 +16109,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/dagger_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/dagger_cristal_actus_a7d1951993_dourada.png",
       "material": "cristal_actus",
       "crit_min_nat_roll": 19,
       "throw_range": 3,
@@ -15977,7 +16123,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/chicote_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/chicote_cristal_actus_15929c2919_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15996,7 +16142,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/lanca_curta_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_cristal_actus_d8a31eff12_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -16015,7 +16161,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/shortsword_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/shortsword_cristal_actus_a0d83f63f8_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -16033,7 +16179,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/sword_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/sword_cristal_actus_1613601cb1_dourada.png",
       "corrosion_max": 2,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -16048,7 +16194,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🗡️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/rapieira_do_dueto_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/rapieira_do_dueto_cristal_actus_88db5cb9cf_dourada.png",
       "allowed_classes": [
         "bard"
       ],
@@ -16064,7 +16210,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/machado_basico_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_basico_cristal_actus_e16697809c_dourada.png",
       "allowed_classes": [
         "warrior",
         "rogue",
@@ -16086,7 +16232,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/machadinha_arremesso_ana_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machadinha_arremesso_ana_cristal_actus_2d60470098_dourada.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -16107,7 +16253,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/lanca_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_cristal_actus_029cad8e0b_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -16126,7 +16272,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/lanca_enorme_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_cristal_actus_1ad3884dc0_dourada.png",
       "material": "cristal_actus",
       "crit_min_nat_roll": 19,
       "reach": "lanca",
@@ -16140,7 +16286,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/longsword_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/longsword_cristal_actus_e4a7e32b88_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -16156,7 +16302,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/gancho_corrente_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/gancho_corrente_cristal_actus_7dab242211_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -16179,7 +16325,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/gancho_escorpiao_superior_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/gancho_escorpiao_superior_cristal_actus_3fdf8344cf_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -16202,7 +16348,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_cristal_actus_3ddb85be56_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -16219,7 +16365,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/bastsword_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/bastsword_cristal_actus_c53504f5b2_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -16236,7 +16382,7 @@ window.EDITOR_CATALOG = {
       "die": "1d12",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/machado_orc_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_orc_cristal_actus_d27766e0d4_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -16254,7 +16400,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/alabarda_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/alabarda_cristal_actus_f239f5fc97_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -16272,7 +16418,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/espada2m_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada2m_cristal_actus_c3ac055ff8_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -16289,7 +16435,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens/bordao_basalto_oxis.png",
+      "icon": "assets/itens/magicas/armas/catalogo/bordao_basalto_oxis_7fa44f5756_dourada.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -16309,7 +16455,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens/cajado_madeira_basalto_oxis.png",
+      "icon": "assets/itens/magicas/armas/catalogo/cajado_madeira_basalto_oxis_91d372662e_dourada.png",
       "material": "basalto_oxis",
       "crit_min_nat_roll": 19,
       "reach": "cajado",
@@ -16323,7 +16469,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens/staff_basalto_oxis.png",
+      "icon": "assets/itens/magicas/armas/catalogo/staff_basalto_oxis_e084242fec_dourada.png",
       "allowed_classes": [
         "mage",
         "cleric",
@@ -16344,7 +16490,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/maca_basalto_oxis.png",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_basalto_oxis_f0bcf52c40_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -16363,7 +16509,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/warhammer_basalto_oxis.png",
+      "icon": "assets/itens/magicas/armas/catalogo/warhammer_basalto_oxis_32a17cf99c_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -16381,7 +16527,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/mangual_basalto_oxis.png",
+      "icon": "assets/itens/magicas/armas/catalogo/mangual_basalto_oxis_9b01c821c6_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -16401,7 +16547,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/marreta_basalto_oxis.png",
+      "icon": "assets/itens/magicas/armas/catalogo/marreta_basalto_oxis_607c029103_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -16420,7 +16566,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/adaga_retorno.png",
+      "icon": "assets/itens/magicas/armas/catalogo/adaga_retorno_e30cdc7d21_dourada.png",
       "allowed_classes": [
         "warrior",
         "mage",
@@ -16444,7 +16590,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/adaga_retorno.png",
+      "icon": "assets/itens/magicas/armas/catalogo/adaga_retorno_e30cdc7d21_dourada.png",
       "allowed_classes": [
         "warrior",
         "mage",
@@ -16471,7 +16617,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/adaga_retorno.png",
+      "icon": "assets/itens/magicas/armas/catalogo/adaga_retorno_e30cdc7d21_dourada.png",
       "allowed_classes": [
         "warrior",
         "mage",
@@ -16498,7 +16644,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/adaga_retorno.png",
+      "icon": "assets/itens/magicas/armas/catalogo/adaga_retorno_e30cdc7d21_dourada.png",
       "allowed_classes": [
         "warrior",
         "mage",
@@ -16525,7 +16671,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/adaga_retorno.png",
+      "icon": "assets/itens/magicas/armas/catalogo/adaga_retorno_e30cdc7d21_dourada.png",
       "allowed_classes": [
         "warrior",
         "mage",
@@ -16551,7 +16697,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/adaga_retorno.png",
+      "icon": "assets/itens/magicas/armas/catalogo/adaga_retorno_e30cdc7d21_dourada.png",
       "allowed_classes": [
         "warrior",
         "mage",
@@ -16567,6 +16713,1414 @@ window.EDITOR_CATALOG = {
       "categoria": "perfurante",
       "magical": true,
       "descricao": "Adaga do Retorno de Cristal Actus: adaga mágica de 1d4 perfurante, usando Força ou Destreza; pode ser usada na mão secundária e arremessada até 3 casas. Retorna automaticamente à mão após o arremesso, acerte ou erre. Cristal Actus: bordas quase transparentes ampliam a margem de crítico para 19–20. Disponível para todas as classes."
+    },
+    {
+      "id": "dagger_magica_mais_1",
+      "name": "Adaga Mágica +1",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "icon": "assets/itens/magicas/armas/dagger_magica.png",
+      "throw_range": 3,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "dagger_magica_mais_2",
+      "name": "Adaga Mágica +2",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "icon": "assets/itens/magicas/armas/dagger_magica.png",
+      "throw_range": 3,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "dagger_magica_mais_3",
+      "name": "Adaga Mágica +3",
+      "emoji": "🗡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "off_hand_weapon": true,
+      "icon": "assets/itens/magicas/armas/dagger_magica.png",
+      "throw_range": 3,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "chicote_magica_mais_1",
+      "name": "Chicote Mágica +1",
+      "emoji": "🪢",
+      "die": "1d4",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/magicas/armas/chicote_magica.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "range": 2,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "chicote_magica_mais_2",
+      "name": "Chicote Mágica +2",
+      "emoji": "🪢",
+      "die": "1d4",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/magicas/armas/chicote_magica.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "range": 2,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "chicote_magica_mais_3",
+      "name": "Chicote Mágica +3",
+      "emoji": "🪢",
+      "die": "1d4",
+      "stat": "str_",
+      "off_hand_weapon": true,
+      "icon": "assets/itens/magicas/armas/chicote_magica.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "range": 2,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Chicote: 1d4 de dano cortante, usando Força. Alcance: 2 casas em linha reta. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "hand_crossbow_magica_mais_1",
+      "name": "Besta de Mão Mágica +1",
+      "emoji": "🏹",
+      "die": "1d4",
+      "stat": "dex",
+      "icon": "assets/itens/magicas/armas/hand_crossbow_magica.png",
+      "range": 4,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Besta de Mão: 1d4 de dano perfurante, usando Destreza. Alcance: 4 casas em linha reta. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "hand_crossbow_magica_mais_2",
+      "name": "Besta de Mão Mágica +2",
+      "emoji": "🏹",
+      "die": "1d4",
+      "stat": "dex",
+      "icon": "assets/itens/magicas/armas/hand_crossbow_magica.png",
+      "range": 4,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Besta de Mão: 1d4 de dano perfurante, usando Destreza. Alcance: 4 casas em linha reta. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "hand_crossbow_magica_mais_3",
+      "name": "Besta de Mão Mágica +3",
+      "emoji": "🏹",
+      "die": "1d4",
+      "stat": "dex",
+      "icon": "assets/itens/magicas/armas/hand_crossbow_magica.png",
+      "range": 4,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Besta de Mão: 1d4 de dano perfurante, usando Destreza. Alcance: 4 casas em linha reta. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "lanca_curta_magica_mais_1",
+      "name": "Lança Curta Mágica +1",
+      "emoji": "🔱",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/lanca_curta_magica.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "throw_range": 4,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Lança Curta: 1d6 de dano perfurante, usando Força. Também pode ser arremessada até 4 casas. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "lanca_curta_magica_mais_2",
+      "name": "Lança Curta Mágica +2",
+      "emoji": "🔱",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/lanca_curta_magica.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "throw_range": 4,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Lança Curta: 1d6 de dano perfurante, usando Força. Também pode ser arremessada até 4 casas. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "lanca_curta_magica_mais_3",
+      "name": "Lança Curta Mágica +3",
+      "emoji": "🔱",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/lanca_curta_magica.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "throw_range": 4,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Lança Curta: 1d6 de dano perfurante, usando Força. Também pode ser arremessada até 4 casas. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "bordao_magica_mais_1",
+      "name": "Bordão Mágica +1",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/magicas/armas/bordao_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "categoria": "contundente",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "bordao_magica_mais_2",
+      "name": "Bordão Mágica +2",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/magicas/armas/bordao_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "categoria": "contundente",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "bordao_magica_mais_3",
+      "name": "Bordão Mágica +3",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/magicas/armas/bordao_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "categoria": "contundente",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "cajado_madeira_magica_mais_1",
+      "name": "Cajado de Madeira Mágica +1",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/magicas/armas/cajado_madeira_magica.png",
+      "reach": "cajado",
+      "categoria": "contundente",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Cajado de Madeira: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "cajado_madeira_magica_mais_2",
+      "name": "Cajado de Madeira Mágica +2",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/magicas/armas/cajado_madeira_magica.png",
+      "reach": "cajado",
+      "categoria": "contundente",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Cajado de Madeira: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "cajado_madeira_magica_mais_3",
+      "name": "Cajado de Madeira Mágica +3",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/magicas/armas/cajado_madeira_magica.png",
+      "reach": "cajado",
+      "categoria": "contundente",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Cajado de Madeira: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "staff_magica_mais_1",
+      "name": "Cajado Arcano Mágica +1",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/magicas/armas/staff_magica.png",
+      "allowed_classes": [
+        "mage",
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "reach": "cajado",
+      "categoria": "contundente",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Cajado Arcano: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "staff_magica_mais_2",
+      "name": "Cajado Arcano Mágica +2",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/magicas/armas/staff_magica.png",
+      "allowed_classes": [
+        "mage",
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "reach": "cajado",
+      "categoria": "contundente",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Cajado Arcano: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "staff_magica_mais_3",
+      "name": "Cajado Arcano Mágica +3",
+      "emoji": "🪄",
+      "die": "1d6",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/magicas/armas/staff_magica.png",
+      "allowed_classes": [
+        "mage",
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "reach": "cajado",
+      "categoria": "contundente",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Cajado Arcano: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "maca_magica_mais_1",
+      "name": "Maça Mágica +1",
+      "emoji": "🔨",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/maca_magica.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "crit_nat20_multiplier": 3,
+      "categoria": "contundente",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Maça: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "maca_magica_mais_2",
+      "name": "Maça Mágica +2",
+      "emoji": "🔨",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/maca_magica.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "crit_nat20_multiplier": 3,
+      "categoria": "contundente",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Maça: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "maca_magica_mais_3",
+      "name": "Maça Mágica +3",
+      "emoji": "🔨",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/maca_magica.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "crit_nat20_multiplier": 3,
+      "categoria": "contundente",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Maça: 1d6 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "sword_magica_mais_1",
+      "name": "Espada Curta de Ferro Serrilhado Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/sword_magica.png",
+      "corrosion_max": 2,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "sword_magica_mais_2",
+      "name": "Espada Curta de Ferro Serrilhado Mágica +2",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/sword_magica.png",
+      "corrosion_max": 2,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "sword_magica_mais_3",
+      "name": "Espada Curta de Ferro Serrilhado Mágica +3",
+      "emoji": "⚔️",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/sword_magica.png",
+      "corrosion_max": 2,
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Espada Curta de Ferro Serrilhado: 1d6 cortante usando Força, +2 de dano. Crítico apenas no 20 natural. Tolera 0 níveis de corrosão sem penalidade; no nível 1 sofre -2 no acerto e no dano; no nível 2 é destruída. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "machado_basico_magica_mais_1",
+      "name": "Machado de Ferro Mágica +1",
+      "emoji": "🪓",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/machado_basico_magica.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "cleric",
+        "ranger",
+        "paladin"
+      ],
+      "throw_range": 2,
+      "categoria": "cortante",
+      "granted_ability": "arremesso_bruto",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Machado de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "machado_basico_magica_mais_2",
+      "name": "Machado de Ferro Mágica +2",
+      "emoji": "🪓",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/machado_basico_magica.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "cleric",
+        "ranger",
+        "paladin"
+      ],
+      "throw_range": 2,
+      "categoria": "cortante",
+      "granted_ability": "arremesso_bruto",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Machado de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "machado_basico_magica_mais_3",
+      "name": "Machado de Ferro Mágica +3",
+      "emoji": "🪓",
+      "die": "1d6",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/machado_basico_magica.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "cleric",
+        "ranger",
+        "paladin"
+      ],
+      "throw_range": 2,
+      "categoria": "cortante",
+      "granted_ability": "arremesso_bruto",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Machado de Ferro: 1d6 de dano cortante, usando Força. Também pode ser arremessada até 2 casas. Qualidade Arremesso Bruto: ao atacar à distância com esta arma arremessada, usa Força no acerto e no dano. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "arco_curto_magica_mais_1",
+      "name": "Arco Curto Mágica +1",
+      "emoji": "🏹",
+      "die": "1d6",
+      "stat": "dex",
+      "icon": "assets/itens/magicas/armas/arco_curto_magica.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "range": 6,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Arco Curto: 1d6 de dano perfurante, usando Destreza. Alcance: 6 casas em linha reta ou 3 na diagonal. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "arco_curto_magica_mais_2",
+      "name": "Arco Curto Mágica +2",
+      "emoji": "🏹",
+      "die": "1d6",
+      "stat": "dex",
+      "icon": "assets/itens/magicas/armas/arco_curto_magica.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "range": 6,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Arco Curto: 1d6 de dano perfurante, usando Destreza. Alcance: 6 casas em linha reta ou 3 na diagonal. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "arco_curto_magica_mais_3",
+      "name": "Arco Curto Mágica +3",
+      "emoji": "🏹",
+      "die": "1d6",
+      "stat": "dex",
+      "icon": "assets/itens/magicas/armas/arco_curto_magica.png",
+      "allowed_classes": [
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "range": 6,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Arco Curto: 1d6 de dano perfurante, usando Destreza. Alcance: 6 casas em linha reta ou 3 na diagonal. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "lanca_magica_mais_1",
+      "name": "Lança Mágica +1",
+      "emoji": "🔱",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/lanca_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "reach": "lanca",
+      "throw_range": 4,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Lança: 1d8 de dano perfurante, usando Força. Alcance: 2 casas ortogonais à frente ou 1 casa diagonal adjacente. Também pode ser arremessada até 4 casas. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "lanca_magica_mais_2",
+      "name": "Lança Mágica +2",
+      "emoji": "🔱",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/lanca_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "reach": "lanca",
+      "throw_range": 4,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Lança: 1d8 de dano perfurante, usando Força. Alcance: 2 casas ortogonais à frente ou 1 casa diagonal adjacente. Também pode ser arremessada até 4 casas. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "lanca_magica_mais_3",
+      "name": "Lança Mágica +3",
+      "emoji": "🔱",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/lanca_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "reach": "lanca",
+      "throw_range": 4,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Lança: 1d8 de dano perfurante, usando Força. Alcance: 2 casas ortogonais à frente ou 1 casa diagonal adjacente. Também pode ser arremessada até 4 casas. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "lanca_enorme_magica_mais_2",
+      "name": "Lança Enorme Mágica +2",
+      "emoji": "🔱",
+      "die": "1d10",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/magicas/armas/lanca_enorme_magica.png",
+      "reach": "lanca",
+      "throw_range": 3,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Lança Enorme: causa 1d10 perfurante + Força, alcança 2 casas em linha ortogonal ou 1 casa na diagonal e pode ser arremessada até 3 casas. Exige duas mãos de heróis; ogros conseguem empunhá-la com uma mão. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "lanca_enorme_magica_mais_3",
+      "name": "Lança Enorme Mágica +3",
+      "emoji": "🔱",
+      "die": "1d10",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/magicas/armas/lanca_enorme_magica.png",
+      "reach": "lanca",
+      "throw_range": 3,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Lança Enorme: causa 1d10 perfurante + Força, alcança 2 casas em linha ortogonal ou 1 casa na diagonal e pode ser arremessada até 3 casas. Exige duas mãos de heróis; ogros conseguem empunhá-la com uma mão. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "longsword_magica_mais_1",
+      "name": "Espada Longa Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/longsword_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "longsword_magica_mais_2",
+      "name": "Espada Longa Mágica +2",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/longsword_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "longsword_magica_mais_3",
+      "name": "Espada Longa Mágica +3",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/longsword_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Espada Longa: 1d8 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "longbow_magica_mais_1",
+      "name": "Arco Longo Mágica +1",
+      "emoji": "🏹",
+      "die": "1d8",
+      "stat": "dex",
+      "icon": "assets/itens/magicas/armas/longbow_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "range": 10,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Arco Longo: 1d8 de dano perfurante, usando Destreza. Alcance: 10 casas em linha reta ou 5 na diagonal. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "longbow_magica_mais_2",
+      "name": "Arco Longo Mágica +2",
+      "emoji": "🏹",
+      "die": "1d8",
+      "stat": "dex",
+      "icon": "assets/itens/magicas/armas/longbow_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "range": 10,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Arco Longo: 1d8 de dano perfurante, usando Destreza. Alcance: 10 casas em linha reta ou 5 na diagonal. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "longbow_magica_mais_3",
+      "name": "Arco Longo Mágica +3",
+      "emoji": "🏹",
+      "die": "1d8",
+      "stat": "dex",
+      "icon": "assets/itens/magicas/armas/longbow_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "range": 10,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Arco Longo: 1d8 de dano perfurante, usando Destreza. Alcance: 10 casas em linha reta ou 5 na diagonal. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "warhammer_magica_mais_1",
+      "name": "Martelo de Guerra Mágica +1",
+      "emoji": "🔨",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/warhammer_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "crit_nat20_multiplier": 3,
+      "categoria": "contundente",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Martelo de Guerra: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "warhammer_magica_mais_2",
+      "name": "Martelo de Guerra Mágica +2",
+      "emoji": "🔨",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/warhammer_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "crit_nat20_multiplier": 3,
+      "categoria": "contundente",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Martelo de Guerra: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "warhammer_magica_mais_3",
+      "name": "Martelo de Guerra Mágica +3",
+      "emoji": "🔨",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/warhammer_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "crit_nat20_multiplier": 3,
+      "categoria": "contundente",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Martelo de Guerra: 1d8 de dano contundente, usando Força. 20 natural: dano multiplicado por 3. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "besta_magica_mais_1",
+      "name": "Besta Mágica +1",
+      "emoji": "🏹",
+      "die": "1d8",
+      "stat": "dex",
+      "icon": "assets/itens/magicas/armas/besta_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "rogue",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "range": 8,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Besta: 1d8 de dano perfurante, usando Destreza. Alcance: 8 casas em linha reta. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "besta_magica_mais_2",
+      "name": "Besta Mágica +2",
+      "emoji": "🏹",
+      "die": "1d8",
+      "stat": "dex",
+      "icon": "assets/itens/magicas/armas/besta_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "rogue",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "range": 8,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Besta: 1d8 de dano perfurante, usando Destreza. Alcance: 8 casas em linha reta. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "besta_magica_mais_3",
+      "name": "Besta Mágica +3",
+      "emoji": "🏹",
+      "die": "1d8",
+      "stat": "dex",
+      "icon": "assets/itens/magicas/armas/besta_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "rogue",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "range": 8,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Besta: 1d8 de dano perfurante, usando Destreza. Alcance: 8 casas em linha reta. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "mangual_magica_mais_1",
+      "name": "Mangual Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/mangual_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "crit_nat20_multiplier": 2.5,
+      "reach": "mangual",
+      "categoria": "contundente",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Mangual: 1d8 de dano contundente, usando Força. Alcance: qualquer uma das 8 casas adjacentes, incluindo diagonais. 20 natural: dano multiplicado por 2.5. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "mangual_magica_mais_2",
+      "name": "Mangual Mágica +2",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/mangual_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "crit_nat20_multiplier": 2.5,
+      "reach": "mangual",
+      "categoria": "contundente",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Mangual: 1d8 de dano contundente, usando Força. Alcance: qualquer uma das 8 casas adjacentes, incluindo diagonais. 20 natural: dano multiplicado por 2.5. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "mangual_magica_mais_3",
+      "name": "Mangual Mágica +3",
+      "emoji": "⚔️",
+      "die": "1d8",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/mangual_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "crit_nat20_multiplier": 2.5,
+      "reach": "mangual",
+      "categoria": "contundente",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Mangual: 1d8 de dano contundente, usando Força. Alcance: qualquer uma das 8 casas adjacentes, incluindo diagonais. 20 natural: dano multiplicado por 2.5. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "machado_duplo_magica_mais_1",
+      "name": "Machado Duplo Mágica +1",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/machado_duplo_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "extra_attack_on_crit_min_nat": 19,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "machado_duplo_magica_mais_2",
+      "name": "Machado Duplo Mágica +2",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/machado_duplo_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "extra_attack_on_crit_min_nat": 19,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "machado_duplo_magica_mais_3",
+      "name": "Machado Duplo Mágica +3",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/machado_duplo_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "extra_attack_on_crit_min_nat": 19,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Machado Duplo: 1d10 de dano cortante, usando Força. 19 natural: faz um ataque adicional. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "bastsword_magica_mais_1",
+      "name": "Espada Bastarda Mágica +1",
+      "emoji": "⚔️",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/bastsword_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "bastsword_magica_mais_2",
+      "name": "Espada Bastarda Mágica +2",
+      "emoji": "⚔️",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/bastsword_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "bastsword_magica_mais_3",
+      "name": "Espada Bastarda Mágica +3",
+      "emoji": "⚔️",
+      "die": "1d10",
+      "stat": "str_",
+      "icon": "assets/itens/magicas/armas/bastsword_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Espada Bastarda: 1d10 de dano cortante, usando Força. Crítico natural com 19–20. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "machado_orc_magica_mais_1",
+      "name": "Machado de Guerra Órquico Mágica +1",
+      "emoji": "🪓",
+      "die": "1d12",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/magicas/armas/machado_orc_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "crit_nat20_multiplier": 3,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Machado de Guerra Órquico: 1d12 de dano cortante, usando Força. Requer as duas mãos. 20 natural: dano multiplicado por 3. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "machado_orc_magica_mais_2",
+      "name": "Machado de Guerra Órquico Mágica +2",
+      "emoji": "🪓",
+      "die": "1d12",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/magicas/armas/machado_orc_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "crit_nat20_multiplier": 3,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Machado de Guerra Órquico: 1d12 de dano cortante, usando Força. Requer as duas mãos. 20 natural: dano multiplicado por 3. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "machado_orc_magica_mais_3",
+      "name": "Machado de Guerra Órquico Mágica +3",
+      "emoji": "🪓",
+      "die": "1d12",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/magicas/armas/machado_orc_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "crit_nat20_multiplier": 3,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Machado de Guerra Órquico: 1d12 de dano cortante, usando Força. Requer as duas mãos. 20 natural: dano multiplicado por 3. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "alabarda_magica_mais_1",
+      "name": "Alabarda Mágica +1",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/magicas/armas/alabarda_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "range": 2,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Alabarda: 1d10 de dano perfurante, usando Força. Alcance: 2 casas em linha reta. Requer as duas mãos. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "alabarda_magica_mais_2",
+      "name": "Alabarda Mágica +2",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/magicas/armas/alabarda_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "range": 2,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Alabarda: 1d10 de dano perfurante, usando Força. Alcance: 2 casas em linha reta. Requer as duas mãos. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "alabarda_magica_mais_3",
+      "name": "Alabarda Mágica +3",
+      "emoji": "🪓",
+      "die": "1d10",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/magicas/armas/alabarda_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "range": 2,
+      "categoria": "perfurante",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Alabarda: 1d10 de dano perfurante, usando Força. Alcance: 2 casas em linha reta. Requer as duas mãos. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "espada2m_magica_mais_1",
+      "name": "Espada de 2 Mãos Mágica +1",
+      "emoji": "⚔️",
+      "die": "2d6",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/magicas/armas/espada2m_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "descricao": "Espada de 2 Mãos: 2d6 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 19–20. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "espada2m_magica_mais_2",
+      "name": "Espada de 2 Mãos Mágica +2",
+      "emoji": "⚔️",
+      "die": "2d6",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/magicas/armas/espada2m_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "descricao": "Espada de 2 Mãos: 2d6 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 19–20. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "espada2m_magica_mais_3",
+      "name": "Espada de 2 Mãos Mágica +3",
+      "emoji": "⚔️",
+      "die": "2d6",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/magicas/armas/espada2m_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "crit_min_nat_roll": 19,
+      "categoria": "cortante",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "descricao": "Espada de 2 Mãos: 2d6 de dano cortante, usando Força. Requer as duas mãos. Crítico natural com 19–20. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "marreta_magica_mais_1",
+      "name": "Marreta Mágica +1",
+      "emoji": "🔨",
+      "die": "2d8",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/magicas/armas/marreta_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "categoria": "contundente",
+      "weapon_magic_bonus": 1,
+      "atk_bonus": 1,
+      "damage_bonus": 1,
+      "magical": true,
+      "ignora_reducao_dano": 1,
+      "descricao": "Marreta: 2d8 de dano contundente, usando Força. Requer as duas mãos. Ignora 1 ponto total de redução de dano por golpe. Encantamento mágico: +1 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "marreta_magica_mais_2",
+      "name": "Marreta Mágica +2",
+      "emoji": "🔨",
+      "die": "2d8",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/magicas/armas/marreta_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "categoria": "contundente",
+      "weapon_magic_bonus": 2,
+      "atk_bonus": 2,
+      "damage_bonus": 2,
+      "magical": true,
+      "ignora_reducao_dano": 1,
+      "descricao": "Marreta: 2d8 de dano contundente, usando Força. Requer as duas mãos. Ignora 1 ponto total de redução de dano por golpe. Encantamento mágico: +2 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
+    },
+    {
+      "id": "marreta_magica_mais_3",
+      "name": "Marreta Mágica +3",
+      "emoji": "🔨",
+      "die": "2d8",
+      "stat": "str_",
+      "two_handed": true,
+      "icon": "assets/itens/magicas/armas/marreta_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "categoria": "contundente",
+      "weapon_magic_bonus": 3,
+      "atk_bonus": 3,
+      "damage_bonus": 3,
+      "magical": true,
+      "ignora_reducao_dano": 1,
+      "descricao": "Marreta: 2d8 de dano contundente, usando Força. Requer as duas mãos. Ignora 1 ponto total de redução de dano por golpe. Encantamento mágico: +3 no acerto e no dano. Mantém o perfil, as propriedades e as restrições da arma-base."
     },
     {
       "id": "escudo_p",
@@ -16897,6 +18451,54 @@ window.EDITOR_CATALOG = {
         }
       ],
       "descricao": "Exclusiva de Mago e Clérigo. Concede +2 de CA total e +1 nos testes de resistência contra magias."
+    },
+    {
+      "id": "manto_veu_arcano",
+      "name": "Manto do Véu Arcano",
+      "emoji": "🧥",
+      "icon": "assets/itens/manto_veu_arcano.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 5
+        },
+        {
+          "effect": "spell_dc",
+          "value": 1
+        }
+      ],
+      "descricao": "Exclusivo do Mago. Manto mágico leve que concede +2 de CA, +5 de vida máxima e +1 na CD das magias enquanto equipado. Pode ser corroído pelo Devorador Orgânico."
+    },
+    {
+      "id": "manto_misericordia_celestial",
+      "name": "Manto da Misericórdia Celestial",
+      "emoji": "🕊️",
+      "icon": "assets/itens/manto_misericordia_celestial.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 3,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 8
+        }
+      ],
+      "descricao": "Exclusivo do Clérigo. Manto mágico leve que concede +3 de CA e +8 de vida máxima. Uma vez a cada 15 rodadas, pode acrescentar 1d8 à cura de cada aliado efetivamente curado por Cura em Massa. Separadamente, uma vez a cada 10 rodadas, pode acrescentar 2d8 à Cura de um aliado. As duas ativações são opcionais e têm recargas independentes. Pode ser corroído pelo Devorador Orgânico."
     },
     {
       "id": "leather",
@@ -17857,6 +19459,2007 @@ window.EDITOR_CATALOG = {
       "descricao": "Armadura de Couro de Monstro e Placas de Liga de Titânio: armadura mundana com CA +7. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada."
     },
     {
+      "id": "cloak_magica_mais_1",
+      "name": "Manto Mágica +1",
+      "emoji": "🧣",
+      "icon": "assets/itens/magicas/cloak_magica.png",
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 2,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +1 CA (CA total +2); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "cloak_magica_mais_2",
+      "name": "Manto Mágica +2",
+      "emoji": "🧣",
+      "icon": "assets/itens/magicas/cloak_magica.png",
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 3,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +2 CA (CA total +3); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "cloak_magica_mais_3",
+      "name": "Manto Mágica +3",
+      "emoji": "🧣",
+      "icon": "assets/itens/magicas/cloak_magica.png",
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 4,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +3 CA (CA total +4); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "leather_magica_mais_1",
+      "name": "Armadura de Couro Mágica +1",
+      "emoji": "🥋",
+      "icon": "assets/itens/magicas/leather_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 3,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +1 CA (CA total +3); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "leather_magica_mais_2",
+      "name": "Armadura de Couro Mágica +2",
+      "emoji": "🥋",
+      "icon": "assets/itens/magicas/leather_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 4,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +2 CA (CA total +4); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "leather_magica_mais_3",
+      "name": "Armadura de Couro Mágica +3",
+      "emoji": "🥋",
+      "icon": "assets/itens/magicas/leather_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "rogue",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 5,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +3 CA (CA total +5); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "leather_plate_magica_mais_1",
+      "name": "Armadura de Couro e Placas Mágica +1",
+      "emoji": "🥋",
+      "icon": "assets/itens/magicas/leather_plate_magica.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 4,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +1 CA (CA total +4); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "leather_plate_magica_mais_2",
+      "name": "Armadura de Couro e Placas Mágica +2",
+      "emoji": "🥋",
+      "icon": "assets/itens/magicas/leather_plate_magica.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 5,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +2 CA (CA total +5); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "leather_plate_magica_mais_3",
+      "name": "Armadura de Couro e Placas Mágica +3",
+      "emoji": "🥋",
+      "icon": "assets/itens/magicas/leather_plate_magica.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 6,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +3 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "chainmail_magica_mais_1",
+      "name": "Cota de Malha Mágica +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/chainmail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 5,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +1 CA (CA total +5); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "chainmail_magica_mais_2",
+      "name": "Cota de Malha Mágica +2",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/chainmail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 6,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +2 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "chainmail_magica_mais_3",
+      "name": "Cota de Malha Mágica +3",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/chainmail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 7,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +3 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "bronze_armor_magica_mais_1",
+      "name": "Armadura de Bronze Mágica +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/bronze_armor_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 6,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +1 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "bronze_armor_magica_mais_2",
+      "name": "Armadura de Bronze Mágica +2",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/bronze_armor_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 7,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +2 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "bronze_armor_magica_mais_3",
+      "name": "Armadura de Bronze Mágica +3",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/bronze_armor_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 8,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +3 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "leather_mail_magica_mais_1",
+      "name": "Armadura de Couro Revestido com Malha Mágica +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/leather_mail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 7,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +1 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "leather_mail_magica_mais_2",
+      "name": "Armadura de Couro Revestido com Malha Mágica +2",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/leather_mail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 8,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +2 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "leather_mail_magica_mais_3",
+      "name": "Armadura de Couro Revestido com Malha Mágica +3",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/leather_mail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 9,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +3 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "plate_magica_mais_1",
+      "name": "Armadura de Placas Mágica +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 7,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +1 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "plate_magica_mais_2",
+      "name": "Armadura de Placas Mágica +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 8,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +2 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "plate_magica_mais_3",
+      "name": "Armadura de Placas Mágica +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 9,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +3 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "fullplate_magica_mais_1",
+      "name": "Armadura Completa Mágica +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/fullplate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 9,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +1 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "fullplate_magica_mais_2",
+      "name": "Armadura Completa Mágica +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/fullplate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 10,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +2 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "fullplate_magica_mais_3",
+      "name": "Armadura Completa Mágica +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/fullplate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 11,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +3 CA (CA total +11); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "monster_leather_plate_magica_mais_1",
+      "name": "Armadura de Couro de Monstro e Placas Mágica +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/monster_leather_plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 8,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +1 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "monster_leather_plate_magica_mais_2",
+      "name": "Armadura de Couro de Monstro e Placas Mágica +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/monster_leather_plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 9,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +2 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "monster_leather_plate_magica_mais_3",
+      "name": "Armadura de Couro de Monstro e Placas Mágica +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/monster_leather_plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "kind": "armor",
+      "ac_bonus": 10,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Encantamento mágico adicional de +3 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "leather_plate_aco_damasco_magica_mais_1",
+      "name": "Armadura de Couro e Placas de Aço Damasco Mágica +1",
+      "emoji": "🥋",
+      "icon": "assets/itens/magicas/leather_plate_magica.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 4,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Armadura de Couro e Placas de Aço Damasco: armadura mundana com CA +3. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +1 CA (CA total +4); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "leather_plate_aco_damasco_magica_mais_2",
+      "name": "Armadura de Couro e Placas de Aço Damasco Mágica +2",
+      "emoji": "🥋",
+      "icon": "assets/itens/magicas/leather_plate_magica.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Armadura de Couro e Placas de Aço Damasco: armadura mundana com CA +3. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +2 CA (CA total +5); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "leather_plate_aco_damasco_magica_mais_3",
+      "name": "Armadura de Couro e Placas de Aço Damasco Mágica +3",
+      "emoji": "🥋",
+      "icon": "assets/itens/magicas/leather_plate_magica.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 6,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Armadura de Couro e Placas de Aço Damasco: armadura mundana com CA +3. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +3 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "leather_plate_obsidiana_ferro_magica_mais_1",
+      "name": "Armadura de Couro e Placas de Obsidiana de Ferro Mágica +1",
+      "emoji": "🥋",
+      "icon": "assets/itens/magicas/leather_plate_magica.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Armadura de Couro e Placas de Obsidiana de Ferro: armadura mundana que concede +4 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +1 CA (CA total +5); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "leather_plate_obsidiana_ferro_magica_mais_2",
+      "name": "Armadura de Couro e Placas de Obsidiana de Ferro Mágica +2",
+      "emoji": "🥋",
+      "icon": "assets/itens/magicas/leather_plate_magica.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 6,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Armadura de Couro e Placas de Obsidiana de Ferro: armadura mundana que concede +4 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +2 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "leather_plate_obsidiana_ferro_magica_mais_3",
+      "name": "Armadura de Couro e Placas de Obsidiana de Ferro Mágica +3",
+      "emoji": "🥋",
+      "icon": "assets/itens/magicas/leather_plate_magica.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 7,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Armadura de Couro e Placas de Obsidiana de Ferro: armadura mundana que concede +4 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +3 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "leather_plate_liga_titanio_magica_mais_1",
+      "name": "Armadura de Couro e Placas de Liga de Titânio Mágica +1",
+      "emoji": "🥋",
+      "icon": "assets/itens/magicas/leather_plate_magica.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 4,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "bonuses": [],
+      "descricao": "Armadura de Couro e Placas de Liga de Titânio: armadura mundana com CA +3. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Encantamento mágico adicional de +1 CA (CA total +4); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "leather_plate_liga_titanio_magica_mais_2",
+      "name": "Armadura de Couro e Placas de Liga de Titânio Mágica +2",
+      "emoji": "🥋",
+      "icon": "assets/itens/magicas/leather_plate_magica.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "bonuses": [],
+      "descricao": "Armadura de Couro e Placas de Liga de Titânio: armadura mundana com CA +3. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Encantamento mágico adicional de +2 CA (CA total +5); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "leather_plate_liga_titanio_magica_mais_3",
+      "name": "Armadura de Couro e Placas de Liga de Titânio Mágica +3",
+      "emoji": "🥋",
+      "icon": "assets/itens/magicas/leather_plate_magica.png",
+      "allowed_classes": [
+        "warrior",
+        "rogue",
+        "bard",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 6,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "bonuses": [],
+      "descricao": "Armadura de Couro e Placas de Liga de Titânio: armadura mundana com CA +3. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Encantamento mágico adicional de +3 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "chainmail_aco_damasco_magica_mais_1",
+      "name": "Cota de Malha de Aço Damasco Mágica +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/chainmail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Cota de Malha de Aço Damasco: armadura mundana com CA +4. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +1 CA (CA total +5); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "chainmail_aco_damasco_magica_mais_2",
+      "name": "Cota de Malha de Aço Damasco Mágica +2",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/chainmail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 6,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Cota de Malha de Aço Damasco: armadura mundana com CA +4. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +2 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "chainmail_aco_damasco_magica_mais_3",
+      "name": "Cota de Malha de Aço Damasco Mágica +3",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/chainmail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 7,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Cota de Malha de Aço Damasco: armadura mundana com CA +4. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +3 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "chainmail_obsidiana_ferro_magica_mais_1",
+      "name": "Cota de Malha de Obsidiana de Ferro Mágica +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/chainmail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 6,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Cota de Malha de Obsidiana de Ferro: armadura mundana que concede +5 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +1 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "chainmail_obsidiana_ferro_magica_mais_2",
+      "name": "Cota de Malha de Obsidiana de Ferro Mágica +2",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/chainmail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 7,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Cota de Malha de Obsidiana de Ferro: armadura mundana que concede +5 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +2 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "chainmail_obsidiana_ferro_magica_mais_3",
+      "name": "Cota de Malha de Obsidiana de Ferro Mágica +3",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/chainmail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 8,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Cota de Malha de Obsidiana de Ferro: armadura mundana que concede +5 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +3 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "chainmail_liga_titanio_magica_mais_1",
+      "name": "Cota de Malha de Liga de Titânio Mágica +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/chainmail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 5,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de Malha de Liga de Titânio: armadura mundana com CA +4. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +1 CA (CA total +5); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "chainmail_liga_titanio_magica_mais_2",
+      "name": "Cota de Malha de Liga de Titânio Mágica +2",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/chainmail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 6,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de Malha de Liga de Titânio: armadura mundana com CA +4. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +2 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "chainmail_liga_titanio_magica_mais_3",
+      "name": "Cota de Malha de Liga de Titânio Mágica +3",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/chainmail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 7,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Cota de Malha de Liga de Titânio: armadura mundana com CA +4. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +3 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "bronze_armor_aco_damasco_magica_mais_1",
+      "name": "Armadura de Bronze de Aço Damasco Mágica +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/bronze_armor_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 6,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Armadura de Bronze de Aço Damasco: armadura mundana com CA +5. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +1 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "bronze_armor_aco_damasco_magica_mais_2",
+      "name": "Armadura de Bronze de Aço Damasco Mágica +2",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/bronze_armor_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 7,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Armadura de Bronze de Aço Damasco: armadura mundana com CA +5. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +2 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "bronze_armor_aco_damasco_magica_mais_3",
+      "name": "Armadura de Bronze de Aço Damasco Mágica +3",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/bronze_armor_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 8,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Armadura de Bronze de Aço Damasco: armadura mundana com CA +5. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +3 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "bronze_armor_obsidiana_ferro_magica_mais_1",
+      "name": "Armadura de Bronze de Obsidiana de Ferro Mágica +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/bronze_armor_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 7,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Armadura de Bronze de Obsidiana de Ferro: armadura mundana que concede +6 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +1 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "bronze_armor_obsidiana_ferro_magica_mais_2",
+      "name": "Armadura de Bronze de Obsidiana de Ferro Mágica +2",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/bronze_armor_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 8,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Armadura de Bronze de Obsidiana de Ferro: armadura mundana que concede +6 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +2 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "bronze_armor_obsidiana_ferro_magica_mais_3",
+      "name": "Armadura de Bronze de Obsidiana de Ferro Mágica +3",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/bronze_armor_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 9,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Armadura de Bronze de Obsidiana de Ferro: armadura mundana que concede +6 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +3 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "bronze_armor_liga_titanio_magica_mais_1",
+      "name": "Armadura de Bronze de Liga de Titânio Mágica +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/bronze_armor_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 6,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de Bronze de Liga de Titânio: armadura mundana com CA +5. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +1 CA (CA total +6); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "bronze_armor_liga_titanio_magica_mais_2",
+      "name": "Armadura de Bronze de Liga de Titânio Mágica +2",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/bronze_armor_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 7,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de Bronze de Liga de Titânio: armadura mundana com CA +5. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +2 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "bronze_armor_liga_titanio_magica_mais_3",
+      "name": "Armadura de Bronze de Liga de Titânio Mágica +3",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/bronze_armor_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 8,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de Bronze de Liga de Titânio: armadura mundana com CA +5. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +3 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "leather_mail_aco_damasco_magica_mais_1",
+      "name": "Armadura de Couro Revestido com Malha de Aço Damasco Mágica +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/leather_mail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 7,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Armadura de Couro Revestido com Malha de Aço Damasco: armadura mundana com CA +6. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +1 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "leather_mail_aco_damasco_magica_mais_2",
+      "name": "Armadura de Couro Revestido com Malha de Aço Damasco Mágica +2",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/leather_mail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 8,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Armadura de Couro Revestido com Malha de Aço Damasco: armadura mundana com CA +6. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +2 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "leather_mail_aco_damasco_magica_mais_3",
+      "name": "Armadura de Couro Revestido com Malha de Aço Damasco Mágica +3",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/leather_mail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 9,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Armadura de Couro Revestido com Malha de Aço Damasco: armadura mundana com CA +6. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +3 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "leather_mail_obsidiana_ferro_magica_mais_1",
+      "name": "Armadura de Couro Revestido com Malha de Obsidiana de Ferro Mágica +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/leather_mail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 8,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Armadura de Couro Revestido com Malha de Obsidiana de Ferro: armadura mundana que concede +7 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +1 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "leather_mail_obsidiana_ferro_magica_mais_2",
+      "name": "Armadura de Couro Revestido com Malha de Obsidiana de Ferro Mágica +2",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/leather_mail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 9,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Armadura de Couro Revestido com Malha de Obsidiana de Ferro: armadura mundana que concede +7 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +2 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "leather_mail_obsidiana_ferro_magica_mais_3",
+      "name": "Armadura de Couro Revestido com Malha de Obsidiana de Ferro Mágica +3",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/leather_mail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 10,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Armadura de Couro Revestido com Malha de Obsidiana de Ferro: armadura mundana que concede +7 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +3 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "leather_mail_liga_titanio_magica_mais_1",
+      "name": "Armadura de Couro Revestido com Malha de Liga de Titânio Mágica +1",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/leather_mail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 7,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de Couro Revestido com Malha de Liga de Titânio: armadura mundana com CA +6. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +1 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "leather_mail_liga_titanio_magica_mais_2",
+      "name": "Armadura de Couro Revestido com Malha de Liga de Titânio Mágica +2",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/leather_mail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 8,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de Couro Revestido com Malha de Liga de Titânio: armadura mundana com CA +6. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +2 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "leather_mail_liga_titanio_magica_mais_3",
+      "name": "Armadura de Couro Revestido com Malha de Liga de Titânio Mágica +3",
+      "emoji": "🪖",
+      "icon": "assets/itens/magicas/leather_mail_magica.png",
+      "allowed_classes": [
+        "cleric",
+        "bard",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 9,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de Couro Revestido com Malha de Liga de Titânio: armadura mundana com CA +6. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +3 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "plate_aco_damasco_magica_mais_1",
+      "name": "Armadura de Placas de Aço Damasco Mágica +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 7,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Armadura de Placas de Aço Damasco: armadura mundana com CA +6. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +1 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "plate_aco_damasco_magica_mais_2",
+      "name": "Armadura de Placas de Aço Damasco Mágica +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 8,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Armadura de Placas de Aço Damasco: armadura mundana com CA +6. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +2 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "plate_aco_damasco_magica_mais_3",
+      "name": "Armadura de Placas de Aço Damasco Mágica +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 9,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Armadura de Placas de Aço Damasco: armadura mundana com CA +6. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +3 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "plate_obsidiana_ferro_magica_mais_1",
+      "name": "Armadura de Placas de Obsidiana de Ferro Mágica +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 8,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Armadura de Placas de Obsidiana de Ferro: armadura mundana que concede +7 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +1 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "plate_obsidiana_ferro_magica_mais_2",
+      "name": "Armadura de Placas de Obsidiana de Ferro Mágica +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 9,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Armadura de Placas de Obsidiana de Ferro: armadura mundana que concede +7 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +2 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "plate_obsidiana_ferro_magica_mais_3",
+      "name": "Armadura de Placas de Obsidiana de Ferro Mágica +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 10,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Armadura de Placas de Obsidiana de Ferro: armadura mundana que concede +7 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +3 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "plate_liga_titanio_magica_mais_1",
+      "name": "Armadura de Placas de Liga de Titânio Mágica +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 7,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de Placas de Liga de Titânio: armadura mundana com CA +6. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +1 CA (CA total +7); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "plate_liga_titanio_magica_mais_2",
+      "name": "Armadura de Placas de Liga de Titânio Mágica +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 8,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de Placas de Liga de Titânio: armadura mundana com CA +6. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +2 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "plate_liga_titanio_magica_mais_3",
+      "name": "Armadura de Placas de Liga de Titânio Mágica +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 9,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de Placas de Liga de Titânio: armadura mundana com CA +6. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +3 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "fullplate_aco_damasco_magica_mais_1",
+      "name": "Armadura Completa de Aço Damasco Mágica +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/fullplate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 9,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Armadura Completa de Aço Damasco: armadura mundana com CA +8. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +1 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "fullplate_aco_damasco_magica_mais_2",
+      "name": "Armadura Completa de Aço Damasco Mágica +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/fullplate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 10,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Armadura Completa de Aço Damasco: armadura mundana com CA +8. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +2 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "fullplate_aco_damasco_magica_mais_3",
+      "name": "Armadura Completa de Aço Damasco Mágica +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/fullplate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 11,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Armadura Completa de Aço Damasco: armadura mundana com CA +8. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +3 CA (CA total +11); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "fullplate_obsidiana_ferro_magica_mais_1",
+      "name": "Armadura Completa de Obsidiana de Ferro Mágica +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/fullplate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 10,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Armadura Completa de Obsidiana de Ferro: armadura mundana que concede +9 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +1 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "fullplate_obsidiana_ferro_magica_mais_2",
+      "name": "Armadura Completa de Obsidiana de Ferro Mágica +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/fullplate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 11,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Armadura Completa de Obsidiana de Ferro: armadura mundana que concede +9 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +2 CA (CA total +11); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "fullplate_obsidiana_ferro_magica_mais_3",
+      "name": "Armadura Completa de Obsidiana de Ferro Mágica +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/fullplate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 12,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Armadura Completa de Obsidiana de Ferro: armadura mundana que concede +9 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +3 CA (CA total +12); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "fullplate_liga_titanio_magica_mais_1",
+      "name": "Armadura Completa de Liga de Titânio Mágica +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/fullplate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 9,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura Completa de Liga de Titânio: armadura mundana com CA +8. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +1 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "fullplate_liga_titanio_magica_mais_2",
+      "name": "Armadura Completa de Liga de Titânio Mágica +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/fullplate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 10,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura Completa de Liga de Titânio: armadura mundana com CA +8. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +2 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "fullplate_liga_titanio_magica_mais_3",
+      "name": "Armadura Completa de Liga de Titânio Mágica +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/fullplate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 11,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura Completa de Liga de Titânio: armadura mundana com CA +8. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +3 CA (CA total +11); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "monster_leather_plate_aco_damasco_magica_mais_1",
+      "name": "Armadura de Couro de Monstro e Placas de Aço Damasco Mágica +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/monster_leather_plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 8,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Armadura de Couro de Monstro e Placas de Aço Damasco: armadura mundana com CA +7. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +1 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "monster_leather_plate_aco_damasco_magica_mais_2",
+      "name": "Armadura de Couro de Monstro e Placas de Aço Damasco Mágica +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/monster_leather_plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 9,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Armadura de Couro de Monstro e Placas de Aço Damasco: armadura mundana com CA +7. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +2 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "monster_leather_plate_aco_damasco_magica_mais_3",
+      "name": "Armadura de Couro de Monstro e Placas de Aço Damasco Mágica +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/monster_leather_plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "armor",
+      "ac_bonus": 10,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Armadura de Couro de Monstro e Placas de Aço Damasco: armadura mundana com CA +7. Aço Damasco tolera 2 níveis de corrosão sem penalidade; depois sofre as duas penalidades normais e é destruída no nível seguinte. Encantamento mágico adicional de +3 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "monster_leather_plate_obsidiana_ferro_magica_mais_1",
+      "name": "Armadura de Couro de Monstro e Placas de Obsidiana de Ferro Mágica +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/monster_leather_plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 9,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "descricao": "Armadura de Couro de Monstro e Placas de Obsidiana de Ferro: armadura mundana que concede +8 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +1 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "monster_leather_plate_obsidiana_ferro_magica_mais_2",
+      "name": "Armadura de Couro de Monstro e Placas de Obsidiana de Ferro Mágica +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/monster_leather_plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 10,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "descricao": "Armadura de Couro de Monstro e Placas de Obsidiana de Ferro: armadura mundana que concede +8 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +2 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "monster_leather_plate_obsidiana_ferro_magica_mais_3",
+      "name": "Armadura de Couro de Monstro e Placas de Obsidiana de Ferro Mágica +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/monster_leather_plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "armor",
+      "ac_bonus": 11,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "descricao": "Armadura de Couro de Monstro e Placas de Obsidiana de Ferro: armadura mundana que concede +8 CA. Sua estrutura é frágil contra corrosão: o primeiro nível a destrói. Encantamento mágico adicional de +3 CA (CA total +11); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
+      "id": "monster_leather_plate_liga_titanio_magica_mais_1",
+      "name": "Armadura de Couro de Monstro e Placas de Liga de Titânio Mágica +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/monster_leather_plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 8,
+      "armor_magic_bonus": 1,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de Couro de Monstro e Placas de Liga de Titânio: armadura mundana com CA +7. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +1 CA (CA total +8); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 550 moedas."
+    },
+    {
+      "id": "monster_leather_plate_liga_titanio_magica_mais_2",
+      "name": "Armadura de Couro de Monstro e Placas de Liga de Titânio Mágica +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/monster_leather_plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 9,
+      "armor_magic_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de Couro de Monstro e Placas de Liga de Titânio: armadura mundana com CA +7. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +2 CA (CA total +9); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 1500 moedas."
+    },
+    {
+      "id": "monster_leather_plate_liga_titanio_magica_mais_3",
+      "name": "Armadura de Couro de Monstro e Placas de Liga de Titânio Mágica +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/monster_leather_plate_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic",
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "armor",
+      "ac_bonus": 10,
+      "armor_magic_bonus": 3,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Armadura de Couro de Monstro e Placas de Liga de Titânio: armadura mundana com CA +7. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o sexto destrói a peça. Reduz em 1 cada instância de dano físico recebido enquanto equipada. Encantamento mágico adicional de +3 CA (CA total +10); mantém os demais efeitos e propriedades da peça de origem. Acréscimo de preço: 3500 moedas."
+    },
+    {
       "id": "escudo_p_freixo_negro",
       "name": "Escudo Pequeno de Freixo Negro",
       "emoji": "🛡️",
@@ -18112,6 +21715,1080 @@ window.EDITOR_CATALOG = {
         }
       ],
       "descricao": "Escudo Grande de Madeira Reforçado de Cerne de Titã: escudo mundano com CA +2 e redução base 1. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções."
+    },
+    {
+      "id": "escudo_p_magico_mais_1",
+      "name": "Escudo Pequeno Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_p_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "shield",
+      "ac_bonus": 2,
+      "shield_magic_bonus": 1,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Bônus de CA +1. Reduz em 1 o dano de cada ataque ou efeito de dano recebido, sem limite por rodada. Também reduz dano de magias e armadilhas; quando um sucesso em Reflexos reduzir o dano à metade, aplique primeiro a metade e depois esta redução. Encantamento mágico adicional de +1 CA (CA total +2); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_p_magico_mais_2",
+      "name": "Escudo Pequeno Mágico +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_p_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "shield",
+      "ac_bonus": 3,
+      "shield_magic_bonus": 2,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Bônus de CA +1. Reduz em 1 o dano de cada ataque ou efeito de dano recebido, sem limite por rodada. Também reduz dano de magias e armadilhas; quando um sucesso em Reflexos reduzir o dano à metade, aplique primeiro a metade e depois esta redução. Encantamento mágico adicional de +2 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_p_magico_mais_3",
+      "name": "Escudo Pequeno Mágico +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_p_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "shield",
+      "ac_bonus": 4,
+      "shield_magic_bonus": 3,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Bônus de CA +1. Reduz em 1 o dano de cada ataque ou efeito de dano recebido, sem limite por rodada. Também reduz dano de magias e armadilhas; quando um sucesso em Reflexos reduzir o dano à metade, aplique primeiro a metade e depois esta redução. Encantamento mágico adicional de +3 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_p_freixo_negro_magico_mais_1",
+      "name": "Escudo Pequeno de Freixo Negro Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_p_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "shield",
+      "ac_bonus": 2,
+      "shield_magic_bonus": 1,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo Pequeno de Freixo Negro: escudo mundano que mantém CA +1 e redução base 1. Freixo Negro tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +1 CA (CA total +2); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_p_freixo_negro_magico_mais_2",
+      "name": "Escudo Pequeno de Freixo Negro Mágico +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_p_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "shield",
+      "ac_bonus": 3,
+      "shield_magic_bonus": 2,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo Pequeno de Freixo Negro: escudo mundano que mantém CA +1 e redução base 1. Freixo Negro tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +2 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_p_freixo_negro_magico_mais_3",
+      "name": "Escudo Pequeno de Freixo Negro Mágico +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_p_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "shield",
+      "ac_bonus": 4,
+      "shield_magic_bonus": 3,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo Pequeno de Freixo Negro: escudo mundano que mantém CA +1 e redução base 1. Freixo Negro tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +3 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_p_cedro_rubro_magico_mais_1",
+      "name": "Escudo Pequeno de Cedro Rubro Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_p_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "shield",
+      "ac_bonus": 3,
+      "shield_magic_bonus": 1,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo Pequeno de Cedro Rubro: escudo mundano que concede CA +2. Cedro Rubro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +1 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_p_cedro_rubro_magico_mais_2",
+      "name": "Escudo Pequeno de Cedro Rubro Mágico +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_p_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "shield",
+      "ac_bonus": 4,
+      "shield_magic_bonus": 2,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo Pequeno de Cedro Rubro: escudo mundano que concede CA +2. Cedro Rubro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +2 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_p_cedro_rubro_magico_mais_3",
+      "name": "Escudo Pequeno de Cedro Rubro Mágico +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_p_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "shield",
+      "ac_bonus": 5,
+      "shield_magic_bonus": 3,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo Pequeno de Cedro Rubro: escudo mundano que concede CA +2. Cedro Rubro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +3 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_p_cerne_tita_magico_mais_1",
+      "name": "Escudo Pequeno de Cerne de Titã Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_p_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "shield",
+      "ac_bonus": 2,
+      "shield_magic_bonus": 1,
+      "magical": true,
+      "damage_reduction": 1,
+      "bonuses": [],
+      "descricao": "Escudo Pequeno de Cerne de Titã: escudo mundano com CA +1 e redução base 1. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. O modelo pequeno não recebe redução física adicional. Encantamento mágico adicional de +1 CA (CA total +2); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_p_cerne_tita_magico_mais_2",
+      "name": "Escudo Pequeno de Cerne de Titã Mágico +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_p_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "shield",
+      "ac_bonus": 3,
+      "shield_magic_bonus": 2,
+      "magical": true,
+      "damage_reduction": 1,
+      "bonuses": [],
+      "descricao": "Escudo Pequeno de Cerne de Titã: escudo mundano com CA +1 e redução base 1. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. O modelo pequeno não recebe redução física adicional. Encantamento mágico adicional de +2 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_p_cerne_tita_magico_mais_3",
+      "name": "Escudo Pequeno de Cerne de Titã Mágico +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_p_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "shield",
+      "ac_bonus": 4,
+      "shield_magic_bonus": 3,
+      "magical": true,
+      "damage_reduction": 1,
+      "bonuses": [],
+      "descricao": "Escudo Pequeno de Cerne de Titã: escudo mundano com CA +1 e redução base 1. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. O modelo pequeno não recebe redução física adicional. Encantamento mágico adicional de +3 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_g_magico_mais_1",
+      "name": "Escudo Grande Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_g_magico.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "shield",
+      "ac_bonus": 3,
+      "shield_magic_bonus": 1,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Bônus de CA +2. Reduz em 2 o dano de cada ataque ou efeito de dano recebido, sem limite por rodada. Também reduz dano de magias e armadilhas; quando um sucesso em Reflexos reduzir o dano à metade, aplique primeiro a metade e depois esta redução. Encantamento mágico adicional de +1 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_g_magico_mais_2",
+      "name": "Escudo Grande Mágico +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_g_magico.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "shield",
+      "ac_bonus": 4,
+      "shield_magic_bonus": 2,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Bônus de CA +2. Reduz em 2 o dano de cada ataque ou efeito de dano recebido, sem limite por rodada. Também reduz dano de magias e armadilhas; quando um sucesso em Reflexos reduzir o dano à metade, aplique primeiro a metade e depois esta redução. Encantamento mágico adicional de +2 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_g_magico_mais_3",
+      "name": "Escudo Grande Mágico +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_g_magico.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "shield",
+      "ac_bonus": 5,
+      "shield_magic_bonus": 3,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Bônus de CA +2. Reduz em 2 o dano de cada ataque ou efeito de dano recebido, sem limite por rodada. Também reduz dano de magias e armadilhas; quando um sucesso em Reflexos reduzir o dano à metade, aplique primeiro a metade e depois esta redução. Encantamento mágico adicional de +3 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_g_aco_damasco_magico_mais_1",
+      "name": "Escudo Grande de Aço Damasco Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_g_magico.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "shield",
+      "ac_bonus": 3,
+      "shield_magic_bonus": 1,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo Grande de Aço Damasco: escudo mundano que mantém CA +2 e redução base 2. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +1 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_g_aco_damasco_magico_mais_2",
+      "name": "Escudo Grande de Aço Damasco Mágico +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_g_magico.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "shield",
+      "ac_bonus": 4,
+      "shield_magic_bonus": 2,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo Grande de Aço Damasco: escudo mundano que mantém CA +2 e redução base 2. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +2 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_g_aco_damasco_magico_mais_3",
+      "name": "Escudo Grande de Aço Damasco Mágico +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_g_magico.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "shield",
+      "ac_bonus": 5,
+      "shield_magic_bonus": 3,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo Grande de Aço Damasco: escudo mundano que mantém CA +2 e redução base 2. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +3 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_g_obsidiana_ferro_magico_mais_1",
+      "name": "Escudo Grande de Obsidiana de Ferro Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_g_magico.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "shield",
+      "ac_bonus": 4,
+      "shield_magic_bonus": 1,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo Grande de Obsidiana de Ferro: escudo mundano que concede CA +3. Obsidiana de Ferro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +1 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_g_obsidiana_ferro_magico_mais_2",
+      "name": "Escudo Grande de Obsidiana de Ferro Mágico +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_g_magico.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "shield",
+      "ac_bonus": 5,
+      "shield_magic_bonus": 2,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo Grande de Obsidiana de Ferro: escudo mundano que concede CA +3. Obsidiana de Ferro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +2 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_g_obsidiana_ferro_magico_mais_3",
+      "name": "Escudo Grande de Obsidiana de Ferro Mágico +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_g_magico.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "shield",
+      "ac_bonus": 6,
+      "shield_magic_bonus": 3,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo Grande de Obsidiana de Ferro: escudo mundano que concede CA +3. Obsidiana de Ferro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +3 CA (CA total +6); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_g_liga_titanio_magico_mais_1",
+      "name": "Escudo Grande de Liga de Titânio Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_g_magico.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "shield",
+      "ac_bonus": 3,
+      "shield_magic_bonus": 1,
+      "magical": true,
+      "damage_reduction": 2,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Escudo Grande de Liga de Titânio: escudo mundano com CA +2 e redução base 2. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +1 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_g_liga_titanio_magico_mais_2",
+      "name": "Escudo Grande de Liga de Titânio Mágico +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_g_magico.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "shield",
+      "ac_bonus": 4,
+      "shield_magic_bonus": 2,
+      "magical": true,
+      "damage_reduction": 2,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Escudo Grande de Liga de Titânio: escudo mundano com CA +2 e redução base 2. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +2 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_g_liga_titanio_magico_mais_3",
+      "name": "Escudo Grande de Liga de Titânio Mágico +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_g_magico.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "shield",
+      "ac_bonus": 5,
+      "shield_magic_bonus": 3,
+      "magical": true,
+      "damage_reduction": 2,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Escudo Grande de Liga de Titânio: escudo mundano com CA +2 e redução base 2. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +3 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_torre_magico_mais_1",
+      "name": "Escudo Torre Romano Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_torre_magico.png",
+      "allowed_classes": [
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "shield",
+      "ac_bonus": 4,
+      "shield_magic_bonus": 1,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo torre metálico, exclusivo do Paladino. Concede +3 CA e reduz em 2 cada instância de dano recebido. Pode ser corroído pelo Devorador de Metal. Encantamento mágico adicional de +1 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_torre_magico_mais_2",
+      "name": "Escudo Torre Romano Mágico +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_torre_magico.png",
+      "allowed_classes": [
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "shield",
+      "ac_bonus": 5,
+      "shield_magic_bonus": 2,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo torre metálico, exclusivo do Paladino. Concede +3 CA e reduz em 2 cada instância de dano recebido. Pode ser corroído pelo Devorador de Metal. Encantamento mágico adicional de +2 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_torre_magico_mais_3",
+      "name": "Escudo Torre Romano Mágico +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_torre_magico.png",
+      "allowed_classes": [
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "kind": "shield",
+      "ac_bonus": 6,
+      "shield_magic_bonus": 3,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo torre metálico, exclusivo do Paladino. Concede +3 CA e reduz em 2 cada instância de dano recebido. Pode ser corroído pelo Devorador de Metal. Encantamento mágico adicional de +3 CA (CA total +6); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_torre_aco_damasco_magico_mais_1",
+      "name": "Escudo Torre Romano de Aço Damasco Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_torre_magico.png",
+      "allowed_classes": [
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "shield",
+      "ac_bonus": 4,
+      "shield_magic_bonus": 1,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo Torre Romano de Aço Damasco: escudo mundano que mantém CA +3 e redução base 2. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +1 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_torre_aco_damasco_magico_mais_2",
+      "name": "Escudo Torre Romano de Aço Damasco Mágico +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_torre_magico.png",
+      "allowed_classes": [
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "shield",
+      "ac_bonus": 5,
+      "shield_magic_bonus": 2,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo Torre Romano de Aço Damasco: escudo mundano que mantém CA +3 e redução base 2. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +2 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_torre_aco_damasco_magico_mais_3",
+      "name": "Escudo Torre Romano de Aço Damasco Mágico +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_torre_magico.png",
+      "allowed_classes": [
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "shield",
+      "ac_bonus": 6,
+      "shield_magic_bonus": 3,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo Torre Romano de Aço Damasco: escudo mundano que mantém CA +3 e redução base 2. Aço Damasco tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +3 CA (CA total +6); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_torre_obsidiana_ferro_magico_mais_1",
+      "name": "Escudo Torre Romano de Obsidiana de Ferro Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_torre_magico.png",
+      "allowed_classes": [
+        "paladin"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "shield",
+      "ac_bonus": 5,
+      "shield_magic_bonus": 1,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo Torre Romano de Obsidiana de Ferro: escudo mundano que concede CA +4. Obsidiana de Ferro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +1 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_torre_obsidiana_ferro_magico_mais_2",
+      "name": "Escudo Torre Romano de Obsidiana de Ferro Mágico +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_torre_magico.png",
+      "allowed_classes": [
+        "paladin"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "shield",
+      "ac_bonus": 6,
+      "shield_magic_bonus": 2,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo Torre Romano de Obsidiana de Ferro: escudo mundano que concede CA +4. Obsidiana de Ferro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +2 CA (CA total +6); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_torre_obsidiana_ferro_magico_mais_3",
+      "name": "Escudo Torre Romano de Obsidiana de Ferro Mágico +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_torre_magico.png",
+      "allowed_classes": [
+        "paladin"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "shield",
+      "ac_bonus": 7,
+      "shield_magic_bonus": 3,
+      "magical": true,
+      "damage_reduction": 2,
+      "descricao": "Escudo Torre Romano de Obsidiana de Ferro: escudo mundano que concede CA +4. Obsidiana de Ferro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +3 CA (CA total +7); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_torre_liga_titanio_magico_mais_1",
+      "name": "Escudo Torre Romano de Liga de Titânio Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_torre_magico.png",
+      "allowed_classes": [
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "shield",
+      "ac_bonus": 4,
+      "shield_magic_bonus": 1,
+      "magical": true,
+      "damage_reduction": 2,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Escudo Torre Romano de Liga de Titânio: escudo mundano com CA +3 e redução base 2. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +1 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_torre_liga_titanio_magico_mais_2",
+      "name": "Escudo Torre Romano de Liga de Titânio Mágico +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_torre_magico.png",
+      "allowed_classes": [
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "shield",
+      "ac_bonus": 5,
+      "shield_magic_bonus": 2,
+      "magical": true,
+      "damage_reduction": 2,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Escudo Torre Romano de Liga de Titânio: escudo mundano com CA +3 e redução base 2. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +2 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_torre_liga_titanio_magico_mais_3",
+      "name": "Escudo Torre Romano de Liga de Titânio Mágico +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_torre_magico.png",
+      "allowed_classes": [
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "metal"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "shield",
+      "ac_bonus": 6,
+      "shield_magic_bonus": 3,
+      "magical": true,
+      "damage_reduction": 2,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Escudo Torre Romano de Liga de Titânio: escudo mundano com CA +3 e redução base 2. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +3 CA (CA total +6); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_madeira_grande_magico_mais_1",
+      "name": "Escudo Grande de Madeira Reforçado Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_madeira_grande_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "warrior",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "shield",
+      "ac_bonus": 3,
+      "shield_magic_bonus": 1,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo grande de madeira reforçado. Concede +2 CA e reduz em 1 cada instância de dano recebido. Pode ser usado por Clérigo, Guerreiro e Paladino; pode ser corroído pelo Devorador Orgânico. Encantamento mágico adicional de +1 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_madeira_grande_magico_mais_2",
+      "name": "Escudo Grande de Madeira Reforçado Mágico +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_madeira_grande_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "warrior",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "shield",
+      "ac_bonus": 4,
+      "shield_magic_bonus": 2,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo grande de madeira reforçado. Concede +2 CA e reduz em 1 cada instância de dano recebido. Pode ser usado por Clérigo, Guerreiro e Paladino; pode ser corroído pelo Devorador Orgânico. Encantamento mágico adicional de +2 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_madeira_grande_magico_mais_3",
+      "name": "Escudo Grande de Madeira Reforçado Mágico +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_madeira_grande_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "warrior",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "shield",
+      "ac_bonus": 5,
+      "shield_magic_bonus": 3,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo grande de madeira reforçado. Concede +2 CA e reduz em 1 cada instância de dano recebido. Pode ser usado por Clérigo, Guerreiro e Paladino; pode ser corroído pelo Devorador Orgânico. Encantamento mágico adicional de +3 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_madeira_grande_freixo_negro_magico_mais_1",
+      "name": "Escudo Grande de Madeira Reforçado de Freixo Negro Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_madeira_grande_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "warrior",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "shield",
+      "ac_bonus": 3,
+      "shield_magic_bonus": 1,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo Grande de Madeira Reforçado de Freixo Negro: escudo mundano que mantém CA +2 e redução base 1. Freixo Negro tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +1 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_madeira_grande_freixo_negro_magico_mais_2",
+      "name": "Escudo Grande de Madeira Reforçado de Freixo Negro Mágico +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_madeira_grande_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "warrior",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "shield",
+      "ac_bonus": 4,
+      "shield_magic_bonus": 2,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo Grande de Madeira Reforçado de Freixo Negro: escudo mundano que mantém CA +2 e redução base 1. Freixo Negro tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +2 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_madeira_grande_freixo_negro_magico_mais_3",
+      "name": "Escudo Grande de Madeira Reforçado de Freixo Negro Mágico +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_madeira_grande_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "warrior",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 1,
+      "corrosao_niveis_penalidade": 2,
+      "kind": "shield",
+      "ac_bonus": 5,
+      "shield_magic_bonus": 3,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo Grande de Madeira Reforçado de Freixo Negro: escudo mundano que mantém CA +2 e redução base 1. Freixo Negro tolera 1 nível de corrosão sem penalidade; depois sofre os dois níveis penalizados normais e quebra no seguinte. Encantamento mágico adicional de +3 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_madeira_grande_cedro_rubro_magico_mais_1",
+      "name": "Escudo Grande de Madeira Reforçado de Cedro Rubro Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_madeira_grande_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "warrior",
+        "paladin"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "shield",
+      "ac_bonus": 4,
+      "shield_magic_bonus": 1,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo Grande de Madeira Reforçado de Cedro Rubro: escudo mundano que concede CA +3. Cedro Rubro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +1 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_madeira_grande_cedro_rubro_magico_mais_2",
+      "name": "Escudo Grande de Madeira Reforçado de Cedro Rubro Mágico +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_madeira_grande_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "warrior",
+        "paladin"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "shield",
+      "ac_bonus": 5,
+      "shield_magic_bonus": 2,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo Grande de Madeira Reforçado de Cedro Rubro: escudo mundano que concede CA +3. Cedro Rubro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +2 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_madeira_grande_cedro_rubro_magico_mais_3",
+      "name": "Escudo Grande de Madeira Reforçado de Cedro Rubro Mágico +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_madeira_grande_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "warrior",
+        "paladin"
+      ],
+      "corrosion_max": 1,
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 0,
+      "corrosao_niveis_penalidade": 1,
+      "kind": "shield",
+      "ac_bonus": 6,
+      "shield_magic_bonus": 3,
+      "magical": true,
+      "damage_reduction": 1,
+      "descricao": "Escudo Grande de Madeira Reforçado de Cedro Rubro: escudo mundano que concede CA +3. Cedro Rubro é frágil contra corrosão: o primeiro golpe corrosivo destrói o escudo. Encantamento mágico adicional de +3 CA (CA total +6); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_madeira_grande_cerne_tita_magico_mais_1",
+      "name": "Escudo Grande de Madeira Reforçado de Cerne de Titã Mágico +1",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_madeira_grande_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "warrior",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "shield",
+      "ac_bonus": 3,
+      "shield_magic_bonus": 1,
+      "magical": true,
+      "damage_reduction": 1,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Escudo Grande de Madeira Reforçado de Cerne de Titã: escudo mundano com CA +2 e redução base 1. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +1 CA (CA total +3); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_madeira_grande_cerne_tita_magico_mais_2",
+      "name": "Escudo Grande de Madeira Reforçado de Cerne de Titã Mágico +2",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_madeira_grande_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "warrior",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "shield",
+      "ac_bonus": 4,
+      "shield_magic_bonus": 2,
+      "magical": true,
+      "damage_reduction": 1,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Escudo Grande de Madeira Reforçado de Cerne de Titã: escudo mundano com CA +2 e redução base 1. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +2 CA (CA total +4); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
+    },
+    {
+      "id": "escudo_madeira_grande_cerne_tita_magico_mais_3",
+      "name": "Escudo Grande de Madeira Reforçado de Cerne de Titã Mágico +3",
+      "emoji": "🛡️",
+      "icon": "assets/itens/magicas/escudo_madeira_grande_magico.png",
+      "allowed_classes": [
+        "cleric",
+        "warrior",
+        "paladin"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "corrosao_resistente": 2,
+      "corrosao_niveis_penalidade": 3,
+      "kind": "shield",
+      "ac_bonus": 5,
+      "shield_magic_bonus": 3,
+      "magical": true,
+      "damage_reduction": 1,
+      "bonuses": [
+        {
+          "effect": "resist",
+          "type": "physical",
+          "value": 1
+        }
+      ],
+      "descricao": "Escudo Grande de Madeira Reforçado de Cerne de Titã: escudo mundano com CA +2 e redução base 1. Tolera 2 níveis de corrosão sem penalidade; os três seguintes penalizam e o sexto quebra. Também reduz em 1 cada instância de dano físico recebido; acumula com outras reduções. Encantamento mágico adicional de +3 CA (CA total +5); mantém redução de dano, corrosão e demais propriedades do escudo de origem."
     },
     {
       "id": "aljava_pequena",
@@ -20495,6 +25172,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/longsword_809d1c26d0_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -20512,7 +25190,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/espada_longa_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_aco_damasco_023fbe6e6e_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -20533,7 +25211,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/espada_longa_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_obsidiana_ferro_7372ef5932_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -20555,7 +25233,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/espada_longa_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_liga_titanio_aae89f5257_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -20576,7 +25254,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/longsword_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/longsword_cristal_actus_e4a7e32b88_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -20595,6 +25273,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/bastsword_3a66989149_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -20612,7 +25291,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/espada_bastarda_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_aco_damasco_2f84d61b9d_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -20633,7 +25312,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/espada_bastarda_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_obsidiana_ferro_9cf60af6b1_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -20655,7 +25334,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/espada_bastarda_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_liga_titanio_e7cca33e18_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -20676,7 +25355,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/bastsword_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/bastsword_cristal_actus_c53504f5b2_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -20695,6 +25374,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_9b16d66172_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -20712,7 +25392,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_aco_damasco_e6729ea644_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -20733,7 +25413,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_obsidiana_ferro_6783df05de_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -20755,7 +25435,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_liga_titanio_8194c71fa2_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -20776,7 +25456,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_cristal_actus_3ddb85be56_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -20797,6 +25477,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
+      "icon": "assets/itens/magicas/armas/catalogo/chicote_457d3d73e9_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -20817,7 +25498,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/chicote_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/chicote_cristal_actus_15929c2919_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -21102,6 +25783,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/bastsword_3a66989149_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -21119,7 +25801,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/espada_bastarda_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_aco_damasco_2f84d61b9d_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -21140,7 +25822,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/espada_bastarda_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_obsidiana_ferro_9cf60af6b1_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -21162,7 +25844,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/espada_bastarda_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_liga_titanio_e7cca33e18_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -21183,7 +25865,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/bastsword_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/bastsword_cristal_actus_c53504f5b2_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -21202,6 +25884,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_9b16d66172_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -21219,7 +25902,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_aco_damasco_e6729ea644_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -21240,7 +25923,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_obsidiana_ferro_6783df05de_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -21262,7 +25945,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_liga_titanio_8194c71fa2_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -21283,7 +25966,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_cristal_actus_3ddb85be56_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -21304,6 +25987,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
+      "icon": "assets/itens/magicas/armas/catalogo/chicote_457d3d73e9_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -21324,7 +26008,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/chicote_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/chicote_cristal_actus_15929c2919_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -21773,7 +26457,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔥",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens magicos/espada_maligna_das_chamas.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_maligna_das_chamas_cb78ce7fbc_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -21802,7 +26486,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens magicos/vai_e_volta.png",
+      "icon": "assets/itens/magicas/armas/catalogo/vai_e_volta_7e2b3ccf22_dourada.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -21828,7 +26512,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens magicos/vai_e_volta.png",
+      "icon": "assets/itens/magicas/armas/catalogo/vai_e_volta_7e2b3ccf22_dourada.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -21854,7 +26538,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens magicos/vai_e_volta.png",
+      "icon": "assets/itens/magicas/armas/catalogo/vai_e_volta_7e2b3ccf22_dourada.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -22451,7 +27135,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/sword.png",
+      "icon": "assets/itens/magicas/armas/catalogo/sword_0ec8b99182_dourada.png",
       "corrosion_max": 2,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -22469,6 +27153,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
+      "icon": "assets/itens/magicas/armas/catalogo/dagger_0131775c8c_dourada.png",
       "throw_range": 3,
       "categoria": "perfurante",
       "atk_bonus": 1,
@@ -22483,6 +27168,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
+      "icon": "assets/itens/magicas/armas/catalogo/chicote_457d3d73e9_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -22503,6 +27189,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
+      "icon": "assets/itens/magicas/armas/catalogo/bordao_d6cab6b0e2_dourada.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -22522,6 +27209,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_ddec4113a0_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -22541,6 +27229,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/shortsword_3f1c494d6f_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -22560,6 +27249,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/longsword_809d1c26d0_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -22577,6 +27267,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/warhammer_9af1fc32ac_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -22597,6 +27288,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
+      "icon": "assets/itens/magicas/armas/catalogo/dagger_prata_131550f845_dourada.png",
       "corrosion_max": 2,
       "throw_range": 3,
       "categoria": "perfurante",
@@ -22614,6 +27306,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
+      "icon": "assets/itens/magicas/armas/catalogo/chicote_prata_ae1843820b_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -22637,6 +27330,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
+      "icon": "assets/itens/magicas/armas/catalogo/bordao_prata_bc0a65d9ec_dourada.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -22659,6 +27353,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_prata_987c31473f_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -22681,6 +27376,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/shortsword_prata_8ebbc8a96e_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -22703,7 +27399,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/sword_prata.png",
+      "icon": "assets/itens/magicas/armas/catalogo/sword_prata_760e996f1e_dourada.png",
       "corrosion_max": 2,
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 1,
@@ -22721,6 +27417,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/longsword_prata_1489f03707_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -22741,6 +27438,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/warhammer_prata_67cc675cc5_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -22764,7 +27462,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/adaga_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/adaga_aco_damasco_e152eeb98f_dourada.png",
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 2,
       "material": "metal",
@@ -22781,7 +27479,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/espada_curta_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_curta_aco_damasco_f83ed1e5c8_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -22804,7 +27502,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/sword_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/sword_aco_damasco_031b26bced_dourada.png",
       "corrosion_max": 3,
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 1,
@@ -22821,7 +27519,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/espada_longa_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_aco_damasco_023fbe6e6e_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -22842,7 +27540,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/maca_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_aco_damasco_21a19d1bfa_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -22865,7 +27563,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/martelo_guerra_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/martelo_guerra_aco_damasco_7d66d7d31f_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -22889,7 +27587,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/adaga_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/adaga_obsidiana_ferro_c35bc5550f_dourada.png",
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -22907,7 +27605,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/espada_curta_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_curta_obsidiana_ferro_f3bf3cf8eb_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -22931,7 +27629,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/sword_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/sword_obsidiana_ferro_92164faf1d_dourada.png",
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -22948,7 +27646,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/espada_longa_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_obsidiana_ferro_7372ef5932_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -22970,7 +27668,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/maca_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_obsidiana_ferro_9350d68bc0_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -22994,7 +27692,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/martelo_guerra_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/martelo_guerra_obsidiana_ferro_f3919f6c5c_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -23019,7 +27717,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/adaga_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/adaga_liga_titanio_9fe11538c6_dourada.png",
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 3,
       "material": "metal",
@@ -23036,7 +27734,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/espada_curta_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_curta_liga_titanio_e7e2a1ecfd_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -23059,7 +27757,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/sword_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/sword_liga_titanio_b6f4a0d9a8_dourada.png",
       "corrosion_max": 4,
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 1,
@@ -23076,7 +27774,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/espada_longa_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_liga_titanio_aae89f5257_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -23097,7 +27795,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/maca_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_liga_titanio_f75dcf43f3_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -23120,7 +27818,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/martelo_guerra_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/martelo_guerra_liga_titanio_22aa036a35_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -23144,7 +27842,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/dagger_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/dagger_cristal_actus_a7d1951993_dourada.png",
       "material": "cristal_actus",
       "crit_min_nat_roll": 19,
       "throw_range": 3,
@@ -23161,7 +27859,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/chicote_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/chicote_cristal_actus_15929c2919_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -23183,7 +27881,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/shortsword_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/shortsword_cristal_actus_a0d83f63f8_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -23204,7 +27902,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/sword_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/sword_cristal_actus_1613601cb1_dourada.png",
       "corrosion_max": 2,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -23222,7 +27920,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/longsword_cristal_actus.png",
+      "icon": "assets/itens/magicas/armas/catalogo/longsword_cristal_actus_e4a7e32b88_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -23242,7 +27940,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens/bordao_basalto_oxis.png",
+      "icon": "assets/itens/magicas/armas/catalogo/bordao_basalto_oxis_7fa44f5756_dourada.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -23264,7 +27962,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/maca_basalto_oxis.png",
+      "icon": "assets/itens/magicas/armas/catalogo/maca_basalto_oxis_f0bcf52c40_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -23286,7 +27984,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/warhammer_basalto_oxis.png",
+      "icon": "assets/itens/magicas/armas/catalogo/warhammer_basalto_oxis_32a17cf99c_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -23308,6 +28006,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
+      "icon": "assets/itens/magicas/armas/catalogo/espada2m_ac750681f9_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -23326,7 +28025,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/espada_2m_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_2m_aco_damasco_9095fd6856_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -23348,7 +28047,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/espada_2m_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_2m_liga_titanio_6b6de20d7a_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -23370,7 +28069,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/espada_2m_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/espada_2m_obsidiana_ferro_77481e6918_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -23393,6 +28092,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
+      "icon": "assets/itens/magicas/armas/catalogo/espada2m_prata_f442710d78_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -23413,6 +28113,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_993a9dbb17_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -23432,7 +28133,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/lanca_curta_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_aco_damasco_028e13c973_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -23455,7 +28156,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/lanca_curta_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_liga_titanio_ab9ddb949e_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -23478,7 +28179,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/lanca_curta_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_obsidiana_ferro_974d0f93d4_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -23502,6 +28203,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_prata_bdc2cc5d79_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -23524,6 +28226,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_9b16d66172_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -23541,7 +28244,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_aco_damasco_e6729ea644_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -23562,7 +28265,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_liga_titanio_8194c71fa2_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -23583,7 +28286,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_obsidiana_ferro_6783df05de_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -23605,6 +28308,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_prata_29143cb1db_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -23626,6 +28330,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
+      "icon": "assets/itens/magicas/armas/catalogo/marreta_01b66b994d_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -23644,7 +28349,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/marreta_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/catalogo/marreta_aco_damasco_2a568ee06e_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -23666,7 +28371,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/marreta_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/catalogo/marreta_liga_titanio_02f2a83133_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -23688,7 +28393,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/marreta_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/catalogo/marreta_obsidiana_ferro_c505893198_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -23711,6 +28416,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
+      "icon": "assets/itens/magicas/armas/catalogo/marreta_prata_81dcbe4da4_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -24533,6 +29239,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": false,
       "two_handed": false,
+      "icon": "assets/itens/magicas/armas/catalogo/lamina_do_vento_c4264324cf_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -24559,6 +29266,7 @@ window.EDITOR_CATALOG = {
       "stat": "dex",
       "finesse": true,
       "two_handed": false,
+      "icon": "assets/itens/ferrao_do_brejo.png",
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 2,
       "material": "metal",
