@@ -214,6 +214,15 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
   border-top:1px solid rgba(244,220,140,.3);padding:14px 6px 4px;
   /* Mais de 5 linhas (50 espaços): a bolsa rola sozinha, sem empurrar o resto do inventário. */
   max-height:calc(5*42px + 4*8px + 18px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;}
+.inv-bagtools{display:flex;gap:8px;justify-content:center;align-items:center;margin:0 0 8px;}
+.inv-bagsearch{flex:0 1 220px;min-width:0;box-sizing:border-box;padding:5px 9px;border:1px solid #9c783a;border-radius:5px;
+  background:rgba(6,6,8,.55);color:#f4ecd8;font:13px Georgia,serif;}
+.inv-bagsearch:focus{outline:2px solid #ffe08a;outline-offset:1px;}
+.inv-bagsort{flex:0 0 auto;padding:5px 10px;border:1px solid #9c783a;border-radius:5px;background:#2a1a0d;color:#ffe5a4;
+  font:12px Georgia,serif;cursor:pointer;}
+.inv-bagsort:hover{background:#543516;color:#fff1bf;}
+.inv-bagbar.buscando .inv-bagslot{opacity:.28;}
+.inv-bagbar.buscando .inv-bagslot.busca-achou{opacity:1;border-color:#ffe08a;box-shadow:0 0 8px rgba(255,224,138,.7);}
 .inv-bagslot{position:relative;width:42px;height:42px;border-radius:6px;background:rgba(6,6,8,.55);
   border:1px solid rgba(244,220,140,.35);display:flex;align-items:center;justify-content:center;
   font-size:1.1rem;cursor:pointer;}
@@ -360,6 +369,13 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
       e.preventDefault(); document.activeElement.click(); return;
     }
     if(e.key !== 'Escape') return;
+    const alvo = document.activeElement;
+    if(alvo && alvo.classList && alvo.classList.contains('inv-bagsearch') && alvo.value){
+      alvo.value = ''; _bagQuery = '';
+      _applyBagSearch(document.getElementById('inv-modal-overlay'));
+      e.preventDefault(); e.stopImmediatePropagation();
+      return;
+    }
     close();
     e.preventDefault();
     e.stopImmediatePropagation();
@@ -905,6 +921,53 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     _renderQuivers(host, player, secoes);
   }
 
+  // Busca na bolsa: só realça/esmaece no cliente (nada vai ao servidor).
+  let _bagQuery = '';
+  function _norm(s){
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  }
+  function _bagToolsMarkup(){
+    if(_readOnly) return '';
+    return `<div class="inv-bagtools">
+      <input class="inv-bagsearch" type="search" autocomplete="off" spellcheck="false" placeholder="${t('ui.inv.buscar_bolsa')}" aria-label="${t('ui.inv.buscar_bolsa')}" value="${_esc(_bagQuery)}">
+      <button type="button" class="inv-bagsort" title="${t('ui.inv.ordenar_bolsa_dica')}">${t('ui.inv.ordenar_bolsa')}</button>
+    </div>`;
+  }
+  function _esc(s){
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function _applyBagSearch(overlay){
+    const bar = overlay.querySelector('.inv-bagbar');
+    if(!bar) return;
+    const q = _norm(_bagQuery);
+    bar.classList.toggle('buscando', !!q);
+    bar.querySelectorAll('.inv-bagslot').forEach(slot => {
+      const nome = _norm(slot.dataset.nome);
+      slot.classList.toggle('busca-achou', !!q && !!nome && nome.includes(q));
+    });
+  }
+  function _capturarFocoBusca(){
+    const el = document.activeElement;
+    return el && el.classList && el.classList.contains('inv-bagsearch')
+      ? { ini: el.selectionStart, fim: el.selectionEnd } : null;
+  }
+  function _restaurarFocoBusca(overlay, foco){
+    if(!foco) return;
+    const input = overlay.querySelector('.inv-bagsearch');
+    if(!input) return;
+    input.focus();
+    try{ input.setSelectionRange(foco.ini, foco.fim); }catch(_){}
+  }
+  function _wireBagTools(overlay){
+    const tools = overlay.querySelector('.inv-bagtools');
+    if(!tools) return;
+    const input = tools.querySelector('.inv-bagsearch');
+    input.addEventListener('input', () => { _bagQuery = input.value; _applyBagSearch(overlay); });
+    tools.querySelector('.inv-bagsort').addEventListener('click', () => {
+      if(typeof GS !== 'undefined' && GS.ordenarBolsa) GS.ordenarBolsa();
+    });
+  }
+
   function _renderBag(overlay, player){
     const bar = overlay.querySelector('.inv-bagbar');
     bar.innerHTML = '';
@@ -925,6 +988,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
         slot.setAttribute('aria-label', item ? _itemDisplayName(item) : t('ui.inv.espaco_vazio'));
       }
       slot.title = item ? _itemDisplayName(item) : t('ui.inv.espaco_vazio');
+      if(item) slot.dataset.nome = _itemDisplayName(item);   // a busca lê daqui (o tooltip limpa o title)
       slot.innerHTML = item ? `<span class="inv-bagslot-emoji">${_itemIconHTML(item, '📦')}</span>${_ammoCountBadgeHTML(item)}` : '';
       const action = _bagActionState(item, player);
       const { isScroll, isConsumable, isArremessavel, podeUsar, podeConjurar, podeArremessar } = action;
@@ -992,6 +1056,8 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
       }
       bar.appendChild(slot);
     }
+    _wireBagTools(overlay);
+    _applyBagSearch(overlay);
   }
 
   function _statusPanelMarkup(player){
@@ -1058,6 +1124,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     // Guardar antes de trocar innerHTML é essencial: depois do redesenho o
     // elemento antigo já não pode ser usado pelo navegador nem pelo controle.
     const focusBeforeRender = _captureGamepadFocus();
+    const buscaFoco = _capturarFocoBusca();
     const player = _currentPlayer();
     if(!player){ close(); return; }
     if(_storageCtx){
@@ -1086,7 +1153,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
               <div class="inv-arrow-auto-host"></div>
               <div class="inv-gold">🪙 <span></span></div>
               <div class="inv-belt-sections"></div>
-              <div class="inv-bagbar"></div>
+              ${_bagToolsMarkup()}<div class="inv-bagbar"></div>
             </div>
             ${_shortcutPanelMarkup()}
           </div>
@@ -1105,6 +1172,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     _wirePanelToggles(overlay);
     _applyPanelPrefs(overlay);
     _restoreGamepadFocus(focusBeforeRender);
+    _restaurarFocoBusca(overlay, buscaFoco);
   }
 
   // Faixa com os retratos dos OUTROS heróis do jogador: soltar um item aqui o
@@ -1567,6 +1635,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     const shared = scope === 'shared';
     const stash  = _storageStash();
     const scrollTop = overlay.querySelector('.storage-main')?.scrollTop || 0;
+    const buscaFoco = _capturarFocoBusca();
     overlay.innerHTML = `
       <div class="inv-frame storage-modal">
         <div class="inv-modal">
@@ -1598,7 +1667,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
                 <div class="inv-grid"></div>
                 <div class="inv-gold">🪙 <span></span></div>
                 <div class="inv-belt-sections"></div>
-                <div class="inv-bagbar"></div>
+                ${_bagToolsMarkup()}<div class="inv-bagbar"></div>
                 <p class="storage-hint">${t('ui.inv.dica_para_o_bau')}</p>
               </section>
               </div>
@@ -1619,6 +1688,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     _renderBag(overlay, player);
     _renderStashGrid(overlay);
     overlay.querySelector('.storage-main').scrollTop = scrollTop;
+    _restaurarFocoBusca(overlay, buscaFoco);
     // Soltar em qualquer ponto vazio da metade do herói também retira do baú.
     // Os slots da bolsa já tratam o próprio drop (e zeram `_selected`), então
     // o evento que borbulha até aqui não repete a retirada.

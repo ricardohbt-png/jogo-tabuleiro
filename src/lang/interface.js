@@ -5442,6 +5442,18 @@ window.LANG_INTERFACE = {
     "en": "Doses left",
     "pt": "Doses restantes"
   },
+  "ui.inv.buscar_bolsa": {
+    "en": "Search bag…",
+    "pt": "Buscar na bolsa…"
+  },
+  "ui.inv.ordenar_bolsa": {
+    "en": "Sort",
+    "pt": "Ordenar"
+  },
+  "ui.inv.ordenar_bolsa_dica": {
+    "en": "Sort the bag by type and name",
+    "pt": "Ordena a bolsa por tipo e nome"
+  },
   "ui.inv.espaco_vazio": {
     "en": "Empty slot",
     "pt": "Espaço vazio"

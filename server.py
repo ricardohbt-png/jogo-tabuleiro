@@ -38659,6 +38659,25 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         bag.insert(to_index, item)
         await self.push_state_or_city()
 
+    _ORDEM_BOLSA = {"weapon": 0, "armor": 1, "off_hand": 2, "head": 3, "boots": 4,
+                    "ring": 5, "item": 6, "bag": 7}
+
+    async def handle_ordenar_bolsa(self, pid):
+        """Ordena a bolsa por tipo (armas, armaduras, escudos/munição, elmos, botas,
+        anéis, acessórios, consumíveis) e, dentro do tipo, por nome. Estável: itens
+        iguais ficam juntos. Ação livre; só reordena, nunca cria nem some item."""
+        p = self.players.get(pid)
+        if not p or "bag" not in p:
+            return
+        def chave(it):
+            if not isinstance(it, dict):
+                return (99, "", "")
+            cat = self._slot_category_for_item(it)
+            return (self._ORDEM_BOLSA.get(cat, 99),
+                    str(it.get("name") or "").casefold(), str(it.get("id") or ""))
+        p["bag"].sort(key=chave)
+        await self.push_state_or_city()
+
     def _local_municao(self, p, local):
         """{"bolsa": i} ou {"equip": "off_hand"} -> o item de munição ali, ou None."""
         if not isinstance(local, dict):
@@ -70290,6 +70309,8 @@ async def handler(ws):
                 elif t == "reorder_bag":
                     if room: await room.handle_reorder_bag(
                         pid, _num(msg.get("from_index")), _num(msg.get("to_index"), 0))
+                elif t == "ordenar_bolsa":
+                    if room: await room.handle_ordenar_bolsa(pid)
                 elif t == "juntar_municao":
                     if room: await room.handle_juntar_municao(pid, msg.get("origem"), msg.get("destino"))
                 elif t == "juntar_laminas":
