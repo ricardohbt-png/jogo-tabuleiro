@@ -38,6 +38,10 @@ em `src/lang/interface.js`.
 
 O controle **Tamanho da interface** em Acessibilidade altera a raiz tipográfica de celulares (85–125%, passos de 5%), guardada localmente em `lfh_mobile_ui_scale`. Isso redimensiona a tipografia e medidas CSS em `rem`; não altera o canvas nem o zoom do tabuleiro. `game.css` limita diálogos móveis à altura dinâmica (`dvh`) menos as áreas seguras, contém o overscroll e habilita rolagem inercial nos painéis e gavetas principais. Leve móvel controla resolução/efeitos gráficos separadamente da escala de interface.
 
+### Ordenar e buscar na bolsa (2026-12-18)
+
+A bolsa do inventário (e a do baú) mostra no máximo 10 espaços por linha e rola a partir de 5 linhas (`.inv-bagbar`). Acima dela, `.inv-bagtools` traz a **busca** e o botão **Ordenar**. A busca é só do cliente (`_bagQuery`, sem acento nem caixa): esmaece a bolsa e realça os itens cujo nome contém o texto (`data-nome` do espaço; o tooltip limpa o `title`). O texto e o foco sobrevivem aos redesenhos do inventário; Esc limpa a busca antes de fechar. **Ordenar** envia `ordenar_bolsa` (`GS.ordenarBolsa`, `handle_ordenar_bolsa`): ação livre que ordena a bolsa por tipo (`_ORDEM_BOLSA`: armas, armaduras, escudos/munição, elmos, botas, anéis, acessórios, consumíveis) e, dentro do tipo, por nome, de forma estável e sem criar nem perder item. Teste: `python -X utf8 tools/test_ordenar_bolsa.py`.
+
 ### Arrastar itens no inventário móvel (2026-12-11)
 
 Os slots de bolsa, equipamento, cintos e baú continuam sendo a origem/alvo do HTML drag-and-drop; no celular, segurar e arrastar um slot move o item e soltar num slot compatível reutiliza as validações e ações existentes. Os PNGs de item no inventário são explicitamente não arrastáveis e sem callout do navegador, para que o navegador não abra a imagem; toque longo/contextmenu em ponteiro coarse não ativa consumíveis. Botão direito no computador mantém a ativação rápida. Implementação em `src/ui/inventoryModal.js`; não altera servidor nem regras de itens.

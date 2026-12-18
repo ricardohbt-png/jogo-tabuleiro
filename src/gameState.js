@@ -2886,6 +2886,7 @@ const GS = (() => {
                     Math.abs(player.pos[1] - gi.pos[1])) <= 1;
   }
   function reorderBag(fromIndex, toIndex) { send({ type: 'reorder_bag', from_index: fromIndex, to_index: toIndex }); }
+  function ordenarBolsa() { send({ type: 'ordenar_bolsa' }); }
   function juntarLaminas(origem, destino) { send({type:'juntar_laminas', origem, destino}); }
   function mesmaPilhaLaminas(a, b) {
     if (!a || !b || a.id !== 'laminas_riposta' || b.id !== 'laminas_riposta'
@@ -5277,6 +5278,7 @@ const GS = (() => {
     unequip,
     repairItem,
     reorderBag,
+    ordenarBolsa,
     juntarLaminas,
     mesmaPilhaLaminas,
     juntarMunicao,         // sender: junta duas pilhas de munição iguais
