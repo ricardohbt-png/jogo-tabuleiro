@@ -1041,6 +1041,9 @@ def _clean_scene_conversations(raw, fallback=""):
         anotacao = str(row.get("anotacao") or "").strip()[:300]
         if anotacao:
             entrada["anotacao"] = anotacao
+        rumor = str(row.get("rumor") or "").strip()[:200]
+        if rumor:
+            entrada["rumor"] = rumor
         cleaned.append(entrada)
     if not cleaned and fallback:
         cleaned.append({"id":"inicial", "texto":str(fallback)[:1200], "requisito":_clean_requirement({}),
@@ -3270,6 +3273,7 @@ def create_savegame(name, owner, mode, campaign_file, has_master, group_id=None,
         "fatos": [],
         "scene_conversations_done": [],
         "caderno_pistas": [],
+        "rumores_ouvidos": [],
         "has_master": bool(has_master),
         "ouro_compartilhado": False,
         "play_mode": ("multiplayer" if has_master else
@@ -3296,7 +3300,7 @@ def create_savegame(name, owner, mode, campaign_file, has_master, group_id=None,
         # campanha de origem.
         for key in ("campaign_phase", "world_location", "world_adventure_progress",
                     "world_adventure_route_progress", "dungeon_snapshots", "renome", "fatos",
-                    "scene_conversations_done", "caderno_pistas", "members", "characters", "slots",
+                    "scene_conversations_done", "caderno_pistas", "rumores_ouvidos", "members", "characters", "slots",
                     "shortcut_slots", "refugio", "hero_rooms", "ouro_compartilhado",
                     "turn_timer_enabled"):
             if key in inherited:
@@ -3370,7 +3374,7 @@ PONTO_AUTO_RODADAS = 5
 CAMPOS_DO_PONTO = (
     "campaign_file", "campaign_phase", "world_location", "world_adventure_progress",
     "world_adventure_route_progress", "dungeon_snapshots",
-    "renome", "fatos", "scene_conversations_done", "caderno_pistas", "scene_triggers_done",
+    "renome", "fatos", "scene_conversations_done", "caderno_pistas", "rumores_ouvidos", "scene_triggers_done",
     "story_beats_done", "active_scene", "scene_variables", "adventurer_journal", "members",
     "characters", "slots", "shortcut_slots", "refugio", "hero_rooms",
     "dungeon_snapshot", "relogios",
@@ -4241,7 +4245,7 @@ FOTO_SALA_CATEGORIAS = {
     "world_adventure_route_progress": "jogo_salvo",
     "renome": "jogo_salvo", "fatos": "jogo_salvo", "story_beats_done": "jogo_salvo",
     "relogios": "jogo_salvo", "relogio_def": "foto",
-    "scene_conversations_done": "jogo_salvo", "caderno_pistas": "jogo_salvo",
+    "scene_conversations_done": "jogo_salvo", "caderno_pistas": "jogo_salvo", "rumores_ouvidos": "jogo_salvo",
     "scene_triggers_done": "jogo_salvo",
     "scene_variables": "jogo_salvo", "active_scene": "jogo_salvo",
     "location_scene_trigger": "jogo_salvo", "refugio_state": "jogo_salvo",
@@ -4474,6 +4478,7 @@ def try_open_savegame_room(account, sid, rooms):
         sg.get("scene_conversations_done") or sg.get("tavern_conversations_done") or [])
     room.scene_triggers_done = {str(x) for x in (sg.get("scene_triggers_done") or []) if str(x)}
     room.caderno_pistas = [str(x) for x in (sg.get("caderno_pistas") or []) if str(x)]
+    room.rumores_ouvidos = [str(x) for x in (sg.get("rumores_ouvidos") or []) if str(x)]
     room.story_beats_done = {str(x) for x in (sg.get("story_beats_done") or []) if str(x)}
     room.relogios = _relogios_de_save(sg)
     if isinstance(sg.get("active_scene"), dict):
@@ -17043,6 +17048,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self._consequencia_refem_aplicada = False
         self.scene_conversations_done = set()
         self.caderno_pistas = []          # conversas-pista feitas, em ordem
+        self.rumores_ouvidos = []         # conversas cujo boato já foi contado
         self.scene_triggers_done = set()  # gatilhos narrativos da campanha já consumidos
         self.story_beats_done = set()     # slides narrativos já concluídos pelo anfitrião
         self.relogios = {}                # relógios de rodadas da campanha {id: rodadas} (jogo salvo)
@@ -18520,6 +18526,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         await self.broadcast_city_state()
         self._checkpoint_savegame()   # ponto seguro: fichas completas na 1ª cidade
+        # 1ª vez do jogo (continuar um jogo com histórico não conta como chegada).
+        if self.phase == "city" and not self.rumores_ouvidos and not self.scene_conversations_done:
+            await self._contar_rumor()
         # Opcional: cinemática de abertura ocorre após montar o grupo e antes da cidade.
         if self.mode == "campaign" and self.campaign:
             started = await self._trigger_campaign_scene("campaign_start")
@@ -18655,6 +18664,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     conversation["tem_pista"] = self._conversa_tem_pista(conversation, abrem)
                     conversation.pop("pista", None)   # ajuste do autor não vai ao cliente
                     conversation.pop("anotacao", None)
+                    conversation.pop("rumor", None)
                 slot["conversations"] = disponiveis
                 slot["tem_pista"] = (not slot.get("removed")
                                      and any(c["tem_pista"] for c in disponiveis))
@@ -18774,12 +18784,51 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 and self._avaliar_requisito(a.get("requisito"))[0]
                 and not self._destino_concluido(a)]
 
+    # ── Rumores ───────────────────────────────────────────────────────────
+    def _conversas_dos_pontos(self):
+        """(cidade, chave, cena, personagem, conversa) das cenas ligadas a um ponto."""
+        for city_id in WORLD_LOCATIONS:
+            cenas = CITY_SCENES.get(city_id) or {}
+            ligadas = {p.get("scene") for p in (CITY_MAP_POINTS.get(city_id) or {}).values()}
+            for scene_id, scene in cenas.items():
+                if scene_id not in ligadas:
+                    continue
+                for slot in scene.get("slots", []):
+                    if slot.get("removed"):
+                        continue
+                    for c in slot.get("conversations", []):
+                        yield (city_id, f"{city_id}:{scene_id}:{slot.get('id')}:{c.get('id')}",
+                               scene_id, slot, c)
+
+    def _rumor_em_aberto(self, city_id, key, scene_id, slot, conversation):
+        return bool(conversation.get("rumor") and key not in self.caderno_pistas
+                    and key not in self.scene_conversations_done
+                    and self._conversa_disponivel(city_id, scene_id, slot, conversation))
+
+    async def _contar_rumor(self):
+        """Na chegada a uma cidade: um boato ainda não contado, de fora primeiro."""
+        novos = [item for item in self._conversas_dos_pontos()
+                 if item[1] not in self.rumores_ouvidos and self._rumor_em_aberto(*item)]
+        if not novos:
+            return
+        _city, key, _scene, _slot, c = min(novos, key=lambda i: i[0] == self.world_location)
+        self.rumores_ouvidos.append(key)
+        self._checkpoint_savegame()
+        await self.broadcast({"type": "rumor", "texto": c["rumor"]})
+
+    def _caderno_rumores(self):
+        """Boatos ouvidos e ainda não seguidos, do mais recente para o mais antigo."""
+        abertos = {item[1]: item[4]["rumor"] for item in self._conversas_dos_pontos()
+                   if self._rumor_em_aberto(*item)}
+        return [abertos[k] for k in reversed(self.rumores_ouvidos) if k in abertos]
+
     async def handle_abrir_caderno(self, pid):
         if not self._em_cidade(pid) or not (pid in self.players or pid == self.master_pid):
             return
         await self.send_to(pid, {"type": "caderno_estado", "a_seguir": self._caderno_a_seguir(),
                                  "destinos": self._caderno_destinos(),
-                                 "ouvido": self._caderno_ouvido()})
+                                 "ouvido": self._caderno_ouvido(),
+                                 "rumores": self._caderno_rumores()})
 
     def _locais_do_mundo_payload(self):
         abrem = self._fatos_que_abrem()
@@ -23426,6 +23475,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.gm_say(T("narracao.o_grupo_viajou_com_a_caravana", tarifa=fare))
         self._checkpoint_savegame()
         await self.broadcast_city_state()
+        await self._contar_rumor()
 
     async def handle_caravan_sponsorship_response(self, pid, request_id, accept):
         pending = self.pending_world_travel
@@ -23601,6 +23651,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.gm_say(T("narracao.o_grupo_viajou_com_a_caravana", tarifa=fare))
         self._checkpoint_savegame()
         await self.broadcast_city_state()
+        await self._contar_rumor()
 
     async def handle_world_adventure_encounter_choice(self, pid, choice):
         pending = self.pending_world_travel
@@ -23627,6 +23678,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.gm_say(T("narracao.emboscada_vencida_viagem_continua", origem=origem, destino=nome_destino))
             self._checkpoint_savegame()
             await self.broadcast_city_state()
+            await self._contar_rumor()
             return
         if choice == "return":
             self.world_location = pending.get("origin", self.world_location)
@@ -24140,7 +24192,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type":"error", "msg": T("erro.conversa_bloqueada_requer", motivos=reasons)}); return
         # Antes dos efeitos: a regra da pista olha o que o grupo ainda não sabe.
         if key not in self.caderno_pistas and (
-                conversation.get("anotacao")
+                conversation.get("anotacao") or conversation.get("rumor")
                 or self._conversa_tem_pista(conversation, self._fatos_que_abrem())):
             self.caderno_pistas.append(key)
         effect = conversation.get("efeito") or {}
@@ -36367,6 +36419,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if masmorra_aberta:
             self._gravar_foto_cidade()
         await self.broadcast_city_state()
+        await self._contar_rumor()
         await self._trigger_campaign_scene("city_enter")
         self._checkpoint_savegame()
         self._ponto_automatico("cidade")
@@ -36397,6 +36450,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self.savegame["fatos"] = sorted(self.fatos)
         self.savegame["scene_conversations_done"] = sorted(self.scene_conversations_done)
         self.savegame["caderno_pistas"] = list(self.caderno_pistas)
+        self.savegame["rumores_ouvidos"] = list(self.rumores_ouvidos)
         self.savegame["scene_triggers_done"] = sorted(self.scene_triggers_done)
         self.savegame["story_beats_done"] = sorted(self.story_beats_done)
         self.savegame["relogios"] = dict(self.relogios)

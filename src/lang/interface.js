@@ -2181,6 +2181,7 @@ window.LANG_INTERFACE = {
     "en": "End of the scene",
     "pt": "Fim da cena"
   },
+  "ui.rumor.titulo": {"pt": "Rumores", "en": "Rumors"},
   "ui.caderno.botao": {"pt": "📜 Caderno", "en": "📜 Notebook"},
   "ui.caderno.titulo": {"pt": "Caderno de pistas", "en": "Lead notebook"},
   "ui.caderno.a_seguir": {"pt": "A seguir", "en": "What to do next"},

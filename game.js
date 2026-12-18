@@ -2434,11 +2434,29 @@ function _cadernoHTML(msg){
       `<article class="diario-entry"><strong>${_esc(x.personagem)}</strong>`
       + (x.feito ? `<span class="caderno-feito">✓ ${t('ui.caderno.resolvida')}</span>` : '')
       + `<p>${_esc(x.texto)}</p></article>`).join('')).join('');
-  return `<h3>${t('ui.caderno.a_seguir')}</h3>`
+  const rumores = (msg.rumores || []).map(x => `<article class="diario-entry">🗣️ ${_esc(x)}</article>`).join('');
+  return (rumores ? `<h3>${t('ui.rumor.titulo')}</h3>${rumores}` : '')
+    + `<h3>${t('ui.caderno.a_seguir')}</h3>`
     + (seguir.join('') || `<p class="diario-empty">${t('ui.caderno.nada_a_seguir')}</p>`)
     + `<h3>${t('ui.caderno.ja_ouvido')}</h3>`
     + (ouvido || `<p class="diario-empty">${t('ui.caderno.nada_ouvido')}</p>`);
 }
+
+// Boato contado na chegada: cartão solto na tela da cidade (os slides de história,
+// em tela cheia, ficam por cima dele até fecharem).
+function _rumorHTML(texto){
+  return `<strong>🗣️ ${t('ui.rumor.titulo')}</strong><p>“${_esc(texto)}”</p>`
+    + `<button type="button" data-gamepad-action="activate">${t('ui.caderno.fechar')}</button>`;
+}
+function _mostrarRumor(msg){
+  document.getElementById('rumor-cidade')?.remove();
+  const card = document.createElement('section');
+  card.id = 'rumor-cidade'; card.setAttribute('role', 'status');
+  card.innerHTML = _rumorHTML(msg.texto);
+  card.querySelector('button').onclick = () => card.remove();
+  document.getElementById('screen-city')?.appendChild(card);
+}
+GS.on('rumor', _mostrarRumor);
 
 function _mostrarCaderno(msg){
   document.getElementById('caderno-overlay')?.remove();
