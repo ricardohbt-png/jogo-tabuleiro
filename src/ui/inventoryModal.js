@@ -210,8 +210,10 @@ body.inv-open #city-hero-bar .city-hcard{pointer-events:auto;}
 body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;background:rgba(143,224,138,.25);}
 .inv-gold{display:flex;align-items:center;justify-content:center;gap:6px;color:#ffcf7a;font-weight:bold;
   text-shadow:0 0 8px rgba(255,180,60,.6);font-family:Georgia,serif;margin-bottom:14px;}
-.inv-bagbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
-  border-top:1px solid rgba(244,220,140,.3);padding-top:14px;}
+.inv-bagbar{display:grid;grid-template-columns:repeat(var(--bag-cols,10),42px);gap:8px;justify-content:center;
+  border-top:1px solid rgba(244,220,140,.3);padding:14px 6px 4px;
+  /* Mais de 5 linhas (50 espaços): a bolsa rola sozinha, sem empurrar o resto do inventário. */
+  max-height:calc(5*42px + 4*8px + 18px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;}
 .inv-bagslot{position:relative;width:42px;height:42px;border-radius:6px;background:rgba(6,6,8,.55);
   border:1px solid rgba(244,220,140,.35);display:flex;align-items:center;justify-content:center;
   font-size:1.1rem;cursor:pointer;}
@@ -908,6 +910,8 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     bar.innerHTML = '';
     const bag = player.bag || [];
     const bagSize = player.bag_size || 6;
+    // No máximo 10 espaços por linha; o excedente desce para a linha de baixo.
+    bar.style.setProperty('--bag-cols', String(Math.max(1, Math.min(10, bagSize))));
     for(let i = 0; i < bagSize; i++){
       const item = bag[i];
       const slot = document.createElement('div');
