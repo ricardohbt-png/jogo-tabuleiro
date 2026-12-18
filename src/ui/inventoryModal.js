@@ -1027,13 +1027,14 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
           _lastBagPress = item ? {index:i, at:now} : null;
           _onBagSlotClick(i);
         };
-        // Direito: usar/ativar (regra única). preventDefault tira o menu do browser.
+        // Direito: usar/ativar (regra única) e, se o item não é de uso, equipar na
+        // hora (o mesmo equipar rápido do duplo clique). preventDefault tira o menu do browser.
         slot.addEventListener('contextmenu', (e) => {
           e.preventDefault();
           // Toque longo em celular deve deixar o slot iniciar o arrasto; no
           // computador, o botão direito continua sendo o atalho de ativação.
           if(window.matchMedia?.('(pointer: coarse)').matches) return;
-          _activateBagItem(i);
+          if(!_activateBagItem(i)) _quickEquipOrUseBagItem(i);
         });
       }
       if(!_readOnly){
@@ -1522,6 +1523,10 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
             </span>
           </div>`).join('')}
       </div>`;
+    }
+    // Item da bolsa que cabe em algum espaço: lembra o atalho de equipar.
+    if(Array.isArray(comparacoes) && comparacoes.length && !_readOnly && !_storageCtx){
+      html += `<div style="padding:6px 14px;border-top:1px solid #c8a95133;color:#8a7a5a;font-size:10px;">${t('ui.inv.dica_equipar_direito')}</div>`;
     }
     tooltipEl.innerHTML = html;
     tooltipEl.style.borderColor = (typeof corBordaPorPreco === 'function') ? corBordaPorPreco(item.preco) : '#c8a951';

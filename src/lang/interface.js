@@ -10529,6 +10529,7 @@ window.LANG_INTERFACE = {
   "ui.comparar.stat.sede_max": {"pt": "Sede máx.", "en": "Max thirst"},
   "ui.comparar.stat.spell_dc": {"pt": "CD das magias", "en": "Spell DC"},
   "ui.comparar.stat.save_bonus": {"pt": "Resistências", "en": "Saves"},
+  "ui.inv.dica_equipar_direito": {"pt": "🖱 Clique direito: equipar", "en": "🖱 Right-click: equip"},
   "ui.inv.comparado_com": {"pt": "COMPARADO A: {nome}", "en": "COMPARED TO: {nome}"},
   "ui.inv.slot_vazio": {"pt": "espaço vazio", "en": "empty slot"},
   "ui.sobrevivencia.desidratacao_sede": {
