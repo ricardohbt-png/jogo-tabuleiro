@@ -70,7 +70,8 @@
                 "item_id": ""
               },
               "uma_vez": true,
-              "anotacao": "Caravanas somem na Estrada do Vau. O cocheiro Tomé não volta há três luas."
+              "anotacao": "Caravanas somem na Estrada do Vau. O cocheiro Tomé não volta há três luas.",
+              "rumor": "Cocheiros andam evitando a Estrada do Vau. Na taverna de Alva e Luz sabem por quê."
             }
           ],
           "z": 1.0
@@ -423,7 +424,8 @@
                 "item_id": ""
               },
               "uma_vez": true,
-              "anotacao": "Servas do Templo foram levadas, entre elas Elara, irmã de Pedro. Começar pela casa dos sequestradores, na cidade."
+              "anotacao": "Servas do Templo foram levadas, entre elas Elara, irmã de Pedro. Começar pela casa dos sequestradores, na cidade.",
+              "rumor": "O Templo de Alva e Luz procura gente corajosa: moças sumiram numa só noite."
             },
             {
               "id": "elara_pedro_irma",
@@ -480,7 +482,8 @@
                 "item_id": ""
               },
               "uma_vez": true,
-              "anotacao": "A fazenda era distração: as moças seguem pela estrada e o Olho foi levado."
+              "anotacao": "A fazenda era distração: as moças seguem pela estrada e o Olho foi levado.",
+              "rumor": "Exequiel espera notícias de vocês no Templo de Alva e Luz."
             },
             {
               "id": "elara_pos_fazenda_lento",
@@ -499,7 +502,8 @@
                 "item_id": ""
               },
               "uma_vez": true,
-              "anotacao": "Chegamos tarde. Só dá para ir atrás das moças ou da relíquia."
+              "anotacao": "Chegamos tarde. Só dá para ir atrás das moças ou da relíquia.",
+              "rumor": "Exequiel anda aflito no Templo de Alva e Luz: o tempo está acabando."
             },
             {
               "id": "elara_escolher_mocas",
@@ -615,7 +619,8 @@
                 "item_id": ""
               },
               "uma_vez": true,
-              "anotacao": "Ninguém quer falar. Ouvir a mesa dos fundos, a garçonete e o bardo."
+              "anotacao": "Ninguém quer falar. Ouvir a mesa dos fundos, a garçonete e o bardo.",
+              "rumor": "Na Vila do Riacho ninguém quer comentar o que passou pela estrada."
             },
             {
               "id": "elara_riacho_endereco",
@@ -1241,7 +1246,8 @@
                 "item_id": ""
               },
               "uma_vez": true,
-              "anotacao": "Um homem sujo de lama passou há duas noites e perguntou pela estrada de Graciero."
+              "anotacao": "Um homem sujo de lama passou há duas noites e perguntou pela estrada de Graciero.",
+              "rumor": "Em Corvin falam de um forasteiro com botas de lama e pressa demais."
             },
             {
               "id": "elara_corvin_rumo_graciero",
@@ -1642,7 +1648,8 @@
                 "item_id": ""
               },
               "uma_vez": false,
-              "anotacao": "O taverneiro falou em um tal Calabouço da Morte."
+              "anotacao": "O taverneiro falou em um tal Calabouço da Morte.",
+              "rumor": "Em Graciero, o taverneiro anda falando de um tesouro enterrado num tal Calabouço da Morte."
             },
             {
               "id": "fala_mulr73l3",
@@ -1978,7 +1985,8 @@
                 ]
               },
               "uma_vez": true,
-              "anotacao": "O bardo que poupamos avisa: a caravana subiu a serra, rumo ao norte."
+              "anotacao": "O bardo que poupamos avisa: a caravana subiu a serra, rumo ao norte.",
+              "rumor": "Um músico em Graciero perguntou por vocês. Disse que não esqueceu um favor."
             },
             {
               "id": "elara_graciero_bardo_traicao",
@@ -2051,7 +2059,8 @@
                 "item_id": ""
               },
               "uma_vez": true,
-              "anotacao": "O elfo não quer falar do calabouço."
+              "anotacao": "O elfo não quer falar do calabouço.",
+              "rumor": "Há um elfo em Graciero que se cala quando alguém fala em calabouço."
             },
             {
               "id": "fala_mulrgts9",
@@ -2326,7 +2335,8 @@
                 "item_id": ""
               },
               "uma_vez": true,
-              "anotacao": "Três crianças sumiram. Os rastros levam à mata e às palafitas, rio abaixo."
+              "anotacao": "Três crianças sumiram. Os rastros levam à mata e às palafitas, rio abaixo.",
+              "rumor": "Um viajante fala em crianças sumindo na Vila dos Charcos."
             },
             {
               "id": "charcos_gratidao",
@@ -2537,7 +2547,8 @@
                 "item_id": ""
               },
               "uma_vez": true,
-              "anotacao": "Conhecemos Zumbra, das Raízes do Brejo."
+              "anotacao": "Conhecemos Zumbra, das Raízes do Brejo.",
+              "rumor": "Dizem que na borda dos Charcos há uma bruxa que vende raízes e sabe demais."
             },
             {
               "id": "zumbra_criancas",
@@ -2593,7 +2604,8 @@
                 "item_id": "pocao_barreira_arcana"
               },
               "uma_vez": true,
-              "anotacao": "O Ferrão caiu e Zumbra ficou em dívida conosco."
+              "anotacao": "O Ferrão caiu e Zumbra ficou em dívida conosco.",
+              "rumor": "A bruxa dos Charcos quer ver quem derrubou o Ferrão."
             },
             {
               "id": "zumbra_confia",

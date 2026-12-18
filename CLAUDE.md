@@ -1790,6 +1790,10 @@ longo, preservando a próxima recarga natural. Ícone transparente:
 
 ## Visão Geral
 
+### Rumores (2026-12-18)
+
+Ao chegar a uma cidade (viagem, volta de missão ou 1ª vez do jogo), `_contar_rumor` manda `rumor {texto}`: um boato por chegada, de conversa com campo `rumor` (até 200, editor de cidades), disponível, não feita, em cena ligada a um ponto; outras cidades primeiro, cada um uma vez (`rumores_ouvidos`, salvo como `caderno_pistas`). O caderno lista os ouvidos ainda não seguidos. Testes: `python -X utf8 tools/test_rumores.py` e `node tools/test_rumores_cliente.js`.
+
 ### Caderno de pistas (2026-12-18)
 
 Botão 📜 na cidade (`abrir_caderno` → `caderno_estado`, só na cidade). **A seguir:** lugar e personagem das conversas marcadas com ❗ em qualquer cidade (sem a fala) e destinos abertos por fato ainda não concluídos. **Já ouvido:** conversas-pista feitas, mais recentes primeiro, com a `anotacao` do autor (até 300 caracteres, editor de cidades) ou a fala; ✓ quando o destino aberto foi concluído. Registro em `caderno_pistas` (jogo salvo, foto e pontos); jogos antigos são reconstruídos das conversas de uso único feitas e das repetíveis cujo fato o grupo já tem. Testes: `python -X utf8 tools/test_caderno_de_pistas.py` e `node tools/test_caderno_de_pistas_cliente.js`.

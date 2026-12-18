@@ -1875,6 +1875,10 @@ const GS = (() => {
         _emit('refugioState', msg);
         break;
 
+      case 'rumor':
+        _emit('rumor', msg);
+        break;
+
       case 'caderno_estado':
         _emit('cadernoEstado', msg);
         break;
