@@ -22,6 +22,13 @@ def item(iid):
 def stack(iid='health_potion', quantity=1):
     return {'item': item(iid), 'quantity': quantity}
 
+
+def _s(x):
+    """Tira o ponto 'novo' (item recém-chegado à bolsa) antes de comparar."""
+    if isinstance(x, list): return [_s(i) for i in x]
+    if isinstance(x, dict): return {k: v for k, v in x.items() if k != 'novo'}
+    return x
+
 
 class BeltTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
@@ -101,7 +108,7 @@ class BeltTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.r._route_acquired_item(self.p, item('health_potion')), 'bag')
         self.assertEqual(second['utility_belt_slots'][0]['quantity'], 3)
         self.assertEqual(first['utility_belt_slots'], [None] * 4)
-        self.assertEqual(self.p['bag'], [])
+        self.assertEqual(_s(self.p['bag']), _s([]))
 
     def test_routing_order_and_independent_same_id_stacks(self):
         first = self.belt(entries=[stack(quantity=4), None, None, None])
@@ -119,7 +126,7 @@ class BeltTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.r._route_acquired_item(self.p, item('health_potion')), 'bag')
         self.belt(entries=[None] * 4)
         self.r._route_acquired_item(self.p, item('vela_escuridao'))
-        self.assertEqual(self.p['bag'][-1]['id'], 'vela_escuridao')
+        self.assertEqual(_s(self.p['bag'][-1]['id']), _s('vela_escuridao'))
 
     async def test_full_bag_pickup_preserves_source(self):
         self.belt(entries=[stack(quantity=4), stack('elixir', 4), stack('fogo_grego', 4), stack('frasco_acido', 4)])
@@ -151,7 +158,7 @@ class BeltTests(unittest.IsolatedAsyncioTestCase):
         self.p['bag'] = [item('elixir')]
         self.assertTrue(await self.move())
         self.assertEqual(b['utility_belt_slots'][0], stack('elixir'))
-        self.assertEqual(self.p['bag'][0]['uses_left'], 2)
+        self.assertEqual(_s(self.p['bag'][0]['uses_left']), _s(2))
 
     async def test_reject_multi_swap_and_duplicate(self):
         self.belt(entries=[stack(quantity=2), stack('elixir'), None, None])
@@ -217,7 +224,7 @@ class BeltTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(b.get('utility_belt_slots'), [None, None])
         b['utility_belt_slots'][0] = stack(quantity=3)
         await self.r.handle_unequip('p', 'item1')
-        self.assertEqual(self.p['bag'][0]['utility_belt_slots'], [stack(quantity=3), None])
+        self.assertEqual(_s(self.p['bag'][0]['utility_belt_slots']), _s([stack(quantity=3), None]))
         await self.r.handle_quick_equip_from_bag('p', 0)
         self.assertEqual(self.p['gear']['item1']['utility_belt_slots'][0]['quantity'], 3)
 
@@ -228,7 +235,7 @@ class BeltTests(unittest.IsolatedAsyncioTestCase):
         gid = next(iter(self.r.ground_items))
         self.assertEqual(self.r.ground_items[gid]['item'], b)
         await self.r.handle_pickup_item('p', gid)
-        self.assertEqual(self.p['bag'][0], b)
+        self.assertEqual(_s(self.p['bag'][0]), _s(b))
 
     async def test_chest_and_decor_transfer_whole_belt(self):
         b = item('cinto_com_bolsos')
@@ -236,13 +243,13 @@ class BeltTests(unittest.IsolatedAsyncioTestCase):
         b['instance_tag'] = 'whole-object'
         self.r.chests['c'] = {'id': 'c', 'pos': list(self.p['pos']), 'gold': 0, 'items': [deepcopy(b)]}
         await self.r.handle_take_from_chest('p', 'c', 'item', 0)
-        self.assertEqual(self.p['bag'][0], b)
+        self.assertEqual(_s(self.p['bag'][0]), _s(b))
         self.assertNotIn('c', self.r.chests)
         decor = {'id': 'd', 'loot': {'gold': 0, 'items': [deepcopy(b)]}}
         self.r._decor_by_id = lambda iid: decor if iid == 'd' else None
         self.r._adjacente_a_decor = lambda pos, d: True
         await self.r.handle_take_from_decor('p', 'd', 'item', 0)
-        self.assertEqual(self.p['bag'][1], b)
+        self.assertEqual(_s(self.p['bag'][1]), _s(b))
         self.assertEqual(decor['loot']['items'], [])
 
     async def test_preloaded_monster_loot_preserves_belt_slots(self):
@@ -282,7 +289,7 @@ class BeltTests(unittest.IsolatedAsyncioTestCase):
         await self.r.handle_shop_buy('p', 'mercador', 'cinto_utilidades')
         await self.r.handle_shop_buy('p', 'mercador', 'cinto_com_bolsos')
         self.assertEqual(self.p['gold'], OURO - PRECO['cinto_utilidades'] - PRECO['cinto_com_bolsos'])
-        self.assertEqual(self.p['bag'], original_bag)
+        self.assertEqual(_s(self.p['bag']), _s(original_bag))
         self.assertEqual(self.p['gear']['item1']['id'], 'cinto_utilidades')
         self.assertEqual(self.p['gear']['item1']['utility_belt_slots'], [None] * 4)
         self.assertEqual(self.p['gear']['item2']['id'], 'cinto_com_bolsos')
@@ -414,21 +421,21 @@ class BeltTests(unittest.IsolatedAsyncioTestCase):
                 gid = next(iter(self.r.ground_items))
                 self.assertEqual(self.r.ground_items[gid]['item'], expected)
                 await self.r.handle_pickup_item('p', gid)
-                self.assertEqual(self.p['bag'], [expected])
+                self.assertEqual(_s(self.p['bag']), _s([expected]))
                 self.assertNotIn(gid, self.r.ground_items)
                 self.r.chests['c'] = {'id': 'c', 'pos': list(self.p['pos']), 'gold': 0, 'items': [deepcopy(expected)]}
                 await self.r.handle_take_from_chest('p', 'c', 'item', 0)
-                self.assertEqual(self.p['bag'], [expected, expected])
+                self.assertEqual(_s(self.p['bag']), _s([expected, expected]))
                 self.assertNotIn('c', self.r.chests)
                 decor = {'id': 'd', 'loot': {'gold': 0, 'items': [deepcopy(expected)]}}
                 self.r._decor_by_id = lambda ident: decor if ident == 'd' else None
                 self.r._adjacente_a_decor = lambda pos, obj: True
                 await self.r.handle_take_from_decor('p', 'd', 'item', 0)
-                self.assertEqual(self.p['bag'], [expected, expected, expected])
+                self.assertEqual(_s(self.p['bag']), _s([expected, expected, expected]))
                 self.assertEqual(decor['loot']['items'], [])
                 self.p['bag'][0]['utility_belt_slots'][0]['quantity'] = 1
-                self.assertEqual(self.p['bag'][1]['utility_belt_slots'][0]['quantity'], 4)
-                self.assertEqual(self.p['bag'][2]['utility_belt_slots'][0]['quantity'], 4)
+                self.assertEqual(_s(self.p['bag'][1]['utility_belt_slots'][0]['quantity']), _s(4))
+                self.assertEqual(_s(self.p['bag'][2]['utility_belt_slots'][0]['quantity']), _s(4))
 
 
 if __name__ == '__main__':

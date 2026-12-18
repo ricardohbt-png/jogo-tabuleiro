@@ -174,6 +174,15 @@ const InventoryModal = (() => {
 .inv-slot-emoji,.inv-bagslot-emoji{display:flex;align-items:center;justify-content:center;width:100%;height:100%;}
 .inv-slot-emoji img,.inv-bagslot-emoji img{width:90%;height:90%;object-fit:contain;display:block;}
 .inv-slot-emoji img,.inv-bagslot-emoji img,.storage-slot-icon img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;pointer-events:none;}
+.inv-slot[data-raridade],.inv-bagslot[data-raridade]{border-color:var(--rar);box-shadow:inset 0 0 6px var(--rar-glow),0 0 5px var(--rar-glow);}
+[data-raridade="incomum"]{--rar:#2ecc40;--rar-glow:rgba(46,204,64,.45);}
+[data-raridade="rara"]{--rar:#4a9eff;--rar-glow:rgba(74,158,255,.5);}
+[data-raridade="muito_rara"]{--rar:#cc44ff;--rar-glow:rgba(204,68,255,.55);}
+[data-raridade="lendaria"]{--rar:#ff9a2e;--rar-glow:rgba(255,154,46,.65);}
+.inv-bagslot.item-novo::after{content:"";position:absolute;right:3px;top:3px;width:9px;height:9px;border-radius:50%;
+  background:#ffd54a;box-shadow:0 0 6px #ffd54a;border:1px solid #6b4a00;pointer-events:none;
+  animation:item-novo-pulso 1.4s ease-in-out infinite;}
+@keyframes item-novo-pulso{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.25);opacity:.75;}}
 .inv-fav-star{position:absolute;left:2px;top:1px;z-index:5;font-size:12px;line-height:1;pointer-events:none;
   filter:drop-shadow(0 0 2px #000);}
 .inv-bagfav{flex:0 0 auto;padding:5px 8px;border:1px solid #9c783a;border-radius:5px;background:#2a1a0d;color:#ffe5a4;
@@ -313,6 +322,25 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
   // Favorito: a estrela no canto do espaço; o item não pode ser vendido nem largado.
   function _estrelaHTML(item){
     return item && item.favorito ? '<span class="inv-fav-star" aria-hidden="true">⭐</span>' : '';
+  }
+  // Raridade: cor da borda (data-raridade); "novo": ponto dourado até o mouse passar.
+  function _raridadeAttr(slot, item){
+    const r = item && typeof GS !== 'undefined' && GS.raridadeDoItem ? GS.raridadeDoItem(item) : null;
+    if(r && r !== 'comum') slot.dataset.raridade = r;
+  }
+  const _vistosPedidos = new Set();   // índices já avisados ao servidor (evita repetir)
+  function _marcarNovo(slot, item, index){
+    if(!item || !item.novo) return;
+    slot.classList.add('item-novo');
+    if(_readOnly) return;
+    slot.addEventListener('mouseenter', () => {
+      const chave = index + ':' + (item.id || '');
+      if(_vistosPedidos.has(chave)) return;
+      _vistosPedidos.add(chave);
+      if(typeof GS !== 'undefined' && GS.itemVisto) GS.itemVisto(index);
+      slot.classList.remove('item-novo');
+      setTimeout(() => _vistosPedidos.delete(chave), 1500);
+    }, { once: true });
   }
   let _modoFavorito = false;
   function _alternarFavoritoNoSlot(origem, ref){
@@ -639,6 +667,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
         + (item ? ' filled' : ' empty')
         + (blocked ? ' blocked' : '');
       slot.dataset.slotKey = cfg.key;
+      if(item && !blocked) _raridadeAttr(slot, item);
       if(!_readOnly && !blocked){
         slot.tabIndex = 0;
         slot.dataset.inventorySlot = 'gear';
@@ -1012,6 +1041,8 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
       }
       slot.title = item ? _itemDisplayName(item) : t('ui.inv.espaco_vazio');
       if(item) slot.dataset.nome = _itemDisplayName(item);   // a busca lê daqui (o tooltip limpa o title)
+      _raridadeAttr(slot, item);
+      _marcarNovo(slot, item, i);
       slot.innerHTML = item ? `<span class="inv-bagslot-emoji">${_itemIconHTML(item, '📦')}</span>${_ammoCountBadgeHTML(item)}${_estrelaHTML(item)}` : '';
       const action = _bagActionState(item, player);
       const { isScroll, isConsumable, isArremessavel, podeUsar, podeConjurar, podeArremessar } = action;
@@ -1554,7 +1585,10 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
       html += `<div style="padding:6px 14px;border-top:1px solid #c8a95133;color:#8a7a5a;font-size:10px;">${t('ui.inv.dica_equipar_direito')}<br>${t('ui.inv.dica_favorito')}</div>`;
     }
     tooltipEl.innerHTML = html;
-    tooltipEl.style.borderColor = (typeof corBordaPorPreco === 'function') ? corBordaPorPreco(item.preco) : '#c8a951';
+    const _cores = { incomum:'#2ecc40', rara:'#4a9eff', muito_rara:'#cc44ff', lendaria:'#ff9a2e' };
+    const _rar = GS.raridadeDoItem ? GS.raridadeDoItem(atual) : null;
+    tooltipEl.style.borderColor = _cores[_rar]
+      || ((typeof corBordaPorPreco === 'function') ? corBordaPorPreco(item.preco) : '#c8a951');
     tooltipEl.style.opacity = '1';
     if(touchPos){
       const margin = 16;
