@@ -29953,6 +29953,29 @@ function _barraPopHabilidades(pop, hero){
   pop.scrollTop = scrollTop;
 }
 
+// Magias com duração do próprio herói que ele pode encerrar antes do prazo (ação livre).
+// Mesma regra do painel lateral (`_zonasMagicasQuePossoEncerrar`); aqui só a lista.
+function _barraAtivasHTML(zonas, rodada){
+  return zonas.map(zona => {
+    const info = _magiasEncerraveisInfo[zona.tipo];
+    const nome = t(info.nome);
+    const restante = Math.max(0, Number(zona.expira_em || rodada) - rodada);
+    return `<div class="tam-ativa"><b>${info.icone} ${_esc(nome)}</b>`
+      + `<small>${_esc(t('ui.magia.zona_magica_restante', {restante}))}</small>`
+      + `<button type="button" class="tam-encerrar" data-zona="${_esc(zona.id)}" data-gamepad-action="activate">`
+      + `${_esc(t('ui.hud.encerrar_magia_zona', {nome}))}</button></div>`;
+  }).join('');
+}
+function _barraPopAtivas(pop, hero){
+  const state = GS.gameState;
+  const rodada = Number(state?.round ?? state?.round_num ?? 1) || 1;
+  pop.innerHTML = _barraAtivasHTML(_zonasMagicasQuePossoEncerrar(hero, state), rodada);
+  pop.querySelectorAll('[data-zona]').forEach(b => b.onclick = () => {
+    _barraFechar();
+    GS.encerrarMagiaZona(b.dataset.zona);
+  });
+}
+
 function _barraPopMagias(pop, hero){
   const magias = _magiasConhecidasIds(hero).map(id => GRIMORIO_CLIENT[id]).filter(Boolean);
   if(!magias.length){ pop.innerHTML = `<p class="tam-vazio">${_esc(t('ui.magia.nenhuma_conhecida'))}</p>`; return; }
@@ -30151,10 +30174,14 @@ function _renderBarraAcoes(state, hero){
   if(bar.dataset.modo === 'mestre'){ delete bar.dataset.modo; delete bar.dataset.pronta; bar.replaceChildren(); }
   bar.hidden = false;
   const temMagias = hero.class_id === 'mage' || hero.class_id === 'cleric';
-  if(!bar.dataset.pronta || bar.dataset.magias !== String(temMagias)){
-    bar.dataset.pronta = '1'; bar.dataset.magias = String(temMagias);
+  // Aba só enquanto há magia encerrável (e na vez do herói, regra da própria função).
+  const temAtivas = temMagias && _zonasMagicasQuePossoEncerrar(hero, state).length > 0;
+  if(!temAtivas && _barraMenuAberto === 'ativas') _barraFechar();
+  if(!bar.dataset.pronta || bar.dataset.magias !== String(temMagias) || bar.dataset.ativas !== String(temAtivas)){
+    bar.dataset.pronta = '1'; bar.dataset.magias = String(temMagias); bar.dataset.ativas = String(temAtivas);
     bar.innerHTML = `${temMagias ? `<div class="tam-slot"><button type="button" class="tam-tab" data-menu="magias" data-gamepad-action="activate" aria-expanded="false">✨ <span>${_esc(t('ui.menuacoes.magias'))}</span></button><div class="tam-pop" data-menu="magias" hidden></div></div>` : ''}
       <div class="tam-slot"><button type="button" class="tam-tab" data-menu="habilidades" data-gamepad-action="activate" aria-expanded="false">⚔️ <span>${_esc(t('ui.menuacoes.habilidades'))}</span></button><div class="tam-pop" data-menu="habilidades" hidden></div></div>
+      ${temAtivas ? `<div class="tam-slot"><button type="button" class="tam-tab" data-menu="ativas" data-gamepad-action="activate" aria-expanded="false">🔮 <span>${_esc(t('ui.menuacoes.magias_ativas'))}</span></button><div class="tam-pop" data-menu="ativas" hidden></div></div>` : ''}
       <button type="button" class="tam-tab tam-itens" data-gamepad-action="activate" title="${_esc(t('ui.menuacoes.itens_dica'))}">🎒 <span>${_esc(t('ui.menuacoes.itens'))}</span></button>
       <button type="button" class="tam-tab tam-desfazer" data-gamepad-action="activate" title="${_esc(t('ui.menuacoes.desfazer_dica'))}">↶ <span>${_esc(t('ui.menuacoes.desfazer'))}</span></button>
       <button type="button" class="tam-tab tam-esperar" data-gamepad-action="activate" title="${_esc(t('ui.menuacoes.esperar_dica'))}">⏳ <span>${_esc(t('ui.menuacoes.esperar'))}</span></button>
@@ -30228,6 +30255,7 @@ function _barraSincronizar(heroOverride = null){
     if(!aberto || !hero) continue;
     _previaAlcanceLimpar();
     if(pop.dataset.menu === 'habilidades') _barraPopHabilidades(pop, hero);
+    else if(pop.dataset.menu === 'ativas') _barraPopAtivas(pop, hero);
     else _barraPopMagias(pop, hero);
     _barraPosicionarPopMovel(pop);
   }
