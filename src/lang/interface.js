@@ -2181,6 +2181,7 @@ window.LANG_INTERFACE = {
     "en": "End of the scene",
     "pt": "Fim da cena"
   },
+  "ui.pista.aqui": {"pt": "Há uma pista aqui", "en": "There is a lead here"},
   "ui.cena.nada_novo": {
     "en": "This person has nothing new to tell for now.",
     "pt": "Esta pessoa não tem nada novo para contar por enquanto."

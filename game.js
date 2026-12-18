@@ -2237,6 +2237,29 @@ function initCityImage(){
   _gamepadFocusMapPoint('#city-hotspots .city-hotspot');
 }
 
+// Marca de pista (❗): o servidor diz o que leva a algo novo; aqui só se desenha.
+// `alvo` é onde o sinal entra; `el` é o botão que o anuncia a leitores de tela.
+function _marcaDePista(el, ligada, alvo){
+  if(!el) return;
+  const onde = alvo || el;
+  let marca = onde.querySelector(':scope > .pista-marca');
+  if(!ligada){
+    if(marca){ marca.remove(); el.removeAttribute('aria-description'); }
+    return;
+  }
+  if(!marca){
+    marca = document.createElement('i'); marca.className = 'pista-marca';
+    marca.textContent = '❗'; marca.setAttribute('aria-hidden', 'true');
+    onde.appendChild(marca);
+  }
+  marca.title = t('ui.pista.aqui');
+  el.setAttribute('aria-description', t('ui.pista.aqui'));
+}
+
+function _cenaTemPista(cena){
+  return ((cena && cena.slots) || []).some(slot => !slot.removed && slot.tem_pista);
+}
+
 function _cityHotspotClick(pointId, type){
   // NÃO chamar esta variável de `t`: o tradutor global tem esse nome.
   const tipo = type || pointId;
@@ -2611,6 +2634,11 @@ function _refreshCityLocation(msg){
     btn.innerHTML='<span class="ch-glow" aria-hidden="true"></span><span class="ch-pin"><span class="ch-emoji">'+emoji+'</span><span class="ch-name">'+label+'</span></span>';
     const description=_predioAcao(point.type) || t('ui.mapas.point_action_hint');
     btn.addEventListener('click',()=>_cityMapPointTap(btn,id,point.type,label,description)); _cityImg.hotWrap.appendChild(btn);
+  });
+  _cityImg.hotWrap.querySelectorAll('[data-city-point]').forEach(marker => {
+    const point = cityPoints[marker.dataset.cityPoint];
+    _marcaDePista(marker, !!point && _cenaTemPista(cityScenes[point.scene]),
+      marker.querySelector('.ch-pin'));
   });
   _organizarRotulosMapa(_cityImg.hotWrap,'.city-hotspot[data-city-point]');
   const cityHost = _cityImg.stage.parentElement;
@@ -2995,6 +3023,7 @@ function showWorldMap(){
       return;
     }
     const description=loc.id===world.location?t('ui.mundo.local_atual_desc'):route?t('ui.mapas.location_hint'):t('ui.mundo.local_distante_desc');
+    _marcaDePista(marker, !!loc.tem_pista, marker.querySelector('.wm-rose'));
     marker.onclick = () => _worldMapPointTap(frame,marker,loc.nome,description,t('ui.mapas.route_options'),()=>showWorldLocationPreview(world,loc));
     content.appendChild(marker);
   });
@@ -3480,6 +3509,7 @@ function _renderCenaConversas(){
     } else {
       npc.innerHTML='<img src="'+_assetURL(slot.image)+'" alt=""><span>'+slot.name+'</span>';
     }
+    _marcaDePista(npc, !!slot.tem_pista);
     npc.onclick=()=>_showCenaDialogo(slot, scene);
     scene.appendChild(npc);
   });
@@ -3552,6 +3582,7 @@ function _showCenaDialogo(slot, host){
     const action=document.createElement('button'); action.type='button'; action.className='cena-dialogo-texto'; action.textContent=conv.texto;
     action.title=reqs.length?t('ui.cena.requer', {lista:reqs.join(', ')}):'';
     action.onclick=()=>{ action.disabled=true; action.textContent=t('ui.cena.conversando'); GS.talkSceneNpc(GS.activeScene,slot.id,conv.id); };
+    _marcaDePista(action, !!conv.tem_pista);
     block.appendChild(action);
     const effect=conv.efeito||{}; if(effect.renome||effect.fato||effect.item_id){const effectEl=document.createElement('small');effectEl.className='cena-dialogo-efeito';effectEl.textContent=t('ui.cena.ao_concluir', {lista:[effect.renome?t('ui.mundo.req_renome', {n:(Number(effect.renome)>0?'+':'')+effect.renome}):'',effect.fato?t('ui.mundo.req_info', {id:effect.fato}):'',effect.item_id?t('ui.mundo.req_item', {id:effect.item_id}):''].filter(Boolean).join(' · ')});block.appendChild(effectEl);}
     panel.appendChild(block);

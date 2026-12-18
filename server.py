@@ -1031,9 +1031,13 @@ def _clean_scene_conversations(raw, fallback=""):
                   if isinstance(x, str) and str(x).strip() and len(str(x).strip()) <= 100][:6]
         if extras:
             efeito["fatos"] = extras
-        cleaned.append({"id":cid, "texto":text, "requisito":_clean_requirement(row.get("requisito")),
-                        "efeito":efeito,
-                        "uma_vez": bool(row.get("uma_vez", True))})
+        entrada = {"id":cid, "texto":text, "requisito":_clean_requirement(row.get("requisito")),
+                   "efeito":efeito,
+                   "uma_vez": bool(row.get("uma_vez", True))}
+        # Marca de pista no mapa: ausente = automático (ver _conversa_tem_pista).
+        if row.get("pista") in ("sempre", "nunca"):
+            entrada["pista"] = row["pista"]
+        cleaned.append(entrada)
     if not cleaned and fallback:
         cleaned.append({"id":"inicial", "texto":str(fallback)[:1200], "requisito":_clean_requirement({}),
                         "efeito":{"renome":0, "fato":"", "item_id":""}, "uma_vez":False})
@@ -18559,7 +18563,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             "players": players_city,
             "world": {
                 "location": self.world_location,
-                "locations": list(WORLD_LOCATIONS.values()),
+                "locations": self._locais_do_mundo_payload(),
                 # Todo par aparece (custo salvo ou 0/0) para o cliente nunca
                 # tratar um destino como inalcançável.
                 "routes": _tabela_rotas(),
@@ -18633,17 +18637,62 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         único já resolvida NÃO entra no payload — o texto não sai do servidor,
         e o cliente não precisa de filtro."""
         cenas = deepcopy(CITY_SCENES.get(self.world_location) or {})
+        abrem = self._fatos_que_abrem()
         for scene_id, scene in cenas.items():
             for slot in scene.get("slots", []):
-                disponiveis = []
-                for conversation in slot.get("conversations", []):
-                    available, _reasons = self._avaliar_requisito(conversation.get("requisito"))
-                    key = f"{self.world_location}:{scene_id}:{slot.get('id')}:{conversation.get('id')}"
-                    gasta = conversation.get("uma_vez") and key in self.scene_conversations_done
-                    if available and not gasta:
-                        disponiveis.append(conversation)
+                disponiveis = [
+                    conversation for conversation in slot.get("conversations", [])
+                    if self._conversa_disponivel(self.world_location, scene_id, slot, conversation)]
+                for conversation in disponiveis:
+                    conversation["tem_pista"] = self._conversa_tem_pista(conversation, abrem)
+                    conversation.pop("pista", None)   # ajuste do autor não vai ao cliente
                 slot["conversations"] = disponiveis
+                slot["tem_pista"] = (not slot.get("removed")
+                                     and any(c["tem_pista"] for c in disponiveis))
         return cenas
+
+    def _conversa_disponivel(self, city_id, scene_id, slot, conversation):
+        """Requisito atendido e, se for de uso único, ainda não feita."""
+        available, _reasons = self._avaliar_requisito(conversation.get("requisito"))
+        key = f"{city_id}:{scene_id}:{slot.get('id')}:{conversation.get('id')}"
+        gasta = conversation.get("uma_vez") and key in self.scene_conversations_done
+        return bool(available and not gasta)
+
+    # ── Marcas de pista ───────────────────────────────────────────────────
+    def _fatos_que_abrem(self):
+        """Fatos exigidos por alguma conversa (de qualquer cidade) ou destino."""
+        requisitos = [a.get("requisito") for a in WORLD_ADVENTURES.values()]
+        requisitos += [c.get("requisito") for cenas in CITY_SCENES.values()
+                       for scene in cenas.values() for slot in scene.get("slots", [])
+                       for c in slot.get("conversations", [])]
+        return {req[k] for req in requisitos if req
+                for k in ("fato", "tambem_fato") if req.get(k)}
+
+    def _conversa_tem_pista(self, conversation, abrem):
+        """A conversa (já disponível) leva a algo novo? `pista` do autor manda."""
+        ajuste = conversation.get("pista")
+        if ajuste:
+            return ajuste == "sempre"
+        efeito = conversation.get("efeito") or {}
+        fatos = [efeito.get("fato"), *(efeito.get("fatos") or [])]
+        return any(f and f in abrem and f not in self.fatos for f in fatos)
+
+    def _cidade_tem_pista(self, city_id, abrem=None):
+        """Há conversa marcada numa cena ligada a algum ponto da cidade?"""
+        abrem = self._fatos_que_abrem() if abrem is None else abrem
+        cenas = CITY_SCENES.get(city_id) or {}
+        ligadas = {p.get("scene") for p in (CITY_MAP_POINTS.get(city_id) or {}).values()}
+        return any(
+            self._conversa_disponivel(city_id, scene_id, slot, c)
+            and self._conversa_tem_pista(c, abrem)
+            for scene_id, scene in cenas.items() if scene_id in ligadas
+            for slot in scene.get("slots", []) if not slot.get("removed")
+            for c in slot.get("conversations", []))
+
+    def _locais_do_mundo_payload(self):
+        abrem = self._fatos_que_abrem()
+        return [{**local, "tem_pista": self._cidade_tem_pista(local["id"], abrem)}
+                for local in WORLD_LOCATIONS.values()]
 
     # ── Cenas/cinemáticas (biblioteca geral) ──────────────────────────────
     def _scene_def(self, sid):
