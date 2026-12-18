@@ -2418,6 +2418,47 @@ function _renderAdventurerDiaryPage(page,msg){
   return entries.length?entries.map(entry=>`<article class="diario-entry diario-creature"><div class="diario-entry-head"><strong>${_esc(entry.emoji||'👾')} ${_esc(entry.name||entry.type)}</strong><small>${t('ui.diario.abates',{n:Number(entry.kills)||0})}</small></div><div class="monster-inspector-sheet">${fichaInimigoTooltipHTML(entry,entry.knowledge_source==='bard',null,entry.level)}</div></article>`).join(''):`<p class="diario-empty">${t('ui.diario.sem_bestiario')}</p>`;
 }
 let _adventurerDiaryPendingTimer=null;
+// ── Caderno de pistas ──────────────────────────────────────────────────────
+let _cadernoFoco = null;   // quem abriu, para devolver o foco ao fechar
+
+function _cadernoHTML(msg){
+  const seguir = (msg.a_seguir || []).map(x =>
+      `<article class="diario-entry">❗ ${_esc(x.cidade + ' · ' + x.local + ' · ' + x.personagem)}</article>`)
+    .concat((msg.destinos || []).map(nome => `<article class="diario-entry">⚔ ${_esc(nome)}</article>`));
+  const cidades = new Map();   // mantém a ordem de chegada (a mais recente primeiro)
+  for(const x of msg.ouvido || []){
+    if(!cidades.has(x.cidade)) cidades.set(x.cidade, []);
+    cidades.get(x.cidade).push(x);
+  }
+  const ouvido = [...cidades].map(([cidade, linhas]) => `<h4>${_esc(cidade)}</h4>` + linhas.map(x =>
+      `<article class="diario-entry"><strong>${_esc(x.personagem)}</strong>`
+      + (x.feito ? `<span class="caderno-feito">✓ ${t('ui.caderno.resolvida')}</span>` : '')
+      + `<p>${_esc(x.texto)}</p></article>`).join('')).join('');
+  return `<h3>${t('ui.caderno.a_seguir')}</h3>`
+    + (seguir.join('') || `<p class="diario-empty">${t('ui.caderno.nada_a_seguir')}</p>`)
+    + `<h3>${t('ui.caderno.ja_ouvido')}</h3>`
+    + (ouvido || `<p class="diario-empty">${t('ui.caderno.nada_ouvido')}</p>`);
+}
+
+function _mostrarCaderno(msg){
+  document.getElementById('caderno-overlay')?.remove();
+  const overlay = document.createElement('div');
+  overlay.id = 'caderno-overlay'; overlay.className = 'diario-aventureiros-overlay';
+  overlay.innerHTML = `<section class="diario-book" role="dialog" aria-modal="true" aria-labelledby="caderno-title">`
+    + `<header><h2 id="caderno-title">${t('ui.caderno.titulo')}</h2>`
+    + `<button type="button" data-caderno-close data-gamepad-action="activate" aria-label="${t('ui.caderno.fechar')}">✕</button></header>`
+    + `<main class="diario-content caderno-content" tabindex="0">${_cadernoHTML(msg)}</main>`
+    + `<footer><button type="button" data-caderno-close>${t('ui.caderno.fechar')}</button></footer></section>`;
+  document.body.appendChild(overlay);
+  const close = () => { overlay.remove(); _cadernoFoco?.focus?.(); _cadernoFoco = null; };
+  overlay.querySelectorAll('[data-caderno-close]').forEach(b => b.onclick = close);
+  overlay.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
+  });
+  overlay.querySelector('[data-caderno-close]').focus();
+}
+GS.on('cadernoEstado', _mostrarCaderno);
+
 function _solicitarDiarioAventureiros(returnFocus=_adventurerDiaryReturnFocus){
   if(returnFocus)_adventurerDiaryReturnFocus=returnFocus;
   _renderAdventurerDiaryLoading(false);
@@ -2649,6 +2690,13 @@ function _refreshCityLocation(msg){
     cityHost.appendChild(nav);
   }
   nav.style.display = 'none';
+  let caderno = cityHost.querySelector('#city-caderno');
+  if(!caderno){
+    caderno = document.createElement('button'); caderno.id = 'city-caderno'; caderno.type = 'button';
+    caderno.onclick = () => { _cadernoFoco = caderno; GS.abrirCaderno(); };
+    cityHost.appendChild(caderno);
+  }
+  caderno.textContent = t('ui.caderno.botao');   // acompanha a troca de idioma
   let caravanEdit = cityHost.querySelector('#city-caravan-edit');
   if(!caravanEdit){
     caravanEdit = document.createElement('button'); caravanEdit.id = 'city-caravan-edit'; caravanEdit.type = 'button';
