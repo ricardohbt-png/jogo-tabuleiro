@@ -37962,6 +37962,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self._matar_no_abismo(alvo)
 
     def _apply_gear_effect(self, p, item, equipping):
+        if equipping and isinstance(item, dict):
+            item.pop("novo", None)   # equipado = já visto
         if equipping and self._quiver_capacity(item):
             item["quiver_token"] = os.urandom(16).hex()
         if equipping and self._is_utility_belt_item(item):
@@ -38367,10 +38369,25 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         return True
 
     def _route_acquired_item(self, p, item):
+        bag = p.get("bag")
+        antes = len(bag) if isinstance(bag, list) else 0
         resultado = self._route_acquired_item_impl(p, item)
         if resultado in ("bag", "equipped"):
             self._stats_item_recolhido(p)
+        # Item recém-chegado à bolsa ganha o ponto "novo" até o jogador vê-lo.
+        if resultado == "bag" and isinstance(bag, list) and len(bag) > antes and isinstance(bag[-1], dict):
+            bag[-1]["novo"] = True
         return resultado
+
+    async def handle_item_visto(self, pid, index):
+        """O jogador viu o item recém-chegado: tira o ponto "novo". Ação livre."""
+        p = self.players.get(pid)
+        bag = (p or {}).get("bag") or []
+        if not isinstance(index, int) or isinstance(index, bool) or not 0 <= index < len(bag):
+            return
+        item = bag[index]
+        if isinstance(item, dict) and item.pop("novo", None):
+            await self.push_state_or_city()
 
     def _route_acquired_item_impl(self, p, item):
         """Consumíveis elegíveis priorizam cintos equipados; demais itens seguem
@@ -70359,6 +70376,8 @@ async def handler(ws):
                 elif t == "reorder_bag":
                     if room: await room.handle_reorder_bag(
                         pid, _num(msg.get("from_index")), _num(msg.get("to_index"), 0))
+                elif t == "item_visto":
+                    if room: await room.handle_item_visto(pid, msg.get("index"))
                 elif t == "alternar_favorito":
                     if room: await room.handle_alternar_favorito(
                         pid, msg.get("source"), msg.get("index"), msg.get("slot_key"))

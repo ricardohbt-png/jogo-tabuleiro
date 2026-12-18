@@ -2887,6 +2887,7 @@ const GS = (() => {
   }
   function reorderBag(fromIndex, toIndex) { send({ type: 'reorder_bag', from_index: fromIndex, to_index: toIndex }); }
   function ordenarBolsa() { send({ type: 'ordenar_bolsa' }); }
+  function itemVisto(index) { send({ type: 'item_visto', index }); }
   // Favorito: source 'bag' → ref = índice; 'gear' → ref = slotKey.
   function alternarFavorito(source, ref) {
     if (source === 'bag') send({ type: 'alternar_favorito', source: 'bag', index: ref });
@@ -4033,6 +4034,33 @@ const GS = (() => {
       });
     }
     return rows;
+  }
+
+  // ── Raridade do item (cor da borda no inventário) ────────────────────────────
+  // 1) O texto "Raridade: X" da descrição (autorado nos itens mágicos) manda;
+  // 2) senão, o preço (o maior entre price/buy_price/preco) define a faixa.
+  // Devolve 'comum' | 'incomum' | 'rara' | 'muito_rara' | 'lendaria' (ou null).
+  const _RARIDADE_TEXTO = [
+    [/(lend[aá]ri[ao]|legendary)/i, 'lendaria'],
+    [/(muito\s+rar[ao]|very\s+rare)/i, 'muito_rara'],
+    [/(rar[ao]|rare)/i, 'rara'],
+    [/(incomum|uncommon)/i, 'incomum'],
+    [/(comum|common)/i, 'comum'],
+  ];
+  function raridadeDoItem(item){
+    if(!item) return null;
+    const desc = String(item.descricao || item.description || item.desc || '');
+    const m = /(?:Raridade|Rarity):\s*([A-Za-zÀ-ÿ ]+?)[.\n]/.exec(desc);
+    if(m){
+      for(const [re, id] of _RARIDADE_TEXTO) if(re.test(m[1])) return id;
+    }
+    const preco = Math.max(Number(item.price) || 0, Number(item.buy_price) || 0, Number(item.preco) || 0);
+    if(!preco) return null;
+    if(preco >= 2500) return 'lendaria';
+    if(preco >= 600)  return 'muito_rara';
+    if(preco >= 150)  return 'rara';
+    if(preco >= 40)   return 'incomum';
+    return 'comum';
   }
 
   // ── Comparar com o equipado (instâncias reais do servidor) ───────────────────
@@ -5362,6 +5390,8 @@ const GS = (() => {
     offHandBlockedByTwoHanded,
     compareItemStats,
     statsDoItem,
+    raridadeDoItem,
+    itemVisto,
     compararEquipamento,
     isDagger,
     isOffhandWeapon,
