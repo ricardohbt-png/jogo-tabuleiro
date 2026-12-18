@@ -1064,6 +1064,14 @@ window.LANG_ERROS = {
   "erro.transferencia_destino_invalido": {"en":"That hero cannot receive the item.","pt":"Esse herói não pode receber o item."},
   "erro.transferencia_precisa_adjacente": {"en":"Both heroes must be adjacent to pass an item.","pt":"Os dois heróis precisam estar adjacentes para passar um item."},
   "erro.transferencia_bolsa_cheia": {"en":"The other hero's bag is full.","pt":"A bolsa do outro herói está cheia."},
+  "erro.item_favorito_nao_pode_vender": {
+    "pt": "Item favorito: tire a estrela (Alt+clique) para poder vendê-lo.",
+    "en": "Favorite item: remove the star (Alt+click) before selling it."
+  },
+  "erro.item_favorito_nao_pode_largar": {
+    "pt": "Item favorito: tire a estrela (Alt+clique) para poder largá-lo.",
+    "en": "Favorite item: remove the star (Alt+click) before dropping it."
+  },
   "erro.item_nao_encontrado": {
     "en": "Item not found.",
     "pt": "Item não encontrado."

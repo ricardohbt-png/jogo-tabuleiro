@@ -2887,6 +2887,11 @@ const GS = (() => {
   }
   function reorderBag(fromIndex, toIndex) { send({ type: 'reorder_bag', from_index: fromIndex, to_index: toIndex }); }
   function ordenarBolsa() { send({ type: 'ordenar_bolsa' }); }
+  // Favorito: source 'bag' → ref = índice; 'gear' → ref = slotKey.
+  function alternarFavorito(source, ref) {
+    if (source === 'bag') send({ type: 'alternar_favorito', source: 'bag', index: ref });
+    else                  send({ type: 'alternar_favorito', source: 'gear', slot_key: ref });
+  }
   function juntarLaminas(origem, destino) { send({type:'juntar_laminas', origem, destino}); }
   function mesmaPilhaLaminas(a, b) {
     if (!a || !b || a.id !== 'laminas_riposta' || b.id !== 'laminas_riposta'
@@ -5336,6 +5341,7 @@ const GS = (() => {
     repairItem,
     reorderBag,
     ordenarBolsa,
+    alternarFavorito,
     juntarLaminas,
     mesmaPilhaLaminas,
     juntarMunicao,         // sender: junta duas pilhas de munição iguais

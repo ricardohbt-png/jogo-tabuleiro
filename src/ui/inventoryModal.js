@@ -174,6 +174,11 @@ const InventoryModal = (() => {
 .inv-slot-emoji,.inv-bagslot-emoji{display:flex;align-items:center;justify-content:center;width:100%;height:100%;}
 .inv-slot-emoji img,.inv-bagslot-emoji img{width:90%;height:90%;object-fit:contain;display:block;}
 .inv-slot-emoji img,.inv-bagslot-emoji img,.storage-slot-icon img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;pointer-events:none;}
+.inv-fav-star{position:absolute;left:2px;top:1px;z-index:5;font-size:12px;line-height:1;pointer-events:none;
+  filter:drop-shadow(0 0 2px #000);}
+.inv-bagfav{flex:0 0 auto;padding:5px 8px;border:1px solid #9c783a;border-radius:5px;background:#2a1a0d;color:#ffe5a4;
+  font:12px Georgia,serif;cursor:pointer;}
+.inv-bagfav.on{background:#7a5a12;border-color:#ffe08a;box-shadow:0 0 8px rgba(255,224,138,.6);}
 .inv-ammo-count{position:absolute;right:-5px;bottom:-5px;z-index:5;min-width:19px;height:19px;padding:0 4px;
   display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid #ffe29a;border-radius:10px;
   background:#3b2410;color:#fff0bd;font:700 11px/1 Georgia,serif;box-shadow:0 1px 4px rgba(0,0,0,.9);pointer-events:none;}
@@ -303,6 +308,16 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     // A miniatura não pode virar o objeto do gesto nativo do navegador no
     // celular; o slot pai é que participa do arrastar-e-soltar.
     return typeof html === 'string' ? html.replace(/<img\b/gi, '<img draggable="false"') : html;
+  }
+
+  // Favorito: a estrela no canto do espaço; o item não pode ser vendido nem largado.
+  function _estrelaHTML(item){
+    return item && item.favorito ? '<span class="inv-fav-star" aria-hidden="true">⭐</span>' : '';
+  }
+  let _modoFavorito = false;
+  function _alternarFavoritoNoSlot(origem, ref){
+    if(_readOnly || typeof GS === 'undefined' || !GS.alternarFavorito) return;
+    GS.alternarFavorito(origem, ref);
   }
 
   function _ammoCountBadgeHTML(item){
@@ -634,7 +649,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
                  : item ? _itemDisplayName(item) : _slotLabel(cfg.key);
       slot.innerHTML = blocked
         ? `<span class="inv-slot-blocked-x">✕</span>`
-        : item ? `<span class="inv-slot-emoji">${_itemIconHTML(item, cfg.empty)}</span>${_ammoCountBadgeHTML(item)}`
+        : item ? `<span class="inv-slot-emoji">${_itemIconHTML(item, cfg.empty)}</span>${_ammoCountBadgeHTML(item)}${_estrelaHTML(item)}`
                : `<span class="inv-slot-emoji inv-slot-empty-icon">${cfg.empty}</span>`;
       if(item && cfg.key === 'weapon' && typeof _poisonChargeDropsHTML === 'function')
         slot.insertAdjacentHTML('beforeend', _poisonChargeDropsHTML(player));
@@ -645,7 +660,10 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
           _wireTooltip(slot, item.id, null, item);
       }
       if(_selected && _selected.kind === 'gear' && _selected.slotKey === cfg.key) slot.classList.add('selected');
-      if(!_readOnly) slot.onclick = () => _onGearSlotClick(cfg.key, blocked);
+      if(!_readOnly) slot.onclick = (e) => {
+        if(item && !blocked && (e?.altKey || _modoFavorito)){ _alternarFavoritoNoSlot('gear', cfg.key); return; }
+        _onGearSlotClick(cfg.key, blocked);
+      };
       if(!_readOnly && !blocked){
         if(item){
           slot.draggable = true;
@@ -931,6 +949,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     return `<div class="inv-bagtools">
       <input class="inv-bagsearch" type="search" autocomplete="off" spellcheck="false" placeholder="${t('ui.inv.buscar_bolsa')}" aria-label="${t('ui.inv.buscar_bolsa')}" value="${_esc(_bagQuery)}">
       <button type="button" class="inv-bagsort" title="${t('ui.inv.ordenar_bolsa_dica')}">${t('ui.inv.ordenar_bolsa')}</button>
+      <button type="button" class="inv-bagfav${_modoFavorito ? ' on' : ''}" title="${t('ui.inv.favorito_dica')}" aria-pressed="${_modoFavorito}">⭐</button>
     </div>`;
   }
   function _esc(s){
@@ -963,6 +982,10 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     if(!tools) return;
     const input = tools.querySelector('.inv-bagsearch');
     input.addEventListener('input', () => { _bagQuery = input.value; _applyBagSearch(overlay); });
+    tools.querySelector('.inv-bagfav').addEventListener('click', () => {
+      _modoFavorito = !_modoFavorito;
+      refresh();
+    });
     tools.querySelector('.inv-bagsort').addEventListener('click', () => {
       if(typeof GS !== 'undefined' && GS.ordenarBolsa) GS.ordenarBolsa();
     });
@@ -989,7 +1012,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
       }
       slot.title = item ? _itemDisplayName(item) : t('ui.inv.espaco_vazio');
       if(item) slot.dataset.nome = _itemDisplayName(item);   // a busca lê daqui (o tooltip limpa o title)
-      slot.innerHTML = item ? `<span class="inv-bagslot-emoji">${_itemIconHTML(item, '📦')}</span>${_ammoCountBadgeHTML(item)}` : '';
+      slot.innerHTML = item ? `<span class="inv-bagslot-emoji">${_itemIconHTML(item, '📦')}</span>${_ammoCountBadgeHTML(item)}${_estrelaHTML(item)}` : '';
       const action = _bagActionState(item, player);
       const { isScroll, isConsumable, isArremessavel, podeUsar, podeConjurar, podeArremessar } = action;
       // Arremessáveis de bolsa (frasco_oleo/fogo_grego): clique direito abre a mira.
@@ -1012,7 +1035,9 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
       if(!_readOnly){
         // Dois cliques/toques rápidos equipam automaticamente (ou usam um
         // consumível). Um toque isolado preserva a seleção/movimentação.
-        slot.onclick = () => {
+        slot.onclick = (e) => {
+          // Alt+clique (ou o modo ⭐ da barra da bolsa) marca/desmarca favorito.
+          if(item && (e?.altKey || _modoFavorito)){ _alternarFavoritoNoSlot('bag', i); return; }
           if(item && _isCarta(item)){
             _lastBagPress = null;
             _activateBagItem(i);
@@ -1526,7 +1551,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     }
     // Item da bolsa que cabe em algum espaço: lembra o atalho de equipar.
     if(Array.isArray(comparacoes) && comparacoes.length && !_readOnly && !_storageCtx){
-      html += `<div style="padding:6px 14px;border-top:1px solid #c8a95133;color:#8a7a5a;font-size:10px;">${t('ui.inv.dica_equipar_direito')}</div>`;
+      html += `<div style="padding:6px 14px;border-top:1px solid #c8a95133;color:#8a7a5a;font-size:10px;">${t('ui.inv.dica_equipar_direito')}<br>${t('ui.inv.dica_favorito')}</div>`;
     }
     tooltipEl.innerHTML = html;
     tooltipEl.style.borderColor = (typeof corBordaPorPreco === 'function') ? corBordaPorPreco(item.preco) : '#c8a951';

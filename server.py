@@ -23137,6 +23137,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if _slot_venda in GEAR_SLOTS and self._slot_travado_por_maldicao(p, _slot_venda):
             await self.send_to(pid, {"type": "error", "msg": self.MSG_ITEM_PRESO}); return
 
+        if self._item_favorito(self._item_do_slot_de_venda(p, item_slot)):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.item_favorito_nao_pode_vender")}); return
+
         log = ""
 
         if item_slot == "weapon":
@@ -38659,6 +38662,51 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         bag.insert(to_index, item)
         await self.push_state_or_city()
 
+    @staticmethod
+    def _item_favorito(item):
+        return isinstance(item, dict) and bool(item.get("favorito"))
+
+    async def handle_alternar_favorito(self, pid, source, index=None, slot_key=None):
+        """Marca/desmarca um item (da bolsa ou equipado) como favorito. Favorito não
+        pode ser vendido nem largado no chão; a marca anda com o item (equipar,
+        guardar, passar a outro herói). Ação livre."""
+        p = self.players.get(pid)
+        if not p:
+            return
+        if source == "bag":
+            bag = p.get("bag") or []
+            if not isinstance(index, int) or isinstance(index, bool) or not 0 <= index < len(bag):
+                await self.send_to(pid, {"type": "error", "msg": T("erro.slot_de_inventario_invalido")}); return
+            item = bag[index]
+        elif source == "gear":
+            item = (p.get("gear") or {}).get(slot_key) if slot_key in GEAR_SLOTS else None
+            if not item or item.get("id") == "unarmed":
+                await self.send_to(pid, {"type": "error", "msg": T("erro.nada_equipado_nesse_slot")}); return
+        else:
+            return
+        if not isinstance(item, dict):
+            return
+        if item.get("favorito"):
+            item.pop("favorito", None)
+        else:
+            item["favorito"] = True
+        await self.push_state_or_city()
+
+    @staticmethod
+    def _item_do_slot_de_venda(p, item_slot):
+        """O item que `shop_sell` venderia para esse `item_slot` (ou None)."""
+        key = {"acc1": "item1", "acc2": "item2"}.get(item_slot, item_slot)
+        if key in GEAR_SLOTS:
+            return (p.get("gear") or {}).get(key)
+        if isinstance(item_slot, str) and item_slot.startswith("bag_"):
+            try:
+                i = int(item_slot.split("_")[1])
+            except (ValueError, IndexError):
+                return None
+            bag = p.get("bag") or []
+            return bag[i] if 0 <= i < len(bag) else None
+        return None
+
     _ORDEM_BOLSA = {"weapon": 0, "armor": 1, "off_hand": 2, "head": 3, "boots": 4,
                     "ring": 5, "item": 6, "bag": 7}
 
@@ -39465,6 +39513,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             item = p["gear"][slot_key]
         else:
             return
+        if self._item_favorito(item):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.item_favorito_nao_pode_largar")}); return
         tile = self._free_drop_tile_near(p["pos"])
         if tile is None:
             await self.send_to(pid, {"type": "error", "msg": T("erro.sem_espaco_adjacente_para_largar")}); return
@@ -70309,6 +70359,9 @@ async def handler(ws):
                 elif t == "reorder_bag":
                     if room: await room.handle_reorder_bag(
                         pid, _num(msg.get("from_index")), _num(msg.get("to_index"), 0))
+                elif t == "alternar_favorito":
+                    if room: await room.handle_alternar_favorito(
+                        pid, msg.get("source"), msg.get("index"), msg.get("slot_key"))
                 elif t == "ordenar_bolsa":
                     if room: await room.handle_ordenar_bolsa(pid)
                 elif t == "juntar_municao":

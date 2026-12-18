@@ -38,6 +38,10 @@ em `src/lang/interface.js`.
 
 O controle **Tamanho da interface** em Acessibilidade altera a raiz tipográfica de celulares (85–125%, passos de 5%), guardada localmente em `lfh_mobile_ui_scale`. Isso redimensiona a tipografia e medidas CSS em `rem`; não altera o canvas nem o zoom do tabuleiro. `game.css` limita diálogos móveis à altura dinâmica (`dvh`) menos as áreas seguras, contém o overscroll e habilita rolagem inercial nos painéis e gavetas principais. Leve móvel controla resolução/efeitos gráficos separadamente da escala de interface.
 
+### Itens favoritos (2026-12-18)
+
+Um item da bolsa ou equipado pode ganhar uma estrela (`favorito: true` na própria instância, então a marca acompanha o item ao equipar, guardar no baú ou passar a outro herói e persiste no save). **Favorito não pode ser vendido nem largado no chão**: `handle_shop_sell` (`_item_do_slot_de_venda`) e `handle_drop_item` recusam com `erro.item_favorito_nao_pode_vender`/`_largar`; guardar no baú e dar a um aliado continuam livres. Marcar/desmarcar é `alternar_favorito {source:'bag'|'gear', index|slot_key}` (`GS.alternarFavorito`, `handle_alternar_favorito`, ação livre; o desarmado não vira favorito). No inventário: **Alt+clique** no espaço, ou o botão ⭐ da barra da bolsa (`_modoFavorito`: enquanto ligado, cada clique marca/desmarca; serve para tela tátil). A estrela aparece no canto do espaço (`_estrelaHTML`) e a lista de venda da loja troca o botão Vender por ⭐. Teste: `python -X utf8 tools/test_favorito.py`.
+
 ### Equipar rápido com o clique direito (2026-12-18)
 
 No computador, o clique direito num item da bolsa primeiro tenta **usar/ativar** (`_activateBagItem`: poção, pergaminho, arremessável) e, se o item não é de uso, **equipa na hora** pelo mesmo equipar rápido do duplo clique (`_quickEquipOrUseBagItem` → `quick_equip_from_bag`: o item que sai volta ao mesmo espaço da bolsa; bota em voo pede confirmação). Dentro do baú e em fichas somente-leitura nada muda. Em tela tátil o gesto segue sendo o duplo toque. O tooltip de item equipável da bolsa mostra a dica `ui.inv.dica_equipar_direito`.
