@@ -28,6 +28,7 @@ const sandbox = {
   _renderAcaoChamadoInverno: () => '',
   _renderAcaoTempestade: () => '',
   _renderAcoesEncerrarMagias: () => '',
+  _renderAcoesBastaoInverno: () => '',
   _labelCirculo: id => id,
   t: key => key,
   GS: {gameState: {round: 1}},

@@ -9283,8 +9283,18 @@ def _gilded_catalog_weapon_icon(source_icon):
     return _candidate if os.path.isfile(_absolute) else source_icon
 
 
+def _arma_brilha(weapon):
+    """Só arma mágica ganha o brilho dourado. Nas criadas no editor, que não têm
+    a marca, bônus ou poder próprio contam como mágica; material (damasco,
+    obsidiana...) não conta."""
+    return bool(weapon.get("magical") or (weapon.get("custom") and any(
+        weapon.get(k) for k in ("atk_bonus", "damage_bonus", "extra_damages", "granted_ability"))))
+
+
 # Gold-glow copies keep the existing weapon compositions and leave source PNGs intact.
 for _catalog_weapon in SHOP_WEAPONS:
+    if not (_arma_brilha(_catalog_weapon) or _arma_brilha(WEAPONS.get(_catalog_weapon["id"], {}))):
+        continue
     _catalog_weapon_icon = _catalog_weapon.get("icon") or f"assets/itens/{_catalog_weapon['id']}.png"
     _gilded_icon = _gilded_catalog_weapon_icon(_catalog_weapon_icon)
     if _gilded_icon != _catalog_weapon_icon:
@@ -72531,10 +72541,9 @@ def _custom_weapon_combat_dict(item):
             "granted_ability", "corrosao_resistente", "corrosao_niveis_penalidade",
             "material", "ammo", "reach", "range", "throw_range", "maldicao_id", "maldicao_prende",
             "extra_attack_on_crit_min_nat") if k in item}
-    out["icon"] = _gilded_catalog_weapon_icon(
-        item.get("icon") or f"assets/itens/{item['id']}.png"
-    )
+    icone = item.get("icon") or f"assets/itens/{item['id']}.png"
     out["custom"] = True
+    out["icon"] = _gilded_catalog_weapon_icon(icone) if _arma_brilha({**item, "custom": True}) else icone
     return out
 
 def _custom_weapon_inventory_dict(item):
@@ -72543,9 +72552,6 @@ def _custom_weapon_inventory_dict(item):
            "item_slot": "weapon", "effect": "atk", "value": 0, "custom": True,
            "price": item["price"], "descricao": _descricao_arma_catalogo(item)}
     inv.update(_custom_weapon_combat_dict(item))
-    inv["icon"] = inv.get("icon") or _gilded_catalog_weapon_icon(
-        item.get("icon") or f"assets/itens/{item['id']}.png"
-    )
     if item["allowed_classes"]:
         inv["allowed_classes"] = list(item["allowed_classes"])
     return inv

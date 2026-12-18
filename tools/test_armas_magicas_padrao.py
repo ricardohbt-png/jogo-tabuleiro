@@ -31,7 +31,8 @@ def _source_id(item):
 def main():
     for weapon in server.SHOP_WEAPONS:
         icon = weapon.get("icon") or f"assets/itens/{weapon['id']}.png"
-        assert "assets/itens/magicas/armas/" in icon.replace("\\", "/"), (weapon["id"], icon)
+        magica = server._arma_brilha(weapon) or server._arma_brilha(server.WEAPONS.get(weapon["id"], {}))
+        assert ("assets/itens/magicas/armas/" in icon.replace("\\", "/")) == magica, (weapon["id"], icon)
         assert Path(ROOT / icon).is_file(), (weapon["id"], icon)
 
     assert len(VARIANTS) == 75, len(VARIANTS)

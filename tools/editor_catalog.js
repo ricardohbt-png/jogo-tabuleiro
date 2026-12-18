@@ -11913,7 +11913,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/sword_0ec8b99182_dourada.png",
+      "icon": "assets/itens/sword.png",
       "corrosion_max": 2,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -12020,7 +12020,6 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/dagger_0131775c8c_dourada.png",
       "throw_range": 3,
       "categoria": "perfurante",
       "descricao": "Adaga: 1d4 de dano perfurante, usando Força ou Destreza. Também pode ser arremessada até 3 casas. Pode ser usada na mão secundária para um ataque extra, substituindo o escudo."
@@ -12032,7 +12031,6 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/chicote_457d3d73e9_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12049,7 +12047,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d4",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/hand_crossbow_1d91117fa7_dourada.png",
       "range": 4,
       "categoria": "perfurante",
       "descricao": "Besta de Mão: 1d4 de dano perfurante, usando Destreza. Alcance: 4 casas em linha reta."
@@ -12060,7 +12057,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/besta_do_duelista_46d2109a56_dourada.png",
+      "icon": "assets/itens/besta_do_duelista.png",
       "range": 4,
       "categoria": "perfurante",
       "descricao": "Besta do Duelista: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Disparo Duplo quando pareada com outra Besta de Mão ou Besta do Duelista."
@@ -12071,7 +12068,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_993a9dbb17_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12089,7 +12085,6 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens/magicas/armas/catalogo/bordao_d6cab6b0e2_dourada.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -12107,7 +12102,6 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens/magicas/armas/catalogo/cajado_madeira_bca1eba42a_dourada.png",
       "reach": "cajado",
       "categoria": "contundente",
       "descricao": "Cajado de Madeira: 1d6 de dano contundente, usando Força ou Destreza. Alcance: qualquer casa adjacente."
@@ -12119,7 +12113,6 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens/magicas/armas/catalogo/staff_44eecb37db_dourada.png",
       "allowed_classes": [
         "mage",
         "cleric",
@@ -12138,7 +12131,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/maca_ddec4113a0_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12155,7 +12147,6 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/shortsword_3f1c494d6f_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12172,7 +12163,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🗡️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/rapieira_duelista_bc885ca1d4_dourada.png",
+      "icon": "assets/itens/rapieira_duelista.png",
       "allowed_classes": [
         "bard"
       ],
@@ -12186,7 +12177,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_basico_28be2e5da2_dourada.png",
       "allowed_classes": [
         "warrior",
         "rogue",
@@ -12206,7 +12196,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/machadinha_arremesso_ana_255724f65d_dourada.png",
+      "icon": "assets/itens/machadinha_arremesso_ana.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -12225,7 +12215,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_curto_8a911530e0_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12242,7 +12231,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_composto_curto_14a19c100d_dourada.png",
+      "icon": "assets/itens/arco_composto_curto.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12260,7 +12249,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_ebfd5461bf_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12277,7 +12265,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_c2a15f8fd3_dourada.png",
+      "icon": "assets/itens/lanca_enorme.png",
       "reach": "lanca",
       "throw_range": 3,
       "categoria": "perfurante",
@@ -12289,7 +12277,6 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/longsword_809d1c26d0_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12304,7 +12291,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/longbow_6550b8d24c_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12319,7 +12305,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_composto_longo_33d27c3914_dourada.png",
+      "icon": "assets/itens/arco_composto_longo.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12335,7 +12321,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_bruto_do_combatente_0d3183c44b_dourada.png",
+      "icon": "assets/itens/arco_bruto_do_combatente.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12352,7 +12338,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/warhammer_9af1fc32ac_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -12368,7 +12353,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/besta_89c7ec1ec4_dourada.png",
       "allowed_classes": [
         "cleric",
         "rogue",
@@ -12387,7 +12371,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/besta_pesada_3681492db0_dourada.png",
+      "icon": "assets/itens/besta_pesada.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -12405,7 +12389,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/besta_repetidora_media_fa726bbde1_dourada.png",
+      "icon": "assets/itens/besta_repetidora_media.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -12425,7 +12409,7 @@ window.EDITOR_CATALOG = {
       "die": "1d8",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/besta_repetidora_poderosa_aba3288026_dourada.png",
+      "icon": "assets/itens/besta_repetidora_poderosa.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -12444,7 +12428,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/get_over_here_5142baa0c3_dourada.png",
+      "icon": "assets/itens/get_over_here.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12465,7 +12449,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/get_over_here_5142baa0c3_dourada.png",
+      "icon": "assets/itens/get_over_here.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12486,7 +12470,6 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/mangual_d138ccd5f1_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -12503,7 +12486,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_9b16d66172_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12518,7 +12500,6 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/bastsword_3a66989149_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12534,7 +12515,6 @@ window.EDITOR_CATALOG = {
       "die": "1d12",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/machado_orc_84a616a1c1_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12550,7 +12530,6 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/alabarda_cf7705aa3f_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12566,7 +12545,6 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/espada2m_ac750681f9_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12582,7 +12560,6 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/marreta_01b66b994d_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12599,7 +12576,6 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/dagger_prata_131550f845_dourada.png",
       "corrosion_max": 2,
       "throw_range": 3,
       "categoria": "perfurante",
@@ -12614,7 +12590,6 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/chicote_prata_ae1843820b_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12634,7 +12609,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_prata_bdc2cc5d79_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12655,7 +12629,6 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens/magicas/armas/catalogo/bordao_prata_bc0a65d9ec_dourada.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -12675,7 +12648,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/maca_prata_987c31473f_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12695,7 +12667,6 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/shortsword_prata_8ebbc8a96e_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12715,7 +12686,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/sword_prata_760e996f1e_dourada.png",
+      "icon": "assets/itens/sword_prata.png",
       "corrosion_max": 2,
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 1,
@@ -12730,7 +12701,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🗡️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/rapieira_duelista_prata_af481debef_dourada.png",
+      "icon": "assets/itens/rapieira_duelista_prata.png",
       "allowed_classes": [
         "bard"
       ],
@@ -12747,7 +12718,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_basico_prata_18eab9b45f_dourada.png",
       "allowed_classes": [
         "warrior",
         "rogue",
@@ -12770,7 +12740,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/machadinha_ana_prata_67de1b838e_dourada.png",
+      "icon": "assets/itens/machadinha_ana_prata.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -12791,7 +12761,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_prata_cc0b372669_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12811,7 +12780,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_prata_c413a36bc8_dourada.png",
+      "icon": "assets/itens/lanca_enorme_prata.png",
       "corrosion_max": 2,
       "material": "metal",
       "reach": "lanca",
@@ -12827,7 +12796,6 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/longsword_prata_1489f03707_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12845,7 +12813,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/warhammer_prata_67cc675cc5_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -12864,7 +12831,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/gancho_corrente_prata_1e60e056cd_dourada.png",
+      "icon": "assets/itens/gancho_corrente_prata.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12888,7 +12855,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/gancho_escorpiao_superior_prata_d765399dcf_dourada.png",
+      "icon": "assets/itens/gancho_escorpiao_superior_prata.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -12912,7 +12879,6 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/mangual_prata_0c902b5baf_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -12932,7 +12898,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_prata_29143cb1db_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12950,7 +12915,6 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/bastsword_prata_98e9671be8_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12969,7 +12933,6 @@ window.EDITOR_CATALOG = {
       "die": "1d12",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/machado_orc_prata_e46b7b2257_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -12988,7 +12951,6 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/alabarda_prata_c5e530e490_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -13007,7 +12969,6 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/espada2m_prata_f442710d78_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -13026,7 +12987,6 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/marreta_prata_81dcbe4da4_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -13915,7 +13875,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/adaga_aco_damasco_e152eeb98f_dourada.png",
+      "icon": "assets/itens/adaga_aco_damasco.png",
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 2,
       "material": "metal",
@@ -13930,7 +13890,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_curta_aco_damasco_f83ed1e5c8_dourada.png",
+      "icon": "assets/itens/espada_curta_aco_damasco.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -13951,7 +13911,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/sword_aco_damasco_031b26bced_dourada.png",
+      "icon": "assets/itens/sword_aco_damasco.png",
       "corrosion_max": 3,
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 1,
@@ -13966,7 +13926,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_aco_damasco_023fbe6e6e_dourada.png",
+      "icon": "assets/itens/espada_longa_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -13985,7 +13945,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_aco_damasco_2f84d61b9d_dourada.png",
+      "icon": "assets/itens/espada_bastarda_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14005,7 +13965,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/espada_2m_aco_damasco_9095fd6856_dourada.png",
+      "icon": "assets/itens/espada_2m_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14024,7 +13984,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_ferro_aco_damasco_9e6307e839_dourada.png",
+      "icon": "assets/itens/machado_ferro_aco_damasco.png",
       "allowed_classes": [
         "warrior",
         "rogue",
@@ -14048,7 +14008,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/machadinha_arremesso_ana_aco_damasco_8a616fa663_dourada.png",
+      "icon": "assets/itens/machadinha_arremesso_ana_aco_damasco.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -14071,7 +14031,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_aco_damasco_e6729ea644_dourada.png",
+      "icon": "assets/itens/machado_duplo_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14091,7 +14051,7 @@ window.EDITOR_CATALOG = {
       "die": "1d12",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/machado_orc_aco_damasco_a4983da204_dourada.png",
+      "icon": "assets/itens/machado_orc_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14110,7 +14070,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/maca_aco_damasco_21a19d1bfa_dourada.png",
+      "icon": "assets/itens/maca_aco_damasco.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14175,7 +14135,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/martelo_guerra_aco_damasco_7d66d7d31f_dourada.png",
+      "icon": "assets/itens/martelo_guerra_aco_damasco.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -14195,7 +14155,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/mangual_aco_damasco_d4177810dd_dourada.png",
+      "icon": "assets/itens/mangual_aco_damasco.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -14217,7 +14177,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/marreta_aco_damasco_2a568ee06e_dourada.png",
+      "icon": "assets/itens/marreta_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14236,7 +14196,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_aco_damasco_028e13c973_dourada.png",
+      "icon": "assets/itens/lanca_curta_aco_damasco.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14257,7 +14217,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_aco_damasco_d93f171f10_dourada.png",
+      "icon": "assets/itens/lanca_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14278,7 +14238,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_aco_damasco_26e2979c3b_dourada.png",
+      "icon": "assets/itens/lanca_enorme_aco_damasco.png",
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 2,
       "material": "metal",
@@ -14295,7 +14255,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/alabarda_aco_damasco_557b43d34c_dourada.png",
+      "icon": "assets/itens/alabarda_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14314,7 +14274,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🗡️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/rapieira_duelista_aco_damasco_1207e809a7_dourada.png",
+      "icon": "assets/itens/rapieira_duelista_aco_damasco.png",
       "allowed_classes": [
         "bard"
       ],
@@ -14332,7 +14292,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/gancho_corrente_aco_damasco_47662b0eb7_dourada.png",
+      "icon": "assets/itens/gancho_corrente_aco_damasco.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14357,7 +14317,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/gancho_escorpiao_superior_aco_damasco_4408939364_dourada.png",
+      "icon": "assets/itens/gancho_escorpiao_superior_aco_damasco.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14382,7 +14342,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_curto_freixo_negro_9181843e42_dourada.png",
+      "icon": "assets/itens/arco_curto_freixo_negro.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14403,7 +14363,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_composto_curto_freixo_negro_edb1fc2187_dourada.png",
+      "icon": "assets/itens/arco_composto_curto_freixo_negro.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14425,7 +14385,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_longo_freixo_negro_2c71acba69_dourada.png",
+      "icon": "assets/itens/arco_longo_freixo_negro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14444,7 +14404,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_composto_longo_freixo_negro_e784f0754c_dourada.png",
+      "icon": "assets/itens/arco_composto_longo_freixo_negro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14464,7 +14424,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_bruto_combatente_freixo_negro_7b3e5c575c_dourada.png",
+      "icon": "assets/itens/arco_bruto_combatente_freixo_negro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14485,7 +14445,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d4",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/besta_mao_freixo_negro_e1fc7512e2_dourada.png",
+      "icon": "assets/itens/besta_mao_freixo_negro.png",
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 2,
       "material": "madeira",
@@ -14500,7 +14460,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/besta_duelista_freixo_negro_ef7192732c_dourada.png",
+      "icon": "assets/itens/besta_duelista_freixo_negro.png",
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 2,
       "material": "madeira",
@@ -14515,7 +14475,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/besta_freixo_negro_ef8587104b_dourada.png",
+      "icon": "assets/itens/besta_freixo_negro.png",
       "allowed_classes": [
         "cleric",
         "rogue",
@@ -14538,7 +14498,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/besta_pesada_freixo_negro_85de9f9df7_dourada.png",
+      "icon": "assets/itens/besta_pesada_freixo_negro.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -14560,7 +14520,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/besta_repetidora_patrulha_freixo_negro_d050fc00f0_dourada.png",
+      "icon": "assets/itens/besta_repetidora_patrulha_freixo_negro.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -14584,7 +14544,7 @@ window.EDITOR_CATALOG = {
       "die": "1d8",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/besta_repetidora_guerra_freixo_negro_ecc7ca32a8_dourada.png",
+      "icon": "assets/itens/besta_repetidora_guerra_freixo_negro.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -14609,7 +14569,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/adaga_obsidiana_ferro_c35bc5550f_dourada.png",
+      "icon": "assets/itens/adaga_obsidiana_ferro.png",
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -14625,7 +14585,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_curta_obsidiana_ferro_f3bf3cf8eb_dourada.png",
+      "icon": "assets/itens/espada_curta_obsidiana_ferro.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14647,7 +14607,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/sword_obsidiana_ferro_92164faf1d_dourada.png",
+      "icon": "assets/itens/sword_obsidiana_ferro.png",
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -14662,7 +14622,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_obsidiana_ferro_7372ef5932_dourada.png",
+      "icon": "assets/itens/espada_longa_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14682,7 +14642,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_obsidiana_ferro_9cf60af6b1_dourada.png",
+      "icon": "assets/itens/espada_bastarda_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14703,7 +14663,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/espada_2m_obsidiana_ferro_77481e6918_dourada.png",
+      "icon": "assets/itens/espada_2m_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14723,7 +14683,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_obsidiana_ferro_48d82470f4_dourada.png",
+      "icon": "assets/itens/machado_obsidiana_ferro.png",
       "allowed_classes": [
         "warrior",
         "rogue",
@@ -14748,7 +14708,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/machadinha_arremesso_ana_obsidiana_ferro_4098e841fe_dourada.png",
+      "icon": "assets/itens/machadinha_arremesso_ana_obsidiana_ferro.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -14771,7 +14731,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_obsidiana_ferro_6783df05de_dourada.png",
+      "icon": "assets/itens/machado_duplo_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14792,7 +14752,7 @@ window.EDITOR_CATALOG = {
       "die": "1d12",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/machado_orc_obsidiana_ferro_b7d98c74fd_dourada.png",
+      "icon": "assets/itens/machado_orc_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14812,7 +14772,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/maca_obsidiana_ferro_9350d68bc0_dourada.png",
+      "icon": "assets/itens/maca_obsidiana_ferro.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14880,7 +14840,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/martelo_guerra_obsidiana_ferro_f3919f6c5c_dourada.png",
+      "icon": "assets/itens/martelo_guerra_obsidiana_ferro.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -14901,7 +14861,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/mangual_obsidiana_ferro_62e42a3595_dourada.png",
+      "icon": "assets/itens/mangual_obsidiana_ferro.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -14924,7 +14884,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/marreta_obsidiana_ferro_c505893198_dourada.png",
+      "icon": "assets/itens/marreta_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14944,7 +14904,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_obsidiana_ferro_974d0f93d4_dourada.png",
+      "icon": "assets/itens/lanca_curta_obsidiana_ferro.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -14966,7 +14926,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_obsidiana_ferro_9a22cbc473_dourada.png",
+      "icon": "assets/itens/lanca_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -14988,7 +14948,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_obsidiana_ferro_264311f552_dourada.png",
+      "icon": "assets/itens/lanca_enorme_obsidiana_ferro.png",
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -15006,7 +14966,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/alabarda_obsidiana_ferro_d81d3b64f9_dourada.png",
+      "icon": "assets/itens/alabarda_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15026,7 +14986,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🗡️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/rapieira_duelista_obsidiana_ferro_b4871bf388_dourada.png",
+      "icon": "assets/itens/rapieira_duelista_obsidiana_ferro.png",
       "allowed_classes": [
         "bard"
       ],
@@ -15045,7 +15005,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/gancho_corrente_obsidiana_ferro_92aad622b5_dourada.png",
+      "icon": "assets/itens/gancho_corrente_obsidiana_ferro.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15071,7 +15031,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/gancho_escorpiao_superior_obsidiana_ferro_b63674d657_dourada.png",
+      "icon": "assets/itens/gancho_escorpiao_superior_obsidiana_ferro.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15097,7 +15057,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_curto_cedro_rubro_8aebb47b34_dourada.png",
+      "icon": "assets/itens/arco_curto_cedro_rubro.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15119,7 +15079,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_composto_curto_cedro_rubro_d307047296_dourada.png",
+      "icon": "assets/itens/arco_composto_curto_cedro_rubro.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15142,7 +15102,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_longo_cedro_rubro_a0f4bb5aae_dourada.png",
+      "icon": "assets/itens/arco_longo_cedro_rubro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15162,7 +15122,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_composto_longo_cedro_rubro_b95db41fc1_dourada.png",
+      "icon": "assets/itens/arco_composto_longo_cedro_rubro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15183,7 +15143,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_bruto_combatente_cedro_rubro_2a11d25196_dourada.png",
+      "icon": "assets/itens/arco_bruto_combatente_cedro_rubro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15205,7 +15165,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d4",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/besta_mao_cedro_rubro_4ded46bc2c_dourada.png",
+      "icon": "assets/itens/besta_mao_cedro_rubro.png",
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -15221,7 +15181,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/besta_duelista_cedro_rubro_092a9a00be_dourada.png",
+      "icon": "assets/itens/besta_duelista_cedro_rubro.png",
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -15237,7 +15197,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/besta_cedro_rubro_0867e4a3c9_dourada.png",
+      "icon": "assets/itens/besta_cedro_rubro.png",
       "allowed_classes": [
         "cleric",
         "rogue",
@@ -15261,7 +15221,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/besta_pesada_cedro_rubro_8de77b5947_dourada.png",
+      "icon": "assets/itens/besta_pesada_cedro_rubro.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -15284,7 +15244,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/besta_repetidora_patrulha_cedro_rubro_825c92a0f6_dourada.png",
+      "icon": "assets/itens/besta_repetidora_patrulha_cedro_rubro.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -15309,7 +15269,7 @@ window.EDITOR_CATALOG = {
       "die": "1d8",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/besta_repetidora_guerra_cedro_rubro_5849a12990_dourada.png",
+      "icon": "assets/itens/besta_repetidora_guerra_cedro_rubro.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -15335,7 +15295,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/adaga_liga_titanio_9fe11538c6_dourada.png",
+      "icon": "assets/itens/adaga_liga_titanio.png",
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 3,
       "material": "metal",
@@ -15349,7 +15309,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_curta_liga_titanio_e7e2a1ecfd_dourada.png",
+      "icon": "assets/itens/espada_curta_liga_titanio.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15369,7 +15329,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/sword_liga_titanio_b6f4a0d9a8_dourada.png",
+      "icon": "assets/itens/sword_liga_titanio.png",
       "corrosion_max": 4,
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 1,
@@ -15383,7 +15343,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_liga_titanio_aae89f5257_dourada.png",
+      "icon": "assets/itens/espada_longa_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15401,7 +15361,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_liga_titanio_e7cca33e18_dourada.png",
+      "icon": "assets/itens/espada_bastarda_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15420,7 +15380,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/espada_2m_liga_titanio_6b6de20d7a_dourada.png",
+      "icon": "assets/itens/espada_2m_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15438,7 +15398,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_liga_titanio_246452f514_dourada.png",
+      "icon": "assets/itens/machado_liga_titanio.png",
       "allowed_classes": [
         "warrior",
         "rogue",
@@ -15461,7 +15421,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/machadinha_arremesso_ana_liga_titanio_c6d8778805_dourada.png",
+      "icon": "assets/itens/machadinha_arremesso_ana_liga_titanio.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -15483,7 +15443,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_liga_titanio_8194c71fa2_dourada.png",
+      "icon": "assets/itens/machado_duplo_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15502,7 +15462,7 @@ window.EDITOR_CATALOG = {
       "die": "1d12",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/machado_orc_liga_titanio_6533a35f51_dourada.png",
+      "icon": "assets/itens/machado_orc_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15520,7 +15480,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/maca_liga_titanio_f75dcf43f3_dourada.png",
+      "icon": "assets/itens/maca_liga_titanio.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15582,7 +15542,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/martelo_guerra_liga_titanio_22aa036a35_dourada.png",
+      "icon": "assets/itens/martelo_guerra_liga_titanio.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -15601,7 +15561,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/mangual_liga_titanio_955c987791_dourada.png",
+      "icon": "assets/itens/mangual_liga_titanio.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -15622,7 +15582,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/marreta_liga_titanio_02f2a83133_dourada.png",
+      "icon": "assets/itens/marreta_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15640,7 +15600,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_liga_titanio_ab9ddb949e_dourada.png",
+      "icon": "assets/itens/lanca_curta_liga_titanio.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15660,7 +15620,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_liga_titanio_d7287c5f62_dourada.png",
+      "icon": "assets/itens/lanca_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15680,7 +15640,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_liga_titanio_2c3207ad3a_dourada.png",
+      "icon": "assets/itens/lanca_enorme_liga_titanio.png",
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 3,
       "material": "metal",
@@ -15696,7 +15656,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/alabarda_liga_titanio_464d5029bf_dourada.png",
+      "icon": "assets/itens/alabarda_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15714,7 +15674,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🗡️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/rapieira_duelista_liga_titanio_b258100bf8_dourada.png",
+      "icon": "assets/itens/rapieira_duelista_liga_titanio.png",
       "allowed_classes": [
         "bard"
       ],
@@ -15731,7 +15691,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/gancho_corrente_liga_titanio_c57f3777cf_dourada.png",
+      "icon": "assets/itens/gancho_corrente_liga_titanio.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15755,7 +15715,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/gancho_escorpiao_superior_liga_titanio_6735e1414c_dourada.png",
+      "icon": "assets/itens/gancho_escorpiao_superior_liga_titanio.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15779,7 +15739,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_curto_cerne_tita_6660e2e2c2_dourada.png",
+      "icon": "assets/itens/arco_curto_cerne_tita.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15799,7 +15759,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_composto_curto_cerne_tita_ed399756ad_dourada.png",
+      "icon": "assets/itens/arco_composto_curto_cerne_tita.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -15820,7 +15780,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_longo_cerne_tita_0ec0fb37d4_dourada.png",
+      "icon": "assets/itens/arco_longo_cerne_tita.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15838,7 +15798,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_composto_longo_cerne_tita_7477b60ab2_dourada.png",
+      "icon": "assets/itens/arco_composto_longo_cerne_tita.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15857,7 +15817,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d10",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/arco_bruto_combatente_cerne_tita_0c3904d182_dourada.png",
+      "icon": "assets/itens/arco_bruto_combatente_cerne_tita.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -15877,7 +15837,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d4",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/besta_mao_cerne_tita_53657d53d3_dourada.png",
+      "icon": "assets/itens/besta_mao_cerne_tita.png",
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 3,
       "material": "madeira",
@@ -15891,7 +15851,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/besta_duelista_cerne_tita_bc3dc31a6e_dourada.png",
+      "icon": "assets/itens/besta_duelista_cerne_tita.png",
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 3,
       "material": "madeira",
@@ -15905,7 +15865,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🏹",
       "die": "1d8",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/besta_cerne_tita_1e5400efb1_dourada.png",
+      "icon": "assets/itens/besta_cerne_tita.png",
       "allowed_classes": [
         "cleric",
         "rogue",
@@ -15927,7 +15887,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/besta_pesada_cerne_tita_dca4d8d08e_dourada.png",
+      "icon": "assets/itens/besta_pesada_cerne_tita.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -15948,7 +15908,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/besta_repetidora_patrulha_cerne_tita_b7eff020f8_dourada.png",
+      "icon": "assets/itens/besta_repetidora_patrulha_cerne_tita.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -15971,7 +15931,7 @@ window.EDITOR_CATALOG = {
       "die": "1d8",
       "stat": "dex",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/besta_repetidora_guerra_cerne_tita_68eaf8543b_dourada.png",
+      "icon": "assets/itens/besta_repetidora_guerra_cerne_tita.png",
       "allowed_classes": [
         "warrior",
         "paladin",
@@ -16109,7 +16069,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/dagger_cristal_actus_a7d1951993_dourada.png",
+      "icon": "assets/itens/dagger_cristal_actus.png",
       "material": "cristal_actus",
       "crit_min_nat_roll": 19,
       "throw_range": 3,
@@ -16123,7 +16083,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/chicote_cristal_actus_15929c2919_dourada.png",
+      "icon": "assets/itens/chicote_cristal_actus.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -16142,7 +16102,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_cristal_actus_d8a31eff12_dourada.png",
+      "icon": "assets/itens/lanca_curta_cristal_actus.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -16161,7 +16121,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/shortsword_cristal_actus_a0d83f63f8_dourada.png",
+      "icon": "assets/itens/shortsword_cristal_actus.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -16179,7 +16139,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/sword_cristal_actus_1613601cb1_dourada.png",
+      "icon": "assets/itens/sword_cristal_actus.png",
       "corrosion_max": 2,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -16194,7 +16154,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🗡️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/rapieira_do_dueto_cristal_actus_88db5cb9cf_dourada.png",
+      "icon": "assets/itens/rapieira_do_dueto_cristal_actus.png",
       "allowed_classes": [
         "bard"
       ],
@@ -16210,7 +16170,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_basico_cristal_actus_e16697809c_dourada.png",
+      "icon": "assets/itens/machado_basico_cristal_actus.png",
       "allowed_classes": [
         "warrior",
         "rogue",
@@ -16232,7 +16192,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/machadinha_arremesso_ana_cristal_actus_2d60470098_dourada.png",
+      "icon": "assets/itens/machadinha_arremesso_ana_cristal_actus.png",
       "allowed_classes": [
         "warrior"
       ],
@@ -16253,7 +16213,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_cristal_actus_029cad8e0b_dourada.png",
+      "icon": "assets/itens/lanca_cristal_actus.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -16272,7 +16232,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_cristal_actus_1ad3884dc0_dourada.png",
+      "icon": "assets/itens/lanca_enorme_cristal_actus.png",
       "material": "cristal_actus",
       "crit_min_nat_roll": 19,
       "reach": "lanca",
@@ -16286,7 +16246,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/longsword_cristal_actus_e4a7e32b88_dourada.png",
+      "icon": "assets/itens/longsword_cristal_actus.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -16302,7 +16262,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/gancho_corrente_cristal_actus_7dab242211_dourada.png",
+      "icon": "assets/itens/gancho_corrente_cristal_actus.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -16325,7 +16285,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪝",
       "die": "1d6",
       "stat": "dex",
-      "icon": "assets/itens/magicas/armas/catalogo/gancho_escorpiao_superior_cristal_actus_3fdf8344cf_dourada.png",
+      "icon": "assets/itens/gancho_escorpiao_superior_cristal_actus.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -16348,7 +16308,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_cristal_actus_3ddb85be56_dourada.png",
+      "icon": "assets/itens/machado_duplo_cristal_actus.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -16365,7 +16325,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/bastsword_cristal_actus_c53504f5b2_dourada.png",
+      "icon": "assets/itens/bastsword_cristal_actus.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -16382,7 +16342,7 @@ window.EDITOR_CATALOG = {
       "die": "1d12",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/machado_orc_cristal_actus_d27766e0d4_dourada.png",
+      "icon": "assets/itens/machado_orc_cristal_actus.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -16400,7 +16360,7 @@ window.EDITOR_CATALOG = {
       "die": "1d10",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/alabarda_cristal_actus_f239f5fc97_dourada.png",
+      "icon": "assets/itens/alabarda_cristal_actus.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -16418,7 +16378,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/espada2m_cristal_actus_c3ac055ff8_dourada.png",
+      "icon": "assets/itens/espada2m_cristal_actus.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -16435,7 +16395,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens/magicas/armas/catalogo/bordao_basalto_oxis_7fa44f5756_dourada.png",
+      "icon": "assets/itens/bordao_basalto_oxis.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -16455,7 +16415,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens/magicas/armas/catalogo/cajado_madeira_basalto_oxis_91d372662e_dourada.png",
+      "icon": "assets/itens/cajado_madeira_basalto_oxis.png",
       "material": "basalto_oxis",
       "crit_min_nat_roll": 19,
       "reach": "cajado",
@@ -16469,7 +16429,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens/magicas/armas/catalogo/staff_basalto_oxis_e084242fec_dourada.png",
+      "icon": "assets/itens/staff_basalto_oxis.png",
       "allowed_classes": [
         "mage",
         "cleric",
@@ -16490,7 +16450,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/maca_basalto_oxis_f0bcf52c40_dourada.png",
+      "icon": "assets/itens/maca_basalto_oxis.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -16509,7 +16469,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/warhammer_basalto_oxis_32a17cf99c_dourada.png",
+      "icon": "assets/itens/warhammer_basalto_oxis.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -16527,7 +16487,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/mangual_basalto_oxis_9b01c821c6_dourada.png",
+      "icon": "assets/itens/mangual_basalto_oxis.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -16547,7 +16507,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/marreta_basalto_oxis_607c029103_dourada.png",
+      "icon": "assets/itens/marreta_basalto_oxis.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25172,7 +25132,6 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/longsword_809d1c26d0_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25190,7 +25149,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_aco_damasco_023fbe6e6e_dourada.png",
+      "icon": "assets/itens/espada_longa_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25211,7 +25170,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_obsidiana_ferro_7372ef5932_dourada.png",
+      "icon": "assets/itens/espada_longa_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25233,7 +25192,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_liga_titanio_aae89f5257_dourada.png",
+      "icon": "assets/itens/espada_longa_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25254,7 +25213,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/longsword_cristal_actus_e4a7e32b88_dourada.png",
+      "icon": "assets/itens/longsword_cristal_actus.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25273,7 +25232,6 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/bastsword_3a66989149_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25291,7 +25249,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_aco_damasco_2f84d61b9d_dourada.png",
+      "icon": "assets/itens/espada_bastarda_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25312,7 +25270,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_obsidiana_ferro_9cf60af6b1_dourada.png",
+      "icon": "assets/itens/espada_bastarda_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25334,7 +25292,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_liga_titanio_e7cca33e18_dourada.png",
+      "icon": "assets/itens/espada_bastarda_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25355,7 +25313,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/bastsword_cristal_actus_c53504f5b2_dourada.png",
+      "icon": "assets/itens/bastsword_cristal_actus.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25374,7 +25332,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_9b16d66172_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25392,7 +25349,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_aco_damasco_e6729ea644_dourada.png",
+      "icon": "assets/itens/machado_duplo_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25413,7 +25370,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_obsidiana_ferro_6783df05de_dourada.png",
+      "icon": "assets/itens/machado_duplo_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25435,7 +25392,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_liga_titanio_8194c71fa2_dourada.png",
+      "icon": "assets/itens/machado_duplo_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25456,7 +25413,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_cristal_actus_3ddb85be56_dourada.png",
+      "icon": "assets/itens/machado_duplo_cristal_actus.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25477,7 +25434,6 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/chicote_457d3d73e9_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -25498,7 +25454,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/chicote_cristal_actus_15929c2919_dourada.png",
+      "icon": "assets/itens/chicote_cristal_actus.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -25783,7 +25739,6 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/bastsword_3a66989149_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25801,7 +25756,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_aco_damasco_2f84d61b9d_dourada.png",
+      "icon": "assets/itens/espada_bastarda_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25822,7 +25777,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_obsidiana_ferro_9cf60af6b1_dourada.png",
+      "icon": "assets/itens/espada_bastarda_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25844,7 +25799,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_bastarda_liga_titanio_e7cca33e18_dourada.png",
+      "icon": "assets/itens/espada_bastarda_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25865,7 +25820,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/bastsword_cristal_actus_c53504f5b2_dourada.png",
+      "icon": "assets/itens/bastsword_cristal_actus.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25884,7 +25839,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_9b16d66172_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25902,7 +25856,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_aco_damasco_e6729ea644_dourada.png",
+      "icon": "assets/itens/machado_duplo_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25923,7 +25877,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_obsidiana_ferro_6783df05de_dourada.png",
+      "icon": "assets/itens/machado_duplo_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25945,7 +25899,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_liga_titanio_8194c71fa2_dourada.png",
+      "icon": "assets/itens/machado_duplo_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25966,7 +25920,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_cristal_actus_3ddb85be56_dourada.png",
+      "icon": "assets/itens/machado_duplo_cristal_actus.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -25987,7 +25941,6 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/chicote_457d3d73e9_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -26008,7 +25961,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/chicote_cristal_actus_15929c2919_dourada.png",
+      "icon": "assets/itens/chicote_cristal_actus.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -27135,7 +27088,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/sword_0ec8b99182_dourada.png",
+      "icon": "assets/itens/sword.png",
       "corrosion_max": 2,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -27153,7 +27106,6 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/dagger_0131775c8c_dourada.png",
       "throw_range": 3,
       "categoria": "perfurante",
       "atk_bonus": 1,
@@ -27168,7 +27120,6 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/chicote_457d3d73e9_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -27189,7 +27140,6 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens/magicas/armas/catalogo/bordao_d6cab6b0e2_dourada.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -27209,7 +27159,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/maca_ddec4113a0_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -27229,7 +27178,6 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/shortsword_3f1c494d6f_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -27249,7 +27197,6 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/longsword_809d1c26d0_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -27267,7 +27214,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/warhammer_9af1fc32ac_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -27288,7 +27234,6 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/dagger_prata_131550f845_dourada.png",
       "corrosion_max": 2,
       "throw_range": 3,
       "categoria": "perfurante",
@@ -27306,7 +27251,6 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/chicote_prata_ae1843820b_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -27330,7 +27274,6 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens/magicas/armas/catalogo/bordao_prata_bc0a65d9ec_dourada.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -27353,7 +27296,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/maca_prata_987c31473f_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -27376,7 +27318,6 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/shortsword_prata_8ebbc8a96e_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -27399,7 +27340,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/sword_prata_760e996f1e_dourada.png",
+      "icon": "assets/itens/sword_prata.png",
       "corrosion_max": 2,
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 1,
@@ -27417,7 +27358,6 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/longsword_prata_1489f03707_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -27438,7 +27378,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/warhammer_prata_67cc675cc5_dourada.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -27462,7 +27401,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/adaga_aco_damasco_e152eeb98f_dourada.png",
+      "icon": "assets/itens/adaga_aco_damasco.png",
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 2,
       "material": "metal",
@@ -27479,7 +27418,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_curta_aco_damasco_f83ed1e5c8_dourada.png",
+      "icon": "assets/itens/espada_curta_aco_damasco.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -27502,7 +27441,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/sword_aco_damasco_031b26bced_dourada.png",
+      "icon": "assets/itens/sword_aco_damasco.png",
       "corrosion_max": 3,
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 1,
@@ -27519,7 +27458,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_aco_damasco_023fbe6e6e_dourada.png",
+      "icon": "assets/itens/espada_longa_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -27540,7 +27479,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/maca_aco_damasco_21a19d1bfa_dourada.png",
+      "icon": "assets/itens/maca_aco_damasco.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -27563,7 +27502,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/martelo_guerra_aco_damasco_7d66d7d31f_dourada.png",
+      "icon": "assets/itens/martelo_guerra_aco_damasco.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -27587,7 +27526,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/adaga_obsidiana_ferro_c35bc5550f_dourada.png",
+      "icon": "assets/itens/adaga_obsidiana_ferro.png",
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -27605,7 +27544,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_curta_obsidiana_ferro_f3bf3cf8eb_dourada.png",
+      "icon": "assets/itens/espada_curta_obsidiana_ferro.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -27629,7 +27568,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/sword_obsidiana_ferro_92164faf1d_dourada.png",
+      "icon": "assets/itens/sword_obsidiana_ferro.png",
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -27646,7 +27585,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_obsidiana_ferro_7372ef5932_dourada.png",
+      "icon": "assets/itens/espada_longa_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -27668,7 +27607,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/maca_obsidiana_ferro_9350d68bc0_dourada.png",
+      "icon": "assets/itens/maca_obsidiana_ferro.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -27692,7 +27631,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/martelo_guerra_obsidiana_ferro_f3919f6c5c_dourada.png",
+      "icon": "assets/itens/martelo_guerra_obsidiana_ferro.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -27717,7 +27656,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/adaga_liga_titanio_9fe11538c6_dourada.png",
+      "icon": "assets/itens/adaga_liga_titanio.png",
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 3,
       "material": "metal",
@@ -27734,7 +27673,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_curta_liga_titanio_e7e2a1ecfd_dourada.png",
+      "icon": "assets/itens/espada_curta_liga_titanio.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -27757,7 +27696,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/sword_liga_titanio_b6f4a0d9a8_dourada.png",
+      "icon": "assets/itens/sword_liga_titanio.png",
       "corrosion_max": 4,
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 1,
@@ -27774,7 +27713,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/espada_longa_liga_titanio_aae89f5257_dourada.png",
+      "icon": "assets/itens/espada_longa_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -27795,7 +27734,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/maca_liga_titanio_f75dcf43f3_dourada.png",
+      "icon": "assets/itens/maca_liga_titanio.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -27818,7 +27757,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/martelo_guerra_liga_titanio_22aa036a35_dourada.png",
+      "icon": "assets/itens/martelo_guerra_liga_titanio.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -27842,7 +27781,7 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "finesse": true,
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/dagger_cristal_actus_a7d1951993_dourada.png",
+      "icon": "assets/itens/dagger_cristal_actus.png",
       "material": "cristal_actus",
       "crit_min_nat_roll": 19,
       "throw_range": 3,
@@ -27859,7 +27798,7 @@ window.EDITOR_CATALOG = {
       "die": "1d4",
       "stat": "str_",
       "off_hand_weapon": true,
-      "icon": "assets/itens/magicas/armas/catalogo/chicote_cristal_actus_15929c2919_dourada.png",
+      "icon": "assets/itens/chicote_cristal_actus.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -27881,7 +27820,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/shortsword_cristal_actus_a0d83f63f8_dourada.png",
+      "icon": "assets/itens/shortsword_cristal_actus.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -27902,7 +27841,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/sword_cristal_actus_1613601cb1_dourada.png",
+      "icon": "assets/itens/sword_cristal_actus.png",
       "corrosion_max": 2,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -27920,7 +27859,7 @@ window.EDITOR_CATALOG = {
       "emoji": "⚔️",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/longsword_cristal_actus_e4a7e32b88_dourada.png",
+      "icon": "assets/itens/longsword_cristal_actus.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -27940,7 +27879,7 @@ window.EDITOR_CATALOG = {
       "die": "1d6",
       "stat": "str_",
       "finesse": true,
-      "icon": "assets/itens/magicas/armas/catalogo/bordao_basalto_oxis_7fa44f5756_dourada.png",
+      "icon": "assets/itens/bordao_basalto_oxis.png",
       "allowed_classes": [
         "cleric",
         "bard",
@@ -27962,7 +27901,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/maca_basalto_oxis_f0bcf52c40_dourada.png",
+      "icon": "assets/itens/maca_basalto_oxis.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -27984,7 +27923,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔨",
       "die": "1d8",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/warhammer_basalto_oxis_32a17cf99c_dourada.png",
+      "icon": "assets/itens/warhammer_basalto_oxis.png",
       "allowed_classes": [
         "cleric",
         "paladin",
@@ -28006,7 +27945,6 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/espada2m_ac750681f9_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -28025,7 +27963,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/espada_2m_aco_damasco_9095fd6856_dourada.png",
+      "icon": "assets/itens/espada_2m_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -28047,7 +27985,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/espada_2m_liga_titanio_6b6de20d7a_dourada.png",
+      "icon": "assets/itens/espada_2m_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -28069,7 +28007,7 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/espada_2m_obsidiana_ferro_77481e6918_dourada.png",
+      "icon": "assets/itens/espada_2m_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -28092,7 +28030,6 @@ window.EDITOR_CATALOG = {
       "die": "2d6",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/espada2m_prata_f442710d78_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -28113,7 +28050,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_993a9dbb17_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -28133,7 +28069,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_aco_damasco_028e13c973_dourada.png",
+      "icon": "assets/itens/lanca_curta_aco_damasco.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -28156,7 +28092,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_liga_titanio_ab9ddb949e_dourada.png",
+      "icon": "assets/itens/lanca_curta_liga_titanio.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -28179,7 +28115,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_obsidiana_ferro_974d0f93d4_dourada.png",
+      "icon": "assets/itens/lanca_curta_obsidiana_ferro.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -28203,7 +28139,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🔱",
       "die": "1d6",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/lanca_curta_prata_bdc2cc5d79_dourada.png",
       "allowed_classes": [
         "bard",
         "rogue",
@@ -28226,7 +28161,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_9b16d66172_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -28244,7 +28178,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_aco_damasco_e6729ea644_dourada.png",
+      "icon": "assets/itens/machado_duplo_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -28265,7 +28199,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_liga_titanio_8194c71fa2_dourada.png",
+      "icon": "assets/itens/machado_duplo_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -28286,7 +28220,7 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_obsidiana_ferro_6783df05de_dourada.png",
+      "icon": "assets/itens/machado_duplo_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -28308,7 +28242,6 @@ window.EDITOR_CATALOG = {
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/magicas/armas/catalogo/machado_duplo_prata_29143cb1db_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -28330,7 +28263,6 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/marreta_01b66b994d_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -28349,7 +28281,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/marreta_aco_damasco_2a568ee06e_dourada.png",
+      "icon": "assets/itens/marreta_aco_damasco.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -28371,7 +28303,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/marreta_liga_titanio_02f2a83133_dourada.png",
+      "icon": "assets/itens/marreta_liga_titanio.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -28393,7 +28325,7 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/marreta_obsidiana_ferro_c505893198_dourada.png",
+      "icon": "assets/itens/marreta_obsidiana_ferro.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -28416,7 +28348,6 @@ window.EDITOR_CATALOG = {
       "die": "2d8",
       "stat": "str_",
       "two_handed": true,
-      "icon": "assets/itens/magicas/armas/catalogo/marreta_prata_81dcbe4da4_dourada.png",
       "allowed_classes": [
         "paladin",
         "warrior"
