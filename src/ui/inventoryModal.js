@@ -1005,8 +1005,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
         } else if(isScroll && typeof aplicarTooltipPergaminho === 'function'){
           aplicarTooltipPergaminho(slot, item);   // tooltip específico de pergaminho — substitui o genérico abaixo
         } else {
-          const equipped = _equippedCounterpart(player, item);
-          _wireTooltip(slot, item.id, equipped ? equipped.id : null, item);
+          _wireTooltip(slot, item.id, _comparacoes(player, item), item);
         }
       }
       if(_selected && _selected.kind === 'bag' && _selected.index === i) slot.classList.add('selected');
@@ -1434,6 +1433,24 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
 
   // Acha, entre os 9 slots do paperdoll, qual (se algum) aceitaria este item —
   // usado pra saber contra qual item equipado comparar no tooltip.
+  // Todos os itens equipados contra os quais vale comparar (até 2: dois anéis,
+  // dois acessórios). O da arma vem completo (o `gear.weapon` é reduzido). Sem
+  // nenhum, compara com o espaço vazio se houver slot livre que aceite o item.
+  function _comparacoes(player, bagItem){
+    const gear = player.gear || {};
+    const out = [];
+    let vazio = false;
+    for(const cfg of GEAR_LAYOUT){
+      if(!GS.canPlaceItem(bagItem, cfg.key, gear)) continue;
+      let atual = gear[cfg.key];
+      if(!atual){ vazio = true; continue; }
+      if(cfg.key === 'weapon' && player.weapon && player.weapon.id === atual.id) atual = { ...player.weapon, ...atual };
+      out.push({ item: atual, nome: _itemDisplayName(atual) });
+    }
+    if(!out.length && vazio) out.push({ item: null, nome: t('ui.inv.slot_vazio') });
+    return out.slice(0, 2);
+  }
+
   function _equippedCounterpart(player, bagItem){
     const gear = player.gear || {};
     for(const cfg of GEAR_LAYOUT){
@@ -1442,7 +1459,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     return null;
   }
 
-  function _showInventoryTooltip(itemId, comparisonItemId, touchPos, itemInstance){
+  function _showInventoryTooltip(itemId, comparacoes, touchPos, itemInstance){
     if(typeof GS === 'undefined' || !GS.CATALOGO_ITENS) return;
     const player = _currentPlayer();
     const arma = player?.weapon;
@@ -1488,24 +1505,23 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
       html = gerarConteudoTooltip(item);
       if(doses) html += `<div style="padding:0 14px 10px;">${doses}</div>`;
     }
-    const equipped = comparisonItemId ? GS.CATALOGO_ITENS[comparisonItemId] : null;
-    if(equipped){
-      const rows = GS.compareItemStats(item, equipped);
-      if(rows.length){
-        html += `<div style="padding:8px 14px;border-top:1px solid #c8a95133;">
-          <div style="color:#8a7a5a;font-size:9px;letter-spacing:2px;margin-bottom:6px;">${t('ui.inv.comparado')}</div>
-          ${rows.map(r => `
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-              <span style="color:#8a7a5a;font-size:10px;">${r.label}</span>
-              <span style="font-size:10px;">
-                <span style="color:#666;">${r.oldDisplay}</span> →
-                <span style="color:#c8b89a;">${r.newDisplay}</span>
-                ${r.arrow === 'up'   ? ' <span style="color:#2ecc40;">▲</span>' : ''}
-                ${r.arrow === 'down' ? ' <span style="color:#ff4136;">▼</span>' : ''}
-              </span>
-            </div>`).join('')}
-        </div>`;
-      }
+    // Compara a INSTÂNCIA real (bônus, material e encantamento contam) com o que
+    // está equipado; mostra só o que muda, em verde (melhor) ou vermelho (pior).
+    for(const comp of (Array.isArray(comparacoes) ? comparacoes : [])){
+      const rows = GS.compararEquipamento(atual, comp.item);
+      if(!rows.length) continue;
+      html += `<div style="padding:8px 14px;border-top:1px solid #c8a95133;">
+        <div style="color:#8a7a5a;font-size:9px;letter-spacing:2px;margin-bottom:6px;">${t('ui.inv.comparado_com', { nome: _esc(comp.nome) })}</div>
+        ${rows.map(r => `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="color:#8a7a5a;font-size:10px;">${r.label}</span>
+            <span style="font-size:10px;">
+              <span style="color:#666;">${r.oldDisplay}</span> →
+              <span style="color:${r.arrow === 'up' ? '#2ecc40' : '#ff4136'};">${r.newDisplay}</span>
+              ${r.arrow === 'up' ? ' <span style="color:#2ecc40;">▲</span>' : ' <span style="color:#ff4136;">▼</span>'}
+            </span>
+          </div>`).join('')}
+      </div>`;
     }
     tooltipEl.innerHTML = html;
     tooltipEl.style.borderColor = (typeof corBordaPorPreco === 'function') ? corBordaPorPreco(item.preco) : '#c8a951';
@@ -1522,16 +1538,16 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     }
   }
 
-  function _wireTooltip(el, itemId, comparisonItemId, itemInstance){
+  function _wireTooltip(el, itemId, comparacoes, itemInstance){
     if(!itemId) return;
     let pressTimer = null;
     const item = itemInstance || GS.CATALOGO_ITENS[itemId] || {};
     _ligarTooltipItem(el, _itemDisplayName(item), () => {
-      _showInventoryTooltip(itemId, comparisonItemId, null, itemInstance);
+      _showInventoryTooltip(itemId, comparacoes, null, itemInstance);
     });
     el.addEventListener('touchstart', (e) => {
       const touch = e.touches[0];
-      pressTimer = setTimeout(() => _showInventoryTooltip(itemId, comparisonItemId, { x: touch.clientX, y: touch.clientY }, itemInstance), 350);
+      pressTimer = setTimeout(() => _showInventoryTooltip(itemId, comparacoes, { x: touch.clientX, y: touch.clientY }, itemInstance), 350);
     }, { passive: true });
     el.addEventListener('touchmove', () => clearTimeout(pressTimer), { passive: true });
     el.addEventListener('touchend', () => {

@@ -4030,6 +4030,63 @@ const GS = (() => {
     return rows;
   }
 
+  // ── Comparar com o equipado (instâncias reais do servidor) ───────────────────
+  // Soma o que o item dá em cada atributo comparável, lendo os campos da PRÓPRIA
+  // instância (ac_bonus, die, dmg_bonus, atk_bonus, damage_reduction, effect/value e
+  // bonuses[]), então material, encantamento e itens do editor entram na conta.
+  const _STATS_COMPARAVEIS = [
+    ['ca', 'CA'], ['dano', 'Dano'], ['dano_extra', 'Dano extra'], ['acerto', 'Acerto'],
+    ['reducao', 'Redução de dano'], ['str_', 'Força'], ['dex', 'Destreza'],
+    ['con_', 'Constituição'], ['int_', 'Inteligência'], ['maxhp', 'PV máximos'],
+    ['spd', 'Movimento'], ['vision', 'Visão'], ['initiative', 'Iniciativa'],
+    ['fome_max', 'Fome máx.'], ['sede_max', 'Sede máx.'], ['spell_dc', 'CD das magias'],
+    ['save_bonus', 'Resistências'],
+  ];
+  function statsDoItem(it){
+    const s = {};
+    if(!it) return s;
+    const soma = (k, v) => { v = Number(v); if(v) s[k] = (s[k] || 0) + v; };
+    soma('ca', it.ac_bonus != null ? it.ac_bonus : it.bonusCA);
+    soma('reducao', it.damage_reduction != null ? it.damage_reduction : it.reducaoDano);
+    soma('acerto', it.atk_bonus);
+    const dado = it.die || it.dano;
+    const media = _diceAverage(dado);
+    if(media != null) s.dano = media + (Number(it.dmg_bonus) || 0) + (Number(it.damage_bonus) || 0);
+    const efeitos = [];
+    if(it.effect) efeitos.push({ effect: it.effect, value: it.value });
+    if(Array.isArray(it.bonuses)) efeitos.push(...it.bonuses);
+    for(const e of efeitos){
+      if(!e) continue;
+      if(e.effect === 'def_') soma('ca', e.value);
+      else if(e.effect === 'atk_bonus') soma('acerto', e.value);
+      else if(e.effect === 'damage_bonus') soma(media != null ? 'dano' : 'dano_extra', e.value);
+      else if(_STATS_COMPARAVEIS.some(([k]) => k === e.effect)) soma(e.effect, e.value);
+    }
+    return s;
+  }
+  // Linhas só com o que DIFERE entre o item novo e o atual (atual pode ser nulo:
+  // espaço vazio). delta > 0 = o novo é melhor naquele atributo.
+  function compararEquipamento(novo, atual){
+    const a = statsDoItem(novo), b = statsDoItem(atual);
+    const fmt = (k, v) => v == null ? '—'
+      : (k === 'dano' ? String(Math.round(v * 10) / 10)
+        : (v > 0 ? `+${Math.round(v * 10) / 10}` : String(Math.round(v * 10) / 10)));
+    const rows = [];
+    for(const [k, pt] of _STATS_COMPARAVEIS){
+      const nv = a[k], ov = b[k];
+      if(nv == null && ov == null) continue;
+      const delta = (nv || 0) - (ov || 0);
+      if(!delta) continue;
+      rows.push({
+        key: k,
+        label: _t('ui.comparar.stat.' + k, pt),
+        oldDisplay: fmt(k, ov), newDisplay: fmt(k, nv),
+        delta, arrow: delta > 0 ? 'up' : 'down',
+      });
+    }
+    return rows;
+  }
+
   // ── Decorações de masmorra ────────────────────────────────────────────────────
   // Helper puro: retorna a lista de tiles [[x,y],...] ocupados por uma decoração.
   // Espelha _decor_tiles_at do servidor: o servidor já envia d.tiles resolvido;
@@ -5298,6 +5355,8 @@ const GS = (() => {
     slotCategoryForItem: _slotCategoryForItem,
     offHandBlockedByTwoHanded,
     compareItemStats,
+    statsDoItem,
+    compararEquipamento,
     isDagger,
     isOffhandWeapon,
     armaBaseId,
