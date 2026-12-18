@@ -2181,6 +2181,14 @@ window.LANG_INTERFACE = {
     "en": "End of the scene",
     "pt": "Fim da cena"
   },
+  "ui.caderno.botao": {"pt": "📜 Caderno", "en": "📜 Notebook"},
+  "ui.caderno.titulo": {"pt": "Caderno de pistas", "en": "Lead notebook"},
+  "ui.caderno.a_seguir": {"pt": "A seguir", "en": "What to do next"},
+  "ui.caderno.ja_ouvido": {"pt": "Já ouvido", "en": "What we heard"},
+  "ui.caderno.nada_a_seguir": {"pt": "Nenhuma pista pendente.", "en": "No pending leads."},
+  "ui.caderno.nada_ouvido": {"pt": "O grupo ainda não ouviu nenhuma pista.", "en": "The group has not heard any lead yet."},
+  "ui.caderno.fechar": {"pt": "Fechar", "en": "Close"},
+  "ui.caderno.resolvida": {"pt": "resolvida", "en": "resolved"},
   "ui.pista.aqui": {"pt": "Há uma pista aqui", "en": "There is a lead here"},
   "ui.cena.nada_novo": {
     "en": "This person has nothing new to tell for now.",

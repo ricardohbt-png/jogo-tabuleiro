@@ -1875,6 +1875,10 @@ const GS = (() => {
         _emit('refugioState', msg);
         break;
 
+      case 'caderno_estado':
+        _emit('cadernoEstado', msg);
+        break;
+
       case 'adventurer_diary_state':
         _emit('adventurerDiaryState', msg);
         break;
@@ -3678,6 +3682,7 @@ const GS = (() => {
   function saveWorldMapPoints(points) { send({ type: 'world_map_points', points: points }); }
   function saveCityMapPoints(cityId, points) { send({ type: 'city_map_points', city_id: cityId, points: points }); }
   function openRefugio() { send({ type: 'open_refugio' }); }
+  function abrirCaderno() { send({ type: 'abrir_caderno' }); }
   function openAdventurerDiary() { send({ type: 'open_adventurer_diary' }); }
   function inspectMonster(monsterId) { send({ type: 'inspect_monster', monster_id: String(monsterId) }); }
   function openQuarto(owner) { send({ type: 'open_quarto', owner: owner || null }); }
@@ -5413,6 +5418,7 @@ const GS = (() => {
     saveWorldMapPoints,
     saveCityMapPoints,
     openRefugio,
+    abrirCaderno,
     openAdventurerDiary,
     inspectMonster,
     openQuarto,

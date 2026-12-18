@@ -69,7 +69,8 @@
                 "fato": "sombras_caravanas",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Caravanas somem na Estrada do Vau. O cocheiro Tomé não volta há três luas."
             }
           ],
           "z": 1.0
@@ -421,7 +422,8 @@
                 "fato": "elara_pediu",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Servas do Templo foram levadas, entre elas Elara, irmã de Pedro. Começar pela casa dos sequestradores, na cidade."
             },
             {
               "id": "elara_pedro_irma",
@@ -477,7 +479,8 @@
                 "fato": "elara_templo_pressionou",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "A fazenda era distração: as moças seguem pela estrada e o Olho foi levado."
             },
             {
               "id": "elara_pos_fazenda_lento",
@@ -495,7 +498,8 @@
                 "fato": "elara_templo_pressionou",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Chegamos tarde. Só dá para ir atrás das moças ou da relíquia."
             },
             {
               "id": "elara_escolher_mocas",
@@ -513,7 +517,8 @@
                 "fato": "elara_ramo_a",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Decidimos ir atrás das moças, na Vila do Riacho."
             },
             {
               "id": "elara_escolher_gilo",
@@ -531,7 +536,8 @@
                 "fato": "elara_ramo_b",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Decidimos ir atrás do ladrão da relíquia, na Floresta de Adhadal."
             }
           ]
         }
@@ -608,7 +614,8 @@
                 "fato": "elara_riacho_sondou",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Ninguém quer falar. Ouvir a mesa dos fundos, a garçonete e o bardo."
             },
             {
               "id": "elara_riacho_endereco",
@@ -627,7 +634,8 @@
                 "fato": "elara_casa_tome_descoberta",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "A casa do Tomé é a última antes do muro leste, depois do poço."
             },
             {
               "id": "elara_riacho_dica_bardo",
@@ -645,7 +653,8 @@
                 "fato": "elara_riacho_dica_bardo",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "A carta liga o bardo aos sequestradores. Falar com ele."
             },
             {
               "id": "elara_bardo_escoltar",
@@ -666,7 +675,8 @@
                   "elara_bardo_final"
                 ]
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Escoltamos o bardo para fora do povoado."
             },
             {
               "id": "elara_bardo_entregar",
@@ -687,7 +697,8 @@
                   "elara_bardo_final"
                 ]
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Entregamos o bardo à vila."
             },
             {
               "id": "elara_riacho_rumo_graciero",
@@ -705,7 +716,8 @@
                 "fato": "elara_rumo_graciero",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "As moças do celeiro estão salvas, mas Elara seguiu viagem. Rumo a Graciero."
             }
           ],
           "z": 1.0
@@ -772,7 +784,8 @@
                 "fato": "elara_pista_tome_bolsa",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Tomé anda com dinheiro que não explica. A garçonete sabe onde ele passa a noite."
             }
           ],
           "z": 2.0
@@ -843,7 +856,8 @@
                   "elara_bardo_gentil"
                 ]
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Fomos gentis com o bardo."
             },
             {
               "id": "elara_t1_ameaca",
@@ -865,7 +879,8 @@
                   "elara_bardo_maltratado"
                 ]
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Ameaçamos o bardo."
             },
             {
               "id": "elara_t1_ignorou",
@@ -908,7 +923,8 @@
                   "elara_leonel_cauteloso"
                 ]
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Executamos o bardo."
             },
             {
               "id": "elara_bardo_interrogar",
@@ -930,7 +946,8 @@
                   "elara_vila_abalada"
                 ]
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "O bardo contou tudo diante da vila, que não gostou."
             },
             {
               "id": "elara_bardo_poupar",
@@ -951,7 +968,8 @@
                   "elara_bardo_decidido"
                 ]
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Poupamos o bardo."
             }
           ],
           "z": 3.0
@@ -1143,7 +1161,8 @@
                 "fato": "elara_pista_tome_rua",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "A casa de janela fechada tem movimento de madrugada. O taverneiro sabe de quem é."
             },
             {
               "id": "elara_riacho_serva",
@@ -1161,7 +1180,8 @@
                 "fato": "elara_celeiro_descoberto",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Há tropeiros com uma carroça suspeita no celeiro do Heitor."
             }
           ]
         }
@@ -1220,7 +1240,8 @@
                 "fato": "elara_corvin_chegada",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Um homem sujo de lama passou há duas noites e perguntou pela estrada de Graciero."
             },
             {
               "id": "elara_corvin_rumo_graciero",
@@ -1238,7 +1259,8 @@
                 "fato": "elara_rumo_graciero",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "O Gilo foi vender a pedra em Graciero. Partir para lá."
             }
           ],
           "z": 1.0
@@ -1619,7 +1641,8 @@
                 "fato": "segredo1",
                 "item_id": ""
               },
-              "uma_vez": false
+              "uma_vez": false,
+              "anotacao": "O taverneiro falou em um tal Calabouço da Morte."
             },
             {
               "id": "fala_mulr73l3",
@@ -1637,7 +1660,8 @@
                 "fato": "segredo2",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "O barão Ynholaff escondeu a fortuna em um calabouço cheio de armadilhas. Ninguém voltou."
             },
             {
               "id": "fala_mulrbvne",
@@ -1655,7 +1679,8 @@
                 "fato": "segredo3",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "O elfo do canto pode saber onde fica a entrada."
             },
             {
               "id": "elara_gilo_pertences",
@@ -1952,7 +1977,8 @@
                   "elara_dica_montanha"
                 ]
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "O bardo que poupamos avisa: a caravana subiu a serra, rumo ao norte."
             },
             {
               "id": "elara_graciero_bardo_traicao",
@@ -1974,7 +2000,8 @@
                   "elara_leonel_cauteloso"
                 ]
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "O bardo nos entregou. A cidade já sabe que chegamos."
             }
           ]
         },
@@ -2023,7 +2050,8 @@
                 "fato": "segredo4",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "O elfo não quer falar do calabouço."
             },
             {
               "id": "fala_mulrgts9",
@@ -2041,7 +2069,8 @@
                 "fato": "segredo5",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Os companheiros do elfo entraram há dois anos e não voltaram."
             },
             {
               "id": "fala_mulrjjiz",
@@ -2059,7 +2088,8 @@
                 "fato": "segredo6",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Eles chegaram ao calabouço por um mapa."
             },
             {
               "id": "fala_mulrqb8y",
@@ -2077,7 +2107,8 @@
                 "fato": "segredo7",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "O elfo tem o mapa, mas não quer entregar."
             },
             {
               "id": "fala_mulrsauo",
@@ -2095,7 +2126,8 @@
                 "fato": "segredo8",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "O elfo vende o mapa por 50 moedas."
             },
             {
               "id": "fala_mulru8zm",
@@ -2113,7 +2145,8 @@
                 "fato": "segredo9",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Conseguimos o mapa do Calabouço da Morte."
             },
             {
               "id": "elara_graciero_elfo",
@@ -2292,7 +2325,8 @@
                 "fato": "charcos_criancas_sumidas",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Três crianças sumiram. Os rastros levam à mata e às palafitas, rio abaixo."
             },
             {
               "id": "charcos_gratidao",
@@ -2502,7 +2536,8 @@
                 "fato": "zumbra_conhecida",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Conhecemos Zumbra, das Raízes do Brejo."
             },
             {
               "id": "zumbra_criancas",
@@ -2520,7 +2555,8 @@
                 "fato": "zumbra_avisou",
                 "item_id": ""
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "Zumbra avisa: há um sino e uma corrente. Se puder, deixar a corrente em paz."
             },
             {
               "id": "zumbra_ferrao",
@@ -2556,7 +2592,8 @@
                 "fato": "zumbra_confia",
                 "item_id": "pocao_barreira_arcana"
               },
-              "uma_vez": true
+              "uma_vez": true,
+              "anotacao": "O Ferrão caiu e Zumbra ficou em dívida conosco."
             },
             {
               "id": "zumbra_confia",
