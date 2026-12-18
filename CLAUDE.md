@@ -1824,6 +1824,10 @@ Ao chegar a uma cidade (viagem, volta de missão ou 1ª vez do jogo), `_contar_r
 
 Botão 📜 na cidade (`abrir_caderno` → `caderno_estado`, só na cidade). **A seguir:** lugar e personagem das conversas marcadas com ❗ em qualquer cidade (sem a fala) e destinos abertos por fato ainda não concluídos. **Já ouvido:** conversas-pista feitas, mais recentes primeiro, com a `anotacao` do autor (até 300 caracteres, editor de cidades) ou a fala; ✓ quando o destino aberto foi concluído. Registro em `caderno_pistas` (jogo salvo, foto e pontos); jogos antigos são reconstruídos das conversas de uso único feitas e das repetíveis cujo fato o grupo já tem. Testes: `python -X utf8 tools/test_caderno_de_pistas.py` e `node tools/test_caderno_de_pistas_cliente.js`.
 
+### Aba "Magias ativas" na barra de ações (2026-12-18)
+
+`#turn-actions-bar` ganha 🔮 **Magias ativas** (entre Habilidades e Itens) só enquanto o herói tem magia com duração que pode encerrar na vez dele (`_zonasMagicasQuePossoEncerrar`: Prisão de Chamas, Chamado do Inverno temporário, Senhor das Águas, Ira da Rocha Ardente, Tempestade de Ciclones). O menu abre para cima com um cartão por magia (rodadas restantes + encerrar, `GS.encerrarMagiaZona`). Só encerrar; posicionar/mover/congelar continuam no painel lateral. Teste: `node tools/test_aba_magias_ativas_cliente.js`.
+
 ### Marcas de pista (2026-12-17)
 
 ❗ onde há conversa que leva a algo novo: ponto da cidade, personagem da cena, botão da conversa e cidade no mapa-múndi. O servidor decide (`_conversa_tem_pista`): conversa disponível agora que concede um fato que o grupo ainda não tem e que outra conversa (de qualquer cidade) ou um destino exige (`_fatos_que_abrem`). O autor ajusta por conversa com `pista`: `sempre`/`nunca` (editor de cidades; ausente = automático). Só booleanos `tem_pista` viajam; no mapa-múndi vale só cena ligada a um ponto. Cliente: `_marcaDePista`. Testes: `python -X utf8 tools/test_marcas_de_pista.py` e `node tools/test_marcas_de_pista_cliente.js`. Caderno de pistas e rumores ficam para as próximas etapas.

@@ -12570,6 +12570,7 @@ window.LANG_INTERFACE = {
   "ui.servos.na_vez": {"en":"Acting now","pt":"Na vez"},
   "ui.menuacoes.itens": {"en":"Items","pt":"Itens"},
   "ui.menuacoes.itens_dica": {"en":"Open the inventory (I)","pt":"Abre o inventário (I)"},
+  "ui.menuacoes.magias_ativas": {"pt": "Magias ativas", "en": "Active spells"},
   "ui.menuacoes.magias": {"en":"Spells","pt":"Magias"},
   "ui.menuacoes.encerrar": {"en":"End turn","pt":"Encerrar turno"},
   "ui.menuacoes.sem_habilidades": {"en":"No abilities to use right now.","pt":"Nenhuma habilidade para usar agora."},

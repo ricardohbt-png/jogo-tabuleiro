@@ -2602,6 +2602,12 @@ body.preview-mode #map-panel { width:100%; }
   background: linear-gradient(120deg, #283749dd, #273140cc); backdrop-filter: blur(6px);
 }
 .tam-pop[hidden] { display: none; }
+.tam-pop[data-menu="ativas"] { flex-direction: column; flex-wrap: nowrap; align-items: stretch; min-width: 230px; }
+.tam-ativa { display: grid; gap: 4px; padding: 8px; border: 1px solid #83c8d899; border-radius: 6px; background: #1c2735cc; color: #e9fbff; }
+.tam-ativa b { color: #9de8f4; font: 700 .72rem var(--font-title); letter-spacing: .04em; }
+.tam-ativa small { color: #c6d8dd; font-size: .68rem; }
+.tam-encerrar { padding: 6px 8px; border: 1px solid #83c8d8; border-radius: 5px; background: #263f4a; color: #e9fbff; font: inherit; font-size: .7rem; cursor: pointer; }
+.tam-encerrar:hover, .tam-encerrar:focus-visible { background: #35596a; }
 .tam-grupo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; }
 .tam-grupo-rotulo { width: 100%; font: 700 .6rem var(--font-title); color: var(--gold); letter-spacing: .08em; }
 .tam-vazio { margin: 4px 6px; font-size: .72rem; color: #e4d2ae; }
