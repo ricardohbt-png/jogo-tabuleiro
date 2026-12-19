@@ -121,21 +121,23 @@ def conversas():
     }
 
 
+PASTA_HISTORIA = "assets/story/"
+
 SLIDES_FINAIS = [
     ("A casa de leilões fica em silêncio quando o Leonel cai. Pelo salão secreto, a Elara sai vendo a luz, "
-     "magra e furiosa, mas viva.", {"sem_fato": F_ELARA_MORTA}),
+     "magra e furiosa, mas viva.", {"sem_fato": F_ELARA_MORTA, "image": "elara_mansao_libertacao_celas.png"}),
     ("O mago atravessa a sala em três passos e abraça a irmã. Por um instante, nenhum dos dois consegue falar.",
-     {"heroi_no_grupo": "mage", "sem_fato": F_ELARA_MORTA}),
+     {"heroi_no_grupo": "mage", "sem_fato": F_ELARA_MORTA, "image": "elara_mansao_porao_resgate.png"}),
     ("O bardo faz uma reverência elaborada diante da Elara e ouve dela, seca, que já ouviu a piada sobre ela "
-     "e não achou graça.", {"heroi_no_grupo": "bard", "sem_fato": F_ELARA_MORTA}),
+     "e não achou graça.", {"heroi_no_grupo": "bard", "sem_fato": F_ELARA_MORTA, "image": "elara_bardo_fora_cartoon.png"}),
     ("A casa de leilões fica em silêncio quando o Leonel cai. A Elara não saiu daquele salão. Vocês a levam "
-     "nos braços, e ninguém encontra o que dizer.", {"fato": F_ELARA_MORTA}),
+     "nos braços, e ninguém encontra o que dizer.", {"fato": F_ELARA_MORTA, "image": "elara_mansao_leonel_salao_leilao_derrota.png"}),
     ("O mago carrega a irmã sozinho durante todo o caminho e não deixa ninguém ajudar.",
      {"heroi_no_grupo": "mage", "fato": F_ELARA_MORTA}),
     ("As moças de Riacho já tinham voltado para casa. Aqui, outras jovens do Templo saem da passagem secreta, uma a uma, "
-     "sem acreditar que a luz do dia é para elas.", {"fato": "elara_mocas_salvas"}),
+     "sem acreditar que a luz do dia é para elas.", {"fato": "elara_mocas_salvas", "image": "elara_mansao_porao_resgate.png"}),
     ("Atrás da parede, outras servas do Templo esperavam, esquecidas. Voltam com vocês para Alva e Luz, "
-     "agradecendo calada.", {"fato": F_RAMO_B}),
+     "agradecendo calada.", {"fato": F_RAMO_B, "image": "elara_mansao_porao_resgate.png"}),
     # O Olho segue a MARCA de história, não o inventário: as três formas de recuperá-lo (rota da montanha,
     # Praça da pedra e os pertences do Gilo) gravam F_OLHO, e o item pode estar no Refúgio ou com outro herói
     # na hora do final. Sem ele, o destino do Olho depende do ramo: no A ele subiu a serra com a caravana; no B
@@ -195,19 +197,31 @@ def _cena(*slides):
     saida = []
     for s in slides:
         texto, cond = (s, None) if isinstance(s, str) else s
-        saida.append({"text": texto, **({"requisito": _req(**cond)} if cond else {})})
+        cond = dict(cond) if cond else {}
+        imagem = cond.pop("image", "")
+        slide = {"text": texto}
+        if imagem:
+            slide["image"] = PASTA_HISTORIA + imagem
+            slide["fit"] = "contain"
+        if cond:
+            slide["requisito"] = _req(**cond)
+        saida.append(slide)
     return {"slides": saida}
 
 
 def intro_casa(alerta):
     """Abertura da mansão: lembra como o grupo chegou ao nome do Leonel e se ele foi avisado."""
     tochas = "Há tochas dobradas nos jardins, e os guardas já olham para a estrada."
-    fim = ([(f"A notícia do bardo executado em Riacho chegou antes de vocês. {tochas}", {"fato": F_BARDO_MORTO}),
-            (f"O assobio do bardo na taverna fez o trabalho dele. {tochas}", {"fato": F_TRAIU})] if alerta else
-           ["Ao entardecer, vocês entram no terreno pela sombra das árvores. Ninguém espera por vocês. Por enquanto."])
+    jardim = "elara_mansao_patio_deserto_entardecer.png"
+    fim = ([(f"A notícia do bardo executado em Riacho chegou antes de vocês. {tochas}",
+             {"fato": F_BARDO_MORTO, "image": "elara_mansao_leonel_patio_invasao.png"}),
+            (f"O assobio do bardo na taverna fez o trabalho dele. {tochas}",
+             {"fato": F_TRAIU, "image": "elara_mansao_leonel_patio_invasao.png"})] if alerta else
+           [("Ao entardecer, vocês entram no terreno pela sombra das árvores. Ninguém espera por vocês. Por enquanto.",
+             {"image": jardim})])
     return _cena(
-        "Todas as pistas de Graciero terminam no mesmo lugar: a casa de leilões do Leonel, uma mansão cercada de "
-        "jardins que ninguém de fora atravessa.",
+        ("Todas as pistas de Graciero terminam no mesmo lugar: a casa de leilões do Leonel, uma mansão cercada de "
+         "jardins que ninguém de fora atravessa.", {"image": jardim}),
         ("\"A culpa é do Leonel!\" O último grito do Gilo ainda acompanha vocês pela rua.", {"fato": F_VIU_MORRER}),
         ("O bilhete achado entre os ossos da praça pesa no bolso: \"Pelas moças, o ouro combinado. Leonel.\"",
          {"sem_fato": F_VIU_MORRER}),
@@ -219,11 +233,14 @@ def intro_casa(alerta):
 def intro_mansao(alerta):
     """Transição do terreno para dentro da casa; o choro prepara a passagem secreta."""
     return _cena(
-        "A porta de serviço cede sem barulho. O jardim e os guardas caídos ficam para trás.",
-        "Lá dentro o ar cheira a cera e dinheiro. Cortinas pesadas, ouro nas paredes, cadeiras arrumadas para o "
-        "próximo leilão. Nada ali parece esconder uma cela.",
-        "Mas, em algum ponto atrás das paredes, alguém chora baixo.",
-        ("O mago para no meio do corredor. Ele conhece esse choro.", {"heroi_no_grupo": "mage"}),
+        ("A porta de serviço cede sem barulho. O jardim e os guardas caídos ficam para trás.",
+         {"image": "elara_mansao_cozinha_entrada_fundos.png"}),
+        ("Lá dentro o ar cheira a cera e dinheiro. Cortinas pesadas, ouro nas paredes, cadeiras arrumadas para o "
+         "próximo leilão. Nada ali parece esconder uma cela.", {"image": "elara_mansao_entrada_servico.png"}),
+        ("Mas, em algum ponto atrás das paredes, alguém chora baixo.",
+         {"image": "elara_mansao_salao_leilao_choro.png"}),
+        ("O mago para no meio do corredor. Ele conhece esse choro.",
+         {"heroi_no_grupo": "mage", "image": "elara_mago_reconhece_choro_irma.png"}),
         *(["Um sino toca duas vezes no andar de cima. A casa já sabe que vocês entraram."] if alerta else []))
 
 
@@ -233,6 +250,10 @@ def outro_rota():
         slide = {"text": texto}
         cond = dict(cond)
         negar = cond.pop("negar", False)
+        imagem = cond.pop("image", "")
+        if imagem:
+            slide["image"] = PASTA_HISTORIA + imagem
+            slide["fit"] = "contain"
         if cond:
             slide["requisito"] = _req(**cond)
             if negar:

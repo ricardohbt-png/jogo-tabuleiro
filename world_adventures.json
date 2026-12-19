@@ -1358,7 +1358,9 @@
         "intro": {
           "slides": [
             {
-              "text": "Todas as pistas de Graciero terminam no mesmo lugar: a casa de leilões do Leonel, uma mansão cercada de jardins que ninguém de fora atravessa."
+              "text": "Todas as pistas de Graciero terminam no mesmo lugar: a casa de leilões do Leonel, uma mansão cercada de jardins que ninguém de fora atravessa.",
+              "image": "assets/story/elara_mansao_patio_deserto_entardecer.png",
+              "fit": "contain"
             },
             {
               "text": "\"A culpa é do Leonel!\" O último grito do Gilo ainda acompanha vocês pela rua.",
@@ -1395,7 +1397,9 @@
               }
             },
             {
-              "text": "Ao entardecer, vocês entram no terreno pela sombra das árvores. Ninguém espera por vocês. Por enquanto."
+              "text": "Ao entardecer, vocês entram no terreno pela sombra das árvores. Ninguém espera por vocês. Por enquanto.",
+              "image": "assets/story/elara_mansao_patio_deserto_entardecer.png",
+              "fit": "contain"
             }
           ]
         },
@@ -1407,16 +1411,24 @@
         "intro": {
           "slides": [
             {
-              "text": "A porta de serviço cede sem barulho. O jardim e os guardas caídos ficam para trás."
+              "text": "A porta de serviço cede sem barulho. O jardim e os guardas caídos ficam para trás.",
+              "image": "assets/story/elara_mansao_cozinha_entrada_fundos.png",
+              "fit": "contain"
             },
             {
-              "text": "Lá dentro o ar cheira a cera e dinheiro. Cortinas pesadas, ouro nas paredes, cadeiras arrumadas para o próximo leilão. Nada ali parece esconder uma cela."
+              "text": "Lá dentro o ar cheira a cera e dinheiro. Cortinas pesadas, ouro nas paredes, cadeiras arrumadas para o próximo leilão. Nada ali parece esconder uma cela.",
+              "image": "assets/story/elara_mansao_entrada_servico.png",
+              "fit": "contain"
             },
             {
-              "text": "Mas, em algum ponto atrás das paredes, alguém chora baixo."
+              "text": "Mas, em algum ponto atrás das paredes, alguém chora baixo.",
+              "image": "assets/story/elara_mansao_salao_leilao_choro.png",
+              "fit": "contain"
             },
             {
               "text": "O mago para no meio do corredor. Ele conhece esse choro.",
+              "image": "assets/story/elara_mago_reconhece_choro_irma.png",
+              "fit": "contain",
               "requisito": {
                 "renome_min": 0,
                 "nivel_grupo_min": 0,
@@ -1444,6 +1456,8 @@
       "slides": [
         {
           "text": "A casa de leilões fica em silêncio quando o Leonel cai. Pelo salão secreto, a Elara sai vendo a luz, magra e furiosa, mas viva.",
+          "image": "assets/story/elara_mansao_libertacao_celas.png",
+          "fit": "contain",
           "requisito": {
             "renome_min": 0,
             "nivel_grupo_min": 0,
@@ -1455,6 +1469,8 @@
         },
         {
           "text": "O mago atravessa a sala em três passos e abraça a irmã. Por um instante, nenhum dos dois consegue falar.",
+          "image": "assets/story/elara_mansao_porao_resgate.png",
+          "fit": "contain",
           "requisito": {
             "renome_min": 0,
             "nivel_grupo_min": 0,
@@ -1467,6 +1483,8 @@
         },
         {
           "text": "O bardo faz uma reverência elaborada diante da Elara e ouve dela, seca, que já ouviu a piada sobre ela e não achou graça.",
+          "image": "assets/story/elara_bardo_fora_cartoon.png",
+          "fit": "contain",
           "requisito": {
             "renome_min": 0,
             "nivel_grupo_min": 0,
@@ -1479,6 +1497,8 @@
         },
         {
           "text": "A casa de leilões fica em silêncio quando o Leonel cai. A Elara não saiu daquele salão. Vocês a levam nos braços, e ninguém encontra o que dizer.",
+          "image": "assets/story/elara_mansao_leonel_salao_leilao_derrota.png",
+          "fit": "contain",
           "requisito": {
             "renome_min": 0,
             "nivel_grupo_min": 0,
@@ -1502,6 +1522,8 @@
         },
         {
           "text": "As moças de Riacho já tinham voltado para casa. Aqui, outras jovens do Templo saem da passagem secreta, uma a uma, sem acreditar que a luz do dia é para elas.",
+          "image": "assets/story/elara_mansao_porao_resgate.png",
+          "fit": "contain",
           "requisito": {
             "renome_min": 0,
             "nivel_grupo_min": 0,
@@ -1513,6 +1535,8 @@
         },
         {
           "text": "Atrás da parede, outras servas do Templo esperavam, esquecidas. Voltam com vocês para Alva e Luz, agradecendo calada.",
+          "image": "assets/story/elara_mansao_porao_resgate.png",
+          "fit": "contain",
           "requisito": {
             "renome_min": 0,
             "nivel_grupo_min": 0,
@@ -1607,7 +1631,9 @@
         "intro": {
           "slides": [
             {
-              "text": "Todas as pistas de Graciero terminam no mesmo lugar: a casa de leilões do Leonel, uma mansão cercada de jardins que ninguém de fora atravessa."
+              "text": "Todas as pistas de Graciero terminam no mesmo lugar: a casa de leilões do Leonel, uma mansão cercada de jardins que ninguém de fora atravessa.",
+              "image": "assets/story/elara_mansao_patio_deserto_entardecer.png",
+              "fit": "contain"
             },
             {
               "text": "\"A culpa é do Leonel!\" O último grito do Gilo ainda acompanha vocês pela rua.",
@@ -1645,6 +1671,8 @@
             },
             {
               "text": "A notícia do bardo executado em Riacho chegou antes de vocês. Há tochas dobradas nos jardins, e os guardas já olham para a estrada.",
+              "image": "assets/story/elara_mansao_leonel_patio_invasao.png",
+              "fit": "contain",
               "requisito": {
                 "renome_min": 0,
                 "nivel_grupo_min": 0,
@@ -1656,6 +1684,8 @@
             },
             {
               "text": "O assobio do bardo na taverna fez o trabalho dele. Há tochas dobradas nos jardins, e os guardas já olham para a estrada.",
+              "image": "assets/story/elara_mansao_leonel_patio_invasao.png",
+              "fit": "contain",
               "requisito": {
                 "renome_min": 0,
                 "nivel_grupo_min": 0,
@@ -1675,16 +1705,24 @@
         "intro": {
           "slides": [
             {
-              "text": "A porta de serviço cede sem barulho. O jardim e os guardas caídos ficam para trás."
+              "text": "A porta de serviço cede sem barulho. O jardim e os guardas caídos ficam para trás.",
+              "image": "assets/story/elara_mansao_cozinha_entrada_fundos.png",
+              "fit": "contain"
             },
             {
-              "text": "Lá dentro o ar cheira a cera e dinheiro. Cortinas pesadas, ouro nas paredes, cadeiras arrumadas para o próximo leilão. Nada ali parece esconder uma cela."
+              "text": "Lá dentro o ar cheira a cera e dinheiro. Cortinas pesadas, ouro nas paredes, cadeiras arrumadas para o próximo leilão. Nada ali parece esconder uma cela.",
+              "image": "assets/story/elara_mansao_entrada_servico.png",
+              "fit": "contain"
             },
             {
-              "text": "Mas, em algum ponto atrás das paredes, alguém chora baixo."
+              "text": "Mas, em algum ponto atrás das paredes, alguém chora baixo.",
+              "image": "assets/story/elara_mansao_salao_leilao_choro.png",
+              "fit": "contain"
             },
             {
               "text": "O mago para no meio do corredor. Ele conhece esse choro.",
+              "image": "assets/story/elara_mago_reconhece_choro_irma.png",
+              "fit": "contain",
               "requisito": {
                 "renome_min": 0,
                 "nivel_grupo_min": 0,
@@ -1715,6 +1753,8 @@
       "slides": [
         {
           "text": "A casa de leilões fica em silêncio quando o Leonel cai. Pelo salão secreto, a Elara sai vendo a luz, magra e furiosa, mas viva.",
+          "image": "assets/story/elara_mansao_libertacao_celas.png",
+          "fit": "contain",
           "requisito": {
             "renome_min": 0,
             "nivel_grupo_min": 0,
@@ -1726,6 +1766,8 @@
         },
         {
           "text": "O mago atravessa a sala em três passos e abraça a irmã. Por um instante, nenhum dos dois consegue falar.",
+          "image": "assets/story/elara_mansao_porao_resgate.png",
+          "fit": "contain",
           "requisito": {
             "renome_min": 0,
             "nivel_grupo_min": 0,
@@ -1738,6 +1780,8 @@
         },
         {
           "text": "O bardo faz uma reverência elaborada diante da Elara e ouve dela, seca, que já ouviu a piada sobre ela e não achou graça.",
+          "image": "assets/story/elara_bardo_fora_cartoon.png",
+          "fit": "contain",
           "requisito": {
             "renome_min": 0,
             "nivel_grupo_min": 0,
@@ -1750,6 +1794,8 @@
         },
         {
           "text": "A casa de leilões fica em silêncio quando o Leonel cai. A Elara não saiu daquele salão. Vocês a levam nos braços, e ninguém encontra o que dizer.",
+          "image": "assets/story/elara_mansao_leonel_salao_leilao_derrota.png",
+          "fit": "contain",
           "requisito": {
             "renome_min": 0,
             "nivel_grupo_min": 0,
@@ -1773,6 +1819,8 @@
         },
         {
           "text": "As moças de Riacho já tinham voltado para casa. Aqui, outras jovens do Templo saem da passagem secreta, uma a uma, sem acreditar que a luz do dia é para elas.",
+          "image": "assets/story/elara_mansao_porao_resgate.png",
+          "fit": "contain",
           "requisito": {
             "renome_min": 0,
             "nivel_grupo_min": 0,
@@ -1784,6 +1832,8 @@
         },
         {
           "text": "Atrás da parede, outras servas do Templo esperavam, esquecidas. Voltam com vocês para Alva e Luz, agradecendo calada.",
+          "image": "assets/story/elara_mansao_porao_resgate.png",
+          "fit": "contain",
           "requisito": {
             "renome_min": 0,
             "nivel_grupo_min": 0,
