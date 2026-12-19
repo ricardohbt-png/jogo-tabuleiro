@@ -120,8 +120,21 @@ const InventoryModal = (() => {
 .inv-logo-wrap{position:absolute;top:-70px;left:50%;transform:translateX(-50%);z-index:3;width:300px;pointer-events:none;}
 .inv-logo-wrap img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7));}
 .inv-body{position:relative;z-index:2;}
+/* Janela com altura e largura limitadas: o que passar da tela rola por dentro (roda do mouse, barra,
+   toque, setas), sem a moldura crescer. O cabeçalho e os painéis laterais ficam grudados no topo. */
+@media(min-width:681px){
+  .inv-modal{--inv-rolagem-max:calc(100vh - 170px);--inv-rolagem-max:calc(100dvh - 170px);}
+  .inv-body{margin-top:40px;max-height:calc(var(--inv-rolagem-max) - 40px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+    scrollbar-width:thin;scrollbar-color:#b28556 #1a1209;}
+  .inv-body::-webkit-scrollbar{width:10px;height:10px;}
+  .inv-body::-webkit-scrollbar-track{background:#1a1209;border-radius:6px;}
+  .inv-body::-webkit-scrollbar-thumb{background:#8d633b;border:2px solid #1a1209;border-radius:6px;}
+  .inv-body::-webkit-scrollbar-thumb:hover{background:#b28556;}
+  .inv-body .inv-header{position:sticky;top:0;z-index:5;margin-top:0;padding:6px 0;background:linear-gradient(#383a3f,#303238);}
+  .inv-body .inv-stats-panel,.inv-body .inv-shortcuts{position:sticky;top:0;margin-top:0;max-height:calc(var(--inv-rolagem-max) - 40px);}
+}
 .inv-normal-body{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:12px;align-items:start;}
-.inv-combined-body{display:grid;grid-template-columns:minmax(225px,280px) minmax(350px,1fr) 96px;gap:14px;align-items:start;}
+.inv-combined-body{display:grid;grid-template-columns:minmax(210px,250px) minmax(350px,1fr) 96px;gap:14px;align-items:start;}
 .inv-combined-body.stats-hidden{grid-template-columns:max-content 96px;}
 .inv-combined-body.shortcuts-hidden{grid-template-columns:max-content max-content;}
 .inv-combined-body.stats-hidden.shortcuts-hidden{grid-template-columns:max-content;}
@@ -227,7 +240,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
 .inv-bagbar{display:grid;grid-template-columns:repeat(var(--bag-cols,10),42px);gap:8px;justify-content:center;
   border-top:1px solid rgba(244,220,140,.3);padding:14px 6px 4px;
   /* Mais de 5 linhas (50 espaços): a bolsa rola sozinha, sem empurrar o resto do inventário. */
-  max-height:calc(5*42px + 4*8px + 18px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;}
+  max-height:calc(5*42px + 4*8px + 18px);overflow-y:auto;scrollbar-width:thin;}
 .inv-bagtools{display:flex;gap:8px;justify-content:center;align-items:center;margin:0 0 8px;}
 .inv-bagsearch{flex:0 1 220px;min-width:0;box-sizing:border-box;padding:5px 9px;border:1px solid #9c783a;border-radius:5px;
   background:rgba(6,6,8,.55);color:#f4ecd8;font:13px Georgia,serif;}
@@ -361,6 +374,10 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     style.id = 'inventory-modal-styles';
     style.textContent = CSS_TEXT + STORAGE_CSS + `
 @media(orientation:landscape) and (max-height:560px) and (pointer:coarse){
+  .inv-body{max-height:none;overflow:visible;}
+  .inv-body{margin-top:0;}
+  .inv-body .inv-header{position:static;}
+  .inv-body .inv-stats-panel,.inv-body .inv-shortcuts{position:static;}
   #inv-modal-overlay{align-items:stretch;justify-content:flex-end;overflow:hidden;padding:0;}
   #inv-modal-overlay .inv-frame{width:min(72vw,780px);max-width:84vw;height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;
     border-radius:14px 0 0 14px;transform:translateX(100%);transition:transform .22s ease;}
