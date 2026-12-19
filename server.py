@@ -23222,6 +23222,31 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             except (ValueError, IndexError):
                 await self.send_to(pid, {"type": "error", "msg": T("erro.item_nao_encontrado_na_mochila")})
                 return
+        elif item_slot.startswith(("belt_", "quiver_")):
+            # Bolso do cinto: uma unidade (ou `_todos`); aljava: a pilha de munição inteira.
+            bolso = self._bolso_de_venda(p, item_slot)
+            if not bolso:
+                await self.send_to(pid, {"type": "error", "msg": T("erro.item_nao_encontrado")})
+                return
+            if bolso["tipo"] == "quiver":
+                pilha = bolso["entry"]
+                sell_price = self._preco_venda_municao(pilha)
+                bolso["gear"]["quiver_slots"][bolso["n"]] = None
+                nome, vendidas = pilha["name"], 1
+            else:
+                entry = bolso["entry"]
+                sell_price, vendidas, nome = 0, 0, entry["item"]["name"]
+                while entry["quantity"] > 0:
+                    unidade = self._utility_belt_take_unit(entry)
+                    sell_price += max(1, unidade.get("buy_price", unidade.get("price", 0)) // 3)
+                    vendidas += 1
+                    if not bolso["todos"]:
+                        break
+                if entry["quantity"] == 0:
+                    bolso["gear"]["utility_belt_slots"][bolso["n"]] = None
+            p["gold"] += sell_price
+            log = (f"💰 **{p['name']}** vendeu **{nome}**" + (f" ×{vendidas}" if vendidas > 1 else "")
+                   + f" por {sell_price} ouro!")
         else:
             await self.send_to(pid, {"type": "error", "msg": T("erro.slot_invalido")})
             return
@@ -38736,8 +38761,47 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.push_state_or_city()
 
     @staticmethod
+    def _preco_venda_municao(pilha):
+        """Venda de uma pilha de munição da aljava: um terço do valor proporcional ao pacote da loja
+        (pacote de 10, ou de 5 nas incendiárias/explosivas); mínimo 1. Nunca por projétil solto."""
+        qtd = int(pilha.get("ammo_count", 1) or 1)
+        pacote = next((int(a.get("ammo_count") or 0) for a in SHOP_AMMO if a.get("id") == pilha.get("id")), 0) or 10
+        preco_pacote = pilha.get("buy_price", pilha.get("price", 0)) or 0
+        return max(1, int(preco_pacote * qtd / pacote) // 3)
+
+    @staticmethod
+    def _bolso_de_venda(p, item_slot):
+        """Slot de venda de cinto/aljava -> dict `{tipo, gear, n, entry, todos}`; senão None.
+        `belt_<item1|item2>_<n>[_todos]` (bolso do cinto: uma unidade ou todas) e
+        `quiver_<off_hand|item1|item2>_<n>` (pilha de munição da aljava, sempre inteira)."""
+        partes = item_slot.split("_") if isinstance(item_slot, str) else []
+        # "off_hand" tem underscore: junta antes de conferir o formato.
+        if len(partes) >= 4 and partes[0] == "quiver" and partes[1] == "off":
+            partes = [partes[0], "off_hand"] + partes[3:]
+        todos = len(partes) == 4 and partes[3] == "todos"
+        if todos:
+            partes = partes[:3]
+        if len(partes) != 3 or not partes[2].isdigit():
+            return None
+        tipo, chave, n = partes[0], partes[1], int(partes[2])
+        if tipo == "belt" and chave in ("item1", "item2"):
+            campo = "utility_belt_slots"
+        elif tipo == "quiver" and chave in ("off_hand", "item1", "item2") and not todos:
+            campo = "quiver_slots"
+        else:
+            return None
+        gear = (p.get("gear") or {}).get(chave)
+        slots = gear.get(campo) if isinstance(gear, dict) else None
+        if not isinstance(slots, list) or not 0 <= n < len(slots) or not slots[n]:
+            return None
+        return {"tipo": tipo, "gear": gear, "n": n, "entry": slots[n], "todos": todos}
+
+    @staticmethod
     def _item_do_slot_de_venda(p, item_slot):
         """O item que `shop_sell` venderia para esse `item_slot` (ou None)."""
+        bolso = GameRoom._bolso_de_venda(p, item_slot)
+        if bolso:
+            return bolso["entry"].get("item") if bolso["tipo"] == "belt" else bolso["entry"]
         key = {"acc1": "item1", "acc2": "item2"}.get(item_slot, item_slot)
         if key in GEAR_SLOTS:
             return (p.get("gear") or {}).get(key)

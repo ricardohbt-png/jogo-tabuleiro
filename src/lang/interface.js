@@ -6782,6 +6782,22 @@ window.LANG_INTERFACE = {
     "en": "Item",
     "pt": "Item"
   },
+  "ui.loja.tag.bolso_cinto": {
+    "en": "{cinto} pocket (sells 1 unit)",
+    "pt": "Bolso: {cinto} (vende 1 unidade)"
+  },
+  "ui.loja.tag.aljava": {
+    "en": "Quiver: {aljava} (sells the whole stack)",
+    "pt": "Aljava: {aljava} (vende a pilha inteira)"
+  },
+  "ui.loja.vender_todas": {
+    "en": "Sell all {n} (+{preco})",
+    "pt": "Vender todas ({n}) +{preco}"
+  },
+  "ui.loja.vender_todas_titulo": {
+    "en": "Sell all {n} units for {preco} gold",
+    "pt": "Vender as {n} unidades por {preco} de ouro"
+  },
   "ui.loja.tag.mochila": {
     "en": "Backpack",
     "pt": "Mochila"

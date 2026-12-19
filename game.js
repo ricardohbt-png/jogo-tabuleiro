@@ -3922,6 +3922,12 @@ function _renderShopItems(){
   }
 }
 
+// Espelho do pacote de munição da loja (`_preco_venda_municao`, server.py): 10 projéteis, ou 5 nas
+// incendiárias e explosivas.
+function _pacoteMunicaoLoja(pilha){
+  return ['virote_incendiario','flecha_incendiaria','flechas_explosivas','virotes_explosivos'].includes(pilha&&pilha.id) ? 5 : 10;
+}
+
 function _renderSellItems(mode){
   const myP=GS.cityState&&GS.cityState.players.find(p=>p.id===GS.myPid);
   const gold=_ouroDisponivelCidade(myP);
@@ -3949,6 +3955,35 @@ function _renderSellItems(mode){
       }
     }
   }
+  if(mode==='gear'||mode==='all'){
+    // Bolsos dos cintos equipados: uma linha por bolso, vende uma unidade por clique.
+    for(const slot of ['item1','item2']){
+      const belt=myP.gear&&myP.gear[slot];
+      (belt&&Array.isArray(belt.utility_belt_slots)?belt.utility_belt_slots:[]).forEach((entry,i)=>{
+        if(!entry||!entry.item) return;
+        const unidade=it=>Math.max(1,Math.floor((it.buy_price||it.price||0)/3));
+        const qtd=Number(entry.quantity)||1;
+        // Todas as unidades: a atual + as reservas (cada uma com o próprio valor) ou cópias iguais.
+        const total=Array.isArray(entry.remaining_items)
+          ? unidade(entry.item)+entry.remaining_items.reduce((s,u)=>s+unidade(u),0)
+          : unidade(entry.item)*qtd;
+        sellable.push({slot:`belt_${slot}_${i}`,item:entry.item,qtd,sp:unidade(entry.item),total,
+          tag:t('ui.loja.tag.bolso_cinto',{cinto:belt.name||belt.id})});
+      });
+    }
+    // Aljavas: cada pilha de munição sai inteira (vender projétil solto renderia mais do que custou).
+    for(const slot of ['off_hand','item1','item2']){
+      const q=myP.gear&&myP.gear[slot];
+      (q&&Array.isArray(q.quiver_slots)?q.quiver_slots:[]).forEach((pilha,i)=>{
+        if(!pilha||pilha.effect!=='ammo') return;
+        const qtd=Number(pilha.ammo_count)||1;
+        const pacote=_pacoteMunicaoLoja(pilha);
+        const sp=Math.max(1,Math.floor(Math.floor((pilha.buy_price||pilha.price||0)*qtd/pacote)/3));
+        sellable.push({slot:`quiver_${slot}_${i}`,item:pilha,qtd,sp,
+          tag:t('ui.loja.tag.aljava',{aljava:q.name||q.id})});
+      });
+    }
+  }
   if(mode==='bag'||mode==='all'){
     (myP.bag||[]).forEach((bagItem,i)=>{
       const bp=bagItem.buy_price||bagItem.price||0;
@@ -3960,11 +3995,11 @@ function _renderSellItems(mode){
     list.innerHTML='<div style="color:var(--text2);padding:20px;text-align:center;font-size:.82rem;">'+t('ui.loja.nenhum_item_para_vender')+'</div>';
     return;
   }
-  list.innerHTML=sellable.map(({slot,item,sp,tag})=>`
+  list.innerHTML=sellable.map(({slot,item,sp,tag,qtd,total})=>`
     <div class="shop-item" data-shop-item-id="${slot}">
       <span class="shop-item-emoji">${itemIconHTML(item)}</span>
       <div class="shop-item-info">
-        <div class="shop-item-name">${item.name}</div>
+        <div class="shop-item-name">${item.name}${qtd>1?` <small style="color:var(--text3);">×${qtd}</small>`:''}</div>
         <div class="shop-item-desc">${_itemDesc(item)} • <span style="color:var(--text3)">${tag}</span></div>
       </div>
       <span class="shop-item-price" style="color:var(--green);">+💰 ${sp}</span>
@@ -3972,6 +4007,9 @@ function _renderSellItems(mode){
         ? `<span class="shop-item-price" title="${_esc(t('ui.inv.favorito_nao_vende'))}">⭐</span>`
         : `<button class="btn-buy" style="background:var(--green);color:#000;"
         onclick="sellItem('${slot}')" data-i18n="ui.item.vender">Vender</button>`}
+      ${(!item.favorito&&total!=null&&qtd>1)
+        ? `<button class="btn-buy" style="background:var(--green);color:#000;" title="${_esc(t('ui.loja.vender_todas_titulo',{n:qtd,preco:total}))}"
+        onclick="sellItem('${slot}_todos')">${t('ui.loja.vender_todas',{n:qtd,preco:total})}</button>` : ''}
     </div>`).join('');
   list.querySelectorAll('.shop-item').forEach((row, idx) => {
     const entry = sellable[idx];
