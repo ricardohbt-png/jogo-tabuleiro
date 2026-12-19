@@ -31861,7 +31861,7 @@ function _renderChestWindow(chest){
     const btn = document.createElement('button');
     btn.className = 'chest-take-btn';
     btn.textContent = t('ui.hud.pegar');
-    const cantPick = isFull && !ammoHasSpace;
+    const cantPick = isFull && !ammoHasSpace && !GS.cabeNoBolso(me, item);
     btn.disabled = cantPick || pending?.kind === 'all';
     if(cantPick) btn.title = t('ui.bau.inventario_cheio');
     btn.onclick = () => takeFromChest(chest.id, 'item', idx);
@@ -31953,8 +31953,9 @@ function abrirPainelLoot({ titulo, gold, items, onPegarOuro, onPegarItem, onPega
     const btn = document.createElement('button');
     btn.className = 'chest-take-btn';
     btn.textContent = t('ui.bau.pegar');
-    btn.disabled = isFull;
-    if (isFull) btn.title = t('ui.bau.inventario_cheio');
+    const semLugar = isFull && !GS.cabeNoBolso(me, item);
+    btn.disabled = semLugar;
+    if (semLugar) btn.title = t('ui.bau.inventario_cheio');
     btn.onclick = () => onPegarItem(idx);
     row.appendChild(btn);
     aplicarTooltipAoItemDados(row, item);

@@ -66,6 +66,10 @@ A bolsa do inventário (e a do baú) mostra no máximo 10 espaços por linha e r
 
 No computador, `.inv-body` (stats + inventário + atalhos) tem altura máxima `100dvh - 170px` (`--inv-rolagem-max`) e rola por dentro, na vertical e na horizontal, com barra fina dourada: a moldura não cresce mais com duas Maravilhas do Aventureiro (bolsa de até 50 espaços, bolsos e aljavas). O cabeçalho (título e botões) e os painéis Status/Atalhos ficam grudados no topo (`position: sticky`); o corpo começa 40 px abaixo da moldura para o logo não cobrir o título. A bolsa mantém a rolagem própria de 5 linhas, mas sem `overscroll-behavior: contain`, então a roda continua para a janela quando ela chega ao fim. Celular (≤680 px) e paisagem tátil seguem com a gaveta rolável de antes. Teste: `node tools/test_inventario_rolagem.js`.
 
+### Pegar item com a bolsa cheia quando há bolso com unidades iguais (2026-12-19)
+
+O servidor sempre mandou o item elegível para o bolso do cinto que já guarda unidades iguais (`_route_acquired_item_impl`), mesmo com a bolsa cheia; quem barrava era o cliente: o botão **Pegar** da janela do baú e do painel de loot de objetos ficava desabilitado com `bag.length >= bag_size`. Agora `GS.cabeNoBolso(player, item)` (espelho de `_utility_belt_stack_capacity`: 8 unidades por bolso nas Maravilhas Maior, Cinto Aprimorado e Cinto-Arsenal, 4 nos demais) libera o botão quando existe um bolso com o mesmo id e espaço. Pegar do chão e comprar já funcionavam. Testes: `python -X utf8 tools/test_bolso_com_bolsa_cheia.py`.
+
 ### Arrastar itens no inventário móvel (2026-12-11)
 
 Os slots de bolsa, equipamento, cintos e baú continuam sendo a origem/alvo do HTML drag-and-drop; no celular, segurar e arrastar um slot move o item e soltar num slot compatível reutiliza as validações e ações existentes. Os PNGs de item no inventário são explicitamente não arrastáveis e sem callout do navegador, para que o navegador não abra a imagem; toque longo/contextmenu em ponteiro coarse não ativa consumíveis. Botão direito no computador mantém a ativação rápida. Implementação em `src/ui/inventoryModal.js`; não altera servidor nem regras de itens.
