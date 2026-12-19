@@ -106,7 +106,8 @@ async def secao_rede():
     async def nada(*x, **k): pass
     r._advance_initiative = nada
     await r.handle_end_turn("p1")
-    check("janela dos servos aberta", r.animados_phase_pid == "p1", r.animados_phase_pid)
+    # O único servo perdeu a vez: é pulado (com a narração do motivo) e a janela nem abre.
+    check("servo enredado é pulado: janela não abre para ele", r.animados_phase_pid is None, r.animados_phase_pid)
     check("servo sem movimento", a["moves_left"] == 0, a["moves_left"])
     check("servo sem ação", a.get("acted") is True, a.get("acted"))
     check("flag consumida", not a.get("perde_turno"), a)

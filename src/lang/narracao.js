@@ -2996,6 +2996,34 @@ window.LANG_NARRACAO = {
     "en": "💀 {servo} loses its turn — {motivo}.",
     "pt": "💀 {servo} perde a vez — {motivo}."
   },
+  "narracao.servo_salto_armadilha": {
+    "en": "was caught by a trap ({armadilha})",
+    "pt": "caiu numa armadilha ({armadilha})"
+  },
+  "narracao.servo_salto_bordao": {
+    "en": "was stunned by a critical staff blow",
+    "pt": "foi atordoado por um golpe crítico de bordão"
+  },
+  "narracao.servo_salto_serpente": {
+    "en": "was held fast by the Bronze Serpent",
+    "pt": "foi imobilizado pela Serpente de Bronze"
+  },
+  "narracao.servo_salto_tambor": {
+    "en": "was stunned by the runic Thunderous Chord",
+    "pt": "foi atordoado pelo Acorde Trovejante rúnico"
+  },
+  "narracao.servo_salto_forca_descomunal": {
+    "en": "was stunned by a crushing blow (Overwhelming Strength)",
+    "pt": "foi atordoado por um golpe esmagador (Força Descomunal)"
+  },
+  "narracao.servo_salto_habilidade": {
+    "en": "was immobilized by {habilidade}",
+    "pt": "foi imobilizado por {habilidade}"
+  },
+  "narracao.servo_salto_efeito": {
+    "en": "is stunned or immobilized by an effect",
+    "pt": "está atordoado ou imobilizado por um efeito"
+  },
   "narracao.servo_salto_dormindo": {
     "en": "is asleep",
     "pt": "está dormindo"

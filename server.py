@@ -20941,7 +20941,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             })
         passou, _d20, _bonus, total = await self._save_mostrado(alvo, "fortitude", dc)
         if not passou:
-            alvo["perde_turno"] = True
+            self._perde_turno(alvo, "bordao")
             alvo["bordao_atordoado"] = True
             await self._aplicar_queda(alvo, "atordoamento", atacante.get("id"))
             if self._eh_jogador(alvo):
@@ -20982,7 +20982,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                 heroi=nome_criatura(atacante), alvo=nome_criatura(alvo),
                                 total=total, dc=13))
             return False
-        alvo["perde_turno"] = True
+        self._perde_turno(alvo, "serpente")
         await self.gm_say(T("narracao.bordao_serpente_prende",
                             heroi=nome_criatura(atacante), alvo=nome_criatura(alvo),
                             total=total, dc=13))
@@ -22150,7 +22150,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 else:
                     self._reduzir_mov_monstro(m, 1, 1)   # Tambor Velho: -1 movimento
                 if runico:
-                    m["perde_turno"] = True              # RÃºnico: Atordoado 1 rodada
+                    self._perde_turno(m, "tambor")              # RÃºnico: Atordoado 1 rodada
                     await self._aplicar_queda(m, "atordoamento", p["id"])
             elif runico:
                 m["acorde_atk_pen_ate"] = self.round_num + 1   # RÃºnico: -1 Ataque atÃ© o prÃ³ximo turno
@@ -50706,7 +50706,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 "narracao.fosso_prende_heroi", heroi=alvo_nome))
         else:
             alvo["moves_left"] = 0
-            alvo["perde_turno"] = True
+            self._perde_turno(alvo, "armadilha", arm.get("tipo"))
 
         await self._enviar_trap_result(
             alvo, tipo["nome"], tipo["icone"], sucesso=False, dano=dano,
@@ -50991,7 +50991,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 alvo["action_done"] = True
                 alvo["bonus_action_used"] = True
             else:
-                alvo["perde_turno"] = True
+                self._perde_turno(alvo, "armadilha", arm.get("tipo"))
             await self.gm_say(T("narracao.perde_a_rodada_inteira", alvo_nome=nome_criatura(alvo)))
             return 0, "⏸️ Perdeu a rodada inteira"
 
@@ -53330,6 +53330,28 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                             -self._initiative_attribute(a, "dex"),
                                             -self._initiative_attribute(a, "int_"), str(a.get("id"))))
 
+    def _perde_turno(self, alvo, motivo, detalhe=None):
+        """Marca `perde_turno` e GUARDA O MOTIVO (para o servo explicar na vez dele
+        por que não age). `motivo` é um código (armadilha, bordao, serpente, tambor,
+        habilidade, forca_descomunal); `detalhe` é o id da armadilha ou o nome da
+        habilidade. Só servos/monstros guardam o motivo (heróis têm os próprios avisos)."""
+        alvo["perde_turno"] = True
+        if not self._eh_jogador(alvo):
+            alvo["perde_turno_motivo"] = {"motivo": motivo, "detalhe": detalhe}
+
+    @staticmethod
+    def _motivo_perdeu_turno(info):
+        """Texto TARDIO do motivo de um servo ter perdido a vez."""
+        info = info if isinstance(info, dict) else {}
+        cod, det = info.get("motivo"), info.get("detalhe")
+        if cod == "armadilha" and det:
+            return T("narracao.servo_salto_armadilha", armadilha=nome_de("armadilha", det))
+        if cod in ("bordao", "serpente", "tambor", "forca_descomunal"):
+            return T(f"narracao.servo_salto_{cod}")
+        if cod == "habilidade" and det:
+            return T("narracao.servo_salto_habilidade", habilidade=det)
+        return T("narracao.servo_salto_efeito")
+
     def _animado_pode_agir(self, a):
         """Um servo só entra na fila se tiver como fazer alguma coisa na vez dele.
 
@@ -53342,6 +53364,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if a.get("dormindo"):
             return False
         if a.get("_tempestade_turno_bloqueado"):
+            return False
+        if a.get("_perdeu_turno"):      # rede, fosso, atordoamento...: sem ação nem movimento
             return False
         if a.get("_rodamoinho_bloqueado_turno") or a.get("_rodamoinho_profundo_bloqueado_turno"):
             return False
@@ -53407,6 +53431,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 motivo = T("narracao.servo_salto_morto")
             elif a.get("dormindo"):
                 motivo = T("narracao.servo_salto_dormindo")
+            elif a.get("_perdeu_turno"):
+                motivo = self._motivo_perdeu_turno(a.get("_perdeu_turno"))
             else:
                 motivo = T("narracao.servo_salto_preso")
             await self.gm_say(T("narracao.servo_perde_a_vez",
@@ -53811,6 +53837,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     if a.pop("perde_turno", False):     # rede, atordoamento
                         a["moves_left"] = 0
                         a["acted"] = True
+                        # Guarda o motivo: o servo sai da fila e a narração explica por quê.
+                        a["_perdeu_turno"] = a.pop("perde_turno_motivo", None) or {"motivo": "efeito"}
                     # Sono/LentidÃ£o em minions (de magias em Ã¡rea): expiram aqui.
                     for flag, rod in (("dormindo", "dormindo_rodadas"), ("lento", "lento_rodadas")):
                         if a.get(flag):
@@ -53851,6 +53879,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 return
         for a in animados_vivos:
             a.pop("_tempestade_turno_bloqueado", None)
+            a.pop("_perdeu_turno", None)
         for pr in self.prisoners:
             pr.pop("_tempestade_turno_bloqueado", None)
         self.animados_phase_pid = None
@@ -61042,7 +61071,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                                   elemento, m.get("id"))
             effect = ability.get("effect")
             if effect == "perde_turno":
-                target["perde_turno"] = True
+                self._perde_turno(target, "habilidade", ability.get("name"))
                 await self._aplicar_queda(target, "atordoamento", m.get("id"))
                 if ab_id == "disparo_teia":
                     await self._enviar_resultado_prisao(target, "teia", 1)
@@ -64850,7 +64879,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 if passou:
                     await self.gm_say(T("narracao.aguenta_o_impacto_fortitude_d20_vs_cd", tgt_name=nome_criatura(target), d20=d20, sbs=sbs, stot=stot, dc=dc))
                 else:
-                    target["perde_turno"] = True
+                    self._perde_turno(target, "forca_descomunal")
                     await self._aplicar_queda(target, "atordoamento", m.get("id"))
                     await self._enviar_resultado_atordoamento(
                         target, T("quadro.a_forca_descomunal_do_ogro_o_deixa_atordoado"), T("quadro.1_rodada"),
