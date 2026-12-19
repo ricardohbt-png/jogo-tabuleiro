@@ -22,7 +22,7 @@ def item(iid):
 def stack(iid='health_potion', quantity=1):
     return {'item': item(iid), 'quantity': quantity}
 
-
+
 def _s(x):
     """Tira o ponto 'novo' (item recém-chegado à bolsa) antes de comparar."""
     if isinstance(x, list): return [_s(i) for i in x]
@@ -91,10 +91,16 @@ class BeltTests(unittest.IsolatedAsyncioTestCase):
 
     def test_eligibility_allow_and_deny(self):
         eligible = self.require('_is_utility_belt_eligible')
-        for iid in ['health_potion', 'health_potion_concentrated', 'regeneration_potion', 'elixir', 'antidote', 'oleo_dissolvente', 'elixir_depurativo', 'fogo_grego', 'frasco_acido', 'cola_alquimica', 'veneno_aranha_sombria', 'racao_viagem', 'cantil_agua', 'hidromel']:
+        for iid in ['health_potion', 'health_potion_concentrated', 'regeneration_potion', 'elixir', 'antidote', 'oleo_dissolvente', 'elixir_depurativo', 'fogo_grego', 'frasco_acido', 'cola_alquimica', 'veneno_aranha_sombria', 'racao_viagem', 'cantil_agua', 'hidromel',
+                    'banquete_viagem', 'pao', 'suco_fruta', 'leite', 'carne_bovina', 'pernil', 'racao_completa',
+                    'caldo_revigorante', 'fermentado_raizes', 'fruto_de_lumen', 'absinto', 'rum', 'cerveja_ana',
+                    'vela_escuridao', 'vela_reveladora', 'lampada_vigilia_arcana', 'ignus_fatus', 'fata_morgana',
+                    'solucao_mecanismo', 'moeda_da_sorte', 'calice_eter']:
             self.assertTrue(eligible(item(iid)), iid)
-        for iid in ['longsword', 'backpack', 'vela_escuridao', 'cinto_utilidades', 'flechas']:
+        for iid in ['longsword', 'backpack', 'laminas_riposta', 'cinto_utilidades', 'flechas']:
             self.assertFalse(eligible(item(iid)), iid)
+        for balcao in S.SHOP_TAVERN[:4]:                  # refeição de balcão não vai para a bolsa nem para o cinto
+            self.assertFalse(eligible(dict(balcao)), balcao['id'])
         for invalid in [None, [], {}, {'id': 'fake', 'effect': 'heal', 'item_slot': 'bag'}, {'id': 'fake', 'item_type': 'scroll', 'effect': 'throwable'}]:
             self.assertFalse(eligible(invalid))
 
@@ -125,8 +131,8 @@ class BeltTests(unittest.IsolatedAsyncioTestCase):
         self.p['bag'] = [item('cinto_utilidades')]
         self.assertEqual(self.r._route_acquired_item(self.p, item('health_potion')), 'bag')
         self.belt(entries=[None] * 4)
-        self.r._route_acquired_item(self.p, item('vela_escuridao'))
-        self.assertEqual(_s(self.p['bag'][-1]['id']), _s('vela_escuridao'))
+        self.r._route_acquired_item(self.p, item('laminas_riposta'))
+        self.assertEqual(_s(self.p['bag'][-1]['id']), _s('laminas_riposta'))
 
     async def test_full_bag_pickup_preserves_source(self):
         self.belt(entries=[stack(quantity=4), stack('elixir', 4), stack('fogo_grego', 4), stack('frasco_acido', 4)])

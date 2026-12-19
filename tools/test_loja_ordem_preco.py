@@ -9,6 +9,14 @@ sys.path.insert(0, RAIZ)
 import server as S
 
 
+def blocos(nome, itens):
+    """Taverna tem dois blocos (refeições de balcão, depois o resto); as demais lojas, um."""
+    if nome != "taverna":
+        return [itens]
+    balcao = [i for i in itens if i.get("effect") == "meal_survival" and not i.get("item_slot")]
+    return [balcao, itens[len(balcao):]]
+
+
 def lojas_da_cidade(cidade):
     r = S.GameRoom("ORDEM")
     r.world_location = cidade
@@ -19,12 +27,27 @@ def lojas_da_cidade(cidade):
 
 
 class OrdemPorPrecoTests(unittest.TestCase):
+    def test_taverna_comeca_pelas_refeicoes_de_balcao(self):
+        for cidade in S.CITY_SHOPS:
+            itens = lojas_da_cidade(cidade)["taverna"]
+            if not itens:
+                continue
+            ids = [i["id"] for i in itens]
+            n = sum(1 for i in itens if i.get("effect") == "meal_survival" and not i.get("item_slot"))
+            balcao, resto = itens[:n], itens[n:]
+            self.assertTrue(all(i.get("effect") == "meal_survival" and not i.get("item_slot") for i in balcao), (cidade, ids))
+            self.assertFalse(any(i.get("effect") == "meal_survival" and not i.get("item_slot") for i in resto), (cidade, ids))
+            for parte in (balcao, resto):
+                precos = [i.get("price") or 0 for i in parte]
+                self.assertEqual(precos, sorted(precos), cidade)
+
     def test_toda_loja_de_toda_cidade_esta_em_ordem_crescente(self):
         total = 0
         for cidade in S.CITY_SHOPS:
             for nome, itens in lojas_da_cidade(cidade).items():
-                precos = [i.get("price") or 0 for i in itens]
-                self.assertEqual(precos, sorted(precos), (cidade, nome))
+                for parte in blocos(nome, itens):
+                    precos = [i.get("price") or 0 for i in parte]
+                    self.assertEqual(precos, sorted(precos), (cidade, nome))
                 total += len(itens)
         self.assertGreater(total, 500)
 
@@ -43,8 +66,9 @@ class OrdemPorPrecoTests(unittest.TestCase):
         r.world_location = "vila_dos_charcos"
         r.fatos = {"charcos_criancas_mortas"}
         for nome, itens in lojas_da_cidade("vila_dos_charcos").items():
-            precos = [i.get("price") or 0 for i in itens]
-            self.assertEqual(precos, sorted(precos), nome)
+            for parte in blocos(nome, itens):
+                precos = [i.get("price") or 0 for i in parte]
+                self.assertEqual(precos, sorted(precos), nome)
 
 
 if __name__ == "__main__":

@@ -3855,7 +3855,8 @@ function _renderShopItems(){
     const canBuy=item.cura_grupo
       ? planoCura.faltando>0 && planoCura.moedas>0 && !!myP?.alive
       : gold>=precoCompra && !classRestrita && !jaConhecida;
-    const desc=_itemDesc(item) + (item.cura_grupo
+    const soNaTaverna = GS.activeShop==='taverna' && item.effect==='meal_survival' && !item.item_slot;
+    const desc=_itemDesc(item) + (soNaTaverna ? `<br><i>${t('ui.loja.so_na_taverna')}</i>` : '') + (item.cura_grupo
       ? `<br><b>${planoCura.faltando
           ? t('ui.templo.cura_grupo_status',{pv:planoCura.faltando,custo:planoCura.custo})
           : t('ui.templo.cura_grupo_ninguem')}</b>`
@@ -33854,14 +33855,14 @@ function _illusionReachableTiles(state, illusion){
   return out;
 }
 
-function _iniciarMiraIlusao(kind, itemId){
+function _iniciarMiraIlusao(kind, itemId, sourceInfo){
   const state=GS.gameState, me=state?.players?.find(p=>p.id===GS.myPid&&p.alive);
   if(!me) return;
   const placement=kind==='placement';
   if(placement&&(!GS.isMyTurn||me.bonus_action_used)){ toast(t('ui.hud.fora_de_turno_ou_acao_usada'),'var(--gold)'); return; }
   const illusion=placement?null:(state.illusions||[]).find(i=>String(i.id)===String(itemId));
   const valid=placement?_illusionPlacementTiles(state,me):_illusionReachableTiles(state,illusion);
-  const mode={kind:placement?'placement':'movement',itemId,illusionId:illusion?.id,valid};
+  const mode={kind:placement?'placement':'movement',itemId,illusionId:illusion?.id,valid,sourceInfo};
   const skip=()=>_pularMovimentoIlusao();
   _aimStart({
     kind:placement?'illusion_placement':'illusion_movement',
@@ -33893,7 +33894,7 @@ function _clickTileIlusao(x,y){
     _aimSetStatus(t('ui.ilusao.casa_invalida'),'#ff9aa2');
     return true;
   }
-  if(mode.kind==='placement') send({type:'use_item',item_id:mode.itemId,target_pos:[x,y]});
+  if(mode.kind==='placement') send({type:'use_item',item_id:mode.itemId,target_pos:[x,y],...GS.itemSourceFields(mode.sourceInfo)});
   else send({type:'move_illusion',illusion_id:mode.illusionId,target_pos:[x,y]});
   _aimEnd({silent:true,reason:'confirmed'});
   return true;
@@ -34107,7 +34108,7 @@ function useItem(itemId, targetId, sourceInfo){
       // Como nos arremessáveis, a bolsa fecha para o mapa ficar livre: com ela aberta
       // o clique na casa cai no fundo do modal e cancela a mira.
       if(typeof InventoryModal!=='undefined' && InventoryModal.isOpen?.()) InventoryModal.close();
-      _iniciarMiraIlusao('placement',itemId);
+      _iniciarMiraIlusao('placement',itemId,sourceInfo);
       return;
     }
     if(it?.effect === 'disarm_traps_area'){

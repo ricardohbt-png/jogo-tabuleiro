@@ -13545,6 +13545,31 @@ def _por_preco_crescente(itens):
     return sorted(itens, key=lambda i: i.get("price") if isinstance(i.get("price"), (int, float)) else 0)
 
 
+# Todo alimento ou bebida portátil (item de bolsa) cabe nos bolsos do cinto de utilidades.
+_EFEITOS_ALIMENTO_CINTO = frozenset({"food", "ration", "meal_survival", "ale", "ale_ac", "wine", "rum",
+                                     "hidromel", "absinto"})
+
+
+# Consumíveis de bolsa do Mercador (velas, lâmpada, iscas de ilusão, Solução do Mecanismo, Moeda da Sorte e
+# Cálice de Éter) também cabem nos bolsos. Ficam de fora as Lâminas de Riposta (`counter_blades`): são uma pilha
+# de até 10 lâminas usada como reação, não um consumível de uso único.
+_EFEITOS_CONSUMIVEL_MERCADOR_CINTO = frozenset({"veil_shadow", "reveal_traps_potion", "arcane_vigilance_potion",
+                                                "illusion_lure", "disarm_traps_area", "luck_coin",
+                                                "restore_spell_slot"})
+
+
+def _refeicao_de_balcao(item):
+    """Refeição da taverna que só se consome ali mesmo (não vai para a bolsa)."""
+    return item.get("effect") == "meal_survival" and not item.get("item_slot")
+
+
+def _taverna_ordenada(itens):
+    """Taverna: as refeições de balcão vêm primeiro, por preço; depois o resto, também por preço."""
+    balcao = [i for i in itens if _refeicao_de_balcao(i)]
+    resto = [i for i in itens if not _refeicao_de_balcao(i)]
+    return _por_preco_crescente(balcao) + _por_preco_crescente(resto)
+
+
 def _city_shop_items(city_id, shop_id):
     ids = set(CITY_SHOPS.get(city_id, {}).get(shop_id, []))
     return [item for item in CITY_SHOP_SOURCES.get(shop_id, []) if item["id"] in ids]
@@ -18863,7 +18888,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 "mercador": _por_preco_crescente(self._itens_da_loja("mercador") + [self._ajustar_preco(s) for s in self.shop_scrolls]),
                 "arcanus": _por_preco_crescente(self._itens_da_loja("arcanus") + [self._ajustar_preco(s) for s in self.shop_scrolls]),
                 "templo":   _por_preco_crescente(self._itens_da_loja("templo")),
-                "taverna":  _por_preco_crescente(self._itens_da_loja("taverna")),
+                "taverna":  _taverna_ordenada(self._itens_da_loja("taverna")),
             },
             "guild": {
                 "catalog": list(GUILD_CATALOG.values()),
@@ -38220,12 +38245,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if base.get("effect") == "coat_poison":
             poison_id = base.get("veneno_id")
             return isinstance(poison_id, str) and _veneno_id_valido(poison_id)
+        if base.get("effect") in _EFEITOS_ALIMENTO_CINTO or base.get("effect") in _EFEITOS_CONSUMIVEL_MERCADOR_CINTO:
+            return True
         return base.get("item_type") == "potion" or iid in {
             "health_potion", "health_potion_small", "health_potion_concentrated",
             "health_potion_improved", "regeneration_potion", "elixir", "antidote",
             "oleo_dissolvente", "elixir_depurativo",
-            "racao_viagem", "racao_completa", "garrafa_agua", "cantil_agua",
-            "caneca_cerveja", "cerveja_ana", "garrafa_vinho", "rum", "absinto", "hidromel",
+            "caldo_revigorante", "fermentado_raizes", "fruto_de_lumen",
         }
 
     @classmethod
