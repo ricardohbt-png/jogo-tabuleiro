@@ -136,7 +136,9 @@ const InventoryModal = (() => {
 .inv-normal-body{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:12px;align-items:start;}
 .inv-combined-body{display:grid;grid-template-columns:minmax(210px,250px) minmax(350px,1fr) 96px;gap:14px;align-items:start;}
 .inv-combined-body.stats-hidden{grid-template-columns:max-content 96px;}
-.inv-combined-body.shortcuts-hidden{grid-template-columns:max-content max-content;}
+/* Com os atalhos ocultos o painel de Status mantém a largura fixa (max-content o alargava com a linha longa do veneno); o texto quebra em linhas. */
+.inv-combined-body.shortcuts-hidden{grid-template-columns:minmax(210px,250px) max-content;}
+.inv-stats-content .st-effect span,.inv-stats-content .st-row small{overflow-wrap:anywhere;}
 .inv-combined-body.stats-hidden.shortcuts-hidden{grid-template-columns:max-content;}
 .inv-combined-body.stats-hidden .inv-main,.inv-combined-body.shortcuts-hidden .inv-main,
 .inv-combined-body.stats-hidden.shortcuts-hidden .inv-main{width:max-content;max-width:100%;}
