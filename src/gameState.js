@@ -71,6 +71,7 @@ const GS = (() => {
   let activeScene     = null;   // id da cena aberta no modal (null = nenhuma)
   let shopTabIdx      = 0;      // active tab index inside shop modal
   let pendingShopOpen = null;   // shop to open once city_state first arrives
+  let cintoElegiveis = new Set();   // ids que cabem nos bolsos do cinto (vem no game_state)
   let guildCatalogCache = [];   // catálogo da Guilda (vem em city_state; cacheado p/ uso na masmorra)
   let instrumentoBaseCache = null;   // INSTRUMENTOS_BASE, cacheado no game_start
 
@@ -1921,6 +1922,7 @@ const GS = (() => {
         gameState = msg;
         // O catálogo da Guilda também chega com o game_state (quem não passou pela cidade).
         if (Array.isArray(msg.guild_catalog) && msg.guild_catalog.length) guildCatalogCache = msg.guild_catalog;
+        if (Array.isArray(msg.cinto_elegiveis) && msg.cinto_elegiveis.length) cintoElegiveis = new Set(msg.cinto_elegiveis);
         _limparPrevisoes();
         _captarStory(msg);
         if (msg.active_scene) _emit('sceneStart', msg.active_scene);
@@ -2887,14 +2889,16 @@ const GS = (() => {
   }
   // O item ainda cabe num bolso de cinto que já guarda unidades iguais? Então dá para pegá-lo mesmo com
   // a bolsa cheia: o servidor (`_route_acquired_item`) o manda direto para esse bolso.
+  // Espelho do roteamento de `_route_acquired_item_impl`: primeiro um bolso do mesmo item com espaço; senão,
+  // um bolso vazio num cinto que ainda não tem esse item (o servidor decide a elegibilidade: `cintoElegiveis`).
   function cabeNoBolso(player, item) {
     if (!player || !item || typeof item.id !== 'string') return false;
-    return ['item1', 'item2'].some(key => {
-      const belt = player.gear && player.gear[key];
-      const cap = _capacidadePilhaBolso(belt);
-      return !!(belt && Array.isArray(belt.utility_belt_slots) && belt.utility_belt_slots.some(entry =>
-        entry && entry.item && entry.item.id === item.id && Number(entry.quantity) < cap));
-    });
+    const cintos = ['item1', 'item2'].map(key => player.gear && player.gear[key])
+      .filter(belt => belt && Array.isArray(belt.utility_belt_slots));
+    const igual = entry => entry && entry.item && entry.item.id === item.id;
+    if (cintos.some(belt => belt.utility_belt_slots.some(e => igual(e) && Number(e.quantity) < _capacidadePilhaBolso(belt)))) return true;
+    if (!cintoElegiveis.has(item.id)) return false;
+    return cintos.some(belt => !belt.utility_belt_slots.some(igual) && belt.utility_belt_slots.some(e => !e));
   }
   function groundItemPickable(gi, player) {
     if (!gi || !player || !player.pos) return false;

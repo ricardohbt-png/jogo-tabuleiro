@@ -68743,6 +68743,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # os botões das técnicas — inclusive as concedidas por itens equipados.
             # É estático e vai como campo diferível: uma vez por conexão.
             "guild_catalog": list(GUILD_CATALOG.values()),
+            # Ids de item que cabem nos bolsos do cinto: o cliente libera o botão Pegar do baú com a
+            # bolsa cheia quando há bolso vazio para o item (espelho de _is_utility_belt_eligible).
+            "cinto_elegiveis": _cinto_elegiveis_ids(),
             "cena_catalogo": self._cena_catalogo() if getattr(self, "test_mode", False) else None,
             # Saída individual: o cliente confirma o custo antes de enviar exit_dungeon.
             "saida_permitida": self.saida_permitida,
@@ -68859,6 +68862,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 continue
             if k == "guild_catalog":
                 assinaturas[k] = _guild_catalog_signature()
+            elif k == "cinto_elegiveis":
+                assinaturas[k] = hash(tuple(msg_state[k]))
             else:
                 assinaturas[k] = hash(json.dumps(
                     msg_state[k], default=lambda o: _t_render(o, "pt")))
@@ -69046,10 +69051,24 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
 # â”€â”€â”€ CONNECTION HANDLER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
+_CINTO_ELEGIVEIS_CACHE = (None, [])
+
+
+def _cinto_elegiveis_ids():
+    """Ids do catálogo que `_is_utility_belt_eligible` aceita nos bolsos do cinto (cache por tamanho dos catálogos)."""
+    global _CINTO_ELEGIVEIS_CACHE
+    chave = (len(_DUNGEON_ITEM_CATALOG), len(ARREMESSAVEIS), len(VENENOS))
+    if _CINTO_ELEGIVEIS_CACHE[0] != chave:
+        ids = sorted(iid for iid, base in _DUNGEON_ITEM_CATALOG.items()
+                     if GameRoom._is_utility_belt_eligible(base))
+        _CINTO_ELEGIVEIS_CACHE = (chave, ids)
+    return _CINTO_ELEGIVEIS_CACHE[1]
+
+
 # Campos do game_state grandes e quase estáticos: ver GameRoom.push_state.
 ESTADO_DIFERIVEL = ("tiles", "rooms", "materiais", "decorations", "secret_passages",
                     "elevacoes", "alturas_parede", "pontes", "door_conditions", "hero_spawns",
-                    "guild_catalog", "cena_catalogo")
+                    "guild_catalog", "cena_catalogo", "cinto_elegiveis")
 # Listas de entidades com `id` enviadas como delta (só as que mudaram): ver push_state.
 ESTADO_LISTAS_DELTA = ("monsters", "players", "chests", "corpses", "armadilhas")
 
