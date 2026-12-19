@@ -17,3 +17,12 @@ const ocultos = (src.match(/\.inv-combined-body\.shortcuts-hidden\{grid-template
 assert(/^minmax\(210px,250px\)/.test(ocultos), 'coluna do Status com largura limitada (não max-content): ' + ocultos);
 assert(/\.inv-stats-content \.st-effect span[^{]*\{[^}]*overflow-wrap:anywhere/.test(src), 'texto do efeito quebra em linhas');
 console.log('OK painel de status sem alargar');
+
+// Cada redesenho do inventário (equipar, usar, selecionar) mantém a rolagem; reabrir volta ao topo.
+const render = (src.match(/function _render\(\)\{[\s\S]*?\n  \}\n/) || [''])[0];
+assert(/const rolagemSalva = _primeiraRender \? null : _lerRolagem\(overlay\)/.test(render), 'lê a rolagem antes de trocar o HTML');
+assert(render.indexOf('_lerRolagem(overlay)') < render.indexOf('overlay.innerHTML'), 'lê ANTES de redesenhar');
+assert(render.indexOf('_restaurarRolagem(overlay, rolagemSalva)') > render.indexOf('_renderBag(overlay, player)'), 'restaura DEPOIS de montar tudo');
+assert(/function open\(pid, opts\)\{[^]*?_primeiraRender = true;/.test(src), 'reabrir começa do topo');
+['.inv-body', '.inv-stats-panel', '.inv-shortcuts', '.inv-bagbar'].forEach(sel => assert(src.includes(`'${sel}'`), 'área de rolagem ' + sel));
+console.log('OK rolagem preservada no redesenho');

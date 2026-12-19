@@ -443,8 +443,26 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     e.stopImmediatePropagation();
   }, true);
 
+  // Posição de rolagem das áreas do inventário: o redesenho troca o HTML inteiro, então sem isto cada
+  // clique (equipar, usar, selecionar) devolvia a janela ao topo.
+  const _AREAS_ROLAGEM = ['.inv-body', '.inv-stats-panel', '.inv-shortcuts', '.inv-bagbar'];
+  let _primeiraRender = true;
+  function _lerRolagem(overlay){
+    return _AREAS_ROLAGEM.map(sel => {
+      const el = overlay.querySelector(sel);
+      return el ? {sel, top: el.scrollTop, left: el.scrollLeft} : null;
+    }).filter(Boolean);
+  }
+  function _restaurarRolagem(overlay, salva){
+    (salva || []).forEach(({sel, top, left}) => {
+      const el = overlay.querySelector(sel);
+      if(el){ el.scrollTop = top; el.scrollLeft = left; }
+    });
+  }
+
   function open(pid, opts){
     opts = opts || {};
+    _primeiraRender = true;
     if(typeof window.fecharMenuHabilidades === 'function') window.fecharMenuHabilidades();
     if(typeof window.fecharMenuMagias === 'function') window.fecharMenuMagias();
     if(typeof window.fecharMenuStatus === 'function') window.fecharMenuStatus();
@@ -1207,6 +1225,9 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
       _restoreGamepadFocus(focusBeforeRender);
       return;
     }
+    // Reabrir começa do topo; redesenhos da janela já aberta mantêm onde o jogador deixou a rolagem.
+    const rolagemSalva = _primeiraRender ? null : _lerRolagem(overlay);
+    _primeiraRender = false;
     overlay.innerHTML = `
       <div class="inv-frame inv-combined-frame">
         <div class="inv-modal">
@@ -1248,6 +1269,7 @@ body.inv-open #city-hero-bar .city-hcard.drop-hover{border-color:#8fe08a;backgro
     _applyPanelPrefs(overlay);
     _restoreGamepadFocus(focusBeforeRender);
     _restaurarFocoBusca(overlay, buscaFoco);
+    _restaurarRolagem(overlay, rolagemSalva);
   }
 
   // Faixa com os retratos dos OUTROS heróis do jogador: soltar um item aqui o
