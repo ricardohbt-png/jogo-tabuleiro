@@ -1,0 +1,13 @@
+// A janela do inventário tem altura limitada no computador: o que passar rola por dentro,
+// com cabeçalho e painéis laterais grudados no topo; o celular mantém a gaveta de antes.
+const fs = require('fs'), assert = require('assert');
+const src = fs.readFileSync(__dirname + '/../src/ui/inventoryModal.js', 'utf8');
+const bloco = (src.match(/@media\(min-width:681px\)\{[\s\S]*?\n\}\n/) || [''])[0];
+assert(bloco, 'regra de rolagem do computador ausente');
+assert(/\.inv-body\{[^}]*max-height:calc\(var\(--inv-rolagem-max\) - 40px\)[^}]*overflow:auto/.test(bloco), 'corpo precisa de altura máxima e rolagem');
+assert(/\.inv-body \.inv-header\{[^}]*position:sticky/.test(bloco), 'cabeçalho grudado');
+assert(/\.inv-stats-panel,\.inv-body \.inv-shortcuts\{[^}]*position:sticky/.test(bloco), 'painéis laterais grudados');
+assert(/--inv-rolagem-max:calc\(100dvh - 170px\)/.test(bloco), 'altura segue a janela (dvh)');
+const tato = src.slice(src.indexOf('@media(orientation:landscape) and (max-height:560px) and (pointer:coarse)'));
+assert(/\.inv-body\{margin-top:0;max-height:none;overflow:visible;\}/.test(tato.replace(/\s*\n\s*/g, '')) || /\.inv-body\{max-height:none;overflow:visible;\}[\s\S]*\.inv-body\{margin-top:0;\}/.test(tato), 'celular em paisagem não ganha rolagem dupla');
+console.log('OK inventário rolagem');
