@@ -133,7 +133,8 @@ SLIDES_FINAIS = [
     ("A casa de leilões fica em silêncio quando o Leonel cai. A Elara não saiu daquele salão. Vocês a levam "
      "nos braços, e ninguém encontra o que dizer.", {"fato": F_ELARA_MORTA, "image": "elara_mansao_leonel_salao_leilao_derrota.png"}),
     ("O mago carrega a irmã sozinho durante todo o caminho e não deixa ninguém ajudar.",
-     {"heroi_no_grupo": "mage", "fato": F_ELARA_MORTA}),
+     {"heroi_no_grupo": "mage", "fato": F_ELARA_MORTA,
+                                      "image": "elara_mansao_mago_carrega_elara_morta.png"}),
     ("As moças de Riacho já tinham voltado para casa. Aqui, outras jovens do Templo saem da passagem secreta, uma a uma, "
      "sem acreditar que a luz do dia é para elas.", {"fato": "elara_mocas_salvas", "image": "elara_mansao_porao_resgate.png"}),
     ("Atrás da parede, outras servas do Templo esperavam, esquecidas. Voltam com vocês para Alva e Luz, "
@@ -143,17 +144,17 @@ SLIDES_FINAIS = [
     # na hora do final. Sem ele, o destino do Olho depende do ramo: no A ele subiu a serra com a caravana; no B
     # ficou em Graciero, com o que sobrou do Gilo.
     ("O Olho de Arveluz volta ao Templo pesado e quente. O sacerdote o toma sem agradecer e o esconde "
-     "debaixo do manto, olhando para longe.", {"fato": F_OLHO}),
+     "debaixo do manto, olhando para longe.", {"fato": F_OLHO, "image": "olho_arveluz_devolvido_exequiel_ignora_herois.png"}),
     ("O Olho de Arveluz não está aqui. Ele sobe a serra, para o norte, numa caravana que não pede licença a "
-     "ninguém.", {"fato": F_RAMO_A, "sem_fato": F_OLHO}),
+     "ninguém.", {"fato": F_RAMO_A, "sem_fato": F_OLHO, "image": "elara_ramo_a_praca_gilo_roupas_montanha.png"}),
     ("O Olho de Arveluz não está aqui. Ficou em Graciero, entre o que sobrou do Gilo, e alguém na cidade "
-     "já deve ter posto as mãos nele.", {"fato": F_RAMO_B, "sem_fato": F_OLHO}),
+     "já deve ter posto as mãos nele.", {"fato": F_RAMO_B, "sem_fato": F_OLHO, "image": "elara_ramo_b_praca_gilo_roupas_ossos.png"}),
     ("O bardo que vocês pouparam, de longe, ergue o chapéu uma última vez. Sem ele, a cidade teria sido "
-     "bem mais difícil.", {"fato": F_AJUDOU}),
+     "bem mais difícil.", {"fato": F_AJUDOU, "image": "elara_graciero_bardo_poupado_despedida.png"}),
     ("O bardo que vocês pouparam também ergue o chapéu, mas para outro lado. Alguém soube cedo demais da "
-     "chegada do grupo.", {"fato": F_TRAIU}),
+     "chegada do grupo.", {"fato": F_TRAIU, "image": "elara_graciero_bardo_poupado_despedida.png"}),
     ("Fica no ar uma sensação ruim. O Gilo era pequeno demais para tudo isso. Alguma coisa muito maior, "
-     "muito irritada, continua se movendo longe daqui.", {}),
+     "muito irritada, continua se movendo longe daqui.", {"image": "elara_graciero_observador_bola_cristal.png"}),
 ]
 
 
@@ -222,9 +223,10 @@ def intro_casa(alerta):
     return _cena(
         ("Todas as pistas de Graciero terminam no mesmo lugar: a casa de leilões do Leonel, uma mansão cercada de "
          "jardins que ninguém de fora atravessa.", {"image": jardim}),
-        ("\"A culpa é do Leonel!\" O último grito do Gilo ainda acompanha vocês pela rua.", {"fato": F_VIU_MORRER}),
+        ("\"A culpa é do Leonel!\" O último grito do Gilo ainda acompanha vocês pela rua.",
+         {"fato": F_VIU_MORRER, "image": "elara_graciero_epilogo_praca_vazia.png"}),
         ("O bilhete achado entre os ossos da praça pesa no bolso: \"Pelas moças, o ouro combinado. Leonel.\"",
-         {"sem_fato": F_VIU_MORRER}),
+         {"sem_fato": F_VIU_MORRER, "image": "elara_graciero_epilogo_praca_vazia.png"}),
         ("O mago não fala desde o cais. A irmã dele está em algum lugar daquela casa, e ninguém precisa dizer isso "
          "em voz alta.", {"heroi_no_grupo": "mage"}),
         *fim)
