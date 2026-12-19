@@ -2880,6 +2880,22 @@ const GS = (() => {
   }
   function pickupItem(id) { send({ type: 'pickup_item', ground_id: id }); }
   // Resolver puro: item do chão é pegável por `player`? (adjacência Chebyshev ≤1)
+  // Espelho de `_utility_belt_stack_capacity` (server.py): unidades iguais por bolso.
+  function _capacidadePilhaBolso(belt) {
+    return ['cinto_utilidades_aprimorado', 'cinto_arsenal_encantado', 'maravilha_aventureiro_maior']
+      .includes(belt && belt.id) ? 8 : 4;
+  }
+  // O item ainda cabe num bolso de cinto que já guarda unidades iguais? Então dá para pegá-lo mesmo com
+  // a bolsa cheia: o servidor (`_route_acquired_item`) o manda direto para esse bolso.
+  function cabeNoBolso(player, item) {
+    if (!player || !item || typeof item.id !== 'string') return false;
+    return ['item1', 'item2'].some(key => {
+      const belt = player.gear && player.gear[key];
+      const cap = _capacidadePilhaBolso(belt);
+      return !!(belt && Array.isArray(belt.utility_belt_slots) && belt.utility_belt_slots.some(entry =>
+        entry && entry.item && entry.item.id === item.id && Number(entry.quantity) < cap));
+    });
+  }
   function groundItemPickable(gi, player) {
     if (!gi || !player || !player.pos) return false;
     return Math.max(Math.abs(player.pos[0] - gi.pos[0]),
@@ -5385,6 +5401,7 @@ const GS = (() => {
     activateDecorMechanism,
     pickupItem,
     groundItemPickable,
+    cabeNoBolso,
     canPlaceItem,
     slotCategoryForItem: _slotCategoryForItem,
     offHandBlockedByTwoHanded,
