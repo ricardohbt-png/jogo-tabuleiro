@@ -82,6 +82,45 @@ class BeltActionTests(unittest.IsolatedAsyncioTestCase):
                     self.assertIs(self.p['bag'][0], bag_item)
                     self.assertTrue(self.p['bonus_action_used'])
 
+    async def test_todo_alimento_pode_ser_consumido_do_bolso(self):
+        """Banquete de Viagem, pão, bebidas e caldos: comer do cinto gasta UMA unidade do bolso."""
+        comidas = ('banquete_viagem', 'pao', 'racao_viagem', 'racao_completa', 'cantil_agua', 'suco_fruta',
+                   'leite', 'carne_bovina', 'pernil', 'caneca_cerveja', 'caldo_revigorante', 'fermentado_raizes',
+                   'fruto_de_lumen')
+        for iid in comidas:
+            with self.subTest(iid=iid):
+                self.setUp()
+                self.p['fome'] = 5
+                self.p['sede'] = 5
+                self.p['hp'] = 1
+                belt = self.belt(iid, 2)
+                await self.use(iid)
+                self.assertEqual(belt['utility_belt_slots'][0]['quantity'], 1, (iid, self.errors))
+                self.assertTrue(self.p['fome'] > 5 or self.p['sede'] > 5 or self.p['hp'] > 1, iid)
+
+    async def test_consumiveis_do_mercador_podem_ser_usados_do_bolso(self):
+        """Velas, lâmpada, Solução do Mecanismo, Moeda da Sorte e Cálice de Éter: usar do cinto gasta UMA unidade."""
+        for iid in ('vela_escuridao', 'vela_reveladora', 'lampada_vigilia_arcana', 'solucao_mecanismo',
+                    'moeda_da_sorte', 'calice_eter'):
+            with self.subTest(iid=iid):
+                self.setUp()
+                if iid == 'calice_eter':
+                    self.p['class_id'] = 'mage'
+                    self.p['slots_cooldown'] = {'primeiro': [5], 'segundo': [], 'terceiro': [], 'quarto': [], 'quinto': []}
+                belt = self.belt(iid, 2)
+                await self.use(iid)
+                self.assertEqual(belt['utility_belt_slots'][0]['quantity'], 1, (iid, self.errors))
+
+    async def test_isca_de_ilusao_pode_ser_colocada_a_partir_do_bolso(self):
+        for iid in ('ignus_fatus', 'fata_morgana'):
+            with self.subTest(iid=iid):
+                self.setUp()
+                belt = self.belt(iid, 2)
+                x, y = self.p['pos']
+                await self.use(iid, target_pos=[x + 1, y])
+                self.assertEqual(belt['utility_belt_slots'][0]['quantity'], 1, (iid, self.errors))
+                self.assertEqual(len(self.r.illusions), 1)
+
     async def test_last_unit_clears_pocket(self):
         belt = self.belt('health_potion', 1)
         await self.use('health_potion')

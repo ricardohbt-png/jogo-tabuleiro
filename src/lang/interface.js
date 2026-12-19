@@ -12594,6 +12594,7 @@ window.LANG_INTERFACE = {
   "ui.loja.aba.mochila_carga": {"en":"🎒 Packs & Cargo","pt":"🎒 Mochila e carga"},
   "ui.loja.aba.grimorios": {"en":"📚 Spellbooks","pt":"📚 Livros de Magia"},
   "ui.loja.aba.outros_equipamentos": {"en":"⚔️ Other Equipment","pt":"⚔️ Outros equipamentos"},
+  "ui.loja.so_na_taverna": {"en":"Counter meal: eaten on the spot, only at the tavern (can't be carried).","pt":"Refeição de balcão: consumida na hora, só na taverna (não vai para a bolsa)."},
   "ui.loja.aba_vazia": {"en":"Nothing in this category is for sale here.","pt":"Nada desta categoria está à venda aqui."},
   "ui.menuacoes.habilidades": {"en":"Abilities","pt":"Habilidades"},
   "ui.servos.titulo": {"en":"Servants","pt":"Servos"},
