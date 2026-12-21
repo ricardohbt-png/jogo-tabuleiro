@@ -20001,7 +20001,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                           - self._pressao_ca_pen(alvo)
                           - self._furia_cega_ca_pen(alvo)
                           - self._lento_previsivel_ca_pen(alvo)
-                          + self._ca_veneno_atributo(alvo))
+                          + self._ca_veneno_atributo(alvo)
+                          - self._ca_perdida_escudo(alvo, p))
                 eff_ac = self._ponto_vulneravel_ac(alvo, tile, eff_ac, attacker_id=pid)
                 resultado = {"alvo": alvo, "tile": tile, "eff_atk": eff_atk, "eff_ac": eff_ac}
                 atualizar_resultado(resultado)
@@ -20688,6 +20689,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         _parte(partes_ca, "furia_cega", -self._furia_cega_ca_pen(target))
         _parte(partes_ca, "lento", -self._lento_previsivel_ca_pen(target))
         _parte(partes_ca, "veneno", self._ca_veneno_atributo(target))              # Ogro: -2 CA após errar
+        # Escudo direcional (spec 2026-12-21): de flanco vale metade, pelas costas nada.
+        _perda_escudo = self._ca_perdida_escudo(target, p)
+        _costas_escudo = _perda_escudo and self._setor_ataque(p, target) == "costas"
+        _parte(partes_ca, "escudo_costas", -_perda_escudo if _costas_escudo else 0)
+        _parte(partes_ca, "escudo_flanco", -_perda_escudo if not _costas_escudo else 0)
         ca_parcial = target["ac"] + sum(item["valor"] for item in partes_ca)
         eff_target_ac = self._ponto_vulneravel_ac(target, target_tile, ca_parcial, attacker_id=attacker_id)
         _parte(partes_ca, "ponto_vulneravel", eff_target_ac - ca_parcial)
@@ -21314,7 +21320,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         roll = random.randint(1, 20)
         attack_bonus = int(hero.get("atk_bonus", 0) or 0)
         target_tile = self._target_tile(attacker, attacker.get("pos"))
-        target_ac = int(attacker.get("ac", attacker.get("ca", 10)) or 10)
+        target_ac = (int(attacker.get("ac", attacker.get("ca", 10)) or 10)
+                     - self._ca_perdida_escudo(attacker, hero))
         target_ac = self._ponto_vulneravel_ac(
             attacker, target_tile, target_ac, attacker_id=hero["id"])
         cover = self._cobertura_baixa_bonus(hero, attacker, target_tile)
@@ -21391,8 +21398,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         roll = random.randint(1, 20)
         attack_bonus = 6
         target_tile = self._target_tile(atacante, atacante.get("pos"))
-        target_ac = (self._player_effective_ac(atacante) if atacante in self.players.values()
-                     else int(atacante.get("ac", atacante.get("ca", 10)) or 10))
+        target_ac = (self._player_effective_ac(atacante, alvo) if atacante in self.players.values()
+                     else int(atacante.get("ac", atacante.get("ca", 10)) or 10)
+                     - self._ca_perdida_escudo(atacante, alvo))
         target_ac = self._ponto_vulneravel_ac(
             atacante, target_tile, target_ac, attacker_id=alvo.get("id"))
         target_ac += self._cobertura_baixa_bonus(alvo, atacante, target_tile)
@@ -21438,9 +21446,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         attack_bonus = int(alvo.get("atk_bonus", 6) or 6)
         target_tile = self._target_tile(atacante, atacante.get("pos"))
         if atacante in self.players.values():
-            target_ac = self._player_effective_ac(atacante)
+            target_ac = self._player_effective_ac(atacante, alvo)
         else:
-            target_ac = int(atacante.get("ac", atacante.get("ca", 10)) or 10)
+            target_ac = (int(atacante.get("ac", atacante.get("ca", 10)) or 10)
+                         - self._ca_perdida_escudo(atacante, alvo))
         target_ac = self._ponto_vulneravel_ac(
             atacante, target_tile, target_ac, attacker_id=alvo.get("id"))
         cover = self._cobertura_baixa_bonus(alvo, atacante, target_tile)
@@ -25363,7 +25372,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         mods = self._modificadores_ataque_heroi(
             p, alvo, alvo["pos"], alcance, attacker_id=p["id"],
             acerto_extra=int(municao.get("atk_bonus", 0) or 0))
-        ca = self._player_effective_ac(alvo) + mods["cobertura"]
+        ca = self._player_effective_ac(alvo, p) + mods["cobertura"]
         self._face_toward(p, alvo["pos"])
         if fonte:
             local, _ = fonte
@@ -32172,7 +32181,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         _posicional = self._bonus_posicional(p, target)
         total += _posicional["total"]
         nat1 = (roll == 1); crit = (roll == 20)
-        target_ac = (10 + mod(target.get("dex", 10))) if defn.get("holy_water") else self._ponto_vulneravel_ac(target, target_tile, target["ac"], attacker_id=pid)
+        target_ac = (10 + mod(target.get("dex", 10))) if defn.get("holy_water") else self._ponto_vulneravel_ac(target, target_tile, target["ac"] - self._ca_perdida_escudo(target, p), attacker_id=pid)
         _cobertura = self._cobertura_baixa_bonus(p, target, target_tile)
         if _cobertura:
             target_ac += _cobertura
@@ -38094,15 +38103,82 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             reducao *= 2
         return reducao
 
-    def _reduzir_dano_escudo(self, alvo, dano):
+    # ── Escudo direcional (spec 2026-12-21) ─────────────────────────────────
+    # A CA e a redução de dano do escudo valem 100% pela frente, 50% (para cima)
+    # pelo flanco e 0 pelas costas. Sem atacante identificável (magia, armadilha,
+    # fogo, veneno, queda) o escudo vale inteiro, como antes.
+    FATOR_ESCUDO_POR_SETOR = {"frente": 1.0, "flanco": 0.5, "costas": 0.0}
+
+    def _fator_escudo(self, atacante, alvo):
+        """1.0 (frente) / 0.5 (flanco) / 0.0 (costas) do escudo de `alvo` contra
+        `atacante`. Alvo incapaz conta como costas (`_setor_ataque`). Sem
+        atacante, alvo ou posição: 1.0."""
+        if not atacante or not alvo or not atacante.get("pos") or not alvo.get("pos"):
+            return 1.0
+        return self.FATOR_ESCUDO_POR_SETOR[self._setor_ataque(atacante, alvo)]
+
+    @staticmethod
+    def _escudo_efetivo(valor, fator):
+        """Valor do escudo depois do fator; o flanco arredonda para cima."""
+        return int(math.ceil(max(0, int(valor or 0)) * fator))
+
+    def _ca_escudo(self, alvo):
+        """CA que o escudo equipado soma hoje a `alvo` (herói ou monstro).
+        Herói: valor do off_hand (dobrado pela Guarda Máxima) menos a penalidade
+        de corrosão do escudo, que já cancela parte da CA embutida. Monstro:
+        `ac_bonus` dos escudos empunhados e não destruídos."""
+        if not alvo:
+            return 0
+        if self._eh_jogador(alvo):
+            off = (alvo.get("gear") or {}).get("off_hand") or {}
+            if not (off.get("kind") == "shield" or off.get("item_slot") == "shield") \
+                    or off.get("effect") != "def_":
+                return 0
+            valor = int(off.get("value", 0) or 0)
+            if alvo.get("class_id") == "paladin" and tem_tecnica_equipada(alvo, "guarda_maxima"):
+                valor *= 2
+            c = self._corr(alvo)
+            pen = 0
+            if c.get("escudo_com_ca"):
+                n = int(c.get("escudo_resist", 0) or 0)
+                m = int(c.get("escudo_penmax", 2) or 2)
+                limite = int(c.get("escudo_pen_cap", 0) or 0) or m
+                pen = max(0, min(c.get("escudo_lvl", 0) - n, m, limite))
+            return max(0, valor - pen)
+        return sum(int(i.get("ac_bonus", 0) or 0)
+                   for i in (alvo.get("equipment_items") or [])
+                   if isinstance(i, dict)
+                   and (i.get("kind") == "shield" or i.get("item_slot") == "shield")
+                   and not i.get("corrosion_destroyed"))
+
+    def _ca_perdida_escudo(self, alvo, atacante):
+        """Quanto da CA do escudo `atacante` ignora (0 de frente, metade no
+        flanco, tudo pelas costas)."""
+        ca = self._ca_escudo(alvo)
+        if not ca:
+            return 0
+        return ca - self._escudo_efetivo(ca, self._fator_escudo(atacante, alvo))
+
+    def _atacante_do_dano(self, killer_id, is_attack):
+        """Quem desferiu o ataque, para a direção do escudo. Só ataques têm
+        direção: magia, armadilha, fogo e veneno (is_attack falso) devolvem None
+        e o escudo vale inteiro."""
+        if not is_attack or killer_id is None:
+            return None
+        return self.players.get(killer_id) or self.monsters.get(killer_id)
+
+    def _reduzir_dano_escudo(self, alvo, dano, atacante=None):
         """Reduz cada instância de dano recebida por um herói com escudo.
 
         A redução é ilimitada por rodada e ocorre depois de resistências e
         depois da metade concedida por um teste de Reflexos bem-sucedido.
+        Com `atacante`, vale só o que a direção permite (frente 100%, flanco
+        50% para cima, costas 0); sem ele, a redução é inteira.
         """
         if dano <= 0 or not self._eh_jogador(alvo):
             return dano
-        reducao = self._reducao_dano_escudo(alvo)
+        reducao = self._escudo_efetivo(self._reducao_dano_escudo(alvo),
+                                       self._fator_escudo(atacante, alvo))
         absorvido = min(int(dano), reducao) if reducao else 0
         if absorvido > 0 and alvo.get("class_id") == "paladin" \
                 and tem_tecnica_equipada(alvo, "guarda_maxima"):
@@ -42750,18 +42826,19 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         for nome, expr in (("Garras", "1d4"), ("Garras", "1d4"), ("Mordida", "1d6")):
             if not obj.get("alive", obj.get("hp", 0) > 0): break
             dado = random.randint(1, 20); total = dado + bonus
-            ca = self._player_effective_ac(obj) if alvo["kind"] == "player" else obj.get("ac", 10)
+            ca = (self._player_effective_ac(obj, p) if alvo["kind"] == "player"
+                  else obj.get("ac", 10) - self._ca_perdida_escudo(obj, p))
             if dado != 20 and total < ca:
                 await self.gm_say(T("narracao.erra_contra_vs_ca", heroi=p['name'], nome=nome, obj=nome_criatura(obj), total=total, ca=ca)); continue
             bruto = roll_dice(expr) + mod(p.get("str_", 10))
-            dano = self._apply_damage_types(bruto * (2 if dado == 20 else 1), [DMG_PHYSICAL], obj)
+            dano = self._apply_damage_types(bruto * (2 if dado == 20 else 1), [DMG_PHYSICAL], obj, attacker_id=p["id"])
             if alvo["kind"] == "player":
                 dano, transferencia = await self._processar_dano_protetor(obj, dano, is_attack=True)
                 dano = self._reduzir_dano_protetor(obj, dano)
                 obj["hp"] = max(0, obj["hp"] - dano)
                 if transferencia:
                     richard, dano_richard = transferencia
-                    dano_richard = self._reduzir_dano_escudo(richard, dano_richard)
+                    dano_richard = self._reduzir_dano_escudo(richard, dano_richard, p)
                     dano_richard = self._reduzir_dano_barreira_arcana(richard, dano_richard)
                     dano_richard = self._reduzir_dano_protetor(richard, dano_richard)
                     richard["hp"] = max(0, richard["hp"] - dano_richard)
@@ -43328,7 +43405,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 await self._animado_morre(alvo, killer_pid)
         elif self._eh_jogador(alvo):
             dano = await self._absorver_energia(alvo, dano, elemento)
-            dano = self._reduzir_dano_escudo(alvo, dano)
+            dano = self._reduzir_dano_escudo(alvo, dano, self._atacante_do_dano(killer_pid, is_attack))
             dano = self._reduzir_dano_barreira_arcana(alvo, dano, elemento)
             dano = self._reduzir_dano_protetor(alvo, dano)
             if is_attack and dano > 0:
@@ -51401,7 +51478,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         if self._eh_jogador(alvo):
             dano = await self._absorver_energia(alvo, dano, elemento)
-            dano = self._reduzir_dano_escudo(alvo, dano)
+            dano = self._reduzir_dano_escudo(alvo, dano, self._atacante_do_dano(killer_pid, is_attack))
             dano = self._reduzir_dano_barreira_arcana(alvo, dano, elemento)
             dano = self._reduzir_dano_protetor(alvo, dano)
         elif not self._eh_refem(alvo):
@@ -54782,10 +54859,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """Fúria Cega: -1 de CA enquanto enfurecido (alvo mais fácil de acertar)."""
         return 1 if m.get("furia_cega") else 0
 
-    def _player_effective_ac(self, p):
+    def _player_effective_ac(self, p, atacante=None):
         """CA efetiva de um jogador ao ser atacado por um monstro (escudo/canção/
         Guerreiro da Luz/corrosão de armadura/penalidade de veneno/maldição
-        Marca do Caçador)."""
+        Marca do Caçador). Com `atacante`, o escudo vale só o que a direção do
+        ataque permite (frente 100%, flanco 50%, costas 0)."""
         gl_ca = (p.get("guerreiro_luz_bonus", {}).get("ca", 0)
                  if p.get("guerreiro_luz_ativo") else 0)
         pressao_minotauro = (int(p.get("minotauro_pressao_ca", 0) or 0)
@@ -54799,7 +54877,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 - pressao_minotauro
                 - (1 if p.get("cerveja_ana_ca_ativo") else 0)
                 - len(p.get("hidromel_penalty_rodadas", []) or [])
-                - len(p.get("absinto_penalty_rodadas", []) or []))
+                - len(p.get("absinto_penalty_rodadas", []) or [])
+                - self._ca_perdida_escudo(p, atacante))
 
     def _metal_armor_ac(self, p):
         """Parcela de CA concedida pela armadura metálica equipada."""
@@ -55660,7 +55739,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                            if (item.get("kind") == "shield" or item.get("item_slot") == "shield")
                            and not item.get("corrosion_destroyed")), None)
             if shield:
-                shield_reduction = max(0, int(shield.get("damage_reduction", 0) or 0))
+                # Escudo direcional: só a redução do escudo segue a direção; as
+                # resistências extras do item continuam inteiras.
+                atacante_escudo = ((self.players.get(attacker_id) or self.monsters.get(attacker_id))
+                                   if attacker_id else None)
+                if atacante_escudo is None and attacker_pos:
+                    atacante_escudo = {"pos": list(attacker_pos)}
+                shield_reduction = self._escudo_efetivo(
+                    max(0, int(shield.get("damage_reduction", 0) or 0)),
+                    self._fator_escudo(atacante_escudo, target))
                 if DMG_PHYSICAL in damage_types:
                     shield_reduction += sum(
                         max(0, int(bonus.get("value", 0) or 0))
@@ -58381,10 +58468,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self._face_toward(m, target["pos"])   # orientado: encara o alvo ao atacar
 
 
-        effective_ac = (self._player_effective_ac(target)
+        effective_ac = (self._player_effective_ac(target, m)
                         if is_player
                         else target.get("ac", target.get("ca", 10))
-                             + self._cancao_monstro_bonus(target, "ca"))
+                             + self._cancao_monstro_bonus(target, "ca")
+                             - self._ca_perdida_escudo(target, m))
         if is_player and self._tem_habilidade(m, "salto_eletrico"):
             effective_ac -= self._metal_armor_ac(target)
         if is_player:
@@ -58711,7 +58799,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 tipo_energia = next((t for t in atk_def.get("damage_types", []) if t in tipos_energia), None)
                 if tipo_energia:
                     dmg_alvo = await self._absorver_energia(target, dmg_alvo, tipo_energia)
-                dmg_alvo = self._reduzir_dano_escudo(target, dmg_alvo)
+                dmg_alvo = self._reduzir_dano_escudo(target, dmg_alvo, m)
                 dmg_alvo = self._reduzir_dano_barreira_arcana(
                     target, dmg_alvo, atk_def.get("damage_types") or [DMG_PHYSICAL])
                 dmg_alvo = self._reduzir_dano_protetor(target, dmg_alvo)
@@ -58733,7 +58821,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     T("narracao.em_d20_vs_ca_de_dano_hp", monstro=nome_criatura(m), atk_name=atk_name, tgt_name=nome_criatura(target), roll=roll, m_atk=m_atk, total=total, effective_ac=effective_ac, crit_str=crit_str, dmg_alvo=dmg_alvo, target_hp=target['hp'], target_max_hp=target['max_hp']))
                 if transfer:
                     richard, dano_r = transfer
-                    dano_r = self._reduzir_dano_escudo(richard, dano_r)
+                    dano_r = self._reduzir_dano_escudo(richard, dano_r, m)
                     dano_r = self._reduzir_dano_barreira_arcana(
                         richard, dano_r, atk_def.get("damage_types") or [DMG_PHYSICAL])
                     dano_r = self._reduzir_dano_protetor(richard, dano_r)
@@ -59196,8 +59284,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             atk -= flash_attack_penalty
             # Servo animado guarda a CA em `ca`; monstro (hostilidade entre
             # monstros) em `ac`, como no ataque comum.
-            ac = (self._player_effective_ac(target) if is_player
-                  else target.get("ac", target.get("ca", 10)))
+            ac = (self._player_effective_ac(target, m) if is_player
+                  else target.get("ac", target.get("ca", 10)) - self._ca_perdida_escudo(target, m))
             hit = roll != 1 and (roll == 20 or roll + atk >= ac)
             await self.broadcast({"type": "dice_roll", "die": "d20", "value": roll,
                                   "label": T("dado.nome_item", nome=nome_criatura(m), item=defn['name']), "hit": hit, "crit": roll == 20,
@@ -62584,8 +62672,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         # CA pelo tipo do alvo, como em _execute_one_monster_attack: herói tem
         # a CA efetiva de jogador; criatura (alvo do mestre na mesa livre)
         # usa a própria CA. _player_effective_ac leria campos de jogador.
-        eff_ac = (self._player_effective_ac(target) if target_obj["kind"] == "player"
-                  else target.get("ac", target.get("ca", 10)) + self._cancao_monstro_bonus(target, "ca"))
+        eff_ac = (self._player_effective_ac(target, m) if target_obj["kind"] == "player"
+                  else target.get("ac", target.get("ca", 10)) + self._cancao_monstro_bonus(target, "ca")
+                  - self._ca_perdida_escudo(target, m))
         total  = d20 + throw_atk
         if d20 == 20 or total >= eff_ac:
             dmg = self._apply_damage_types(max(1, roll_dice("1d4") + 2 + throw_damage), ["physical"], target, weapon=off)
@@ -65153,7 +65242,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.gm_say(T("narracao.varre_a_cauda_pela_retaguarda", monstro=nome_criatura(m)))
         for tobj in alvos:
             vitima = tobj["obj"]
-            hit, roll, total, crit = d20_attack(atk, self._player_effective_ac(vitima))
+            hit, roll, total, crit = d20_attack(atk, self._player_effective_ac(vitima, m))
             if not hit:
                 continue
             dano = self._apply_damage_types(roll_dice(dano_expr) * (2 if crit else 1), [DMG_PHYSICAL], vitima)
@@ -65837,7 +65926,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     effective_ac = (target["ac"] + self.temp_def.get(target["id"], 0)
                                     + self._cancao_bonus(target, "bonus_ca")
                                     + gl_ca + self._mod_magia(target, "ca")   # AbenÃ§oar (+CA no aliado)
-                                    + self._provocacao_ca_bonus(target, m))   # ProvocaÃ§Ã£o II
+                                    + self._provocacao_ca_bonus(target, m)    # ProvocaÃ§Ã£o II
+                                    - self._ca_perdida_escudo(target, m))
                 else:
                     effective_ac = target["ca"] + self._cancao_monstro_bonus(target, "ca")
                 # ProvocaÃ§Ã£o: o 1Âº ataque do inimigo provocado Ã© com DESVANTAGEM
@@ -65906,7 +65996,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     if is_player:
                         # Protetor (Richard): divide o dano com o paladino, se ativo
                         dmg_alvo, transfer = await self._processar_dano_protetor(target["id"], dmg)
-                        dmg_alvo = self._reduzir_dano_escudo(target, dmg_alvo)
+                        dmg_alvo = self._reduzir_dano_escudo(target, dmg_alvo, m)
                         dmg_alvo = self._reduzir_dano_barreira_arcana(
                             target, dmg_alvo, m.get("damage_types") or [DMG_PHYSICAL])
                         dmg_alvo = self._reduzir_dano_protetor(target, dmg_alvo)
@@ -65918,7 +66008,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                             T("narracao.ataca_d20_vs_ca_de_dano_hp", monstro=nome_criatura(m), tgt_name=nome_criatura(target), roll=roll, m_atk=m_atk, total=total, effective_ac=effective_ac, crit_str=crit_str, dmg_alvo=dmg_alvo, target_hp=target['hp'], target_max_hp=target['max_hp']))
                         if transfer:
                             richard, dano_richard = transfer
-                            dano_richard = self._reduzir_dano_escudo(richard, dano_richard)
+                            dano_richard = self._reduzir_dano_escudo(richard, dano_richard, m)
                             dano_richard = self._reduzir_dano_barreira_arcana(
                                 richard, dano_richard, m.get("damage_types") or [DMG_PHYSICAL])
                             dano_richard = self._reduzir_dano_protetor(richard, dano_richard)
