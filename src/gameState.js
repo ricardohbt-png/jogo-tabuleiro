@@ -1230,17 +1230,20 @@ const GS = (() => {
         const entersSnow = !vooNoAr && !snowUsed && _entraNaNeve(moveCtx, nx, ny);
         // Garantia de uma casa: no primeiro passo, água cara ainda pode ser
         // atravessada mesmo se o orçamento não cobrir o custo inteiro.
-        const terrainCost = rawCost + (entersSwamp ? 1 : 0);
-        const nextCost = (s === 0 && terrainCost > cap) ? cap : s + terrainCost;
-        const nextCap = entersSnow ? nextCost + Math.floor((cap - nextCost) / 2) : cap;
+        // O -1 do pântano é cobrado DEPOIS do passo (`_apply_swamp_entry_penalty`,
+        // com piso em zero): a casa de pântano no limite do movimento continua
+        // alcançável e a taxa só tira o que sobraria para seguir adiante.
+        const nextCost = (s === 0 && rawCost > cap) ? cap : s + rawCost;
+        const gasto = entersSwamp ? Math.min(cap, nextCost + 1) : nextCost;
+        const nextCap = entersSnow ? gasto + Math.floor((cap - gasto) / 2) : cap;
         const nextSwampUsed = swampUsed || entersSwamp;
         const nextSnowUsed = snowUsed || entersSnow;
         const bestKey = `${k},${nextSwampUsed ? 1 : 0},${nextSnowUsed ? 1 : 0}`;
-        const restante = nextCap - nextCost;
+        const restante = nextCap - gasto;
         if (exploredSet.has(k) && nextCost <= cap && _walkable(tiles, nx, ny, openDoors, occupied, moveCtx, x, y)
             && (best.get(bestKey) === undefined || restante > best.get(bestKey))) {
           best.set(bestKey, restante);
-          q.push([nx, ny, nextCost, nextSwampUsed, nextSnowUsed, nextCap]);
+          q.push([nx, ny, gasto, nextSwampUsed, nextSnowUsed, nextCap]);
         }
       }
     }
@@ -1303,13 +1306,13 @@ const GS = (() => {
         const entersSwamp = !_ponteEm(nx, ny, moveCtx?.state || gameState)
           && moveCtx?.materiais?.[k] === 'pantano' && !swampUsed && !ignoraPantano;
         const entersSnow = !vooNoAr && !snowUsed && _entraNaNeve(moveCtx, nx, ny);
-        const terrainCost = rawCost + (entersSwamp ? 1 : 0);
-        const nextCost = (spent === 0 && terrainCost > cap) ? cap : spent + terrainCost;
-        const nextCap = entersSnow ? nextCost + Math.floor((cap - nextCost) / 2) : cap;
+        const nextCost = (spent === 0 && rawCost > cap) ? cap : spent + rawCost;
+        const gasto = entersSwamp ? Math.min(cap, nextCost + 1) : nextCost;   // -1 do pântano vem depois do passo
+        const nextCap = entersSnow ? gasto + Math.floor((cap - gasto) / 2) : cap;
         const nextSwampUsed = swampUsed || entersSwamp;
         const nextSnowUsed = snowUsed || entersSnow;
         const bestKey = `${k},${nextSwampUsed ? 1 : 0},${nextSnowUsed ? 1 : 0}`;
-        const restante = nextCap - nextCost;
+        const restante = nextCap - gasto;
         if (!exploredSet.has(k) || nextCost > cap || !_walkable(tiles, nx, ny, openDoors, occupied, moveCtx, x, y)
             || (bestRest.get(bestKey) !== undefined && bestRest.get(bestKey) >= restante)) continue;
         const np = [...path, [dx, dy]];
@@ -1318,7 +1321,7 @@ const GS = (() => {
         const dist = Math.abs(nx-tx) + Math.abs(ny-ty);
         if (dist < best.dist && !sobreAliado) best = { path: np, dist };
         bestRest.set(bestKey, restante);
-        q.push([nx, ny, np, nextCost, nextSwampUsed, nextSnowUsed, nextCap]);
+        q.push([nx, ny, np, gasto, nextSwampUsed, nextSnowUsed, nextCap]);
       }
     }
     return partial && best.path.length ? best.path : null;
