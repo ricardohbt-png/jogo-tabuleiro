@@ -1208,16 +1208,17 @@ const GS = (() => {
     const swampStart = !ignoraPantano && !_ponteEm(sx, sy, moveCtx?.state || gameState)
       && moveCtx?.materiais?.[`${sx},${sy}`] === 'pantano';
     const snowStart = _neveJaCobrada(moveCtx, sx, sy);
+    const thornStart = _espinhosJaCobrados(moveCtx, sx, sy);
     const picheStart = _picheLimitaPasso(moveCtx, sx, sy);
     // Cada nó carrega o TETO efetivo do caminho: entrar na neve divide pela
     // metade o movimento restante (espelha `_apply_snow_entry_penalty`), então
     // o teto passa a depender de quando a neve foi pisada. Por isso o melhor
     // por casa é medido em movimento RESTANTE, não em custo gasto.
-    const q   = [[sx, sy, 0, swampStart, snowStart, maxSteps]];
-    const best = new Map([[`${sx},${sy},${swampStart ? 1 : 0},${snowStart ? 1 : 0}`, maxSteps]]);
+    const q   = [[sx, sy, 0, swampStart, snowStart, maxSteps, thornStart]];
+    const best = new Map([[`${sx},${sy},${swampStart ? 1 : 0},${snowStart ? 1 : 0},${thornStart ? 1 : 0}`, maxSteps]]);
     while (q.length) {
       q.sort((a,b) => a[2]-b[2]);
-      const [x, y, s, swampUsed, snowUsed, cap] = q.shift();
+      const [x, y, s, swampUsed, snowUsed, cap, thornUsed] = q.shift();
       if ((x === sx && y === sy) || !occupied.aliados?.has(`${x},${y}`)) result.add(`${x},${y}`);
       if (s > 0 && (picheStart || _picheLimitaPasso(moveCtx, x, y))) continue;
       if (s >= cap) continue;
@@ -1228,22 +1229,24 @@ const GS = (() => {
         const entersSwamp = !_ponteEm(nx, ny, moveCtx?.state || gameState)
           && moveCtx?.materiais?.[k] === 'pantano' && !swampUsed && !ignoraPantano;
         const entersSnow = !vooNoAr && !snowUsed && _entraNaNeve(moveCtx, nx, ny);
+        const entersThorn = !thornUsed && _casaDeEspinhos(nx, ny, moveCtx?.state || gameState);
         // Garantia de uma casa: no primeiro passo, água cara ainda pode ser
         // atravessada mesmo se o orçamento não cobrir o custo inteiro.
         // O -1 do pântano é cobrado DEPOIS do passo (`_apply_swamp_entry_penalty`,
         // com piso em zero): a casa de pântano no limite do movimento continua
         // alcançável e a taxa só tira o que sobraria para seguir adiante.
         const nextCost = (s === 0 && rawCost > cap) ? cap : s + rawCost;
-        const gasto = entersSwamp ? Math.min(cap, nextCost + 1) : nextCost;
+        const gasto = Math.min(cap, nextCost + (entersSwamp ? 1 : 0) + (entersThorn ? 1 : 0));
         const nextCap = entersSnow ? gasto + Math.floor((cap - gasto) / 2) : cap;
         const nextSwampUsed = swampUsed || entersSwamp;
         const nextSnowUsed = snowUsed || entersSnow;
-        const bestKey = `${k},${nextSwampUsed ? 1 : 0},${nextSnowUsed ? 1 : 0}`;
+        const nextThornUsed = thornUsed || entersThorn;
+        const bestKey = `${k},${nextSwampUsed ? 1 : 0},${nextSnowUsed ? 1 : 0},${nextThornUsed ? 1 : 0}`;
         const restante = nextCap - gasto;
         if (exploredSet.has(k) && nextCost <= cap && _walkable(tiles, nx, ny, openDoors, occupied, moveCtx, x, y)
             && (best.get(bestKey) === undefined || restante > best.get(bestKey))) {
           best.set(bestKey, restante);
-          q.push([nx, ny, gasto, nextSwampUsed, nextSnowUsed, nextCap]);
+          q.push([nx, ny, gasto, nextSwampUsed, nextSnowUsed, nextCap, nextThornUsed]);
         }
       }
     }
@@ -1259,6 +1262,23 @@ const GS = (() => {
   }
   function _neveJaCobrada(moveCtx, sx, sy) {
     return !!(moveCtx?.actor?._snow_movement_reduced) || _entraNaNeve(moveCtx, sx, sy);
+  }
+  // Moita espinhosa (decoração 1×1 atravessável): o primeiro contato do turno tira 1
+  // do movimento DEPOIS do passo, como o pântano (`_apply_thorn_bush_entry_penalty`,
+  // piso em zero). Voo acima do chão é imune; quem começa o turno sobre espinhos já
+  // recebeu o orçamento reduzido e a marca `_thorn_bush_penalty_applied`.
+  function _casaDeEspinhos(x, y, state) {
+    return (state?.decorations || []).some(d => d && d.type === 'moita_espinhosa'
+      && decorTilesOf(d).some(([dx, dy]) => dx === x && dy === y));
+  }
+  function _imuneEspinhos(moveCtx) {
+    const actor = moveCtx?.actor || {};
+    return !!(actor.voo && alturaDe(actor) > 0);
+  }
+  function _espinhosJaCobrados(moveCtx, x, y) {
+    if (_imuneEspinhos(moveCtx)) return true;
+    return !!(moveCtx?.actor?._thorn_bush_penalty_applied)
+      || _casaDeEspinhos(x, y, moveCtx?.state || gameState);
   }
   function _picheLimitaPasso(moveCtx, x, y) {
     const actor = moveCtx?.actor || {};
@@ -1287,16 +1307,17 @@ const GS = (() => {
     const ignoraPantano = _ignoraPenalidadePantano(moveCtx);
     const swampStart = !ignoraPantano && moveCtx?.materiais?.[`${fx},${fy}`] === 'pantano';
     const snowStart = _neveJaCobrada(moveCtx, fx, fy);
+    const thornStart = _espinhosJaCobrados(moveCtx, fx, fy);
     const picheStart = _picheLimitaPasso(moveCtx, fx, fy);
     // Mesmo teto efetivo por caminho do bfsReachable (neve divide o restante):
     // é este algoritmo que dirige a caminhada, e um caminho que o servidor
     // interrompe no meio vale menos que nenhum.
-    const q   = [[fx, fy, [], 0, swampStart, snowStart, maxSteps]];
-    const bestRest = new Map([[`${fx},${fy},${swampStart ? 1 : 0},${snowStart ? 1 : 0}`, maxSteps]]);
+    const q   = [[fx, fy, [], 0, swampStart, snowStart, maxSteps, thornStart]];
+    const bestRest = new Map([[`${fx},${fy},${swampStart ? 1 : 0},${snowStart ? 1 : 0},${thornStart ? 1 : 0}`, maxSteps]]);
     let best = { path: [], dist: Math.abs(fx-tx) + Math.abs(fy-ty) };
     while (q.length) {
       q.sort((a,b) => a[3]-b[3]);
-      const [x, y, path, spent, swampUsed, snowUsed, cap] = q.shift();
+      const [x, y, path, spent, swampUsed, snowUsed, cap, thornUsed] = q.shift();
       if (path.length > 0 && (picheStart || _picheLimitaPasso(moveCtx, x, y))) continue;
       if (spent >= cap) continue;
       for (const [dx, dy] of [[0,-1],[0,1],[-1,0],[1,0]]) {
@@ -1306,12 +1327,15 @@ const GS = (() => {
         const entersSwamp = !_ponteEm(nx, ny, moveCtx?.state || gameState)
           && moveCtx?.materiais?.[k] === 'pantano' && !swampUsed && !ignoraPantano;
         const entersSnow = !vooNoAr && !snowUsed && _entraNaNeve(moveCtx, nx, ny);
+        const entersThorn = !thornUsed && _casaDeEspinhos(nx, ny, moveCtx?.state || gameState);
         const nextCost = (spent === 0 && rawCost > cap) ? cap : spent + rawCost;
-        const gasto = entersSwamp ? Math.min(cap, nextCost + 1) : nextCost;   // -1 do pântano vem depois do passo
+        // O -1 do pântano e o dos espinhos vêm depois do passo.
+        const gasto = Math.min(cap, nextCost + (entersSwamp ? 1 : 0) + (entersThorn ? 1 : 0));
         const nextCap = entersSnow ? gasto + Math.floor((cap - gasto) / 2) : cap;
         const nextSwampUsed = swampUsed || entersSwamp;
         const nextSnowUsed = snowUsed || entersSnow;
-        const bestKey = `${k},${nextSwampUsed ? 1 : 0},${nextSnowUsed ? 1 : 0}`;
+        const nextThornUsed = thornUsed || entersThorn;
+        const bestKey = `${k},${nextSwampUsed ? 1 : 0},${nextSnowUsed ? 1 : 0},${nextThornUsed ? 1 : 0}`;
         const restante = nextCap - gasto;
         if (!exploredSet.has(k) || nextCost > cap || !_walkable(tiles, nx, ny, openDoors, occupied, moveCtx, x, y)
             || (bestRest.get(bestKey) !== undefined && bestRest.get(bestKey) >= restante)) continue;
@@ -1321,7 +1345,7 @@ const GS = (() => {
         const dist = Math.abs(nx-tx) + Math.abs(ny-ty);
         if (dist < best.dist && !sobreAliado) best = { path: np, dist };
         bestRest.set(bestKey, restante);
-        q.push([nx, ny, np, gasto, nextSwampUsed, nextSnowUsed, nextCap]);
+        q.push([nx, ny, np, gasto, nextSwampUsed, nextSnowUsed, nextCap, nextThornUsed]);
       }
     }
     return partial && best.path.length ? best.path : null;
