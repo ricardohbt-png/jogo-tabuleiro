@@ -38160,15 +38160,26 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return 0
         return ca - self._escudo_efetivo(ca, self._fator_escudo(atacante, alvo))
 
-    def _reduzir_dano_escudo(self, alvo, dano):
+    def _atacante_do_dano(self, killer_id, is_attack):
+        """Quem desferiu o ataque, para a direção do escudo. Só ataques têm
+        direção: magia, armadilha, fogo e veneno (is_attack falso) devolvem None
+        e o escudo vale inteiro."""
+        if not is_attack or killer_id is None:
+            return None
+        return self.players.get(killer_id) or self.monsters.get(killer_id)
+
+    def _reduzir_dano_escudo(self, alvo, dano, atacante=None):
         """Reduz cada instância de dano recebida por um herói com escudo.
 
         A redução é ilimitada por rodada e ocorre depois de resistências e
         depois da metade concedida por um teste de Reflexos bem-sucedido.
+        Com `atacante`, vale só o que a direção permite (frente 100%, flanco
+        50% para cima, costas 0); sem ele, a redução é inteira.
         """
         if dano <= 0 or not self._eh_jogador(alvo):
             return dano
-        reducao = self._reducao_dano_escudo(alvo)
+        reducao = self._escudo_efetivo(self._reducao_dano_escudo(alvo),
+                                       self._fator_escudo(atacante, alvo))
         absorvido = min(int(dano), reducao) if reducao else 0
         if absorvido > 0 and alvo.get("class_id") == "paladin" \
                 and tem_tecnica_equipada(alvo, "guarda_maxima"):
@@ -42821,14 +42832,14 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if dado != 20 and total < ca:
                 await self.gm_say(T("narracao.erra_contra_vs_ca", heroi=p['name'], nome=nome, obj=nome_criatura(obj), total=total, ca=ca)); continue
             bruto = roll_dice(expr) + mod(p.get("str_", 10))
-            dano = self._apply_damage_types(bruto * (2 if dado == 20 else 1), [DMG_PHYSICAL], obj)
+            dano = self._apply_damage_types(bruto * (2 if dado == 20 else 1), [DMG_PHYSICAL], obj, attacker_id=p["id"])
             if alvo["kind"] == "player":
                 dano, transferencia = await self._processar_dano_protetor(obj, dano, is_attack=True)
                 dano = self._reduzir_dano_protetor(obj, dano)
                 obj["hp"] = max(0, obj["hp"] - dano)
                 if transferencia:
                     richard, dano_richard = transferencia
-                    dano_richard = self._reduzir_dano_escudo(richard, dano_richard)
+                    dano_richard = self._reduzir_dano_escudo(richard, dano_richard, p)
                     dano_richard = self._reduzir_dano_barreira_arcana(richard, dano_richard)
                     dano_richard = self._reduzir_dano_protetor(richard, dano_richard)
                     richard["hp"] = max(0, richard["hp"] - dano_richard)
@@ -43395,7 +43406,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 await self._animado_morre(alvo, killer_pid)
         elif self._eh_jogador(alvo):
             dano = await self._absorver_energia(alvo, dano, elemento)
-            dano = self._reduzir_dano_escudo(alvo, dano)
+            dano = self._reduzir_dano_escudo(alvo, dano, self._atacante_do_dano(killer_pid, is_attack))
             dano = self._reduzir_dano_barreira_arcana(alvo, dano, elemento)
             dano = self._reduzir_dano_protetor(alvo, dano)
             if is_attack and dano > 0:
@@ -51468,7 +51479,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         if self._eh_jogador(alvo):
             dano = await self._absorver_energia(alvo, dano, elemento)
-            dano = self._reduzir_dano_escudo(alvo, dano)
+            dano = self._reduzir_dano_escudo(alvo, dano, self._atacante_do_dano(killer_pid, is_attack))
             dano = self._reduzir_dano_barreira_arcana(alvo, dano, elemento)
             dano = self._reduzir_dano_protetor(alvo, dano)
         elif not self._eh_refem(alvo):
@@ -55729,7 +55740,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                            if (item.get("kind") == "shield" or item.get("item_slot") == "shield")
                            and not item.get("corrosion_destroyed")), None)
             if shield:
-                shield_reduction = max(0, int(shield.get("damage_reduction", 0) or 0))
+                # Escudo direcional: só a redução do escudo segue a direção; as
+                # resistências extras do item continuam inteiras.
+                atacante_escudo = ((self.players.get(attacker_id) or self.monsters.get(attacker_id))
+                                   if attacker_id else None)
+                if atacante_escudo is None and attacker_pos:
+                    atacante_escudo = {"pos": list(attacker_pos)}
+                shield_reduction = self._escudo_efetivo(
+                    max(0, int(shield.get("damage_reduction", 0) or 0)),
+                    self._fator_escudo(atacante_escudo, target))
                 if DMG_PHYSICAL in damage_types:
                     shield_reduction += sum(
                         max(0, int(bonus.get("value", 0) or 0))
@@ -58781,7 +58800,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 tipo_energia = next((t for t in atk_def.get("damage_types", []) if t in tipos_energia), None)
                 if tipo_energia:
                     dmg_alvo = await self._absorver_energia(target, dmg_alvo, tipo_energia)
-                dmg_alvo = self._reduzir_dano_escudo(target, dmg_alvo)
+                dmg_alvo = self._reduzir_dano_escudo(target, dmg_alvo, m)
                 dmg_alvo = self._reduzir_dano_barreira_arcana(
                     target, dmg_alvo, atk_def.get("damage_types") or [DMG_PHYSICAL])
                 dmg_alvo = self._reduzir_dano_protetor(target, dmg_alvo)
@@ -58803,7 +58822,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     T("narracao.em_d20_vs_ca_de_dano_hp", monstro=nome_criatura(m), atk_name=atk_name, tgt_name=nome_criatura(target), roll=roll, m_atk=m_atk, total=total, effective_ac=effective_ac, crit_str=crit_str, dmg_alvo=dmg_alvo, target_hp=target['hp'], target_max_hp=target['max_hp']))
                 if transfer:
                     richard, dano_r = transfer
-                    dano_r = self._reduzir_dano_escudo(richard, dano_r)
+                    dano_r = self._reduzir_dano_escudo(richard, dano_r, m)
                     dano_r = self._reduzir_dano_barreira_arcana(
                         richard, dano_r, atk_def.get("damage_types") or [DMG_PHYSICAL])
                     dano_r = self._reduzir_dano_protetor(richard, dano_r)
@@ -65978,7 +65997,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     if is_player:
                         # Protetor (Richard): divide o dano com o paladino, se ativo
                         dmg_alvo, transfer = await self._processar_dano_protetor(target["id"], dmg)
-                        dmg_alvo = self._reduzir_dano_escudo(target, dmg_alvo)
+                        dmg_alvo = self._reduzir_dano_escudo(target, dmg_alvo, m)
                         dmg_alvo = self._reduzir_dano_barreira_arcana(
                             target, dmg_alvo, m.get("damage_types") or [DMG_PHYSICAL])
                         dmg_alvo = self._reduzir_dano_protetor(target, dmg_alvo)
@@ -65990,7 +66009,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                             T("narracao.ataca_d20_vs_ca_de_dano_hp", monstro=nome_criatura(m), tgt_name=nome_criatura(target), roll=roll, m_atk=m_atk, total=total, effective_ac=effective_ac, crit_str=crit_str, dmg_alvo=dmg_alvo, target_hp=target['hp'], target_max_hp=target['max_hp']))
                         if transfer:
                             richard, dano_richard = transfer
-                            dano_richard = self._reduzir_dano_escudo(richard, dano_richard)
+                            dano_richard = self._reduzir_dano_escudo(richard, dano_richard, m)
                             dano_richard = self._reduzir_dano_barreira_arcana(
                                 richard, dano_richard, m.get("damage_types") or [DMG_PHYSICAL])
                             dano_richard = self._reduzir_dano_protetor(richard, dano_richard)

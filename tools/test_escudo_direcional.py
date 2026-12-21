@@ -181,5 +181,73 @@ class CaDirecional(unittest.TestCase):
             self.assertEqual(usadas[-1:], [ca], pos)
 
 
+class ReducaoDirecional(unittest.TestCase):
+    def test_reducao_heroi_por_setor(self):
+        r = sala(); h = heroi(r, escudo_id="escudo_g")        # redução 2
+        for pos, esperado in ((FRENTE, 8), (FLANCO, 9), (COSTAS, 10)):
+            a = monstro(r, "goblin_combatente", pos)
+            self.assertEqual(r._reduzir_dano_escudo(h, 10, a), esperado, pos)
+        self.assertEqual(r._reduzir_dano_escudo(h, 10), 8)     # sem atacante: escudo cheio
+
+    def test_guarda_maxima_depois_o_fator(self):
+        r = sala(); p = heroi(r, "paladin", "escudo_torre")    # redução 2, dobrada = 4
+        p["guild_equip"] = {"tecnica": "guarda_maxima"}
+        a_frente = monstro(r, "goblin_combatente", FRENTE)
+        a_flanco = monstro(r, "goblin_combatente", FLANCO)
+        self.assertEqual(r._reduzir_dano_escudo(p, 10, a_frente), 6)
+        self.assertEqual(r._reduzir_dano_escudo(p, 10, a_flanco), 8)   # ceil(4 x .5) = 2
+
+    def test_funis_usam_o_atacante_so_em_ataque(self):
+        for is_attack, pos, esperado_hp_perdido in (
+                (True, FRENTE, 8), (True, FLANCO, 9), (True, COSTAS, 10),
+                (False, COSTAS, 8)):                              # sem ataque: escudo cheio
+            for funil in ("_aplicar_dano_alvo", "_dano_em_alvo"):
+                r = sala(); h = heroi(r, escudo_id="escudo_g"); h["hp"] = h["max_hp"] = 40
+                a = monstro(r, "goblin_combatente", pos)
+                asyncio.run(getattr(r, funil)(h, 10, "physical", a["id"], is_attack=is_attack))
+                self.assertEqual(40 - h["hp"], esperado_hp_perdido, (funil, is_attack, pos))
+
+    def _ogro(self, r, pos):
+        m = monstro(r, "ogro_lanca", (10, 10), escudo_id="escudo_g")
+        return m
+
+    def test_monstro_com_reducao_de_escudo_por_setor(self):
+        r = sala()
+        ogro = monstro(r, "ogro_lanca", (10, 10), escudo_id="escudo_g")
+        # Material limpo: o mesmo golpe, só mudando de onde ele vem.
+        perdidos = {}
+        for nome, pos in (("frente", FRENTE), ("flanco", FLANCO), ("costas", COSTAS)):
+            h = heroi(r, pos=pos)
+            perdidos[nome] = r._apply_damage_types(10, [S.DMG_PHYSICAL], ogro, attacker_id="h")
+        self.assertEqual(perdidos["flanco"] - perdidos["frente"], 1)
+        self.assertEqual(perdidos["costas"] - perdidos["frente"], 2)
+        # sem atacante (magia): escudo cheio = igual à frente
+        self.assertEqual(r._apply_damage_types(10, [S.DMG_PHYSICAL], ogro), perdidos["frente"])
+        # a posição do atacante também basta
+        self.assertEqual(r._apply_damage_types(10, [S.DMG_PHYSICAL], ogro, attacker_pos=list(COSTAS)),
+                         perdidos["costas"])
+
+    def test_monstro_sem_reducao_de_escudo_nao_muda(self):
+        r = sala()
+        g = monstro(r, "goblin_combatente", (10, 10), escudo_id="escudo_g")
+        for pos in (FRENTE, FLANCO, COSTAS):
+            heroi(r, pos=pos)
+            self.assertEqual(r._apply_damage_types(10, [S.DMG_PHYSICAL], g, attacker_id="h"), 10)
+
+    def test_chamadas_de_ataque_passam_o_atacante(self):
+        """Toda chamada de `_reduzir_dano_escudo` nos caminhos de ataque informa quem
+        atacou. As exceções (sem direção) estão listadas aqui de propósito."""
+        import ast
+        arvore = ast.parse(open(os.path.join(RAIZ, "server.py"), encoding="utf-8").read())
+        sem = []
+        for no in ast.walk(arvore):
+            if isinstance(no, ast.Call) and isinstance(no.func, ast.Attribute) \
+                    and no.func.attr == "_reduzir_dano_escudo":
+                if len(no.args) < 3 and not any(k.arg == "atacante" for k in no.keywords):
+                    sem.append(no.lineno)
+        # A transferência do Protetor para a licantropia (sem atacante) é a única exceção.
+        self.assertLessEqual(len(sem), 1, f"chamadas sem atacante: {sem}")
+
+
 if __name__ == "__main__":
     unittest.main()
