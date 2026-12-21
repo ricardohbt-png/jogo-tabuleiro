@@ -1,5 +1,9 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Alcance das armas no cliente: variantes mágicas e Elo Astral (2026-12-21)
+
+Comparando `weaponCanReachTile` com `_alvo_no_alcance_arma` em 378 armas × criaturas 1×1 e 2×2, o cliente não oferecia ataques que o servidor aceita: (1) `armaBaseId` (espelho de `_arma_base_id`) não removia `_magica`, `_cristal_actus` nem `_basalto_oxis`, então a Lança Curta mágica/Cristal Actus perdia a diagonal; (2) o Mangual do Elo Astral só alcançava 1 casa, embora a corrente alcance até `astral_chain_reach` (4) casas em linha reta, nas 8 direções, com linha de visão (`_mangual_astral_no_alcance_jogador`). Corrigidos em `src/gameState.js`; agora as 756 combinações batem. **Sufixo novo de variante de arma: acrescente em `_MATERIAL_SUFIXOS_ARMA` (servidor) e em `MATERIAL_SUFIXOS_ARMA` (cliente).** Teste: `node tools/test_alcance_armas_cliente.js`.
+
 ### Casas azuis: a moita espinhosa também cobra depois do passo (2026-12-21)
 
 A moita espinhosa tira 1 do movimento no primeiro contato do turno, depois do passo e com piso em zero (`_apply_thorn_bush_entry_penalty`), como o pântano; o cliente não a conhecia e pintava de azul uma casa que o servidor recusa. `bfsReachable` e `findPath` (`src/gameState.js`) agora levam o bit `thornUsed` (`_casaDeEspinhos`, `_espinhosJaCobrados`, `_imuneEspinhos`: voo é imune; quem começa sobre a moita ou tem `_thorn_bush_penalty_applied` não paga de novo) e cobram `gasto = min(cap, custo + pântano + espinhos)`. Os testes que extraem funções do `gameState.js` por nome (`test_reacoes_cliente.js`, `test_chamado_inverno_cliente.js`) listam esses helpers. Achado comparando o servidor real com o cliente ao redor das moitas de `charcos_1_bordas` (6 de 14 divergiam; agora 0). Testes: `node tools/test_alcance_espinhos_cliente.js` e `python -X utf8 tools/test_espinhos_servidor.py`.
