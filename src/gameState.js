@@ -3979,10 +3979,11 @@ const GS = (() => {
 
   // Variantes de material (Aço Damasco, Freixo Negro, Prata...) seguem as regras da
   // arma-base: espelho de `_arma_base_id` do servidor.
-  const MATERIAL_SUFIXOS_ARMA = ['_aco_damasco', '_obsidiana_ferro', '_liga_titanio', '_freixo_negro', '_cedro_rubro', '_cerne_tita', '_prata'];
+  const MATERIAL_SUFIXOS_ARMA = ['_aco_damasco', '_obsidiana_ferro', '_liga_titanio', '_freixo_negro', '_cedro_rubro', '_cerne_tita', '_prata', '_cristal_actus', '_basalto_oxis'];
   function armaBaseId(id){
     let wid = String(id || '');
     if(wid === 'machadinha_ana_prata') return 'machadinha_arremesso_ana';
+    if(wid.endsWith('_magica')) wid = wid.slice(0, -'_magica'.length);   // encantamento +1 (como o servidor)
     for(const suf of MATERIAL_SUFIXOS_ARMA){
       if(wid.endsWith(suf) && wid.length > suf.length) return wid.slice(0, -suf.length);
     }
@@ -4428,6 +4429,14 @@ const GS = (() => {
     if (degraus) return degraus <= 1 && weapon.reach === 'lanca' && Math.max(dx, dy) === 1;
     if (weapon.reach === 'lanca')
       return Math.max(dx, dy) === 1 || (dx === 0 && dy === 2) || (dx === 2 && dy === 0);
+    // Elo Astral: a corrente alcança até N casas em linha reta (8 direções), com
+    // linha de visão (espelho de `_mangual_astral_no_alcance_jogador`).
+    if (weapon.reach === 'mangual' && Number(weapon.astral_chain_reach) > 0) {
+      const alcanceAstral = Math.max(1, Number(weapon.astral_chain_reach));
+      return Math.max(dx, dy) <= alcanceAstral && (dx === 0 || dy === 0 || dx === dy)
+        && (Math.max(dx, dy) <= 1
+            || hasLineOfSight(gameState, myP.pos[0], myP.pos[1], tx, ty));
+    }
     if (armaBaseId(weapon.id) === 'lanca_curta' || weapon.reach === 'mangual' || weapon.reach === 'cajado')
       return Math.max(dx, dy) === 1;
     return (dx === 1 && dy === 0) || (dx === 0 && dy === 1);
