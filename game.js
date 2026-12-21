@@ -62096,6 +62096,20 @@ function on3DClick(e){
   handleTileClick(tx, ty);
 }
 
+// Casa sob o ponteiro durante uma mira no 3D. Na mira de ataque e na do Mestre o
+// corpo do modelo (criatura grande, herói) vale pela casa dele, igual ao clique,
+// e não pelo piso que aparece atrás.
+function _tileDaMira3D(e, noPlano){
+  let tile = noPlano ? get3DTilePlane(e) : get3DTile(e);
+  if(!noPlano && (window._modoAtaqueMira || window._modoMestreMira)){
+    const heroiSob = window._modoMestreMira ? get3DHeroAtPointer(e) : null;
+    const monSob = heroiSob ? null : get3DMonsterAtPointer(e);
+    if(heroiSob?.pos) tile = heroiSob.pos;
+    else if(monSob) tile = _casaDoCorpoSobPonteiro3D(e, monSob) || tile;
+  }
+  return tile;
+}
+
 function on3DMouseMove(e){
   if(!GS.gameState || !g3) return;
   // A cadeia de mira mora em _aimPreviewAt (compartilhada com o 2D e com o
@@ -62104,15 +62118,7 @@ function on3DMouseMove(e){
   // o PLANO do chão, para alcançar casas ainda na névoa.
   if(_aimAlgumModoAtivo()){
     const noPlano = !!window._modoDirecaoInstrumento || !!window._modoMagia?.alvoLivre;
-    let tile = noPlano ? get3DTilePlane(e) : get3DTile(e);
-    // Mira de ataque e do Mestre: o corpo do modelo (criatura grande, herói) vale
-    // pela casa dele, igual ao clique, e não pelo piso que aparece atrás.
-    if(!noPlano && (window._modoAtaqueMira || window._modoMestreMira)){
-      const heroiSob = window._modoMestreMira ? get3DHeroAtPointer(e) : null;
-      const monSob = heroiSob ? null : get3DMonsterAtPointer(e);
-      if(heroiSob?.pos) tile = heroiSob.pos;
-      else if(monSob) tile = _casaDoCorpoSobPonteiro3D(e, monSob) || tile;
-    }
+    const tile = _tileDaMira3D(e, noPlano);
     if(tile) _aimPreviewAt(tile[0], tile[1], { event: e, tip: $('tooltip') });
     else _aimPreviewNone();
     g3.renderer.domElement.style.cursor = _aimCursorStyle();

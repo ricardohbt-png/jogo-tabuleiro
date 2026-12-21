@@ -91,7 +91,7 @@ console.log('\n[5] fiação do 3D');
   check('clique normal do Mestre usa o herói sob o ponteiro na partida real',
     /canControlMonster\?\.\(\) && !GS\.gameState\?\.test_mode\)\{\s*const heroiAlvo = get3DHeroAtPointer\(e\)/.test(clique));
   const mov = GAME.slice(GAME.indexOf('function on3DMouseMove('));
-  check('hover da mira segue o corpo do modelo', /get3DHeroAtPointer\(e\)/.test(mov.slice(0, 1400)));
+  check('hover da mira segue o corpo do modelo', /get3DHeroAtPointer\(e\)/.test(GAME.slice(GAME.indexOf("function _tileDaMira3D("))));
 }
 
 console.log(`\n${PASS} ok, ${FAIL} falhas`);
