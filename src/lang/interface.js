@@ -11916,6 +11916,14 @@ window.LANG_INTERFACE = {
     "en": "weak spot",
     "pt": "ponto vulnerável"
   },
+  "ui.conta.escudo_flanco": {
+    "en": "shield (flank)",
+    "pt": "escudo (flanco)"
+  },
+  "ui.conta.escudo_costas": {
+    "en": "shield (back)",
+    "pt": "escudo (costas)"
+  },
   "ui.conta.cobertura": {
     "en": "cover",
     "pt": "cobertura"

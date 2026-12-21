@@ -113,5 +113,73 @@ class Nucleo(unittest.TestCase):
         self.assertEqual(r._ca_escudo(sem), 0)
 
 
+class CaDirecional(unittest.TestCase):
+    def test_ataque_de_monstro_contra_heroi(self):
+        r = sala(); h = heroi(r, escudo_id="escudo_g")        # escudo soma CA 2
+        base = r._player_effective_ac(h)
+        for pos, perda in ((FRENTE, 0), (FLANCO, 1), (COSTAS, 2)):
+            a = monstro(r, "goblin_combatente", pos)
+            self.assertEqual(r._player_effective_ac(h, a), base - perda, pos)
+        self.assertEqual(r._player_effective_ac(h), base)     # sem atacante: escudo cheio
+
+    def test_heroi_sem_escudo_nao_muda(self):
+        r = sala(); h = heroi(r)
+        a = monstro(r, "goblin_combatente", COSTAS)
+        self.assertEqual(r._player_effective_ac(h, a), r._player_effective_ac(h))
+
+    def _mods(self, r, h, m):
+        h["weapon"] = deepcopy(S.WEAPONS["shortsword"])
+        return r._modificadores_ataque_heroi(h, m, m["pos"], None, attacker_id="h")
+
+    def test_heroi_ataca_monstro_com_escudo(self):
+        r = sala()
+        for pos_heroi, id_parte, valor in (((10, 12), None, 0), ((12, 10), "escudo_flanco", -1),
+                                           ((10, 8), "escudo_costas", -2)):
+            r = sala()
+            m = monstro(r, "goblin_combatente", (10, 10), escudo_id="escudo_g")
+            h = heroi(r, pos=pos_heroi, facing=(0, 1))
+            mods = self._mods(r, h, m)
+            ids = {x["id"]: x["valor"] for x in mods["partes_ca"]}
+            if id_parte:
+                self.assertEqual(ids.get(id_parte), valor, pos_heroi)
+            else:
+                self.assertFalse(any(k.startswith("escudo") for k in ids), pos_heroi)
+            self.assertEqual(mods["eff_target_ac"],
+                             mods["ca_base"] + sum(x["valor"] for x in mods["partes_ca"]))
+
+    def test_conta_do_dado_fecha(self):
+        r = sala(); m = monstro(r, "goblin_combatente", (10, 10), escudo_id="escudo_g")
+        h = heroi(r, pos=(10, 8))
+        mods = self._mods(r, h, m)
+        conta = S.GameRoom._conta_ataque(mods, mods["eff_atk"], mods["eff_target_ac"])
+        self.assertFalse(any(x["id"] == "outros" for x in conta["partes_ca"]))
+
+    def test_ataque_real_de_monstro_usa_a_ca_direcional(self):
+        """Pelo executor real: a CA que o ataque enfrenta (a mesma que a narração
+        mostra) cai quando o escudo deixa de proteger."""
+        esperado = {FRENTE: 15, FLANCO: 14, COSTAS: 12}      # Torre: CA cheia 15, escudo 3 (meio = 2)
+        for pos, ca in esperado.items():
+            r = sala(); h = heroi(r, escudo_id="escudo_torre")
+            h["ac"] = 15
+            a = monstro(r, "goblin_combatente", pos)
+            a["attacks"] = [{"name": "Golpe", "atk_bonus": 0, "damage": "1d4",
+                             "damage_types": ["physical"], "num_attacks": 1}]
+            usadas = []
+
+            async def gm(msg, *x, **k):
+                par = getattr(msg, "params", None) or {}
+                if "effective_ac" in par:
+                    usadas.append(par["effective_ac"])
+            r.gm_say = gm
+            antigo = S.random.randint
+            S.random.randint = lambda lo, hi: 13 if (lo, hi) == (1, 20) else lo
+            try:
+                asyncio.run(r._execute_one_monster_attack(
+                    a, dict(a["attacks"][0]), {"kind": "player", "obj": h}))
+            finally:
+                S.random.randint = antigo
+            self.assertEqual(usadas[-1:], [ca], pos)
+
+
 if __name__ == "__main__":
     unittest.main()
