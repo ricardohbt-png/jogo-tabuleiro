@@ -35978,7 +35978,13 @@ function _iniciarMiraAtaque(){
 
 function _clickTileAtaque(tx, ty){
   if(!window._modoAtaqueMira) return;
-  const action = GS.resolveTileClick(tx, ty);
+  let action = GS.resolveTileClick(tx, ty);
+  if(action?.type !== 'attack'){
+    // Criatura grande: qualquer quadrado dela vale; ataca pela casa alcançável.
+    const mon = _masterMonsterAtTileClient(GS.gameState, tx, ty);
+    const melhor = mon ? _casaDeAtaqueDoMonstro(mon, GS.me) : null;
+    if(melhor) action = melhor.action;
+  }
   if(action?.type === 'attack'){
     sendAttack(action.targetId, action.targetPos);
     _aimEnd({silent:true, reason:'resolved'});
@@ -36010,9 +36016,15 @@ function _weaponAimStatus(tx, ty){
 }
 
 function _aimHoverAttack(tx, ty){
-  const valid = GS.resolveTileClick(tx, ty)?.type === 'attack';
+  let valid = GS.resolveTileClick(tx, ty)?.type === 'attack';
+  let sx = tx, sy = ty;
+  if(!valid){
+    const mon = _masterMonsterAtTileClient(GS.gameState, tx, ty);
+    const melhor = mon ? _casaDeAtaqueDoMonstro(mon, GS.me) : null;
+    if(melhor){ valid = true; sx = melhor.pos[0]; sy = melhor.pos[1]; }
+  }
   _aimSetHover(tx, ty, valid ? 'valid' : 'blocked');
-  _aimSetStatus(_weaponAimStatus(tx, ty), valid ? '#94dfb0' : '#ff9aa2');
+  _aimSetStatus(_weaponAimStatus(sx, sy), valid ? '#94dfb0' : '#ff9aa2');
 }
 
 function beginAttack(){
@@ -61784,22 +61796,68 @@ function get3DTestHeroAtPointer(e){
 // cobre visualmente um item largado. Para o clique normal do herói, usa a
 // criatura sob o ponteiro e escolhe uma casa do footprint que realmente pode
 // ser atacada, antes de deixar o piso decidir uma coleta.
+// Entre as casas do corpo de uma criatura (2×2 tem quatro), a que o herói
+// realmente alcança agora — a mais próxima. Clicar em QUALQUER quadrado da
+// criatura vale como atacá-la por essa casa; null se nenhuma é alcançável.
+function _casaDeAtaqueDoMonstro(monster, me){
+  if(!monster || !me?.pos) return null;
+  const tiles = (GS.monsterTiles?.(monster) || [monster.pos]).filter(Boolean);
+  return tiles
+    .map(pos => ({ pos, action: GS.resolveTileClick(pos[0], pos[1]) }))
+    .filter(entry => entry.action?.type === 'attack')
+    .sort((a, b) =>
+      Math.max(Math.abs(me.pos[0] - a.pos[0]), Math.abs(me.pos[1] - a.pos[1]))
+      - Math.max(Math.abs(me.pos[0] - b.pos[0]), Math.abs(me.pos[1] - b.pos[1])))[0] || null;
+}
+
 function _alvoAtaqueDoMonstroSobPonteiro(monster){
   if(!monster || monster.hp <= 0 || !GS.gameState || GS.canControlMonster?.()) return null;
   const me = GS.gameState.players?.find(p => p.id === GS.myPid && p.alive);
   if(!me || !GS.isMyTurn || me.action_done) return null;
   // Janela dos servos: o clique no monstro é do servo, não do herói.
   if(GS.gameState.animados_turn === GS.myPid) return null;
-  const tiles = (GS.monsterTiles?.(monster) || [monster.pos]).filter(Boolean);
-  const attack = tiles
-    .map(pos => ({ pos, action: GS.resolveTileClick(pos[0], pos[1]) }))
-    .filter(entry => entry.action?.type === 'attack')
-    .sort((a, b) =>
-      Math.max(Math.abs(me.pos[0] - a.pos[0]), Math.abs(me.pos[1] - a.pos[1]))
-      - Math.max(Math.abs(me.pos[0] - b.pos[0]), Math.abs(me.pos[1] - b.pos[1])))[0];
+  const attack = _casaDeAtaqueDoMonstro(monster, me);
   if(attack) return attack;
+  const tiles = (GS.monsterTiles?.(monster) || [monster.pos]).filter(Boolean);
   const fallback = tiles[0];
   return fallback ? { pos: fallback, action: null } : null;
+}
+
+// O raio do 3D só enxerga o piso: apontar para o corpo de um modelo alto
+// (criatura grande, herói alvo) cai numa casa vizinha. Devolve o herói sob o
+// ponteiro — para o Mestre mirar nele — sem exigir a mesa de teste.
+function get3DHeroAtPointer(e){
+  if(!g3?.entityGroup || !GS.gameState) return null;
+  const {T, renderer, raycaster, camera, entityGroup} = g3;
+  const rect = renderer.domElement.getBoundingClientRect();
+  const mx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  const my = ((e.clientY - rect.top) / rect.height) * -2 + 1;
+  raycaster.setFromCamera(new T.Vector2(mx, my), camera);
+  for(const hit of raycaster.intersectObjects(entityGroup.children, true)){
+    let obj = hit.object;
+    while(obj && obj !== entityGroup){
+      const pid = obj.userData?.pid;
+      if(pid != null){
+        const hero = (GS.gameState.players || []).find(p => p.alive && String(p.id) === String(pid));
+        if(hero) return hero;
+      }
+      obj = obj.parent;
+    }
+  }
+  return null;
+}
+
+// Casa a usar quando o ponteiro está sobre uma criatura no 3D: a do piso, se for
+// do corpo dela; senão a casa do corpo mais próxima do ponto apontado.
+function _casaDoCorpoSobPonteiro3D(e, monster){
+  if(!monster) return null;
+  const tiles = (GS.monsterTiles?.(monster) || [monster.pos]).filter(Boolean);
+  const piso = get3DTile(e);
+  if(piso && tiles.some(([x, y]) => x === piso[0] && y === piso[1])) return piso;
+  if(!piso) return monster.pos;
+  return tiles.slice().sort((a, b) =>
+    Math.max(Math.abs(a[0]-piso[0]), Math.abs(a[1]-piso[1]))
+    - Math.max(Math.abs(b[0]-piso[0]), Math.abs(b[1]-piso[1])))[0] || monster.pos;
 }
 
 // Mira LIVRE no 3D: intersecta um plano matemático na altura do chão e converte
@@ -61839,7 +61897,8 @@ function on3DClick(e){
     return;
   }
   if(window._modoAtaqueMira){
-    const tAttack = get3DTile(e);
+    const monAtk = get3DMonsterAtPointer(e);
+    const tAttack = monAtk ? _casaDoCorpoSobPonteiro3D(e, monAtk) : get3DTile(e);
     if(tAttack) _clickTileAtaque(tAttack[0], tAttack[1]);
     return;
   }
@@ -61912,7 +61971,11 @@ function on3DClick(e){
     return;
   }
   if(window._modoMestreMira){
-    const tMestre = get3DTile(e);
+    // Herói apontado pelo corpo (modelo alto) vale pela casa dele, não pelo piso atrás.
+    const heroiMira = get3DHeroAtPointer(e);
+    const monMira = heroiMira ? null : get3DMonsterAtPointer(e);
+    const tMestre = heroiMira ? heroiMira.pos
+      : monMira ? _casaDoCorpoSobPonteiro3D(e, monMira) : get3DTile(e);
     if(tMestre) _clickMiraMestre(tMestre[0],tMestre[1]);
     return;
   }
@@ -61959,6 +62022,13 @@ function on3DClick(e){
   // Mesmo fora do alcance, clicar no monstro não pode cair no piso e coletar
   // um item que esteja sob ou perto do modelo 3D.
   if(attackUnderPointer && monsterUnderPointer) return;
+  if(GS.canControlMonster?.() && !GS.gameState?.test_mode){
+    const heroiAlvo = get3DHeroAtPointer(e);
+    if(heroiAlvo?.pos){
+      handleTileClick(heroiAlvo.pos[0], heroiAlvo.pos[1]);
+      return;
+    }
+  }
   if(GS.isMaster() && GS.gameState?.test_mode){
     const heroDireto = get3DTestHeroAtPointer(e);
     if(heroDireto){
@@ -62034,7 +62104,15 @@ function on3DMouseMove(e){
   // o PLANO do chão, para alcançar casas ainda na névoa.
   if(_aimAlgumModoAtivo()){
     const noPlano = !!window._modoDirecaoInstrumento || !!window._modoMagia?.alvoLivre;
-    const tile = noPlano ? get3DTilePlane(e) : get3DTile(e);
+    let tile = noPlano ? get3DTilePlane(e) : get3DTile(e);
+    // Mira de ataque e do Mestre: o corpo do modelo (criatura grande, herói) vale
+    // pela casa dele, igual ao clique, e não pelo piso que aparece atrás.
+    if(!noPlano && (window._modoAtaqueMira || window._modoMestreMira)){
+      const heroiSob = window._modoMestreMira ? get3DHeroAtPointer(e) : null;
+      const monSob = heroiSob ? null : get3DMonsterAtPointer(e);
+      if(heroiSob?.pos) tile = heroiSob.pos;
+      else if(monSob) tile = _casaDoCorpoSobPonteiro3D(e, monSob) || tile;
+    }
     if(tile) _aimPreviewAt(tile[0], tile[1], { event: e, tip: $('tooltip') });
     else _aimPreviewNone();
     g3.renderer.domElement.style.cursor = _aimCursorStyle();
