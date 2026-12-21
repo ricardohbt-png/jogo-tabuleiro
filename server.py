@@ -38094,6 +38094,62 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             reducao *= 2
         return reducao
 
+    # ── Escudo direcional (spec 2026-12-21) ─────────────────────────────────
+    # A CA e a redução de dano do escudo valem 100% pela frente, 50% (para cima)
+    # pelo flanco e 0 pelas costas. Sem atacante identificável (magia, armadilha,
+    # fogo, veneno, queda) o escudo vale inteiro, como antes.
+    FATOR_ESCUDO_POR_SETOR = {"frente": 1.0, "flanco": 0.5, "costas": 0.0}
+
+    def _fator_escudo(self, atacante, alvo):
+        """1.0 (frente) / 0.5 (flanco) / 0.0 (costas) do escudo de `alvo` contra
+        `atacante`. Alvo incapaz conta como costas (`_setor_ataque`). Sem
+        atacante, alvo ou posição: 1.0."""
+        if not atacante or not alvo or not atacante.get("pos") or not alvo.get("pos"):
+            return 1.0
+        return self.FATOR_ESCUDO_POR_SETOR[self._setor_ataque(atacante, alvo)]
+
+    @staticmethod
+    def _escudo_efetivo(valor, fator):
+        """Valor do escudo depois do fator; o flanco arredonda para cima."""
+        return int(math.ceil(max(0, int(valor or 0)) * fator))
+
+    def _ca_escudo(self, alvo):
+        """CA que o escudo equipado soma hoje a `alvo` (herói ou monstro).
+        Herói: valor do off_hand (dobrado pela Guarda Máxima) menos a penalidade
+        de corrosão do escudo, que já cancela parte da CA embutida. Monstro:
+        `ac_bonus` dos escudos empunhados e não destruídos."""
+        if not alvo:
+            return 0
+        if self._eh_jogador(alvo):
+            off = (alvo.get("gear") or {}).get("off_hand") or {}
+            if not (off.get("kind") == "shield" or off.get("item_slot") == "shield") \
+                    or off.get("effect") != "def_":
+                return 0
+            valor = int(off.get("value", 0) or 0)
+            if alvo.get("class_id") == "paladin" and tem_tecnica_equipada(alvo, "guarda_maxima"):
+                valor *= 2
+            c = self._corr(alvo)
+            pen = 0
+            if c.get("escudo_com_ca"):
+                n = int(c.get("escudo_resist", 0) or 0)
+                m = int(c.get("escudo_penmax", 2) or 2)
+                limite = int(c.get("escudo_pen_cap", 0) or 0) or m
+                pen = max(0, min(c.get("escudo_lvl", 0) - n, m, limite))
+            return max(0, valor - pen)
+        return sum(int(i.get("ac_bonus", 0) or 0)
+                   for i in (alvo.get("equipment_items") or [])
+                   if isinstance(i, dict)
+                   and (i.get("kind") == "shield" or i.get("item_slot") == "shield")
+                   and not i.get("corrosion_destroyed"))
+
+    def _ca_perdida_escudo(self, alvo, atacante):
+        """Quanto da CA do escudo `atacante` ignora (0 de frente, metade no
+        flanco, tudo pelas costas)."""
+        ca = self._ca_escudo(alvo)
+        if not ca:
+            return 0
+        return ca - self._escudo_efetivo(ca, self._fator_escudo(atacante, alvo))
+
     def _reduzir_dano_escudo(self, alvo, dano):
         """Reduz cada instância de dano recebida por um herói com escudo.
 
