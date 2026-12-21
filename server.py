@@ -20691,10 +20691,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         _parte(partes_ca, "veneno", self._ca_veneno_atributo(target))              # Ogro: -2 CA após errar
         # Escudo direcional (spec 2026-12-21): de flanco vale metade, pelas costas nada.
         _perda_escudo = self._ca_perdida_escudo(target, p)
-        if _perda_escudo:
-            _setor_escudo = self._setor_ataque(p, target)
-            _parte(partes_ca, "escudo_costas" if _setor_escudo == "costas" else "escudo_flanco",
-                   -_perda_escudo)
+        _costas_escudo = _perda_escudo and self._setor_ataque(p, target) == "costas"
+        _parte(partes_ca, "escudo_costas", -_perda_escudo if _costas_escudo else 0)
+        _parte(partes_ca, "escudo_flanco", -_perda_escudo if not _costas_escudo else 0)
         ca_parcial = target["ac"] + sum(item["valor"] for item in partes_ca)
         eff_target_ac = self._ponto_vulneravel_ac(target, target_tile, ca_parcial, attacker_id=attacker_id)
         _parte(partes_ca, "ponto_vulneravel", eff_target_ac - ca_parcial)
