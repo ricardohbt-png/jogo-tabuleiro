@@ -23,7 +23,7 @@ function fnSource(name){
 
 // Corredor de uma linha (y=5), x 0..13; material 'mat' de x=2 em diante.
 function alcance(mat, mov){
-  const code = ['terrainMoveCost', '_custoVentoTempestade', 'bfsReachable', 'findPath', '_entraNaNeve', '_neveJaCobrada', '_ignoraPenalidadePantano', '_picheLimitaPasso']
+  const code = ['terrainMoveCost', '_custoVentoTempestade', 'bfsReachable', 'findPath', '_entraNaNeve', '_neveJaCobrada', '_ignoraPenalidadePantano', '_picheLimitaPasso', '_espinhosJaCobrados', '_imuneEspinhos', '_casaDeEspinhos']
     .map(n => { try { return fnSource(n); } catch(e){ return ''; } }).join('\n');
   const materiais = {}; for(let x = 2; x < 14; x++) materiais[`${x},5`] = mat;
   const ctx = {
