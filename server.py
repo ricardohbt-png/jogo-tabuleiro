@@ -29604,7 +29604,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         hook_range = w.get("chain_hook_range")
         if hook_range:
             alcance = self._alcance_escuridao(p, target, int(hook_range))
-            return any(self._tile_no_alcance_gancho(p, tile, alcance)
+            return any(self._tile_no_alcance_gancho(p, tile, alcance, target.get("altura", ALTURA_MIN))
                        for tile in self._monster_tiles(target))
         wr = w.get("range")
         if wr is not None:
@@ -29728,7 +29728,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             tiles.remove(preferred_tile)
             tiles.insert(0, preferred_tile)
         validos = [tile for tile in tiles
-                   if self._tile_no_alcance_arma_distancia(off_view, tile, alcance)
+                   if self._tile_no_alcance_arma_distancia(
+                       off_view, tile, alcance, target.get("altura", ALTURA_MIN))
                    and self._tem_linha_de_visao(p["pos"], tile)]
         return validos[0] if validos else None
 
@@ -30144,7 +30145,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         alcance = int(weapon.get("range", 0) or 0) + self._bonus_alcance_arma_distancia(p)
         alcance = self._alcance_escuridao(p, target, alcance)
-        if (not self._tile_no_alcance_arma_distancia(p, tile, alcance)
+        if (not self._tile_no_alcance_arma_distancia(
+                    p, tile, alcance, target.get("altura", ALTURA_MIN))
                 or not self._tem_linha_de_visao(p["pos"], tile)):
             await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_fora_de_alcance_maximo_quadrados", alvo=target["name"], alcance=alcance, regra=T("erro._regra_em_linha_reta"), extra="")})
             return
@@ -30461,10 +30463,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 # Multi-tile: vale a casa do corpo mais prÃ³xima com linha de visÃ£o.
                 body = self._monster_tiles(target)
                 in_range = [t for t in body
-                            if self._tile_no_alcance_arma_distancia(p, t, eff_range)]
+                            if self._tile_no_alcance_arma_distancia(
+                                p, t, eff_range, target.get("altura", ALTURA_MIN))]
                 if (weapon_here or {}).get("chain_hook_range"):
                     in_range = [t for t in in_range
-                                if self._tile_no_alcance_gancho(p, t, eff_range)]
+                                if self._tile_no_alcance_gancho(
+                                    p, t, eff_range, target.get("altura", ALTURA_MIN))]
                 if not in_range:
                     extra = T("erro._extra_escuridao_limita_alcance") if eff_range < w_range else ""
                     weapon_id = (weapon_here or {}).get("id")
@@ -46326,7 +46330,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     tiles.add((tx, ty))
         return tiles
 
-    def _tile_no_alcance_gancho(self, atacante, tile, alcance):
+    def _tile_no_alcance_gancho(self, atacante, tile, alcance, target_altitude=ALTURA_MIN):
         """Gancho: alcance em linha reta ortogonal/diagonal, com linha de visão."""
         try:
             px, py = map(int, atacante.get("pos", []))
@@ -46337,7 +46341,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         dx, dy = abs(px - tx), abs(py - ty)
         alinhado = dx == 0 or dy == 0 or dx == dy
         return (alinhado
-                and self._tile_no_alcance_arma_distancia(atacante, [tx, ty], alcance)
+                and self._tile_no_alcance_arma_distancia(atacante, [tx, ty], alcance, target_altitude)
                 and self._tem_linha_de_visao([px, py], [tx, ty]))
 
     async def _resolver_puxao_gancho_corrente(self, atacante, alvo, arma, casa_atingida):

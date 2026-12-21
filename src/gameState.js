@@ -4402,6 +4402,16 @@ const GS = (() => {
     return mult > 1 ? `${base} ×${mult}` : base;
   }
 
+  // Âncora (`pos`) da criatura viva que ocupa a casa [x, y]; a própria casa se não houver.
+  // Só importa em terreno com desnível: sem `elevacoes`, nem procura.
+  function _ancoraDoCorpoEm(x, y) {
+    const mapa = gameState?.elevacoes;
+    if (!mapa || !Object.keys(mapa).length) return [x, y];
+    const m = (gameState.monsters || []).find(q => q && q.hp > 0 && q.pos
+      && monsterTiles(q).some(([bx, by]) => bx === x && by === y));
+    return m ? m.pos : [x, y];
+  }
+
   function weaponCanReachTile(myP, tx, ty, targetAltitude = 0) {
     const weapon = myP?.weapon || {};
     const range = weapon.range;
@@ -4423,7 +4433,9 @@ const GS = (() => {
       }
       return distancia <= alcanceTotal;
     }
-    const degraus = degrausCorpoACorpo(myP.pos, alturaDe(myP), [tx, ty], targetAltitude);
+    // Corpo a corpo: o servidor mede o desnível até a ÂNCORA da criatura (a elevação
+    // de `target["pos"]` vale para o corpo todo), não até cada quadrado dela.
+    const degraus = degrausCorpoACorpo(myP.pos, alturaDe(myP), _ancoraDoCorpoEm(tx, ty), targetAltitude);
     // A subida soma à distância: só a lança (alcance 2) ainda alcança quem
     // está adjacente e 1 nível acima/abaixo (espelho de `_haste_vence_desnivel`).
     if (degraus) return degraus <= 1 && weapon.reach === 'lanca' && Math.max(dx, dy) === 1;
@@ -4434,8 +4446,7 @@ const GS = (() => {
     if (weapon.reach === 'mangual' && Number(weapon.astral_chain_reach) > 0) {
       const alcanceAstral = Math.max(1, Number(weapon.astral_chain_reach));
       return Math.max(dx, dy) <= alcanceAstral && (dx === 0 || dy === 0 || dx === dy)
-        && (Math.max(dx, dy) <= 1
-            || hasLineOfSight(gameState, myP.pos[0], myP.pos[1], tx, ty));
+        && hasLineOfSight(gameState, myP.pos[0], myP.pos[1], tx, ty);   // o servidor exige visão até na casa adjacente
     }
     if (armaBaseId(weapon.id) === 'lanca_curta' || weapon.reach === 'mangual' || weapon.reach === 'cajado')
       return Math.max(dx, dy) === 1;

@@ -49,5 +49,35 @@ check("parede no caminho bloqueia", !alcanca(astral, [14, 10], [[12, 10]]));
 check("mangual comum segue com 1 casa", alcanca({ id: "mangual", reach: "mangual" }, [11, 11])
   && !alcanca({ id: "mangual", reach: "mangual" }, [12, 10]));
 
+console.log("\n[4] desnível: o corpo a corpo mede até a ÂNCORA da criatura (como o servidor)");
+function mundoElev(elevacoes, monstros) {
+  const W = 20, H = 20;
+  const tiles = Array.from({ length: H }, () => Array.from({ length: W }, () => 1));
+  const explored = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) explored.push([x, y]);
+  sock.onmessage({ data: JSON.stringify({ type: "game_state", tiles, materiais: {}, explored, decorations: [],
+    elevacoes, players: [], monsters: monstros, rooms: [], round: 1, phase: "playing", current_turn: "h" }) });
+}
+{
+  // Criatura 2×2 com âncora em (10,10) no nível 0; o quadrado (11,11) está no nível 2.
+  const ciclope = { id: "m", hp: 20, pos: [10, 10], size: [2, 2], altura: 0 };
+  mundoElev({ "11,11": 2 }, [ciclope]);
+  const h = heroi({ id: "shortsword" }, [12, 11]);                 // colado a (11,11), no nível 0
+  check("espada alcança o quadrado alto (a âncora está no nível do herói)",
+    GS.weaponCanReachTile(h, 11, 11, 0));
+  // Criatura 1×1 no nível 2: sem âncora diferente, o desnível vale e bloqueia.
+  const goblin = { id: "g", hp: 5, pos: [11, 11], size: [1, 1], altura: 0 };
+  mundoElev({ "11,11": 2 }, [goblin]);
+  check("criatura 1×1 em nível 2 segue fora do alcance da espada", !GS.weaponCanReachTile(h, 11, 11, 0));
+}
+
+console.log("\n[5] Elo Astral: até a casa adjacente precisa de visão (canto elevado bloqueia a diagonal)");
+{
+  const goblin = { id: "g", hp: 5, pos: [11, 11], size: [1, 1], altura: 0 };
+  mundoElev({ "11,10": 3 }, [goblin]);
+  check("diagonal adjacente com canto elevado: sem alcance", !GS.weaponCanReachTile(heroi(astral), 11, 11, 0));
+  mundoElev({}, [goblin]);
+  check("sem o canto elevado: alcança", GS.weaponCanReachTile(heroi(astral), 11, 11, 0));
+}
+
 console.log(`\n${PASS} ok, ${FAIL} falhas`);
 process.exit(FAIL ? 1 : 0);
