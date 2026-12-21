@@ -28426,8 +28426,10 @@ function _monsterAttackInRangeClient(m, targetPos, atkDef={}){
     const reach = Math.max(1, Number(atkDef.reach) || 1);
     return _monsterFrontAttackTilesClient(m, reach).some(([x,y])=>x===targetPos[0]&&y===targetPos[1]);
   }
-  const dx=Math.abs(m.pos[0]-targetPos[0]), dy=Math.abs(m.pos[1]-targetPos[1]);
-  return (dx===1&&dy===0)||(dx===0&&dy===1);
+  // Criatura sem frente larga (1×1 ou 1×2 em linha): vale a adjacência ortogonal a
+  // QUALQUER casa do corpo (`_is_adjacent_to_monster`), não só à âncora.
+  return (GS.monsterTiles(m) || [m.pos]).some(([bx,by])=>
+    Math.abs(bx-targetPos[0])+Math.abs(by-targetPos[1])===1);
 }
 
 // Prévia exclusivamente visual do Mestre. A autoridade continua no servidor;
@@ -28478,8 +28480,8 @@ function _masterMonsterAttackPreviewClient(state, monster){
       ? _monsterOrthogonalAttackTilesClient(monster, reach)
       : _monsterHasFrontRowClient(monster)
         ? _monsterFrontAttackTilesClient(monster, reach)
-      : [[monster.pos[0]+1, monster.pos[1]], [monster.pos[0]-1, monster.pos[1]],
-         [monster.pos[0], monster.pos[1]+1], [monster.pos[0], monster.pos[1]-1]];
+      : body.flatMap(([bx, by]) => [[bx+1, by], [bx-1, by], [bx, by+1], [bx, by-1]])
+          .filter(([x, y]) => !bodySet.has(`${x},${y}`));
     for(const [x, y] of front){
       add(empty.range, x, y);
       add(empty.zone, x, y);
@@ -28762,7 +28764,10 @@ function _alcanceMiraMestre(spec){
   // Habilidade que reusa a geometria de um ataque da ficha (Arremesso Colossal,
   // Fúria Berserker): à distância ou corpo a corpo, a prévia é a mesma regra
   // que o clique e o servidor aplicam (_monsterAttackInRangeClient).
-  const footprintRangedAbility = spec.kind === 'ability' && !!spec.attackDef;
+  // O golpe corpo a corpo da ficha (sem `range`) também: a mira pinta exatamente o que
+  // o clique e o servidor aceitam (4 casas ortogonais para 1×1, não as 8 em volta).
+  const footprintRangedAbility = (spec.kind === 'ability' && !!spec.attackDef)
+    || (spec.kind === 'attack' && !!spec.attackDef && !spec.attackDef.range && !spec.rearAttack);
   if(!footprintRangedAbility
       && ((!spec.lineRange && !spec.cone && !usesFootprintAttackZone && range>0)
           || (spec.cone && spec.showConeRange && range>0))) _addCheb(x,y,range,alcance);
