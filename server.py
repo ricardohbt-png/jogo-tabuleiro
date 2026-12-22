@@ -26225,6 +26225,22 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return True
         return (x, y) in self._decor_block_tiles or (x, y) in self._mat_solid_tiles
 
+    def _altura_visivel_parede(self, x, y):
+        """Nível em que a parede desta casa é desenhada: a altura manual
+        (`alturas_parede`) ou, sem ela, o chão mais alto das 8 casas ao redor
+        (espelho de `nivelParede3D` no cliente)."""
+        manual = getattr(self, "alturas_parede", {}).get((x, y))
+        if manual is not None:
+            return max(0, min(ELEVACAO_TERRENO_MAX, int(manual)))
+        nivel = 0
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                nx, ny = x + dx, y + dy
+                if ((dx or dy) and 0 <= nx < self.map_w and 0 <= ny < self.map_h
+                        and self.tiles[ny][nx] in (FLOOR, DOOR)):
+                    nivel = max(nivel, self._elevacao_terreno(nx, ny))
+        return nivel
+
     def _elevacao_terreno(self, x, y):
         """Nível autorado do piso; casas sem marca permanecem no nível 0."""
         try:
@@ -56588,6 +56604,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             for q in (list(self.players.values()) if getattr(self, "training_mode", False) else [p]):
                 await self._licao_evento(q, "desativar_armadilha", alvo=d["id"])
         opened = []
+        # A parede que some deixa o chão na altura em que era desenhada. Medido
+        # ANTES de abrir qualquer casa: a altura automática não pode se espalhar
+        # de uma passagem revelada para a seguinte.
+        alturas = {(sp["pos"][0], sp["pos"][1]): self._altura_visivel_parede(*sp["pos"])
+                   for sp in linked}
         for sp in linked:
             if d["id"] not in sp["activated_decor_ids"]:
                 sp["activated_decor_ids"].append(d["id"])
@@ -56596,6 +56617,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if ready:
                 self._passagem_aberta(sp)
                 x, y = sp["pos"]
+                if self.tiles[y][x] == WALL and alturas[(x, y)]:
+                    self.elevacoes[(x, y)] = alturas[(x, y)]
                 self.tiles[y][x] = FLOOR
                 opened.append(sp)
         door_ready = []
