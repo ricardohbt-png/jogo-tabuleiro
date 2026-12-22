@@ -86,7 +86,7 @@ window.LANG_INTERFACE = {
   "ui.marker.invalid_target": {"en": "Choose a visible, valid tile.", "pt": "Escolha uma casa válida e visível."},
   "ui.marker.sent": {"en": "Tactical marker sent to the party.", "pt": "Marcador tático enviado ao grupo."},
   "ui.marker.send_failed": {"en": "The marker could not be sent.", "pt": "Não foi possível enviar o marcador."},
-  "ui.monster.inspect.hint": {"en": "Right-click to inspect", "pt": "Clique com o botão direito para examinar"},
+  "ui.monster.inspect.hint": {"en": "Right-click or touch and hold to inspect", "pt": "Clique com o botão direito ou toque e segure para examinar"},
   "ui.monster.inspect.close": {"en": "Close creature sheet", "pt": "Fechar ficha"},
   "ui.monster.inspect.attack_now": {"en": "Can attack from here", "pt": "Pode atacar daqui"},
   "ui.monster.inspect.move_attack": {"en": "Can reach and attack", "pt": "Pode alcançar e atacar"},
@@ -4927,8 +4927,8 @@ window.LANG_INTERFACE = {
     "pt": "ÁREA"
   },
   "ui.hud.revela_a_ficha_completa_de_qualquer_inimig": {
-    "en": "While the Bard is alive in the dungeon, the party can open any enemy's full stat block with right-click.",
-    "pt": "Enquanto o Bardo estiver vivo na masmorra, o grupo pode abrir a ficha completa dos inimigos com clique direito."
+    "en": "While the Bard is alive in the dungeon, the party can open any enemy's full stat block with right-click or touch and hold.",
+    "pt": "Enquanto o Bardo estiver vivo na masmorra, o grupo pode abrir a ficha completa dos inimigos com clique direito ou toque prolongado."
   },
   "ui.hud.sair": {
     "en": "exit",
@@ -10368,8 +10368,8 @@ window.LANG_INTERFACE = {
     "pt": "Ação principal. +1 nos atributos escolhidos para aliados no raio de 5 quadrados. Custo variável por turno."
   },
   "ui.selecao.skill.desc.conhecimento_lendas": {
-    "en": "Passive — while the Bard is alive in the dungeon, right-click an enemy to open its full stat block for the party. Hover still shows a summary.",
-    "pt": "Passiva — enquanto o Bardo estiver vivo na masmorra, clique com o botão direito em um inimigo para abrir sua ficha completa para o grupo. Ao passar o mouse, continua aparecendo apenas um resumo."
+    "en": "Passive — while the Bard is alive in the dungeon, right-click or touch and hold an enemy to open its full stat block for the party. Hover still shows a summary.",
+    "pt": "Passiva — enquanto o Bardo estiver vivo na masmorra, clique com o botão direito ou toque e segure um inimigo para abrir sua ficha completa para o grupo. Ao passar o mouse, continua aparecendo apenas um resumo."
   },
   "ui.selecao.skill.desc.criar_armadilha": {
     "en": "Main action. 8 trap types on your square or an adjacent one. 🍖-2 💧-1 + gold cost.",
@@ -10545,6 +10545,8 @@ window.LANG_INTERFACE = {
   "ui.comparar.stat.sede_max": {"pt": "Sede máx.", "en": "Max thirst"},
   "ui.comparar.stat.spell_dc": {"pt": "CD das magias", "en": "Spell DC"},
   "ui.comparar.stat.save_bonus": {"pt": "Resistências", "en": "Saves"},
+  "ui.comparar.stat.reviver_slots": {"pt": "Slots de Controle", "en": "Control Slots"},
+  "ui.comparar.stat.undead_upkeep_discount": {"pt": "Desconto na manutenção dos mortos-vivos", "en": "Undead upkeep reduction"},
   "ui.inv.favorito_dica": {"pt": "Modo favorito: clique num item para marcar ou desmarcar a estrela (favorito não pode ser vendido nem largado)", "en": "Favorite mode: click an item to toggle its star (favorites can't be sold or dropped)"},
   "ui.inv.dica_favorito": {"pt": "⭐ Alt+clique: favorito (não vende nem larga)", "en": "⭐ Alt+click: favorite (can't sell or drop)"},
   "ui.inv.favorito_nao_vende": {"pt": "Favorito: tire a estrela no inventário para vender", "en": "Favorite: remove the star in the inventory to sell"},
@@ -12645,7 +12647,7 @@ window.LANG_INTERFACE = {
   "ui.status.exploracao": {"en":"Exploration","pt":"Exploração"},
   "ui.status.detalhe_percepcao": {"en":"base {base} · gear {equip} · penalties {pen}","pt":"base {base} · equipamento {equip} · penalidades {pen}"},
   "ui.hud.heroi_morto": {"en":"Fallen hero","pt":"Herói morto"},
-  "ui.direcao.dica_rodape": {"en":"Turn with arrows/WASD or the mouse wheel · end turn again (or Enter) to confirm · Esc cancels. Red = behind +2, yellow = flank +1.","pt":"Gire com as setas/WASD ou a roda do mouse · encerre o turno de novo (ou Enter) para confirmar · Esc cancela. Vermelho = costas +2, amarelo = flanco +1."},
+  "ui.direcao.dica_rodape": {"en":"Turn with arrows/WASD or the mouse wheel; on touch screens, tap a direction · end turn again (or Enter) to confirm · Esc cancels. Red = behind +2, yellow = flank +1.","pt":"Gire com as setas/WASD ou a roda do mouse; na tela touch, toque numa direção · encerre o turno de novo (ou Enter) para confirmar · Esc cancela. Vermelho = costas +2, amarelo = flanco +1."},
   "ui.direcao.dica_costas": {"en":"🗡️ From behind +{bonus}","pt":"🗡️ Pelas costas +{bonus}"},
   "ui.direcao.dica_flanco": {"en":"↔️ Flank +{bonus}","pt":"↔️ Flanco +{bonus}"},
   "ui.direcao.dica_altura": {"en":"⛰️ High ground +{bonus}","pt":"⛰️ Altura +{bonus}"},
@@ -12664,11 +12666,11 @@ window.LANG_INTERFACE = {
   "ui.mobile_help.fechar": {"en":"Close touch controls help","pt":"Fechar ajuda de gestos"},
   "ui.mobile_help.titulo": {"en":"Playing on a phone","pt":"Como jogar no celular"},
   "ui.mobile_help.two_d_titulo": {"en":"2D board","pt":"Tabuleiro 2D"},
-  "ui.mobile_help.two_d_texto": {"en":"Tap a square to select, move, attack or interact. Drag with one finger to pan the board; pinch with two fingers to zoom.","pt":"Toque numa casa para selecionar, mover, atacar ou interagir. Arraste com um dedo para deslocar o tabuleiro; aproxime ou afaste dois dedos para ajustar o zoom."},
+  "ui.mobile_help.two_d_texto": {"en":"Tap a square to select, move, attack or interact. Touch and hold a visible monster to inspect it. Drag with one finger to pan the board; pinch with two fingers to zoom.","pt":"Toque numa casa para selecionar, mover, atacar ou interagir. Toque e segure um monstro visível para inspecioná-lo. Arraste com um dedo para deslocar o tabuleiro; aproxime ou afaste dois dedos para ajustar o zoom."},
   "ui.mobile_help.three_d_titulo": {"en":"3D board","pt":"Tabuleiro 3D"},
-  "ui.mobile_help.three_d_texto": {"en":"Tap to select or act. Drag with one finger to orbit the camera; use two fingers to pan or pinch to zoom.","pt":"Toque para selecionar ou agir. Arraste com um dedo para girar a câmera; use dois dedos para deslocar a câmera ou aproxime e afaste-os para ajustar o zoom."},
+  "ui.mobile_help.three_d_texto": {"en":"Tap to select or act. Touch and hold a visible monster to inspect it. Drag with one finger to orbit the camera; use two fingers to pan or pinch to zoom.","pt":"Toque para selecionar ou agir. Toque e segure um monstro visível para inspecioná-lo. Arraste com um dedo para girar a câmera; use dois dedos para deslocar a câmera ou aproxime e afaste-os para ajustar o zoom."},
   "ui.mobile_help.direcao_titulo": {"en":"Choose where your hero looks","pt":"Escolha para onde o herói olha"},
-  "ui.mobile_help.direcao_texto": {"en":"When ending your turn in combat, use the on-screen compass to choose one of eight directions, then confirm.","pt":"Ao encerrar o turno em combate, use a bússola na tela para escolher uma das oito direções e confirme."},
+  "ui.mobile_help.direcao_texto": {"en":"When ending your turn in combat, use the on-screen compass to choose one of four directions, then confirm.","pt":"Ao encerrar o turno em combate, use a bússola na tela para escolher uma das quatro direções e confirme."},
   "ui.mobile_help.painel_texto": {"en":"The ☰ button expands or collapses the turn panel. Tap ? here to reopen this guide.","pt":"O botão ☰ expande ou recolhe o painel do turno. Toque em ? aqui para abrir esta ajuda novamente."},
   "ui.mobile_help.entendi": {"en":"Got it","pt":"Entendi"},
   "ui.mobile_ui.scale": {"en":"Interface size","pt":"Tamanho da interface"},
@@ -12855,6 +12857,8 @@ window.LANG_INTERFACE = {
   "ui.ficha.ef.int_": {"en":"{n} INT","pt":"{n} INT"},
   "ui.ficha.ef.cd_magia": {"en":"{n} spell DC","pt":"{n} CD de magia"},
   "ui.ficha.ef.area_magia": {"en":"{n} spell area","pt":"{n} área de magia"},
+  "ui.ficha.ef.reviver_slots": {"en":"{n} undead control slots","pt":"{n} Slots de Controle de mortos-vivos"},
+  "ui.ficha.ef.manutencao_mortos": {"en":"{n} less hunger and thirst upkeep per round","pt":"{n} a menos de fome e sede na manutenção por rodada"},
   "ui.ficha.ef.salvar": {"en":"{n} on saving throws","pt":"{n} nos testes de resistência"},
   "ui.ficha.ef.ref": {"en":"{n} Reflex","pt":"{n} Reflexos"},
   "ui.ficha.ef.von": {"en":"{n} Will","pt":"{n} Vontade"},

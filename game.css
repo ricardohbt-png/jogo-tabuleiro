@@ -3121,8 +3121,8 @@ body.modo-mestre .tam-tab[aria-expanded="true"] { background: linear-gradient(12
   #aim-session-hud button { min-width: 44px; min-height: 44px; touch-action: manipulation; }
   #active-effects-hud { right: 8px; bottom: 60px; max-width: 150px; }
   .bussola-touch-controls { left: auto; right: max(8px, env(safe-area-inset-right)); bottom: calc(env(safe-area-inset-bottom) + 8px); transform: none; }
-  .bussola-touch-grid { grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(3, 40px); }
-  .bussola-touch-controls button { min-width: 40px; min-height: 40px; font-size: 19px; }
+  .bussola-touch-grid { grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px); }
+  .bussola-touch-controls button { min-width: 48px; min-height: 48px; font-size: 21px; }
   #mobile-mini-sheet:not([hidden]) { bottom: 50px; }
   #mobile-mini-sheet-restore:not([hidden]) { bottom: 50px; width: 42px; height: 42px; }
 }

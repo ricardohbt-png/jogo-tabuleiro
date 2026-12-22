@@ -1,5 +1,17 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Mantos Negros da Horda Fúnebre
+
+`manto_horda_funebre` (5.000 PO) e `manto_horda_funebre_superior` (12.500 PO) são exclusivos do Mago e vendidos nos oito Mercadores e nos oito Ferreiros, nas listas `mercador` e `ferreiro_armor` de `city_shops.json`. Ambos são mantos leves suscetíveis à corrosão orgânica. O básico concede +2 CA, +3 PV máximos, +2 Slots de Controle e desconto global de 1 fome e 1 sede na manutenção dos minions por rodada. O superior concede +3 CA, +5 PV máximos e +4 Slots, com o mesmo desconto global. `_reviver_slots_max` soma `reviver_slots` equipado; `_custo_manutencao_animados` aplica `undead_upkeep_discount` uma vez à conta de todos os minions, sem custo abaixo de zero. Artes transparentes: `assets/itens/manto_horda_funebre.png` e `assets/itens/manto_horda_funebre_superior.png`. Catálogo PT/EN em `src/lang/catalogo.js`; resumo e comparação de equipamento em `src/gameState.js` e `src/lang/interface.js`. Teste: `python -X utf8 tools/test_manto_horda_funebre.py`.
+
+### Talismãs do Despertar: bônus de CA
+
+Os quatro Talismãs do Despertar mantêm o preço de 250 PO e +1 no atributo escolhido. Cada um também concede +1 CA via `bonuses: [{effect: "def_", value: 1}]`. Os Talismãs da Ascensão (+2 atributo, 500 PO) permanecem inalterados. Teste: `python -X utf8 tools/test_talismas_despertar.py` e `node tools/test_comparar_equipamento_cliente.js`.
+
+### Talismãs da Transcendência
+
+Quatro variantes, uma por atributo, concedem +4 no atributo indicado e +1 CA por `bonuses`, custam 1.500 PO, usam `assets/itens/medalhao_transcendencia.png` compartilhado e estão nos oito Mercadores via `city_shops.json`. Catálogo PT/EN em `src/lang/catalogo.js`; exportação do editor por `tools/export_catalog.py`. Teste: `python -X utf8 tools/test_talismas_transcendencia.py`.
+
 ### Decorações que ferem ao entrar também ferem no início do turno (2026-12-21)
 
 Só a Chama Viva (2d4) cobrava de quem começava a vez sobre ela; fogueira (1d4), brasa no chão (1 de fogo) e moita espinhosa (1 físico) feriam apenas ao pisar, então o peão parado em cima não sofria nada na rodada seguinte. O prólogo comum de início de turno (`_processar_zona_molochus_inicio_turno`, chamado para herói, servo, monstro e refém) agora chama `_aplicar_fogueira_se_pisar(..., inicio_turno=True, aplicar_espinhos=True, penalidade_espinhos=False)`: as quatro decorações ferem, com a mesma imunidade de voo de antes (fogueira e moita), e a moita **não** desconta movimento nessa passagem (o -1 do turno já vem em `_water_turn_moves`). A narração do início do turno é a das chamas persistentes. **Decoração nova que fira ao entrar: registre o dado em `_rebuild_decor_index` (`_fire_damage_tiles`) e ela já fere no início do turno.** O Gêiser de Lava já cobrava só no início (`_aplicar_geiser_lava_inicio_turno`). Teste: `python -X utf8 tools/test_dano_decor_inicio_turno.py`.
@@ -69,7 +81,7 @@ em `src/lang/interface.js`.
 
 ### Ajuda de gestos para celular (2026-12-10)
 
-`#battlefield-touch-help` abre a ajuda de toque em qualquer partida. Na primeira entrada em `screen-game`, `_mostrarAjudaGestosCelularUmaVez` mostra a janela só em dispositivos com `pointer: coarse`; o fechamento grava `lfh_mobile_touch_help_seen` no `localStorage`. Se o armazenamento estiver indisponível, a proteção em memória impede reabertura automática na mesma sessão. A ajuda distingue toque/arrasto/zoom do tabuleiro 2D, toque e gestos de câmera 3D, a bússola de oito direções ao encerrar turno e o botão ☰ do painel. Textos PT/EN em `src/lang/interface.js`; CSS da janela e botão no HUD em `game.css`. Sem tráfego ou estado no servidor.
+`#battlefield-touch-help` abre a ajuda de toque em qualquer partida. Na primeira entrada em `screen-game`, `_mostrarAjudaGestosCelularUmaVez` mostra a janela só em dispositivos com `pointer: coarse`; o fechamento grava `lfh_mobile_touch_help_seen` no `localStorage`. Se o armazenamento estiver indisponível, a proteção em memória impede reabertura automática na mesma sessão. A ajuda distingue toque/arrasto/zoom do tabuleiro 2D, toque e gestos de câmera 3D, toque prolongado parado em monstro visível para abrir a inspeção, a bússola de quatro direções ortogonais ao encerrar turno e o botão ☰ do painel. Textos PT/EN em `src/lang/interface.js`; CSS da janela e botão no HUD em `game.css`. Sem tráfego ou estado no servidor.
 
 ### Escala e rolagem móvel (2026-12-11)
 
@@ -1399,6 +1411,26 @@ Cerveja Anã custa 8 moedas, usa assets/itens/barril_de_cerveja.png e é vendida
 ### Botas do Passo Espectral (2026-12-02)
 
 `botas_passo_espectral` custa 850 moedas, ocupa `gear.boots`, concede +1 movimento por `effect: "spd", value: 1` e a técnica `guild_tecnica_passo_fantasma` enquanto equipada. O item usa o fluxo genérico de técnicas concedidas: Passo Fantasma conserva custo 4/4, recarga de 5 rodadas, duração 1d4 rodadas, +2 movimento e travessia de objetos (não paredes nem criaturas). A técnica aparece no painel como habilidade de item, com a recarga compartilhada pelo id. Usa `assets/itens/botas_passo_espectral.png` e está nos cinco Mercadores; a técnica é universal, então não há restrição de classe.
+
+### Botas do Ímpeto Celeste
+
+`botas_impeto_celeste` custa 1.500 moedas, ocupa `gear.boots` e concede +2 de movimento constante por `effect: "spd", value: 2`. É mágica, universal e usa `assets/itens/botas_impeto_celeste.png`; está no estoque dos oito Mercadores e no catálogo PT/EN e do editor. O item personalizado `bota_dos_passos_largos` permanece separado, pois também concede a técnica Pressa.
+
+### Botas da Dança dos Ventos
+
+`botas_danca_dos_ventos` custa 1.300 moedas, ocupa `gear.boots` e concede +2 de Destreza e +1 de movimento enquanto equipada. É mágica, universal e combina `effect: "dex", value: 2` com `bonuses: [{"effect": "spd", "value": 1}]`. Usa `assets/itens/botas_danca_dos_ventos.png`, está no estoque dos oito Mercadores e no catálogo PT/EN e do editor.
+
+### Botas do Vento Alado
+
+`botas_vento_alado` custa 3.500 moedas, ocupa `gear.boots` e concede +3 de movimento constante por `effect: "spd", value: 3`. É mágica, universal e usa `assets/itens/botas_vento_alado.png`, com visual clássico medieval e motivo de asas/vento. Está no estoque dos oito Mercadores e no catálogo PT/EN e do editor.
+
+### Botas do Vigor do Búfalo
+
+`botas_vigor_bufalo` custa 800 moedas, ocupa `gear.boots` e concede +2 de Constituição e +5 aos máximos de fome e sede enquanto equipada. É mágica, universal e usa `effect: "con_", value: 2` com `bonuses` de `fome_max` e `sede_max` em +5. A imagem `assets/itens/botas_vigor_bufalo.png` mostra botinas curtas de couro marrom-claro com guarnição de pelos. Está nos oito Mercadores e no catálogo PT/EN e do editor.
+
+### Botas do Colosso Bestial
+
+`botas_colosso_bestial` custa 1.700 moedas, ocupa `gear.boots` e concede +2 de Força e +2 de Constituição enquanto equipada. É mágica, universal e combina `effect: "str_", value: 2` com `bonuses: [{"effect": "con_", "value": 2}]`. Usa `assets/itens/botas_colosso_bestial.png`, com couro de animais robustos e reforços de pele, está nos oito Mercadores e no catálogo PT/EN e do editor.
 
 ### Elmo de Ferro — preço e classes (2026-10-25)
 
@@ -6628,3 +6660,18 @@ O processo online deve permanecer com uma única instância: caches e salas ao v
 ### Bolsa de Bugigangas Mortais (2026-12-09)
 
 As quatro bolsas são itens do Ladino, ocupam `item1` ou `item2` e são vendidas nos Mercadores. `bolsa_bugigangas_pequena` custa 300 (1 tipo, até 2); `bolsa_bugigangas_simples` custa 900 (2 tipos, até 4 de cada); `bolsa_bugigangas_intermediaria` custa 1.800 (4 tipos, até 4 de cada); `bolsa_bugigangas_avancada` custa 3.000 (6 tipos, até 6 de cada). Ao desarmar com sucesso uma armadilha fabricável (`buraco` ou tipo com `formula_guild_id`), a bolsa equipada armazena uma unidade automaticamente se houver capacidade; falha crítica, baús-armadilha e mecanismos sem fórmula não entram. O estoque fica em `gear.item1/item2.trap_stock`, persiste na ficha e é mostrado no painel Criar Armadilha como `×N`. Uma carga armazenada libera o tipo mesmo sem fórmula de Guilda, custa 0 ouro e só é consumida depois da validação bem-sucedida da colocação; ação principal e custos normais de fome/sede continuam valendo. Venenos ainda são consumidos normalmente. Bolsas equipadas em ambos os slots mantêm estoques separados e somam capacidade. PNGs: `assets/itens/bolsa_bugigangas_pequena.png`, `assets/itens/bolsa_bugigangas_simples.png`, `assets/itens/bolsa_bugigangas_intermediaria.png`, `assets/itens/bolsa_bugigangas_avancada.png`.
+
+
+### Sapatos do Compasso Heroico
+
+`sapatos_compasso_heroico` custa 1.500 moedas, ocupa o slot de botas e é exclusivo do Bardo. Com a Canção Heroica ativa, concede +1 de movimento ao Bardo e amplia em 1 casa o raio da canção, tanto no alcance dos aliados quanto nas auras exibidas em 2D e 3D. Está à venda nos oito mercadores. Arte em `assets/itens/sapatos_compasso_heroico.png`.
+
+
+### Botas da Mira Mortal
+
+`botas_mira_mortal` custa 1.500 moedas e `botas_mira_mortal_superior` custa 2.500. Ambas ocupam `gear.boots`, são exclusivas do Guerreiro e concedem +1 de movimento. Quando a Mira Certeira acertar, a versão básica causa +1d4 e a Superior +2d4 de dano físico adicional, uma vez a cada 5 rodadas; a recarga só é consumida em acerto. Ambas usam `assets/itens/botas_mira_mortal.png` e estão nos oito Mercadores.
+
+
+### Botas da Luz Vigilante e Botas da Guarda Radiante
+
+As duas são exclusivas do Paladino, ocupam `gear.boots`, concedem +1 de movimento e estão nos oito Mercadores. `botas_luz_vigilante` custa 1.000 moedas e, enquanto Guerreiro da Luz estiver ativo, acrescenta +1 ao raio de visão. `botas_guarda_radiante` custa 1.800 e também acrescenta +1 de CA. Os bônus condicionais independem da distribuição da habilidade, não ocupam seus espaços de atributos nem aumentam a manutenção. Ambas usam `assets/itens/botas_guardia_radiante.png`, com bota e perneira metálica.

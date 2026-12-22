@@ -5280,6 +5280,11 @@ function trocarAbaFichaJogo(aba, heroiKey) {
 
 // Raio de visão exibido na ficha. O servidor é a fonte autoritativa; o cálculo
 // local é apenas um fallback enquanto uma atualização de estado não chega.
+function bonusBotasGuerreiroLuz(personagem, campo){
+  if(personagem?.class_id !== 'paladin' || !personagem?.guerreiro_luz_ativo) return 0;
+  return Number(personagem?.gear?.boots?.[`gdl_bonus_${campo}`] || 0) || 0;
+}
+
 function obterRaioVisaoCliente(personagem){
   const recebido = Number(personagem && personagem.vision_radius);
   if(Number.isFinite(recebido)) return recebido;
@@ -5290,7 +5295,7 @@ function obterRaioVisaoCliente(personagem){
   const classe = personagem && (personagem.class_id || personagem.key || personagem.id);
   const base = Math.max(1, Number(personagem && personagem.spd != null ? personagem.spd : 5));
   const bonusLuz = classe === 'paladin' && personagem && personagem.guerreiro_luz_ativo
-    ? Number((personagem.guerreiro_luz_bonus || {}).visao || 0) : 0;
+    ? Number((personagem.guerreiro_luz_bonus || {}).visao || 0) + bonusBotasGuerreiroLuz(personagem, 'visao') : 0;
   return Math.max(1, base + Math.floor((modInt + modDex) / 2) + bonusLuz);
 }
 
@@ -21890,7 +21895,7 @@ function _enviarImposicaoMaos(targetId){
 // Indicador de visão expandida — mostrado no botão ativo do Guerreiro da Luz.
 function renderIndicadorVisao(me){
   if(me.class_id !== 'paladin' || !me.guerreiro_luz_ativo) return '';
-  const bonusVisao = me.guerreiro_luz_bonus?.visao || 0;
+  const bonusVisao = (me.guerreiro_luz_bonus?.visao || 0) + bonusBotasGuerreiroLuz(me, 'visao');
   if(bonusVisao === 0) return '';
   return `<div style="color:#c8a951;font-size:9px;letter-spacing:1px;margin-top:3px;">${t('ui.hud.visao_mais', {n:bonusVisao})}</div>`;
 }
@@ -31120,9 +31125,10 @@ function renderMyPanel(state){
   // estiverem ativos. Naturalmente só aparece no paladino (campos só existem nele).
   const _glAtivo = !!me.guerreiro_luz_ativo;
   const _glBonus = me.guerreiro_luz_bonus || {};
-  const _richardTag = (key) => (_glAtivo && _glBonus[key])
-    ? ` <span style="color:#f8d040;font-weight:bold;font-size:.78em;vertical-align:top;" title="Guerreiro da Luz de Richard">💡+${_glBonus[key]}</span>`
-    : '';
+  const _richardTag = (key) => {
+    const bonus = (_glAtivo ? Number(_glBonus[key] || 0) : 0) + bonusBotasGuerreiroLuz(me, key);
+    return bonus ? ` <span style="color:#f8d040;font-weight:bold;font-size:.78em;vertical-align:top;" title="Guerreiro da Luz de Richard">💡+${bonus}</span>` : '';
+  };
   // Golpe Sagrado: +1d8 sagrado por ataque (buff sustentado) — tag amarela no dano.
   const _golpeSagradoTag = () => {
     if(!me.golpe_sagrado_ativo) return '';
@@ -33559,8 +33565,7 @@ function _bussolaAbrir(){
     document.body.appendChild(el);
   }
   const mapa = { ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1],
-    ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0],
-    q: [-1, -1], Q: [-1, -1], e: [1, -1], E: [1, -1], z: [-1, 1], Z: [-1, 1], c: [1, 1], C: [1, 1] };
+    ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0] };
   const onKey = e => {
     if(e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); _bussolaFechar(false); return; }
     if(e.key === 'Enter' || e.key === ' '){
@@ -33586,14 +33591,10 @@ function _bussolaAbrir(){
   let control = null;
   if(window.matchMedia?.('(max-width: 820px), (orientation: landscape) and (max-height: 560px) and (pointer: coarse)').matches){
     const rotulos = [
-      {dx:-1,dy:-1,glyph:'↖',label:'ui.direcao.noroeste'},
       {dx:0,dy:-1,glyph:'↑',label:'ui.direcao.norte'},
-      {dx:1,dy:-1,glyph:'↗',label:'ui.direcao.nordeste'},
       {dx:-1,dy:0,glyph:'←',label:'ui.direcao.oeste'},
       {dx:1,dy:0,glyph:'→',label:'ui.direcao.leste'},
-      {dx:-1,dy:1,glyph:'↙',label:'ui.direcao.sudoeste'},
       {dx:0,dy:1,glyph:'↓',label:'ui.direcao.sul'},
-      {dx:1,dy:1,glyph:'↘',label:'ui.direcao.sudeste'},
     ];
     control = document.createElement('div');
     control.id = 'bussola-toque';
@@ -33605,6 +33606,12 @@ function _bussolaAbrir(){
     const porPos = new Map(rotulos.map(d => [`${d.dx},${d.dy}`, d]));
     for(let dy=-1; dy<=1; dy++) for(let dx=-1; dx<=1; dx++){
       const d = porPos.get(`${dx},${dy}`);
+      if(!d && (dx !== 0 || dy !== 0)){
+        const vazio = document.createElement('span');
+        vazio.setAttribute('aria-hidden', 'true');
+        grid.appendChild(vazio);
+        continue;
+      }
       const button = document.createElement('button');
       button.type = 'button';
       if(d){
@@ -34756,7 +34763,7 @@ function _menuStatusMarkup(p, opts = {}){
   const bonusDano = sobrevivencia + (cancao.bonus_dano || 0) + (gl.dano || 0)
     + (p.tecnica_buff_dano_arma || 0) + bonusDanoArma + bonusDanoHabilidade + bonusDanoEquip;
   const tempCa = Number(p.temp_ca_bonus || 0);
-  const bonusCa = (cancao.bonus_ca || 0) + (gl.ca || 0) + tempCa;
+  const bonusCa = (cancao.bonus_ca || 0) + (gl.ca || 0) + bonusBotasGuerreiroLuz(p, 'ca') + tempCa;
   const bonusRes = sobrevivencia + (cancao.bonus_res || 0);
   const dano = `${dadoDano} ${_fmtBonus(danoBase)} → ${dadoDano} ${_fmtBonus(danoBase + bonusDano)}`;
   const detalheDano = t('ui.status.detalhe_dano', {
@@ -38889,12 +38896,22 @@ function _setup2DTouch(){
   const cv = $('dungeon-canvas'), wrap = $('map-wrap');
   if(!cv || !wrap || cv._touchWired) return;
   cv._touchWired = true;
-  let sx, sy, st, moved, lx, ly, pinch = null;
+  let sx, sy, st, moved, lx, ly, pinch = null, holdTimer = null, longPressed = false;
+  const cancelHold = () => { if(holdTimer){ clearTimeout(holdTimer); holdTimer = null; } };
   cv.addEventListener('touchstart', e => {
     if(e.touches.length === 1){
       const t = e.touches[0];
-      sx = lx = t.clientX; sy = ly = t.clientY; st = Date.now(); moved = 0; pinch = null;
+      cancelHold();
+      sx = lx = t.clientX; sy = ly = t.clientY; st = Date.now(); moved = 0; pinch = null; longPressed = false;
+      holdTimer = setTimeout(() => {
+        holdTimer = null;
+        if(moved >= 14 || pinch) return;
+        longPressed = true;
+        const [tx,ty] = _canvasTileXY(cv, sx, sy);
+        _abrirInspecaoMonstro(tx, ty);
+      }, 550);
     } else if(e.touches.length === 2){
+      cancelHold(); longPressed = true; moved = 999;
       const [a,b] = e.touches;
       pinch = { d0: Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY),
                 w0: cv.getBoundingClientRect().width,
@@ -38920,19 +38937,23 @@ function _setup2DTouch(){
     } else if(e.touches.length === 1){
       const t = e.touches[0], dx = t.clientX - lx, dy = t.clientY - ly;
       moved += Math.abs(dx) + Math.abs(dy);
+      if(moved >= 14) cancelHold();
       wrap.scrollLeft -= dx; wrap.scrollTop -= dy;   // arrasta = rola o mapa
       lx = t.clientX; ly = t.clientY;
     }
     e.preventDefault();
   }, { passive:false });
   cv.addEventListener('touchend', e => {
+    cancelHold();
     if(pinch){ if(e.touches.length === 0) pinch = null; e.preventDefault(); return; }
-    if(moved < 14 && (Date.now() - st) < 500){     // toque curto e parado = "clique"
+    if(!longPressed && moved < 14 && (Date.now() - st) < 550){     // toque curto e parado = "clique"
       const [tx,ty] = _canvasTileXY(cv, sx, sy);
       handleTileClick(tx, ty);
     }
+    if(e.touches.length === 0) longPressed = false;
     e.preventDefault();
   }, { passive:false });
+  cv.addEventListener('touchcancel', () => { cancelHold(); pinch = null; longPressed = false; moved = 999; }, { passive:true });
 }
 
 $('dungeon-canvas').addEventListener('mousemove', e=>{
@@ -53084,22 +53105,39 @@ function init3D(state){
 
   // ── Toque no 3D: OrbitControls cuida de girar/pan/zoom; aqui detectamos um
   // TOQUE CURTO (sem arrastar) e o tratamos como clique para mover/atacar. ──
-  let _t3x, _t3y, _t3moved;
+  let _t3x, _t3y, _t3moved, _t3HoldTimer = null, _t3LongPressed = false;
   domEl.addEventListener('touchstart', e => {
-    if(e.touches.length === 1){ _t3x = e.touches[0].clientX; _t3y = e.touches[0].clientY; _t3moved = 0; }
-    else { _t3moved = 999; }   // 2 dedos = gesto de câmera, nunca clique
+    if(_t3HoldTimer){ clearTimeout(_t3HoldTimer); _t3HoldTimer = null; }
+    if(e.touches.length === 1){
+      _t3x = e.touches[0].clientX; _t3y = e.touches[0].clientY; _t3moved = 0; _t3LongPressed = false;
+      _t3HoldTimer = setTimeout(() => {
+        _t3HoldTimer = null;
+        if(_t3moved >= 14) return;
+        _t3LongPressed = true;
+        _inspecionarMonstroNoPonteiro3D({ clientX: _t3x, clientY: _t3y });
+      }, 550);
+    } else { _t3moved = 999; _t3LongPressed = true; }   // 2 dedos = gesto de câmera, nunca clique
   }, { passive:true });
   domEl.addEventListener('touchmove', e => {
-    if(e.touches.length === 1)
+    if(e.touches.length === 1){
       _t3moved += Math.abs(e.touches[0].clientX - _t3x) + Math.abs(e.touches[0].clientY - _t3y);
+      if(_t3moved >= 14 && _t3HoldTimer){ clearTimeout(_t3HoldTimer); _t3HoldTimer = null; }
+    } else if(_t3HoldTimer){ clearTimeout(_t3HoldTimer); _t3HoldTimer = null; }
   }, { passive:true });
   domEl.addEventListener('touchend', (e) => {
-    if(_t3moved < 14){
+    if(_t3HoldTimer){ clearTimeout(_t3HoldTimer); _t3HoldTimer = null; }
+    if(_t3LongPressed) e.preventDefault(); // não deixa o navegador sintetizar um clique no fim do toque longo
+    if(!_t3LongPressed && _t3moved < 14){
       e.preventDefault();   // evita o "click" sintético duplicar o movimento
       _orbitDragMoved = false;
       on3DClick({ clientX: _t3x, clientY: _t3y });
     }
+    if(e.touches.length === 0) _t3LongPressed = false;
   }, { passive:false });
+  domEl.addEventListener('touchcancel', () => {
+    if(_t3HoldTimer){ clearTimeout(_t3HoldTimer); _t3HoldTimer = null; }
+    _t3LongPressed = false; _t3moved = 999;
+  }, { passive:true });
 }
 
 // generateTexture(type) → CanvasTexture.  Types: 'wall', 'floor', 'wood'.

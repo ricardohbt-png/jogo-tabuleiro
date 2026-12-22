@@ -15,7 +15,7 @@
       "cajado_olhar_astral",
       "cajado_olhar_astral_mais_2",
       "cajado_tempestade",
-    "bastao_inverno_eterno",
+      "bastao_inverno_eterno",
       "maca",
       "maca_voto_guardiao",
       "maca_voto_guardiao_aco_damasco",
@@ -525,7 +525,9 @@
       "escudo_madeira_grande_cedro_rubro_magico_mais_3",
       "escudo_madeira_grande_cerne_tita_magico_mais_1",
       "escudo_madeira_grande_cerne_tita_magico_mais_2",
-      "escudo_madeira_grande_cerne_tita_magico_mais_3"
+      "escudo_madeira_grande_cerne_tita_magico_mais_3",
+      "manto_horda_funebre",
+      "manto_horda_funebre_superior"
     ],
     "ferreiro_ammo": [
       "flechas",
@@ -715,7 +717,23 @@
       "bolsa_bugigangas_pequena",
       "bolsa_bugigangas_simples",
       "bolsa_bugigangas_intermediaria",
-      "bolsa_bugigangas_avancada"
+      "bolsa_bugigangas_avancada",
+      "botas_impeto_celeste",
+      "botas_danca_dos_ventos",
+      "botas_vento_alado",
+      "botas_vigor_bufalo",
+      "botas_colosso_bestial",
+      "sapatos_compasso_heroico",
+      "botas_mira_mortal",
+      "botas_mira_mortal_superior",
+      "botas_luz_vigilante",
+      "botas_guarda_radiante",
+      "manto_horda_funebre",
+      "manto_horda_funebre_superior",
+      "talisma_transcendencia_forca",
+      "talisma_transcendencia_destreza",
+      "talisma_transcendencia_inteligencia",
+      "talisma_transcendencia_constituicao"
     ],
     "templo": [
       "cirio_maior_alva",
@@ -794,7 +812,7 @@
       "cajado_olhar_astral",
       "cajado_olhar_astral_mais_2",
       "cajado_tempestade",
-    "bastao_inverno_eterno",
+      "bastao_inverno_eterno",
       "maca",
       "maca_voto_guardiao",
       "maca_voto_guardiao_aco_damasco",
@@ -1303,7 +1321,9 @@
       "escudo_madeira_grande_cedro_rubro_magico_mais_3",
       "escudo_madeira_grande_cerne_tita_magico_mais_1",
       "escudo_madeira_grande_cerne_tita_magico_mais_2",
-      "escudo_madeira_grande_cerne_tita_magico_mais_3"
+      "escudo_madeira_grande_cerne_tita_magico_mais_3",
+      "manto_horda_funebre",
+      "manto_horda_funebre_superior"
     ],
     "ferreiro_ammo": [
       "flechas",
@@ -1493,7 +1513,23 @@
       "bolsa_bugigangas_pequena",
       "bolsa_bugigangas_simples",
       "bolsa_bugigangas_intermediaria",
-      "bolsa_bugigangas_avancada"
+      "bolsa_bugigangas_avancada",
+      "botas_impeto_celeste",
+      "botas_danca_dos_ventos",
+      "botas_vento_alado",
+      "botas_vigor_bufalo",
+      "botas_colosso_bestial",
+      "sapatos_compasso_heroico",
+      "botas_mira_mortal",
+      "botas_mira_mortal_superior",
+      "botas_luz_vigilante",
+      "botas_guarda_radiante",
+      "manto_horda_funebre",
+      "manto_horda_funebre_superior",
+      "talisma_transcendencia_forca",
+      "talisma_transcendencia_destreza",
+      "talisma_transcendencia_inteligencia",
+      "talisma_transcendencia_constituicao"
     ],
     "templo": [
       "cirio_maior_alva",
@@ -1572,7 +1608,7 @@
       "cajado_olhar_astral",
       "cajado_olhar_astral_mais_2",
       "cajado_tempestade",
-    "bastao_inverno_eterno",
+      "bastao_inverno_eterno",
       "maca",
       "maca_voto_guardiao",
       "maca_voto_guardiao_aco_damasco",
@@ -2081,7 +2117,9 @@
       "escudo_madeira_grande_cedro_rubro_magico_mais_3",
       "escudo_madeira_grande_cerne_tita_magico_mais_1",
       "escudo_madeira_grande_cerne_tita_magico_mais_2",
-      "escudo_madeira_grande_cerne_tita_magico_mais_3"
+      "escudo_madeira_grande_cerne_tita_magico_mais_3",
+      "manto_horda_funebre",
+      "manto_horda_funebre_superior"
     ],
     "ferreiro_ammo": [
       "flechas",
@@ -2271,7 +2309,23 @@
       "bolsa_bugigangas_pequena",
       "bolsa_bugigangas_simples",
       "bolsa_bugigangas_intermediaria",
-      "bolsa_bugigangas_avancada"
+      "bolsa_bugigangas_avancada",
+      "botas_impeto_celeste",
+      "botas_danca_dos_ventos",
+      "botas_vento_alado",
+      "botas_vigor_bufalo",
+      "botas_colosso_bestial",
+      "sapatos_compasso_heroico",
+      "botas_mira_mortal",
+      "botas_mira_mortal_superior",
+      "botas_luz_vigilante",
+      "botas_guarda_radiante",
+      "manto_horda_funebre",
+      "manto_horda_funebre_superior",
+      "talisma_transcendencia_forca",
+      "talisma_transcendencia_destreza",
+      "talisma_transcendencia_inteligencia",
+      "talisma_transcendencia_constituicao"
     ],
     "templo": [
       "cirio_maior_alva",
@@ -2350,7 +2404,7 @@
       "cajado_olhar_astral",
       "cajado_olhar_astral_mais_2",
       "cajado_tempestade",
-    "bastao_inverno_eterno",
+      "bastao_inverno_eterno",
       "maca",
       "maca_voto_guardiao",
       "maca_voto_guardiao_aco_damasco",
@@ -2859,7 +2913,9 @@
       "escudo_madeira_grande_cedro_rubro_magico_mais_3",
       "escudo_madeira_grande_cerne_tita_magico_mais_1",
       "escudo_madeira_grande_cerne_tita_magico_mais_2",
-      "escudo_madeira_grande_cerne_tita_magico_mais_3"
+      "escudo_madeira_grande_cerne_tita_magico_mais_3",
+      "manto_horda_funebre",
+      "manto_horda_funebre_superior"
     ],
     "ferreiro_ammo": [
       "flechas",
@@ -3049,7 +3105,23 @@
       "bolsa_bugigangas_pequena",
       "bolsa_bugigangas_simples",
       "bolsa_bugigangas_intermediaria",
-      "bolsa_bugigangas_avancada"
+      "bolsa_bugigangas_avancada",
+      "botas_impeto_celeste",
+      "botas_danca_dos_ventos",
+      "botas_vento_alado",
+      "botas_vigor_bufalo",
+      "botas_colosso_bestial",
+      "sapatos_compasso_heroico",
+      "botas_mira_mortal",
+      "botas_mira_mortal_superior",
+      "botas_luz_vigilante",
+      "botas_guarda_radiante",
+      "manto_horda_funebre",
+      "manto_horda_funebre_superior",
+      "talisma_transcendencia_forca",
+      "talisma_transcendencia_destreza",
+      "talisma_transcendencia_inteligencia",
+      "talisma_transcendencia_constituicao"
     ],
     "templo": [
       "cirio_maior_alva",
@@ -3153,7 +3225,7 @@
       "cajado_olhar_astral",
       "cajado_olhar_astral_mais_2",
       "cajado_tempestade",
-    "bastao_inverno_eterno",
+      "bastao_inverno_eterno",
       "maca",
       "maca_voto_guardiao",
       "maca_voto_guardiao_aco_damasco",
@@ -3662,7 +3734,9 @@
       "escudo_madeira_grande_cedro_rubro_magico_mais_3",
       "escudo_madeira_grande_cerne_tita_magico_mais_1",
       "escudo_madeira_grande_cerne_tita_magico_mais_2",
-      "escudo_madeira_grande_cerne_tita_magico_mais_3"
+      "escudo_madeira_grande_cerne_tita_magico_mais_3",
+      "manto_horda_funebre",
+      "manto_horda_funebre_superior"
     ],
     "ferreiro_ammo": [
       "flechas",
@@ -3773,7 +3847,23 @@
       "bolsa_bugigangas_pequena",
       "bolsa_bugigangas_simples",
       "bolsa_bugigangas_intermediaria",
-      "bolsa_bugigangas_avancada"
+      "bolsa_bugigangas_avancada",
+      "botas_impeto_celeste",
+      "botas_danca_dos_ventos",
+      "botas_vento_alado",
+      "botas_vigor_bufalo",
+      "botas_colosso_bestial",
+      "sapatos_compasso_heroico",
+      "botas_mira_mortal",
+      "botas_mira_mortal_superior",
+      "botas_luz_vigilante",
+      "botas_guarda_radiante",
+      "manto_horda_funebre",
+      "manto_horda_funebre_superior",
+      "talisma_transcendencia_forca",
+      "talisma_transcendencia_destreza",
+      "talisma_transcendencia_inteligencia",
+      "talisma_transcendencia_constituicao"
     ]
   },
   "porto_saledo": {
@@ -3817,7 +3907,7 @@
       "cajado_olhar_astral",
       "cajado_olhar_astral_mais_2",
       "cajado_tempestade",
-    "bastao_inverno_eterno",
+      "bastao_inverno_eterno",
       "maca",
       "maca_voto_guardiao",
       "maca_voto_guardiao_aco_damasco",
@@ -4327,7 +4417,9 @@
       "escudo_madeira_grande_cedro_rubro_magico_mais_3",
       "escudo_madeira_grande_cerne_tita_magico_mais_1",
       "escudo_madeira_grande_cerne_tita_magico_mais_2",
-      "escudo_madeira_grande_cerne_tita_magico_mais_3"
+      "escudo_madeira_grande_cerne_tita_magico_mais_3",
+      "manto_horda_funebre",
+      "manto_horda_funebre_superior"
     ],
     "ferreiro_ammo": [
       "flechas",
@@ -4551,7 +4643,23 @@
       "bolsa_bugigangas_pequena",
       "bolsa_bugigangas_simples",
       "bolsa_bugigangas_intermediaria",
-      "bolsa_bugigangas_avancada"
+      "bolsa_bugigangas_avancada",
+      "botas_impeto_celeste",
+      "botas_danca_dos_ventos",
+      "botas_vento_alado",
+      "botas_vigor_bufalo",
+      "botas_colosso_bestial",
+      "sapatos_compasso_heroico",
+      "botas_mira_mortal",
+      "botas_mira_mortal_superior",
+      "botas_luz_vigilante",
+      "botas_guarda_radiante",
+      "manto_horda_funebre",
+      "manto_horda_funebre_superior",
+      "talisma_transcendencia_forca",
+      "talisma_transcendencia_destreza",
+      "talisma_transcendencia_inteligencia",
+      "talisma_transcendencia_constituicao"
     ],
     "arcanus": [
       "health_potion",
@@ -4752,7 +4860,23 @@
       "bolsa_bugigangas_pequena",
       "bolsa_bugigangas_simples",
       "bolsa_bugigangas_intermediaria",
-      "bolsa_bugigangas_avancada"
+      "bolsa_bugigangas_avancada",
+      "botas_impeto_celeste",
+      "botas_danca_dos_ventos",
+      "botas_vento_alado",
+      "botas_vigor_bufalo",
+      "botas_colosso_bestial",
+      "sapatos_compasso_heroico",
+      "botas_mira_mortal",
+      "botas_mira_mortal_superior",
+      "botas_luz_vigilante",
+      "botas_guarda_radiante",
+      "manto_horda_funebre",
+      "manto_horda_funebre_superior",
+      "talisma_transcendencia_forca",
+      "talisma_transcendencia_destreza",
+      "talisma_transcendencia_inteligencia",
+      "talisma_transcendencia_constituicao"
     ],
     "templo": [
       "cirio_maior_alva",
@@ -4803,7 +4927,7 @@
       "cajado_olhar_astral",
       "cajado_olhar_astral_mais_2",
       "cajado_tempestade",
-    "bastao_inverno_eterno",
+      "bastao_inverno_eterno",
       "maca",
       "maca_voto_guardiao",
       "maca_voto_guardiao_aco_damasco",
@@ -5313,7 +5437,9 @@
       "escudo_madeira_grande_cedro_rubro_magico_mais_3",
       "escudo_madeira_grande_cerne_tita_magico_mais_1",
       "escudo_madeira_grande_cerne_tita_magico_mais_2",
-      "escudo_madeira_grande_cerne_tita_magico_mais_3"
+      "escudo_madeira_grande_cerne_tita_magico_mais_3",
+      "manto_horda_funebre",
+      "manto_horda_funebre_superior"
     ],
     "ferreiro_ammo": [
       "flechas",
@@ -5530,7 +5656,23 @@
       "bolsa_bugigangas_pequena",
       "bolsa_bugigangas_simples",
       "bolsa_bugigangas_intermediaria",
-      "bolsa_bugigangas_avancada"
+      "bolsa_bugigangas_avancada",
+      "botas_impeto_celeste",
+      "botas_danca_dos_ventos",
+      "botas_vento_alado",
+      "botas_vigor_bufalo",
+      "botas_colosso_bestial",
+      "sapatos_compasso_heroico",
+      "botas_mira_mortal",
+      "botas_mira_mortal_superior",
+      "botas_luz_vigilante",
+      "botas_guarda_radiante",
+      "manto_horda_funebre",
+      "manto_horda_funebre_superior",
+      "talisma_transcendencia_forca",
+      "talisma_transcendencia_destreza",
+      "talisma_transcendencia_inteligencia",
+      "talisma_transcendencia_constituicao"
     ],
     "templo": [
       "cirio_maior_alva",
@@ -5581,7 +5723,7 @@
       "cajado_olhar_astral",
       "cajado_olhar_astral_mais_2",
       "cajado_tempestade",
-    "bastao_inverno_eterno",
+      "bastao_inverno_eterno",
       "maca",
       "maca_voto_guardiao",
       "maca_voto_guardiao_aco_damasco",
@@ -6091,7 +6233,9 @@
       "escudo_madeira_grande_cedro_rubro_magico_mais_3",
       "escudo_madeira_grande_cerne_tita_magico_mais_1",
       "escudo_madeira_grande_cerne_tita_magico_mais_2",
-      "escudo_madeira_grande_cerne_tita_magico_mais_3"
+      "escudo_madeira_grande_cerne_tita_magico_mais_3",
+      "manto_horda_funebre",
+      "manto_horda_funebre_superior"
     ],
     "ferreiro_ammo": [
       "flechas",

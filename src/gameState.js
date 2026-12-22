@@ -3514,7 +3514,8 @@ const GS = (() => {
     def_: 'ca', atk: 'atq', damage_bonus: 'dano', maxhp: 'pv', spd: 'mov', vision: 'visao', initiative: 'iniciativa',
     str_: 'str_', dex: 'dex', con_: 'con_', int_: 'int_', spell_dc: 'cd_magia', spell_area: 'area_magia',
     save_bonus: 'salvar', reflex_save_bonus: 'ref', will_save_bonus: 'von', melee_damage_bonus: 'dano_corpo',
-    perception_bonus: 'percepcao', perception: 'percepcao',
+    perception_bonus: 'percepcao', perception: 'percepcao', reviver_slots: 'reviver_slots',
+    undead_upkeep_discount: 'manutencao_mortos',
   };
   function efeitosDoItem(item) {
     const efs = [];
@@ -4121,7 +4122,8 @@ const GS = (() => {
     ['con_', 'Constituição'], ['int_', 'Inteligência'], ['maxhp', 'PV máximos'],
     ['spd', 'Movimento'], ['vision', 'Visão'], ['initiative', 'Iniciativa'],
     ['fome_max', 'Fome máx.'], ['sede_max', 'Sede máx.'], ['spell_dc', 'CD das magias'],
-    ['save_bonus', 'Resistências'],
+    ['save_bonus', 'Resistências'], ['reviver_slots', 'Slots de Controle'],
+    ['undead_upkeep_discount', 'Manutenção dos mortos-vivos'],
   ];
   function statsDoItem(it){
     const s = {};

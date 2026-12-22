@@ -6457,6 +6457,8 @@ window.EDITOR_DUNGEONS = [
         "x": 41,
         "y": 48
       },
+      "routes": [],
+      "route_exits": [],
       "monsters": [
         {
           "type": "goblin_combatente",
@@ -6466,7 +6468,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 2,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_0"
         },
         {
           "type": "goblin_combatente",
@@ -6476,7 +6479,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 2,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_1"
         },
         {
           "type": "kobold_lanceiro",
@@ -6486,7 +6490,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 3,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_2"
         },
         {
           "type": "kobold_besteiro",
@@ -6496,7 +6501,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 3,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_3"
         },
         {
           "type": "esqueleto_humano",
@@ -6506,7 +6512,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 4,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_4"
         },
         {
           "type": "esqueleto_humano",
@@ -6516,7 +6523,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 4,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_5"
         },
         {
           "type": "orc",
@@ -6526,7 +6534,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 5,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_6"
         },
         {
           "type": "aranha_sombria",
@@ -6536,7 +6545,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 6,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_7"
         },
         {
           "type": "cobra_venenosa",
@@ -6546,7 +6556,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 6,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_8"
         },
         {
           "type": "orc_guerreiro",
@@ -6556,7 +6567,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 7,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_9"
         },
         {
           "type": "orc_guerreiro",
@@ -6566,7 +6578,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 7,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_10"
         },
         {
           "type": "zumbi_infectado",
@@ -6576,7 +6589,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 8,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_11"
         },
         {
           "type": "zumbi_infectado",
@@ -6586,7 +6600,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 8,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_12"
         },
         {
           "type": "troll",
@@ -6596,7 +6611,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 9,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_13"
         },
         {
           "type": "goblin_arqueiro",
@@ -6606,7 +6622,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 9,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_14"
         },
         {
           "type": "esqueleto_animal",
@@ -6616,7 +6633,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 10,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_15"
         },
         {
           "type": "esqueleto_animal",
@@ -6626,7 +6644,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 10,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_16"
         },
         {
           "type": "zumbi_infectado",
@@ -6636,7 +6655,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 10,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_17"
         },
         {
           "type": "devorador_organico",
@@ -6646,7 +6666,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 11,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_18"
         },
         {
           "type": "escorpiao_pedra",
@@ -6656,7 +6677,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 11,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_19"
         },
         {
           "type": "necromante",
@@ -6666,7 +6688,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 12,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_20"
         },
         {
           "type": "aranha_sombria",
@@ -6676,7 +6699,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 12,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_21"
         },
         {
           "type": "lagarto_carniceiro",
@@ -6686,7 +6710,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 13,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_22"
         },
         {
           "type": "elemental_pedra",
@@ -6696,7 +6721,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 14,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_23"
         },
         {
           "type": "orc_guerreiro",
@@ -6706,7 +6732,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 14,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_24"
         },
         {
           "type": "medusa",
@@ -6716,7 +6743,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 15,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_25"
         },
         {
           "type": "elemental_fogo",
@@ -6726,7 +6754,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 16,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_26"
         },
         {
           "type": "minotauro_elite",
@@ -6736,7 +6765,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 19,
           "boss": true,
-          "target": true
+          "target": true,
+          "source_id": "mob_27"
         },
         {
           "type": "ferrao_charcos_adulto",
@@ -6747,6 +6777,7 @@ window.EDITOR_DUNGEONS = [
           "room_id": null,
           "boss": false,
           "target": false,
+          "source_id": "mob_28",
           "hostility_override": {
             "mode": "custom",
             "rules": {
@@ -6768,7 +6799,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": null,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_29"
         },
         {
           "type": "crocodilo_jovem",
@@ -6778,7 +6810,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": null,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_30"
         },
         {
           "type": "crocodilo_jovem",
@@ -6788,7 +6821,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": null,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_31"
         },
         {
           "type": "crocodilo_jovem",
@@ -6798,7 +6832,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": null,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_32"
         },
         {
           "type": "jacare",
@@ -6808,7 +6843,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": null,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_33"
         },
         {
           "type": "jacare",
@@ -6818,7 +6854,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": null,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_34"
         },
         {
           "type": "crocodilo_jovem",
@@ -6828,7 +6865,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": null,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_35"
         },
         {
           "type": "goblin_assassino",
@@ -6838,7 +6876,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 2,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_36"
         },
         {
           "type": "goblin_assassino",
@@ -6848,7 +6887,8 @@ window.EDITOR_DUNGEONS = [
           ],
           "room_id": 5,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_37"
         }
       ],
       "chests": [
@@ -12710,22 +12750,22 @@ window.EDITOR_DUNGEONS = [
         "59,6": 3,
         "58,3": 3,
         "57,3": 3,
-        "58,6": 2,
-        "58,7": 2,
-        "58,8": 2,
-        "58,9": 2,
+        "58,6": 3,
+        "58,7": 3,
+        "58,8": 3,
+        "58,9": 3,
         "57,10": 1,
-        "58,10": 1,
-        "58,11": 1,
+        "58,10": 3,
+        "58,11": 3,
         "57,11": 1,
-        "57,12": 1,
-        "58,12": 1,
-        "58,13": 1,
+        "57,12": 3,
+        "58,12": 3,
+        "58,13": 3,
         "57,13": 1,
         "58,14": 1,
         "57,14": 1,
-        "57,15": 1,
-        "58,15": 1,
+        "57,15": 2,
+        "58,15": 2,
         "25,13": 2,
         "26,13": 2,
         "27,13": 2,
@@ -12982,7 +13022,24 @@ window.EDITOR_DUNGEONS = [
         "38,1": 2,
         "38,0": 2,
         "59,11": 3,
-        "59,12": 3
+        "59,12": 3,
+        "59,13": 3,
+        "59,14": 3,
+        "59,15": 3,
+        "59,16": 3,
+        "59,17": 3,
+        "59,18": 3,
+        "59,19": 3,
+        "59,20": 3,
+        "59,21": 3,
+        "57,16": 2,
+        "58,16": 2,
+        "57,17": 2,
+        "58,17": 2,
+        "57,18": 2,
+        "58,18": 2,
+        "57,19": 2,
+        "58,19": 2
       },
       "transicao_altura": "rampa",
       "objectives": {
