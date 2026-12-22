@@ -54163,10 +54163,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
     async def _processar_zona_molochus_inicio_turno(self, alvo):
         # também serve às chamas de piche (reações elementais)
-        # Chama Viva é decoração estática, portanto não aparece entre as zonas
-        # persistentes abaixo; quem começa sobre ela recebe o mesmo dano do passo.
+        # As decorações que ferem ao entrar (Chama Viva, fogueira, brasa, moita espinhosa)
+        # são estáticas e não aparecem entre as zonas persistentes abaixo; quem COMEÇA a
+        # vez sobre elas recebe o mesmo dano do passo (sem cobrar movimento de novo).
         await self._aplicar_fogueira_se_pisar(
-            alvo, aplicar_espinhos=False, somente_chama_viva=True, inicio_turno=True)
+            alvo, aplicar_espinhos=True, penalidade_espinhos=False, inicio_turno=True)
         if not self._vivo(alvo):
             return
         for zona in list(self.zonas_especiais):
@@ -55949,8 +55950,14 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 self._mat_oclui_tiles.add((x, y))
 
     async def _aplicar_fogueira_se_pisar(self, criatura, aplicar_espinhos=True,
-                                        somente_chama_viva=False, inicio_turno=False):
+                                        somente_chama_viva=False, inicio_turno=False,
+                                        penalidade_espinhos=True):
         """Aplica os efeitos autoritativos das decorações danosas ao pisar.
+
+        `inicio_turno=True` é a cobrança de quem COMEÇA a vez sobre a decoração: todas as
+        que ferem ao entrar (fogueira, brasa, chama viva, moita espinhosa) ferem de novo.
+        Nessa passagem a moita não desconta movimento (`penalidade_espinhos=False`): o -1
+        do turno já vem no orçamento (`_water_turn_moves`).
 
         A fogueira mantém a imunidade de terreno das criaturas voadoras. A chama
         viva é uma exceção deliberada: qualquer personagem ou monstro que passe
@@ -55971,7 +55978,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if (aplicar_espinhos and not self._voo_imune_terreno(criatura)
                 and any((int(x), int(y)) in getattr(self, "_thorn_bush_tiles", set())
                         for x, y in tiles)):
-            self._apply_thorn_bush_entry_penalty(criatura)
+            if penalidade_espinhos:
+                self._apply_thorn_bush_entry_penalty(criatura)
             dano_espinhos = (1 if "vida_atual" in criatura
                              else self._apply_damage_types(1, [DMG_PHYSICAL], criatura))
             await self._dano_em_alvo(criatura, dano_espinhos, DMG_PHYSICAL)
@@ -55992,7 +56000,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         dano = (bruto if "vida_atual" in criatura
                 else self._apply_damage_types(bruto, [DMG_FIRE], criatura))
         nome = criatura.get("name") or criatura.get("nome", "Alguém")
-        if dado == "1d4":
+        if inicio_turno and dado != "2d4":
+            # Começou a vez sobre a fogueira/brasa: mesmo aviso das chamas persistentes.
+            await self.broadcast({"type": "dice_roll", "die": "d4", "value": bruto,
+                                  "label": T("dado.fogueira" if dado == "1d4" else "dado.brasa_no_chao"),
+                                  "damage_type": DMG_FIRE})
+            await self.gm_say(T("narracao.sofre_das_chamas_persistentes", alvo_get_name_or_alvo_ge=nome_criatura(criatura), dano=dano))
+        elif dado == "1d4":
             await self.broadcast({"type": "dice_roll", "die": "d4", "value": bruto, "label": T("dado.fogueira"), "damage_type": DMG_FIRE})
             await self.gm_say(T("narracao.pisou_na_fogueira_e_sofre_de_fogo", nome=nome_criatura(criatura), dano=dano))
         elif dado == "2d4":
