@@ -12,6 +12,14 @@ global.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () =
 global.location = { search: "", protocol: "http:", host: "x" };
 global.setTimeout = () => 0; global.clearTimeout = () => {};
 const GS = eval(fs.readFileSync(path.join(raiz, "src", "gameState.js"), "utf8") + "; GS");
+const game = fs.readFileSync(path.join(raiz, "game.js"), "utf8");
+
+console.log("\n[0] Bússola touch: quatro direções ortogonais");
+const touchDirections = game.match(/const rotulos = \[([\s\S]*?)\n    \];/);
+check("bússola touch declara só norte, sul, leste e oeste", !!touchDirections
+  && (touchDirections[1].match(/label:'ui\.direcao\.(?:norte|sul|leste|oeste)'/g) || []).length === 4
+  && !/nordeste|noroeste|sudeste|sudoeste/.test(touchDirections[1]));
+check("cantos vazios não viram botões de direção", /if\(!d && \(dx !== 0 \|\| dy !== 0\)\)[\s\S]{0,180}grid\.appendChild\(vazio\)/.test(game));
 
 console.log("\n[1] GS.girarDirecao: anel N → L → S → O (sentido horário no mapa)");
 const j = a => JSON.stringify(a);

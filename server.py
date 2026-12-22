@@ -4025,6 +4025,8 @@ _EFEITOS_ACUMULADOS_EQUIP = {
     "spell_dc": "gear_spell_dc_bonus",
     "spell_area": "gear_spell_area_bonus",
     "spell_range": "gear_spell_range_bonus",
+    "reviver_slots": "gear_reviver_slots_bonus",
+    "undead_upkeep_discount": "gear_undead_upkeep_discount",
 }
 
 
@@ -9412,6 +9414,20 @@ SHOP_ARMORS = [
      "allowed_classes": ["mage"],
      "bonuses": [{"effect": "maxhp", "value": 5}, {"effect": "spell_dc", "value": 1}],
      "descricao": "Exclusivo do Mago. Manto mágico leve que concede +2 de CA, +5 de vida máxima e +1 na CD das magias enquanto equipado. Pode ser corroído pelo Devorador Orgânico."},
+    {"id": "manto_horda_funebre", "name": "Manto Negro da Horda Fúnebre", "emoji": "🧥",
+     "icon": "assets/itens/manto_horda_funebre.png", "ac_bonus": 2, "price": 5000, "kind": "armor",
+     "armor_category": "leve", "corrosion_materials": ["organic"], "magical": True,
+     "allowed_classes": ["mage"],
+     "bonuses": [{"effect": "maxhp", "value": 3}, {"effect": "reviver_slots", "value": 2},
+                 {"effect": "undead_upkeep_discount", "value": 1}],
+     "descricao": "Exclusivo do Mago. Concede +2 de CA, +3 de vida máxima e +2 Slots de Controle para Animar os Mortos e Senhor da Morte. Reduz em 1 fome e 1 sede o custo total de manutenção dos mortos-vivos por rodada, independentemente da quantidade. Pode ser corroído pelo Devorador Orgânico."},
+    {"id": "manto_horda_funebre_superior", "name": "Manto Negro da Horda Fúnebre Superior", "emoji": "🧥",
+     "icon": "assets/itens/manto_horda_funebre_superior.png", "ac_bonus": 3, "price": 12500, "kind": "armor",
+     "armor_category": "leve", "corrosion_materials": ["organic"], "magical": True,
+     "allowed_classes": ["mage"],
+     "bonuses": [{"effect": "maxhp", "value": 5}, {"effect": "reviver_slots", "value": 4},
+                 {"effect": "undead_upkeep_discount", "value": 1}],
+     "descricao": "Exclusivo do Mago. Concede +3 de CA, +5 de vida máxima e +4 Slots de Controle para Animar os Mortos e Senhor da Morte. Reduz em 1 fome e 1 sede o custo total de manutenção dos mortos-vivos por rodada, independentemente da quantidade. Pode ser corroído pelo Devorador Orgânico."},
     {"id": "manto_misericordia_celestial", "name": "Manto da Misericórdia Celestial", "emoji": "🕊️",
      "icon": "assets/itens/manto_misericordia_celestial.png", "ac_bonus": 3, "price": 3500, "kind": "armor",
      "armor_category": "leve", "corrosion_materials": ["organic"], "magical": True,
@@ -9925,6 +9941,44 @@ SHOP_MERCHANT = [
     {"id": "botas_passo_espectral", "name": "Botas do Passo Espectral", "emoji": "👢", "icon": "assets/itens/botas_passo_espectral.png", "price": 850, "item_type": "boots", "kind": "boots", "item_slot": "boots", "effect": "spd", "value": 1, "magical": True,
      "granted_ability": "guild_tecnica_passo_fantasma",
      "descricao": "+1 de movimento enquanto equipadas. Concedem a técnica Passo Fantasma: por 1d4 rodadas, +2 de movimento e atravessa casas ocupadas por objetos (não paredes nem criaturas). Custo 4 de fome/4 de sede; recarga de 5 rodadas."},
+    {"id": "botas_impeto_celeste", "name": "Botas do Ímpeto Celeste", "emoji": "👢", "icon": "assets/itens/botas_impeto_celeste.png", "price": 1500,
+     "item_type": "boots", "kind": "boots", "item_slot": "boots", "effect": "spd", "value": 2, "magical": True,
+     "descricao": "+2 de movimento enquanto equipadas."},
+    {"id": "botas_danca_dos_ventos", "name": "Botas da Dança dos Ventos", "emoji": "👢", "icon": "assets/itens/botas_danca_dos_ventos.png", "price": 1300,
+     "item_type": "boots", "kind": "boots", "item_slot": "boots", "effect": "dex", "value": 2,
+     "bonuses": [{"effect": "spd", "value": 1}], "magical": True,
+     "descricao": "+2 de Destreza e +1 de movimento enquanto equipadas."},
+    {"id": "botas_vento_alado", "name": "Botas do Vento Alado", "emoji": "👢", "icon": "assets/itens/botas_vento_alado.png", "price": 3500,
+     "item_type": "boots", "kind": "boots", "item_slot": "boots", "effect": "spd", "value": 3, "magical": True,
+     "descricao": "+3 de movimento enquanto equipadas."},
+    {"id": "botas_vigor_bufalo", "name": "Botas do Vigor do Búfalo", "emoji": "👢", "icon": "assets/itens/botas_vigor_bufalo.png", "price": 800,
+     "item_type": "boots", "kind": "boots", "item_slot": "boots", "effect": "con_", "value": 2,
+     "bonuses": [{"effect": "fome_max", "value": 5}, {"effect": "sede_max", "value": 5}], "magical": True,
+     "descricao": "+2 de Constituição e +5 aos limites máximos de fome e sede enquanto equipadas."},
+    {"id": "botas_colosso_bestial", "name": "Botas do Colosso Bestial", "emoji": "👢", "icon": "assets/itens/botas_colosso_bestial.png", "price": 1700,
+     "item_type": "boots", "kind": "boots", "item_slot": "boots", "effect": "str_", "value": 2,
+     "bonuses": [{"effect": "con_", "value": 2}], "magical": True,
+     "descricao": "+2 de Força e +2 de Constituição enquanto equipadas."},
+    {"id": "botas_mira_mortal", "name": "Botas da Mira Mortal", "emoji": "👢", "icon": "assets/itens/botas_mira_mortal.png", "price": 1500,
+     "item_type": "boots", "kind": "boots", "item_slot": "boots", "effect": "spd", "value": 1, "magical": True,
+     "allowed_classes": ["warrior"], "mira_mortal_damage_die": "1d4",
+     "descricao": "+1 de movimento enquanto equipadas. Uma vez a cada 5 rodadas, quando a Mira Certeira acertar, causa +1d4 de dano físico adicional."},
+    {"id": "botas_mira_mortal_superior", "name": "Botas da Mira Mortal Superior", "emoji": "👢", "icon": "assets/itens/botas_mira_mortal.png", "price": 2500,
+     "item_type": "boots", "kind": "boots", "item_slot": "boots", "effect": "spd", "value": 1, "magical": True,
+     "allowed_classes": ["warrior"], "mira_mortal_damage_die": "2d4",
+     "descricao": "+1 de movimento enquanto equipadas. Uma vez a cada 5 rodadas, quando a Mira Certeira acertar, causa +2d4 de dano físico adicional."},
+    {"id": "botas_luz_vigilante", "name": "Botas da Luz Vigilante", "emoji": "👢", "icon": "assets/itens/botas_guardia_radiante.png", "price": 1000,
+     "item_type": "boots", "kind": "boots", "item_slot": "boots", "magical": True,
+     "allowed_classes": ["paladin"], "gdl_move_bonus": 1, "gdl_bonus_visao": 1,
+     "descricao": "+1 de movimento enquanto equipadas. Enquanto Guerreiro da Luz estiver ativo, concede +1 de visão, sem aumentar a manutenção nem ocupar um atributo ativo."},
+    {"id": "botas_guarda_radiante", "name": "Botas da Guarda Radiante", "emoji": "👢", "icon": "assets/itens/botas_guardia_radiante.png", "price": 1800,
+     "item_type": "boots", "kind": "boots", "item_slot": "boots", "magical": True,
+     "allowed_classes": ["paladin"], "gdl_move_bonus": 1, "gdl_bonus_visao": 1, "gdl_bonus_ca": 1,
+     "descricao": "+1 de movimento enquanto equipadas. Enquanto Guerreiro da Luz estiver ativo, concede +1 de visão e +1 de CA, sem aumentar a manutenção nem ocupar atributos ativos."},
+    {"id": "sapatos_compasso_heroico", "name": "Sapatos do Compasso Heroico", "emoji": "👞", "icon": "assets/itens/sapatos_compasso_heroico.png", "price": 1500,
+     "item_type": "boots", "kind": "boots", "item_slot": "boots", "magical": True,
+     "allowed_classes": ["bard"],
+     "descricao": "Uso exclusivo do Bardo. Enquanto a Canção Heroica estiver ativa, concede +1 de movimento ao Bardo e aumenta em 1 casa o raio da canção."},
     {"id": "botas_contratempo", "name": "Botas do Contratempo", "emoji": "👢", "icon": "assets/itens/botas_contratempo.png", "price": 550, "item_type": "boots", "kind": "boots", "item_slot": "boots", "magical": True,
      "reflex_save_bonus": 1, "bonuses": [{"effect": "initiative", "value": 1}],
      "descricao": "+1 nos testes de Reflexos e +1 de iniciativa enquanto equipada."},
@@ -9939,13 +9993,17 @@ SHOP_MERCHANT = [
     {"id": "amulet",        "name": "Amuleto da Sorte",  "emoji": "📿", "icon": "assets/itens/amuleto_sorte_coracao.png", "price": 350, "item_slot": "item",  "effect": "maxhp",     "value": 5, "descricao": "+5 de vida máxima enquanto equipado."},
     {"id": "amuleto_sorte_menor", "name": "Amuleto da Sorte Menor", "emoji": "📿", "icon": "assets/itens/amuleto_sorte_menor.png", "price": 125, "item_slot": "item", "effect": "maxhp", "value": 2, "descricao": "+2 de vida máxima enquanto equipado."},
     {"id": "talisma_despertar_forca", "name": "Talismã do Despertar: Força", "emoji": "📿", "icon": "assets/itens/medalhao3.png", "price": 250, "item_slot": "item", "effect": "str_", "value": 1,
-     "descricao": "+1 de Força enquanto equipado."},
+     "bonuses": [{"effect": "def_", "value": 1}],
+     "descricao": "+1 de Força e +1 de Classe de Armadura enquanto equipado."},
     {"id": "talisma_despertar_destreza", "name": "Talismã do Despertar: Destreza", "emoji": "📿", "icon": "assets/itens/medalhao3.png", "price": 250, "item_slot": "item", "effect": "dex", "value": 1,
-     "descricao": "+1 de Destreza enquanto equipado."},
+     "bonuses": [{"effect": "def_", "value": 1}],
+     "descricao": "+1 de Destreza e +1 de Classe de Armadura enquanto equipado."},
     {"id": "talisma_despertar_inteligencia", "name": "Talismã do Despertar: Inteligência", "emoji": "📿", "icon": "assets/itens/medalhao3.png", "price": 250, "item_slot": "item", "effect": "int_", "value": 1,
-     "descricao": "+1 de Inteligência enquanto equipado."},
+     "bonuses": [{"effect": "def_", "value": 1}],
+     "descricao": "+1 de Inteligência e +1 de Classe de Armadura enquanto equipado."},
     {"id": "talisma_despertar_constituicao", "name": "Talismã do Despertar: Constituição", "emoji": "📿", "icon": "assets/itens/medalhao3.png", "price": 250, "item_slot": "item", "effect": "con_", "value": 1,
-     "descricao": "+1 de Constituição enquanto equipado."},
+     "bonuses": [{"effect": "def_", "value": 1}],
+     "descricao": "+1 de Constituição e +1 de Classe de Armadura enquanto equipado."},
     {"id": "talisma_ascensao_forca", "name": "Talismã da Ascensão: Força", "emoji": "📿", "icon": "assets/itens/medalhao4.png", "price": 500, "item_slot": "item", "effect": "str_", "value": 2,
      "descricao": "+2 de Força enquanto equipado."},
     {"id": "talisma_ascensao_destreza", "name": "Talismã da Ascensão: Destreza", "emoji": "📿", "icon": "assets/itens/medalhao4.png", "price": 500, "item_slot": "item", "effect": "dex", "value": 2,
@@ -9954,6 +10012,18 @@ SHOP_MERCHANT = [
      "descricao": "+2 de Inteligência enquanto equipado."},
     {"id": "talisma_ascensao_constituicao", "name": "Talismã da Ascensão: Constituição", "emoji": "📿", "icon": "assets/itens/medalhao4.png", "price": 500, "item_slot": "item", "effect": "con_", "value": 2,
      "descricao": "+2 de Constituição enquanto equipado."},
+    {"id": "talisma_transcendencia_forca", "name": "Talismã da Transcendência: Força", "emoji": "📿", "icon": "assets/itens/medalhao_transcendencia.png", "price": 1500, "item_slot": "item", "effect": "str_", "value": 4, "magical": True,
+     "bonuses": [{"effect": "def_", "value": 1}],
+     "descricao": "+4 de Força e +1 de Classe de Armadura enquanto equipado."},
+    {"id": "talisma_transcendencia_destreza", "name": "Talismã da Transcendência: Destreza", "emoji": "📿", "icon": "assets/itens/medalhao_transcendencia.png", "price": 1500, "item_slot": "item", "effect": "dex", "value": 4, "magical": True,
+     "bonuses": [{"effect": "def_", "value": 1}],
+     "descricao": "+4 de Destreza e +1 de Classe de Armadura enquanto equipado."},
+    {"id": "talisma_transcendencia_inteligencia", "name": "Talismã da Transcendência: Inteligência", "emoji": "📿", "icon": "assets/itens/medalhao_transcendencia.png", "price": 1500, "item_slot": "item", "effect": "int_", "value": 4, "magical": True,
+     "bonuses": [{"effect": "def_", "value": 1}],
+     "descricao": "+4 de Inteligência e +1 de Classe de Armadura enquanto equipado."},
+    {"id": "talisma_transcendencia_constituicao", "name": "Talismã da Transcendência: Constituição", "emoji": "📿", "icon": "assets/itens/medalhao_transcendencia.png", "price": 1500, "item_slot": "item", "effect": "con_", "value": 4, "magical": True,
+     "bonuses": [{"effect": "def_", "value": 1}],
+     "descricao": "+4 de Constituição e +1 de Classe de Armadura enquanto equipado."},
     {"id": "amuleto_jornada", "name": "Amuleto da Jornada", "emoji": "📿", "icon": "assets/itens/amuleto_jornada.png", "price": 400, "item_slot": "item", "effect": "con_", "value": 1,
      "bonuses": [{"effect": "fome_max", "value": 5}, {"effect": "sede_max", "value": 5}],
      "descricao": "+1 de Constituição e +5 aos limites máximos de fome e sede enquanto equipado."},
@@ -13492,6 +13562,14 @@ SHOP_MERCHANT.extend(_i for _i in SHOP_TEMPLE
 _ids_na_fonte_do_mercador = {item["id"] for item in SHOP_MERCHANT}
 SHOP_MERCHANT.extend(item for item in SHOP_TEMPLE
                      if item.get("item_type") == "potion"
+                     and item["id"] not in _ids_na_fonte_do_mercador)
+# Mantos necromânticos vendidos nos Mercadores usam as definições de armadura
+# como fonte única para CA, corrosão e bônus. O estoque por cidade continua em
+# city_shops.json.
+_MANTOS_HORDA_FUNEBRE = {"manto_horda_funebre", "manto_horda_funebre_superior"}
+_ids_na_fonte_do_mercador = {item["id"] for item in SHOP_MERCHANT}
+SHOP_MERCHANT.extend(deepcopy(item) for item in SHOP_ARMORS
+                     if item.get("id") in _MANTOS_HORDA_FUNEBRE
                      and item["id"] not in _ids_na_fonte_do_mercador)
 
 # Estoque por cidade: a configuração guarda IDs, enquanto as definições completas
@@ -20302,7 +20380,18 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """Slots de Controle totais: mod(INT) + nível_Pedro÷2 (mín. 1), +2 no Nível III."""
         bonus_int = mod(p.get("int_", 10))
         base = max(1, bonus_int + p.get("level", 1) // 2)
-        return base + 2 if self._reviver_nivel(p) == 3 else base
+        bonus_item = max(0, int(p.get("gear_reviver_slots_bonus", 0) or 0))
+        return (base + 2 if self._reviver_nivel(p) == 3 else base) + bonus_item
+
+    def _custo_manutencao_animados(self, p, quantidade):
+        """Cada minion vivo custa 1 fome e 1 sede por rodada.
+
+        O manto desconta 1 de cada recurso da conta total uma vez por rodada,
+        não uma vez por minion.
+        """
+        quantidade = max(0, int(quantidade or 0))
+        desconto = max(0, int(p.get("gear_undead_upkeep_discount", 0) or 0))
+        return max(0, quantidade - desconto)
 
     def _reviver_slot_custo(self, p, nd):
         """Slots ocupados por uma criatura de ND `nd` (fracionário): 1 fixo no
@@ -22522,12 +22611,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             origin = list(p.get("pos", [0, 0]))
             affected = [{"id": jogador["id"], "pos": list(jogador.get("pos", origin))}
                         for jogador in self.players.values()
-                        if jogador.get("alive") and self._no_raio(p, jogador, CANCAO_RAIO)]
+                        if jogador.get("alive") and self._no_raio(p, jogador, self._cancao_raio_efetivo(p))]
             await self.broadcast({
                 "type": "spell_animation", "spell_id": "cancao_heroica", "phase": "start",
                 "animation_id": animation_id, "caster_id": p["id"], "target_id": p["id"],
                 "origin": origin, "target": origin, "targets": affected,
-                "atributos": list(vst.get("atributos", [])), "raio": CANCAO_RAIO,
+                "atributos": list(vst.get("atributos", [])), "raio": self._cancao_raio_efetivo(p),
                 "travel_ms": 420, "impact_ms": 1100,
             })
             await self.broadcast({
@@ -26379,6 +26468,26 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 return True
         return False
 
+    def _gdl_bonus_botas(self, p, campo):
+        """Bônus condicional das botas de paladino enquanto Guerreiro da Luz está ativo."""
+        if not p or p.get("class_id") != "paladin" or not p.get("guerreiro_luz_ativo"):
+            return 0
+        botas = ((p.get("gear") or {}).get("boots") or {})
+        try:
+            return max(0, int(botas.get(f"gdl_bonus_{campo}", 0) or 0))
+        except (TypeError, ValueError):
+            return 0
+
+    def _gdl_move_bonus_botas(self, p):
+        """Movimento das botas de paladino, separado do atributo de visão-base."""
+        if not p or p.get("class_id") != "paladin":
+            return 0
+        botas = ((p.get("gear") or {}).get("boots") or {})
+        try:
+            return max(0, int(botas.get("gdl_move_bonus", 0) or 0))
+        except (TypeError, ValueError):
+            return 0
+
     def _get_raio_visao(self, p):
         """Raio (Chebyshev) de revelação da névoa para um herói.
 
@@ -26395,8 +26504,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         bonus_luz = 0
         if p.get("class_id") == "paladin" and p.get("guerreiro_luz_ativo"):
             bonus_luz = p.get("guerreiro_luz_bonus", {}).get("visao", 0)
+        bonus_botas = self._gdl_bonus_botas(p, "visao")
         raio = max(1, raio_base + bonus_atributos + bonus_item + bonus_luz
-                   + self._maldicao_mod(p, "visao"))
+                   + bonus_botas + self._maldicao_mod(p, "visao"))
         for efeito in p.get("efeitos_veneno", []) or []:
             try:
                 raio += int(efeito.get("vision_radius_penalty", 0) or 0)
@@ -27634,6 +27744,33 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if botas.get("id") != "botas_passada_flamejante":
             return False
         return int(botas.get("passada_flamejante_ready_round", 0) or 0) <= int(self.round_num or 0)
+
+    def _botas_mira_mortal_prontas(self, p):
+        botas = ((p or {}).get("gear") or {}).get("boots") or {}
+        if not p or p.get("class_id") != "warrior" or not botas.get("mira_mortal_damage_die"):
+            return None
+        if int(botas.get("mira_mortal_ready_round", 0) or 0) > int(self.round_num or 0):
+            return None
+        return botas
+
+    async def _aplicar_bonus_botas_mira_mortal(self, p, alvo, pos, mira_certeira_ativada=False):
+        if not mira_certeira_ativada:
+            return 0, None
+        botas = self._botas_mira_mortal_prontas(p)
+        if not botas:
+            return 0, None
+        die = botas["mira_mortal_damage_die"]
+        bruto = self._rolar_dado(die)
+        dano = self._apply_damage_types(
+            bruto, [DMG_PHYSICAL], alvo, p.get("weapon"), p.get("pos"), pos, p.get("id"))
+        botas["mira_mortal_ready_round"] = int(self.round_num or 0) + 5
+        await self.broadcast({
+            "type": "dice_roll", "die": _tipo_dado(die), "value": bruto,
+            "label": nome_item(botas), "modifier": dano - bruto, "total": dano,
+            "expression": die, "damage_type": DMG_PHYSICAL,
+            "dice_theme": "deadly_aim_boots",
+        })
+        return dano, botas
 
     def _registrar_passo_investida(self, p, dx, dy):
         """Guarda o trecho reto percorrido neste turno para as Botas de Investida."""
@@ -30592,6 +30729,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # check, para que um ataque invÃ¡lido nÃ£o cobre recursos. As skills sÃ£o
             # escolhidas ANTES da aÃ§Ã£o (este ataque); o ataque extra da FÃºria Ã©
             # resolvido inline logo abaixo, na MESMA aÃ§Ã£o.
+            mira_certeira_ativada = False
             if buffs:
                 # Em um herói temporário do simulador, Fúria é consumida na
                 # primeira ação de ataque e não pode ser rearmada nos cliques
@@ -30651,6 +30789,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 for s in sel:
                     sid = s["id"]
                     if sid == "mira_certeira":
+                        mira_certeira_ativada = True
                         p["skill_bonus_acerto"] = p.get("skill_bonus_acerto", 0) + 2
                         p["skill_bonus_dano"] = p.get("skill_bonus_dano", 0) + self._mira_dano_bonus(p)
                     elif sid == "golpe_devastador":
@@ -30945,6 +31084,14 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     weapon_override=damage_weapon,
                     attacker_id=pid,
                     crit_multiplier_override=_ammo_crit_damage_multiplier or None)
+                if mira_certeira_ativada:
+                    dano_mira_botas, botas_mira = await self._aplicar_bonus_botas_mira_mortal(
+                        p, target, target_tile, mira_certeira_ativada=True)
+                else:
+                    dano_mira_botas, botas_mira = 0, None
+                if botas_mira:
+                    dmg += dano_mira_botas
+                    dmg_detail += f" +{dano_mira_botas} [{nome_item(botas_mira)}]"
                 if die_str:
                     die_type = _tipo_dado(die_str)
                     await self.broadcast({"type": "dice_roll", "die": die_type,
@@ -35362,6 +35509,14 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         base += self._sinfonia_bonus(p, attr_id)
         return base
 
+    def _cancao_raio_efetivo(self, bardo):
+        """Raio da Canção Heroica, ampliado pelos Sapatos do Compasso Heroico."""
+        botas = (bardo.get("gear") or {}).get("boots") or {}
+        bonus = (1 if bardo.get("class_id") == "bard"
+                 and bardo.get("cancao_ativa")
+                 and botas.get("id") == "sapatos_compasso_heroico" else 0)
+        return CANCAO_RAIO + bonus
+
     def _sinfonia_bonus(self, p, attr_id):
         """+1 se um Alaúde equipado inclui `attr_id` na Sinfonia Heroica (por qualidade),
         ou se a Gaita improvisou uma Sinfonia Heroica temporária (Fase 5, resultado 10)."""
@@ -35481,14 +35636,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self._aplicar_buffs_cancao(p)
         animation_id = f"cancao_heroica_{pid}_{self.round_num}_{new_id()}"
         origin = list(p.get("pos", [0, 0]))
+        raio_cancao = self._cancao_raio_efetivo(p)
         affected = [{"id": jogador["id"], "pos": list(jogador.get("pos", origin))}
                     for jogador in self._training_heal_targets(p)
-                    if jogador.get("alive") and self._no_raio(p, jogador, CANCAO_RAIO)]
+                    if jogador.get("alive") and self._no_raio(p, jogador, raio_cancao)]
         await self.broadcast({
             "type": "spell_animation", "spell_id": "cancao_heroica", "phase": "start",
             "animation_id": animation_id, "caster_id": pid, "target_id": pid,
             "origin": origin, "target": origin, "targets": affected,
-            "atributos": list(atrib_validos), "raio": CANCAO_RAIO,
+            "atributos": list(atrib_validos), "raio": raio_cancao,
             "travel_ms": 420, "impact_ms": 1100,
         })
         await self.broadcast({
@@ -35498,7 +35654,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         })
         labels = [T("ui.cancao.atributo." + x) for x in atrib_validos]
         await self.gm_say(
-            T("narracao.entoa_a_cancao_heroica_aliados_em_quadra", heroi=p['name'], labels=labels, CANCAO_RAIO=CANCAO_RAIO, custo_fome=custo['fome'], custo_sede=custo['sede']))
+            T("narracao.entoa_a_cancao_heroica_aliados_em_quadra", heroi=p['name'], labels=labels, CANCAO_RAIO=raio_cancao, custo_fome=custo['fome'], custo_sede=custo['sede']))
         aprendiz = self._training_ally(p, "__treino_bard_1")
         if aprendiz and aprendiz.get("alive") and aprendiz.get("buffs_cancao"):
             await self._training_dialogue(
@@ -35532,8 +35688,14 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 buffs[attr["efeito"]] = self._cancao_nivel_atributo(bardo, attr_id)
         for jogador in self._training_heal_targets(bardo):
             if not jogador.get("alive"): continue
-            if not self._no_raio(bardo, jogador, CANCAO_RAIO): continue
+            if not self._no_raio(bardo, jogador, self._cancao_raio_efetivo(bardo)): continue
             jogador["buffs_cancao"] = buffs.copy()
+
+    async def _atualizar_cancao_apos_troca_de_equipamento(self, p):
+        """Atualiza aliados afetados se o bardo trocar equipamento durante a canção."""
+        if p.get("class_id") == "bard" and p.get("cancao_ativa"):
+            await self._remover_buffs_cancao(p)
+            await self._aplicar_buffs_cancao(p)
 
     async def _remover_buffs_cancao(self, bardo):
         """Remove os buffs da canção de todos os jogadores."""
@@ -36518,11 +36680,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self._licao_evento(p, "usar_habilidade", alvo="guerreiro_luz")
         # Revela imediatamente com o novo raio (o bÃ´nus de VisÃ£o expande a nÃ©voa
         # jÃ¡ na casa atual, sem esperar o prÃ³ximo movimento). explored Ã© cumulativo.
-        if bonus_validos["visao"] > 0 and p.get("pos"):
+        if (bonus_validos["visao"] > 0 or self._gdl_bonus_botas(p, "visao") > 0) and p.get("pos"):
             raio = self._get_raio_visao(p)
             self._reveal_around(p["pos"][0], p["pos"][1], radius=raio)
             await self.gm_say(T("narracao.visao_de_expandida_para_raio", heroi=p['name'], raio=raio))
-            self._revelar_armadilhas_raio(p, self._gdl_trap_raio(p))
+            if bonus_validos["visao"] > 0:
+                self._revelar_armadilhas_raio(p, self._gdl_trap_raio(p))
 
     async def _processar_manutencao_richard(self, p):
         """Upkeep das habilidades sustentadas de Richard — cobrado no início do
@@ -37885,6 +38048,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         elif e == "spell_range":
             # Alcance de lançamento adicional para magias enquanto equipado.
             p["gear_spell_range_bonus"] = p.get("gear_spell_range_bonus", 0) + v
+        elif e == "reviver_slots":
+            p["gear_reviver_slots_bonus"] = p.get("gear_reviver_slots_bonus", 0) + v
+        elif e == "undead_upkeep_discount":
+            p["gear_undead_upkeep_discount"] = p.get("gear_undead_upkeep_discount", 0) + v
         elif e == "bagslots":
             # Mochila/alforje: expande o inventÃ¡rio enquanto equipada
             p["bag_size"] = max(1, p.get("bag_size", 6) + v)
@@ -39010,6 +39177,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         _it = _bag[slot_index] if 0 <= slot_index < len(_bag) else None
         if not await self._executar_equip_from_bag(pid, slot_index):
             return                                   # validaÃ§Ã£o falhou (erro jÃ¡ enviado)
+        await self._atualizar_cancao_apos_troca_de_equipamento(p)
         await self._licao_evento(p, "equipar", alvo=(_it or {}).get("id"))
         await self.push_state_or_city()
 
@@ -39030,6 +39198,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         _it = _bag[slot_index] if 0 <= slot_index < len(_bag) else None
         if not await self._executar_quick_equip_from_bag(pid, slot_index):
             return
+        await self._atualizar_cancao_apos_troca_de_equipamento(p)
         await self._licao_evento(p, "equipar", alvo=(_it or {}).get("id"))
         await self.push_state_or_city()
 
@@ -39313,6 +39482,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             self._sincronizar_arma_de_combate(p, WEAPONS["unarmed"])
         p["bag"].append(item)
         await self.gm_say(T("narracao.desequipou", heroi=p['name'], item=nome_item(item)))
+        await self._atualizar_cancao_apos_troca_de_equipamento(p)
         await self._notify_utility_belt_contents(item)
         await self.push_state_or_city()
 
@@ -48604,7 +48774,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 and cavalo.get("disparada_montada_pid") == p.get("id")
                 and p.get("velocidade_rodadas", 0) <= 0):
             base *= 2
-        return max(0, base + self._cancao_bonus(p, "bonus_mov")
+        bonus_compasso = (1 if p.get("class_id") == "bard" and p.get("cancao_ativa")
+                          and ((p.get("gear") or {}).get("boots") or {}).get("id")
+                          == "sapatos_compasso_heroico" else 0)
+        return max(0, base + bonus_compasso + self._gdl_move_bonus_botas(p)
+                   + self._cancao_bonus(p, "bonus_mov")
                    + self._pen(p, "movimento") + self._doenca_mov_pen(p)
                    + self._grito_mov_bonus(p) - self._corrosao_spd_pen(p) + maldicao_mov
                    - (1 if p.get("_desnutricao_mov_ativa") else 0)
@@ -54002,7 +54176,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             partes = []
             if animados_vivos:
                 # Upkeep: cada cadÃ¡ver reanimado custa -1 fome e -1 sede por turno.
-                custo = len(animados_vivos)
+                custo = self._custo_manutencao_animados(p, len(animados_vivos))
                 p["fome"] = max(0, p.get("fome", 10) - custo)
                 p["sede"] = max(0, p.get("sede", 10) - custo)
                 for a in animados_vivos:               # orÃ§amento p/ a janela de controle
@@ -54887,6 +55061,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         ataque permite (frente 100%, flanco 50%, costas 0)."""
         gl_ca = (p.get("guerreiro_luz_bonus", {}).get("ca", 0)
                  if p.get("guerreiro_luz_ativo") else 0)
+        gl_ca += self._gdl_bonus_botas(p, "ca")
         pressao_minotauro = (int(p.get("minotauro_pressao_ca", 0) or 0)
                              if p.get("minotauro_pressao_ate", 0) >= self.round_num else 0)
         return (p["ac"] + self.temp_def.get(p["id"], 0)

@@ -35,6 +35,9 @@ check('escudo', resumo(GS.compararEquipamento({ ac_bonus: 2, damage_reduction: 2
 check('anel com bonuses[]',
   resumo(GS.compararEquipamento({ effect: 'dex', value: 2, bonuses: [{ effect: 'str_', value: 2 }] }, { effect: 'dex', value: 4 })),
   ['str_:—>+2:up', 'dex:+4>+2:down']);
+check('talismã compara atributo e CA',
+  resumo(GS.compararEquipamento({ effect: 'str_', value: 1, bonuses: [{ effect: 'def_', value: 1 }] }, null)),
+  ['ca:—>+1:up', 'str_:—>+1:up']);
 // def_ e atk_bonus vindos de effect contam como CA e acerto
 check('def_ vira CA', resumo(GS.compararEquipamento({ effect: 'def_', value: 1 }, null)), ['ca:—>+1:up']);
 // Espaço vazio: tudo do item novo aparece
@@ -43,6 +46,8 @@ check('contra espaço vazio', resumo(GS.compararEquipamento({ ac_bonus: 3, effec
 check('iguais não geram linha', GS.compararEquipamento({ ac_bonus: 3 }, { ac_bonus: 3 }), []);
 // Efeito desconhecido é ignorado
 check('efeito desconhecido', GS.compararEquipamento({ effect: 'cura_misteriosa', value: 9 }, null), []);
+check('slots de controle do manto', resumo(GS.compararEquipamento({ bonuses: [{ effect: 'reviver_slots', value: 2 }] }, null)), ['reviver_slots:—>+2:up']);
+check('desconto da manutenção do manto', resumo(GS.compararEquipamento({ bonuses: [{ effect: 'undead_upkeep_discount', value: 1 }] }, null)), ['undead_upkeep_discount:—>+1:up']);
 // Item nulo não quebra
 check('sem item novo', GS.compararEquipamento(null, { ac_bonus: 2 }).map(r => r.key), ['ca']);
 process.exit(falhas ? 1 : 0);

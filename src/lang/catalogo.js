@@ -3558,6 +3558,86 @@ window.LANG_CATALOGO = {
     "en": "Charging Boots",
     "pt": "Botas de Investida"
   },
+  "cat.item.botas_impeto_celeste.desc": {
+    "en": "+2 movement while equipped.",
+    "pt": "+2 de movimento enquanto equipadas."
+  },
+  "cat.item.botas_impeto_celeste.nome": {
+    "en": "Celestial Impetus Boots",
+    "pt": "Botas do Ímpeto Celeste"
+  },
+  "cat.item.botas_danca_dos_ventos.desc": {
+    "en": "+2 Dexterity and +1 movement while equipped.",
+    "pt": "+2 de Destreza e +1 de movimento enquanto equipadas."
+  },
+  "cat.item.botas_danca_dos_ventos.nome": {
+    "en": "Winddance Boots",
+    "pt": "Botas da Dança dos Ventos"
+  },
+  "cat.item.botas_vento_alado.desc": {
+    "en": "+3 movement while equipped.",
+    "pt": "+3 de movimento enquanto equipadas."
+  },
+  "cat.item.botas_vento_alado.nome": {
+    "en": "Winged Wind Boots",
+    "pt": "Botas do Vento Alado"
+  },
+  "cat.item.botas_vigor_bufalo.desc": {
+    "en": "+2 Constitution and +5 to maximum hunger and thirst while equipped.",
+    "pt": "+2 de Constituição e +5 aos limites máximos de fome e sede enquanto equipadas."
+  },
+  "cat.item.botas_vigor_bufalo.nome": {
+    "en": "Buffalo Vigor Boots",
+    "pt": "Botas do Vigor do Búfalo"
+  },
+  "cat.item.botas_colosso_bestial.desc": {
+    "en": "+2 Strength and +2 Constitution while equipped.",
+    "pt": "+2 de Força e +2 de Constituição enquanto equipadas."
+  },
+  "cat.item.botas_colosso_bestial.nome": {
+    "en": "Beast Colossus Boots",
+    "pt": "Botas do Colosso Bestial"
+  },
+  "cat.item.sapatos_compasso_heroico.desc": {
+    "en": "Bard-exclusive. While Heroic Song is active, grants the Bard +1 movement and increases the song's radius by 1 tile.",
+    "pt": "Uso exclusivo do Bardo. Enquanto a Canção Heroica estiver ativa, concede +1 de movimento ao Bardo e aumenta em 1 casa o raio da canção."
+  },
+  "cat.item.sapatos_compasso_heroico.nome": {
+    "en": "Heroic Rhythm Shoes",
+    "pt": "Sapatos do Compasso Heroico"
+  },
+  "cat.item.botas_luz_vigilante.desc": {
+    "en": "+1 movement while equipped. While Warrior of Light is active, grants +1 vision without adding upkeep or using an active attribute slot.",
+    "pt": "+1 de movimento enquanto equipadas. Enquanto Guerreiro da Luz estiver ativo, concede +1 de visão, sem aumentar a manutenção nem ocupar um atributo ativo."
+  },
+  "cat.item.botas_luz_vigilante.nome": {
+    "en": "Vigilant Light Boots",
+    "pt": "Botas da Luz Vigilante"
+  },
+  "cat.item.botas_guarda_radiante.desc": {
+    "en": "+1 movement while equipped. While Warrior of Light is active, grants +1 vision and +1 AC without increasing upkeep or using active attribute slots.",
+    "pt": "+1 de movimento enquanto equipadas. Enquanto Guerreiro da Luz estiver ativo, concede +1 de visão e +1 de CA, sem aumentar a manutenção nem ocupar atributos ativos."
+  },
+  "cat.item.botas_guarda_radiante.nome": {
+    "en": "Radiant Guard Boots",
+    "pt": "Botas da Guarda Radiante"
+  },
+  "cat.item.botas_mira_mortal.desc": {
+    "en": "+1 movement while equipped. Once every 5 rounds, when Deadly Aim hits, it deals an additional 1d4 physical damage.",
+    "pt": "+1 de movimento enquanto equipadas. Uma vez a cada 5 rodadas, quando a Mira Certeira acertar, causa +1d4 de dano físico adicional."
+  },
+  "cat.item.botas_mira_mortal.nome": {
+    "en": "Deadly Aim Boots",
+    "pt": "Botas da Mira Mortal"
+  },
+  "cat.item.botas_mira_mortal_superior.desc": {
+    "en": "+1 movement while equipped. Once every 5 rounds, when Deadly Aim hits, it deals an additional 2d4 physical damage.",
+    "pt": "+1 de movimento enquanto equipadas. Uma vez a cada 5 rodadas, quando a Mira Certeira acertar, causa +2d4 de dano físico adicional."
+  },
+  "cat.item.botas_mira_mortal_superior.nome": {
+    "en": "Superior Deadly Aim Boots",
+    "pt": "Botas da Mira Mortal Superior"
+  },
   "cat.item.botas_passada_flamejante.desc": {
     "en": "After moving on your turn, your first successful melee attack deals +1d4 fire damage. Misses do not consume the effect. 4-round cooldown; reactions do not trigger it. The movement trail is visual only.",
     "pt": "Depois de se mover no seu turno, seu primeiro ataque corpo a corpo que acertar causa +1d4 de dano de fogo. Erros não consomem o efeito. Recarga de 4 rodadas; reações não ativam. O rastro de fogo durante o movimento é apenas visual."
@@ -7862,6 +7942,22 @@ window.LANG_CATALOGO = {
     "en": "Cloak of the Arcane Veil",
     "pt": "Manto do Véu Arcano"
   },
+  "cat.item.manto_horda_funebre.desc": {
+    "en": "Mage only. Grants +2 AC, +3 maximum HP, and +2 Control Slots for Animate Dead and Lord of Death. Once per round, reduces the total upkeep of all living undead by 1 hunger and 1 thirst. Can be corroded by the Organic Devourer.",
+    "pt": "Exclusivo do Mago. Concede +2 de CA, +3 de vida máxima e +2 Slots de Controle para Animar os Mortos e Senhor da Morte. Uma vez por rodada, reduz em 1 fome e 1 sede a manutenção total de todos os mortos-vivos vivos. Pode ser corroído pelo Devorador Orgânico."
+  },
+  "cat.item.manto_horda_funebre.nome": {
+    "en": "Black Mantle of the Funeral Horde",
+    "pt": "Manto Negro da Horda Fúnebre"
+  },
+  "cat.item.manto_horda_funebre_superior.desc": {
+    "en": "Mage only. Grants +3 AC, +5 maximum HP, and +4 Control Slots for Animate Dead and Lord of Death. Once per round, reduces the total upkeep of all living undead by 1 hunger and 1 thirst. Can be corroded by the Organic Devourer.",
+    "pt": "Exclusivo do Mago. Concede +3 de CA, +5 de vida máxima e +4 Slots de Controle para Animar os Mortos e Senhor da Morte. Uma vez por rodada, reduz em 1 fome e 1 sede a manutenção total de todos os mortos-vivos vivos. Pode ser corroído pelo Devorador Orgânico."
+  },
+  "cat.item.manto_horda_funebre_superior.nome": {
+    "en": "Greater Black Mantle of the Funeral Horde",
+    "pt": "Manto Negro da Horda Fúnebre Superior"
+  },
   "cat.item.maravilha_aventureiro_maior.desc": {
     "en": "While equipped, increases backpack capacity by 12 slots, provides 4 utility pockets for throwables, potions, poisons, rations, water bottles or flasks, beer mugs, wine, rum, absinthe, and mead, holding up to 8 identical units each, and 2 quiver slots for up to 40 arrows or bolts each. Contents remain stored when unequipped.",
     "pt": "Equipado, aumenta em 12 espaços a mochila, oferece 4 bolsos para consumíveis selecionados: rações, água engarrafada, cervejas e bebidas alcoólicas (até 8 unidades iguais por bolso) e 2 slots de aljava para até 40 flechas ou virotes cada. Os conteúdos permanecem guardados ao desequipá-lo."
@@ -8898,33 +8994,65 @@ window.LANG_CATALOGO = {
     "en": "Intelligence Ascension Talisman",
     "pt": "Talismã da Ascensão: Inteligência"
   },
+  "cat.item.talisma_transcendencia_constituicao.desc": {
+    "en": "+4 Constitution and +1 AC while equipped.",
+    "pt": "+4 de Constituição e +1 de Classe de Armadura enquanto equipado."
+  },
+  "cat.item.talisma_transcendencia_constituicao.nome": {
+    "en": "Constitution Transcendence Talisman",
+    "pt": "Talismã da Transcendência: Constituição"
+  },
+  "cat.item.talisma_transcendencia_destreza.desc": {
+    "en": "+4 Dexterity and +1 AC while equipped.",
+    "pt": "+4 de Destreza e +1 de Classe de Armadura enquanto equipado."
+  },
+  "cat.item.talisma_transcendencia_destreza.nome": {
+    "en": "Dexterity Transcendence Talisman",
+    "pt": "Talismã da Transcendência: Destreza"
+  },
+  "cat.item.talisma_transcendencia_forca.desc": {
+    "en": "+4 Strength and +1 AC while equipped.",
+    "pt": "+4 de Força e +1 de Classe de Armadura enquanto equipado."
+  },
+  "cat.item.talisma_transcendencia_forca.nome": {
+    "en": "Strength Transcendence Talisman",
+    "pt": "Talismã da Transcendência: Força"
+  },
+  "cat.item.talisma_transcendencia_inteligencia.desc": {
+    "en": "+4 Intelligence and +1 AC while equipped.",
+    "pt": "+4 de Inteligência e +1 de Classe de Armadura enquanto equipado."
+  },
+  "cat.item.talisma_transcendencia_inteligencia.nome": {
+    "en": "Intelligence Transcendence Talisman",
+    "pt": "Talismã da Transcendência: Inteligência"
+  },
   "cat.item.talisma_despertar_constituicao.desc": {
-    "en": "+1 Constitution while equipped.",
-    "pt": "+1 de Constituição enquanto equipado."
+    "en": "+1 Constitution and +1 AC while equipped.",
+    "pt": "+1 de Constituição e +1 de Classe de Armadura enquanto equipado."
   },
   "cat.item.talisma_despertar_constituicao.nome": {
     "en": "Constitution Awakening Talisman",
     "pt": "Talismã do Despertar: Constituição"
   },
   "cat.item.talisma_despertar_destreza.desc": {
-    "en": "+1 Dexterity while equipped.",
-    "pt": "+1 de Destreza enquanto equipado."
+    "en": "+1 Dexterity and +1 AC while equipped.",
+    "pt": "+1 de Destreza e +1 de Classe de Armadura enquanto equipado."
   },
   "cat.item.talisma_despertar_destreza.nome": {
     "en": "Dexterity Awakening Talisman",
     "pt": "Talismã do Despertar: Destreza"
   },
   "cat.item.talisma_despertar_forca.desc": {
-    "en": "+1 Strength while equipped.",
-    "pt": "+1 de Força enquanto equipado."
+    "en": "+1 Strength and +1 AC while equipped.",
+    "pt": "+1 de Força e +1 de Classe de Armadura enquanto equipado."
   },
   "cat.item.talisma_despertar_forca.nome": {
     "en": "Strength Awakening Talisman",
     "pt": "Talismã do Despertar: Força"
   },
   "cat.item.talisma_despertar_inteligencia.desc": {
-    "en": "+1 Intelligence while equipped.",
-    "pt": "+1 de Inteligência enquanto equipado."
+    "en": "+1 Intelligence and +1 AC while equipped.",
+    "pt": "+1 de Inteligência e +1 de Classe de Armadura enquanto equipado."
   },
   "cat.item.talisma_despertar_inteligencia.nome": {
     "en": "Intelligence Awakening Talisman",

@@ -18439,6 +18439,66 @@ window.EDITOR_CATALOG = {
       "descricao": "Exclusivo do Mago. Manto mágico leve que concede +2 de CA, +5 de vida máxima e +1 na CD das magias enquanto equipado. Pode ser corroído pelo Devorador Orgânico."
     },
     {
+      "id": "manto_horda_funebre",
+      "name": "Manto Negro da Horda Fúnebre",
+      "emoji": "🧥",
+      "icon": "assets/itens/manto_horda_funebre.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 2,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 3
+        },
+        {
+          "effect": "reviver_slots",
+          "value": 2
+        },
+        {
+          "effect": "undead_upkeep_discount",
+          "value": 1
+        }
+      ],
+      "descricao": "Exclusivo do Mago. Concede +2 de CA, +3 de vida máxima e +2 Slots de Controle para Animar os Mortos e Senhor da Morte. Reduz em 1 fome e 1 sede o custo total de manutenção dos mortos-vivos por rodada, independentemente da quantidade. Pode ser corroído pelo Devorador Orgânico."
+    },
+    {
+      "id": "manto_horda_funebre_superior",
+      "name": "Manto Negro da Horda Fúnebre Superior",
+      "emoji": "🧥",
+      "icon": "assets/itens/manto_horda_funebre_superior.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "corrosion_materials": [
+        "organic"
+      ],
+      "kind": "armor",
+      "ac_bonus": 3,
+      "magical": true,
+      "bonuses": [
+        {
+          "effect": "maxhp",
+          "value": 5
+        },
+        {
+          "effect": "reviver_slots",
+          "value": 4
+        },
+        {
+          "effect": "undead_upkeep_discount",
+          "value": 1
+        }
+      ],
+      "descricao": "Exclusivo do Mago. Concede +3 de CA, +5 de vida máxima e +4 Slots de Controle para Animar os Mortos e Senhor da Morte. Reduz em 1 fome e 1 sede o custo total de manutenção dos mortos-vivos por rodada, independentemente da quantidade. Pode ser corroído pelo Devorador Orgânico."
+    },
+    {
       "id": "manto_misericordia_celestial",
       "name": "Manto da Misericórdia Celestial",
       "emoji": "🕊️",
@@ -23826,6 +23886,164 @@ window.EDITOR_CATALOG = {
       "descricao": "+1 de movimento enquanto equipadas. Concedem a técnica Passo Fantasma: por 1d4 rodadas, +2 de movimento e atravessa casas ocupadas por objetos (não paredes nem criaturas). Custo 4 de fome/4 de sede; recarga de 5 rodadas."
     },
     {
+      "id": "botas_impeto_celeste",
+      "name": "Botas do Ímpeto Celeste",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_impeto_celeste.png",
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "effect": "spd",
+      "value": 2,
+      "descricao": "+2 de movimento enquanto equipadas."
+    },
+    {
+      "id": "botas_danca_dos_ventos",
+      "name": "Botas da Dança dos Ventos",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_danca_dos_ventos.png",
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "effect": "dex",
+      "value": 2,
+      "bonuses": [
+        {
+          "effect": "spd",
+          "value": 1
+        }
+      ],
+      "descricao": "+2 de Destreza e +1 de movimento enquanto equipadas."
+    },
+    {
+      "id": "botas_vento_alado",
+      "name": "Botas do Vento Alado",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_vento_alado.png",
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "effect": "spd",
+      "value": 3,
+      "descricao": "+3 de movimento enquanto equipadas."
+    },
+    {
+      "id": "botas_vigor_bufalo",
+      "name": "Botas do Vigor do Búfalo",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_vigor_bufalo.png",
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "effect": "con_",
+      "value": 2,
+      "bonuses": [
+        {
+          "effect": "fome_max",
+          "value": 5
+        },
+        {
+          "effect": "sede_max",
+          "value": 5
+        }
+      ],
+      "descricao": "+2 de Constituição e +5 aos limites máximos de fome e sede enquanto equipadas."
+    },
+    {
+      "id": "botas_colosso_bestial",
+      "name": "Botas do Colosso Bestial",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_colosso_bestial.png",
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "effect": "str_",
+      "value": 2,
+      "bonuses": [
+        {
+          "effect": "con_",
+          "value": 2
+        }
+      ],
+      "descricao": "+2 de Força e +2 de Constituição enquanto equipadas."
+    },
+    {
+      "id": "botas_mira_mortal",
+      "name": "Botas da Mira Mortal",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_mira_mortal.png",
+      "allowed_classes": [
+        "warrior"
+      ],
+      "kind": "boots",
+      "magical": true,
+      "mira_mortal_damage_die": "1d4",
+      "item_slot": "boots",
+      "effect": "spd",
+      "value": 1,
+      "descricao": "+1 de movimento enquanto equipadas. Uma vez a cada 5 rodadas, quando a Mira Certeira acertar, causa +1d4 de dano físico adicional."
+    },
+    {
+      "id": "botas_mira_mortal_superior",
+      "name": "Botas da Mira Mortal Superior",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_mira_mortal.png",
+      "allowed_classes": [
+        "warrior"
+      ],
+      "kind": "boots",
+      "magical": true,
+      "mira_mortal_damage_die": "2d4",
+      "item_slot": "boots",
+      "effect": "spd",
+      "value": 1,
+      "descricao": "+1 de movimento enquanto equipadas. Uma vez a cada 5 rodadas, quando a Mira Certeira acertar, causa +2d4 de dano físico adicional."
+    },
+    {
+      "id": "botas_luz_vigilante",
+      "name": "Botas da Luz Vigilante",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_guardia_radiante.png",
+      "allowed_classes": [
+        "paladin"
+      ],
+      "kind": "boots",
+      "magical": true,
+      "gdl_move_bonus": 1,
+      "gdl_bonus_visao": 1,
+      "item_slot": "boots",
+      "descricao": "+1 de movimento enquanto equipadas. Enquanto Guerreiro da Luz estiver ativo, concede +1 de visão, sem aumentar a manutenção nem ocupar um atributo ativo."
+    },
+    {
+      "id": "botas_guarda_radiante",
+      "name": "Botas da Guarda Radiante",
+      "emoji": "👢",
+      "icon": "assets/itens/botas_guardia_radiante.png",
+      "allowed_classes": [
+        "paladin"
+      ],
+      "kind": "boots",
+      "magical": true,
+      "gdl_move_bonus": 1,
+      "gdl_bonus_visao": 1,
+      "gdl_bonus_ca": 1,
+      "item_slot": "boots",
+      "descricao": "+1 de movimento enquanto equipadas. Enquanto Guerreiro da Luz estiver ativo, concede +1 de visão e +1 de CA, sem aumentar a manutenção nem ocupar atributos ativos."
+    },
+    {
+      "id": "sapatos_compasso_heroico",
+      "name": "Sapatos do Compasso Heroico",
+      "emoji": "👞",
+      "icon": "assets/itens/sapatos_compasso_heroico.png",
+      "allowed_classes": [
+        "bard"
+      ],
+      "kind": "boots",
+      "magical": true,
+      "item_slot": "boots",
+      "descricao": "Uso exclusivo do Bardo. Enquanto a Canção Heroica estiver ativa, concede +1 de movimento ao Bardo e aumenta em 1 casa o raio da canção."
+    },
+    {
       "id": "botas_contratempo",
       "name": "Botas do Contratempo",
       "emoji": "👢",
@@ -23921,7 +24139,13 @@ window.EDITOR_CATALOG = {
       "item_slot": "item",
       "effect": "str_",
       "value": 1,
-      "descricao": "+1 de Força enquanto equipado."
+      "bonuses": [
+        {
+          "effect": "def_",
+          "value": 1
+        }
+      ],
+      "descricao": "+1 de Força e +1 de Classe de Armadura enquanto equipado."
     },
     {
       "id": "talisma_despertar_destreza",
@@ -23931,7 +24155,13 @@ window.EDITOR_CATALOG = {
       "item_slot": "item",
       "effect": "dex",
       "value": 1,
-      "descricao": "+1 de Destreza enquanto equipado."
+      "bonuses": [
+        {
+          "effect": "def_",
+          "value": 1
+        }
+      ],
+      "descricao": "+1 de Destreza e +1 de Classe de Armadura enquanto equipado."
     },
     {
       "id": "talisma_despertar_inteligencia",
@@ -23941,7 +24171,13 @@ window.EDITOR_CATALOG = {
       "item_slot": "item",
       "effect": "int_",
       "value": 1,
-      "descricao": "+1 de Inteligência enquanto equipado."
+      "bonuses": [
+        {
+          "effect": "def_",
+          "value": 1
+        }
+      ],
+      "descricao": "+1 de Inteligência e +1 de Classe de Armadura enquanto equipado."
     },
     {
       "id": "talisma_despertar_constituicao",
@@ -23951,7 +24187,13 @@ window.EDITOR_CATALOG = {
       "item_slot": "item",
       "effect": "con_",
       "value": 1,
-      "descricao": "+1 de Constituição enquanto equipado."
+      "bonuses": [
+        {
+          "effect": "def_",
+          "value": 1
+        }
+      ],
+      "descricao": "+1 de Constituição e +1 de Classe de Armadura enquanto equipado."
     },
     {
       "id": "talisma_ascensao_forca",
@@ -23992,6 +24234,74 @@ window.EDITOR_CATALOG = {
       "effect": "con_",
       "value": 2,
       "descricao": "+2 de Constituição enquanto equipado."
+    },
+    {
+      "id": "talisma_transcendencia_forca",
+      "name": "Talismã da Transcendência: Força",
+      "emoji": "📿",
+      "icon": "assets/itens/medalhao_transcendencia.png",
+      "magical": true,
+      "item_slot": "item",
+      "effect": "str_",
+      "value": 4,
+      "bonuses": [
+        {
+          "effect": "def_",
+          "value": 1
+        }
+      ],
+      "descricao": "+4 de Força e +1 de Classe de Armadura enquanto equipado."
+    },
+    {
+      "id": "talisma_transcendencia_destreza",
+      "name": "Talismã da Transcendência: Destreza",
+      "emoji": "📿",
+      "icon": "assets/itens/medalhao_transcendencia.png",
+      "magical": true,
+      "item_slot": "item",
+      "effect": "dex",
+      "value": 4,
+      "bonuses": [
+        {
+          "effect": "def_",
+          "value": 1
+        }
+      ],
+      "descricao": "+4 de Destreza e +1 de Classe de Armadura enquanto equipado."
+    },
+    {
+      "id": "talisma_transcendencia_inteligencia",
+      "name": "Talismã da Transcendência: Inteligência",
+      "emoji": "📿",
+      "icon": "assets/itens/medalhao_transcendencia.png",
+      "magical": true,
+      "item_slot": "item",
+      "effect": "int_",
+      "value": 4,
+      "bonuses": [
+        {
+          "effect": "def_",
+          "value": 1
+        }
+      ],
+      "descricao": "+4 de Inteligência e +1 de Classe de Armadura enquanto equipado."
+    },
+    {
+      "id": "talisma_transcendencia_constituicao",
+      "name": "Talismã da Transcendência: Constituição",
+      "emoji": "📿",
+      "icon": "assets/itens/medalhao_transcendencia.png",
+      "magical": true,
+      "item_slot": "item",
+      "effect": "con_",
+      "value": 4,
+      "bonuses": [
+        {
+          "effect": "def_",
+          "value": 1
+        }
+      ],
+      "descricao": "+4 de Constituição e +1 de Classe de Armadura enquanto equipado."
     },
     {
       "id": "amuleto_jornada",
