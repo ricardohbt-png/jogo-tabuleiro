@@ -2992,6 +2992,10 @@ window.LANG_NARRACAO = {
     "en": "🌿 **{heroi}** would have been defeated, but **Regeneration** brings them back up with 1 HP! (-3 hunger/thirst)",
     "pt": "🌿 **{heroi}** seria derrotado, mas a **Regeneração** o reergue com 1 HP! (-3 fome/sede)"
   },
+  "narracao.dispensa_o_servo": {
+    "en": "💨 {heroi} dismisses {servo}, which crumbles to dust.",
+    "pt": "💨 {heroi} dispensa {servo}, que se desfaz em pó."
+  },
   "narracao.servo_perde_a_vez": {
     "en": "💀 {servo} loses its turn — {motivo}.",
     "pt": "💀 {servo} perde a vez — {motivo}."

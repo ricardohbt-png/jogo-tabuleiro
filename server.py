@@ -53923,6 +53923,30 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         else:
             await self.push_state()
 
+    @_passa_vez_de_servo_caido
+    async def handle_dispensar_animado(self, pid, animado_id):
+        """Dispensa um minion pela ficha: vira pó, sem custo de ação. Não é morte
+        (sem explosão, XP ou saque) e nada do que custou animar volta."""
+        if not self._is_turn_servos(pid):
+            await self._avisar_controle_de_monstro(pid)
+            return
+        p = self.players.get(pid)
+        a = next((x for x in (p or {}).get("animados", []) if x.get("id") == animado_id), None)
+        if not p or not p.get("alive") or not a or a.get("vida_atual", 0) <= 0 \
+                or a.get("dominado_por_monstro"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.animado_invalido")})
+            return
+        self._remover_animado(animado_id)
+        for m in list(self.monsters.values()):
+            if m.get("preso_por") == animado_id:
+                await self._soltar_agarrado(m)
+            if m.get("engolido_por") == animado_id:
+                for campo in ("engolido", "engolido_por", "engolido_dano", "engolido_limite"):
+                    m.pop(campo, None)
+        await self.broadcast({"type": "servos_viram_po", "owner": pid, "posicoes": [list(a["pos"])]})
+        await self.gm_say(T("narracao.dispensa_o_servo", heroi=p["name"], servo=nome_criatura(a)))
+        await self.push_state()
+
     async def handle_encerrar_animado(self, pid, animado_id):
         """Encerra a vez de UMA peça da janela pós-turno e passa à seguinte.
 
@@ -70835,6 +70859,9 @@ async def handler(ws):
 
                 elif t == "encerrar_animado":
                     if room: await room.handle_encerrar_animado(pid, msg.get("animado_id"))
+
+                elif t == "dispensar_animado":
+                    if room: await room.handle_dispensar_animado(pid, msg.get("animado_id"))
 
                 elif t == "atacar_animado":
                     if room: await room.handle_atacar_animado(

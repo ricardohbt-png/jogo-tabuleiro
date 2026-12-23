@@ -30801,6 +30801,43 @@ function _centrarServoFicha(ent){
   if(mode3D) centralizarCamera3DNoPeao(pos);
   else _scrollMapToTile(pos);
 }
+// Dispensar é irreversível: sempre pergunta antes.
+function _confirmarDispensaServo(a, dono){
+  document.getElementById('dispensar-servo-overlay')?.remove();
+  const ov = document.createElement('div');
+  ov.id = 'dispensar-servo-overlay';
+  const slots = Number(a.slots) || 0;
+  ov.innerHTML = `<div class="dispensar-servo-caixa" role="alertdialog" aria-modal="true">`
+    + `<strong>${_esc(t('ui.servos.dispensar_pergunta', {nome: a.name || a.nome || ''}))}</strong>`
+    + `<p>${_esc(t('ui.servos.dispensar_aviso'))}${slots > 0 ? ' ' + _esc(t('ui.servos.dispensar_slots', {n: slots})) : ''}</p>`
+    + `<div><button type="button" data-dispensa="nao">${_esc(t('ui.geral.cancelar'))}</button>`
+    + `<button type="button" data-dispensa="sim">${_esc(t('ui.servos.dispensar'))}</button></div></div>`;
+  ov.addEventListener('click', ev => {
+    const escolha = ev.target.closest('[data-dispensa]')?.dataset.dispensa;
+    if(!escolha && ev.target !== ov) return;
+    ov.remove();
+    if(escolha === 'sim') GS.dispensarAnimado(a.id, dono);
+  });
+  document.body.appendChild(ov);
+}
+
+// A ficha é um botão, então o ✕ vai ao lado dela, dentro de uma moldura comum.
+function _servoFichaComDispensa(ficha, d, dono){
+  if(d.refem) return ficha;
+  const moldura = document.createElement('div');
+  moldura.className = 'servo-ficha-moldura' + (d.atual ? ' is-atual' : '');
+  const x = document.createElement('button');
+  x.type = 'button';
+  x.className = 'servo-ficha-dispensar';
+  x.dataset.gamepadAction = 'activate';
+  x.textContent = '✕';
+  x.title = t('ui.servos.dispensar');
+  x.setAttribute('aria-label', `${t('ui.servos.dispensar')}: ${d.nome}`);
+  x.onclick = () => _confirmarDispensaServo(d.f.ent, dono);
+  moldura.append(ficha, x);
+  return moldura;
+}
+
 function _renderServosFichas(state){
   const box = $('servos-fichas');
   if(!box) return;
@@ -30861,11 +30898,11 @@ function _renderServosFichas(state){
         + `<span>👣 ${_esc(t('ui.servos.mov'))} <b>${d.mov}/${d.movMax}</b></span>${acao}</div>${ataques}`;
     }
     b.onclick = () => _centrarServoFicha(d.f.ent);
-    if(!d.atual) return b;
+    if(!d.atual) return _servoFichaComDispensa(b, d, dono);
     // Servo da vez: a barrinha (Encerrar + Habilidades) fica logo acima da ficha.
     const coluna = document.createElement('div');
     coluna.className = 'servo-ficha-col';
-    coluna.append(_servoBarraAcoes(d.f, state), b);
+    coluna.append(_servoBarraAcoes(d.f, state), _servoFichaComDispensa(b, d, dono));
     return coluna;
   }));
   if(!box.querySelector('.servo-ficha.is-atual')) _servoHabilidadesFechar();

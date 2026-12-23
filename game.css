@@ -2716,6 +2716,23 @@ body.preview-mode #map-panel { width:100%; }
   .servo-ficha.is-atual { width: 220px; }
 }
 
+/* ✕ de dispensar o minion, sobre a ficha, e a confirmação. */
+.servo-ficha-moldura { position: relative; display: flex; flex: 0 0 auto; }
+.servo-ficha-dispensar {
+  position: absolute; top: 0; left: 0; width: 20px; height: 20px; padding: 0; line-height: 1;
+  border: 1px solid #ead4a577; border-radius: var(--radius); background: #2a1114d9;
+  color: #ffd9d0; font-size: .7rem; cursor: pointer; pointer-events: auto; z-index: 1;
+}
+.servo-ficha-moldura.is-atual .servo-ficha-dispensar { left: auto; right: 0; }
+.servo-ficha-dispensar:hover, .servo-ficha-dispensar:focus-visible { background: #7a2020; border-color: #ff9d8a; }
+#dispensar-servo-overlay { position: fixed; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: center; background: #000a; }
+.dispensar-servo-caixa { max-width: min(360px, calc(100vw - 32px)); padding: 20px 22px; text-align: center; background: #1c1406fa; border: 1px solid var(--gold, #ffcc44); border-radius: 12px; color: #e8dcc0; box-shadow: 0 8px 30px #000b; }
+.dispensar-servo-caixa strong { color: var(--gold, #ffcc44); }
+.dispensar-servo-caixa p { font-size: .84rem; line-height: 1.45; }
+.dispensar-servo-caixa div { display: flex; gap: 10px; }
+.dispensar-servo-caixa button { flex: 1; padding: 9px; border-radius: 8px; border: 1px solid #6a5a3a; background: #282010e6; color: #cbbe9c; font-weight: 700; cursor: pointer; }
+.dispensar-servo-caixa button[data-dispensa="sim"] { border-color: #d0604c; background: #4a1a14f5; color: #ffd9d0; }
+
 /* Barrinha de ações acima da ficha do servo da vez (Encerrar + Habilidades). */
 .servo-ficha-col { display: flex; flex-direction: column; align-items: stretch; gap: 6px; flex: 0 0 auto; }
 .servo-barra { display: flex; gap: 6px; pointer-events: auto; }
