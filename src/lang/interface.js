@@ -2507,6 +2507,58 @@ window.LANG_INTERFACE = {
     "en": "🌟 AREA HEAL",
     "pt": "🌟 CURA EM ÁREA"
   },
+  "ui.aliado_mira.instrucao_imposicao": {
+    "pt": "Clique num aliado ao seu lado.",
+    "en": "Click an ally next to you."
+  },
+  "ui.aliado_mira.instrucao_purificacao": {
+    "pt": "Clique no aliado a purificar (vale o próprio clérigo).",
+    "en": "Click the ally to cleanse (the cleric counts)."
+  },
+  "ui.aliado_mira.instrucao_ressurreicao": {
+    "pt": "Clique na lápide de um aliado ao seu lado.",
+    "en": "Click the tombstone of an ally next to you."
+  },
+  "ui.aliado_mira.cancelada": {
+    "pt": "Habilidade cancelada",
+    "en": "Ability cancelled"
+  },
+  "ui.aliado_mira.custo_por_aflicao": {
+    "pt": "O custo depende da aflição.",
+    "en": "The cost depends on the affliction."
+  },
+  "ui.cura_mira.instrucao": {
+    "pt": "Clique num aliado, ou no próprio clérigo. O custo depende da distância.",
+    "en": "Click an ally, or the cleric. The cost depends on the distance."
+  },
+  "ui.cura_mira.aliado": {
+    "pt": "Aliado",
+    "en": "Ally"
+  },
+  "ui.cura_mira.faixa_0": {
+    "pt": "1 casa",
+    "en": "1 square"
+  },
+  "ui.cura_mira.faixa_1": {
+    "pt": "até 4",
+    "en": "up to 4"
+  },
+  "ui.cura_mira.faixa_2": {
+    "pt": "até 7",
+    "en": "up to 7"
+  },
+  "ui.cura_mira.sem_recursos": {
+    "pt": "Sem fome ou sede",
+    "en": "Not enough hunger or thirst"
+  },
+  "ui.cura_mira.escolha_aliado": {
+    "pt": "Escolha um aliado numa casa colorida.",
+    "en": "Pick an ally on a coloured square."
+  },
+  "ui.cura_mira.toque_de_novo": {
+    "pt": "toque de novo para confirmar",
+    "en": "tap again to confirm"
+  },
   "ui.clerigo.cura_dados": {
     "en": "HEALING DICE — 💧-1 per die",
     "pt": "DADOS DE CURA — 💧-1 por dado"
@@ -2514,10 +2566,6 @@ window.LANG_INTERFACE = {
   "ui.clerigo.cura_formula": {
     "en": "{n}d8 {sinal}{bonus} INT",
     "pt": "{n}d8 {sinal}{bonus} INT"
-  },
-  "ui.clerigo.cura_modal_titulo": {
-    "en": "🙌 Heal {n}d8 — range {alcance}sq",
-    "pt": "🙌 Cura {n}d8 — alcance {alcance}q"
   },
   "ui.clerigo.cura_titulo": {
     "en": "🙌 HEAL",
@@ -2542,10 +2590,6 @@ window.LANG_INTERFACE = {
   "ui.clerigo.n_quadrados": {
     "en": "{n} square(s)",
     "pt": "{n} quadrado(s)"
-  },
-  "ui.clerigo.purificar_alvo_limpo": {
-    "en": "{nome} has no effects you know how to cleanse.",
-    "pt": "{nome} não tem efeitos que você saiba purificar."
   },
   "ui.clerigo.purificar_alvo_titulo": {
     "en": "✨ PURIFY {nome}",
@@ -4149,10 +4193,6 @@ window.LANG_INTERFACE = {
   "ui.hud.cura_estimada": {
     "en": "Estimated healing",
     "pt": "Cura estimada"
-  },
-  "ui.hud.curar": {
-    "en": "🙏 HEAL",
-    "pt": "🙏 CURAR"
   },
   "ui.hud.curar_2": {
     "en": "🙌 HEAL",
@@ -9563,10 +9603,6 @@ window.LANG_INTERFACE = {
     "en": "Holy",
     "pt": "Sagrado"
   },
-  "ui.paladino.dados_extra": {
-    "en": "+{n}d6 extra",
-    "pt": "+{n}d6 extra"
-  },
   "ui.paladino.guerreiro_luz_permite": {
     "en": "Warrior of Light allows {n} active attribute(s) — upgrade at the Guild.",
     "pt": "Guerreiro da Luz permite {n} atributo(s) ativo(s) — evolua na Guilda."
@@ -9574,14 +9610,6 @@ window.LANG_INTERFACE = {
   "ui.paladino.imposicao_custo": {
     "en": "Lay on Hands requires 🍖3 and 💧2.",
     "pt": "Imposição das Mãos requer 🍖3 e 💧2."
-  },
-  "ui.paladino.imposicao_extra": {
-    "en": "+1d6 EXTRA PER +2🍖 +2💧 (up to 3×)",
-    "pt": "+1d6 EXTRA POR +2🍖 +2💧 (até 3×)"
-  },
-  "ui.paladino.imposicao_painel_titulo": {
-    "en": "🙏 LAY ON HANDS",
-    "pt": "🙏 IMPOSIÇÃO DAS MÃOS"
   },
   "ui.paladino.imposicao_so_turno": {
     "en": "Lay on Hands can only be used on your turn.",

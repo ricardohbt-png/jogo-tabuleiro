@@ -33,7 +33,7 @@ GUIA = {
     ],
     "treino_cura": [
         P("aproximar", ("Fique ao lado do Aprendiz 1, que está ferido.", "Stand next to Apprentice 1, who is wounded.")),
-        P("curar", ("Feche o menu H, pressione 1: use Cura e aplique um dado no Aprendiz 1.", "Close the H menu, press 1: use Heal and apply one die to Apprentice 1."),
+        P("curar", ("Feche o menu H, pressione 1: use Cura e clique no Aprendiz 1.", "Close the H menu, press 1: use Heal and click Apprentice 1."),
           porque=("Confira a vida recuperada e o custo de água.", "Check the life recovered and the water cost."),
           ui="habilidade:cura"),
     ],
@@ -44,13 +44,13 @@ GUIA = {
           ui="habilidade:cura_area"),
     ],
     "treino_purificar": [
-        P("purificar", ("Fique ao lado do Aprendiz 1, use Purificação e escolha Veneno.", "Stand next to Apprentice 1, use Purify and choose Poison."),
+        P("purificar", ("Fique ao lado do Aprendiz 1, use Purificação e clique no Aprendiz 1.", "Stand next to Apprentice 1, use Purify and click Apprentice 1."),
           porque=("Ele está cego por um veneno simulado; o efeito desaparece.",
                   "He is blinded by a simulated poison; the effect disappears."),
           ui="habilidade:purificacao"),
     ],
     "treino_ressuscitar": [
-        P("ressuscitar", ("Fique ao lado do Aprendiz 1 e use Ressurreição.", "Stand next to Apprentice 1 and use Resurrection."),
+        P("ressuscitar", ("Fique ao lado do Aprendiz 1, use Ressurreição e clique na lápide.", "Stand next to Apprentice 1, use Resurrection and click the tombstone."),
           porque=("Ele simula um aliado caído e volta com a vida que sua habilidade permite.",
                   "He simulates a fallen ally and returns with the life your ability allows."),
           ui="habilidade:ressurreicao"),

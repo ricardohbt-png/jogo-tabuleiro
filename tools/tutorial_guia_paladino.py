@@ -26,7 +26,7 @@ GUIA = {
           ui="botao:encerrar_turno"),
     ],
     "treino_maos": [
-        P("curar", ("Fique ao lado do refém ferido e use Imposição das Mãos.", "Stand next to the wounded hostage and use Lay on Hands."),
+        P("curar", ("Fique ao lado do refém ferido, use Imposição das Mãos e clique nele.", "Stand next to the wounded hostage, use Lay on Hands and click the hostage."),
           porque=("A lição pede a cura desse mesmo refém.", "The lesson asks you to heal that same hostage."),
           ui="habilidade:imposicao_maos",
           dica=[("Se a vez do refém estiver aberta, encerre o turno de novo.",
