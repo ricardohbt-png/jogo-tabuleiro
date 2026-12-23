@@ -1517,7 +1517,7 @@ Um slide de `intro`/`outro`/`outro_rota` aceita `video` (`.mp4`/`.webm` em `asse
 
 ### O Olho de Arveluz volta ao Templo (2026-12-23)
 
-A devolução **não é slide do final**: é a conversa `elara_entregar_olho` do Exequiel (cena `templo_alva`), que só existe enquanto alguém do grupo carrega o item (bolsa ou equipado). Entregar tira UMA cópia (`efeito.consumir_item`), grava `elara_olho_devolvido` e mostra a cena (`efeito.cena`, mesmo formato dos slides). `ITENS_DE_MISSAO` (`server.py`; espelho na lista de venda do `game.js`): não se vende, e quando ganho em objetivo ou conversa vai direto para a bolsa de um herói (num baú esquecido se perderia). Teste: `python -X utf8 tools/test_entrega_olho.py`.
+A devolução **não é slide do final**: é a conversa `elara_entregar_olho` do Exequiel (cena `templo_alva`), que só existe enquanto alguém do grupo carrega o item (bolsa ou equipado). Entregar tira UMA cópia (`efeito.consumir_item`), grava `elara_olho_devolvido` e mostra a cena (`efeito.cena`, mesmo formato dos slides). `ITENS_DE_MISSAO` (`server.py`; espelho na lista de venda do `game.js`): não se vende nem se larga no chão (guardar no baú continua livre), e quando ganho em objetivo ou conversa vai direto para a bolsa de um herói (num baú esquecido se perderia). Teste: `python -X utf8 tools/test_entrega_olho.py`.
 
 ### O Resgate de Elara — rota do Olho (2026-10-22)
 

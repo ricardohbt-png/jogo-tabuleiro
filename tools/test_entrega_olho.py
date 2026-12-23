@@ -92,6 +92,21 @@ class VendaTests(unittest.TestCase):
             self.assertEqual(r.enviados[-1]["type"], "error")
 
 
+class LargarTests(unittest.TestCase):
+    def test_nao_larga_da_bolsa_nem_equipado(self):
+        for preparar, origem in ((lambda p: p["bag"].insert(0, olho()), ("bag", 0, None)),
+                                 (lambda p: p["gear"].__setitem__("ring1", olho()), ("gear", None, "ring1"))):
+            r = sala()
+            r.phase = "playing"
+            r.tiles = [[S.FLOOR] * 8 for _ in range(8)]
+            r.players["p0"]["pos"] = [3, 3]
+            preparar(r.players["p0"])
+            asyncio.run(r.handle_drop_item("p0", *origem))
+            self.assertTrue(tem_olho(r))
+            self.assertEqual(r.ground_items, {})
+            self.assertEqual(r.enviados[-1]["type"], "error")
+
+
 class EntregaDoPremioTests(unittest.TestCase):
     """O Olho ganho numa masmorra vai para a bolsa: num baú esquecido ele se perderia para sempre."""
 

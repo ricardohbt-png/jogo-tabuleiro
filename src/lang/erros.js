@@ -1068,6 +1068,10 @@ window.LANG_ERROS = {
     "pt": "Item favorito: tire a estrela (Alt+clique) para poder vendê-lo.",
     "en": "Favorite item: remove the star (Alt+click) before selling it."
   },
+  "erro.item_de_missao_nao_pode_largar": {
+    "pt": "Este item pertence à história e não pode ser largado.",
+    "en": "This item belongs to the story and cannot be dropped."
+  },
   "erro.item_de_missao_nao_pode_vender": {
     "pt": "Este item pertence à história e não pode ser vendido.",
     "en": "This item belongs to the story and cannot be sold."

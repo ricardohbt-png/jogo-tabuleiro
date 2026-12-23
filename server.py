@@ -39970,6 +39970,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         if self._item_favorito(item):
             await self.send_to(pid, {"type": "error", "msg": T("erro.item_favorito_nao_pode_largar")}); return
+        if item.get("id") in ITENS_DE_MISSAO:
+            await self.send_to(pid, {"type": "error", "msg": T("erro.item_de_missao_nao_pode_largar")}); return
         tile = self._free_drop_tile_near(p["pos"])
         if tile is None:
             await self.send_to(pid, {"type": "error", "msg": T("erro.sem_espaco_adjacente_para_largar")}); return
