@@ -129,9 +129,66 @@ async def secao_distracao():
     check("herói intocado", r.players["p1"]["hp"] == hp_heroi)
 
 
+async def janela_mortal(dois=False):
+    """Janela dos servos aberta, com uma mina que mata o servo da vez."""
+    r, a = await cena("mina_terrestre")
+    a["vida_atual"] = 1
+    b = servo(r, "p1", [0, 2], id="a2", vida_atual=30, vida_max=30) if dois else None
+    r.players["p1"]["action_done"] = False
+    async def nada(*x, **k): pass
+    r._advance_initiative = nada
+    return r, a, b
+
+
+async def secao_passa_a_vez():
+    print("\n[8] Servo que morre na própria vez não trava a janela")
+    casos = [
+        ("passo", lambda r: r.handle_mover_animado("p1", "a1", 1, 0)),
+        ("caminho", lambda r: r.handle_mover_animado_caminho("p1", "a1", [[1, 0], [1, 0]])),
+    ]
+    for rotulo, andar in casos:
+        random.seed(1)
+        r, a, _ = await janela_mortal()
+        await andar(r)
+        check(f"{rotulo}: único servo caiu e a janela fecha sozinha", r.animados_phase_pid is None,
+              r.animados_phase_pid)
+        random.seed(1)
+        r, a, b = await janela_mortal(dois=True)
+        await andar(r)
+        check(f"{rotulo}: a vez passa ao servo seguinte",
+              r.animados_phase_pid == "p1" and r._animados_atual("p1") == "a2" and "a1" in r.animados_done,
+              (r.animados_phase_pid, r.animados_done))
+    random.seed(3)
+    r, a, _ = await janela_mortal()
+    r.armadilhas.clear()
+    await r.handle_mover_animado("p1", "a1", 1, 0)
+    check("servo que sobrevive continua na vez", r.animados_phase_pid == "p1" and r._animados_atual("p1") == "a1")
+    random.seed(1)
+    r, a, b = await janela_mortal(dois=True)
+    b["dormindo"] = True
+    await r.handle_mover_animado("p1", "a1", 1, 0)
+    check("sem mais ninguém que possa agir, a janela fecha", r.animados_phase_pid is None, r.animados_phase_pid)
+
+
+async def secao_ataque_mortal():
+    print("\n[9] Servo que morre atacando (revide) também passa a vez")
+    r, a, b = await janela_mortal(dois=True)
+    r.armadilhas.clear()
+    m = monstro(r, "goblin", [3, 1])
+
+    async def revide(animado, *x, **k):
+        await r._animado_morre(animado, m["id"])
+    r._dano_retaliacao = revide
+    r._linha_eletrica = revide
+    r._rolar_d20_escuridao = lambda *x, **k: (20, False)
+    await r.handle_atacar_animado("p1", "a1", m["id"])
+    check("a vez passa ao seguinte", r._animados_atual("p1") == "a2" and "a1" in r.animados_done,
+          (r.erros, r.animados_done))
+
+
 async def main():
     for s in (secao_passo_manual, secao_caminho_para, secao_mina_area, secao_sacrificio,
-              secao_comandar, secao_rede, secao_distracao):
+              secao_comandar, secao_rede, secao_distracao, secao_passa_a_vez, secao_ataque_mortal):
         await s()
     print(f"\n{PASS} ok, {FAIL} falha(s)")
     sys.exit(1 if FAIL else 0)

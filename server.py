@@ -8,6 +8,7 @@ Run: python server.py
 """
 
 import asyncio
+import functools
 import base64
 import contextvars
 from contextlib import contextmanager
@@ -17316,6 +17317,24 @@ SERVO_HABILIDADES_BLOQUEADAS = frozenset({"mestre_dos_mortos", "amaldicoar_monst
 SERVO_MAGIAS_EM_SI = frozenset({"buff_self", "area_centrada"})
 SERVO_MAGIAS_BENEFICAS = frozenset({"abencoar"})
 
+def _passa_vez_de_servo_caido(fn):
+    """Envolve um handler de ação de servo. Passo interno de um caminho (`_push=False`)
+    não conta: quem decide é o handler do caminho, no fim."""
+    @functools.wraps(fn)
+    async def envolvido(self, pid, *args, **kwargs):
+        era = None
+        if kwargs.get("_push", True) and self.animados_phase_pid == pid:
+            atual = self._animados_atual(pid)
+            p = self.players.get(pid) or {}
+            if any(a.get("id") == atual for a in p.get("animados", [])):
+                era = atual      # só servos; o refém tem o próprio caminho
+        resultado = await fn(self, pid, *args, **kwargs)
+        if era is not None:
+            await self._passar_vez_do_servo_caido(pid, era)
+        return resultado
+    return envolvido
+
+
 class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _tutorial_api(self):
         return sys.modules[__name__]
@@ -33159,6 +33178,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return False
         return True
 
+    @_passa_vez_de_servo_caido
     async def handle_comandar_animados(self, pid):
         """No turno dos servos: cada animado move até `movimento` casas em direção
         ao monstro vivo mais próximo e ataca se ficar adjacente."""
@@ -35028,6 +35048,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         await self._ia_joga_janela(monster_id, "botão do Mestre")
 
+    @_passa_vez_de_servo_caido
     async def handle_mover_animado_caminho(self, pid, animado_id, path):
         """Caminho inteiro do servo numa mensagem (como o move_path do herói):
         cada passo passa por handle_mover_animado e sai um game_state no fim."""
@@ -35060,6 +35081,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if andou:
             await self.push_state()
 
+    @_passa_vez_de_servo_caido
     async def handle_mover_animado(self, pid, animado_id, dx, dy, _push=True, _atravessar=False):
         """Controle manual: move UM animado uma casa (gasta 1 de movimento)."""
         if not self._is_turn_servos(pid):
@@ -35139,6 +35161,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if arm:
             await self._disparar_armadilha(a, arm)
 
+    @_passa_vez_de_servo_caido
     async def handle_atacar_animado(self, pid, animado_id, target_id, target_pos=None):
         """Controle manual de ataque do servo; alguns ataques miram uma direção."""
         if not self._is_turn_servos(pid):
@@ -35261,6 +35284,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 T("narracao.ataca_e_erra_d20_vs_ca", a_nome=nome_criatura(a), monstro=nome_criatura(m), roll=roll, bonus_ataque=bonus_ataque, total=total, m_ac=m['ac']))
         await self.push_state()
 
+    @_passa_vez_de_servo_caido
     async def handle_usar_habilidade_animado(self, pid, animado_id, ability_id, target_id=None):
         """Controle manual das habilidades ativas de servos controláveis.
 
@@ -53812,6 +53836,22 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 a["moves_left"] = 0
                 a["acted"] = True
                 return
+
+    async def _passar_vez_do_servo_caido(self, pid, aid):
+        """O servo da vez caiu durante a própria ação (armadilha, fogo, revide...):
+        a vez passa sozinha, como num "Encerrar servo"."""
+        if self.animados_phase_pid != pid:
+            return
+        p = self.players.get(pid)
+        if not p or not p.get("alive") or any(
+                a.get("id") == aid and a.get("vida_atual", 0) > 0 for a in p.get("animados", [])):
+            return
+        self.animados_done.add(aid)
+        await self._consumir_animados_travados(pid)
+        if self._animados_atual(pid) is None:
+            await self.handle_end_turn(pid)
+        else:
+            await self.push_state()
 
     async def handle_encerrar_animado(self, pid, animado_id):
         """Encerra a vez de UMA peça da janela pós-turno e passa à seguinte.
