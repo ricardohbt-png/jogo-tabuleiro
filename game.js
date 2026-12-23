@@ -22658,6 +22658,27 @@ const _ALIADO_HABILIDADES = {
     enviar: (modo, alvo) => send({ type:'provocacao', target_id:alvo.id }),
   },
 
+  // Só o do escudo: a magia do Vínculo já usa a mira de magias.
+  vinculo_escudo: {
+    escudo: true, inimigo: true,
+    titulo: () => `⛓️ ${t('cat.magia.vinculo_maldito_da_dor.nome')}`,
+    instrucao: () => t('ui.aliado_mira.instrucao_vinculo'),
+    semAlvo: () => GS.vinculosAtivos(GS.gameState, GS.me).length >= 4
+      ? t('erro.vinculo_maldito_ja_ligado_a_n', {n: 4}) : t('erro.escolha_inimigo_vivo_como_alvo'),
+    semRecursos: () => t('ui.cura_mira.sem_recursos'),
+    plano(modo, me){
+      // O servidor cobra 1/1 sem exigir saldo: sempre dá para usar.
+      const base = GS.planoInimigo(GS.gameState, me,
+        { raio: Infinity, altura: false, los: true, semLigados: true, visivel: _inimigoVisivelFiltro(me) });
+      const alvos = base.alvos.map(a => ({ ...a, paga: true, destaque: true }));
+      return { custo: _custoFomeSedeVisivel(me, 1, 1),
+        camadas: _camadasAliado([...new Set(alvos.flatMap(a => a.corpo))], true), alvos };
+    },
+    legenda: modo => _legendaCusto(_ALIADO_CORES[0], t('ui.aliado_mira.em_linha_de_visao'), modo.plano.custo),
+    descricao: (modo, me, alvo) => `${_curaTextoCusto(modo.plano.custo)} · PV ${alvo.hp}/${alvo.max_hp}`,
+    enviar: (modo, alvo) => send({ type:'use_thorn_bond_shield', target_id:alvo.id }),
+  },
+
   ressurreicao: {
     classe: 'cleric', id: 'ressurreicao',
     titulo: () => t('ui.clerigo.ressur_titulo', {efeito: _rotulo(String(GS.clericRessurNivel()), 'ui.clerigo.ressur_efeito', '')}),
@@ -22720,6 +22741,11 @@ function _defTecnica(tid){
   };
 }
 
+function _recargaVinculoEscudo(me){
+  const rodada = Number(GS.gameState?.round ?? 1) || 1;
+  return Math.max(0, Number(me?.gear?.off_hand?.thorn_bond_ready_round || 0) - rodada);
+}
+
 // ── Poções usadas num aliado (antídotos e Lágrima da Última Luz): a mesma mira ──
 function _itemDaOrigem(me, itemId, origem){
   if(origem?.source === 'utility_belt')
@@ -22776,6 +22802,7 @@ function _defMira(hab){
 function _miraAindaVale(me, def){
   if(def.tecnica) return !(GS.tecnicaRestante(me, def.tecnica) > 0) && !GS.tecnicaPendente?.(me, def.tecnica);
   if(def.item) return !_aliadoAcaoGasta(me, def) && !!_itemDaOrigem(me, def.itemId, def.origem);
+  if(def.escudo) return !me.action_done && !!me.gear?.off_hand?.thorn_bond_shield && !_recargaVinculoEscudo(me);
   return !_aliadoAcaoGasta(me, def) && _podeHabHeroi(me, def.classe, def.id);
 }
 
@@ -22796,6 +22823,18 @@ function _aliadoPodeAgir(me, def){
     if(_aliadoAcaoGasta(me, def)){
       toast(t(def.bonus ? 'ui.hud.acao_bonus_ja_usada' : 'ui.hud.acao_principal_ja_usada'), 'var(--orange)'); return false;
     }
+    return true;
+  }
+  if(def.escudo){
+    if(!me?.gear?.off_hand?.thorn_bond_shield){ toast(t('ui.atalhos.item_indisponivel'), 'var(--orange)'); return false; }
+    if(!GS.isMyTurn || me.alive === false || GS.gameState?.phase !== 'playing'){
+      toast(t('ui.habilidade.nao_e_sua_vez'), 'var(--orange)'); return false;
+    }
+    const restante = _recargaVinculoEscudo(me);
+    if(restante > 0){
+      toast(t('erro.tecnica_em_recarga', {tecnica:t('cat.magia.vinculo_maldito_da_dor.nome'), rodadas:restante}), 'var(--orange)'); return false;
+    }
+    if(me.action_done){ toast(t('ui.hud.acao_principal_ja_usada'), 'var(--orange)'); return false; }
     return true;
   }
   if(def.classe === 'cleric') return _clericPodeAgir(me, def.id);
@@ -35656,25 +35695,9 @@ function ativarHabilidadeDoMenu(skillId){
     return;
   }
   if(skillId === 'usar_vinculo_escudo_espinhoso'){
-    const item = me.gear?.off_hand;
-    if(!item?.thorn_bond_shield){ toast(t('ui.atalhos.item_indisponivel'), 'var(--orange)'); return; }
-    const prontaEm = Number(item.thorn_bond_ready_round || 0) || 0;
-    const rodada = Number(state.round ?? state.round_num ?? 1) || 1;
-    if(prontaEm > rodada){
-      toast(t('erro.tecnica_em_recarga', {tecnica:t('cat.magia.vinculo_maldito_da_dor.nome'), rodadas:prontaEm-rodada}), 'var(--orange)'); return;
-    }
-    const pos = me.pos || [0,0];
-    // Escondido nas sombras não entra na lista: além de o servidor recusar,
-    // a lista revelaria onde ele está.
-    const alvos = (state.monsters || []).filter(m => m && m.hp > 0 && m.pos
-      && !_monstroOcultadoParaJogador(m)
-      && GS.hasLineOfSight(state, pos[0], pos[1], m.pos[0], m.pos[1]));
-    if(!alvos.length){ toast(t('erro.escolha_inimigo_vivo_como_alvo'), 'var(--orange)'); return; }
     fecharMenuHabilidades();
     fecharMenuMagias();
-    const usar = targetId => send({type:'use_thorn_bond_shield', target_id:targetId});
-    if(alvos.length === 1) usar(alvos[0].id);
-    else openTargetModal(t('cat.magia.vinculo_maldito_da_dor.nome'), alvos, 'monster', usar);
+    abrirMiraAliado('vinculo_escudo');
     return;
   }
   if(skillId === 'usar_armadura_runica_barreira_arcana'

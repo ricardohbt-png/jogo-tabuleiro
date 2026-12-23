@@ -2531,6 +2531,14 @@ window.LANG_INTERFACE = {
     "pt": "Clique no inimigo que vai provocar.",
     "en": "Click the enemy you will taunt."
   },
+  "ui.aliado_mira.instrucao_vinculo": {
+    "pt": "Clique no inimigo que vai ligar a você.",
+    "en": "Click the enemy to bind to you."
+  },
+  "ui.aliado_mira.em_linha_de_visao": {
+    "pt": "em linha de visão",
+    "en": "in line of sight"
+  },
   "ui.aliado_mira.ate_casas": {
     "pt": "até {n} casas",
     "en": "up to {n} squares"
