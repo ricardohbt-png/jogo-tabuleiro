@@ -1553,19 +1553,6 @@
           }
         },
         {
-          "text": "O Olho de Arveluz volta ao Templo pesado e quente. O sacerdote o toma sem agradecer e o esconde debaixo do manto, olhando para longe.",
-          "image": "assets/story/olho_arveluz_devolvido_exequiel_ignora_herois.png",
-          "fit": "contain",
-          "requisito": {
-            "renome_min": 0,
-            "nivel_grupo_min": 0,
-            "item_id": "",
-            "fato": "elara_olho_recuperado",
-            "sem_fato": "",
-            "aventura_id": ""
-          }
-        },
-        {
           "text": "O Olho de Arveluz não está aqui. Ele sobe a serra, para o norte, numa caravana que não pede licença a ninguém.",
           "image": "assets/story/elara_ramo_a_praca_gilo_roupas_montanha.png",
           "fit": "contain",
@@ -1863,19 +1850,6 @@
             "nivel_grupo_min": 0,
             "item_id": "",
             "fato": "elara_ramo_b",
-            "sem_fato": "",
-            "aventura_id": ""
-          }
-        },
-        {
-          "text": "O Olho de Arveluz volta ao Templo pesado e quente. O sacerdote o toma sem agradecer e o esconde debaixo do manto, olhando para longe.",
-          "image": "assets/story/olho_arveluz_devolvido_exequiel_ignora_herois.png",
-          "fit": "contain",
-          "requisito": {
-            "renome_min": 0,
-            "nivel_grupo_min": 0,
-            "item_id": "",
-            "fato": "elara_olho_recuperado",
             "sem_fato": "",
             "aventura_id": ""
           }

@@ -115,9 +115,7 @@ class ObjetivosTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn(a["id"], r.corpses)
         await r._check_objectives()
         self.assertTrue({M.F_ROTA, M.F_OLHO} <= r.fatos)
-        novos = [r.chests[i] for i in set(r.chests) - baus0]
-        ids = [it.get("id") for b in novos for it in (b.get("items") or [])]
-        self.assertIn("olho_de_arveluz", ids)
+        self.assertTrue(r._grupo_tem_item("olho_de_arveluz"), "o Olho vai direto para a bolsa de um herói")
 
     async def test_assassino_foge_por_arma(self):
         r, a, baus0 = await self._caravana()
@@ -146,8 +144,8 @@ class FinalComRotaTests(unittest.TestCase):
         b = S._story_beat("fim:x", [GG.outro_rota()], r._requisito_do_slide)
         return " || ".join(sl.get("text", "") for sl in b["slides"])
 
-    def test_com_a_rota_o_olho_volta_ao_templo_sem_ela_nao(self):
-        self.assertIn("volta ao Templo", self.texto(True))
+    def test_com_a_rota_o_final_nao_diz_que_o_olho_esta_longe(self):
+        self.assertNotIn("volta ao Templo", self.texto(True))
         self.assertNotIn("não está aqui", self.texto(True))
         self.assertIn("não está aqui", self.texto(False))
 

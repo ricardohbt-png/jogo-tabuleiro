@@ -1068,6 +1068,14 @@ window.LANG_ERROS = {
     "pt": "Item favorito: tire a estrela (Alt+clique) para poder vendê-lo.",
     "en": "Favorite item: remove the star (Alt+click) before selling it."
   },
+  "erro.item_de_missao_nao_pode_vender": {
+    "pt": "Este item pertence à história e não pode ser vendido.",
+    "en": "This item belongs to the story and cannot be sold."
+  },
+  "erro.abra_espaco_para_item_de_missao": {
+    "pt": "Abra espaço na bolsa antes: este item não pode ser deixado para trás.",
+    "en": "Make room in your bag first: this item cannot be left behind."
+  },
   "erro.item_favorito_nao_pode_largar": {
     "pt": "Item favorito: tire a estrela (Alt+clique) para poder largá-lo.",
     "en": "Favorite item: remove the star (Alt+click) before dropping it."

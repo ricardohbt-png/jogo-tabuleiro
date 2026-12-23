@@ -1010,6 +1010,10 @@ def _cena_vazia(nome="Nova cena"):
     return {"nome": str(nome)[:60], "background": "", "art_ratio": 1.5,
             "mode": "individual", "mask": "", "slots": []}
 
+# Itens de história: não se vendem e, ganhos numa masmorra ou conversa, vão direto para a bolsa.
+ITENS_DE_MISSAO = frozenset({"olho_de_arveluz"})
+
+
 def _clean_scene_conversations(raw, fallback=""):
     """Conversa base + ramificações desbloqueáveis de um NPC de uma cena."""
     rows = raw if isinstance(raw, list) else []
@@ -1032,6 +1036,12 @@ def _clean_scene_conversations(raw, fallback=""):
                   if isinstance(x, str) and str(x).strip() and len(str(x).strip()) <= 100][:6]
         if extras:
             efeito["fatos"] = extras
+        # Entrega de um item de missão e a cena que ela mostra (também opcionais).
+        entregue = str(effect.get("consumir_item") or "").strip()[:100]
+        if entregue:
+            efeito["consumir_item"] = entregue
+        if isinstance(effect.get("cena"), dict):
+            efeito["cena"] = effect["cena"]     # higienizada ao exibir (_clean_story_field)
         entrada = {"id":cid, "texto":text, "requisito":_clean_requirement(row.get("requisito")),
                    "efeito":efeito,
                    "uma_vez": bool(row.get("uma_vez", True))}
@@ -23281,6 +23291,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
         if self._item_favorito(self._item_do_slot_de_venda(p, item_slot)):
             await self.send_to(pid, {"type": "error", "msg": T("erro.item_favorito_nao_pode_vender")}); return
+        a_venda = self._item_do_slot_de_venda(p, item_slot)
+        if isinstance(a_venda, dict) and a_venda.get("id") in ITENS_DE_MISSAO:
+            await self.send_to(pid, {"type": "error", "msg": T("erro.item_de_missao_nao_pode_vender")}); return
 
         log = ""
 
@@ -24158,6 +24171,34 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 if isinstance(item, dict) and item.get("id") == item_id: return True
         return False
 
+    def _herois_por_preferencia(self, pid):
+        """Heróis do grupo, com `pid` na frente."""
+        return sorted((p for p in self.players.values() if not p.get("is_master")),
+                      key=lambda p: p.get("id") != pid)
+
+    def _entregar_item_de_missao(self, item, pid=None):
+        """Põe um item de missão direto num herói vivo (quem falou primeiro). None se ninguém tem onde."""
+        for p in self._herois_por_preferencia(pid):
+            if p.get("alive") and self._route_acquired_item(p, deepcopy(item)) != "full":
+                return p
+        return None
+
+    def _consumir_item_do_grupo(self, item_id, pid):
+        """Tira UMA cópia do item da bolsa ou do equipamento de alguém do grupo."""
+        for p in self._herois_por_preferencia(pid):
+            bag = p.get("bag") or []
+            for i, item in enumerate(bag):
+                if isinstance(item, dict) and item.get("id") == item_id:
+                    bag.pop(i)
+                    return True
+        for p in self._herois_por_preferencia(pid):
+            for slot, item in (p.get("gear") or {}).items():
+                if isinstance(item, dict) and item.get("id") == item_id:
+                    p["gear"][slot] = None
+                    self._apply_gear_effect(p, item, False)
+                    return True
+        return False
+
     def _requisito_do_slide(self, raw):
         """Condição de um slide de história (ver `_story_beat`): vale o mesmo vocabulário dos
         requisitos de destino. É avaliada na hora de montar o beat, com o grupo como está."""
@@ -24597,11 +24638,21 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not ok:
             await self.send_to(pid, {"type":"error", "msg": T("erro.conversa_bloqueada_requer", motivos=reasons)}); return
         # Antes dos efeitos: a regra da pista olha o que o grupo ainda não sabe.
+        effect = conversation.get("efeito") or {}
+        # Item de missão recebido numa conversa não pode se perder com a bolsa cheia: recusa antes.
+        recebido = str(effect.get("item_id") or "").strip()
+        destino_missao = None
+        if recebido in ITENS_DE_MISSAO:
+            destino_missao = self._entregar_item_de_missao(_DUNGEON_ITEM_CATALOG[recebido], pid)
+            if destino_missao is None:
+                await self.send_to(pid, {"type": "error", "msg": T("erro.abra_espaco_para_item_de_missao")}); return
+        entregue = str(effect.get("consumir_item") or "").strip()
+        if entregue and not self._consumir_item_do_grupo(entregue, pid):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.requisito.item_chave", item=entregue)}); return
         if key not in self.caderno_pistas and (
                 conversation.get("anotacao") or conversation.get("rumor")
                 or self._conversa_tem_pista(conversation, self._fatos_que_abrem())):
             self.caderno_pistas.append(key)
-        effect = conversation.get("efeito") or {}
         bonus = int(effect.get("renome", 0) or 0)
         if bonus:
             self.renome = max(0, self.renome + bonus)
@@ -24613,7 +24664,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         item_id = str(effect.get("item_id") or "").strip()
         item_note = ""
         item_acquired = False
-        if item_id:
+        if destino_missao is not None:
+            item = _DUNGEON_ITEM_CATALOG[item_id]
+            item_acquired = True
+            item_note = f" {item.get('emoji', '📦')} Recebeu **{item.get('name', item_id)}**."
+        elif item_id:
             item = _DUNGEON_ITEM_CATALOG.get(item_id)
             if item:
                 route = self._route_acquired_item(self.players[pid], deepcopy(item))
@@ -24623,6 +24678,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.gm_say(T("narracao.npc_fala", npc=slot.get("name", "NPC"), texto=conversation["texto"],
               renome=T("narracao.npc_renome", bonus=f"{bonus:+d}") if bonus else "",
               item_note=item_note))
+        if effect.get("cena"):
+            self._story_encadeada = _story_beat(
+                f"cena:{key}", [_clean_story_field(effect["cena"])], self._requisito_do_slide)
         self._checkpoint_savegame()
         await self.push_state_or_city()
         # O fato/item já foi aplicado e a cidade atualizada antes de abrir a cena.
@@ -67300,7 +67358,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         for it in (reward.get("items") or []):
             idef = self._resolve_reward_item(it.get("id"))
             if idef:
-                loot_acc.append(idef)
+                # Item de missão vai direto para a bolsa: num baú esquecido ele se perderia.
+                if not (idef.get("id") in ITENS_DE_MISSAO and self._entregar_item_de_missao(idef)):
+                    loot_acc.append(idef)
                 # O DICT, não o nome pronto: assim o nome_item o resolve no
                 # idioma de quem lê, em vez de cravar o português na frase.
                 itens_nomes.append(nome_item(idef))

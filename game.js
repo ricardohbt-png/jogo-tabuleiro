@@ -4003,11 +4003,13 @@ function _renderSellItems(mode){
         <div class="shop-item-desc">${_itemDesc(item)} • <span style="color:var(--text3)">${tag}</span></div>
       </div>
       <span class="shop-item-price" style="color:var(--green);">+💰 ${sp}</span>
-      ${item.favorito
+      ${item.id === 'olho_de_arveluz'
+        ? `<span class="shop-item-price" title="${_esc(t('erro.item_de_missao_nao_pode_vender'))}">🔒</span>`
+        : item.favorito
         ? `<span class="shop-item-price" title="${_esc(t('ui.inv.favorito_nao_vende'))}">⭐</span>`
         : `<button class="btn-buy" style="background:var(--green);color:#000;"
         onclick="sellItem('${slot}')" data-i18n="ui.item.vender">Vender</button>`}
-      ${(!item.favorito&&total!=null&&qtd>1)
+      ${(!item.favorito&&item.id!=='olho_de_arveluz'&&total!=null&&qtd>1)
         ? `<button class="btn-buy" style="background:var(--green);color:#000;" title="${_esc(t('ui.loja.vender_todas_titulo',{n:qtd,preco:total}))}"
         onclick="sellItem('${slot}_todos')">${t('ui.loja.vender_todas',{n:qtd,preco:total})}</button>` : ''}
     </div>`).join('');
