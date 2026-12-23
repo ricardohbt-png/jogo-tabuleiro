@@ -142,6 +142,57 @@ async def main():
     check("cada vez do servo baixa 1", a["ability_cooldowns"] == {"x": 1}
           and a["monster_ability_cooldowns"] == {"y": 0}, f"{a['ability_cooldowns']} {a['monster_ability_cooldowns']}")
 
+    print("\n[5] O ataque do servo nunca some depois de erros seguidos")
+    def falhar_duas_vezes(r, atacante, alvo, atk):
+        for _ in range(2):
+            r._monster_note_attack_outcome(atacante, {"kind": "monster", "obj": alvo}, atk, False, effective=False)
+
+    r, a, alvo, errs = await servo("orc", dist=1)
+    falhar_duas_vezes(r, a, alvo, a["attacks"][0])
+    usados = espiar_ataques(r)
+    await r.handle_atacar_animado("m", a["id"], alvo["id"])
+    check("servo ataca mesmo depois de errar duas vezes", not errs and usados, f"{errs} {usados}")
+
+    r, a, alvo, errs = await servo("orc", dist=1)
+    alvo["resistances"] = [{"type": S.DMG_PHYSICAL, "reduction": 99}]
+    usados = espiar_ataques(r)
+    await r.handle_atacar_animado("m", a["id"], alvo["id"])
+    check("servo ordenado ataca mesmo um alvo resistente", not errs and usados, f"{errs} {usados}")
+
+    r, a, alvo, errs = await servo("orc", dist=1)
+    alvo["altura"] = 6
+    usados = espiar_ataques(r)
+    await r.handle_atacar_animado("m", a["id"], alvo["id"])
+    check("alvo alto demais é recusado sem gastar o ataque",
+          errs and not usados and not a.get("acted"), f"{errs} {usados} {a.get('acted')}")
+
+    r, a, alvo, errs = await servo("goblin_arqueiro")
+    a.update(cego=True, bloqueia_distancia=True)
+    usados = espiar_ataques(r)
+    await r.handle_atacar_animado("m", a["id"], alvo["id"])
+    check("servo cego não perde o ataque tentando atirar",
+          errs and not usados and not a.get("acted"), f"{errs} {usados} {a.get('acted')}")
+
+    print("\n[6] Monstro da IA: não desiste de atacar")
+    def ia(ataques, dist=1):
+        m = make_monster(defn("orc"), r.rooms[0]); m.update(pos=[8, 8], attacks=ataques)
+        h = r.players["m"]; h.update(pos=[8 + dist, 8], hp=999, max_hp=999)
+        return m, h
+    garra = {"name": "Garra", "damage": "1d4", "atk_bonus": 2}
+    mordida = {"name": "Mordida", "damage": "1d4", "atk_bonus": 2}
+    for nome, ataques, esperado in (("só um ataque: insiste", [garra], ["Garra"]),
+                                    ("tem outro: troca", [garra, mordida], ["Mordida"])):
+        r, a, alvo, errs = await servo("orc", dist=1)
+        m, h = ia(ataques)
+        falhar_duas_vezes(r, m, h, garra)
+        usados = espiar_ataques(r)
+        await r._monster_execute_attacks(m, {"kind": "player", "obj": h})
+        check(nome, usados == esperado, str(usados))
+    r.round_num += 2
+    usados.clear()
+    await r._monster_execute_attacks(m, {"kind": "player", "obj": h})
+    check("passada a rodada, volta a tentar o ataque", usados == ["Garra", "Mordida"], str(usados))
+
     print(f"\n{PASS} passaram, {FAIL} falharam")
     sys.exit(1 if FAIL else 0)
 
