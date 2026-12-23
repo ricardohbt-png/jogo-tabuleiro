@@ -927,7 +927,7 @@ const GS = (() => {
 
   // Alvos de uma habilidade de contato (Imposição, Purificação, Ressurreição): mesma regra de `_no_raio`
   // no servidor (distância com o custo do desnível, SEM linha de visão).
-  function planoAliado(state, me, { raio = 1, semSelf = false, mortos = false, refens = false, semAprendizes = false } = {}) {
+  function planoAliado(state, me, { raio = 1, semSelf = false, mortos = false, refens = false, semAprendizes = false, soHerois = false } = {}) {
     const res = { casas: [], alvos: [] };
     if (!state?.tiles || !me?.pos) return res;
     const semLimite = !Number.isFinite(raio);   // qualquer distância: só as casas dos alvos são pintadas
@@ -943,7 +943,8 @@ const GS = (() => {
       }
     }
     const candidatos = (state.players || []).filter(a => a && (mortos ? a.alive === false : a.alive)
-      && !(semAprendizes && a.training_ally));
+      && !(semAprendizes && a.training_ally)
+      && !(soHerois && !(a.class_id && !a.is_master && !a.test_hero && !a.training_ally)));
     if (refens) candidatos.push(...refensNoMapa(state).filter(pr => pr.freed && pr.alive !== false));
     for (const a of candidatos) {
       if (!a.pos || a.pos[0] < 0) continue;

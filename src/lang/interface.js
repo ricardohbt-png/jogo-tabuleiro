@@ -2567,6 +2567,22 @@ window.LANG_INTERFACE = {
     "pt": "Escolha um alvo marcado.",
     "en": "Pick a marked target."
   },
+  "ui.aliado_mira.instrucao_pocao": {
+    "pt": "Clique em quem vai receber (vale você).",
+    "en": "Click who receives it (you count)."
+  },
+  "ui.aliado_mira.acao_bonus": {
+    "pt": "ação bônus",
+    "en": "bonus action"
+  },
+  "ui.aliado_mira.acao_principal": {
+    "pt": "ação principal",
+    "en": "main action"
+  },
+  "ui.aliado_mira.item_so_turno": {
+    "pt": "Só na sua vez, na masmorra.",
+    "en": "Only on your turn, in the dungeon."
+  },
   "ui.aliado_mira.cancelada": {
     "pt": "Habilidade cancelada",
     "en": "Ability cancelled"
@@ -6141,10 +6157,6 @@ window.LANG_INTERFACE = {
   "ui.item.efeito.temp_atk": {
     "en": "Temporary attack",
     "pt": "Ataque temporário"
-  },
-  "ui.item.escolha_o_alvo_consumivel": {
-    "en": "{icone} {nome} — Choose the target",
-    "pt": "{icone} {nome} — Escolha o alvo"
   },
   "ui.item.escolha_peca_reparar": {
     "en": "🧰 Repair kit — Choose a damaged weapon, armor or shield",
