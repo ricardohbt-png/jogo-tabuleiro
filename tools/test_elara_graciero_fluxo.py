@@ -155,8 +155,7 @@ class ObjetivosTests(unittest.IsolatedAsyncioTestCase):
         r = await self._cumpre_praca("elara_graciero_praca_pedra.json")
         self.assertTrue({R.F_GILO_MORREU, M.F_VIU_MORRER, R.F_OLHO} <= r.fatos)
         self.assertNotIn(R.F_DICA_MONTANHA, r.fatos)
-        itens = [i.get("id") for bau in r.chests.values() for i in bau.get("items", [])]
-        self.assertIn(F.ID_OLHO, itens)
+        self.assertTrue(r._grupo_tem_item(F.ID_OLHO), "o Olho vai direto para a bolsa de um herói")
 
     async def test_praca_morta_so_grava_a_morte(self):
         r = await self._cumpre_praca("elara_graciero_praca_morta.json")
@@ -203,7 +202,7 @@ class FinalTests(unittest.TestCase):
             n += 1
             self.assertIn("Elara", t)
             self.assertIn("muito maior", t, "o fecho de mistério sempre sai")
-            self.assertEqual("volta ao Templo" in t, olho)
+            self.assertNotIn("volta ao Templo", t, "a devolução é na conversa do Templo")
             self.assertEqual("não está aqui" in t, not olho)
             self.assertEqual("sobe a serra" in t, not olho and R.F_RAMO_A in ramo)
             self.assertEqual("o que sobrou do Gilo" in t, not olho and R.F_RAMO_B in ramo)
@@ -215,12 +214,11 @@ class FinalTests(unittest.TestCase):
             self.assertEqual("para outro lado" in t, R.F_TRAIU in bardo)
         self.assertEqual(n, 48)
 
-    def test_olho_recuperado_fora_da_bolsa_ainda_volta_ao_templo(self):
+    def test_olho_recuperado_nao_diz_que_ele_esta_longe(self):
         """Relato do autor: o Olho foi recuperado, mas no final não estava na bolsa (Refúgio, outro herói)
         e o slide dizia que ele subiu a serra. O final segue a marca de história, não o inventário."""
         for ramo in (R.F_RAMO_A, R.F_RAMO_B):
             t = self.texto({ramo}, ("warrior",), True)
-            self.assertIn("volta ao Templo", t)
             self.assertNotIn("não está aqui", t)
 
 

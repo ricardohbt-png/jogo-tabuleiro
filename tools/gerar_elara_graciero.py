@@ -141,10 +141,9 @@ SLIDES_FINAIS = [
      "agradecendo calada.", {"fato": F_RAMO_B, "image": "elara_mansao_porao_resgate.png"}),
     # O Olho segue a MARCA de história, não o inventário: as três formas de recuperá-lo (rota da montanha,
     # Praça da pedra e os pertences do Gilo) gravam F_OLHO, e o item pode estar no Refúgio ou com outro herói
-    # na hora do final. Sem ele, o destino do Olho depende do ramo: no A ele subiu a serra com a caravana; no B
+    # na hora do final. A devolução ao Templo NÃO é slide do final: é a conversa `elara_entregar_olho` do
+    # Exequiel (gerar_campanha_elara.py), que consome o item. Sem o Olho, o destino do Olho depende do ramo: no A ele subiu a serra com a caravana; no B
     # ficou em Graciero, com o que sobrou do Gilo.
-    ("O Olho de Arveluz volta ao Templo pesado e quente. O sacerdote o toma sem agradecer e o esconde "
-     "debaixo do manto, olhando para longe.", {"fato": F_OLHO, "image": "olho_arveluz_devolvido_exequiel_ignora_herois.png"}),
     ("O Olho de Arveluz não está aqui. Ele sobe a serra, para o norte, numa caravana que não pede licença a "
      "ninguém.", {"fato": F_RAMO_A, "sem_fato": F_OLHO, "image": "elara_ramo_a_praca_gilo_roupas_montanha.png"}),
     ("O Olho de Arveluz não está aqui. Ficou em Graciero, entre o que sobrou do Gilo, e alguém na cidade "

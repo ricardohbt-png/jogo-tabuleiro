@@ -1515,6 +1515,10 @@ Um slide de `intro`/`outro`/`outro_rota` aceita `video` (`.mp4`/`.webm` em `asse
 
 **Praça viva:** a morte do Gilo passou do encerramento para a abertura de `elara_graciero_praca_viva` (`intro_gilo()` em `tools/gerar_elara_graciero.py`), porque ele morre antes do combate. São 5 slides em ordem: chegada, susto, cerco com as últimas palavras, queda e roupas no chão, terminando com os escorpiões voltando às grades, onde o mapa os coloca. O vídeo original é só 4 quadros parados com dissolvências de 1/3 s, então `tools/gerar_gilo_cenas.py` o corta em clipes lentos (`assets/story/gilo_cena_*`) e põe no meio o retrato do cerco; a imagem de cada slide é a cena de onde o clipe parte, para a troca não piscar. As palavras variam por ramo: `elara_ramo_a` tem a pista da montanha; sem ele o Gilo aperta o embrulho, porque no ramo B o Olho ainda está com ele. As cenas não levam condição: `elara_viu_gilo_morrer` só é gravado ao vencer a praça, e quem chega tarde já vai para a Praça morta. A fala `pracav_ultimas` saiu do mapa e `pracav_silencio` só anuncia as garras. Testes: `python -X utf8 tools/test_video_historia.py` e `node tools/test_video_historia_cliente.js`.
 
+### O Olho de Arveluz volta ao Templo (2026-12-23)
+
+A devolução **não é slide do final**: é a conversa `elara_entregar_olho` do Exequiel (cena `templo_alva`), que só existe enquanto alguém do grupo carrega o item (bolsa ou equipado). Entregar tira UMA cópia (`efeito.consumir_item`), grava `elara_olho_devolvido` e mostra a cena (`efeito.cena`, mesmo formato dos slides). `ITENS_DE_MISSAO` (`server.py`; espelho na lista de venda do `game.js`): não se vende, e quando ganho em objetivo ou conversa vai direto para a bolsa de um herói (num baú esquecido se perderia). Teste: `python -X utf8 tools/test_entrega_olho.py`.
+
 ### O Resgate de Elara — rota do Olho (2026-10-22)
 
 Plano `docs/superpowers/plans/2026-10-22-campanha-elara-parte5-olho.md`. Fecha a campanha (planos 1–5). Gerador

@@ -65,6 +65,26 @@ def _req(**campos):
     return S._clean_requirement(campos)
 
 
+OLHO = "olho_de_arveluz"
+F_OLHO_DEVOLVIDO = "elara_olho_devolvido"
+
+
+def conversa_entregar_olho():
+    """Só existe enquanto alguém do grupo carrega o Olho; entregar tira o item e mostra a cena."""
+    c = _conversa("elara_entregar_olho",
+                  "Isso que vocês trazem... é o Olho de Arveluz? Entreguem-no a mim, depressa.",
+                  _req(item_id=OLHO, sem_fato=F_OLHO_DEVOLVIDO), fato=F_OLHO_DEVOLVIDO)
+    c["efeito"]["consumir_item"] = OLHO
+    c["efeito"]["cena"] = {"slides": [{
+        "text": "O Olho de Arveluz volta ao Templo pesado e quente. O sacerdote o toma sem agradecer e o "
+                "esconde debaixo do manto, olhando para longe.",
+        "image": "assets/story/olho_arveluz_devolvido_exequiel_ignora_herois.png", "fit": "contain"}]}
+    c["pista"] = "sempre"
+    c["anotacao"] = "Temos o Olho de Arveluz. Ele precisa voltar ao Templo de Alva e Luz."
+    c["rumor"] = "No Templo de Alva e Luz, Exequiel pergunta a todo viajante por uma relíquia perdida."
+    return c
+
+
 def _conversa(cid, texto, requisito=None, fato="", uma_vez=True):
     return {"id": cid, "texto": texto, "requisito": requisito or _req(),
             "efeito": {"renome": 0, "fato": fato, "item_id": ""}, "uma_vez": uma_vez}
@@ -73,6 +93,7 @@ def _conversa(cid, texto, requisito=None, fato="", uma_vez=True):
 def conversas_templo():
     """Conversas do Exequiel. Texto autoral em português; nada dos nomes por trás da rede."""
     return [
+        conversa_entregar_olho(),
         _conversa(
             "elara_pedido",
             "Servas do Templo foram levadas esta noite, mais de uma dezena, entre elas Elara, irmã "
