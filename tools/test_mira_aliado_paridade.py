@@ -108,6 +108,9 @@ async def caso(nome, habilidade, prep, alvo="al", classe=None, **extra):
     elif habilidade == "tecnica":
         await r.handle_usar_tecnica("eu", extra["tecnica"], alvo)
         servidor, detalhe = not r.erros, r.erros
+    elif habilidade == "vinculo":
+        await r.handle_use_thorn_bond_shield("eu", {"target_id": alvo})
+        servidor, detalhe = not r.erros, r.erros
     elif habilidade == "protetor":
         await r.handle_protetor("eu", {"target_id": alvo})
         servidor, detalhe = not r.erros, r.erros
@@ -314,6 +317,53 @@ async def montar_tecnicas():
                            alvo="m1" if tipo == "monstro_adjacente" else "al", **extra)
 
 
+async def montar_vinculo():
+    paredes = [(8, 6), (8, 7), (5, 5)]
+    elev = {(5, 6): 1, (7, 5): 2, (6, 9): 3}
+    escudo = dict(next(i for i in S.SHOP_ARMORS if i["id"] == "escudo_grande_vinculo_espinhoso"), item_slot="off_hand")
+    grande = next(v["type"] for v in S.MONSTER_DEFS if v.get("size") == [2, 2] and not v.get("oriented"))
+
+    def com_escudo(prep, links=(), pronta=0):
+        def f(r):
+            prep(r)
+            item = copy.deepcopy(escudo); item["thorn_bond_ready_round"] = pronta
+            r.players["eu"]["gear"]["off_hand"] = item
+            r.players["eu"]["vinculos_malditos_dor"] = []
+            for mid, expira in links:
+                if mid not in r.monsters:
+                    r.monsters[mid] = dict(next(iter(r.monsters.values())), id=mid, pos=[1, 14])
+                r.players["eu"]["vinculos_malditos_dor"].append({"target_id": mid, "expira_em": expira, "duracao": 3})
+        return f
+
+    async def v(nome, prep, **kw):
+        await caso(f"vinculo {nome}", "vinculo", prep, alvo="m1", classe="warrior", esp=[], **kw)
+    for x in range(1, 16):
+        for y in range(1, 16):
+            if (x, y) == C or (x, y) in paredes:
+                continue
+            for alt in (0, 4):
+                await v(f"{x},{y} h{alt}", com_escudo(monstro((x, y), alt)), paredes=paredes, elevacoes=elev)
+            if x < 15 and y < 15:
+                await v(f"grande {x},{y}", com_escudo(monstro((x, y), 0, grande)), paredes=paredes, elevacoes=elev)
+    perto = monstro((8, 9))
+    await v("morto", com_escudo(monstro((8, 9), hp=0)))
+    await v("já ligado", com_escudo(perto, links=[("m1", 9)]))
+    await v("vínculo vencido", com_escudo(perto, links=[("m1", 3)]))
+    await v("três ligados", com_escudo(perto, links=[("a", 9), ("b", 9), ("c", 9)]))
+    await v("quatro ligados", com_escudo(perto, links=[("a", 9), ("b", 9), ("c", 9), ("d", 9)]))
+    await v("quatro, um vencido", com_escudo(perto, links=[("a", 9), ("b", 9), ("c", 9), ("d", 2)]))
+    for rodada in (3, 4):
+        await v(f"recarga até {rodada}", com_escudo(perto, pronta=rodada))
+
+    def gasto(r):
+        perto(r); r.players["eu"]["action_done"] = True
+    await v("ação gasta", com_escudo(gasto))
+
+    def faminto(r):
+        perto(r); r.players["eu"].update(fome=0, sede=0)
+    await v("sem fome nem sede", com_escudo(faminto))
+
+
 def item_de(efeito):
     for fonte in (S.SHOP_TEMPLE, S.SHOP_MERCHANT, S.SHOP_TAVERN):
         for it in (fonte.values() if isinstance(fonte, dict) else fonte):
@@ -400,6 +450,12 @@ const out = casos.map(c => {
     const a = GS.planoAliado(state, me, { raio: c.raio, semSelf: true, refens: true }).alvos.find(a => a.id === c.alvo);
     return { oferece: !!a && paga({ fome: 2, sede: 2 }) };
   }
+  if (c.habilidade === "vinculo") {
+    const item = me.gear.off_hand;
+    const a = GS.planoInimigo(state, me, { raio: Infinity, altura: false, los: true, semLigados: true }).alvos
+      .find(a => a.id === c.alvo);
+    return { oferece: !!a && !me.action_done && Number(item.thorn_bond_ready_round || 0) <= Number(state.round) };
+  }
   if (c.habilidade === "provocacao") {
     const a = GS.planoInimigo(state, me, { raio: 3, semProvocados: true }).alvos.find(a => a.id === c.alvo);
     return { oferece: !!a && paga({ fome: 3, sede: 3 }) };
@@ -422,6 +478,7 @@ def main():
     asyncio.run(montar_protetor_e_provocacao())
     asyncio.run(montar_tecnicas())
     asyncio.run(montar_pocoes())
+    asyncio.run(montar_vinculo())
     with tempfile.TemporaryDirectory() as pasta:
         dados = os.path.join(pasta, "casos.json")
         script = os.path.join(pasta, "cliente.js")
@@ -434,7 +491,7 @@ def main():
             print(saida.stderr[-3000:])
             sys.exit(1)
         cliente = json.loads(saida.stdout.strip().splitlines()[-1])
-    for hab in ("cura", "imposicao", "purificacao", "ressurreicao", "protetor", "provocacao", "tecnica", "pocao"):
+    for hab in ("cura", "imposicao", "purificacao", "ressurreicao", "protetor", "provocacao", "tecnica", "pocao", "vinculo"):
         meus = [(c, k) for c, k in zip(CASOS, cliente) if c["habilidade"] == hab]
         dif = [f"{c['nome']}: servidor={c['servidor']} mira={k['oferece']} {c['detalhe'][:1]}"
                for c, k in meus if c["servidor"] != k["oferece"]]

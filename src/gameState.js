@@ -961,12 +961,24 @@ const GS = (() => {
   // Inimigos ao alcance (Provocação e técnicas). Como no servidor, a distância vai até a casa de referência
   // (`pos`) da criatura, sem linha de visão; `visivel` é o filtro do que o jogador pode ver. `altura: false`
   // para quem o servidor mede sem o desnível (Pressão Constante).
-  function planoInimigo(state, me, { raio = 3, visivel = () => true, altura = true, semProvocados = false } = {}) {
+  // Vínculos da Dor ainda válidos (espelho de `_vinculos_malditos_dor_ativos`).
+  function vinculosAtivos(state, me) {
+    const rodada = Number(state?.round || 0);
+    return (me?.vinculos_malditos_dor || []).filter(v => Number(v.expira_em || 0) > rodada
+      && (state.monsters || []).some(m => m.id === v.target_id && m.hp > 0)).slice(0, 4);
+  }
+
+  function planoInimigo(state, me, { raio = 3, visivel = () => true, altura = true, semProvocados = false,
+                                     los = false, semLigados = false } = {}) {
     const res = { casas: [], alvos: [] };
     if (!state?.tiles || !me?.pos) return res;
     if (Number.isFinite(raio)) res.casas = planoAliado(state, { ...me, id: null }, { raio, semSelf: true }).casas;
+    const vinculos = semLigados ? vinculosAtivos(state, me) : [];
+    if (vinculos.length >= 4) return res;   // teto do servidor
+    const ligados = new Set(vinculos.map(v => v.target_id));
     for (const m of state.monsters || []) {
-      if (!m || !(m.hp > 0) || !m.pos) continue;
+      if (!m || !(m.hp > 0) || !m.pos || m.fosso_oculto || ligados.has(m.id)) continue;
+      if (los && !hasLineOfSight(state, me.pos[0], me.pos[1], m.pos[0], m.pos[1])) continue;
       if (semProvocados && m.provocado && (m.provocado_turnos || 0) > 0) continue;
       const custo = altura ? (custoVerticalTerreno(me.pos, _alturaDe(me), m.pos, _alturaDe(m), state) || 0) : 0;
       if (_distancia(m.pos, me.pos) > raio - custo || !visivel(m)) continue;
@@ -5406,6 +5418,7 @@ const GS = (() => {
     custoEfetivo,
     planoAliado,
     planoInimigo,
+    vinculosAtivos,
     purificacaoTipos,
     sombraDeObjetos,
     AREA_ALCANCE,

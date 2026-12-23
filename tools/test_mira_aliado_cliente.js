@@ -20,6 +20,7 @@ if (ini < 0 || fim < 0) { console.log("  ❌ bloco da mira não encontrado"); pr
 const tipos = src.slice(src.indexOf("const PURIFICACAO_TIPOS_LEWIS"), src.indexOf("];", src.indexOf("const PURIFICACAO_TIPOS_LEWIS")) + 2);
 const codigo = [tipos, funcao(src, "_podeHabHeroi"), funcao(src, "_clericPodeAgir"), funcao(src, "_tipoPurificacaoRotulo"),
   funcao(src, "_abrirPainelEscolhaPurificacao"), src.slice(ini, fim),
+  funcao(src, "ativarHabilidadeDoMenu"),
   "const CURA_STATUS_EFFECTS = ['cure_poison', 'cure_petrification', 'cure_disease'];", funcao(src, "useItem")].join("\n");
 
 // Mundo 14×5; o dono da habilidade fica em (3,2).
@@ -35,9 +36,9 @@ function mundo({ classe = "cleric", eu = {}, outros = [], refens = [], monstros 
   sock.onmessage({ data: JSON.stringify(estado) });
   const log = { envios: [], toasts: [], modais: [], status: [], sessao: null };
   const win = { matchMedia: () => ({ matches: coarse }), _spellHL: {} };
-  const G = { get gameState() { return GS.gameState; }, get me() { return GS.gameState.players[0]; }, isMyTurn: true,
+  const G = { get gameState() { return GS.gameState; }, get me() { return GS.gameState.players[0]; }, isMyTurn: true, myPid: 'eu', hasLineOfSight: GS.hasLineOfSight,
     planoCura: GS.planoCura, planoAliado: GS.planoAliado, purificacaoTipos: GS.purificacaoTipos,
-    custoEfetivo: GS.custoEfetivo, refensNoMapa: GS.refensNoMapa, planoInimigo: GS.planoInimigo, paladinDefensorRaio: () => 4,
+    custoEfetivo: GS.custoEfetivo, refensNoMapa: GS.refensNoMapa, planoInimigo: GS.planoInimigo, vinculosAtivos: GS.vinculosAtivos, paladinDefensorRaio: () => 4,
     guildCatalogFor: () => (tecnica ? [tecnica] : []), tecnicaRestante: () => restante, tecnicaPendente: () => pendente,
     itemSourceFields: o => (o ? { source: o.source } : {}),
     usarTecnica: (tid, alvo) => log.envios.push({ type: "usar_tecnica", tecnica_id: tid, target_id: alvo }), clericCuraTeto: () => 3,
@@ -46,7 +47,7 @@ function mundo({ classe = "cleric", eu = {}, outros = [], refens = [], monstros 
   const painel = [];
   const todas = new Set(tiles.flatMap((l, y) => l.map((_, x) => `${x},${y}`)));
   const ctx = {
-    _fcPanelPid: null, fecharFichaCidade: () => {},
+    _fcPanelPid: null, fecharFichaCidade: () => {}, fecharMenuHabilidades: () => {}, fecharMenuMagias: () => {},
     computeVisionSet: () => (vistas ? new Set(vistas) : todas),
     _monstroOcultadoParaJogador: m => ocultos.includes(m.id),
     _custoFomeSedeVisivel: (p, fome, sede) => ({ fome, sede }),
@@ -60,7 +61,7 @@ function mundo({ classe = "cleric", eu = {}, outros = [], refens = [], monstros 
       createElement: () => ({ style: {}, dataset: {}, querySelectorAll: () => [], querySelector: () => ({}), remove: () => {} }) },
   };
   const api = new Function(...Object.keys(ctx).filter(k => k !== "GS"), "GS",
-    codigo + "\nreturn {abrirMiraAliado, _clickTileAliado, _aliadoAoMudarEstado, _ALIADO_HABILIDADES, useItem};")(
+    codigo + "\nreturn {abrirMiraAliado, _clickTileAliado, _aliadoAoMudarEstado, _ALIADO_HABILIDADES, useItem, ativarHabilidadeDoMenu};")(
     ...Object.keys(ctx).filter(k => k !== "GS").map(k => ctx[k]), G);
   const clicar = (x, y, vezes = 1) => { for (let i = 0; i < vezes; i++) api._clickTileAliado(x, y); };
   return { ...api, log, win, painel, clicar, estado, G };
@@ -266,5 +267,36 @@ console.log("\n[10] poções em aliados (pelo useItem da bolsa)");
   m = mundo({ classe: "warrior", eu: { bag: [antidoto] }, outros: [{ id: "perto", pos: [4, 2] }] });
   m.useItem("antidoto"); m.G.me.bag = []; m._aliadoAoMudarEstado();
   check("item que saiu da bolsa fecha a mira", !m.win._modoAliado);
+}
+console.log("\n[11] Vínculo Maldito da Dor do escudo (pelo botão da habilidade)");
+{
+  const escudo = { id: "escudo", thorn_bond_shield: true, thorn_bond_ready_round: 0 };
+  const cena = (extra = {}) => mundo({ classe: "warrior", eu: { gear: { off_hand: { ...escudo } } },
+    monstros: [{ id: "a", pos: [6, 2] }, { id: "b", pos: [10, 2] }, { id: "oculto", pos: [4, 2] }],
+    ocultos: ["oculto"], ...extra });
+  const ids = m => m.win._modoAliado.plano.alvos.map(a => a.id).sort().join();
+  const usar = m => m.ativarHabilidadeDoMenu("usar_vinculo_escudo_espinhoso");
+  let m = cena(); usar(m);
+  check("abre a mira sem lista, sem o escondido", !!m.win._modoAliado && m.log.modais.length === 0 && ids(m) === "a,b");
+  m.clicar(10, 2);
+  check("o clique envia use_thorn_bond_shield",
+    JSON.stringify(m.log.envios) === '[{"type":"use_thorn_bond_shield","target_id":"b"}]' && !m.win._modoAliado);
+  m = cena({ monstros: [{ id: "a", pos: [6, 2] }] }); usar(m);
+  check("com um só alvo também espera o clique", !!m.win._modoAliado && m.log.envios.length === 0);
+  usar(m);
+  check("o mesmo botão cancela", !m.win._modoAliado);
+  m = cena({ eu: { gear: { off_hand: { ...escudo, thorn_bond_ready_round: 9 } } } }); usar(m);
+  check("em recarga: avisa e não abre", !m.win._modoAliado && m.log.toasts.length === 1);
+  m = cena({ eu: { gear: { off_hand: { ...escudo } }, action_done: true } }); usar(m);
+  check("ação gasta: avisa e não abre", !m.win._modoAliado && m.log.toasts.length === 1);
+  m = cena({ vistas: ["3,2"] }); usar(m);
+  check("fora da visão não é alvo", !m.win._modoAliado && m.log.toasts.length === 1);
+  const quatro = ["w", "x", "y", "z"].map(id => ({ target_id: id, expira_em: 9 }));
+  m = cena({ eu: { gear: { off_hand: { ...escudo } }, vinculos_malditos_dor: quatro },
+    monstros: [{ id: "a", pos: [6, 2] }, ...["w", "x", "y", "z"].map((id, i) => ({ id, pos: [8 + i, 1] }))] });
+  usar(m);
+  check("quatro vínculos: avisa o limite", !m.win._modoAliado && /ja_ligado_a_n/.test(m.log.toasts[0]));
+  m = cena(); usar(m); m.G.me.gear = {}; m._aliadoAoMudarEstado();
+  check("escudo desequipado fecha a mira", !m.win._modoAliado);
 }
 process.exit(FAIL ? 1 : 0);
