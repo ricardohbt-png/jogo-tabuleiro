@@ -101,6 +101,9 @@ async def caso(nome, habilidade, prep, alvo="al", classe=None, **extra):
     elif habilidade == "purificacao":
         await r.handle_purificacao("eu", {"target_id": alvo, "tipo": extra["tipo"]})
         servidor, detalhe = not r.erros, r.erros
+    elif habilidade == "tecnica":
+        await r.handle_usar_tecnica("eu", extra["tecnica"], alvo)
+        servidor, detalhe = not r.erros, r.erros
     elif habilidade == "protetor":
         await r.handle_protetor("eu", {"target_id": alvo})
         servidor, detalhe = not r.erros, r.erros
@@ -252,6 +255,61 @@ async def montar_protetor_e_provocacao():
             await caso(f"provoca {nm} {rec}", "provocacao", prov, alvo="m1")
 
 
+TECNICAS = {
+    "tecnica_pressao_constante": "monstro_adjacente", "tecnica_tatica_defensiva": "aliado_raio4",
+    "tecnica_ataque_coordenado": "aliado", "tecnica_oportunidade": "aliado", "tec_ex_magia_geminada": "qualquer_vivo",
+}
+
+
+async def montar_tecnicas():
+    paredes = [(8, 6), (8, 7), (5, 5)]
+    elev = {(5, 6): 1, (7, 5): 2, (6, 9): 1}
+    esperado = {i: v["alvo"] for i, v in S.GUILD_CATALOG.items() if v.get("alvo")}
+    check("o teste cobre todas as técnicas com alvo do catálogo", esperado == TECNICAS, f"{esperado}")
+    for tid, tipo in TECNICAS.items():
+        item = S.GUILD_CATALOG[tid]
+        classe = "mage" if item.get("exclusiva") else "warrior"
+        extra = dict(tecnica=tid, classe=classe, custo=[item["custo_fome"], item["custo_sede"]], tipo_alvo=tipo)
+
+        def equipa(prep, tid=tid):
+            def f(r):
+                r.players["eu"]["guild_owned"]["tecnicas"] = [tid]
+                r.players["eu"]["guild_equip"] = {"tecnica": tid, "tecnica_exclusiva": tid}
+                prep(r)
+            return f
+        for x in range(1, 13):
+            for y in range(1, 13):
+                if (x, y) == C or (x, y) in paredes:
+                    continue
+                for alt in (0, 4):
+                    kw = dict(paredes=paredes, elevacoes=elev)
+                    if tipo != "monstro_adjacente":
+                        await caso(f"{tid} aliado {x},{y} h{alt}", "tecnica", equipa(por((x, y), alt)), **kw, **extra)
+                    if tipo in ("monstro_adjacente", "qualquer_vivo"):
+                        await caso(f"{tid} monstro {x},{y} h{alt}", "tecnica", equipa(monstro((x, y), alt)),
+                                   alvo="m1", **kw, **extra)
+        if tipo != "monstro_adjacente":
+            def com_aprendiz(r):
+                ap = S.make_player("ap", "Aprendiz", "mage", 2)
+                ap.update(pos=[C[0], C[1] + 1], training_ally=True, allowed_class="mage")
+                r.training_allies = {"ap": ap}
+            await caso(f"{tid} em aprendiz", "tecnica", equipa(com_aprendiz), alvo="ap", **extra)
+        await caso(f"{tid} em si", "tecnica", equipa(por((7, 6))), alvo="eu", **extra)
+        await caso(f"{tid} em morto", "tecnica", equipa(por((7, 6), 0, **MORTO)), **extra)
+        if tipo == "monstro_adjacente":
+            await caso(f"{tid} monstro morto", "tecnica", equipa(monstro((7, 6), hp=0)), alvo="m1", **extra)
+        custo = max(item["custo_fome"], item["custo_sede"])
+        for nm, mod in (("limpo", {}), ("exausto", {"maldicoes": [{"id": "corpo_exausto", "aventuras": 0}]}),
+                        ("pesado", {"maldicao_corpo_pesado_rodadas": 2}), ("encore", {"encore_menor_ate": 9})):
+            for rec in (0, custo - 1, custo, custo + 1, custo * 2 - 1, custo * 2, custo * 2 + 2):
+                base = monstro((7, 6)) if tipo == "monstro_adjacente" else por((7, 6))
+
+                def prep(r, base=base, mod=mod, rec=rec):
+                    base(r); r.players["eu"].update(copy.deepcopy(mod), fome=rec, sede=rec)
+                await caso(f"{tid} {nm} {rec}", "tecnica", equipa(prep),
+                           alvo="m1" if tipo == "monstro_adjacente" else "al", **extra)
+
+
 NODE = r"""
 const fs = require("fs"), path = require("path");
 const raiz = process.argv[2], casos = JSON.parse(fs.readFileSync(process.argv[3], "utf8"));
@@ -275,12 +333,21 @@ const out = casos.map(c => {
     const a = GS.planoAliado(state, me, { semSelf: true, refens: true }).alvos.find(a => a.id === c.alvo);
     return { oferece: !!a && paga(GS.custoEfetivo(state, me, 3 + 2 * (c.d6 || 0), 2 + 2 * (c.d6 || 0))) };
   }
+  if (c.habilidade === "tecnica") {
+    const aliados = () => GS.planoAliado(state, me,
+      { raio: c.tipo_alvo === "aliado_raio4" ? 4 : Infinity, semSelf: true, semAprendizes: true }).alvos;
+    const inimigos = () => GS.planoInimigo(state, me,
+      { raio: c.tipo_alvo === "monstro_adjacente" ? 1 : Infinity, altura: false }).alvos;
+    const alvos = c.tipo_alvo === "monstro_adjacente" ? inimigos()
+      : c.tipo_alvo === "qualquer_vivo" ? [...aliados(), ...inimigos()] : aliados();
+    return { oferece: alvos.some(a => a.id === c.alvo) && paga(GS.custoEfetivo(state, me, c.custo[0], c.custo[1])) };
+  }
   if (c.habilidade === "protetor") {
     const a = GS.planoAliado(state, me, { raio: c.raio, semSelf: true, refens: true }).alvos.find(a => a.id === c.alvo);
     return { oferece: !!a && paga({ fome: 2, sede: 2 }) };
   }
   if (c.habilidade === "provocacao") {
-    const a = GS.planoInimigo(state, me, { raio: 3 }).alvos.find(a => a.id === c.alvo);
+    const a = GS.planoInimigo(state, me, { raio: 3, semProvocados: true }).alvos.find(a => a.id === c.alvo);
     return { oferece: !!a && paga({ fome: 3, sede: 3 }) };
   }
   if (c.habilidade === "ressurreicao") {
@@ -299,6 +366,7 @@ console.log(JSON.stringify(out));
 def main():
     asyncio.run(montar())
     asyncio.run(montar_protetor_e_provocacao())
+    asyncio.run(montar_tecnicas())
     with tempfile.TemporaryDirectory() as pasta:
         dados = os.path.join(pasta, "casos.json")
         script = os.path.join(pasta, "cliente.js")
@@ -311,7 +379,7 @@ def main():
             print(saida.stderr[-3000:])
             sys.exit(1)
         cliente = json.loads(saida.stdout.strip().splitlines()[-1])
-    for hab in ("cura", "imposicao", "purificacao", "ressurreicao", "protetor", "provocacao"):
+    for hab in ("cura", "imposicao", "purificacao", "ressurreicao", "protetor", "provocacao", "tecnica"):
         meus = [(c, k) for c, k in zip(CASOS, cliente) if c["habilidade"] == hab]
         dif = [f"{c['nome']}: servidor={c['servidor']} mira={k['oferece']} {c['detalhe'][:1]}"
                for c, k in meus if c["servidor"] != k["oferece"]]
