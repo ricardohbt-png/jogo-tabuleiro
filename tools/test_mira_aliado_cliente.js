@@ -23,7 +23,7 @@ const codigo = [tipos, funcao(src, "_podeHabHeroi"), funcao(src, "_clericPodeAgi
 
 // Mundo 14×5; o dono da habilidade fica em (3,2).
 function mundo({ classe = "cleric", eu = {}, outros = [], refens = [], monstros = [], vistas = null, ocultos = [],
-  extraMaos = false, coarse = false } = {}) {
+  extraMaos = false, coarse = false, tecnica = null, restante = 0, pendente = false } = {}) {
   const tiles = Array.from({ length: 5 }, (_, y) => Array.from({ length: 14 }, (_, x) => (y > 0 && y < 4 && x > 0 ? 1 : 0)));
   const heroi = (id, pos, extra) => ({ id, name: id, alive: true, pos, altura: 0, hp: 5, max_hp: 10, ...extra });
   const estado = { type: "game_state", tiles, explored: [], materiais: {}, rooms: [], round: 1,
@@ -36,7 +36,9 @@ function mundo({ classe = "cleric", eu = {}, outros = [], refens = [], monstros 
   const win = { matchMedia: () => ({ matches: coarse }), _spellHL: {} };
   const G = { get gameState() { return GS.gameState; }, get me() { return GS.gameState.players[0]; }, isMyTurn: true,
     planoCura: GS.planoCura, planoAliado: GS.planoAliado, purificacaoTipos: GS.purificacaoTipos,
-    custoEfetivo: GS.custoEfetivo, refensNoMapa: GS.refensNoMapa, planoInimigo: GS.planoInimigo, paladinDefensorRaio: () => 4, clericCuraTeto: () => 3,
+    custoEfetivo: GS.custoEfetivo, refensNoMapa: GS.refensNoMapa, planoInimigo: GS.planoInimigo, paladinDefensorRaio: () => 4,
+    guildCatalogFor: () => (tecnica ? [tecnica] : []), tecnicaRestante: () => restante, tecnicaPendente: () => pendente,
+    usarTecnica: (tid, alvo) => log.envios.push({ type: "usar_tecnica", tecnica_id: tid, target_id: alvo }), clericCuraTeto: () => 3,
     clericPurifTipos: () => ["veneno", "doenca", "maldicao", "petrificacao"], clericRessurNivel: () => 1,
     paladinCuraMaosExtra: () => extraMaos, paladinCuraMaosDados: () => 1 };
   const painel = [];
@@ -199,5 +201,36 @@ console.log("\n[8] Provocação");
   m = mundo({ classe: "bard", monstros: [{ id: "grande", pos: [5, 2], size: [2, 2] }] });
   m.abrirMiraAliado("provocacao"); m.clicar(6, 3);
   check("num monstro grande, qualquer quadrado vale", m.log.envios[0]?.target_id === "grande");
+}
+console.log("\n[9] técnicas da Guilda");
+{
+  const tec = (alvo, extra = {}) => ({ id: "tec", nome: "Técnica", alvo, custo_fome: 4, custo_sede: 4, ...extra });
+  const cena = (alvo, extra = {}) => mundo({ classe: "warrior", tecnica: tec(alvo),
+    outros: [{ id: "perto", pos: [4, 2] }, { id: "longe", pos: [12, 2] }, { id: "aprendiz", pos: [2, 2], training_ally: true }],
+    monstros: [{ id: "colado", pos: [3, 3], altura: 4 }, { id: "distante", pos: [10, 2] }], ...extra });
+  const ids = m => m.win._modoAliado.plano.alvos.map(a => a.id).sort().join();
+  let m = cena("monstro_adjacente"); m.abrirMiraAliado("tecnica:tec");
+  check("inimigo adjacente vale mesmo voando", ids(m) === "colado");
+  m.clicar(3, 3);
+  check("e envia usar_tecnica", m.log.envios[0]?.tecnica_id === "tec" && m.log.envios[0].target_id === "colado");
+  m = cena("aliado_raio4"); m.abrirMiraAliado("tecnica:tec");
+  check("aliado a até 4, sem o aprendiz", ids(m) === "perto");
+  m = cena("aliado"); m.abrirMiraAliado("tecnica:tec");
+  check("qualquer distância: os dois aliados", ids(m) === "longe,perto");
+  check("sem pintar o mapa inteiro", m.win._spellHL.aliado[0].length === 2);
+  m.clicar(12, 2);
+  check("aliado distante é escolhido no clique", m.log.envios[0]?.target_id === "longe");
+  m = cena("qualquer_vivo"); m.abrirMiraAliado("tecnica:tec");
+  check("2º alvo da Geminada: aliados e inimigos", ids(m) === "colado,distante,longe,perto");
+  check("inimigo marcado como alvo, aliado como beneficiado",
+    m.win._spellHL.atingidos.inimigos.length === 2 && m.win._spellHL.atingidos.beneficiadosCasas.length === 2);
+  m = cena("aliado", { restante: 3 }); m.abrirMiraAliado("tecnica:tec");
+  check("em recarga não abre", !m.win._modoAliado && m.log.toasts.length === 1);
+  m = cena("aliado", { eu: { fome: 3 } }); m.abrirMiraAliado("tecnica:tec");
+  check("sem fome não abre", !m.win._modoAliado && m.log.toasts.length === 1);
+  m = cena("aliado", { eu: { action_done: true, bonus_action_used: true } }); m.abrirMiraAliado("tecnica:tec");
+  check("técnica não depende das ações do turno", !!m.win._modoAliado);
+  m.abrirMiraAliado("tecnica:tec");
+  check("o mesmo botão cancela", !m.win._modoAliado);
 }
 process.exit(FAIL ? 1 : 0);

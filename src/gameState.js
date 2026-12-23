@@ -927,13 +927,14 @@ const GS = (() => {
 
   // Alvos de uma habilidade de contato (Imposição, Purificação, Ressurreição): mesma regra de `_no_raio`
   // no servidor (distância com o custo do desnível, SEM linha de visão).
-  function planoAliado(state, me, { raio = 1, semSelf = false, mortos = false, refens = false } = {}) {
+  function planoAliado(state, me, { raio = 1, semSelf = false, mortos = false, refens = false, semAprendizes = false } = {}) {
     const res = { casas: [], alvos: [] };
     if (!state?.tiles || !me?.pos) return res;
-    const alcanca = (pos, altura) =>
+    const semLimite = !Number.isFinite(raio);   // qualquer distância: só as casas dos alvos são pintadas
+    const alcanca = (pos, altura) => semLimite ||
       _distancia(pos, me.pos) <= raio - (custoVerticalTerreno(me.pos, _alturaDe(me), pos, altura, state) || 0);
     const casas = new Set();
-    for (let y = me.pos[1] - raio; y <= me.pos[1] + raio; y++) {
+    for (let y = me.pos[1] - raio; !semLimite && y <= me.pos[1] + raio; y++) {
       for (let x = me.pos[0] - raio; x <= me.pos[0] + raio; x++) {
         const casa = state.tiles[y]?.[x];
         if (casa === undefined || casa === 0) continue;
@@ -941,7 +942,8 @@ const GS = (() => {
         if (alcanca([x, y], 0)) casas.add(`${x},${y}`);
       }
     }
-    const candidatos = (state.players || []).filter(a => a && (mortos ? a.alive === false : a.alive));
+    const candidatos = (state.players || []).filter(a => a && (mortos ? a.alive === false : a.alive)
+      && !(semAprendizes && a.training_ally));
     if (refens) candidatos.push(...refensNoMapa(state).filter(pr => pr.freed && pr.alive !== false));
     for (const a of candidatos) {
       if (!a.pos || a.pos[0] < 0) continue;
@@ -955,15 +957,17 @@ const GS = (() => {
     return res;
   }
 
-  // Inimigos ao alcance (Provocação). Como no servidor, a distância vai até a casa de referência (`pos`)
-  // da criatura, sem linha de visão; `visivel` é o filtro do que o jogador pode ver.
-  function planoInimigo(state, me, { raio = 3, visivel = () => true } = {}) {
+  // Inimigos ao alcance (Provocação e técnicas). Como no servidor, a distância vai até a casa de referência
+  // (`pos`) da criatura, sem linha de visão; `visivel` é o filtro do que o jogador pode ver. `altura: false`
+  // para quem o servidor mede sem o desnível (Pressão Constante).
+  function planoInimigo(state, me, { raio = 3, visivel = () => true, altura = true, semProvocados = false } = {}) {
     const res = { casas: [], alvos: [] };
     if (!state?.tiles || !me?.pos) return res;
-    res.casas = planoAliado(state, { ...me, id: null }, { raio, semSelf: true }).casas;
+    if (Number.isFinite(raio)) res.casas = planoAliado(state, { ...me, id: null }, { raio, semSelf: true }).casas;
     for (const m of state.monsters || []) {
-      if (!m || !(m.hp > 0) || !m.pos || (m.provocado && (m.provocado_turnos || 0) > 0)) continue;
-      const custo = custoVerticalTerreno(me.pos, _alturaDe(me), m.pos, _alturaDe(m), state) || 0;
+      if (!m || !(m.hp > 0) || !m.pos) continue;
+      if (semProvocados && m.provocado && (m.provocado_turnos || 0) > 0) continue;
+      const custo = altura ? (custoVerticalTerreno(me.pos, _alturaDe(me), m.pos, _alturaDe(m), state) || 0) : 0;
       if (_distancia(m.pos, me.pos) > raio - custo || !visivel(m)) continue;
       const corpo = monsterTiles(m).map(([x, y]) => `${x},${y}`);
       res.alvos.push({ id: m.id, name: m.name, emoji: m.emoji, hp: m.hp, max_hp: m.max_hp,

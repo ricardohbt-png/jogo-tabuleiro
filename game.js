@@ -22647,9 +22647,8 @@ const _ALIADO_HABILIDADES = {
     plano(modo, me){
       const paga = _temRecursos(me, { fome: 3, sede: 3 });
       // Só o que o jogador enxerga: a mira não pode revelar quem está atrás da parede.
-      const vistas = computeVisionSet(GS.gameState, me);
       const base = GS.planoInimigo(GS.gameState, me, { raio: 3,
-        visivel: m => !_monstroOcultadoParaJogador(m) && vistas.has(`${m.pos[0]},${m.pos[1]}`) });
+        visivel: _inimigoVisivelFiltro(me), semProvocados: true });
       return { custo: _custoFomeSedeVisivel(me, 3, 3), camadas: _camadasAliado(base.casas, paga),
         alvos: base.alvos.map(a => ({ ...a, paga, destaque: true })) };
     },
@@ -22682,9 +22681,65 @@ const _ALIADO_HABILIDADES = {
 // Protetor e Provocação gastam a ação bônus; as demais, a principal.
 function _aliadoAcaoGasta(me, def){ return !!(def.bonus ? me.bonus_action_used : me.action_done); }
 
+// ── Técnicas da Guilda com alvo: a mesma mira, com a regra de cada tipo de alvo do catálogo ──
+const _TECNICA_ALVOS = ['monstro_adjacente', 'aliado_raio4', 'aliado', 'qualquer_vivo'];
+
+function _inimigoVisivelFiltro(me){
+  const vistas = computeVisionSet(GS.gameState, me);
+  return m => !_monstroOcultadoParaJogador(m) && vistas.has(`${m.pos[0]},${m.pos[1]}`);
+}
+
+function _defTecnica(tid){
+  const cat = (GS.guildCatalogFor(GS.me?.class_id) || []).find(x => x.id === tid);
+  if(!cat || !_TECNICA_ALVOS.includes(cat.alvo)) return null;
+  const tipo = cat.alvo;
+  const inimigo = tipo === 'monstro_adjacente';
+  return {
+    tecnica: tid, inimigo, misto: tipo === 'qualquer_vivo',
+    titulo: () => `${cat.icon || '⚔️'} ${cat.nome}`,
+    instrucao: () => t('ui.aliado_mira.tecnica.' + tipo),
+    semAlvo: () => t(inimigo ? 'ui.hud.nenhum_inimigo_adjacente'
+      : tipo === 'aliado_raio4' ? 'ui.hud.sem_aliado_raio4' : tipo === 'aliado' ? 'ui.hud.sem_aliado' : 'ui.hud.sem_alvo'),
+    semRecursos: () => t('ui.cura_mira.sem_recursos'),
+    plano(modo, me){
+      const custo = GS.custoEfetivo(GS.gameState, me, cat.custo_fome || 0, cat.custo_sede || 0);
+      const paga = _temRecursos(me, custo);
+      const aliados = () => GS.planoAliado(GS.gameState, me,
+        { raio: tipo === 'aliado_raio4' ? 4 : Infinity, semSelf: true, semAprendizes: true });
+      const inimigos = () => GS.planoInimigo(GS.gameState, me,
+        { raio: inimigo ? 1 : Infinity, altura: false, visivel: _inimigoVisivelFiltro(me) });
+      const partes = inimigo ? [inimigos()] : tipo === 'qualquer_vivo' ? [aliados(), inimigos()] : [aliados()];
+      const alvos = partes.flatMap(p => p.alvos).map(a => ({ ...a, paga, destaque: true }));
+      const casas = new Set(partes.flatMap(p => p.casas));
+      alvos.forEach(a => (a.corpo || [a.casa]).forEach(k => casas.add(k)));
+      return { custo, camadas: _camadasAliado([...casas], paga), alvos };
+    },
+    legenda: modo => _legendaCusto(_ALIADO_CORES[0], cat.nome, modo.plano.custo) + _legendaSemRecursos(),
+    descricao: (modo, me, alvo) => `${_curaTextoCusto(modo.plano.custo)} · PV ${alvo.hp}/${alvo.max_hp}`,
+    enviar: (modo, alvo) => GS.usarTecnica(tid, alvo.id),
+  };
+}
+
+function _defMira(hab){
+  return hab.startsWith('tecnica:') ? _defTecnica(hab.slice(8)) : _ALIADO_HABILIDADES[hab];
+}
+
+// Ainda pode ser usada? (ação não gasta e habilidade ainda sua; técnica fora de recarga e não preparada)
+function _miraAindaVale(me, def){
+  if(def.tecnica) return !(GS.tecnicaRestante(me, def.tecnica) > 0) && !GS.tecnicaPendente?.(me, def.tecnica);
+  return !_aliadoAcaoGasta(me, def) && _podeHabHeroi(me, def.classe, def.id);
+}
+
 // Pode agir agora? Os avisos são os mesmos das versões com lista de nomes.
-function _aliadoPodeAgir(me, hab){
-  const def = _ALIADO_HABILIDADES[hab];
+function _aliadoPodeAgir(me, def){
+  if(def.tecnica){
+    if(!me || !GS.isMyTurn || me.alive === false || GS.gameState?.phase !== 'playing'){
+      toast(t('ui.tecnica.so_turno_masmorra'), 'var(--orange)'); return false;
+    }
+    const restante = GS.tecnicaRestante(me, def.tecnica);
+    if(restante > 0){ toast(t('ui.tecnica.recarrega_em', {n: restante}), 'var(--orange)'); return false; }
+    return !GS.tecnicaPendente?.(me, def.tecnica);
+  }
   if(def.classe === 'cleric') return _clericPodeAgir(me, def.id);
   if(!_podeHabHeroi(me, def.classe, def.id)) return false;
   if(!GS.isMyTurn || me.alive === false || (GS.gameState && GS.gameState.phase !== 'playing')){
@@ -22703,8 +22758,8 @@ function abrirMiraAliado(hab){
     if(atual.hab === hab) return;   // o mesmo botão de novo cancela
   }
   const me = GS.me;
-  if(!_aliadoPodeAgir(me, hab)) return;
-  const def = _ALIADO_HABILIDADES[hab];
+  const def = _defMira(hab);
+  if(!def || !_aliadoPodeAgir(me, def)) return;
   const modo = { hab, def, dados: 1, extra: 0, manto: false, pendente: null, plano: null };
   if(hab !== 'cura'){
     const plano = def.plano(modo, me);
@@ -22714,7 +22769,7 @@ function abrirMiraAliado(hab){
   window._modoAliado = modo;
   _aimStart({
     kind:'aliado', title:def.titulo(), instruction:def.instrucao(),
-    color:'#44cc88', targetLabel:t(def.inimigo ? 'ui.aliado_mira.inimigo' : 'ui.cura_mira.aliado'),
+    color:'#44cc88', targetLabel:t(def.inimigo ? 'ui.aliado_mira.inimigo' : def.misto ? 'ui.aliado_mira.alvo' : 'ui.cura_mira.aliado'),
     cancelText:t('ui.aliado_mira.cancelada'),
     cleanup:() => {
       window._modoAliado = null;
@@ -22735,8 +22790,8 @@ function _aliadoAtualizar(){
   window._spellHL.aliado = plano.camadas;
   const marcados = plano.alvos.filter(a => a.paga && a.destaque);
   window._spellHL.atingidos = { aliadosCasas: [],
-    inimigos: modo.def.inimigo ? marcados.flatMap(a => a.corpo) : [],
-    beneficiadosCasas: modo.def.inimigo ? [] : marcados.map(a => a.casa) };
+    inimigos: marcados.flatMap(a => a.corpo || []),
+    beneficiadosCasas: marcados.filter(a => !a.corpo).map(a => a.casa) };
   _aplicarSpellHL();
   if(!mode3D && GS.gameState) renderMap(GS.gameState);
   _aliadoBarra();
@@ -22746,7 +22801,7 @@ function _aliadoAtualizar(){
 function _aliadoAoMudarEstado(){
   const modo = window._modoAliado, me = GS.me;
   if(!modo) return;
-  if(!me || me.alive === false || _aliadoAcaoGasta(me, modo.def) || !_podeHabHeroi(me, modo.def.classe, modo.def.id)){
+  if(!me || me.alive === false || !_miraAindaVale(me, modo.def)){
     _aimEnd({silent:true, reason:'turn_changed'}); return;
   }
   if(!modo.def.plano(modo, me).alvos.length){ _aimEnd({silent:true, reason:'turn_changed'}); return; }
@@ -22794,14 +22849,18 @@ function _aimHoverAliado(tx, ty){
   const naCasa = _aliadosEm(tx, ty);
   const alvo = naCasa.find(a => a.paga) || naCasa[0];
   _aimSetHover(tx, ty, alvo?.paga ? 'valid' : 'blocked');
-  if(!alvo) _aimSetStatus(t(window._modoAliado.def.inimigo ? 'ui.aliado_mira.escolha_inimigo' : 'ui.cura_mira.escolha_aliado'), '#d4c9ae');
+  if(!alvo){
+    const def = window._modoAliado.def;
+    _aimSetStatus(t(def.inimigo ? 'ui.aliado_mira.escolha_inimigo' : def.misto ? 'ui.aliado_mira.escolha_alvo'
+      : 'ui.cura_mira.escolha_aliado'), '#d4c9ae');
+  }
   else if(!alvo.paga) _aimSetStatus(`${_aliadoDescricao(alvo, naCasa.length)} — ${t('ui.cura_mira.sem_recursos')}`, '#ff9aa2');
   else _aimSetStatus(_aliadoDescricao(alvo, naCasa.length), '#94dfb0');
 }
 
 function _clickTileAliado(tx, ty){
   const modo = window._modoAliado;
-  if(!_aliadoPodeAgir(GS.me, modo.hab)){ _aimEnd({silent:true}); return; }
+  if(!_aliadoPodeAgir(GS.me, modo.def)){ _aimEnd({silent:true}); return; }
   _aliadoAtualizar();   // posições e recursos podem ter mudado desde a abertura
   _aimHoverAliado(tx, ty);
   const pagos = _aliadosEm(tx, ty).filter(a => a.paga);
@@ -22822,20 +22881,16 @@ function _clickTileAliado(tx, ty){
 function _aliadoSobPonteiro3D(e){
   const alvos = window._modoAliado?.plano?.alvos;
   if(!alvos || !g3?.entityGroup) return null;
-  if(window._modoAliado.def.inimigo){
-    const monstro = get3DMonsterAtPointer(e);
-    const alvo = monstro && alvos.find(a => a.id === monstro.id);
-    return alvo ? alvo.casa.split(',').map(Number) : null;
-  }
+  const casaDe = alvo => alvo ? alvo.casa.split(',').map(Number) : null;
   const {T, renderer, raycaster, camera, entityGroup} = g3;
   const rect = renderer.domElement.getBoundingClientRect();
   raycaster.setFromCamera(new T.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1,
     ((e.clientY - rect.top) / rect.height) * -2 + 1), camera);
   for(const hit of raycaster.intersectObjects(entityGroup.children, true)){
     for(let obj = hit.object; obj && obj !== entityGroup; obj = obj.parent){
-      const id = obj.userData?.pid ?? obj.userData?.lapideDe ?? obj.userData?.prisonerId;
+      const id = obj.userData?.pid ?? obj.userData?.lapideDe ?? obj.userData?.prisonerId ?? obj.userData?.monId;
       const alvo = id != null && alvos.find(a => String(a.id) === String(id));
-      if(alvo) return alvo.casa.split(',').map(Number);
+      if(alvo) return casaDe(alvo);
     }
   }
   return null;
@@ -31825,41 +31880,9 @@ function renderMyPanel(state){
       </div>
       <div class="skill-cost">${restante>0 ? `${restante}r` : `🍖${custoBase.fome} 💧${custoBase.sede}`}</div>`;
     btn.onclick = () => {
-      const pp = me.pos || [0,0];
-      // Técnicas com alvo (Fase 2b) abrem o modal de seleção; as demais disparam direto.
-      if(cat.alvo === 'monstro_adjacente'){
-        const alvos = (state.monsters||[]).filter(m => m && m.hp>0 &&
-          Math.max(Math.abs(pp[0]-m.pos[0]), Math.abs(pp[1]-m.pos[1])) <= _alcanceComAlturaCli(me, 1, m));
-        if(!alvos.length){ toast(t('ui.hud.nenhum_inimigo_adjacente'), 'var(--orange)'); return; }
-        if(alvos.length === 1){ GS.usarTecnica(tid, alvos[0].id); return; }
-        openTargetModal(t('ui.tecnica.inimigo_adjacente', {icone: cat.icon||'⚔️', nome: cat.nome}), alvos, 'monster',
-          id => GS.usarTecnica(tid, id));
-      } else if(cat.alvo === 'aliado_raio4'){
-        const alvos = (state.players||[]).filter(q => q && q.alive && q.id !== me.id &&
-          Math.max(Math.abs(pp[0]-q.pos[0]), Math.abs(pp[1]-q.pos[1])) <= _alcanceComAlturaCli(me, 4, q));
-        if(!alvos.length){ toast(t('ui.hud.sem_aliado_raio4'), 'var(--orange)'); return; }
-        if(alvos.length === 1){ GS.usarTecnica(tid, alvos[0].id); return; }
-        openTargetModal(t('ui.tecnica.aliado_4_casas', {icone: cat.icon||'⚔️', nome: cat.nome}), alvos, 'player',
-          id => GS.usarTecnica(tid, id));
-      } else if(cat.alvo === 'aliado'){
-        // Ataque Coordenado (Fase 2c): marca um aliado vivo (qualquer distância) como par.
-        const alvos = (state.players||[]).filter(q => q && q.alive && q.id !== me.id);
-        if(!alvos.length){ toast(t('ui.hud.sem_aliado'), 'var(--orange)'); return; }
-        if(alvos.length === 1){ GS.usarTecnica(tid, alvos[0].id); return; }
-        openTargetModal(t('ui.tecnica.escolha_o_par', {icone: cat.icon||'⚔️', nome: cat.nome}), alvos, 'player',
-          id => GS.usarTecnica(tid, id));
-      } else if(cat.alvo === 'qualquer_vivo'){
-        // Magia Geminada (Fase 3): 2º alvo pode ser aliado OU monstro, qualquer
-        // distância (o servidor valida alcance/tipo na hora de lançar a magia).
-        const aliados  = (state.players||[]).filter(q => q && q.alive && q.id !== me.id);
-        const monstros = (state.monsters||[]).filter(m => m && m.hp>0);
-        const alvos = [...aliados, ...monstros];
-        if(!alvos.length){ toast(t('ui.hud.sem_alvo'), 'var(--orange)'); return; }
-        openTargetModal(t('ui.tecnica.escolha_o_2_alvo', {icone: cat.icon||'⚔️', nome: cat.nome}), alvos, 'any',
-          id => GS.usarTecnica(tid, id));
-      } else {
-        GS.usarTecnica(tid);
-      }
+      // Técnicas com alvo abrem a mira no tabuleiro; as demais disparam direto.
+      if(_TECNICA_ALVOS.includes(cat.alvo)) abrirMiraAliado('tecnica:' + tid);
+      else GS.usarTecnica(tid);
     };
     sl.appendChild(btn);
   }
@@ -35860,31 +35883,7 @@ function ativarTecnicaGuildaDoMenu(tid){
     abrirPainelRedemoinhoMorte(tid, cat, me);
     return;
   }
-  const pp = me.pos || [0,0];
-  if(cat.alvo === 'monstro_adjacente'){
-    const alvos = (state.monsters||[]).filter(m => m && m.hp>0 &&
-      Math.max(Math.abs(pp[0]-m.pos[0]), Math.abs(pp[1]-m.pos[1])) <= _alcanceComAlturaCli(me, 1, m));
-    if(!alvos.length){ _removerEfeitoVisualLocal(tid); toast(t('ui.hud.nenhum_inimigo_adjacente'), 'var(--orange)'); return; }
-    if(alvos.length === 1){ _removerEfeitoVisualLocal(tid); return GS.usarTecnica(tid, alvos[0].id); }
-    return openTargetModal(t('ui.tecnica.inimigo_adjacente', {icone: cat.icon||'⚔️', nome: cat.nome}), alvos, 'monster', id => { _removerEfeitoVisualLocal(tid); GS.usarTecnica(tid, id); });
-  }
-  const aliados = (state.players||[]).filter(q => q && q.alive && q.id !== me.id);
-  if(cat.alvo === 'aliado_raio4'){
-    const alvos = aliados.filter(q => Math.max(Math.abs(pp[0]-q.pos[0]), Math.abs(pp[1]-q.pos[1])) <= _alcanceComAlturaCli(me, 4, q));
-    if(!alvos.length){ _removerEfeitoVisualLocal(tid); toast(t('ui.hud.sem_aliado_raio4'), 'var(--orange)'); return; }
-    if(alvos.length === 1){ _removerEfeitoVisualLocal(tid); return GS.usarTecnica(tid, alvos[0].id); }
-    return openTargetModal(`${cat.icon||'⚔️'} ${cat.nome} — aliado`, alvos, 'player', id => { _removerEfeitoVisualLocal(tid); GS.usarTecnica(tid, id); });
-  }
-  if(cat.alvo === 'aliado'){
-    if(!aliados.length){ _removerEfeitoVisualLocal(tid); toast(t('ui.hud.sem_aliado'), 'var(--orange)'); return; }
-    if(aliados.length === 1){ _removerEfeitoVisualLocal(tid); return GS.usarTecnica(tid, aliados[0].id); }
-    return openTargetModal(t('ui.tecnica.escolha_o_aliado', {icone: cat.icon||'⚔️', nome: cat.nome}), aliados, 'player', id => { _removerEfeitoVisualLocal(tid); GS.usarTecnica(tid, id); });
-  }
-  if(cat.alvo === 'qualquer_vivo'){
-    const alvos = [...aliados, ...(state.monsters||[]).filter(m => m && m.hp>0)];
-    if(!alvos.length){ _removerEfeitoVisualLocal(tid); toast(t('ui.hud.sem_alvo'), 'var(--orange)'); return; }
-    return openTargetModal(t('ui.tecnica.escolha_o_2_alvo', {icone: cat.icon||'⚔️', nome: cat.nome}), alvos, 'any', id => { _removerEfeitoVisualLocal(tid); GS.usarTecnica(tid, id); });
-  }
+  if(_TECNICA_ALVOS.includes(cat.alvo)){ _removerEfeitoVisualLocal(tid); abrirMiraAliado('tecnica:' + tid); return; }
   _removerEfeitoVisualLocal(tid);
   GS.usarTecnica(tid);
 }

@@ -2543,6 +2543,30 @@ window.LANG_INTERFACE = {
     "pt": "Escolha um inimigo marcado.",
     "en": "Pick a marked enemy."
   },
+  "ui.aliado_mira.tecnica.monstro_adjacente": {
+    "pt": "Clique no inimigo ao seu lado.",
+    "en": "Click the enemy next to you."
+  },
+  "ui.aliado_mira.tecnica.aliado_raio4": {
+    "pt": "Clique num aliado a até 4 casas.",
+    "en": "Click an ally up to 4 squares away."
+  },
+  "ui.aliado_mira.tecnica.aliado": {
+    "pt": "Clique num aliado, a qualquer distância.",
+    "en": "Click an ally at any distance."
+  },
+  "ui.aliado_mira.tecnica.qualquer_vivo": {
+    "pt": "Clique no segundo alvo: aliado ou inimigo.",
+    "en": "Click the second target: ally or enemy."
+  },
+  "ui.aliado_mira.alvo": {
+    "pt": "Alvo",
+    "en": "Target"
+  },
+  "ui.aliado_mira.escolha_alvo": {
+    "pt": "Escolha um alvo marcado.",
+    "en": "Pick a marked target."
+  },
   "ui.aliado_mira.cancelada": {
     "pt": "Habilidade cancelada",
     "en": "Ability cancelled"
@@ -11410,25 +11434,9 @@ window.LANG_INTERFACE = {
     "en": "☠ Poison",
     "pt": "☠ Veneno"
   },
-  "ui.tecnica.aliado_4_casas": {
-    "en": "{icone} {nome} — ally (4 squares)",
-    "pt": "{icone} {nome} — aliado (4 casas)"
-  },
   "ui.tecnica.automatica": {
     "en": "This technique is automatic.",
     "pt": "Esta técnica é automática."
-  },
-  "ui.tecnica.escolha_o_2_alvo": {
-    "en": "{icone} {nome} — choose the 2nd target",
-    "pt": "{icone} {nome} — escolha o 2º alvo"
-  },
-  "ui.tecnica.escolha_o_aliado": {
-    "en": "{icone} {nome} — choose the ally",
-    "pt": "{icone} {nome} — escolha o aliado"
-  },
-  "ui.tecnica.escolha_o_par": {
-    "en": "{icone} {nome} — choose the partner",
-    "pt": "{icone} {nome} — escolha o par"
   },
   "cat.item.manto_raios.desc": {
     "en": "For 5 rounds, each creature that hits you with an attack takes 1d6 lightning damage. Cooldown: 20 rounds.",
@@ -11445,10 +11453,6 @@ window.LANG_INTERFACE = {
   "ui.tecnica.ativa_por": {
     "en": "{n}r active",
     "pt": "{n}r ativa"
-  },
-  "ui.tecnica.inimigo_adjacente": {
-    "en": "{icone} {nome} — adjacent enemy",
-    "pt": "{icone} {nome} — inimigo adjacente"
   },
   "ui.tecnica.recarrega_em": {
     "en": "Technique recharges in {n} round(s).",
