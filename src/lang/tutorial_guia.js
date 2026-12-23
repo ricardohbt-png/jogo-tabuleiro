@@ -1001,8 +1001,8 @@ window.LANG_TUTORIAL_GUIA = {
     "pt": "Confira a vida recuperada e o custo de água."
   },
   "ui.tutorial.guia.treino_cura.curar.texto": {
-    "en": "Close the H menu, press 1: use Heal and apply one die to Apprentice 1.",
-    "pt": "Feche o menu H, pressione 1: use Cura e aplique um dado no Aprendiz 1."
+    "en": "Close the H menu, press 1: use Heal and click Apprentice 1.",
+    "pt": "Feche o menu H, pressione 1: use Cura e clique no Aprendiz 1."
   },
   "ui.tutorial.guia.treino_cura_area.curar.porque": {
     "en": "At the starting level the radius is 2 squares: check the area before confirming.",
@@ -1237,8 +1237,8 @@ window.LANG_TUTORIAL_GUIA = {
     "pt": "A lição pede a cura desse mesmo refém."
   },
   "ui.tutorial.guia.treino_maos.curar.texto": {
-    "en": "Stand next to the wounded hostage and use Lay on Hands.",
-    "pt": "Fique ao lado do refém ferido e use Imposição das Mãos."
+    "en": "Stand next to the wounded hostage, use Lay on Hands and click the hostage.",
+    "pt": "Fique ao lado do refém ferido, use Imposição das Mãos e clique nele."
   },
   "ui.tutorial.guia.treino_menu_magias_cleric.abrir.texto": {
     "en": "Open the Grimoire tab with the highlighted button or press M.",
@@ -1309,8 +1309,8 @@ window.LANG_TUTORIAL_GUIA = {
     "pt": "Ele está cego por um veneno simulado; o efeito desaparece."
   },
   "ui.tutorial.guia.treino_purificar.purificar.texto": {
-    "en": "Stand next to Apprentice 1, use Purify and choose Poison.",
-    "pt": "Fique ao lado do Aprendiz 1, use Purificação e escolha Veneno."
+    "en": "Stand next to Apprentice 1, use Purify and click Apprentice 1.",
+    "pt": "Fique ao lado do Aprendiz 1, use Purificação e clique no Aprendiz 1."
   },
   "ui.tutorial.guia.treino_refem.libertar.porque": {
     "en": "After the rescue you can protect and heal him.",
@@ -1333,8 +1333,8 @@ window.LANG_TUTORIAL_GUIA = {
     "pt": "Ele simula um aliado caído e volta com a vida que sua habilidade permite."
   },
   "ui.tutorial.guia.treino_ressuscitar.ressuscitar.texto": {
-    "en": "Stand next to Apprentice 1 and use Resurrection.",
-    "pt": "Fique ao lado do Aprendiz 1 e use Ressurreição."
+    "en": "Stand next to Apprentice 1, use Resurrection and click the tombstone.",
+    "pt": "Fique ao lado do Aprendiz 1, use Ressurreição e clique na lápide."
   },
   "ui.tutorial.guia.treino_reviver.aproximar.texto": {
     "en": "Walk next to the training corpse.",

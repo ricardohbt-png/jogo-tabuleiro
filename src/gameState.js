@@ -906,6 +906,116 @@ const GS = (() => {
     if (vooLivre) return alto || materialOpaco;
     return (!_ponteEm(x, y, state) && (tiles[y][x] === TILE_WALL || closed.has(key) || alto || materialOpaco));
   }
+  // ── Cura do Clérigo mirada no tabuleiro ─────────────────────
+  // Nível do alcance = fome extra (0: 1 casa, 1: 4 casas, 2: 7 casas), como em handle_cura.
+  // Espelho de `_custo_fome_sede_efetivo` (server.py): Corpo Exausto, Grande Encore, Corpo Pesado e Encore Menor.
+  function custoEfetivo(state, me, fome, sede) {
+    const rodada = Number(state?.round ?? 0);
+    if ((fome || sede) && (me.maldicoes || []).some(m => (m?.id || m) === 'corpo_exausto')) { fome += 1; sede += 1; }
+    if (Number(me.grande_encore_ate ?? -1) >= rodada) return { fome: 0, sede: 0 };
+    if (Number(me.maldicao_corpo_pesado_rodadas || 0) > 0 && (fome || sede)) { fome *= 2; sede *= 2; }
+    if (Number(me.encore_menor_ate ?? -1) >= rodada) return { fome: Math.max(0, fome - 1), sede: Math.max(0, sede - 1) };
+    return { fome, sede };
+  }
+
+  function custoCura(state, me, dados, nivel) {
+    return custoEfetivo(state, me, nivel, dados);
+  }
+
+  const _alturaDe = e => Math.max(0, Math.min(10, Math.trunc(Number(e?.altura) || 0)));
+  const _distancia = (a, b) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
+
+  // Alvos de uma habilidade de contato (Imposição, Purificação, Ressurreição): mesma regra de `_no_raio`
+  // no servidor (distância com o custo do desnível, SEM linha de visão).
+  function planoAliado(state, me, { raio = 1, semSelf = false, mortos = false, refens = false } = {}) {
+    const res = { casas: [], alvos: [] };
+    if (!state?.tiles || !me?.pos) return res;
+    const alcanca = (pos, altura) =>
+      _distancia(pos, me.pos) <= raio - (custoVerticalTerreno(me.pos, _alturaDe(me), pos, altura, state) || 0);
+    const casas = new Set();
+    for (let y = me.pos[1] - raio; y <= me.pos[1] + raio; y++) {
+      for (let x = me.pos[0] - raio; x <= me.pos[0] + raio; x++) {
+        const casa = state.tiles[y]?.[x];
+        if (casa === undefined || casa === 0) continue;
+        if (semSelf && x === me.pos[0] && y === me.pos[1]) continue;
+        if (alcanca([x, y], 0)) casas.add(`${x},${y}`);
+      }
+    }
+    const candidatos = (state.players || []).filter(a => a && (mortos ? a.alive === false : a.alive));
+    if (refens) candidatos.push(...refensNoMapa(state).filter(pr => pr.freed && pr.alive !== false));
+    for (const a of candidatos) {
+      if (!a.pos || a.pos[0] < 0) continue;
+      if ((semSelf || mortos) && a.id === me.id) continue;
+      if (!alcanca(a.pos, _alturaDe(a))) continue;
+      const casa = `${a.pos[0]},${a.pos[1]}`;
+      casas.add(casa);
+      res.alvos.push({ id: a.id, name: a.name, emoji: a.emoji, hp: a.hp, max_hp: a.max_hp, casa });
+    }
+    res.casas = [...casas];
+    return res;
+  }
+
+  // O que a Purificação pode tirar de `alvo`, com o custo real de cada tipo (espelho de `handle_purificacao`).
+  const PURIFICACAO_CUSTOS = { veneno: [1, 0], doenca: [2, 1], maldicao: [3, 2], petrificacao: [5, 5] };
+  function purificacaoTipos(state, me, alvo, permitidos) {
+    if (!alvo) return [];
+    const maldicoes = alvo.maldicoes || [];
+    const aflito = {
+      veneno: !!((alvo.efeitos_veneno || []).length || alvo.cego),
+      doenca: !!alvo.doente,
+      maldicao: !!(maldicoes.length || alvo.amaldicoado),
+      petrificacao: !!(alvo.petrificado || alvo.petrificacao_marcas || alvo.petrificacao_dex_penalidade
+        || alvo.penalidades?.movimento_petrificacao),
+    };
+    return Object.keys(PURIFICACAO_CUSTOS).filter(id => permitidos.includes(id) && aflito[id]).map(id => {
+      let [fome, sede] = PURIFICACAO_CUSTOS[id];
+      if (id === 'maldicao' && maldicoes.length) {
+        const mid = maldicoes[0].id;
+        const presa = Object.values(alvo.gear || {}).some(i => i && i.maldicao_id === mid && i.maldicao_prende);
+        if (presa) { fome += 5; sede += 5; }
+        const estagio = Math.min(5, 1 + Math.floor(Math.max(0, Number(maldicoes[0].aventuras) || 0) / 2));
+        if (mid === 'licantropia' && estagio >= 4) { fome *= 2; sede *= 2; }
+      }
+      const c = custoEfetivo(state, me, fome, sede);
+      return { id, fome: c.fome, sede: c.sede, paga: Number(me.fome || 0) >= c.fome && Number(me.sede || 0) >= c.sede };
+    });
+  }
+
+  function planoCura(state, me, dados) {
+    const vazio = { faixas: [[], [], []], bloqueadas: [], alvos: [], custos: [] };
+    if (!state?.tiles || !me?.pos) return vazio;
+    const custos = [0, 1, 2].map(n => custoCura(state, me, dados, n));
+    const paga = custos.map(c => Number(me.fome || 0) >= c.fome && Number(me.sede || 0) >= c.sede);
+    const altura = e => Math.max(0, Math.min(10, Math.trunc(Number(e?.altura) || 0)));
+    const nivelDe = (pos, alturaAlvo) => {
+      const d = Math.max(Math.abs(pos[0] - me.pos[0]), Math.abs(pos[1] - me.pos[1]));
+      const vertical = custoVerticalTerreno(me.pos, altura(me), pos, alturaAlvo, state) || 0;
+      const nivel = [0, 1, 2].find(n => d <= 1 + n * 3 - vertical);
+      if (nivel === undefined) return null;
+      if (d > 0 && !hasLineOfSight(state, me.pos[0], me.pos[1], pos[0], pos[1])) return null;
+      return nivel;
+    };
+    const res = { faixas: [[], [], []], bloqueadas: [], alvos: [], custos };
+    for (let y = me.pos[1] - 7; y <= me.pos[1] + 7; y++) {
+      for (let x = me.pos[0] - 7; x <= me.pos[0] + 7; x++) {
+        const casa = state.tiles[y]?.[x];
+        if (casa === undefined || casa === 0) continue;   // parede
+        const nivel = nivelDe([x, y], 0);
+        if (nivel === null) continue;
+        (paga[nivel] ? res.faixas[nivel] : res.bloqueadas).push(`${x},${y}`);
+      }
+    }
+    for (const a of state.players || []) {
+      if (!a?.alive || !a.pos || a.pos[0] < 0) continue;
+      if (a.id === me.id && me.ultimo_esforco_ativo) continue;
+      const nivel = nivelDe(a.pos, altura(a));
+      if (nivel === null) continue;
+      res.alvos.push({ id: a.id, name: a.name, hp: a.hp, max_hp: a.max_hp, casa: `${a.pos[0]},${a.pos[1]}`,
+        nivel, paga: paga[nivel], ferido: Number(a.hp) < Number(a.max_hp) });
+    }
+    return res;
+  }
+
   function hasLineOfSight(state, ax, ay, bx, by, observer=null, ignorarObjetos=false) {
     const tiles = state && state.tiles;
     if (!tiles) return true;
@@ -5270,6 +5380,10 @@ const GS = (() => {
 
     // ── Linha de visão (paredes/portas barram ataques/magias à distância) ──
     hasLineOfSight,
+    planoCura,
+    custoEfetivo,
+    planoAliado,
+    purificacaoTipos,
     sombraDeObjetos,
     AREA_ALCANCE,
     atingidosNaArea, monstroOcultoParaHeroi,

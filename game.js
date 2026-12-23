@@ -6276,6 +6276,7 @@ function handleGameState(msg){
   if(!GS.isMyTurn) {
     _clearGamepadEndTurnConfirm();
     _aimEnd({silent:true, reason:'turn_changed'});
+    document.getElementById('painel-purificacao')?.remove();
   }
   // Mesmo se o estado recebido chegar no meio de uma animação de passo, o loop
   // 3D deve reconciliar os ícones no frame seguinte.
@@ -6290,6 +6291,7 @@ function handleGameState(msg){
   _atualizarBotaoEncerrarTurno(msg);
   _barraSincronizar();
   syncDiceCanvas();
+  _aliadoAoMudarEstado();
   renderMap(msg);
   centerOnPlayer(msg);
   try{ _camAcompanharVez(msg); }catch(e){ console.warn('câmera da vez:', e); }
@@ -21833,64 +21835,7 @@ function iniciarModoProtetor(){
 }
 
 // Imposição das Mãos — ação principal (aliado adjacente, raio 1).
-function iniciarModoImposicaoMaos(){
-  const me = GS.me;
-  if(!me || me.class_id !== 'paladin') return;
-  if(!GS.isMyTurn || me.alive === false || (GS.gameState && GS.gameState.phase !== 'playing')){
-    toast(t('ui.paladino.imposicao_so_turno'), 'var(--orange)'); return;
-  }
-  if(me.action_done){ toast(t('ui.hud.acao_principal_ja_usada'), 'var(--orange)'); return; }
-  if(me.fome < 3 || me.sede < 2){ toast(t('ui.paladino.imposicao_custo'), 'var(--orange)'); return; }
-  const alvos = _aliadosNoRaioPaladin(me, 1);
-  if(!alvos.length){ toast(t('ui.hud.sem_aliado_adjacente'), 'var(--orange)'); return; }
-  if(alvos.length === 1){ _enviarImposicaoMaos(alvos[0].id); return; }
-  openTargetModal(t('ui.paladino.imposicao_titulo'), alvos, 'player',
-    id => _enviarImposicaoMaos(id));
-}
-
-// Cura pelas Mãos III (opcional): +1d6 por +2🍖/+2💧, até 3×. Sem a especialização
-// envia extra_d6:0 direto (fluxo idêntico ao anterior).
-function _enviarImposicaoMaos(targetId){
-  if(!GS.paladinCuraMaosExtra || !GS.paladinCuraMaosExtra()){
-    send({ type:'imposicao_maos', target_id:targetId, extra_d6:0 }); return;
-  }
-  document.getElementById('painel-imposicao-extra')?.remove();
-  let extra = 0;
-  const painel = document.createElement('div');
-  painel.id = 'painel-imposicao-extra';
-  painel.style.cssText =
-    "position:fixed;bottom:180px;left:50%;transform:translateX(-50%);" +
-    "background:rgba(10,8,5,0.97);border:1px solid #c8a951;width:280px;" +
-    "z-index:3000;padding:16px;font-family:'Cinzel',serif;box-shadow:0 0 24px rgba(0,0,0,0.7);";
-  function render(){
-    const custoFome = 3 + 2*extra, custoSede = 2 + 2*extra;
-    painel.innerHTML = `
-      <div style="font-family:'Cinzel Decorative',serif;color:#c8a951;font-size:13px;margin-bottom:8px;text-align:center;">${t('ui.paladino.imposicao_painel_titulo')}</div>
-      <div style="color:#8a7a5a;font-size:9px;letter-spacing:2px;margin-bottom:10px;text-align:center;">${t('ui.paladino.imposicao_extra')}</div>
-      <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:10px;background:rgba(200,169,81,0.06);border:1px solid #c8a95133;">
-        <button onclick="window._imposicaoExtraAjustar(-1)" ${extra===0?'disabled':''}
-          style="width:26px;height:26px;background:transparent;border:1px solid ${extra>0?'#c8a951':'#2a2a2a'};color:${extra>0?'#c8a951':'#4a4a4a'};cursor:${extra>0?'pointer':'not-allowed'};font-size:15px;">−</button>
-        <span style="flex:1;text-align:center;color:#c8a951;font-size:13px;">${t('ui.paladino.dados_extra', {n:extra})}</span>
-        <button onclick="window._imposicaoExtraAjustar(1)" ${extra>=3?'disabled':''}
-          style="width:26px;height:26px;background:transparent;border:1px solid ${extra<3?'#c8a951':'#2a2a2a'};color:${extra<3?'#c8a951':'#4a4a4a'};cursor:${extra<3?'pointer':'not-allowed'};font-size:15px;">+</button>
-      </div>
-      <div style="padding:8px 10px;margin-bottom:10px;background:rgba(255,133,27,0.06);border:1px solid #ff851b33;display:flex;justify-content:space-between;">
-        <span style="color:#8a7a5a;font-size:9px;letter-spacing:2px;" data-i18n="ui.hud.custo_total">CUSTO TOTAL</span>
-        <span style="color:#ff851b;font-size:10px;">🍖-${custoFome} 💧-${custoSede}</span>
-      </div>
-      <div style="display:flex;gap:6px;">
-        <button onclick="document.getElementById('painel-imposicao-extra').remove()" style="flex:1;padding:8px;background:transparent;border:1px solid #4a4a4a;color:#8a7a5a;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;cursor:pointer;" data-i18n="ui.geral.cancelar_caixa">CANCELAR</button>
-        <button onclick="window._imposicaoExtraConfirmar()" style="flex:2;padding:8px;background:rgba(200,169,81,0.15);border:1px solid #c8a951;color:#c8a951;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;cursor:pointer;" data-i18n="ui.hud.curar">🙏 CURAR</button>
-      </div>`;
-  }
-  render();
-  document.body.appendChild(painel);
-  window._imposicaoExtraAjustar = (delta) => { extra = Math.max(0, Math.min(3, extra + delta)); render(); };
-  window._imposicaoExtraConfirmar = () => {
-    send({ type:'imposicao_maos', target_id:targetId, extra_d6:extra });
-    document.getElementById('painel-imposicao-extra')?.remove();
-  };
-}
+function iniciarModoImposicaoMaos(){ abrirMiraAliado('imposicao'); }
 
 // Indicador de visão expandida — mostrado no botão ativo do Guerreiro da Luz.
 function renderIndicadorVisao(me){
@@ -22585,38 +22530,22 @@ window.onClickTileParaArmadilha  = onClickTileParaArmadilha;
 // FRADE LEWIS (cleric) — habilidades no cliente. Os 4 milagres (cura, cura_area,
 // purificacao, ressurreicao) são ações principais dedicadas implementadas no
 // servidor (ver server.py). Convenções REAIS do cliente: me.class_id (não `cls`),
-// me.pos[0/1] (não tx/ty), GS.adicionarLog/toast, e seleção de alvo via
-// openTargetModal — NÃO via highlights 3D. Cor temática: verde #44cc88.
+// me.pos[0/1] (não tx/ty), GS.adicionarLog/toast, e o alvo é CLICADO no
+// tabuleiro (abrirMiraAliado). Cor temática: verde #44cc88.
 // ═══════════════════════════════════════════════════════════════════════════
 
-// Aliados VIVOS dentro de `raio` (Chebyshev). incluirSelf inclui o próprio Lewis.
-function _aliadosVivosNoRaioCleric(me, raio, incluirSelf){
-  const st = GS.gameState; if(!st) return [];
-  const pp = me.pos || [0,0];
-  return (st.players || []).filter(a => a && a.alive && a.pos &&
-    (incluirSelf || a.id !== me.id) &&
-    Math.max(Math.abs(pp[0]-a.pos[0]), Math.abs(pp[1]-a.pos[1])) <= _alcanceComAlturaCli(me, raio, a));
-}
-
-// Aliados MORTOS dentro de `raio` (Ressurreição). Exclui o próprio Lewis.
-function _aliadosMortosNoRaioCleric(me, raio){
-  const st = GS.gameState; if(!st) return [];
-  const pp = me.pos || [0,0];
-  return (st.players || []).filter(a => a && a.alive === false && a.id !== me.id && a.pos &&
-    Math.max(Math.abs(pp[0]-a.pos[0]), Math.abs(pp[1]-a.pos[1])) <= _alcanceComAlturaCli(me, raio, a));
-}
-
-// Tipos de purificação — espelha PURIFICACAO_CUSTOS em server.py. `cond` lê os
-// campos reais que o servidor envia no game_state (efeitos_veneno/cego/etc.).
+// Ícones dos tipos de purificação; quem pode ser purificado e o custo vêm de GS.purificacaoTipos.
 const PURIFICACAO_TIPOS_LEWIS = [
-  { id:'veneno',       icone:'☠️', custo:'🍖-1',      cond: p => (p.efeitos_veneno && p.efeitos_veneno.length > 0) || p.cego },
-  { id:'doenca',       icone:'🤒', custo:'🍖-2 💧-1', cond: p => !!p.doente },
-  { id:'maldicao',     icone:'💀', custo:'🍖-3 💧-2', cond: p => !!p.amaldicoado },
-  { id:'petrificacao', icone:'🗿', custo:'🍖-5 💧-5', cond: p => !!p.petrificado },
+  { id:'veneno', icone:'☠️' }, { id:'doenca', icone:'🤒' }, { id:'maldicao', icone:'💀' }, { id:'petrificacao', icone:'🗿' },
 ];
 
-function _clericPodeAgir(me){
-  if(!me || me.class_id !== 'cleric') return false;
+// Dono da habilidade: a própria classe ou um item equipado que a concede (mesma regra do servidor).
+function _podeHabHeroi(me, classe, habilidade){
+  return !!me && (me.class_id === classe || (me.granted_hero_skills || []).some(s => s.id === habilidade));
+}
+
+function _clericPodeAgir(me, habilidade){
+  if(!_podeHabHeroi(me, 'cleric', habilidade)) return false;
   if(!GS.isMyTurn || me.alive === false || (GS.gameState && GS.gameState.phase !== 'playing')){
     toast(t('ui.clerigo.milagre_so_turno'), 'var(--orange)'); return false;
   }
@@ -22624,73 +22553,273 @@ function _clericPodeAgir(me){
   return true;
 }
 
-// ── Cura individual — painel de configuração (dados + alcance) → alvo via modal ──
-function abrirPainelCura(){
-  const ex = document.getElementById('painel-cura');
-  if(ex){ ex.remove(); return; }
-  const me = GS.me;
-  if(!_clericPodeAgir(me)) return;
+// ── Habilidades de aliado miradas no tabuleiro (Cura, Imposição, Purificação, Ressurreição) ──
+const _ALIADO_CORES = [0x35d07f, 0xf5cf2a, 0xff8c1a, 0x8a8a8a];   // Cura: 1 casa · 4 · 7; as outras usam a 1ª; a última = sem recursos
+const _ALIADO_FILL_2D = ['rgba(53,208,127,.34)', 'rgba(245,207,42,.34)', 'rgba(255,140,26,.36)', 'rgba(138,138,138,.26)'];
 
-  let numDados = 1, alcanceExtra = 0, usarManto = false;
-  const mantoMisericordia = me.gear?.armor?.id === 'manto_misericordia_celestial' ? me.gear.armor : null;
-  const painel = document.createElement('div');
-  painel.id = 'painel-cura';
-  painel.style.cssText = `position:fixed;bottom:180px;left:50%;transform:translateX(-50%);
-    background:rgba(10,8,5,0.97);border:1px solid #44cc88;width:300px;z-index:200;
-    padding:16px;font-family:'Cinzel',serif;`;
+function _curaTextoCusto(c){
+  const partes = [c.sede > 0 ? `💧${c.sede}` : '', c.fome > 0 ? `🍖${c.fome}` : ''].filter(Boolean);
+  return partes.join(' ') || '—';
+}
+function _temRecursos(me, c){ return (me.fome || 0) >= c.fome && (me.sede || 0) >= c.sede; }
+// Casas verdes quando dá para pagar, cinza quando não.
+function _camadasAliado(casas, paga){ return paga ? [casas, [], [], []] : [[], [], [], casas]; }
+function _legendaCusto(cor, rotulo, custo){
+  return `<span style="color:#${cor.toString(16).padStart(6,'0')}">■ ${rotulo}: ${_curaTextoCusto(custo)}</span>`;
+}
+const _legendaSemRecursos = () => `<span style="color:#9a9a9a">■ ${t('ui.cura_mira.sem_recursos')}</span>`;
+function _bonusTexto(valor){ const b = getBonusAtributo(valor ?? 10); return b >= 0 ? `+${b}` : `${b}`; }
 
-  function render(){
-    const bonusInt = getBonusAtributo(me.int_ ?? 10);
-    const alcance  = 1 + alcanceExtra * 3;
-    const custoFome = alcanceExtra, custoSede = numDados;
-    const rodada = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 1) || 1;
-    const recargaManto = mantoMisericordia ? Math.max(0, Number(mantoMisericordia.manto_misericordia_cura_ready_round || 0) - rodada) : 0;
-    painel.innerHTML = `
-      <div style="font-family:'Cinzel Decorative',serif;color:#44cc88;font-size:13px;margin-bottom:12px;text-align:center;">${t('ui.clerigo.cura_titulo')}</div>
-      <div style="color:#8a7a5a;font-size:9px;letter-spacing:2px;margin-bottom:8px;">${t('ui.clerigo.cura_dados')}</div>
-      <div style="display:flex;gap:6px;margin-bottom:14px;">
-        ${[1,2,3].filter(n => n <= GS.clericCuraTeto()).map(n => `<button onclick="window._curaSetDados(${n})" style="flex:1;padding:10px;
-          background:${numDados===n?'rgba(68,204,136,0.20)':'transparent'};
-          border:1px solid ${numDados===n?'#44cc88':'#2a2a2a'};color:${numDados===n?'#44cc88':'#c8b89a'};
-          font-family:'Cinzel',serif;font-size:12px;cursor:pointer;">${n}d8</button>`).join('')}
-      </div>
-      <div style="color:#8a7a5a;font-size:9px;letter-spacing:2px;margin-bottom:8px;">${t('ui.clerigo.cura_alcance')}</div>
-      <div style="display:flex;gap:6px;margin-bottom:14px;">
-        ${[{v:0,l:t('ui.item.desc.adjacente')},{v:1,l:'+3 '+t('ui.geral.quad')},{v:2,l:'+6 '+t('ui.geral.quad')}].map(o => `<button onclick="window._curaSetAlcance(${o.v})" style="flex:1;padding:8px;
-          background:${alcanceExtra===o.v?'rgba(68,204,136,0.15)':'transparent'};
-          border:1px solid ${alcanceExtra===o.v?'#44cc88':'#2a2a2a'};color:${alcanceExtra===o.v?'#44cc88':'#c8b89a'};
-          font-family:'Cinzel',serif;font-size:10px;cursor:pointer;">${o.l}</button>`).join('')}
-      </div>
-      <div style="padding:10px 12px;margin-bottom:12px;background:rgba(68,204,136,0.06);border:1px solid #44cc8833;">
-        <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="color:#8a7a5a;font-size:10px;" data-i18n="ui.hud.cura_estimada">Cura estimada</span><span style="color:#44cc88;font-size:12px;font-weight:bold;">${t('ui.clerigo.cura_formula', {n: numDados, sinal: bonusInt>=0?'+':'', bonus: bonusInt})}</span></div>
-        <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="color:#8a7a5a;font-size:10px;" data-i18n="ui.pergaminho.alcance">Alcance</span><span style="color:#44cc88;font-size:11px;">${t('ui.clerigo.n_quadrados', {n: alcance})}</span></div>
-        <div style="display:flex;justify-content:space-between;"><span style="color:#8a7a5a;font-size:10px;" data-i18n="ui.acoes.custo">Custo</span><span style="color:#ff851b;font-size:11px;">${custoFome>0?`🍖-${custoFome} `:''}💧-${custoSede}</span></div>
-      </div>
-      ${mantoMisericordia ? `<button onclick="window._curaToggleManto()" ${recargaManto>0?'disabled':''} style="width:100%;padding:8px;margin-bottom:12px;background:${usarManto?'rgba(255,215,120,0.18)':'transparent'};border:1px solid ${recargaManto>0?'#444':'#d8b568'};color:${recargaManto>0?'#777':'#e4c783'};font-family:'Cinzel',serif;font-size:10px;cursor:${recargaManto>0?'default':'pointer'};">${recargaManto>0?t('ui.clerigo.manto_recarga',{n:recargaManto}):`${usarManto?'☑':'☐'} ${t('ui.clerigo.manto_cura_2d8')}`}</button>` : ''}
-      <div style="display:flex;gap:6px;">
-        <button onclick="document.getElementById('painel-cura').remove()" style="flex:1;padding:8px;background:transparent;border:1px solid #4a4a4a;color:#8a7a5a;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;cursor:pointer;" data-i18n="ui.geral.cancelar_caixa">CANCELAR</button>
-        <button onclick="window._curaConfirmar()" style="flex:2;padding:8px;background:rgba(68,204,136,0.15);border:1px solid #44cc88;color:#44cc88;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;cursor:pointer;" data-i18n="ui.hud.curar_2">🙌 CURAR</button>
-      </div>`;
+const _ALIADO_HABILIDADES = {
+  cura: {
+    classe: 'cleric', id: 'cura',
+    titulo: () => t('ui.clerigo.cura_titulo'),
+    instrucao: () => t('ui.cura_mira.instrucao'),
+    plano(modo, me){
+      const p = GS.planoCura(GS.gameState, me, modo.dados);
+      return { camadas: [...p.faixas, p.bloqueadas], custos: p.custos,
+        alvos: p.alvos.map(a => ({ ...a, destaque: a.ferido })) };
+    },
+    legenda: modo => modo.plano.custos.map((c, i) => _legendaCusto(_ALIADO_CORES[i], t('ui.cura_mira.faixa_' + i), c)).join('')
+      + _legendaSemRecursos(),
+    opcoes(modo, me, botao){
+      [1,2,3].filter(n => n <= GS.clericCuraTeto()).forEach(n =>
+        botao(`${n}d8`, modo.dados === n, false, () => { modo.dados = n; }));
+      const manto = me.gear?.armor?.id === 'manto_misericordia_celestial' ? me.gear.armor : null;
+      if(!manto) return;
+      const rodada = Number(GS.gameState?.round ?? 1) || 1;
+      const recarga = Math.max(0, Number(manto.manto_misericordia_cura_ready_round || 0) - rodada);
+      botao(recarga > 0 ? t('ui.clerigo.manto_recarga', {n: recarga}) : `${modo.manto?'☑':'☐'} ${t('ui.clerigo.manto_cura_2d8')}`,
+        modo.manto, recarga > 0, () => { modo.manto = !modo.manto; });
+    },
+    descricao: (modo, me, alvo) =>
+      `${modo.dados}d8${_bonusTexto(me.int_)} · ${_curaTextoCusto(modo.plano.custos[alvo.nivel])} · PV ${alvo.hp}/${alvo.max_hp}`,
+    enviar: (modo, alvo) => send({ type:'cura', target_id:alvo.id, num_dados:modo.dados, alcance_extra:alvo.nivel,
+      usar_manto_misericordia_cura:modo.manto }),
+  },
+
+  imposicao: {
+    classe: 'paladin', id: 'imposicao_maos',
+    titulo: () => t('ui.paladino.imposicao_titulo'),
+    instrucao: () => t('ui.aliado_mira.instrucao_imposicao'),
+    semAlvo: () => t('ui.hud.sem_aliado_adjacente'),
+    semRecursos: () => t('ui.paladino.imposicao_custo'),
+    plano(modo, me){
+      const extra = GS.paladinCuraMaosExtra?.() ? modo.extra : 0;
+      const custo = GS.custoEfetivo(GS.gameState, me, 3 + 2 * extra, 2 + 2 * extra);
+      const paga = _temRecursos(me, custo);
+      const base = GS.planoAliado(GS.gameState, me, { semSelf: true, refens: true });
+      const refens = GS.refensNoMapa(GS.gameState);
+      return { custo, camadas: _camadasAliado(base.casas, paga), alvos: base.alvos.map(a => {
+        const refem = refens.find(pr => pr.id === a.id);
+        return { ...a, name: refem ? _rotuloRefem(refem, GS.gameState) : a.name, emoji: refem ? '🔗' : a.emoji,
+          paga, destaque: true };
+      }) };
+    },
+    legenda: modo => _legendaCusto(_ALIADO_CORES[0], t('ui.cura_mira.faixa_0'), modo.plano.custo) + _legendaSemRecursos(),
+    opcoes(modo, me, botao){
+      if(!GS.paladinCuraMaosExtra?.()) return;
+      [0,1,2,3].forEach(n => botao(`+${n}d6`, modo.extra === n, false, () => { modo.extra = n; }));
+    },
+    descricao(modo, me, alvo){
+      const dados = (GS.paladinCuraMaosDados?.() || 1) + (GS.paladinCuraMaosExtra?.() ? modo.extra : 0);
+      return `${dados}d6${_bonusTexto(me.str_)} · ${_curaTextoCusto(modo.plano.custo)} · PV ${alvo.hp}/${alvo.max_hp}`;
+    },
+    enviar: (modo, alvo) => send({ type:'imposicao_maos', target_id:alvo.id,
+      extra_d6: GS.paladinCuraMaosExtra?.() ? modo.extra : 0 }),
+  },
+
+  purificacao: {
+    classe: 'cleric', id: 'purificacao',
+    titulo: () => t('ui.clerigo.purificar_titulo'),
+    instrucao: () => t('ui.aliado_mira.instrucao_purificacao'),
+    semAlvo: () => t('ui.clerigo.purificar_sem_alvo'),
+    semRecursos: () => t('ui.cura_mira.sem_recursos'),
+    plano(modo, me){
+      const base = GS.planoAliado(GS.gameState, me, {});
+      const permitidos = GS.clericPurifTipos();
+      const jogadores = GS.gameState.players || [];
+      const alvos = base.alvos.map(a => {
+        const tipos = GS.purificacaoTipos(GS.gameState, me, jogadores.find(p => p.id === a.id), permitidos);
+        return { ...a, tipos, paga: tipos.some(x => x.paga), destaque: true };
+      }).filter(a => a.tipos.length);
+      return { alvos, camadas: _camadasAliado(base.casas, !alvos.length || alvos.some(a => a.paga)) };
+    },
+    legenda: () => `<span>${t('ui.aliado_mira.custo_por_aflicao')}</span>` + _legendaSemRecursos(),
+    descricao: (modo, me, alvo) => alvo.tipos.map(x =>
+      `${_tipoPurificacaoRotulo(x.id)} ${_curaTextoCusto(x)}`).join(' · '),
+    enviar(modo, alvo){
+      if(alvo.tipos.length === 1){ send({ type:'purificacao', target_id:alvo.id, tipo:alvo.tipos[0].id }); return; }
+      _abrirPainelEscolhaPurificacao(alvo);
+    },
+  },
+
+  ressurreicao: {
+    classe: 'cleric', id: 'ressurreicao',
+    titulo: () => t('ui.clerigo.ressur_titulo', {efeito: _rotulo(String(GS.clericRessurNivel()), 'ui.clerigo.ressur_efeito', '')}),
+    instrucao: () => t('ui.aliado_mira.instrucao_ressurreicao'),
+    semAlvo: () => t('ui.clerigo.sem_aliado_morto'),
+    semRecursos: () => t('ui.clerigo.ressur_custo', {n: {1:10, 2:15, 3:20}[GS.clericRessurNivel()]}),
+    plano(modo, me){
+      const base_ = {1:10, 2:15, 3:20}[GS.clericRessurNivel()];
+      const custo = GS.custoEfetivo(GS.gameState, me, base_, base_);
+      const paga = _temRecursos(me, custo);
+      const base = GS.planoAliado(GS.gameState, me, { semSelf: true, mortos: true });
+      return { custo, camadas: _camadasAliado(base.casas, paga),
+        alvos: base.alvos.map(a => ({ ...a, emoji: '🪦', paga, destaque: true })) };
+    },
+    legenda: modo => _legendaCusto(_ALIADO_CORES[0], t('ui.cura_mira.faixa_0'), modo.plano.custo) + _legendaSemRecursos(),
+    descricao: modo => `${_rotulo(String(GS.clericRessurNivel()), 'ui.clerigo.ressur_efeito', '')} · ${_curaTextoCusto(modo.plano.custo)}`,
+    enviar: (modo, alvo) => send({ type:'ressurreicao', target_id:alvo.id }),
+  },
+};
+
+// Pode agir agora? Os avisos são os mesmos das versões com lista de nomes.
+function _aliadoPodeAgir(me, hab){
+  const def = _ALIADO_HABILIDADES[hab];
+  if(def.classe === 'cleric') return _clericPodeAgir(me, def.id);
+  if(!_podeHabHeroi(me, def.classe, def.id)) return false;
+  if(!GS.isMyTurn || me.alive === false || (GS.gameState && GS.gameState.phase !== 'playing')){
+    toast(t('ui.paladino.imposicao_so_turno'), 'var(--orange)'); return false;
   }
+  if(me.action_done){ toast(t('ui.hud.acao_principal_ja_usada'), 'var(--orange)'); return false; }
+  return true;
+}
 
-  window._curaSetDados   = (n) => { numDados = n; render(); };
-  window._curaSetAlcance = (v) => { alcanceExtra = v; render(); };
-  window._curaToggleManto = () => { usarManto = !usarManto; render(); };
-  window._curaConfirmar  = () => {
-    const meNow = GS.me;
-    const alcance = 1 + alcanceExtra * 3;
-    if((meNow.sede||0) < numDados){ toast(t('ui.clerigo.sede_insuficiente', {n: numDados}), 'var(--orange)'); return; }
-    if((meNow.fome||0) < alcanceExtra){ toast(t('ui.clerigo.fome_insuficiente', {n: alcanceExtra}), 'var(--orange)'); return; }
-    const alvos = _aliadosVivosNoRaioCleric(meNow, alcance, true);
-    document.getElementById('painel-cura')?.remove();
-    if(!alvos.length){ toast(t('ui.hud.nenhum_aliado_no_alcance'), 'var(--orange)'); return; }
-    const enviar = (id) => send({ type:'cura', target_id:id, num_dados:numDados, alcance_extra:alcanceExtra, usar_manto_misericordia_cura:usarManto });
-    if(alvos.length === 1){ enviar(alvos[0].id); return; }
-    openTargetModal(t('ui.clerigo.cura_modal_titulo', {n: numDados, alcance}), alvos, 'player', enviar);
+function abrirMiraAliado(hab){
+  const atual = window._modoAliado;
+  if(atual){
+    _aimEnd();
+    if(atual.hab === hab) return;   // o mesmo botão de novo cancela
+  }
+  const me = GS.me;
+  if(!_aliadoPodeAgir(me, hab)) return;
+  const def = _ALIADO_HABILIDADES[hab];
+  const modo = { hab, def, dados: 1, extra: 0, manto: false, pendente: null, plano: null };
+  if(hab !== 'cura'){
+    const plano = def.plano(modo, me);
+    if(!plano.alvos.length){ toast(def.semAlvo(), 'var(--orange)'); return; }
+    if(!plano.alvos.some(a => a.paga)){ toast(def.semRecursos(), 'var(--orange)'); return; }
+  }
+  window._modoAliado = modo;
+  _aimStart({
+    kind:'aliado', title:def.titulo(), instruction:def.instrucao(),
+    color:'#44cc88', targetLabel:t('ui.cura_mira.aliado'), cancelText:t('ui.aliado_mira.cancelada'),
+    cleanup:() => {
+      window._modoAliado = null;
+      window._spellHL.aliado = null;
+      window._spellHL.atingidos = null;
+    },
+  });
+  _aliadoAtualizar();
+}
+
+function abrirPainelCura(){ abrirMiraAliado('cura'); }
+
+// Recalcula casas, realces e os botões da barra da mira.
+function _aliadoAtualizar(){
+  const modo = window._modoAliado, me = GS.me;
+  if(!modo || !me) return;
+  const plano = modo.plano = modo.def.plano(modo, me);
+  window._spellHL.aliado = plano.camadas;
+  window._spellHL.atingidos = { inimigos: [], aliadosCasas: [],
+    beneficiadosCasas: plano.alvos.filter(a => a.paga && a.destaque).map(a => a.casa) };
+  _aplicarSpellHL();
+  if(!mode3D && GS.gameState) renderMap(GS.gameState);
+  _aliadoBarra();
+}
+
+// Chegou um estado novo com a mira aberta: fecha se a ação acabou ou se não há mais quem escolher.
+function _aliadoAoMudarEstado(){
+  const modo = window._modoAliado, me = GS.me;
+  if(!modo) return;
+  if(!me || me.alive === false || me.action_done || !_podeHabHeroi(me, modo.def.classe, modo.def.id)){
+    _aimEnd({silent:true, reason:'turn_changed'}); return;
+  }
+  if(!modo.def.plano(modo, me).alvos.length){ _aimEnd({silent:true, reason:'turn_changed'}); return; }
+  _aliadoAtualizar();
+}
+
+function _aliadoBarra(){
+  const modo = window._modoAliado, me = GS.me;
+  const copy = document.querySelector('#aim-session-hud .aim-session-copy');
+  if(!modo || !me || !copy) return;
+  const guia = copy.querySelector('.aim-session-guide');
+  if(guia) guia.innerHTML = modo.def.legenda(modo);
+  let linha = copy.querySelector('.cura-mira-opcoes');
+  if(!linha){
+    linha = document.createElement('div');
+    linha.className = 'cura-mira-opcoes';
+    linha.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;';
+    copy.appendChild(linha);
+  }
+  linha.innerHTML = '';
+  const botao = (texto, ativo, desabilitado, aoClicar) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = texto; b.disabled = desabilitado;
+    b.style.cssText = `min-height:30px;padding:4px 12px;font:700 11px Cinzel,serif;cursor:${desabilitado?'default':'pointer'};`
+      + `background:${ativo?'rgba(68,204,136,.25)':'transparent'};border:1px solid ${ativo?'#44cc88':'#555'};`
+      + `color:${desabilitado?'#777':ativo?'#8ff0bd':'#d4c9ae'};`;
+    b.onclick = () => { aoClicar(); modo.pendente = null; _aliadoAtualizar(); };
+    linha.appendChild(b);
   };
+  modo.def.opcoes?.(modo, me, botao);
+}
 
-  render();
-  document.body.appendChild(painel);
+// Numa casa podem estar dois (um voando sobre o outro, duas lápides).
+function _aliadosEm(tx, ty){
+  return (window._modoAliado?.plano?.alvos || []).filter(a => a.casa === `${tx},${ty}`);
+}
+
+function _aliadoDescricao(alvo, quantos){
+  const modo = window._modoAliado, me = GS.me;
+  return `${me.name} → ${alvo.name}${quantos > 1 ? ` (+${quantos - 1})` : ''} · ${modo.def.descricao(modo, me, alvo)}`;
+}
+
+function _aimHoverAliado(tx, ty){
+  const naCasa = _aliadosEm(tx, ty);
+  const alvo = naCasa.find(a => a.paga) || naCasa[0];
+  _aimSetHover(tx, ty, alvo?.paga ? 'valid' : 'blocked');
+  if(!alvo) _aimSetStatus(t('ui.cura_mira.escolha_aliado'), '#d4c9ae');
+  else if(!alvo.paga) _aimSetStatus(`${_aliadoDescricao(alvo, naCasa.length)} — ${t('ui.cura_mira.sem_recursos')}`, '#ff9aa2');
+  else _aimSetStatus(_aliadoDescricao(alvo, naCasa.length), '#94dfb0');
+}
+
+function _clickTileAliado(tx, ty){
+  const modo = window._modoAliado;
+  if(!_aliadoPodeAgir(GS.me, modo.hab)){ _aimEnd({silent:true}); return; }
+  _aliadoAtualizar();   // posições e recursos podem ter mudado desde a abertura
+  _aimHoverAliado(tx, ty);
+  const pagos = _aliadosEm(tx, ty).filter(a => a.paga);
+  if(!pagos.length) return;
+  // No toque não há hover: o 1º toque mostra o custo, o 2º confirma.
+  const casa = pagos[0].casa;
+  if(window.matchMedia?.('(pointer: coarse)').matches && modo.pendente !== casa){
+    modo.pendente = casa;
+    _aimSetStatus(`${_aliadoDescricao(pagos[0], pagos.length)} — ${t('ui.cura_mira.toque_de_novo')}`, '#94dfb0');
+    return;
+  }
+  _aimEnd({silent:true, reason:'resolved'});
+  if(pagos.length === 1){ modo.def.enviar(modo, pagos[0]); return; }
+  openTargetModal(modo.def.titulo(), pagos, 'player', id => modo.def.enviar(modo, pagos.find(a => a.id === id)));
+}
+
+// No 3D o corpo do modelo (herói, refém ou lápide) vale pela casa dele, não pelo piso atrás.
+function _aliadoSobPonteiro3D(e){
+  const alvos = window._modoAliado?.plano?.alvos;
+  if(!alvos || !g3?.entityGroup) return null;
+  const {T, renderer, raycaster, camera, entityGroup} = g3;
+  const rect = renderer.domElement.getBoundingClientRect();
+  raycaster.setFromCamera(new T.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1,
+    ((e.clientY - rect.top) / rect.height) * -2 + 1), camera);
+  for(const hit of raycaster.intersectObjects(entityGroup.children, true)){
+    for(let obj = hit.object; obj && obj !== entityGroup; obj = obj.parent){
+      const id = obj.userData?.pid ?? obj.userData?.lapideDe ?? obj.userData?.prisonerId;
+      const alvo = id != null && alvos.find(a => String(a.id) === String(id));
+      if(alvo) return alvo.casa.split(',').map(Number);
+    }
+  }
+  return null;
 }
 
 // ── Cura em área — painel de configuração (dados) → envia (sem alvo) ──
@@ -22698,7 +22827,7 @@ function abrirPainelCuraArea(){
   const ex = document.getElementById('painel-cura-area');
   if(ex){ window._curaAreaCancelar?.(); return; }
   const me = GS.me;
-  if(!_clericPodeAgir(me)) return;
+  if(!_clericPodeAgir(me, 'cura_area')) return;
 
   let numDados = 1, usarManto = false;
   const mantoMisericordia = me.gear?.armor?.id === 'manto_misericordia_celestial' ? me.gear.armor : null;
@@ -22783,29 +22912,15 @@ function abrirPainelCuraArea(){
   document.body.appendChild(painel);
 }
 
-// ── Purificação — escolhe aliado adjacente afligido via modal; se vários efeitos,
-// abre painel de escolha do tipo. Envia { type:'purificacao', target_id, tipo }. ──
-function iniciarModoPurificacao(){
-  const me = GS.me;
-  if(!_clericPodeAgir(me)) return;
-  // Só os tipos destravados pela Guilda (Fase 1b): venenos base; +doenças; +maldições/petrificação.
-  const _permitidos = GS.clericPurifTipos();
-  const alvos = _aliadosVivosNoRaioCleric(me, 1, true)
-    .filter(a => PURIFICACAO_TIPOS_LEWIS.some(t => _permitidos.includes(t.id) && t.cond(a)));
-  if(!alvos.length){ toast(t('ui.clerigo.purificar_sem_alvo'), 'var(--orange)'); return; }
-  const escolher = (id) => {
-    const alvo = (GS.gameState.players || []).find(p => p.id === id);
-    if(!alvo) return;
-    const efeitos = PURIFICACAO_TIPOS_LEWIS.filter(t => _permitidos.includes(t.id) && t.cond(alvo));
-    if(efeitos.length === 0){ toast(t('ui.clerigo.purificar_alvo_limpo', {nome:alvo.name}), 'var(--orange)'); return; }
-    if(efeitos.length === 1){ send({ type:'purificacao', target_id:id, tipo:efeitos[0].id }); return; }
-    _abrirPainelEscolhaPurificacao(alvo, efeitos);
-  };
-  if(alvos.length === 1){ escolher(alvos[0].id); return; }
-  openTargetModal(t('ui.clerigo.purificar_titulo'), alvos, 'player', escolher);
+// ── Purificação — o alvo é clicado no tabuleiro; com mais de uma aflição, este painel escolhe o tipo. ──
+function iniciarModoPurificacao(){ abrirMiraAliado('purificacao'); }
+
+function _tipoPurificacaoRotulo(id){
+  const tipo = PURIFICACAO_TIPOS_LEWIS.find(x => x.id === id);
+  return `${tipo?.icone || '✨'} ${_rotulo(id, 'ui.purificacao', id)}`;
 }
 
-function _abrirPainelEscolhaPurificacao(alvo, efeitos){
+function _abrirPainelEscolhaPurificacao(alvo){
   document.getElementById('painel-purificacao')?.remove();
   const painel = document.createElement('div');
   painel.id = 'painel-purificacao';
@@ -22813,31 +22928,19 @@ function _abrirPainelEscolhaPurificacao(alvo, efeitos){
     background:rgba(10,8,5,0.97);border:1px solid #cc44ff;width:260px;z-index:200;
     padding:16px;font-family:'Cinzel',serif;`;
   painel.innerHTML = `
-    <div style="font-family:'Cinzel Decorative',serif;color:#cc44ff;font-size:12px;margin-bottom:10px;text-align:center;">${t('ui.clerigo.purificar_alvo_titulo', {nome: (alvo.name||'').toUpperCase()})}</div>
-    ${efeitos.map(ef => `<button onclick="window._purificarConfirmar('${alvo.id}','${ef.id}')" style="width:100%;padding:10px 12px;margin-bottom:4px;background:rgba(204,68,255,0.06);border:1px solid #cc44ff44;color:#c8b89a;font-family:'Cinzel',serif;font-size:11px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;" onmouseover="this.style.borderColor='#cc44ff'" onmouseout="this.style.borderColor='#cc44ff44'"><span>${ef.icone} ${_rotulo(ef.id, 'ui.purificacao', ef.id)}</span><span style="color:#ff851b;font-size:10px;">${ef.custo}</span></button>`).join('')}
-    <button onclick="document.getElementById('painel-purificacao').remove()" style="width:100%;margin-top:6px;padding:8px;background:transparent;border:1px solid #4a4a4a;color:#8a7a5a;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;cursor:pointer;" data-i18n="ui.geral.cancelar_caixa">CANCELAR</button>`;
+    <div style="font-family:'Cinzel Decorative',serif;color:#cc44ff;font-size:12px;margin-bottom:10px;text-align:center;">${t('ui.clerigo.purificar_alvo_titulo', {nome: _esc((alvo.name||'').toUpperCase())})}</div>
+    ${alvo.tipos.map(ef => `<button ${ef.paga?'':'disabled'} data-tipo="${ef.id}" style="width:100%;padding:10px 12px;margin-bottom:4px;background:rgba(204,68,255,0.06);border:1px solid #cc44ff44;color:${ef.paga?'#c8b89a':'#666'};font-family:'Cinzel',serif;font-size:11px;text-align:left;cursor:${ef.paga?'pointer':'default'};display:flex;justify-content:space-between;"><span>${_tipoPurificacaoRotulo(ef.id)}</span><span style="color:#ff851b;font-size:10px;">${_curaTextoCusto(ef)}</span></button>`).join('')}
+    <button data-cancelar style="width:100%;margin-top:6px;padding:8px;background:transparent;border:1px solid #4a4a4a;color:#8a7a5a;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;cursor:pointer;" data-i18n="ui.geral.cancelar_caixa">CANCELAR</button>`;
+  painel.querySelectorAll('[data-tipo]').forEach(b => b.onclick = () => {
+    send({ type:'purificacao', target_id:alvo.id, tipo:b.dataset.tipo });
+    painel.remove();
+  });
+  painel.querySelector('[data-cancelar]').onclick = () => painel.remove();
   document.body.appendChild(painel);
-  window._purificarConfirmar = (targetId, tipo) => {
-    send({ type:'purificacao', target_id:targetId, tipo });
-    document.getElementById('painel-purificacao')?.remove();
-  };
 }
 
-// ── Ressurreição — escolhe aliado MORTO adjacente via modal e envia. ──
-function iniciarModoRessurreicao(){
-  const me = GS.me;
-  if(!_clericPodeAgir(me)) return;
-  // Custo e efeito por nível da especialização (Fase 1b): 1 HP/10 · metade/15 · cheio/20.
-  const _rNivel = GS.clericRessurNivel();
-  const _rCusto = {1:10, 2:15, 3:20}[_rNivel];
-  const _rEfeito = _rotulo(String(_rNivel), 'ui.clerigo.ressur_efeito', '');
-  if((me.fome||0) < _rCusto || (me.sede||0) < _rCusto){ toast(t('ui.clerigo.ressur_custo', {n:_rCusto}), 'var(--orange)'); return; }
-  const mortos = _aliadosMortosNoRaioCleric(me, 1);
-  if(!mortos.length){ toast(t('ui.clerigo.sem_aliado_morto'), 'var(--orange)'); return; }
-  const enviar = (id) => send({ type:'ressurreicao', target_id:id });
-  if(mortos.length === 1){ enviar(mortos[0].id); return; }
-  openTargetModal(t('ui.clerigo.ressur_titulo', {efeito:_rEfeito}), mortos, 'player', enviar);
-}
+// ── Ressurreição — clica na lápide (ou na casa dela). ──
+function iniciarModoRessurreicao(){ abrirMiraAliado('ressurreicao'); }
 
 // Botão de habilidade do Frade Lewis (padrão skill-btn, como _paladinSkillBtn).
 function _clericSkillBtn(me, sk){
@@ -25528,7 +25631,7 @@ function _aimHoverHabilidadeTeste(tx, ty) {
 // os modos de arremesso LEGADOS (_modoArremessoLanca/Principal/Ativo) não estão
 // aqui de propósito — eles têm caminho próprio e não passam por esta camada.
 function _aimAlgumModoAtivo() {
-  return !!(window._modoDirecaoInstrumento || window._modoAtaqueMira || window._modoInstrumentoAlvo
+  return !!(window._modoAliado || window._modoDirecaoInstrumento || window._modoAtaqueMira || window._modoInstrumentoAlvo
     || window._modoArremessoArma || window._modoMestreMira
     || window._modoMagia || window._modoSenhorDasAguas || window._modoCongelamentoInverno || window._modoIraRocha || window._modoTempestadePlacement || window._modoTempestadeMove
     || window._modoThrowItem || window._modoAnimarMortos || window._modoHabilidadeTeste
@@ -25576,6 +25679,7 @@ function _aimPreviewAt(tx, ty, { event = null, tip = null } = {}) {
     }
     return true;
   }
+  if (window._modoAliado)             { _aimHoverAliado(tx, ty); return true; }
   if (window._modoAtaqueMira)         { _aimHoverAttack(tx, ty); return true; }
   if (window._modoInstrumentoAlvo)    { _aimHoverInstrumentoAlvo(tx, ty); return true; }
   if (window._modoArremessoArma) {
@@ -26323,6 +26427,7 @@ function _aplicarSpellHL3D() {
   toggle(g3.spellDoubleMeshes, hl.double || []);          // verde escuro (atingido 2x)
   toggle(g3.spellAreaMeshes,   hl.area);                 // verde claro por último (por cima)
   // Destaque das reações elementais: cor por tipo de reação + anel em quem sofreria dano.
+  if (g3.spellAliadoMeshes) g3.spellAliadoMeshes.forEach((pool, i) => toggle(pool, hl.aliado?.[i] || []));
   if (g3.spellReageMeshes) {
     for (const tp of Object.keys(g3.spellReageMeshes)) toggle(g3.spellReageMeshes[tp], hl.reage?.tipos?.[tp] || []);
     toggle(g3.spellReageAlvoMeshes, hl.reage?.alvos || []);
@@ -26495,6 +26600,7 @@ function _desenharSpellHL2D(ctx, exploredSet) {
   for (const k of acidSet) draw(k, 'rgba(150,235,60,0.38)');
   for (const k of (hl.double || [])) draw(k, 'rgba(8,90,25,0.62)'); // atingido 2x — verde escuro
   for (const k of hl.area) draw(k, AIM_COLORS.valid.fill);        // alvo/efeito válido — verde
+  if (hl.aliado) hl.aliado.forEach((casas, i) => { for (const k of casas) draw(k, _ALIADO_FILL_2D[i]); });
   // Destaque das reações elementais: cor + ícone por casa que reage; anel nas criaturas que sofreriam dano.
   if (hl.reage) {
     const pulso = 0.5 + 0.5 * Math.sin(performance.now() / 220);
@@ -37733,6 +37839,8 @@ function _gamepadAtualizarPreviaMovimento(state){
 // Linha/cone e Clarividência não publicam alcance de propósito (a direção e o
 // mapa inteiro é que são o alvo), e ali o cursor anda livre.
 function _aimGamepadRangeSet(){
+  const aliado = window._spellHL?.aliado;
+  if(aliado) return new Set([...aliado[0], ...aliado[1], ...aliado[2]]);
   const range = window._spellHL?.range;
   return (range && range.size) ? range : null;
 }
@@ -39068,6 +39176,7 @@ $('dungeon-canvas').addEventListener('mouseleave',()=>{
 $('dungeon-canvas').addEventListener('click', e=>{ handleTileClick(...canvasTile(e)); });
 $('dungeon-canvas').addEventListener('contextmenu', e=>{
   e.preventDefault();
+  if(_aimSessionIs('aliado')){ _aimEnd(); return; }
   const [tx,ty]=canvasTile(e);
   _abrirInspecaoMonstro(tx,ty);
 });
@@ -51986,6 +52095,9 @@ function init3D(state){
   // anel branco nas casas de criaturas que sofreriam dano da reação.
   const spellReageMeshes = {};
   for (const [tp, hex] of Object.entries(_REAGE_HEX_3D)) spellReageMeshes[tp] = _mkSpell(hex, 0.68, 0.0155);
+  const spellAliadoMeshes = _ALIADO_CORES.map((hex, i) => _mkOverlayPool(_mkPlano(_geoSpell,
+    new T.MeshBasicMaterial({ color: hex, opacity: i === 3 ? 0.36 : 0.60, transparent: true, depthWrite: false, toneMapped: false }),
+    0.0130, _ehChao)));
   const spellReageAlvoMeshes = _mkOverlayPool(_mkPlano(new T.RingGeometry(TW * 0.40, TW * 0.495, 28),
     new T.MeshBasicMaterial({ color: 0xff2d55, opacity: 0.95, transparent: true, depthWrite: false, side: T.DoubleSide }),
     0.0165, _ehChao));
@@ -52995,7 +53107,7 @@ function init3D(state){
     weaponRangeMeshes,
     masterAttackRangeMeshes, masterAttackZoneMeshes, inspectorAttackMeshes, inspectorMoveMeshes, masterFootprintMeshes,
     masterHistoryAttackerMeshes, masterHistoryTargetMeshes,
-    spellRangeMeshes, spellZonaMeshes, spellDoubleMeshes, spellAreaMeshes, spellTargetMeshes, spellReageMeshes, spellReageAlvoMeshes, spellAtingidoMeshes, spellLivingFlameBaixoFx, spellEscuridaoMeshes, spellSilencioMeshes, spellFireFx, spellLivingFlameFx,
+    spellRangeMeshes, spellZonaMeshes, spellDoubleMeshes, spellAreaMeshes, spellTargetMeshes, spellReageMeshes, spellReageAlvoMeshes, spellAtingidoMeshes, spellAliadoMeshes, spellLivingFlameBaixoFx, spellEscuridaoMeshes, spellSilencioMeshes, spellFireFx, spellLivingFlameFx,
     dustPts, dustVel: _dVel, dustXZ: _dXZ, dustY: _dY,
     dustCount: DUST_N, dustCeil: DUST_CEIL,
     W, H, boardVisualSig, animFrame:null, resizeObs,
@@ -53069,7 +53181,10 @@ function init3D(state){
     const gesture = _rightClickPointer;
     _rightClickPointer = null;
     if(_guiaCameraDrag?.button === e.button) _guiaCameraDrag = null;
-    if(_is3DRightClickInspect(e.button, gesture, e.pointerId)) _inspecionarMonstroNoPonteiro3D(e);
+    if(_is3DRightClickInspect(e.button, gesture, e.pointerId)){
+      if(_aimSessionIs('aliado')) _aimEnd();
+      else _inspecionarMonstroNoPonteiro3D(e);
+    }
   });
   domEl.addEventListener('pointercancel', e => {
     if(_rightClickPointer?.pointerId === e.pointerId){
@@ -57351,6 +57466,7 @@ function renderMap3D(state){
     if(!Number.isFinite(hx) || !Number.isFinite(hy)) continue;
     if(!visionSet.has(`${hx},${hy}`)) continue;
     const heroCorpFig = obterFig(`hero-corpse:${c.hero_id || c.id}`, JSON.stringify(c), () => build3DCorpse(c), hx, hy);
+    heroCorpFig.userData.lapideDe = c.hero_id || c.id;
     heroCorpFig.visible = !(window.CombatScene && CombatScene.isDying(`p:${c.hero_id || c.id}`));
   }
 
@@ -62013,6 +62129,11 @@ function on3DClick(e){
     if(tThr) _clickTileThrow(tThr[0], tThr[1]);
     return;
   }
+  if(window._modoAliado){
+    const tAliado = _aliadoSobPonteiro3D(e) || get3DTile(e);
+    if(tAliado) _clickTileAliado(tAliado[0], tAliado[1]);
+    return;
+  }
   if(window._modoMestreMira){
     // Herói apontado pelo corpo (modelo alto) vale pela casa dele, não pelo piso atrás.
     const heroiMira = get3DHeroAtPointer(e);
@@ -62144,6 +62265,7 @@ function on3DClick(e){
 // e não pelo piso que aparece atrás.
 function _tileDaMira3D(e, noPlano){
   let tile = noPlano ? get3DTilePlane(e) : get3DTile(e);
+  if(!noPlano && window._modoAliado) return _aliadoSobPonteiro3D(e) || tile;
   if(!noPlano && (window._modoAtaqueMira || window._modoMestreMira)){
     const heroiSob = window._modoMestreMira ? get3DHeroAtPointer(e) : null;
     const monSob = heroiSob ? null : get3DMonsterAtPointer(e);
@@ -62339,6 +62461,7 @@ document.addEventListener('keydown', (e) => {
 // the DOM-side effects (toast, renderMyPanel, send).
 function handleTileClick(tx, ty, opts){
   if(window._modoMestreMira){ _clickMiraMestre(tx,ty); return; }
+  if(window._modoAliado){ _clickTileAliado(tx,ty); return; }
   if(_cooperativeMarkerMode){ _handleCooperativeMarkerTarget(tx, ty); return; }
   getAudioContext();
   if(!podeReceberInput()) return;   // bloqueia input durante a animação de movimento
