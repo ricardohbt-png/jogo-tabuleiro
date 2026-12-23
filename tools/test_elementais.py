@@ -100,6 +100,14 @@ class DefesaSegueAFicha(unittest.TestCase):
         r, p, a, alvo = sala("ar")
         self.assertIn("paralisia", a["immunities"])
 
+    def test_ar_voa_baixo_e_o_corpo_a_corpo_alcanca(self):
+        r, p, a, alvo = sala("ar")
+        self.assertEqual((a["altura"], a["altura_max"]), (1, 1))
+        antes = a["vida_atual"]
+        atk = {"name": "Golpe", "atk_bonus": 40, "damage": "10", "damage_types": ["physical"], "num_attacks": 1}
+        run(r._execute_one_monster_attack(alvo, atk, {"kind": "animado", "obj": a}))
+        self.assertLess(a["vida_atual"], antes)
+
     def test_imunidade_continua_valendo_no_dano_direto(self):
         r, p, a, alvo = sala("fogo")
         run(r._dano_em_alvo(a, 9, "fire", None))
@@ -194,9 +202,11 @@ class Altura(unittest.TestCase):
         r, p, a, alvo = sala("ar", 4)
         a["moves_left"] = 3
         run(r.handle_alterar_altura("c", 1, animado_id=a["id"]))
-        self.assertEqual((a["altura"], a["moves_left"]), (3, 2), r.erros)
+        self.assertEqual((a["altura"], a["moves_left"]), (1, 3), "1 é o teto")
         run(r.handle_alterar_altura("c", -1, animado_id=a["id"]))
-        self.assertEqual((a["altura"], a["moves_left"]), (2, 1))
+        self.assertEqual((a["altura"], a["moves_left"]), (0, 2), r.erros)
+        run(r.handle_alterar_altura("c", 1, animado_id=a["id"]))
+        self.assertEqual((a["altura"], a["moves_left"]), (1, 1))
 
     def test_quem_nao_voa_e_quem_esta_sem_movimento(self):
         r, p, a, alvo = sala("pedra", 4)
@@ -205,7 +215,7 @@ class Altura(unittest.TestCase):
         r, p, a, alvo = sala("ar", 4)
         a["moves_left"] = 0
         run(r.handle_alterar_altura("c", 1, animado_id=a["id"]))
-        self.assertEqual(a["altura"], 2)
+        self.assertEqual(a["altura"], 1)
 
 
 if __name__ == "__main__":

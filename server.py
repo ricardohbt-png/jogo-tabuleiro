@@ -46247,16 +46247,20 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     # â”€â”€ Especiais dos elementais â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     @staticmethod
     def _ajustar_elemental_conjurado(elem):
-        """O Ar conjurado sofre METADE do dano físico: imune, ele seria quase
-        indestrutível (o monstro inimigo continua imune, pela ficha)."""
+        """O Ar conjurado é contido (o monstro inimigo segue a ficha): sofre
+        METADE do dano físico, em vez de nenhum, e voa só até a altura 1, onde
+        o corpo a corpo ainda o alcança."""
         if elem.get("tipo_elemental") != "ar":
             return
+        elem["altura"] = elem["altura_max"] = 1
         # Listas novas: a cópia não pode mexer na ficha do Bestiário.
         elem["immunities"] = [i for i in elem.get("immunities", []) if i != DMG_PHYSICAL]
         elem["resistances"] = [*elem.get("resistances", []), {"type": DMG_PHYSICAL, "mode": "half"}]
         elem["special_abilities"] = [
             {**ab, "descricao": "Sofre metade do dano de armas físicas."}
-            if ab.get("id") == "corpo_intangivel" else ab
+            if ab.get("id") == "corpo_intangivel"
+            else {**ab, "descricao": ""} if ab.get("id") == "voo"     # o texto cita a altura 2
+            else ab
             for ab in elem.get("special_abilities", [])]
 
     def _ajustar_dano_elemental(self, alvo, dano, elemento):
