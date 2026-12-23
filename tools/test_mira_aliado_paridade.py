@@ -1,7 +1,7 @@
 """Mira de aliado no tabuleiro: paridade SERVIDOR x CLIENTE.
 Roda da raiz: python -X utf8 tools/test_mira_aliado_paridade.py
 
-Cada caso roda o handler real (Cura, Imposição das Mãos, Purificação, Ressurreição) e a conta da mira do
+Cada caso roda o handler real (Cura, Imposição das Mãos, Purificação, Ressurreição, Protetor, Provocação) e a conta da mira do
 `src/gameState.js` sobre o MESMO estado enviado ao cliente. O servidor aceita <=> a mira oferece.
 """
 import asyncio
@@ -34,6 +34,7 @@ def check(nome, cond, detalhe=""):
 
 
 ESP = ["clerigo_cura_2", "clerigo_cura_3", "clerigo_purif_2", "clerigo_purif_3", "paladino_cura_maos_3"]
+CLASSE_DE = {"imposicao": "paladin", "protetor": "paladin", "provocacao": "bard"}
 C = (6, 6)
 
 
@@ -55,7 +56,7 @@ def sala(classe, paredes=(), elevacoes=None, esp=ESP):
             r.tiles[y][x] = S.FLOOR
     for x, y in paredes:
         r.tiles[y][x] = S.WALL
-    r.rooms = [{"id": 0, "x": 1, "y": 1, "w": 15, "h": 15, "locked": False}]
+    r.rooms = [{"id": 0, "x": 1, "y": 1, "w": 15, "h": 15, "cx": 8, "cy": 8, "locked": False}]
     r.elevacoes = dict(elevacoes or {})
     r.phase = "playing"; r.round_num = 3
     eu = S.make_player("eu", "Eu", classe, 0)
@@ -76,8 +77,8 @@ def estado(r):
 
 async def caso(nome, habilidade, prep, alvo="al", classe=None, **extra):
     """Prepara o mundo, fotografa o estado, roda o handler real e guarda o veredito."""
-    classe = classe or ("paladin" if habilidade == "imposicao" else "cleric")
-    r = sala(classe, extra.pop("paredes", ()), extra.pop("elevacoes", None))
+    classe = classe or CLASSE_DE.get(habilidade, "cleric")
+    r = sala(classe, extra.pop("paredes", ()), extra.pop("elevacoes", None), extra.pop("esp", ESP))
     prep(r)
     foto = estado(r)
     servidor = False
@@ -99,6 +100,12 @@ async def caso(nome, habilidade, prep, alvo="al", classe=None, **extra):
         servidor, detalhe = not r.erros, r.erros
     elif habilidade == "purificacao":
         await r.handle_purificacao("eu", {"target_id": alvo, "tipo": extra["tipo"]})
+        servidor, detalhe = not r.erros, r.erros
+    elif habilidade == "protetor":
+        await r.handle_protetor("eu", {"target_id": alvo})
+        servidor, detalhe = not r.erros, r.erros
+    elif habilidade == "provocacao":
+        await r.handle_provocacao("eu", {"target_id": alvo})
         servidor, detalhe = not r.erros, r.erros
     else:
         await r.handle_ressurreicao("eu", {"target_id": alvo})
@@ -191,6 +198,60 @@ async def montar():
             await caso(f"{hab} no refém {'livre' if livre else 'preso'}", hab, prep, alvo="refem_1", **extra)
 
 
+def monstro(pos, altura=0, tipo="goblin_combatente", **campos):
+    """Põe um monstro `m1` no lugar pedido (a altura é o voo dele)."""
+    def prep(r):
+        r.players["al"]["pos"] = [1, 1]
+        m = S.make_monster(copy.deepcopy(next(v for v in S.MONSTER_DEFS if v["type"] == tipo)), r.rooms[0])
+        m.update(id="m1", pos=list(pos), altura=altura)
+        m.update(copy.deepcopy(campos))
+        r.monsters = {"m1": m}
+    return prep
+
+
+async def montar_protetor_e_provocacao():
+    paredes = [(8, 6), (8, 7), (5, 5)]
+    elev = {(5, 6): 1, (7, 5): 2, (6, 9): 1}
+    grande = next(v["type"] for v in S.MONSTER_DEFS if v.get("size") == [2, 2] and not v.get("oriented"))
+    for x in range(1, 13):
+        for y in range(1, 13):
+            if (x, y) == C or (x, y) in paredes:
+                continue
+            for alt in (0, 2, 4):
+                kw = dict(paredes=paredes, elevacoes=elev)
+                await caso(f"protetor4 {x},{y} h{alt}", "protetor", por((x, y), alt), raio=4, esp=[], **kw)
+                await caso(f"protetor5 {x},{y} h{alt}", "protetor", por((x, y), alt), raio=5,
+                           esp=["paladino_defensor_2"], **kw)
+                await caso(f"provoca {x},{y} h{alt}", "provocacao", monstro((x, y), alt), alvo="m1", **kw)
+                await caso(f"provoca grande {x},{y} h{alt}", "provocacao", monstro((x, y), alt, grande), alvo="m1", **kw)
+    await caso("protetor em si", "protetor", por((7, 6)), alvo="eu", raio=4)
+    await caso("protetor em morto", "protetor", por((7, 6), 0, **MORTO), raio=4)
+    await caso("provoca quem já está provocado", "provocacao",
+               monstro((7, 6), provocado=True, provocado_turnos=2), alvo="m1")
+    await caso("provoca quem já passou", "provocacao",
+               monstro((7, 6), provocado=True, provocado_turnos=0), alvo="m1")
+    await caso("provoca monstro morto", "provocacao", monstro((7, 6), hp=0), alvo="m1")
+    for livre in (True, False):
+        def prep(r, livre=livre):
+            r.players["al"]["pos"] = [1, 1]
+            r.prisoners = [{"id": "refem_1", "pos": [C[0], C[1] + 1], "alive": True, "freed": livre,
+                            "salvo": False, "hp": 2, "max_hp": 7, "modo": "guiar", "rescuer_pid": "eu", "nome": "Tico"}]
+        await caso(f"protetor no refém {'livre' if livre else 'preso'}", "protetor", prep, alvo="refem_1", raio=4)
+    for rec in range(0, 8):
+        for nm, mod in (("limpo", {}), ("pesado", {"maldicao_corpo_pesado_rodadas": 2}),
+                        ("encore", {"encore_menor_ate": 9, "grande_encore_ate": 9})):
+            def recursos(r, rec=rec, mod=mod):
+                r.players["eu"].update(copy.deepcopy(mod), fome=rec, sede=rec)
+
+            def prot(r, f=recursos):
+                f(r)
+
+            def prov(r, f=recursos):
+                monstro((7, 6))(r); f(r)
+            await caso(f"protetor {nm} {rec}", "protetor", prot, raio=4)
+            await caso(f"provoca {nm} {rec}", "provocacao", prov, alvo="m1")
+
+
 NODE = r"""
 const fs = require("fs"), path = require("path");
 const raiz = process.argv[2], casos = JSON.parse(fs.readFileSync(process.argv[3], "utf8"));
@@ -214,6 +275,14 @@ const out = casos.map(c => {
     const a = GS.planoAliado(state, me, { semSelf: true, refens: true }).alvos.find(a => a.id === c.alvo);
     return { oferece: !!a && paga(GS.custoEfetivo(state, me, 3 + 2 * (c.d6 || 0), 2 + 2 * (c.d6 || 0))) };
   }
+  if (c.habilidade === "protetor") {
+    const a = GS.planoAliado(state, me, { raio: c.raio, semSelf: true, refens: true }).alvos.find(a => a.id === c.alvo);
+    return { oferece: !!a && paga({ fome: 2, sede: 2 }) };
+  }
+  if (c.habilidade === "provocacao") {
+    const a = GS.planoInimigo(state, me, { raio: 3 }).alvos.find(a => a.id === c.alvo);
+    return { oferece: !!a && paga({ fome: 3, sede: 3 }) };
+  }
   if (c.habilidade === "ressurreicao") {
     const a = GS.planoAliado(state, me, { semSelf: true, mortos: true }).alvos.find(a => a.id === c.alvo);
     return { oferece: !!a && paga(GS.custoEfetivo(state, me, 10, 10)) };
@@ -229,6 +298,7 @@ console.log(JSON.stringify(out));
 
 def main():
     asyncio.run(montar())
+    asyncio.run(montar_protetor_e_provocacao())
     with tempfile.TemporaryDirectory() as pasta:
         dados = os.path.join(pasta, "casos.json")
         script = os.path.join(pasta, "cliente.js")
@@ -241,7 +311,7 @@ def main():
             print(saida.stderr[-3000:])
             sys.exit(1)
         cliente = json.loads(saida.stdout.strip().splitlines()[-1])
-    for hab in ("cura", "imposicao", "purificacao", "ressurreicao"):
+    for hab in ("cura", "imposicao", "purificacao", "ressurreicao", "protetor", "provocacao"):
         meus = [(c, k) for c, k in zip(CASOS, cliente) if c["habilidade"] == hab]
         dif = [f"{c['nome']}: servidor={c['servidor']} mira={k['oferece']} {c['detalhe'][:1]}"
                for c, k in meus if c["servidor"] != k["oferece"]]

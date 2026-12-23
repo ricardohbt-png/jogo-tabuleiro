@@ -20,7 +20,7 @@ GUIA = {
           porque=("Depois do resgate você poderá protegê-lo e curá-lo.", "After the rescue you can protect and heal him.")),
     ],
     "treino_protetor": [
-        P("proteger", ("Feche o menu H, pressione 1: use Protetor no refém e encerre o turno.", "Close the H menu, press 1: use Protector on the hostage, then end your turn."),
+        P("proteger", ("Feche o menu H, pressione 1: use Protetor, clique no refém e encerre o turno.", "Close the H menu, press 1: use Protector, click the hostage, then end your turn."),
           porque=("O dano se divide entre vocês e a sua parte é reduzida.",
                   "The damage is split between you and your share is reduced."),
           ui="botao:encerrar_turno"),

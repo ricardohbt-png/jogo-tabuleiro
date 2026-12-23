@@ -21005,25 +21005,7 @@ function abrirPainelCancao(opcoes = {}){
 }
 
 // ── Provocação: seleção de alvo via modal padrão (raio 3, ação bônus) ───────
-function iniciarProvocacao(){
-  const me = GS.me;
-  if(!me || me.class_id !== 'bard') return;
-  if(!GS.isMyTurn || me.alive === false || (GS.gameState && GS.gameState.phase !== 'playing')){
-    toast(t('ui.bardo.provocar_so_turno'), 'var(--orange)'); return;
-  }
-  if(me.bonus_action_used){ toast(t('ui.hud.acao_bonus_ja_usada'), 'var(--orange)'); return; }
-  if(me.fome < 3 || me.sede < 3){ toast(t('ui.bardo.provocar_custo'), 'var(--orange)'); return; }
-
-  const st  = GS.gameState;
-  const pp  = me.pos || [0,0];
-  const alvos = (st.monsters||[]).filter(m => m && m.hp>0 &&
-    Math.max(Math.abs(pp[0]-m.pos[0]), Math.abs(pp[1]-m.pos[1])) <= _alcanceComAlturaCli(me, 3, m) &&
-    !(m.provocado && (m.provocado_turnos||0) > 0));
-  if(!alvos.length){ toast(t('ui.bardo.provocar_sem_alvo'), 'var(--orange)'); return; }
-  if(alvos.length === 1){ send({ type:'provocacao', target_id:alvos[0].id }); return; }
-  openTargetModal(t('ui.bardo.provocar_titulo'), alvos, 'monster',
-    id => send({ type:'provocacao', target_id:id }));
-}
+function iniciarProvocacao(){ abrirMiraAliado('provocacao'); }
 
 // Botão de habilidade do bardo no painel (substitui o toggle genérico).
 function _bardSkillBtn(me, sk){
@@ -21805,34 +21787,8 @@ function abrirPainelGuerreiroLuz(){
   };
 }
 
-// Aliados vivos (exceto Richard) dentro de `raio` (Chebyshev) da posição de me.
-function _aliadosNoRaioPaladin(me, raio){
-  const st = GS.gameState; if(!st) return [];
-  const pp = me.pos || [0,0];
-  const alvos = (st.players || []).filter(a => a && a.alive && a.id !== me.id && a.pos &&
-    Math.max(Math.abs(pp[0]-a.pos[0]), Math.abs(pp[1]-a.pos[1])) <= _alcanceComAlturaCli(me, raio, a));
-  const refens = GS.refensNoMapa(st).filter(pr => pr.freed
-    && Math.max(Math.abs(pp[0]-pr.pos[0]), Math.abs(pp[1]-pr.pos[1])) <= _alcanceComAlturaCli(me, raio, pr));
-  for(const pr of refens) alvos.push({...pr, name:_rotuloRefem(pr, st), emoji:'🔗'});
-  return alvos;
-}
-
 // Protetor — ação bônus. Escolhe aliado/prisioneiro via modal.
-function iniciarModoProtetor(){
-  const me = GS.me;
-  if(!me || me.class_id !== 'paladin') return;
-  if(!GS.isMyTurn || me.alive === false || (GS.gameState && GS.gameState.phase !== 'playing')){
-    toast(t('ui.paladino.protetor_so_turno'), 'var(--orange)'); return;
-  }
-  if(me.bonus_action_used){ toast(t('ui.hud.acao_bonus_ja_usada'), 'var(--orange)'); return; }
-  if(me.fome < 2 || me.sede < 2){ toast(t('ui.hud.protetor_requer_2_e_2'), 'var(--orange)'); return; }
-  const raio = GS.paladinDefensorRaio ? GS.paladinDefensorRaio() : 4;
-  const alvos = _aliadosNoRaioPaladin(me, raio);
-  if(!alvos.length){ toast(t('ui.hud.sem_aliado_raio4'), 'var(--orange)'); return; }
-  if(alvos.length === 1){ send({ type:'protetor', target_id:alvos[0].id }); return; }
-  openTargetModal(t('ui.paladino.protetor_escolha_aliado', {raio}), alvos, 'player',
-    id => send({ type:'protetor', target_id:id }));
-}
+function iniciarModoProtetor(){ abrirMiraAliado('protetor'); }
 
 // Imposição das Mãos — ação principal (aliado adjacente, raio 1).
 function iniciarModoImposicaoMaos(){ abrirMiraAliado('imposicao'); }
@@ -22600,6 +22556,7 @@ const _ALIADO_HABILIDADES = {
 
   imposicao: {
     classe: 'paladin', id: 'imposicao_maos',
+    soTurno: () => t('ui.paladino.imposicao_so_turno'),
     titulo: () => t('ui.paladino.imposicao_titulo'),
     instrucao: () => t('ui.aliado_mira.instrucao_imposicao'),
     semAlvo: () => t('ui.hud.sem_aliado_adjacente'),
@@ -22654,6 +22611,54 @@ const _ALIADO_HABILIDADES = {
     },
   },
 
+  protetor: {
+    classe: 'paladin', id: 'protetor', bonus: true,
+    soTurno: () => t('ui.paladino.protetor_so_turno'),
+    titulo: () => t('ui.aliado_mira.titulo_protetor'),
+    instrucao: () => t('ui.aliado_mira.instrucao_protetor'),
+    semAlvo: () => t('ui.hud.sem_aliado_raio4'),
+    semRecursos: () => t('ui.hud.protetor_requer_2_e_2'),
+    plano(modo, me){
+      const raio = GS.paladinDefensorRaio?.() || 4;
+      // O servidor confere 2/2 antes de cobrar (o Corpo Pesado só dobra o que sai).
+      const paga = _temRecursos(me, { fome: 2, sede: 2 });
+      const base = GS.planoAliado(GS.gameState, me, { raio, semSelf: true, refens: true });
+      const refens = GS.refensNoMapa(GS.gameState);
+      return { raio, custo: _custoFomeSedeVisivel(me, 2, 2), camadas: _camadasAliado(base.casas, paga),
+        alvos: base.alvos.map(a => {
+          const refem = refens.find(pr => pr.id === a.id);
+          return { ...a, name: refem ? _rotuloRefem(refem, GS.gameState) : a.name, emoji: refem ? '🔗' : a.emoji,
+            paga, destaque: true };
+        }) };
+    },
+    legenda: modo => _legendaCusto(_ALIADO_CORES[0], t('ui.aliado_mira.ate_casas', {n: modo.plano.raio}), modo.plano.custo)
+      + _legendaSemRecursos(),
+    descricao: (modo, me, alvo) => `${_curaTextoCusto(modo.plano.custo)} · PV ${alvo.hp}/${alvo.max_hp}`,
+    enviar: (modo, alvo) => send({ type:'protetor', target_id:alvo.id }),
+  },
+
+  provocacao: {
+    classe: 'bard', id: 'provocacao', bonus: true, inimigo: true,
+    soTurno: () => t('ui.bardo.provocar_so_turno'),
+    titulo: () => t('ui.bardo.provocar_titulo'),
+    instrucao: () => t('ui.aliado_mira.instrucao_provocacao'),
+    semAlvo: () => t('ui.bardo.provocar_sem_alvo'),
+    semRecursos: () => t('ui.bardo.provocar_custo'),
+    plano(modo, me){
+      const paga = _temRecursos(me, { fome: 3, sede: 3 });
+      // Só o que o jogador enxerga: a mira não pode revelar quem está atrás da parede.
+      const vistas = computeVisionSet(GS.gameState, me);
+      const base = GS.planoInimigo(GS.gameState, me, { raio: 3,
+        visivel: m => !_monstroOcultadoParaJogador(m) && vistas.has(`${m.pos[0]},${m.pos[1]}`) });
+      return { custo: _custoFomeSedeVisivel(me, 3, 3), camadas: _camadasAliado(base.casas, paga),
+        alvos: base.alvos.map(a => ({ ...a, paga, destaque: true })) };
+    },
+    legenda: modo => _legendaCusto(_ALIADO_CORES[0], t('ui.aliado_mira.ate_casas', {n: 3}), modo.plano.custo)
+      + _legendaSemRecursos(),
+    descricao: (modo, me, alvo) => `${_curaTextoCusto(modo.plano.custo)} · PV ${alvo.hp}/${alvo.max_hp}`,
+    enviar: (modo, alvo) => send({ type:'provocacao', target_id:alvo.id }),
+  },
+
   ressurreicao: {
     classe: 'cleric', id: 'ressurreicao',
     titulo: () => t('ui.clerigo.ressur_titulo', {efeito: _rotulo(String(GS.clericRessurNivel()), 'ui.clerigo.ressur_efeito', '')}),
@@ -22674,15 +22679,20 @@ const _ALIADO_HABILIDADES = {
   },
 };
 
+// Protetor e Provocação gastam a ação bônus; as demais, a principal.
+function _aliadoAcaoGasta(me, def){ return !!(def.bonus ? me.bonus_action_used : me.action_done); }
+
 // Pode agir agora? Os avisos são os mesmos das versões com lista de nomes.
 function _aliadoPodeAgir(me, hab){
   const def = _ALIADO_HABILIDADES[hab];
   if(def.classe === 'cleric') return _clericPodeAgir(me, def.id);
   if(!_podeHabHeroi(me, def.classe, def.id)) return false;
   if(!GS.isMyTurn || me.alive === false || (GS.gameState && GS.gameState.phase !== 'playing')){
-    toast(t('ui.paladino.imposicao_so_turno'), 'var(--orange)'); return false;
+    toast(def.soTurno(), 'var(--orange)'); return false;
   }
-  if(me.action_done){ toast(t('ui.hud.acao_principal_ja_usada'), 'var(--orange)'); return false; }
+  if(_aliadoAcaoGasta(me, def)){
+    toast(t(def.bonus ? 'ui.hud.acao_bonus_ja_usada' : 'ui.hud.acao_principal_ja_usada'), 'var(--orange)'); return false;
+  }
   return true;
 }
 
@@ -22704,7 +22714,8 @@ function abrirMiraAliado(hab){
   window._modoAliado = modo;
   _aimStart({
     kind:'aliado', title:def.titulo(), instruction:def.instrucao(),
-    color:'#44cc88', targetLabel:t('ui.cura_mira.aliado'), cancelText:t('ui.aliado_mira.cancelada'),
+    color:'#44cc88', targetLabel:t(def.inimigo ? 'ui.aliado_mira.inimigo' : 'ui.cura_mira.aliado'),
+    cancelText:t('ui.aliado_mira.cancelada'),
     cleanup:() => {
       window._modoAliado = null;
       window._spellHL.aliado = null;
@@ -22722,8 +22733,10 @@ function _aliadoAtualizar(){
   if(!modo || !me) return;
   const plano = modo.plano = modo.def.plano(modo, me);
   window._spellHL.aliado = plano.camadas;
-  window._spellHL.atingidos = { inimigos: [], aliadosCasas: [],
-    beneficiadosCasas: plano.alvos.filter(a => a.paga && a.destaque).map(a => a.casa) };
+  const marcados = plano.alvos.filter(a => a.paga && a.destaque);
+  window._spellHL.atingidos = { aliadosCasas: [],
+    inimigos: modo.def.inimigo ? marcados.flatMap(a => a.corpo) : [],
+    beneficiadosCasas: modo.def.inimigo ? [] : marcados.map(a => a.casa) };
   _aplicarSpellHL();
   if(!mode3D && GS.gameState) renderMap(GS.gameState);
   _aliadoBarra();
@@ -22733,7 +22746,7 @@ function _aliadoAtualizar(){
 function _aliadoAoMudarEstado(){
   const modo = window._modoAliado, me = GS.me;
   if(!modo) return;
-  if(!me || me.alive === false || me.action_done || !_podeHabHeroi(me, modo.def.classe, modo.def.id)){
+  if(!me || me.alive === false || _aliadoAcaoGasta(me, modo.def) || !_podeHabHeroi(me, modo.def.classe, modo.def.id)){
     _aimEnd({silent:true, reason:'turn_changed'}); return;
   }
   if(!modo.def.plano(modo, me).alvos.length){ _aimEnd({silent:true, reason:'turn_changed'}); return; }
@@ -22768,7 +22781,8 @@ function _aliadoBarra(){
 
 // Numa casa podem estar dois (um voando sobre o outro, duas lápides).
 function _aliadosEm(tx, ty){
-  return (window._modoAliado?.plano?.alvos || []).filter(a => a.casa === `${tx},${ty}`);
+  const casa = `${tx},${ty}`;
+  return (window._modoAliado?.plano?.alvos || []).filter(a => a.corpo ? a.corpo.includes(casa) : a.casa === casa);
 }
 
 function _aliadoDescricao(alvo, quantos){
@@ -22780,7 +22794,7 @@ function _aimHoverAliado(tx, ty){
   const naCasa = _aliadosEm(tx, ty);
   const alvo = naCasa.find(a => a.paga) || naCasa[0];
   _aimSetHover(tx, ty, alvo?.paga ? 'valid' : 'blocked');
-  if(!alvo) _aimSetStatus(t('ui.cura_mira.escolha_aliado'), '#d4c9ae');
+  if(!alvo) _aimSetStatus(t(window._modoAliado.def.inimigo ? 'ui.aliado_mira.escolha_inimigo' : 'ui.cura_mira.escolha_aliado'), '#d4c9ae');
   else if(!alvo.paga) _aimSetStatus(`${_aliadoDescricao(alvo, naCasa.length)} — ${t('ui.cura_mira.sem_recursos')}`, '#ff9aa2');
   else _aimSetStatus(_aliadoDescricao(alvo, naCasa.length), '#94dfb0');
 }
@@ -22793,7 +22807,7 @@ function _clickTileAliado(tx, ty){
   const pagos = _aliadosEm(tx, ty).filter(a => a.paga);
   if(!pagos.length) return;
   // No toque não há hover: o 1º toque mostra o custo, o 2º confirma.
-  const casa = pagos[0].casa;
+  const casa = pagos[0].casa;   // num monstro grande, o mesmo alvo em qualquer quadrado
   if(window.matchMedia?.('(pointer: coarse)').matches && modo.pendente !== casa){
     modo.pendente = casa;
     _aimSetStatus(`${_aliadoDescricao(pagos[0], pagos.length)} — ${t('ui.cura_mira.toque_de_novo')}`, '#94dfb0');
@@ -22808,6 +22822,11 @@ function _clickTileAliado(tx, ty){
 function _aliadoSobPonteiro3D(e){
   const alvos = window._modoAliado?.plano?.alvos;
   if(!alvos || !g3?.entityGroup) return null;
+  if(window._modoAliado.def.inimigo){
+    const monstro = get3DMonsterAtPointer(e);
+    const alvo = monstro && alvos.find(a => a.id === monstro.id);
+    return alvo ? alvo.casa.split(',').map(Number) : null;
+  }
   const {T, renderer, raycaster, camera, entityGroup} = g3;
   const rect = renderer.domElement.getBoundingClientRect();
   raycaster.setFromCamera(new T.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1,

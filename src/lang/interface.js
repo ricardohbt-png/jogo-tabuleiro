@@ -2519,6 +2519,30 @@ window.LANG_INTERFACE = {
     "pt": "Clique na lápide de um aliado ao seu lado.",
     "en": "Click the tombstone of an ally next to you."
   },
+  "ui.aliado_mira.titulo_protetor": {
+    "pt": "🛡️ Protetor",
+    "en": "🛡️ Protector"
+  },
+  "ui.aliado_mira.instrucao_protetor": {
+    "pt": "Clique no aliado que vai proteger.",
+    "en": "Click the ally you will protect."
+  },
+  "ui.aliado_mira.instrucao_provocacao": {
+    "pt": "Clique no inimigo que vai provocar.",
+    "en": "Click the enemy you will taunt."
+  },
+  "ui.aliado_mira.ate_casas": {
+    "pt": "até {n} casas",
+    "en": "up to {n} squares"
+  },
+  "ui.aliado_mira.inimigo": {
+    "pt": "Inimigo",
+    "en": "Enemy"
+  },
+  "ui.aliado_mira.escolha_inimigo": {
+    "pt": "Escolha um inimigo marcado.",
+    "en": "Pick a marked enemy."
+  },
   "ui.aliado_mira.cancelada": {
     "pt": "Habilidade cancelada",
     "en": "Ability cancelled"
@@ -9630,10 +9654,6 @@ window.LANG_INTERFACE = {
   "ui.paladino.prisioneiro": {
     "en": "Prisoner",
     "pt": "Prisioneiro"
-  },
-  "ui.paladino.protetor_escolha_aliado": {
-    "en": "🛡️ Protector — Choose the ally (radius {raio})",
-    "pt": "🛡️ Protetor — Escolha o aliado (raio {raio})"
   },
   "ui.paladino.protetor_so_turno": {
     "en": "Protector can only be used on your turn.",
