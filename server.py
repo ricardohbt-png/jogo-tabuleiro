@@ -35219,6 +35219,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if arm:
             await self._disparar_armadilha(a, arm)
 
+    def _servo_golpe_possivel(self, a, target, atk_def):
+        """Falso quando o executor desistiria do golpe em silêncio: disparo de um
+        servo cego ou contra um Bugbear oculto."""
+        return not (atk_def.get("range") is not None
+                    and ((a.get("cego") and a.get("bloqueia_distancia"))
+                         or self._ocultacao_protege_bugbear(a, target)))
+
     @_passa_vez_de_servo_caido
     async def handle_atacar_animado(self, pid, animado_id, target_id, target_pos=None):
         """Controle manual de ataque do servo; alguns ataques miram uma direção."""
@@ -35275,10 +35282,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # Ficha completa: vale o alcance de QUALQUER ataque da criatura
             # (o motor depois só desfere os que alcançam).
             ataques = a.get("attacks") or [{}]
-            if not any(self._animado_attack_in_range(a, m, atk) for atk in ataques):
+            alcancam = [atk for atk in ataques if self._animado_attack_in_range(a, m, atk)]
+            if not alcancam:
                 await self.send_to(pid, {"type": "error",
                     "msg": T("erro.alvo_fora_de_alcance") if any(atk.get("range") for atk in ataques)
                            else T("erro.servo_nao_esta_adjacente_ao_alvo")}); return
+            if not any(self._servo_golpe_possivel(a, m, atk) for atk in alcancam):
+                await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_invalido")}); return
         elif eh_eletrico:
             if not self._em_linha_cardinal(a["pos"], m["pos"], 3):
                 await self.send_to(pid, {"type": "error",
@@ -57970,8 +57980,25 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         registro["consecutive_failures"] = int(registro.get("consecutive_failures", 0) or 0) + 1
 
     def _monster_attack_adaptively_suppressed(self, m, target_obj, atk_def):
-        """Evita repetir um ataque que falhou duas vezes seguidas no alvo."""
-        alvo_id = str(((target_obj or {}).get("obj") or {}).get("id", ""))
+        """A IA troca de ataque quando um falhou duas vezes seguidas no alvo.
+
+        Só vale por pouco tempo (a rodada da falha e a seguinte) e só havendo
+        OUTRO ataque utilizável: sem alternativa a criatura insiste, senão nunca
+        mais atacaria aquele alvo."""
+        alvo = (target_obj or {}).get("obj") or {}
+        if not self._ataque_falhou_ha_pouco(m, alvo, atk_def):
+            return False
+        nome = atk_def.get("name")
+        return any(
+            outro.get("name") != nome
+            and alvo.get("pos")
+            and self._monster_attack_in_range(m, alvo["pos"], outro)
+            and self._monster_attack_expected_damage(alvo, outro) > 0
+            and not self._ataque_falhou_ha_pouco(m, alvo, outro)
+            for outro in m.get("attacks", []))
+
+    def _ataque_falhou_ha_pouco(self, m, alvo, atk_def):
+        alvo_id = str(alvo.get("id", ""))
         adaptacao = m.get("ai_adaptation")
         if not isinstance(adaptacao, dict):
             adaptacao = {}
@@ -57979,7 +58006,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not isinstance(registro, dict):
             registro = {}
         ataque = (registro.get("attacks", {}) or {}).get(str(atk_def.get("name") or "ataque"), {})
-        return int(ataque.get("failures", 0) or 0) >= 2
+        return (int(ataque.get("failures", 0) or 0) >= 2
+                and self.round_num - int(ataque.get("last_round", 0) or 0) <= 1)
 
     def _monster_retreat_goal(self, m, target_obj, threshold=0.25):
         """Escolhe uma casa de recuo com distância e, se possível, cobertura."""
@@ -59401,6 +59429,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await _assassino_veneno_rapido(self, m, target_obj)
         hits_by_group = []
         claw_hits = 0
+        # Servo de ficha completa obedece ao dono: as escolhas de IA abaixo
+        # (poupar um ataque que falhou ou que renderia pouco) não valem para ele.
+        comandado = bool(m.get("senhor_da_morte") or (m.get("owner") and m.get("tipo") == "elemental"))
         for atk_def in m.get("attacks", []):
             group_hit = False
             for _ in range(atk_def.get("num_attacks", 1)):
@@ -59414,12 +59445,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     return
                 # Servo comandado na mão: a IA não o aproximou, então cada
                 # ataque da ficha só sai se alcançar o alvo.
-                if ((m.get("senhor_da_morte") or (m.get("owner") and m.get("tipo") == "elemental"))
-                        and not self._animado_attack_in_range(m, target, atk_def)):
+                if comandado and not self._animado_attack_in_range(m, target, atk_def):
                     continue
-                if self._monster_attack_adaptively_suppressed(m, target_obj, atk_def):
-                    continue
-                if self._monster_attack_expected_damage(target, atk_def) <= 0:
+                if not comandado and (
+                        self._monster_attack_adaptively_suppressed(m, target_obj, atk_def)
+                        or self._monster_attack_expected_damage(target, atk_def) <= 0):
                     continue
                 if m.get("type") == "gilo_dedos_sujos":
                     incendiarios = int(m.get("gilo_virotes_incendiarios", 0) or 0)
