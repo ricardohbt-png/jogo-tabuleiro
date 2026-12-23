@@ -22,10 +22,12 @@ const codigo = [tipos, funcao(src, "_podeHabHeroi"), funcao(src, "_clericPodeAgi
   funcao(src, "_abrirPainelEscolhaPurificacao"), src.slice(ini, fim)].join("\n");
 
 // Mundo 14×5; o dono da habilidade fica em (3,2).
-function mundo({ classe = "cleric", eu = {}, outros = [], refens = [], extraMaos = false, coarse = false } = {}) {
+function mundo({ classe = "cleric", eu = {}, outros = [], refens = [], monstros = [], vistas = null, ocultos = [],
+  extraMaos = false, coarse = false } = {}) {
   const tiles = Array.from({ length: 5 }, (_, y) => Array.from({ length: 14 }, (_, x) => (y > 0 && y < 4 && x > 0 ? 1 : 0)));
   const heroi = (id, pos, extra) => ({ id, name: id, alive: true, pos, altura: 0, hp: 5, max_hp: 10, ...extra });
-  const estado = { type: "game_state", tiles, explored: [], materiais: {}, monsters: [], rooms: [], round: 1,
+  const estado = { type: "game_state", tiles, explored: [], materiais: {}, rooms: [], round: 1,
+    monsters: monstros.map(m => ({ name: m.id, hp: 8, max_hp: 8, altura: 0, ...m })),
     phase: "playing", current_turn: "eu", prisoners: refens,
     players: [heroi("eu", [3, 2], { class_id: classe, fome: 30, sede: 30, str_: 14, int_: 16, ...eu }),
       ...outros.map(o => heroi(o.id, o.pos, o))] };
@@ -34,17 +36,21 @@ function mundo({ classe = "cleric", eu = {}, outros = [], refens = [], extraMaos
   const win = { matchMedia: () => ({ matches: coarse }), _spellHL: {} };
   const G = { get gameState() { return GS.gameState; }, get me() { return GS.gameState.players[0]; }, isMyTurn: true,
     planoCura: GS.planoCura, planoAliado: GS.planoAliado, purificacaoTipos: GS.purificacaoTipos,
-    custoEfetivo: GS.custoEfetivo, refensNoMapa: GS.refensNoMapa, clericCuraTeto: () => 3,
+    custoEfetivo: GS.custoEfetivo, refensNoMapa: GS.refensNoMapa, planoInimigo: GS.planoInimigo, paladinDefensorRaio: () => 4, clericCuraTeto: () => 3,
     clericPurifTipos: () => ["veneno", "doenca", "maldicao", "petrificacao"], clericRessurNivel: () => 1,
     paladinCuraMaosExtra: () => extraMaos, paladinCuraMaosDados: () => 1 };
   const painel = [];
+  const todas = new Set(tiles.flatMap((l, y) => l.map((_, x) => `${x},${y}`)));
   const ctx = {
+    computeVisionSet: () => (vistas ? new Set(vistas) : todas),
+    _monstroOcultadoParaJogador: m => ocultos.includes(m.id),
+    _custoFomeSedeVisivel: (p, fome, sede) => ({ fome, sede }),
     window: win, GS: G, mode3D: true, g3: null,
     t: k => k, toast: m => log.toasts.push(m), send: m => log.envios.push(m),
     _aimStart: cfg => { log.sessao = cfg; }, _aimEnd: () => { const s = log.sessao; log.sessao = null; s?.cleanup(); },
     _aimSetHover: () => {}, _aimSetStatus: m => log.status.push(m), _aplicarSpellHL: () => {}, renderMap: () => {},
     openTargetModal: (titulo, alvos, tipo, cb) => log.modais.push({ alvos, cb }),
-    getBonusAtributo: v => Math.floor((v - 10) / 2), _rotulo: (id) => id, _rotuloRefem: pr => pr.nome, _esc: s => s,
+    getBonusAtributo: v => Math.floor((v - 10) / 2), _rotulo: (id) => id, _rotuloRefem: pr => 'refém ' + pr.nome, _esc: s => s,
     document: { querySelector: () => null, getElementById: () => null, body: { appendChild: p => painel.push(p) },
       createElement: () => ({ style: {}, dataset: {}, querySelectorAll: () => [], querySelector: () => ({}), remove: () => {} }) },
   };
@@ -87,6 +93,11 @@ console.log("\n[2] Imposição das Mãos");
   const r = mundo({ classe: "paladin", refens: [{ id: "refem_1", nome: "Tico", pos: [3, 3], freed: true, alive: true, hp: 1, max_hp: 7 }] });
   r.abrirMiraAliado("imposicao"); r.clicar(3, 3);
   check("refém libertado é alvo", r.log.envios[0]?.target_id === "refem_1");
+  for(const hab of ["imposicao", "protetor"]){
+    const n = mundo({ classe: "paladin", refens: [{ id: "refem_1", nome: "Tico", pos: [3, 3], freed: true, alive: true, hp: 1, max_hp: 7 }] });
+    n.abrirMiraAliado(hab);
+    check(`${hab}: o refém aparece com o rótulo de refém`, n.win._modoAliado.plano.alvos[0].name === "refém Tico");
+  }
   const p = mundo({ classe: "paladin", refens: [{ id: "refem_1", pos: [3, 3], freed: false, alive: true, hp: 1, max_hp: 7 }] });
   p.abrirMiraAliado("imposicao");
   check("refém preso não: avisa que não há ninguém", !p.win._modoAliado && p.log.toasts.length === 1);
@@ -157,5 +168,36 @@ console.log("\n[6] quem pode usar");
   m = base2(); m.abrirMiraAliado("cura");
   check("fora da vez não abre", !m.win._modoAliado);
   function base2() { const x = mundo({ outros: [{ id: "perto", pos: [4, 2] }] }); x.G.isMyTurn = false; return x; }
+}
+console.log("\n[7] Protetor");
+{
+  const m = mundo({ classe: "paladin", outros: [{ id: "quatro", pos: [7, 2] }, { id: "cinco", pos: [8, 2] }] });
+  m.abrirMiraAliado("protetor");
+  check("alcança 4 casas, não 5", m.win._modoAliado.plano.alvos.map(a => a.id).join() === "quatro");
+  m.clicar(7, 2);
+  check("envia o protetor", m.log.envios[0]?.type === "protetor" && m.log.envios[0].target_id === "quatro");
+  const g = mundo({ classe: "paladin", eu: { action_done: true }, outros: [{ id: "perto", pos: [4, 2] }] });
+  g.abrirMiraAliado("protetor");
+  check("é ação bônus: abre mesmo com a principal gasta", !!g.win._modoAliado);
+  g.G.me.bonus_action_used = true; g._aliadoAoMudarEstado();
+  check("e fecha quando a bônus é gasta", !g.win._modoAliado);
+}
+console.log("\n[8] Provocação");
+{
+  const base = extra => mundo({ classe: "bard", monstros: [{ id: "gob", pos: [5, 2] }, { id: "longe", pos: [9, 2] }], ...extra });
+  let m = base();
+  m.abrirMiraAliado("provocacao");
+  check("só o inimigo a até 3 casas", m.win._modoAliado.plano.alvos.map(a => a.id).join() === "gob");
+  check("marca o inimigo como alvo, não como beneficiado",
+    m.win._spellHL.atingidos.inimigos.join() === "5,2" && m.win._spellHL.atingidos.beneficiadosCasas.length === 0);
+  m.clicar(5, 2);
+  check("envia a provocação", m.log.envios[0]?.type === "provocacao" && m.log.envios[0].target_id === "gob");
+  m = base({ vistas: ["3,2", "4,2"] }); m.abrirMiraAliado("provocacao");
+  check("inimigo fora da visão não aparece", !m.win._modoAliado && m.log.toasts.length === 1);
+  m = base({ ocultos: ["gob"] }); m.abrirMiraAliado("provocacao");
+  check("inimigo escondido não aparece", !m.win._modoAliado);
+  m = mundo({ classe: "bard", monstros: [{ id: "grande", pos: [5, 2], size: [2, 2] }] });
+  m.abrirMiraAliado("provocacao"); m.clicar(6, 3);
+  check("num monstro grande, qualquer quadrado vale", m.log.envios[0]?.target_id === "grande");
 }
 process.exit(FAIL ? 1 : 0);

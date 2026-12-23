@@ -170,9 +170,9 @@ const rotulosEn = semNome.map(pr => rotuloRefem(pr));
 check('em inglês, o padrão não sai "Prisioneiro" cru', rotulosEn.every(r => !r.includes('Prisioneiro')), JSON.stringify(rotulosEn));
 check('em inglês, dois sem nome são distintos', rotulosEn[0] !== rotulosEn[1] && rotulosEn[0].startsWith('Prisoner'));
 check('em inglês, o nomeado mantém o nome', rotulosEn[2] === 'Elara');
-check('modal, Protetor e lista do Paladino usam _rotuloRefem',
+// O nome na mira da Imposição e do Protetor é conferido em test_mira_aliado_cliente.js.
+check('modal de libertar e refém protegido usam _rotuloRefem',
   /function libertarRefem\(\)[\s\S]{0,400}_rotuloRefem\(pr\)/.test(gj)
-  && /_aliadosNoRaioPaladin[\s\S]{0,700}_rotuloRefem\(pr, st\)/.test(gj)
   && /refemProtegido \? \{name:_rotuloRefem\(refemProtegido\)\}/.test(gj));
 
 console.log('\n[9] Modo do refém (Guiar/Seguir) e contador de resgate');

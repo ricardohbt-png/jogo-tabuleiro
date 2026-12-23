@@ -1293,8 +1293,8 @@ window.LANG_TUTORIAL_GUIA = {
     "pt": "O dano se divide entre vocês e a sua parte é reduzida."
   },
   "ui.tutorial.guia.treino_protetor.proteger.texto": {
-    "en": "Close the H menu, press 1: use Protector on the hostage, then end your turn.",
-    "pt": "Feche o menu H, pressione 1: use Protetor no refém e encerre o turno."
+    "en": "Close the H menu, press 1: use Protector, click the hostage, then end your turn.",
+    "pt": "Feche o menu H, pressione 1: use Protetor, clique no refém e encerre o turno."
   },
   "ui.tutorial.guia.treino_provocar.provocar.porque": {
     "en": "The target makes a [[teste_resistencia]]; resisting does not invalidate the use.",

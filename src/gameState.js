@@ -955,6 +955,23 @@ const GS = (() => {
     return res;
   }
 
+  // Inimigos ao alcance (Provocação). Como no servidor, a distância vai até a casa de referência (`pos`)
+  // da criatura, sem linha de visão; `visivel` é o filtro do que o jogador pode ver.
+  function planoInimigo(state, me, { raio = 3, visivel = () => true } = {}) {
+    const res = { casas: [], alvos: [] };
+    if (!state?.tiles || !me?.pos) return res;
+    res.casas = planoAliado(state, { ...me, id: null }, { raio, semSelf: true }).casas;
+    for (const m of state.monsters || []) {
+      if (!m || !(m.hp > 0) || !m.pos || (m.provocado && (m.provocado_turnos || 0) > 0)) continue;
+      const custo = custoVerticalTerreno(me.pos, _alturaDe(me), m.pos, _alturaDe(m), state) || 0;
+      if (_distancia(m.pos, me.pos) > raio - custo || !visivel(m)) continue;
+      const corpo = monsterTiles(m).map(([x, y]) => `${x},${y}`);
+      res.alvos.push({ id: m.id, name: m.name, emoji: m.emoji, hp: m.hp, max_hp: m.max_hp,
+        casa: `${m.pos[0]},${m.pos[1]}`, corpo });
+    }
+    return res;
+  }
+
   // O que a Purificação pode tirar de `alvo`, com o custo real de cada tipo (espelho de `handle_purificacao`).
   const PURIFICACAO_CUSTOS = { veneno: [1, 0], doenca: [2, 1], maldicao: [3, 2], petrificacao: [5, 5] };
   function purificacaoTipos(state, me, alvo, permitidos) {
@@ -5383,6 +5400,7 @@ const GS = (() => {
     planoCura,
     custoEfetivo,
     planoAliado,
+    planoInimigo,
     purificacaoTipos,
     sombraDeObjetos,
     AREA_ALCANCE,
