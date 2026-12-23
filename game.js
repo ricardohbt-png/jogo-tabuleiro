@@ -22720,6 +22720,54 @@ function _defTecnica(tid){
   };
 }
 
+// ── Poções usadas num aliado (antídotos e Lágrima da Última Luz): a mesma mira ──
+function _itemDaOrigem(me, itemId, origem){
+  if(origem?.source === 'utility_belt')
+    return me?.gear?.[origem.gearSlot]?.utility_belt_slots?.[origem.pocketIndex]?.item || null;
+  return (me?.bag || []).find(b => b.id === itemId) || null;
+}
+
+function _defItem(itemId, item, origem){
+  const revive = item.effect === 'revive_ally';   // Lágrima: ação principal; antídotos: ação bônus
+  return {
+    item: true, bonus: !revive, itemId, origem,
+    titulo: () => `${item.emoji || '🧪'} ${item.name}`,
+    instrucao: () => t(revive ? 'ui.aliado_mira.instrucao_ressurreicao' : 'ui.aliado_mira.instrucao_pocao'),
+    semAlvo: () => t(revive ? 'ui.clerigo.sem_aliado_morto' : 'ui.hud.sem_aliado_adjacente'),
+    semRecursos: () => t('ui.cura_mira.sem_recursos'),
+    plano(modo, me){
+      const base = GS.planoAliado(GS.gameState, me,
+        revive ? { semSelf: true, mortos: true, soHerois: true } : { semAprendizes: true });
+      return { camadas: _camadasAliado(base.casas, true),
+        alvos: base.alvos.map(a => ({ ...a, emoji: revive ? '🪦' : a.emoji, paga: true, destaque: true })) };
+    },
+    legenda: () => `<span style="color:#${_ALIADO_CORES[0].toString(16).padStart(6,'0')}">■ ${t('ui.cura_mira.faixa_0')}: `
+      + `${t(revive ? 'ui.aliado_mira.acao_principal' : 'ui.aliado_mira.acao_bonus')}</span>`,
+    descricao: (modo, me, alvo) => `PV ${alvo.hp}/${alvo.max_hp}`,
+    enviar: (modo, alvo) => useItem(itemId, alvo.id, origem),
+  };
+}
+
+// true = tratado aqui (mira aberta ou aviso). false = o antídoto só tem o próprio herói: segue direto.
+function _usarItemEmAliado(itemId, item, origem){
+  const me = GS.me;
+  const revive = item.effect === 'revive_ally';
+  if(!me) return true;
+  if(!GS.gameState){
+    if(revive){ toast(t('erro.aliado_invalido'), 'var(--orange)'); return true; }
+    return false;
+  }
+  const def = _defItem(itemId, item, origem);
+  if(!revive && !def.plano(null, me).alvos.some(a => a.id !== me.id)) return false;
+  // A bolsa e a ficha cobrem o tabuleiro: fecham antes de mirar.
+  if(!_aliadoPodeAgir(me, def)) return true;
+  if(!def.plano(null, me).alvos.length){ toast(def.semAlvo(), 'var(--orange)'); return true; }
+  if(typeof InventoryModal !== 'undefined' && InventoryModal.isOpen?.()) InventoryModal.close();
+  if(_fcPanelPid != null) fecharFichaCidade();
+  abrirMiraAliado('item:' + itemId, def);
+  return true;
+}
+
 function _defMira(hab){
   return hab.startsWith('tecnica:') ? _defTecnica(hab.slice(8)) : _ALIADO_HABILIDADES[hab];
 }
@@ -22727,6 +22775,7 @@ function _defMira(hab){
 // Ainda pode ser usada? (ação não gasta e habilidade ainda sua; técnica fora de recarga e não preparada)
 function _miraAindaVale(me, def){
   if(def.tecnica) return !(GS.tecnicaRestante(me, def.tecnica) > 0) && !GS.tecnicaPendente?.(me, def.tecnica);
+  if(def.item) return !_aliadoAcaoGasta(me, def) && !!_itemDaOrigem(me, def.itemId, def.origem);
   return !_aliadoAcaoGasta(me, def) && _podeHabHeroi(me, def.classe, def.id);
 }
 
@@ -22740,6 +22789,15 @@ function _aliadoPodeAgir(me, def){
     if(restante > 0){ toast(t('ui.tecnica.recarrega_em', {n: restante}), 'var(--orange)'); return false; }
     return !GS.tecnicaPendente?.(me, def.tecnica);
   }
+  if(def.item){
+    if(!me || !GS.isMyTurn || me.alive === false || GS.gameState?.phase !== 'playing'){
+      toast(t('ui.aliado_mira.item_so_turno'), 'var(--orange)'); return false;
+    }
+    if(_aliadoAcaoGasta(me, def)){
+      toast(t(def.bonus ? 'ui.hud.acao_bonus_ja_usada' : 'ui.hud.acao_principal_ja_usada'), 'var(--orange)'); return false;
+    }
+    return true;
+  }
   if(def.classe === 'cleric') return _clericPodeAgir(me, def.id);
   if(!_podeHabHeroi(me, def.classe, def.id)) return false;
   if(!GS.isMyTurn || me.alive === false || (GS.gameState && GS.gameState.phase !== 'playing')){
@@ -22751,14 +22809,13 @@ function _aliadoPodeAgir(me, def){
   return true;
 }
 
-function abrirMiraAliado(hab){
+function abrirMiraAliado(hab, def = _defMira(hab)){
   const atual = window._modoAliado;
   if(atual){
     _aimEnd();
     if(atual.hab === hab) return;   // o mesmo botão de novo cancela
   }
   const me = GS.me;
-  const def = _defMira(hab);
   if(!def || !_aliadoPodeAgir(me, def)) return;
   const modo = { hab, def, dados: 1, extra: 0, manto: false, pendente: null, plano: null };
   if(hab !== 'cura'){
@@ -34314,30 +34371,8 @@ function useItem(itemId, targetId, sourceInfo){
       _iniciarPreviewSolucaoMecanismo(itemId, sourceInfo);
       return;
     }
-    if(it?.effect === 'revive_ally'){
-      if(!me) return;
-      const alvos = (GS.gameState?.players || []).filter(q =>
-        q.id !== me.id && q.class_id && !q.is_master && !q.test_hero && !q.alive
-        && Array.isArray(q.pos)
-        && Math.max(Math.abs(q.pos[0] - me.pos[0]), Math.abs(q.pos[1] - me.pos[1])) <= 1);
-      if(!alvos.length){
-        toast(t('erro.aliado_invalido'), 'var(--orange)');
-        return;
-      }
-      openTargetModal(t('ui.item.escolha_o_alvo_consumivel',
-        {icone: it.emoji || '💫', nome: it.name}), alvos, 'ally',
-        id => useItem(itemId, id, sourceInfo));
-      return;
-    }
-    if(it && CURA_STATUS_EFFECTS.includes(it.effect)){
-      const alvos = (GS.gameState.players || []).filter(q =>
-        q.alive && (q.id === me.id ||
-          Math.max(Math.abs(q.pos[0] - me.pos[0]), Math.abs(q.pos[1] - me.pos[1])) <= 1));
-      if(alvos.length > 1){
-        openTargetModal(t('ui.item.escolha_o_alvo_consumivel', {icone: it.emoji || '🧪', nome: it.name}), alvos, 'ally',
-          id => useItem(itemId, id, sourceInfo));
-        return;
-      }
+    if(it && (it.effect === 'revive_ally' || CURA_STATUS_EFFECTS.includes(it.effect))){
+      if(_usarItemEmAliado(itemId, it, sourceInfo)) return;
     }
   }
   send({type:'use_item', item_id:itemId, target_id: targetId, ...GS.itemSourceFields(sourceInfo)});

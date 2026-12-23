@@ -14,7 +14,7 @@ check('compact emoji art',/\.inv-belt-pocket .*inv-bagslot-emoji\{font-size:/.te
 check('quantity badge',ui.includes('inv-belt-count') && ui.includes('entry.quantity'));
 check('accessible pockets',ui.includes("slot.dataset.inventorySlot = 'belt'") && ui.includes("slot.setAttribute('aria-label'"));
 check('move to belt and bag',ui.includes("GS.moveUtilityBeltItem('to_belt', gearSlot, pocketIndex, sel.index)") && ui.includes("GS.moveUtilityBeltItem('to_bag', sel.gearSlot, sel.pocketIndex,"));
-check('use source survives ally target',game.includes('id => useItem(itemId, id, sourceInfo)') && game.includes('...GS.itemSourceFields(sourceInfo)'));
+check('use source survives ally target',game.includes('...GS.itemSourceFields(sourceInfo)'));
 check('target and area throw source',game.includes('GS.throwItem(r.itemId, r.targetId, r.targetPos, window._modoThrowItem.sourceInfo)') && game.includes('GS.throwItemArea(r.itemId, r.tx, r.ty, window._modoThrowItem.sourceInfo)'));
 check('touch keyboard drag and tooltip',ui.includes('_onBeltSlotClick') && ui.includes('_activateBeltItem') && ui.includes("slot.addEventListener('keydown'") && ui.includes('_wireTooltip(slot, item.id, null, item)'));
 const match=state.match(/function moveUtilityBeltItem\([^]*?\n  }/);
@@ -57,9 +57,11 @@ console.log(`Total: ${pass} passed, ${fail} failed`);process.exitCode=fail?1:0;
 function extract(source,name){const start=source.indexOf('function '+name+'(');let depth=0;for(let i=source.indexOf('{',start);i<source.length;i++){if(source[i]==='{')depth++;if(source[i]==='}'&&!--depth)return source.slice(start,i+1);if(source[i]!=='}')continue;}throw Error(name);}
 // Renderer use must preserve origin across asynchronous ally selection.
 const requests=[],beltSource={source:'utility_belt',gearSlot:'item2',pocketIndex:0,beltToken:'belt-A'};
-let choose;
-const useCtx={GS:{get me(){return this.gameState.players.find(p=>p.id===this.myPid)},myPid:'p',gameState:{players:[{id:'p',alive:true,pos:[0,0],gear:{item2:{utility_belt_slots:[{item:{id:'cure',effect:'cure_poison'}}]}}},{id:'q',alive:true,pos:[1,0]}]},itemSourceFields:s=>({source:s.source,gear_slot:s.gearSlot,pocket_index:s.pocketIndex,belt_token:s.beltToken})},send:m=>requests.push(m),CURA_STATUS_EFFECTS:['cure_poison'],openTargetModal:(a,b,c,callback)=>choose=callback,t:x=>x};
-vm.runInNewContext(extract(game,'useItem')+';useItem("cure",undefined,sourceInfo)',{...useCtx,sourceInfo:beltSource});useCtx.GS.gameState.players[0].gear.item2={utility_belt_token:'belt-B',utility_belt_slots:[{item:{id:'cure',effect:'cure_poison'}}]};choose('q');
+let mira;
+const useCtx={GS:{get me(){return this.gameState.players.find(p=>p.id===this.myPid)},myPid:'p',gameState:{players:[{id:'p',alive:true,pos:[0,0],gear:{item2:{utility_belt_slots:[{item:{id:'cure',effect:'cure_poison'}}]}}},{id:'q',alive:true,pos:[1,0]}]},itemSourceFields:s=>({source:s.source,gear_slot:s.gearSlot,pocket_index:s.pocketIndex,belt_token:s.beltToken})},send:m=>requests.push(m),CURA_STATUS_EFFECTS:['cure_poison'],_aliadoPodeAgir:()=>true,abrirMiraAliado:(hab,def)=>mira=def,_camadasAliado:c=>c,_fcPanelPid:null,toast:()=>{},t:x=>x};
+useCtx.GS.planoAliado=()=>({casas:[],alvos:[{id:'p',casa:'0,0'},{id:'q',casa:'1,0'}]});
+const useScope={...useCtx,sourceInfo:beltSource};
+vm.runInNewContext(['useItem','_usarItemEmAliado','_defItem'].map(n=>extract(game,n)).join('\n')+';useItem("cure",undefined,sourceInfo)',useScope);useCtx.GS.gameState.players[0].gear.item2={utility_belt_token:'belt-B',utility_belt_slots:[{item:{id:'cure',effect:'cure_poison'}}]};mira.enviar(null,{id:'q'});
 check('real renderer ally-target payload',JSON.stringify(requests[0])===JSON.stringify({type:'use_item',item_id:'cure',target_id:'q',source:'utility_belt',gear_slot:'item2',pocket_index:0,belt_token:'belt-A'}));
 const routeCtx={window:{_modoThrowItem:{sourceInfo:beltSource}},GS:{resolveTileClick:()=>({type:'throw',itemId:'oil',targetId:'m',targetPos:[1,0]}),throwItem:(...a)=>requests.push(a),throwItemArea:(...a)=>requests.push(a)},_encerrarMiraArremesso:()=>{},_recomputarAreaThrow:()=>{},_confirmaAtingirAliado:()=>true};
 vm.runInNewContext(extract(game,'_clickTileThrow')+';_clickTileThrow(1,0)',routeCtx);check('real target throw keeps source',JSON.stringify(requests.pop())===JSON.stringify(['oil','m',[1,0],beltSource]));

@@ -101,6 +101,10 @@ async def caso(nome, habilidade, prep, alvo="al", classe=None, **extra):
     elif habilidade == "purificacao":
         await r.handle_purificacao("eu", {"target_id": alvo, "tipo": extra["tipo"]})
         servidor, detalhe = not r.erros, r.erros
+    elif habilidade == "pocao":
+        antes = len(r.players["eu"]["bag"])
+        await r.handle_use_item("eu", extra["item"], alvo)
+        servidor, detalhe = len(r.players["eu"]["bag"]) < antes, r.erros
     elif habilidade == "tecnica":
         await r.handle_usar_tecnica("eu", extra["tecnica"], alvo)
         servidor, detalhe = not r.erros, r.erros
@@ -310,6 +314,51 @@ async def montar_tecnicas():
                            alvo="m1" if tipo == "monstro_adjacente" else "al", **extra)
 
 
+def item_de(efeito):
+    for fonte in (S.SHOP_TEMPLE, S.SHOP_MERCHANT, S.SHOP_TAVERN):
+        for it in (fonte.values() if isinstance(fonte, dict) else fonte):
+            if it.get("effect") == efeito:
+                return dict(it, item_slot="bag")
+    raise KeyError(efeito)
+
+
+async def montar_pocoes():
+    paredes = [(8, 6), (8, 7), (5, 5)]
+    elev = {(5, 6): 1, (7, 5): 2, (6, 9): 1}
+    pocoes = [item_de(e) for e in ("cure_poison", "cure_petrification", "cure_disease", "revive_ally")]
+    for item in pocoes:
+        revive = item["effect"] == "revive_ally"
+        extra = dict(item=item["id"], revive=revive)
+
+        def com_item(prep, item=item):
+            def f(r):
+                r.players["eu"]["bag"] = [copy.deepcopy(item)]
+                prep(r)
+            return f
+        campos = MORTO if revive else {}
+        for x in range(3, 11):
+            for y in range(3, 11):
+                if (x, y) == C or (x, y) in paredes:
+                    continue
+                for alt in (0, 2, 4):
+                    await caso(f"{item['id']} {x},{y} h{alt}", "pocao", com_item(por((x, y), alt, **campos)),
+                               paredes=paredes, elevacoes=elev, **extra)
+        await caso(f"{item['id']} em si", "pocao", com_item(lambda r: None), alvo="eu", **extra)
+        await caso(f"{item['id']} estado contrário", "pocao",
+                   com_item(por((7, 6), 0, **({} if revive else MORTO))), **extra)
+        await caso(f"{item['id']} herói de teste", "pocao", com_item(por((7, 6), 0, test_hero=True, **campos)), **extra)
+
+        def aprendiz(r, campos=campos):
+            ap = S.make_player("ap", "Aprendiz", "mage", 2)
+            ap.update(pos=[C[0], C[1] + 1], training_ally=True, allowed_class="mage", **campos)
+            r.training_allies = {"ap": ap}
+        await caso(f"{item['id']} em aprendiz", "pocao", com_item(aprendiz), alvo="ap", **extra)
+        for gasto in ("action_done", "bonus_action_used"):
+            def usado(r, gasto=gasto, campos=campos):
+                por((7, 6), 0, **campos)(r); r.players["eu"][gasto] = True
+            await caso(f"{item['id']} com {gasto}", "pocao", com_item(usado), **extra)
+
+
 NODE = r"""
 const fs = require("fs"), path = require("path");
 const raiz = process.argv[2], casos = JSON.parse(fs.readFileSync(process.argv[3], "utf8"));
@@ -332,6 +381,11 @@ const out = casos.map(c => {
   if (c.habilidade === "imposicao") {
     const a = GS.planoAliado(state, me, { semSelf: true, refens: true }).alvos.find(a => a.id === c.alvo);
     return { oferece: !!a && paga(GS.custoEfetivo(state, me, 3 + 2 * (c.d6 || 0), 2 + 2 * (c.d6 || 0))) };
+  }
+  if (c.habilidade === "pocao") {
+    const a = GS.planoAliado(state, me, c.revive ? { semSelf: true, mortos: true, soHerois: true } : { semAprendizes: true })
+      .alvos.find(a => a.id === c.alvo);
+    return { oferece: !!a && !(c.revive ? me.action_done : me.bonus_action_used) };
   }
   if (c.habilidade === "tecnica") {
     const aliados = () => GS.planoAliado(state, me,
@@ -367,6 +421,7 @@ def main():
     asyncio.run(montar())
     asyncio.run(montar_protetor_e_provocacao())
     asyncio.run(montar_tecnicas())
+    asyncio.run(montar_pocoes())
     with tempfile.TemporaryDirectory() as pasta:
         dados = os.path.join(pasta, "casos.json")
         script = os.path.join(pasta, "cliente.js")
@@ -379,7 +434,7 @@ def main():
             print(saida.stderr[-3000:])
             sys.exit(1)
         cliente = json.loads(saida.stdout.strip().splitlines()[-1])
-    for hab in ("cura", "imposicao", "purificacao", "ressurreicao", "protetor", "provocacao", "tecnica"):
+    for hab in ("cura", "imposicao", "purificacao", "ressurreicao", "protetor", "provocacao", "tecnica", "pocao"):
         meus = [(c, k) for c, k in zip(CASOS, cliente) if c["habilidade"] == hab]
         dif = [f"{c['nome']}: servidor={c['servidor']} mira={k['oferece']} {c['detalhe'][:1]}"
                for c, k in meus if c["servidor"] != k["oferece"]]

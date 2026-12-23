@@ -19,7 +19,8 @@ const ini = src.indexOf("const _ALIADO_CORES"), fim = src.indexOf("// ── Cur
 if (ini < 0 || fim < 0) { console.log("  ❌ bloco da mira não encontrado"); process.exit(1); }
 const tipos = src.slice(src.indexOf("const PURIFICACAO_TIPOS_LEWIS"), src.indexOf("];", src.indexOf("const PURIFICACAO_TIPOS_LEWIS")) + 2);
 const codigo = [tipos, funcao(src, "_podeHabHeroi"), funcao(src, "_clericPodeAgir"), funcao(src, "_tipoPurificacaoRotulo"),
-  funcao(src, "_abrirPainelEscolhaPurificacao"), src.slice(ini, fim)].join("\n");
+  funcao(src, "_abrirPainelEscolhaPurificacao"), src.slice(ini, fim),
+  "const CURA_STATUS_EFFECTS = ['cure_poison', 'cure_petrification', 'cure_disease'];", funcao(src, "useItem")].join("\n");
 
 // Mundo 14×5; o dono da habilidade fica em (3,2).
 function mundo({ classe = "cleric", eu = {}, outros = [], refens = [], monstros = [], vistas = null, ocultos = [],
@@ -38,12 +39,14 @@ function mundo({ classe = "cleric", eu = {}, outros = [], refens = [], monstros 
     planoCura: GS.planoCura, planoAliado: GS.planoAliado, purificacaoTipos: GS.purificacaoTipos,
     custoEfetivo: GS.custoEfetivo, refensNoMapa: GS.refensNoMapa, planoInimigo: GS.planoInimigo, paladinDefensorRaio: () => 4,
     guildCatalogFor: () => (tecnica ? [tecnica] : []), tecnicaRestante: () => restante, tecnicaPendente: () => pendente,
+    itemSourceFields: o => (o ? { source: o.source } : {}),
     usarTecnica: (tid, alvo) => log.envios.push({ type: "usar_tecnica", tecnica_id: tid, target_id: alvo }), clericCuraTeto: () => 3,
     clericPurifTipos: () => ["veneno", "doenca", "maldicao", "petrificacao"], clericRessurNivel: () => 1,
     paladinCuraMaosExtra: () => extraMaos, paladinCuraMaosDados: () => 1 };
   const painel = [];
   const todas = new Set(tiles.flatMap((l, y) => l.map((_, x) => `${x},${y}`)));
   const ctx = {
+    _fcPanelPid: null, fecharFichaCidade: () => {},
     computeVisionSet: () => (vistas ? new Set(vistas) : todas),
     _monstroOcultadoParaJogador: m => ocultos.includes(m.id),
     _custoFomeSedeVisivel: (p, fome, sede) => ({ fome, sede }),
@@ -57,7 +60,7 @@ function mundo({ classe = "cleric", eu = {}, outros = [], refens = [], monstros 
       createElement: () => ({ style: {}, dataset: {}, querySelectorAll: () => [], querySelector: () => ({}), remove: () => {} }) },
   };
   const api = new Function(...Object.keys(ctx).filter(k => k !== "GS"), "GS",
-    codigo + "\nreturn {abrirMiraAliado, _clickTileAliado, _aliadoAoMudarEstado, _ALIADO_HABILIDADES};")(
+    codigo + "\nreturn {abrirMiraAliado, _clickTileAliado, _aliadoAoMudarEstado, _ALIADO_HABILIDADES, useItem};")(
     ...Object.keys(ctx).filter(k => k !== "GS").map(k => ctx[k]), G);
   const clicar = (x, y, vezes = 1) => { for (let i = 0; i < vezes; i++) api._clickTileAliado(x, y); };
   return { ...api, log, win, painel, clicar, estado, G };
@@ -232,5 +235,36 @@ console.log("\n[9] técnicas da Guilda");
   check("técnica não depende das ações do turno", !!m.win._modoAliado);
   m.abrirMiraAliado("tecnica:tec");
   check("o mesmo botão cancela", !m.win._modoAliado);
+}
+console.log("\n[10] poções em aliados (pelo useItem da bolsa)");
+{
+  const antidoto = { id: "antidoto", name: "Antídoto", effect: "cure_poison" };
+  const lagrima = { id: "lagrima", name: "Lágrima", effect: "revive_ally" };
+  let m = mundo({ classe: "warrior", eu: { bag: [antidoto] }, outros: [{ id: "perto", pos: [4, 2] }] });
+  m.useItem("antidoto");
+  check("com aliado ao lado, abre a mira sem enviar", !!m.win._modoAliado && m.log.envios.length === 0);
+  m.clicar(4, 2);
+  check("o clique no aliado envia o item", m.log.envios[0]?.type === "use_item" && m.log.envios[0].target_id === "perto");
+  m = mundo({ classe: "warrior", eu: { bag: [antidoto] }, outros: [{ id: "perto", pos: [4, 2] }] });
+  m.useItem("antidoto"); m.clicar(3, 2);
+  check("clicar em si também vale", m.log.envios[0]?.target_id === "eu");
+  m = mundo({ classe: "warrior", eu: { bag: [antidoto] }, outros: [{ id: "longe", pos: [8, 2] }] });
+  m.useItem("antidoto");
+  check("sozinho, usa direto como antes", !m.win._modoAliado && m.log.envios[0]?.item_id === "antidoto");
+  m = mundo({ classe: "warrior", eu: { bag: [antidoto], bonus_action_used: true }, outros: [{ id: "perto", pos: [4, 2] }] });
+  m.useItem("antidoto");
+  check("bônus gasta: avisa e não abre", !m.win._modoAliado && m.log.toasts.length === 1 && m.log.envios.length === 0);
+  m = mundo({ classe: "warrior", eu: { bag: [lagrima] },
+    outros: [{ id: "caido", pos: [4, 2], alive: false, hp: 0, class_id: "mage" }, { id: "vivo", pos: [2, 2], class_id: "bard" }] });
+  m.useItem("lagrima"); m.clicar(2, 2);
+  check("Lágrima: vivo não é alvo", m.log.envios.length === 0);
+  m.clicar(4, 2);
+  check("Lágrima: clicar na lápide envia", m.log.envios[0]?.target_id === "caido");
+  m = mundo({ classe: "warrior", eu: { bag: [lagrima] } });
+  m.useItem("lagrima");
+  check("Lágrima sem caído: avisa", !m.win._modoAliado && m.log.toasts.length === 1 && m.log.envios.length === 0);
+  m = mundo({ classe: "warrior", eu: { bag: [antidoto] }, outros: [{ id: "perto", pos: [4, 2] }] });
+  m.useItem("antidoto"); m.G.me.bag = []; m._aliadoAoMudarEstado();
+  check("item que saiu da bolsa fecha a mira", !m.win._modoAliado);
 }
 process.exit(FAIL ? 1 : 0);
