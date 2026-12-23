@@ -3176,6 +3176,9 @@ const GS = (() => {
   function moverPrisioneiroCaminho(path, refemId) {
     send(_comRefem({ type: 'mover_prisioneiro_caminho', path }, refemId));
   }
+  function dispensarAnimado(animadoId, heroi) {
+    send({ type: 'dispensar_animado', animado_id: animadoId, heroi });
+  }
   function atacarAnimado(animadoId, targetId, targetPos) {
     const msg = { type: 'atacar_animado', animado_id: animadoId, target_id: targetId };
     if (Array.isArray(targetPos)) msg.target_pos = targetPos.slice(0, 2);
@@ -5645,6 +5648,7 @@ const GS = (() => {
     get ritmoAutoSegundos()  { return _ritmoDoEstado('ritmo_auto_segundos', 0); },
     salvarESair,
     atacarAnimado,
+    dispensarAnimado,
     usarHabilidadeAnimado,
     moverPrisioneiro,
     criarArmadilha,
