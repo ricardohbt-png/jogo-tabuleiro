@@ -26990,7 +26990,7 @@ function renderElementaisLewis(me){
                 </div>
                 <div style="color:#8a7a5a;font-size:9px;">❤️ ${a.vida_atual}/${a.vida_max}</div>
               </div>
-              <div style="color:#44cc88;font-size:9px;letter-spacing:1px;text-align:right;line-height:1.6;">🛡️ ${t('ui.hud.sigla_ca')} ${a.ca}<br>🎲 ${ataque.damage || a.dano || '—'}<br>👣 ${a.movimento}q</div>
+              <div style="color:#44cc88;font-size:9px;letter-spacing:1px;text-align:right;line-height:1.6;">🛡️ ${t('ui.hud.sigla_ca')} ${a.ca ?? a.ac}<br>🎲 ${ataque.damage || a.dano || '—'}<br>👣 ${a.movimento}q</div>
             </div>
             <div style="padding:6px 8px;background:rgba(0,0,0,0.25);border-left:2px solid ${cor};">
               <div style="color:${cor};font-size:9px;letter-spacing:2px;margin-bottom:2px;" data-i18n="ui.hud.habilidades_2">✦ HABILIDADES</div>
@@ -30741,6 +30741,22 @@ function _servoBarraAcoes(f, state){
     hab.onclick = ev => { ev.stopPropagation(); _servoHabilidadesAbrir(hab, e); };
     barra.appendChild(hab);
   }
+  // Servo voador sobe e desce na própria vez, gastando o movimento dele.
+  if(f.kind === 'servo' && e.voo && e.pode_alterar_altura !== false){
+    const altura = Number(e.altura) || 0;
+    for(const [delta, seta, chave] of [[-1, '▼', 'ui.servos.descer'], [1, '▲', 'ui.servos.subir']]){
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.classList.add('tam-tab', 'servo-altura');
+      b.dataset.gamepadAction = 'activate';
+      b.textContent = `${seta} ${altura}`;
+      b.title = t(chave);
+      b.setAttribute('aria-label', `${t(chave)} (${altura})`);
+      b.disabled = !(Number(e.moves_left) > 0) || (delta < 0 ? altura <= 0 : altura >= (e.altura_max ?? 10));
+      b.onclick = () => GS.alterarAlturaServo(e.id, delta);
+      barra.appendChild(b);
+    }
+  }
   const fim = document.createElement('button');
   fim.type = 'button';
   fim.classList.add('tam-tab', 'tam-end', 'servo-encerrar');
@@ -30867,7 +30883,7 @@ function _renderServosFichas(state){
   });
   const rotuloEncerrar = _rotuloEncerrarServo(state);
   const chave = JSON.stringify([dono, dados.map(d => [d.id, d.nome, d.hp, d.hpMax, d.ca, d.mov, d.movMax, d.acted,
-    d.atual, d.feito, d.retrato, d.ataques]), I18N.lang, rotuloEncerrar,
+    d.atual, d.feito, d.retrato, d.ataques, d.f.ent.altura]), I18N.lang, rotuloEncerrar,
     (window._animadoAbilityPending || {}).abilityId || null]);
   box.hidden = false;
   _ajustarLarguraServosFichas();
