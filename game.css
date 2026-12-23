@@ -2734,8 +2734,9 @@ body.preview-mode #map-panel { width:100%; }
 .dispensar-servo-caixa button[data-dispensa="sim"] { border-color: #d0604c; background: #4a1a14f5; color: #ffd9d0; }
 
 /* Barrinha de ações acima da ficha do servo da vez (Encerrar + Habilidades). */
-.servo-ficha-col { display: flex; flex-direction: column; align-items: stretch; gap: 6px; flex: 0 0 auto; }
-.servo-barra { display: flex; gap: 6px; pointer-events: auto; }
+.servo-ficha-col { display: flex; flex-direction: column; align-items: stretch; gap: 6px; flex: 0 0 auto; width: 260px; }
+@media (max-width: 820px) { .servo-ficha-col { width: 220px; } }
+.servo-barra { display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
 .servo-barra .tam-tab { flex: 1 1 auto; }
 /* A camada do painel ignora cliques (pointer-events: none); a lista precisa ligá-los. */
 #servos-hab-pop { position: absolute; z-index: 61; pointer-events: auto; }

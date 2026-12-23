@@ -28159,7 +28159,42 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self._verificar_avistamento()   # Modo Mestre: herÃ³i pode ter avistado monstros
         await self._push_se(_push)
 
-    async def handle_alterar_altura(self, pid, delta, monster_id=None):
+    async def _alterar_altura_servo(self, pid, delta, animado_id):
+        """Subir/descer do servo voador na vez dele, pago com o movimento dele."""
+        if not self._is_turn_servos(pid):
+            await self._avisar_controle_de_monstro(pid)
+            return
+        if self.animados_phase_pid != pid or await self._fora_da_vez_do_servo(pid, animado_id):
+            return
+        a = next((x for x in self.players[pid].get("animados", []) if x.get("id") == animado_id), None)
+        if not a or a.get("vida_atual", 0) <= 0:
+            return
+        erro = None
+        custo = max(1, int(a.get("custo_mov_altura", 1) or 1))
+        nova = normalizar_altura(a.get("altura", 0)) + delta
+        if not a.get("voo"):
+            erro = T("erro.criatura_nao_possui_voo")
+        elif not a.get("pode_alterar_altura", True):
+            erro = T("erro.altura_criatura_nao_alteravel")
+        elif a.get("portao_preso") or a.get("preso") or a.get("dormindo"):
+            erro = T("erro.criatura_imobilizada_nao_altera_altura")
+        elif nova < ALTURA_MIN or nova > normalizar_altura(a.get("altura_max", ALTURA_MAX)):
+            return
+        elif a.get("moves_left", 0) < custo:
+            erro = T("erro.movimento_insuficiente_alterar_altura", custo=custo)
+        elif delta < 0 and (not self._pode_descer_ate(a, nova)
+                            or (nova <= ALTURA_MIN and self._casa_abismo(*a["pos"]))):
+            erro = T("erro.algo_embaixo_impede_descer")
+        if erro:
+            await self.send_to(pid, {"type": "error", "msg": erro})
+            return
+        a["altura"] = nova
+        a["moves_left"] -= custo
+        if nova > ALTURA_MIN:
+            await self._tempestade_verificar_entrada(a, None, a.get("pos"))
+        await self.push_state()
+
+    async def handle_alterar_altura(self, pid, delta, monster_id=None, animado_id=None):
         """Altera em um ponto a altura de uma criatura com Voo.
 
         A altura usa o mesmo orçamento de movimento da criatura: subir ou
@@ -28174,6 +28209,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if delta not in (-1, 1):
             return
 
+        if animado_id is not None:
+            await self._alterar_altura_servo(pid, delta, animado_id)
+            return
         if monster_id is not None:
             control = self._manual_control_kind(pid, monster_id)
             if not control:
@@ -33192,7 +33230,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if pp.get("animados"):
                 pp["animados"] = [a for a in pp["animados"] if a.get("id") != aid]
 
-    def _tile_livre_para_animado(self, nx, ny, self_id, origem=None, atravessar=False):
+    def _servo_atravessa_inimigos(self, a):
+        """Corpo Energético / Velocidade do Vento: passa por cima, não para em cima."""
+        return bool(a) and (self._tem_habilidade(a, "corpo_energetico")
+                            or self._tem_habilidade(a, "velocidade_vento"))
+
+    def _monstro_na_casa(self, x, y):
+        return any(m["hp"] > 0 and [x, y] in self._monster_tiles(m) for m in self.monsters.values())
+
+    def _tile_livre_para_animado(self, nx, ny, self_id, origem=None, atravessar=False, inimigos=False):
         if not (0 <= nx < self.map_w and 0 <= ny < self.map_h): return False
         if self.tiles[ny][nx] == WALL and not self._ponte_em(nx, ny): return False
         refem = self._refem_por_id(self_id) if self_id is not None else None
@@ -33209,7 +33255,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                for a in self._all_animados()): return False
         if refem and (refem.get("rodamoinho_preso") or refem.get("rodamoinho_profundo_preso")):
             return False
-        if any(m["hp"] > 0 and [nx, ny] in self._monster_tiles(m) for m in self.monsters.values()): return False
+        if not inimigos and self._monstro_na_casa(nx, ny): return False
         if not atravessar:
             if any(p["alive"] and p["pos"] == [nx, ny] for p in self.players.values()): return False
             if self._animado_em([nx, ny], exclude_id=self_id): return False
@@ -33309,6 +33355,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                                          atravessar=atravessar_cmd):
                             frm = list(a["pos"])
                             a["pos"] = [nx, ny]
+                            a["_moved_this_turn"] = True
                             a["facing"] = [adx, ady]
                             moved = True
                             if a.get("vida_atual", 0) <= 0:
@@ -35117,30 +35164,39 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         passos = self._passos_validos(path)
         atravessar = self._atravessar_aliados_ativo()
+        inimigos = self._servo_atravessa_inimigos(a)
         if atravessar and not await self._destino_livre_ou_avisa(pid, a, passos):
             return
+        if inimigos and passos:
+            fim_x = a["pos"][0] + sum(dx for dx, _ in passos)
+            fim_y = a["pos"][1] + sum(dy for _, dy in passos)
+            if self._monstro_na_casa(fim_x, fim_y):
+                await self.send_to(pid, {"type": "error", "msg": T("erro.o_destino_esta_ocupado")})
+                return
         ultima_livre = list(a["pos"])
         andou = False
         for dx, dy in passos:
             antes = list(a["pos"])
             await self.handle_mover_animado(pid, animado_id, dx, dy, _push=False,
-                                            _atravessar=atravessar)
+                                            _atravessar=atravessar, _inimigos=inimigos)
             if list(a["pos"]) == antes:
                 break
             andou = True
-            if not self._sobre_aliado(a):
+            if not self._sobre_aliado(a) and not self._monstro_na_casa(*a["pos"]):
                 ultima_livre = list(a["pos"])
             if a.get("vida_atual", 0) <= 0:
                 break
             if a.get("_piche_movimento_encerrado"):
                 break
-        if andou and a.get("vida_atual", 0) > 0 and self._sobre_aliado(a):
+        if andou and a.get("vida_atual", 0) > 0 and (
+                self._sobre_aliado(a) or self._monstro_na_casa(*a["pos"])):
             await self._recuar_para(a, ultima_livre, a["id"], "animado")
         if andou:
             await self.push_state()
 
     @_passa_vez_de_servo_caido
-    async def handle_mover_animado(self, pid, animado_id, dx, dy, _push=True, _atravessar=False):
+    async def handle_mover_animado(self, pid, animado_id, dx, dy, _push=True, _atravessar=False,
+                                   _inimigos=False):
         """Controle manual: move UM animado uma casa (gasta 1 de movimento)."""
         if not self._is_turn_servos(pid):
             await self._avisar_controle_de_monstro(pid)
@@ -35181,12 +35237,16 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         nx, ny = a["pos"][0] + dx, a["pos"][1] + dy
         if not await self._training_check_entry(pid, a, nx, ny):
             return
-        if not self._tile_livre_para_animado(nx, ny, a["id"], a["pos"], atravessar=_atravessar):
+        if not self._tile_livre_para_animado(nx, ny, a["id"], a["pos"], atravessar=_atravessar,
+                                             inimigos=_inimigos):
             await self.send_to(pid, {"type": "error", "msg": T("erro.caminho_bloqueado_para_o_servo")}); return
         old_pos = list(a["pos"])
         estava_no_piche = self._criatura_em_piche(a, old_pos)
         a["pos"] = [nx, ny]
         a["facing"] = [dx, dy]
+        a["_moved_this_turn"] = True
+        if _inimigos and self._tem_habilidade(a, "corpo_energetico") and self._monstro_na_casa(nx, ny):
+            await self._corpo_energetico_atravessar(a, nx, ny)
         if a.get("vida_atual", 0) <= 0:
             if _push: await self.push_state()
             return
@@ -46125,6 +46185,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not definicao:
             return
 
+        # Um elemental por conjurador: o novo dispensa o anterior.
+        for antigo in [a for a in caster.get("animados", []) if a.get("summoned_elemental")]:
+            await self._dispensar_servo(caster["id"], antigo)
+
         # Casa livre adjacente ao caster (8 vizinhos); fallback = casa do caster.
         ox, oy = caster["pos"]
         pos = [ox, oy]
@@ -46154,6 +46218,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             "summoned_elemental": True,
             "nivel":      int(base.get("cr", base.get("tier", 1)) or 1),
             "slots":      0,
+            "ca":         base.get("ac"),
             "vida_max":   hpv, "vida_atual": hpv,
             "dano":       ataque.get("damage", "1d4"),
             "movimento":  mov, "moves_left": mov,
@@ -46168,6 +46233,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             "elemental_type": tipo, "elemental_id": elem["id"],
             "travel_ms": 420, "impact_ms": 980,
         })
+        self._ajustar_elemental_conjurado(elem)
         caster.setdefault("animados", []).append(elem)
         await self.broadcast({
             "type": "spell_animation", "spell_id": "conjurar_elemental", "phase": "resolve",
@@ -46179,12 +46245,31 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             T("narracao.conjura_um_elemental_de_hp_dano_mov_cont", caster=caster['name'], tipo_capitalize=base.get('name', tipo.capitalize()), hpv=hpv, stats_get_dano_1d6=ataque.get('damage','1d4'), mov=mov))
 
     # â”€â”€ Especiais dos elementais â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    @staticmethod
+    def _ajustar_elemental_conjurado(elem):
+        """O Ar conjurado sofre METADE do dano físico: imune, ele seria quase
+        indestrutível (o monstro inimigo continua imune, pela ficha)."""
+        if elem.get("tipo_elemental") != "ar":
+            return
+        # Listas novas: a cópia não pode mexer na ficha do Bestiário.
+        elem["immunities"] = [i for i in elem.get("immunities", []) if i != DMG_PHYSICAL]
+        elem["resistances"] = [*elem.get("resistances", []), {"type": DMG_PHYSICAL, "mode": "half"}]
+        elem["special_abilities"] = [
+            {**ab, "descricao": "Sofre metade do dano de armas físicas."}
+            if ab.get("id") == "corpo_intangivel" else ab
+            for ab in elem.get("special_abilities", [])]
+
     def _ajustar_dano_elemental(self, alvo, dano, elemento):
         """Imunidades e resistências dos elementais ao dano recebido.
         Fogo: imune a fogo. Elétrico: imune a eletricidade. Gelo: imune a frio
         (−2 físico, +2 fogo). Pedra: −3 físico (resistência)."""
         if dano <= 0:
             return dano
+        if alvo.get("summoned_elemental"):
+            # Ficha do Bestiário: reduções e fraquezas já saem em
+            # _apply_damage_types; repetir aqui só a imunidade (não acumula).
+            canonico = _NORM_ELEMENTO.get(str(elemento or "").strip().lower(), elemento)
+            return 0 if self._tem_imunidade(alvo, canonico) else dano
         tipo = alvo.get("tipo_elemental", "")
         elem = (elemento or "fisico").lower()
         # Normaliza variantes de acentuaÃ§Ã£o
@@ -46245,6 +46330,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         else:
             await self.gm_say(T("narracao.foi_destruido", animado_get_nome_servo=nome_criatura(animado)))
         self._remover_animado(animado["id"])
+        await self._soltar_presos_do_servo(animado["id"])
 
     async def _explosao_elemental(self, elem, killer_pid=None):
         """Explosão do Elemental de Fogo: 6d6 de fogo em raio 1 — CD 12 Reflexos para metade."""
@@ -48970,6 +49056,19 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     if self._is_water_tile(tx + dx, ty + dy):
                         return True
         return False
+
+    async def _mare_viva_do_servo(self, a):
+        """Maré Viva no servo (a vida dele é vida_atual, não hp)."""
+        falta = a.get("vida_max", 0) - a.get("vida_atual", 0)
+        if not self._tem_habilidade(a, "mare_viva") or falta <= 0 or not self._mare_viva_ativa(a):
+            return
+        cura = min(roll_dice("1d6"), falta)
+        a["vida_atual"] += cura
+        await self.broadcast({"type": "dice_roll", "die": "d6", "value": cura,
+                              "label": T("dado.mare_viva_de", nome=nome_criatura(a)),
+                              "dice_theme": "regeneration"})
+        await self.gm_say(T("narracao.e_revigorado_pela_agua_e_recupera_hp",
+                            monstro=nome_criatura(a), cura=cura))
 
     async def _processar_mare_viva_turno(self, monstro):
         if not self._tem_habilidade(monstro, "mare_viva"):
@@ -53936,16 +54035,23 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 or a.get("dominado_por_monstro"):
             await self.send_to(pid, {"type": "error", "msg": T("erro.animado_invalido")})
             return
-        self._remover_animado(animado_id)
+        await self._dispensar_servo(pid, a)
+        await self.push_state()
+
+    async def _dispensar_servo(self, pid, a):
+        self._remover_animado(a["id"])
+        await self._soltar_presos_do_servo(a["id"])
+        await self.broadcast({"type": "servos_viram_po", "owner": pid, "posicoes": [list(a["pos"])]})
+        await self.gm_say(T("narracao.dispensa_o_servo", heroi=self.players[pid]["name"],
+                            servo=nome_criatura(a)))
+
+    async def _soltar_presos_do_servo(self, aid):
         for m in list(self.monsters.values()):
-            if m.get("preso_por") == animado_id:
+            if m.get("preso_por") == aid:
                 await self._soltar_agarrado(m)
-            if m.get("engolido_por") == animado_id:
+            if m.get("engolido_por") == aid:
                 for campo in ("engolido", "engolido_por", "engolido_dano", "engolido_limite"):
                     m.pop(campo, None)
-        await self.broadcast({"type": "servos_viram_po", "owner": pid, "posicoes": [list(a["pos"])]})
-        await self.gm_say(T("narracao.dispensa_o_servo", heroi=p["name"], servo=nome_criatura(a)))
-        await self.push_state()
 
     async def handle_encerrar_animado(self, pid, animado_id):
         """Encerra a vez de UMA peça da janela pós-turno e passa à seguinte.
@@ -54315,6 +54421,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 p["sede"] = max(0, p.get("sede", 10) - custo)
                 for a in animados_vivos:               # orÃ§amento p/ a janela de controle
                     self._recargas_do_servo(a)
+                    a["_moved_this_turn"] = False
+                    await self._mare_viva_do_servo(a)
+                    await self._processar_onda_envolvente_turno(a)
                     a["moves_left"] = self._water_turn_moves(a, a.get("movimento", 3))
                     await self._testar_rodamoinho_profundo_inicio_turno(a)
                     if a.get("_rodamoinho_profundo_bloqueado_turno"):
@@ -57277,11 +57386,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                        if self.monsters.get(criatura.get("id")) is criatura else None)
         exclude_pid = (criatura.get("id")
                        if self.players.get(criatura.get("id")) is criatura else None)
+        exclude_aid = None if (exclude_mid or exclude_pid) else criatura.get("id")
         for tx, ty in self._tiles_entidade_em(criatura, x, y):
             if ((tx, ty) in self._decor_block_tiles
                     and not self._voo_sobre_objeto(criatura, tx, ty)):
                 return False
-            if self._entity_blocks(tx, ty, exclude_mid=exclude_mid,
+            if self._entity_blocks(tx, ty, exclude_mid=exclude_mid, exclude_aid=exclude_aid,
                                    exclude_pid=exclude_pid, actor=criatura):
                 return False
         return True
@@ -59292,6 +59402,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     lacralion_poison = self._veneno_lacralion_do_ataque(m, atk_def)
                     if lacralion_poison:
                         await self._aplicar_veneno_lacralion(m, target, lacralion_poison)
+                    await self._efeitos_de_acerto_em_monstro(m, atk_def, target)
             elif is_prisoner:
                 self._registrar_dano_combate(
                     target, dmg, atk_def.get("damage_types", [DMG_PHYSICAL]),
@@ -62081,11 +62192,42 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         T("narracao.resistiu_ao_derrube_d20", target=nome_criatura(target), d20=d20, sb_str=sb_str, stot=stot))
 
     # â”€â”€ Escape de Agarrar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    async def _efeitos_de_acerto_em_monstro(self, m, atk_def, target):
+        """Os efeitos no acerto que o herói sofre valem também contra monstros
+        (é o caso dos servos, cujo alvo é sempre um monstro)."""
+        if (self._habilidade_monstro(m, "onda_envolvente") and not target.get("preso")
+                and list(target.get("size") or [1, 1]) == [1, 1]):
+            target["preso"] = True
+            target["preso_por"] = m["id"]
+            await self.gm_say(T("narracao.e_envolvido_pela_onda_de_e_fica_preso",
+                                target=nome_criatura(target), monstro=nome_criatura(m)))
+        if atk_def.get("on_hit_effect") == "congelamento_progressivo":
+            pilhas = (min(3, int(target.get("congelamento_progressivo_pilhas", 0)) + 1)
+                      if target.get("mov_reduzido_rodadas") else 1)
+            target["congelamento_progressivo_pilhas"] = pilhas
+            self._reduzir_mov_monstro(target, pilhas, 2)
+            await self.gm_say(T("narracao.sofre_congelamento_progressivo_movimento",
+                                alvo=nome_criatura(target), pilhas=pilhas))
+        if atk_def.get("on_hit_effect") == "golpe_vento":
+            dx = (target["pos"][0] > m["pos"][0]) - (target["pos"][0] < m["pos"][0])
+            dy = (target["pos"][1] > m["pos"][1]) - (target["pos"][1] < m["pos"][1])
+            if dx or dy:
+                await self._empurrar(target, dx, dy, 1)
+                await self.gm_say(T("narracao.e_empurrado_1_quadrado_pelo_golpe_de_ven",
+                                    tgt_name=nome_criatura(target)))
+
     async def _processar_onda_envolvente_turno(self, m):
         """Afogar: dano contínuo no alvo envolvido; água intensifica a corrente."""
         onda = self._habilidade_monstro(m, "onda_envolvente")
         if not onda:
             return
+        for alvo in list(getattr(self, "monsters", {}).values()):
+            if alvo.get("hp", 0) <= 0 or alvo.get("preso_por") != m.get("id") or not alvo.get("preso"):
+                continue
+            x, y = alvo.get("pos", [0, 0])
+            bruto = roll_dice(onda.get("damage", "1d6")) + (roll_dice("1d6") if self._is_water_tile(x, y) else 0)
+            await self._dano_em_alvo(alvo, self._apply_damage_types(bruto, [DMG_WATER], alvo),
+                                     DMG_WATER, m.get("owner") or m.get("id"))
         for p in self.players.values():
             if (not p.get("alive") or not p.get("preso")
                     or p.get("preso_por") != m.get("id")):
@@ -62333,9 +62475,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 await self._soltar_agarrado(presa)
 
     def _captor_ativo(self, criatura):
-        """O monstro que segura esta criatura, se ainda estiver vivo."""
-        captor = self.monsters.get(criatura.get("preso_por"))
-        return captor if captor and captor.get("hp", 0) > 0 else None
+        """O monstro (ou servo) que segura esta criatura, se ainda estiver vivo."""
+        cid = criatura.get("preso_por")
+        captor = self.monsters.get(cid)
+        if captor:
+            return captor if captor.get("hp", 0) > 0 else None
+        return next((a for a in self._all_animados()
+                     if a.get("id") == cid and a.get("vida_atual", 0) > 0), None)
 
     async def _esmagar_preso(self, m, ab_id, preso):
         """Dano automático (sem teste de acerto) em quem já está agarrado."""
@@ -62416,8 +62562,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """Tentativa de escape no início do turno do jogador. Os saves e a CD
         vêm da habilidade de agarrão do captor (crocodilo: FOR/REF CD 12;
         cobra: FOR CD 11)."""
-        captor = self.monsters.get(p.get("preso_por"))
-        if not captor or captor["hp"] <= 0:
+        captor = self._captor_ativo(p)
+        if not captor:
             p["preso"] = False
             p.pop("preso_por", None)
             return
@@ -70646,7 +70792,8 @@ async def handler(ws):
                 elif t == "alterar_altura":
                     if room:
                         await room.handle_alterar_altura(
-                            pid, msg.get("delta"), _key(msg.get("monster_id"))
+                            pid, msg.get("delta"), _key(msg.get("monster_id")),
+                            animado_id=msg.get("animado_id")
                         )
 
                 elif t == "open_door":

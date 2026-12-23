@@ -854,6 +854,13 @@ const GS = (() => {
   // Com "atravessar aliados" ligado pelo anfitrião, as casas de heróis, servos
   // e do prisioneiro liberto saem do conjunto (o caminho passa por elas) e vão
   // para `occ.aliados`: dá para cruzá-las, nunca terminar nelas.
+  function atravessaInimigos(actor) {
+    return !!(actor && actor.owner && (actor.special_abilities || [])
+      .some(ab => ab.id === 'corpo_energetico' || ab.id === 'velocidade_vento'));
+  }
+  function alterarAlturaServo(animadoId, delta) {
+    send({ type: 'alterar_altura', animado_id: animadoId, delta: Number(delta) });
+  }
   function _occupiedSet(exX, exY, actor=null) {
     const occ = new Set();
     occ.aliados = new Set();
@@ -864,7 +871,9 @@ const GS = (() => {
       if (actor?.cavalo_montado_id && String(m.id) === String(actor.cavalo_montado_id)
           && String(m.cavaleiro_id) === String(actor.id)) continue;
       if (_podeCompartilharCasaVoando(actor, m)) continue;
-      for (const [tx, ty] of monsterTiles(m)) occ.add(`${tx},${ty}`);
+      // Servo com Corpo Energético / Velocidade do Vento passa por inimigos, sem parar.
+      const passa = atravessaInimigos(actor);
+      for (const [tx, ty] of monsterTiles(m)) (passa ? occ.aliados : occ).add(`${tx},${ty}`);
     }
     for (const p of (gameState.players || [])) {
       if (!p || p.alive === false) continue;
@@ -5649,6 +5658,7 @@ const GS = (() => {
     salvarESair,
     atacarAnimado,
     dispensarAnimado,
+    alterarAlturaServo,
     usarHabilidadeAnimado,
     moverPrisioneiro,
     criarArmadilha,
