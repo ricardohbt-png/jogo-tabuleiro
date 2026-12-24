@@ -822,6 +822,14 @@ window.LANG_CATALOGO = {
     "en": "Heal III",
     "pt": "Cura III"
   },
+  "cat.guilda.clerigo_elemental_2.desc": {
+    "en": "Lets you keep two elementals of different elements. With both in play, each costs 🍖2 💧2 per turn. Requires level 5.",
+    "pt": "Permite manter dois elementais de elementos diferentes. Com os dois em campo, cada um custa 🍖2 💧2 por turno. Requer nível 5."
+  },
+  "cat.guilda.clerigo_elemental_2.nome": {
+    "en": "Second Elemental",
+    "pt": "Segundo Elemental"
+  },
   "cat.guilda.clerigo_massa_2.desc": {
     "en": "Mass Heal: up to 2d8 + INT, radius 4.",
     "pt": "Cura em Massa: até 2d8 + INT, raio 4."

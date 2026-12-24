@@ -3868,6 +3868,17 @@ const GS = (() => {
   }
 
   // ── Guilda dos Heróis (Fase 0) ──────────────────────────────────────────
+  // Elementais entre os quais é preciso escolher ao conjurar `tipo` (o teto de
+  // dois da Guilda cheio e nenhum do mesmo tipo). Espelho do servidor.
+  function elementaisParaDispensar(me, tipo) {
+    const temEspec = ((me && me.guild_owned && me.guild_owned.especializacoes) || [])
+      .includes('clerigo_elemental_2');
+    if (!temEspec) return [];
+    const vivos = (me.animados || []).filter(a => a && a.summoned_elemental && a.vida_atual > 0);
+    if (vivos.length < 2 || vivos.some(a => a.tipo_elemental === tipo)) return [];
+    return vivos;
+  }
+
   function guildBuy(itemId)           { send({ type: 'guild_buy',   item_id: itemId }); }
   function worldTravel(destination, mode = 'road') {
     send({ type: 'world_travel', destination: destination, mode: mode });
@@ -5744,6 +5755,7 @@ const GS = (() => {
 
     // ── Guilda dos Heróis (Fase 0) ──
     guildBuy,
+    elementaisParaDispensar,
     worldTravel,
     worldAdventure,
     respondCaravanSponsorship,
