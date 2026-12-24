@@ -1955,6 +1955,10 @@ Petrificado, dormindo, paralisado (depois do teste), atordoado/preso em rede (`p
 
 A janela de condição (queda e Metamorfose chegam por broadcast) só abre quando o alvo é um herói desta conexão (`GS.ehMeuHeroi`); quem lança Metamorfose em outra criatura vê só um toast. O **Mestre** recebe, para qualquer monstro acordado (`initiative_engaged`), um cartão que some sozinho (`_avisoMestre`, `#avisos-mestre`) a cada condição nova (`GS.novasCondicoesMonstros`, sobre o registro `GS.condicoesDe`; o 1º estado só registra), mais queda e Metamorfose. **Condição nova entra no registro e o aviso vem junto.** Teste: `node tools/test_janelas_de_condicao_cliente.js`.
 
+### Cercas não tapam a visão (2026-12-24)
+
+`cerca_reta`, `cerca_curva` e `porteira_fechada` são objetos **baixos** (sem `alto`): barram o passo, mas não a visão nem o tiro; quem ataca através delas enfrenta a meia cobertura (+2 CA), e passar voando por cima pede 1 quadrado de altura. Teste: `python -X utf8 tools/test_cercas_visao.py`.
+
 ## Visão Geral
 
 ### Rumores (2026-12-18)
