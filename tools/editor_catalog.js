@@ -9977,6 +9977,17 @@ window.EDITOR_CATALOG = {
       "guild_category": "especializacao"
     },
     {
+      "id": "guild_clerigo_elemental_2",
+      "source": "guilda",
+      "source_id": "clerigo_elemental_2",
+      "name": "Segundo Elemental",
+      "icon": "✦",
+      "descricao": "Permite manter dois elementais de elementos diferentes. Com os dois em campo, cada um custa 🍖2 💧2 por turno. Requer nível 5.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "guild_clerigo_cura_2",
       "source": "guilda",
       "source_id": "clerigo_cura_2",

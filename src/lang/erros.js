@@ -2092,6 +2092,14 @@ window.LANG_ERROS = {
     "en": "You are already maintaining a creature under Polymorph.",
     "pt": "Você já mantém uma criatura sob Metamorfose."
   },
+  "erro.requer_nivel_minimo": {
+    "en": "Requires level {nivel}.",
+    "pt": "Requer nível {nivel}."
+  },
+  "erro.escolha_qual_elemental_dispensar": {
+    "en": "Choose which elemental to dismiss.",
+    "pt": "Escolha qual elemental dispensar."
+  },
   "erro.voce_ja_possui_isto": {
     "en": "You already own this.",
     "pt": "Você já possui isto."

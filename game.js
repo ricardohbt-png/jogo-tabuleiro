@@ -4310,6 +4310,8 @@ function _guildItemRow(i, owned, me){
   let action;
   if(has){
     action = `<span class="guild-owned">${t('ui.guilda.possuido')}</span>`;
+  } else if((me.level || 1) < (i.nivel_min || 0)){
+    action = `<span class="guild-locked">${t('ui.guilda.requer_nivel', {nivel: i.nivel_min})}</span>`;
   } else if(!reqOk){
     const reqNome = (GS.guildCatalogFor(me.class_id).find(x=>x.id===i.requer)||{}).nome || i.requer;
     action = `<span class="guild-locked">${t('ui.guilda.requer', {nome:reqNome})}</span>`;
@@ -24629,8 +24631,7 @@ function castarPergaminho(item) {
     toast(t('ui.pergaminho.so_conjurador_usa'), '#ff6b6b'); return;
   }
   if (magiaId === 'conjurar_elemental') {
-    send({ type: 'use_scroll', item_id: item.id });
-    toast(`📜 ${m.nome} (pergaminho)!`, '#c8a951'); return;
+    _enviarConjuracaoElemental({ type: 'use_scroll', item_id: item.id }, `📜 ${m.nome} (pergaminho)!`); return;
   }
   if (magiaId === 'prisao_chamas') { _abrirPickerPrisaoChamas(item.id); return; }
   _registrarEfeitoVisualLocal(magiaId, 'magic');
@@ -25586,10 +25587,40 @@ function _abrirPickerElemental() {
     '<button onclick="_fecharPickerElemental()" style="background:none;border:none;color:#888;cursor:pointer;font-size:15px;margin-left:4px;">✕</button>';
   document.body.appendChild(box);
 }
-function _conjurarElemental(tipo) {
-  send({ type: 'magia', magia_id: 'conjurar_elemental', tipo_elemental: tipo });
-  toast(t('ui.elemental.conjurado'), '#c8a951');
+// Envia a conjuração (magia ou pergaminho); com os dois elementais em campo,
+// pergunta antes qual deles sai.
+function _enviarConjuracaoElemental(msg, aviso) {
+  const mandar = m => { send(m); toast(aviso || t('ui.elemental.conjurado'), '#c8a951'); };
+  const lista = GS.elementaisParaDispensar(_meVivoNaVez(), msg.tipo_elemental || 'pedra');
+  if (!lista.length) { mandar(msg); return; }
+  _pickerDispensarElemental(lista, id => mandar(Object.assign({}, msg, { dispensar_id: id })));
+}
+function _pickerDispensarElemental(lista, escolher) {
   _fecharPickerElemental();
+  const box = document.createElement('div');
+  box.id = 'picker-elemental';
+  box.style.cssText = 'position:fixed;bottom:140px;left:50%;transform:translateX(-50%);' +
+    'display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;max-width:min(820px,94vw);' +
+    'background:rgba(10,8,5,0.96);border:1px solid #c8a951;color:#c8a951;font-size:12px;' +
+    "padding:10px 14px;z-index:1001;font-family:'Cinzel',serif;";
+  const titulo = document.createElement('span');
+  titulo.textContent = t('ui.elemental.qual_dispensar');
+  box.appendChild(titulo);
+  const botao = (rotulo, acao) => {
+    const b = document.createElement('button');
+    b.textContent = rotulo;
+    b.style.cssText = 'background:rgba(255,255,255,0.05);border:1px solid #c8a95166;color:#e8d8b0;' +
+      "font-family:'Cinzel',serif;font-size:12px;padding:6px 10px;cursor:pointer;border-radius:4px;";
+    b.onclick = () => { _fecharPickerElemental(); acao(); };
+    box.appendChild(b);
+  };
+  lista.forEach(a => botao(`${a.icone || '🌪️'} ${a.nome} (${a.vida_atual}/${a.vida_max})`, () => escolher(a.id)));
+  botao('✕', () => {});
+  document.body.appendChild(box);
+}
+function _conjurarElemental(tipo) {
+  _fecharPickerElemental();
+  _enviarConjuracaoElemental({ type: 'magia', magia_id: 'conjurar_elemental', tipo_elemental: tipo });
 }
 function _fecharPickerElemental() {
   const b = document.getElementById('picker-elemental'); if (b) b.remove();

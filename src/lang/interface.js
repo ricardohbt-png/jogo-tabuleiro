@@ -3078,6 +3078,10 @@ window.LANG_INTERFACE = {
     "en": "🌪️ Elemental summoned! End the turn to control it.",
     "pt": "🌪️ Elemental conjurado! Encerre o turno para controlá-lo."
   },
+  "ui.elemental.qual_dispensar": {
+    "en": "Which elemental should leave?",
+    "pt": "Qual elemental dispensar?"
+  },
   "ui.elemental.conjurados_titulo": {
     "en": "🌪️ SUMMONED ELEMENTALS",
     "pt": "🌪️ ELEMENTAIS CONJURADOS"
@@ -3553,6 +3557,10 @@ window.LANG_INTERFACE = {
   "ui.guilda.requer": {
     "en": "🔒 Requires {nome}",
     "pt": "🔒 Requer {nome}"
+  },
+  "ui.guilda.requer_nivel": {
+    "en": "🔒 Requires level {nivel}",
+    "pt": "🔒 Requer nível {nivel}"
   },
   "ui.guilda.subtitulo": {
     "en": "Improve your class permanently. Gold:",

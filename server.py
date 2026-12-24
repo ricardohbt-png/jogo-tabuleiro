@@ -5046,6 +5046,13 @@ GUILD_CATALOG = {
         "desc": "Versão alternativa de Animar os Mortos: preserva a ficha completa da criatura, "
                 "custa ND+2 slots, −20 pontos de sucesso e +10 pontos de hostilidade.",
     },
+    "clerigo_elemental_2": {
+        "id": "clerigo_elemental_2", "categoria": "especializacao", "classe": "cleric",
+        "linha": "clerigo_elemental", "nivel": 2, "requer": None, "exclusiva": False,
+        "preco": 350, "nivel_min": 5, "nome": "Segundo Elemental", "icon": "🌪️",
+        "desc": "Permite manter dois elementais de elementos diferentes. Com os dois em campo, "
+                "cada um custa 🍖2 💧2 por turno. Requer nível 5.",
+    },
     "clerigo_cura_2": {
         "id": "clerigo_cura_2", "categoria": "especializacao", "classe": "cleric",
         "linha": "clerigo_cura", "nivel": 2, "requer": None, "exclusiva": False,
@@ -19848,6 +19855,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if req and req not in owned:
             nome_req = (guild_item(req) or {}).get("nome", req)
             await self.send_to(pid, {"type": "error", "msg": T("erro.requer_antes", requisito=nome_req)})
+            return
+        nivel_min = int(item.get("nivel_min", 0) or 0)
+        if int(p.get("level", 1) or 1) < nivel_min:
+            await self.send_to(pid, {"type": "error", "msg": T("erro.requer_nivel_minimo", nivel=nivel_min)})
             return
         # Ouro
         debitos = self._debitar_ouro(pid, item["preco"])
@@ -41575,6 +41586,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 return
             data = dict(data or {})
             data["_prisao_chamas_preflight"] = preflight
+        # Terceiro elemental: quem sai é escolha do jogador, antes de cobrar.
+        if magia_id == "conjurar_elemental":
+            tipo = self._tipo_elemental_pedido(magia, data)
+            atuais = self._elementais_do_conjurador(p)
+            if (self._limite_elementais(p) > 1 and len(atuais) >= self._limite_elementais(p)
+                    and all(a.get("tipo_elemental") != tipo for a in atuais)
+                    and (data or {}).get("dispensar_id") not in [a["id"] for a in atuais]):
+                await self.send_to(pid, {"type": "error", "msg": T("erro.escolha_qual_elemental_dispensar")})
+                return
         # Senhor das Águas: terreno, alcance, parede e chão validados antes de
         # cobrar (antes só o terreno era pré-checado; o resto ficava no executor).
         if magia_id == "senhor_das_aguas":
@@ -46166,6 +46186,25 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         )
         await self.push_state()
 
+    def _tipo_elemental_pedido(self, magia, data):
+        tipos = magia.get("tipos", {})
+        tipo = (data or {}).get("tipo_elemental", "pedra")
+        if tipo in tipos:
+            return tipo
+        return "pedra" if "pedra" in tipos else next(iter(tipos), "pedra")
+
+    def _elementais_do_conjurador(self, p):
+        return [a for a in p.get("animados", [])
+                if a.get("summoned_elemental") and a.get("vida_atual", 0) > 0]
+
+    def _limite_elementais(self, p):
+        return 2 if tem_espec(p, "clerigo_elemental_2") else 1
+
+    def _unidades_manutencao_animados(self, vivos):
+        """Cada servo conta 1; com dois ou mais elementais, cada elemental conta 2."""
+        elementais = sum(1 for a in vivos if a.get("summoned_elemental"))
+        return len(vivos) + (elementais if elementais >= 2 else 0)
+
     async def _executar_conjurar_elemental(self, caster, magia, data):
         """Invoca um elemental CONTROLÁVEL usando a ficha do bestiário.
 
@@ -46174,9 +46213,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         passivas, magias e identidade visual do elemental escolhido.
         """
         tipos = magia.get("tipos", {})
-        tipo  = (data or {}).get("tipo_elemental", "pedra")
-        if tipo not in tipos:
-            tipo = "pedra" if "pedra" in tipos else next(iter(tipos), "pedra")
+        tipo  = self._tipo_elemental_pedido(magia, data)
         bestiario_id = tipos.get(tipo, {}).get("bestiario", f"elemental_{tipo}")
         definicao = next((d for d in MONSTER_DEFS if d.get("type") == bestiario_id), None)
         if not definicao:
@@ -46185,8 +46222,19 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not definicao:
             return
 
-        # Um elemental por conjurador: o novo dispensa o anterior.
-        for antigo in [a for a in caster.get("animados", []) if a.get("summoned_elemental")]:
+        # Um por conjurador (dois de tipos diferentes com a especialização): o
+        # mesmo tipo é renovado; no teto, sai o escolhido (pergaminho sem
+        # escolha: o mais antigo).
+        atuais = self._elementais_do_conjurador(caster)
+        if self._limite_elementais(caster) > 1:
+            saem = [a for a in atuais if a.get("tipo_elemental") == tipo]
+            restam = [a for a in atuais if a not in saem]
+            if len(restam) >= self._limite_elementais(caster):
+                escolhido = (data or {}).get("dispensar_id")
+                saem += [next((a for a in restam if a["id"] == escolhido), restam[0])]
+        else:
+            saem = atuais
+        for antigo in saem:
             await self._dispensar_servo(caster["id"], antigo)
 
         # Casa livre adjacente ao caster (8 vizinhos); fallback = casa do caster.
@@ -54420,7 +54468,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             partes = []
             if animados_vivos:
                 # Upkeep: cada cadÃ¡ver reanimado custa -1 fome e -1 sede por turno.
-                custo = self._custo_manutencao_animados(p, len(animados_vivos))
+                custo = self._custo_manutencao_animados(p, self._unidades_manutencao_animados(animados_vivos))
                 p["fome"] = max(0, p.get("fome", 10) - custo)
                 p["sede"] = max(0, p.get("sede", 10) - custo)
                 for a in animados_vivos:               # orÃ§amento p/ a janela de controle
