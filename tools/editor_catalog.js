@@ -30255,7 +30255,7 @@ window.EDITOR_CATALOG = {
         1
       ],
       "gira": true,
-      "alto": true,
+      "alto": false,
       "pisavel": false,
       "loot_capaz": false,
       "special": null,
@@ -30270,7 +30270,7 @@ window.EDITOR_CATALOG = {
         1
       ],
       "gira": true,
-      "alto": true,
+      "alto": false,
       "pisavel": false,
       "loot_capaz": false,
       "special": null,
@@ -30315,7 +30315,7 @@ window.EDITOR_CATALOG = {
         1
       ],
       "gira": true,
-      "alto": true,
+      "alto": false,
       "pisavel": false,
       "loot_capaz": false,
       "special": null,
