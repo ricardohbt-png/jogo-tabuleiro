@@ -1947,6 +1947,14 @@ longo, preservando a próxima recarga natural. Ícone transparente:
 `assets/itens/calice_eter.png`. Regressão:
 `python -X utf8 tools/test_calice_eter.py`.
 
+### Condição que tira todas as ações = vez perdida (2026-12-24)
+
+Petrificado, dormindo, paralisado (depois do teste), atordoado/preso em rede (`perde_turno`), congelado pelo Chamado do Inverno, preso sob o portão e preso no rodamoinho profundo **não abrem vez**: `_motivo_vez_perdida` marca `p["_vez_perdida"]`, narra o motivo e `_passar_vez_perdida` encerra a vez pelo `handle_end_turn` normal (os efeitos de fim de turno rodam, e os servos e reféns do herói continuam agindo). Controle parcial (derrubado, agarrado, engolido, medo, lentidão, redemoinho raso) não pula. **"N rodadas" = N vezes perdidas** em petrificação e sono: a leitura é feita antes do tique que consome a duração. Se todos os heróis presentes forem estátuas permanentes, a vez não passa sozinha (evita laço). Monstro petrificado passa pelo prólogo (antes a petrificação temporária nunca acabava); servo petrificado ou paralisado sai da fila (`_tique_incapacidade_servo`); o sono do servo segue a regra antiga (se acaba na abertura da janela, ele age). **Condição nova que tire todas as ações: uma linha em `_motivo_vez_perdida` e a chave `narracao.vez_perdida.<id>`.** Teste: `python -X utf8 tools/test_condicoes_perdem_vez.py`.
+
+### Janela de condição é de quem sofre; o Mestre recebe cartões (2026-12-24)
+
+A janela de condição (queda e Metamorfose chegam por broadcast) só abre quando o alvo é um herói desta conexão (`GS.ehMeuHeroi`); quem lança Metamorfose em outra criatura vê só um toast. O **Mestre** recebe, para qualquer monstro acordado (`initiative_engaged`), um cartão que some sozinho (`_avisoMestre`, `#avisos-mestre`) a cada condição nova (`GS.novasCondicoesMonstros`, sobre o registro `GS.condicoesDe`; o 1º estado só registra), mais queda e Metamorfose. **Condição nova entra no registro e o aviso vem junto.** Teste: `node tools/test_janelas_de_condicao_cliente.js`.
+
 ## Visão Geral
 
 ### Rumores (2026-12-18)
