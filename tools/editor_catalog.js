@@ -12277,6 +12277,10 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "two_handed": true,
       "icon": "assets/itens/lanca_enorme.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
       "reach": "lanca",
       "throw_range": 3,
       "categoria": "perfurante",
@@ -12792,6 +12796,10 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "two_handed": true,
       "icon": "assets/itens/lanca_enorme_prata.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
       "corrosion_max": 2,
       "material": "metal",
       "reach": "lanca",
@@ -14250,6 +14258,10 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "two_handed": true,
       "icon": "assets/itens/lanca_enorme_aco_damasco.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 2,
       "material": "metal",
@@ -14960,6 +14972,10 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "two_handed": true,
       "icon": "assets/itens/lanca_enorme_obsidiana_ferro.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -15652,6 +15668,10 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "two_handed": true,
       "icon": "assets/itens/lanca_enorme_liga_titanio.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 3,
       "material": "metal",
@@ -15986,6 +16006,10 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "two_handed": true,
       "icon": "assets/itens/magicas/armas/lanca_enorme_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
       "reach": "lanca",
       "throw_range": 3,
       "categoria": "perfurante",
@@ -16003,6 +16027,10 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "two_handed": true,
       "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_aco_damasco_26e2979c3b_dourada.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 2,
       "material": "metal",
@@ -16022,6 +16050,10 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "two_handed": true,
       "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_obsidiana_ferro_264311f552_dourada.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
       "corrosion_max": 1,
       "corrosao_resistente": 0,
       "corrosao_niveis_penalidade": 1,
@@ -16042,6 +16074,10 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "two_handed": true,
       "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_liga_titanio_2c3207ad3a_dourada.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 3,
       "material": "metal",
@@ -16061,6 +16097,10 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "two_handed": true,
       "icon": "assets/itens/magicas/armas/catalogo/lanca_enorme_c2a15f8fd3_dourada.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
       "corrosion_max": 2,
       "reach": "lanca",
       "throw_range": 3,
@@ -16244,6 +16284,10 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "two_handed": true,
       "icon": "assets/itens/lanca_enorme_cristal_actus.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
       "material": "cristal_actus",
       "crit_min_nat_roll": 19,
       "reach": "lanca",
@@ -17410,6 +17454,10 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "two_handed": true,
       "icon": "assets/itens/magicas/armas/lanca_enorme_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
       "reach": "lanca",
       "throw_range": 3,
       "categoria": "perfurante",
@@ -17427,6 +17475,10 @@ window.EDITOR_CATALOG = {
       "stat": "str_",
       "two_handed": true,
       "icon": "assets/itens/magicas/armas/lanca_enorme_magica.png",
+      "allowed_classes": [
+        "paladin",
+        "warrior"
+      ],
       "reach": "lanca",
       "throw_range": 3,
       "categoria": "perfurante",
