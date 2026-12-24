@@ -1943,6 +1943,20 @@ const GS = (() => {
     _emit('focoHeroi', { pid, auto: false });
     return true;
   }
+  // Condições NOVAS dos monstros acordados desde o estado anterior (aviso ao Mestre).
+  // `vistas` é um Map id→Set que o chamador guarda; null = 1º estado, que só registra.
+  function novasCondicoesMonstros(vistas, state) {
+    const atual = new Map(), novas = [];
+    for (const m of (state && state.monsters) || []) {
+      if (!(m.hp > 0) || !m.initiative_engaged) continue;
+      const conds = condicoesDe(m, false, state);
+      atual.set(m.id, new Set(conds.map(c => c.id)));
+      if (!vistas) continue;
+      const antes = vistas.get(m.id);
+      for (const c of conds) if (!antes || !antes.has(c.id)) novas.push({ monstro: m, cond: c });
+    }
+    return { vistas: atual, novas };
+  }
   function ehMeuHeroi(pid) {
     return meusHerois.length ? meusHerois.includes(pid) : pid === myPid;
   }
@@ -5569,6 +5583,7 @@ const GS = (() => {
     habilidadesDoServo,
     habilidadeServoPedeAlvo,
     condicoesDe,
+    novasCondicoesMonstros,
     chaveAvisoCondicao,
     decidirAviso,
     filaAposEsperar,

@@ -4,6 +4,16 @@
 // Mantido À MÃO: depois da migração o server.py não contém mais o texto
 // em português, só a chave. A chave é o slug do texto SEM as interpolações.
 window.LANG_NARRACAO = {
+  "narracao.perde_a_vez": {"pt": "⛔ **{heroi}** perde a vez: {motivo}.", "en": "⛔ **{heroi}** loses the turn: {motivo}."},
+  "narracao.vez_perdida.petrificado": {"pt": "está petrificado", "en": "petrified"},
+  "narracao.vez_perdida.dormindo": {"pt": "está dormindo", "en": "asleep"},
+  "narracao.vez_perdida.paralisado": {"pt": "está paralisado", "en": "paralyzed"},
+  "narracao.vez_perdida.imobilizado": {"pt": "está imobilizado", "en": "immobilized"},
+  "narracao.vez_perdida.congelado": {"pt": "está congelado", "en": "frozen"},
+  "narracao.vez_perdida.portao": {"pt": "está preso sob o portão", "en": "pinned under the gate"},
+  "narracao.vez_perdida.rodamoinho": {"pt": "está preso no rodamoinho profundo", "en": "caught in the deep whirlpool"},
+  "narracao.servo_salto_petrificado": {"pt": "está petrificado", "en": "it is petrified"},
+  "narracao.servo_salto_paralisado": {"pt": "está paralisado", "en": "it is paralyzed"},
   "narracao.encanto_vampirico_sem_alvo": {"pt": "{heroi} perde a ação principal sob o Encanto Vampírico.", "en": "{heroi} loses their main action to Vampiric Charm."},
   "narracao.encanto_vampirico_ataque": {"pt": "Sob o Encanto Vampírico, {heroi} ataca {aliado}.", "en": "Under Vampiric Charm, {heroi} attacks {aliado}."},
   "narracao.vampiro_retorna": {"pt": "{monstro} se ergue com metade dos PV.", "en": "{monstro} rises with half its HP."},
@@ -1443,10 +1453,6 @@ window.LANG_NARRACAO = {
     "en": "🌙 **{monstro}** is asleep and loses the turn.",
     "pt": "🌙 **{monstro}** está dormindo e perde o turno."
   },
-  "narracao.esta_dormindo_nao_pode_agir_neste_turno": {
-    "en": "🌙 **{heroi}** is asleep — cannot act this turn.",
-    "pt": "🌙 **{heroi}** está dormindo — não pode agir neste turno."
-  },
   "narracao.esta_imobilizado_e_perdera_o_proximo_tur": {
     "en": "🕸️ **{tgt_name}** is immobilized and will lose the next turn!",
     "pt": "🕸️ **{tgt_name}** está imobilizado e perderá o próximo turno!"
@@ -1470,10 +1476,6 @@ window.LANG_NARRACAO = {
   "narracao.esta_paralisado_novo_fortitude_por_rodad": {
     "en": "❄️ **{alvo}** is **paralyzed**! (new Fortitude save each round, max {alvo_paralisado_rodada_m})",
     "pt": "❄️ **{alvo}** está **paralisado**! (novo Fortitude por rodada, máx {alvo_paralisado_rodada_m})"
-  },
-  "narracao.esta_petrificado_e_perde_este_turno": {
-    "en": "🗿 **{nome_criatura_monster}** is petrified and loses this turn.",
-    "pt": "🗿 **{nome_criatura_monster}** está petrificado e perde este turno."
   },
   "narracao.esta_petrificado_e_perde_o_turno": {
     "en": "🗿 **{monstro}** is petrified and loses the turn!",

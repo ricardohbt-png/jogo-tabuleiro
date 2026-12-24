@@ -25440,6 +25440,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if p.get("class_id") == "bard": await self._cobrar_manutencao_requiem(p)
         if p.get("class_id") == "paladin": await self._processar_manutencao_richard(p)
         if p.get("class_id") == "rogue": await self._processar_inicio_turno_luccas(p)
+        # Condições por duração custam a vez mesmo quando expiram neste começo de turno:
+        # "N rodadas" = N vezes perdidas. Por isso a leitura vem ANTES do tique.
+        p.pop("_vez_perdida", None)
+        petrificado_ao_abrir = bool(p.get("petrificado"))
         await self._processar_venenos_turno(p)
         await self._processar_corrosao_viva_turno(p)
         await self._processar_regeneracao_pocao_turno(p)
@@ -25462,7 +25466,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             continua_paralisado = await self._processar_paralisacao_turno(p)
             congelado_pula_turno = bool(
                 continua_paralisado and p.get("_paralisado_chamado_inverno"))
-        await self._processar_status_jogador_turno(p)
+        dormia = await self._processar_status_jogador_turno(p)
         await self._processar_mods_magia_turno(p)
         await self._processar_nuvem_acida_inicio_turno(p)
         await self._processar_camara_gas_inicio_turno(p)
@@ -25512,9 +25516,53 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             p["action_done"] = True
             p["bonus_action_used"] = True
         self._preparar_congelamento_chamado_inverno_turno(p)
+        motivo = self._motivo_vez_perdida(p, petrificado_ao_abrir, dormia, congelado_pula_turno)
+        if motivo and p.get("alive"):
+            p["_vez_perdida"] = motivo
+            p["moves_left"] = 0
+            p["action_done"] = p["bonus_action_used"] = True
         await self._processar_comando_harpia_turno(p)
         self._iniciar_timer_turno()
-        await self._iniciar_controle_heroi(p)
+        if not p.get("_vez_perdida"):
+            await self._iniciar_controle_heroi(p)
+
+    # Espera antes de passar a vez de quem não pode agir, para a mesa ler o motivo.
+    PAUSA_VEZ_PERDIDA_S = 1.5
+
+    def _motivo_vez_perdida(self, p, petrificado_ao_abrir=False, dormia=False, congelado=False):
+        """Condição que tira TODAS as ações (mover, agir e ação bônus), ou None.
+        Controle parcial (derrubado, agarrado, engolido, medo, lentidão, redemoinho
+        raso) não entra: ainda sobra o que fazer na vez."""
+        if petrificado_ao_abrir or p.get("petrificado"):
+            return "petrificado"
+        if dormia or p.get("dormindo"):
+            return "dormindo"
+        if congelado:
+            return "congelado"
+        if p.get("paralisado"):
+            return "paralisado"
+        if p.get("perde_turno"):
+            return "imobilizado"
+        if p.get("portao_preso"):
+            return "portao"
+        if p.get("rodamoinho_profundo_preso") and p.get("_rodamoinho_profundo_bloqueado_turno"):
+            return "rodamoinho"
+        return None
+
+    def _ninguem_voltara_a_agir(self):
+        """Todos os heróis presentes são estátuas permanentes: passar a vez sozinho
+        giraria as rodadas sem parar."""
+        ativos = [p for p in self.players.values() if self._ativo(p)]
+        return bool(ativos) and all(p.get("petrificado") and p.get("petrificado_permanente")
+                                    for p in ativos)
+
+    async def _passar_vez_perdida(self, p, marca):
+        await asyncio.sleep(self.PAUSA_VEZ_PERDIDA_S)
+        if (self.round_num, self.initiative_index) != marca or self.current_pid() != p["id"]:
+            return
+        if p.get("licantropia_transformado"):
+            await self._consumir_turno_licantropia(p)
+        await self.handle_end_turn(p["id"], _forcado=True)
 
     async def _processar_comando_harpia_turno(self, p):
         encanto = p.pop("encanto_vampirico_por", None)
@@ -25623,6 +25671,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     return
                 await self.gm_say(T("narracao.turno_de_iniciativa", heroi=p['name'], actor_initiative=actor['initiative']))
                 await self._processar_bardo_provocacao_turno(p)
+                if p.get("_vez_perdida") and not self._ninguem_voltara_a_agir():
+                    self._cancelar_timer_turno()
+                    await self.gm_say(T("narracao.perde_a_vez", heroi=p['name'],
+                                        motivo=T(f"narracao.vez_perdida.{p['_vez_perdida']}")))
+                    await self.push_state()
+                    self.initiative_task = asyncio.create_task(self._isolar(
+                        self._passar_vez_perdida(p, (self.round_num, self.initiative_index)),
+                        f"vez perdida de {p['id']}"))
+                    return
                 await self.push_state()
                 # A fera toma integralmente o turno do herói.  Executamos a IA
                 # depois do preparo normal do turno para que venenos, água e
@@ -25658,7 +25715,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 await self._testar_rodamoinho_inicio_turno(monster)
                 await self._processar_olhar_petrificante_inicio(monster)
                 if monster.get("petrificado"):
-                    await self.gm_say(T("narracao.esta_petrificado_e_perde_este_turno", nome_criatura_monster=nome_criatura(monster)))
+                    # O prólogo conta a duração (antes nunca passava por aqui e a
+                    # petrificação temporária do monstro não acabava).
+                    await self._upkeep_inicio_turno_monstro(monster, [monster])
                     return
                 # Comando tem prioridade sobre a IA e sobre a janela do Mestre:
                 # o jogador que lançou a magia controla o próximo turno inteiro.
@@ -34089,6 +34148,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             p.pop("_water_min_step_used", None)
             self.master_manual_mid = None
             await self._start_initiative_player_turn(p)
+            if p.get("alive") and p.get("_vez_perdida") and not self._ninguem_voltara_a_agir():
+                await self.gm_say(T("narracao.perde_a_vez", heroi=p['name'],
+                                    motivo=T(f"narracao.vez_perdida.{p['_vez_perdida']}")))
+                await self.handle_end_turn(p["id"], _forcado=True, _avancar_fila=False)
+                return self.animados_phase_pid == p["id"]     # só os servos ainda agem
             if p.get("alive") and self._bot_ativo(p):
                 # Herói automático: joga a vez inteira e fecha; a fila anda sem esperar o Mestre.
                 await self._bot_jogar_vez(p)
@@ -34125,7 +34189,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self._isolar(self._testar_rodamoinho_inicio_turno(m), f"mesa: rodamoinho {m['id']}")
         await self._isolar(self._processar_olhar_petrificante_inicio(m), f"mesa: olhar petrificante {m['id']}")
         if m.get("petrificado"):
-            await self.gm_say(T("narracao.esta_petrificado_e_perde_este_turno", nome_criatura_monster=nome_criatura(m)))
+            await self._upkeep_inicio_turno_monstro(m, [m])   # conta a duração
             return
         await self._isolar(self.gm_phase(m), f"mesa: IA do monstro {m['id']}")
 
@@ -43333,7 +43397,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         já aplicam -1 via mods_magia. Aqui só expiram os contadores."""
         await self._processar_sangramento_turno(p)
         if not p.get("alive"):
-            return
+            return False
+        dormia = bool(p.get("dormindo"))     # depois do sangramento: dano acorda
         for flag, rod, nome in (("dormindo", "dormindo_rodadas", "Sono"),
                                  ("com_medo", "medo_rodadas", "Medo"),
                                  ("lento", "lento_rodadas", "Lentidão")):
@@ -43342,8 +43407,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 if p[rod] <= 0:
                     p.pop(flag, None); p.pop(rod, None)
                     await self.gm_say(T("narracao.se_livra_de", heroi=p['name'], nome=nome))
-        if p.get("dormindo"):
-            await self.gm_say(T("narracao.esta_dormindo_nao_pode_agir_neste_turno", heroi=p['name']))
+        return dormia
 
     def _preparar_desnutricao_jogador_turno(self, p):
         """Ativa a penalidade de movimento somente nos dois próximos turnos."""
@@ -53952,11 +54016,24 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         cod, det = info.get("motivo"), info.get("detalhe")
         if cod == "armadilha" and det:
             return T("narracao.servo_salto_armadilha", armadilha=nome_de("armadilha", det))
-        if cod in ("bordao", "serpente", "tambor", "forca_descomunal"):
+        if cod in ("bordao", "serpente", "tambor", "forca_descomunal",
+                   "petrificado", "paralisado"):
             return T(f"narracao.servo_salto_{cod}")
         if cod == "habilidade" and det:
             return T("narracao.servo_salto_habilidade", habilidade=det)
         return T("narracao.servo_salto_efeito")
+
+    async def _tique_incapacidade_servo(self, a):
+        """Petrificação e paralisia no começo da vez do servo: enquanto durarem,
+        ele sai da fila (mesma marca de rede/atordoamento)."""
+        if a.get("petrificado"):
+            if not a.get("petrificado_permanente"):
+                a["petrificado_rodadas"] = max(0, a.get("petrificado_rodadas", 0) - 1)
+                if a["petrificado_rodadas"] <= 0:
+                    a["petrificado"] = False
+            self._perde_turno(a, "petrificado")
+        elif a.get("paralisado") and await self._processar_paralisacao_turno(a):
+            self._perde_turno(a, "paralisado")
 
     def _animado_pode_agir(self, a):
         """Um servo só entra na fila se tiver como fazer alguma coisa na vez dele.
@@ -54490,6 +54567,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         self._limpar_tempestade_ciclones_presos(a)
                     if not a.get("_rodamoinho_profundo_bloqueado_turno"):
                         a["acted"] = False
+                    await self._tique_incapacidade_servo(a)
                     if a.pop("perde_turno", False):     # rede, atordoamento
                         a["moves_left"] = 0
                         a["acted"] = True
@@ -66229,6 +66307,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             cds["explosao_vapor"] = max(0, int(cds.get("explosao_vapor", 0) or 0) - 1)
         await self._processar_mare_viva_turno(m)
         # Venenos: tica/expira efeitos no início do turno do monstro.
+        petrificado_ao_abrir = bool(m.get("petrificado"))
         await self._processar_venenos_turno(m)
         await self._processar_jato_acido_inicio_turno(m)
         if m.get("hp", 0) <= 0:
@@ -66311,7 +66390,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             self._limpar_tempestade_ciclones_presos(m)
             return False
         # Petrificado: perde o turno (não move nem ataca).
-        if m.get("petrificado"):
+        if petrificado_ao_abrir or m.get("petrificado"):
             await self.gm_say(T("narracao.esta_petrificado_e_perde_o_turno", monstro=nome_criatura(m)))
             return False
         # Paralisado (Raio Congelante): novo Fortitude; se falhar, perde o turno.

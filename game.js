@@ -63709,6 +63709,7 @@ function _atualizarFichaFab(){
 if(_fpsMostrar) _setFpsMostrar(true);
 
 GS.on('gameState', msg => {
+  _avisarCondicoesMestre(msg);
   const _votoPrompt = document.getElementById('voto-guardiao-overlay');
   if(_votoPrompt && msg?.current_turn != null
       && String(msg.current_turn) !== _votoPrompt.dataset.owner)
@@ -66769,9 +66770,46 @@ GS.on('darknessEntered', msg => {
   });
 });
 GS.on('survivalResult', msg => queueTrapResult(msg));
+// Avisos do Mestre sobre os monstros: cartões que somem sozinhos, empilhados, sem travar a tela.
+const AVISO_MESTRE_MS = 6000, AVISOS_MESTRE_MAX = 4;
+function _avisoMestre(titulo, texto){
+  let caixa = document.getElementById('avisos-mestre');
+  if(!caixa){
+    caixa = document.createElement('div');
+    caixa.id = 'avisos-mestre';
+    document.body.appendChild(caixa);
+  }
+  const card = document.createElement('div');
+  card.className = 'aviso-mestre';
+  const b = document.createElement('b'), s = document.createElement('span');
+  b.textContent = titulo; s.textContent = texto;
+  card.append(b, s);
+  card.onclick = () => card.remove();
+  caixa.appendChild(card);
+  while(caixa.children.length > AVISOS_MESTRE_MAX) caixa.firstChild.remove();
+  setTimeout(() => card.remove(), AVISO_MESTRE_MS);
+}
+// Monstro acordado pelo id (o Mestre só é avisado sobre quem está em combate).
+function _monstroAvisavel(id){
+  if(!GS.isMaster()) return null;
+  return (GS.gameState?.monsters || []).find(m => String(m.id) === String(id) && m.initiative_engaged) || null;
+}
+let _condsMestreVistas = null;
+function _avisarCondicoesMestre(msg){
+  if(!GS.isMaster() || msg?.phase !== 'playing'){ _condsMestreVistas = null; return; }
+  const r = GS.novasCondicoesMonstros(_condsMestreVistas, msg);
+  _condsMestreVistas = r.vistas;
+  for(const {monstro, cond} of r.novas){
+    const duracao = cond.rodadas ? ' · ' + t('ui.condicao.tip.duracao_n', {n: cond.rodadas}) : '';
+    _avisoMestre(monstro.name, `${cond.icone} ${t(cond.nome)}${duracao}`);
+  }
+}
 GS.on('fallResult',  msg  => {
   _receiveFlightFall(msg);
-  queueTrapResult({...msg, _fall: true, tipo: 'queda'});
+  // A janela é de quem caiu: queda de monstro ou de aliado fica na animação e no log.
+  if(GS.ehMeuHeroi(msg.target_id)) queueTrapResult({...msg, _fall: true, tipo: 'queda'});
+  const m = _monstroAvisavel(msg.target_id);
+  if(m) _avisoMestre(m.name, `💥 ${t('ui.voo.queda_titulo')} · ${msg.dano}`);
 });
 GS.on('firePrompt',  msg  => _showFireChoice(msg));
 GS.on('conditionResult', msg => queueConditionResult(msg));
@@ -66864,15 +66902,22 @@ GS.on('metamorfoseSavePrompt', msg => {
   GS.responderMetamorfose(msg.request_id, falhar);
 });
 GS.on('metamorfoseResult', msg => {
-  const souAlvo = String(msg.target_id) === String(GS.myPid);
+  const souAlvo = GS.ehMeuHeroi(msg.target_id);
   const souConjurador = String(msg.caster_id) === String(GS.myPid);
+  const nomeForma = msg.forma?.name || msg.forma_nome || t('ui.magia.criatura_escolhida');
   if (souAlvo) toast(msg.revertida ? t('ui.magia.metamorfose_terminou') : t('ui.magia.metamorfose_forma', {nome: msg.forma?.name || t('ui.magia.criatura')}), '#c8a951');
-  // O resultado chega por broadcast. A janela deve aparecer para quem sofreu
-  // a transformação e também para o mago que a lançou sobre outra criatura,
-  // sem abrir o mesmo popup para os demais jogadores.
-  if (!msg.revertida && (souAlvo || souConjurador)) {
-    const forma = msg.forma?.name || msg.forma_nome || t('ui.magia.criatura_escolhida');
-    const alvo = souAlvo ? t('ui.magia.voce_alvo') : (msg.target_name || t('ui.magia.o_alvo'));
+  const m = _monstroAvisavel(msg.target_id);
+  if (m && !msg.revertida) _avisoMestre(m.name, `🦋 ${t('cat.magia.metamorfose.nome')} · ${nomeForma}`);
+  else if (souConjurador && !souAlvo && !msg.revertida) {
+    const alvoNome = (GS.gameState?.monsters || []).find(x => String(x.id) === String(msg.target_id))?.name
+      || (GS.gameState?.players || []).find(x => String(x.id) === String(msg.target_id))?.name
+      || t('ui.magia.o_alvo');
+    toast(`🦋 ${alvoNome}: ${nomeForma}`, '#c8a951');
+  }
+  // A janela da condição é só de quem sofreu a transformação.
+  if (!msg.revertida && souAlvo) {
+    const forma = nomeForma;
+    const alvo = t('ui.magia.voce_alvo');
     queueTrapResult({
       ...msg,
       tipo: 'metamorfose',
