@@ -25461,9 +25461,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             p["moves_left"] = 0
             p["action_done"] = True
             p["bonus_action_used"] = True
-        congelado_pula_turno = False
+        congelado_pula_turno = paralisado_nesta_vez = False
         if p.get("paralisado"):
             continua_paralisado = await self._processar_paralisacao_turno(p)
+            paralisado_nesta_vez = bool(continua_paralisado)
             congelado_pula_turno = bool(
                 continua_paralisado and p.get("_paralisado_chamado_inverno"))
         dormia = await self._processar_status_jogador_turno(p)
@@ -25516,7 +25517,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             p["action_done"] = True
             p["bonus_action_used"] = True
         self._preparar_congelamento_chamado_inverno_turno(p)
-        motivo = self._motivo_vez_perdida(p, petrificado_ao_abrir, dormia, congelado_pula_turno)
+        motivo = self._motivo_vez_perdida(p, petrificado_ao_abrir, dormia,
+                                          congelado_pula_turno, paralisado_nesta_vez)
         if motivo and p.get("alive"):
             p["_vez_perdida"] = motivo
             p["moves_left"] = 0
@@ -25529,7 +25531,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     # Espera antes de passar a vez de quem não pode agir, para a mesa ler o motivo.
     PAUSA_VEZ_PERDIDA_S = 1.5
 
-    def _motivo_vez_perdida(self, p, petrificado_ao_abrir=False, dormia=False, congelado=False):
+    def _motivo_vez_perdida(self, p, petrificado_ao_abrir=False, dormia=False, congelado=False,
+                            paralisado=False):
         """Condição que tira TODAS as ações (mover, agir e ação bônus), ou None.
         Controle parcial (derrubado, agarrado, engolido, medo, lentidão, redemoinho
         raso) não entra: ainda sobra o que fazer na vez."""
@@ -25539,7 +25542,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return "dormindo"
         if congelado:
             return "congelado"
-        if p.get("paralisado"):
+        if paralisado or p.get("paralisado"):
             return "paralisado"
         if p.get("perde_turno"):
             return "imobilizado"
@@ -47478,7 +47481,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
     async def _processar_paralisacao_turno(self, alvo):
         """Início do turno do paralisado: testa o escape configurado.
-        Retorna True se continua paralisado."""
+        Retorna True se ESTA vez é perdida. Passar no teste liberta e a criatura
+        age; falhar custa a vez, e na N-ésima falha a paralisia também acaba
+        (máximo de N rodadas = até N vezes perdidas)."""
         if not alvo.get("paralisado"): return False
         if alvo.get("_paralisado_chamado_inverno"):
             if alvo.pop("_chamado_inverno_pular_turno", False):
@@ -47506,7 +47511,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if max_r and max_r > 0 and alvo["paralisado_rodadas"] >= max_r:
             alvo["paralisado"] = False; alvo["paralisado_rodadas"] = 0
             await self.gm_say(T("narracao.a_paralisacao_de_terminou", alvo=nome_criatura(alvo)))
-            return False
+            return True
         if alvo.get("paralisado_save") == "forca":
             await self.gm_say(T("narracao.falha_escape_paralisacao_com_forca", alvo=nome_criatura(alvo), dc=dif))
         else:

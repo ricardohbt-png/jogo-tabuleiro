@@ -109,6 +109,19 @@ class HeroiPerdeAVez(unittest.IsolatedAsyncioTestCase):
             else:
                 await self.assert_pulou(room, p)
 
+    async def test_paralisia_de_n_rodadas_custa_n_vezes(self):
+        for maximo in (1, 2, 3):
+            room = sala()
+            p = room.players["p0"]
+            p.update(paralisado=True, paralisado_rodada_max=maximo, paralisado_rodadas=0)
+            room._testar_save = lambda *a, **k: (False, 1, 0, 1)
+            for _ in range(maximo):
+                room.passou.clear()
+                await self.assert_pulou(room, p)
+            self.assertFalse(p.get("paralisado"))
+            room.passou.clear()
+            await self.assert_jogou(room)
+
     async def test_controle_parcial_nao_pula(self):
         for extra in ({"derrubado_sem_movimento": True}, {"com_medo": True, "medo_rodadas": 2},
                       {"lento": True, "lento_rodadas": 2}, {"turbilhao_perde_acao": True}):
@@ -150,6 +163,18 @@ class ServoIncapaz(unittest.IsolatedAsyncioTestCase):
                        "paralisado_dificuldade": 99}):
             room = await self.abrir(extra)
             self.assertIsNone(room.animados_phase_pid, (extra, room.log))
+
+
+class MonstroParalisado(unittest.IsolatedAsyncioTestCase):
+    async def test_perde_a_ultima_vez_antes_de_se_soltar(self):
+        room = sala(1)
+        m = {"id": "m1", "type": "goblin", "name": "Goblin", "hp": 9, "max_hp": 9, "pos": [8, 8],
+             "paralisado": True, "paralisado_rodada_max": 1, "paralisado_rodadas": 0}
+        room.monsters = {"m1": m}
+        room._testar_save = lambda *a, **k: (False, 1, 0, 1)
+        self.assertFalse(await room._upkeep_inicio_turno_monstro(m, [m]))
+        self.assertFalse(m.get("paralisado"))
+        self.assertTrue(await room._upkeep_inicio_turno_monstro(m, [m]))
 
 
 class MonstroPetrificado(unittest.IsolatedAsyncioTestCase):

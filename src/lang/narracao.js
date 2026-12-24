@@ -195,8 +195,8 @@ window.LANG_NARRACAO = {
     "pt": "🧪 A Nuvem Ácida se dissipou."
   },
   "narracao.a_paralisacao_de_terminou": {
-    "en": "✅ **{alvo}**'s paralysis has ended.",
-    "pt": "✅ A paralisação de **{alvo}** terminou."
+    "en": "✅ **{alvo}** loses this turn and the paralysis wears off.",
+    "pt": "✅ **{alvo}** perde esta vez e a paralisação termina."
   },
   "narracao.a_pocao_de_regeneracao_cura_hp_reserva": {
     "en": "🌿 The **Regeneration Potion** heals **{heroi}** +{cura} HP ({p_hp}/{p_max_hp}; pool {pool}).",
