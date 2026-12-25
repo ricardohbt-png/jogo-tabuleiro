@@ -9831,6 +9831,17 @@ window.EDITOR_CATALOG = {
       "guild_category": "especializacao"
     },
     {
+      "id": "guild_bardo_balada_herois",
+      "source": "guilda",
+      "source_id": "bardo_balada_herois",
+      "name": "Balada dos Heróis",
+      "icon": "✦",
+      "descricao": "Com os cinco modificadores da Canção Heroica, cada aliado no raio recupera PV no começo do turno e fica imune a medo: 1 PV com todos em +1, 2 PV com todos em +2.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "guild_bardo_provocacao_2",
       "source": "guilda",
       "source_id": "bardo_provocacao_2",

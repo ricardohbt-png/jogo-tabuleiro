@@ -4960,6 +4960,12 @@ GUILD_CATALOG = {
         "preco": 200, "nome": "Canção Heroica Suprema", "icon": "🎶",
         "desc": "A manutenção da Canção Heroica custa -1🍖 e -1💧 (mínimo 0).",
     },
+    "bardo_balada_herois": {
+        "id": "bardo_balada_herois", "categoria": "especializacao", "classe": "bard",
+        "linha": "bardo_cancao", "nivel": 4, "requer": "bardo_cancao_suprema", "exclusiva": False,
+        "preco": 300, "nome": "Balada dos Heróis", "icon": "🎼",
+        "desc": "Com os cinco modificadores da Canção Heroica, cada aliado no raio recupera PV no começo do turno e fica imune a medo: 1 PV com todos em +1, 2 PV com todos em +2.",
+    },
     "bardo_provocacao_2": {
         "id": "bardo_provocacao_2", "categoria": "especializacao", "classe": "bard",
         "linha": "bardo_provocacao", "nivel": 2, "requer": None, "exclusiva": False,
@@ -25531,6 +25537,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 await self._processar_zona_molochus_inicio_turno(animado)
         if p.get("class_id") == "bard" and p.get("cancao_ativa"):
             await self._cobrar_manutencao_cancao(p)
+        await self._processar_balada_inicio_turno(p)
         if p.get("class_id") == "bard": await self._cobrar_manutencao_requiem(p)
         if p.get("class_id") == "paladin": await self._processar_manutencao_richard(p)
         if p.get("class_id") == "rogue": await self._processar_inicio_turno_luccas(p)
@@ -35864,6 +35871,51 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         base += self._sinfonia_bonus(p, attr_id)
         return base
 
+    def _balada_nivel(self, alvo):
+        """Balada dos Heróis: PV por turno (0 = fora). 1 com os cinco modificadores ligados,
+        2 quando os cinco estão em +2. Só vale para heróis no raio da canção."""
+        if not alvo or not alvo.get("class_id") or not alvo.get("alive"):
+            return 0
+        nivel = 0
+        todos = [a["id"] for a in CANCAO_ATRIBUTOS]
+        for bardo in self.players.values():
+            if (bardo.get("class_id") != "bard" or not bardo.get("alive")
+                    or bardo.get("fora_masmorra") or not bardo.get("cancao_ativa")
+                    or not tem_espec(bardo, "bardo_balada_herois")
+                    or not set(todos) <= set(bardo.get("cancao_atributos") or [])
+                    or self._em_silencio(bardo) or self._em_silencio(alvo)
+                    or not self._no_raio(bardo, alvo, self._cancao_raio_efetivo(bardo))):
+                continue
+            menor = min(self._cancao_nivel_atributo(bardo, a) for a in todos)
+            nivel = max(nivel, max(1, min(2, menor)))
+        return nivel
+
+    def _imune_a_medo(self, alvo):
+        return self._balada_nivel(alvo) > 0
+
+    async def _processar_balada_inicio_turno(self, p):
+        nivel = self._balada_nivel(p)
+        if not nivel:
+            return
+        if p.pop("com_medo", None):
+            p.pop("medo_rodadas", None)
+            await self.gm_say(T("narracao.balada_afasta_o_medo", heroi=p["name"]))
+        if p.get("ultimo_esforco_ativo") or p.get("hp", 0) >= p.get("max_hp", 0):
+            return
+        antes = p["hp"]
+        self._curar_hp(p, nivel, "Balada dos Heróis")
+        if p["hp"] <= antes:
+            return
+        await self.gm_say(T("narracao.balada_cura", heroi=p["name"], pv=p["hp"] - antes))
+        onde = list(p.get("pos", [0, 0]))
+        alvo = [{"id": p["id"], "pos": onde}]
+        animacao = {"type": "spell_animation", "spell_id": "cancao_heroica", "caster_id": p["id"],
+                    "target_id": p["id"], "targets": alvo, "atributos": [],
+                    "animation_id": f"balada_{p['id']}_{self.round_num}_{new_id()}"}
+        await self.broadcast({**animacao, "phase": "start", "origin": onde, "target": onde,
+                              "travel_ms": 260, "impact_ms": 700})
+        await self.broadcast({**animacao, "phase": "resolve", "success": True})
+
     def _cancao_raio_efetivo(self, bardo):
         """Raio da Canção Heroica, ampliado pelos Sapatos do Compasso Heroico."""
         botas = (bardo.get("gear") or {}).get("boots") or {}
@@ -44116,7 +44168,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         resisted_ids = []
         for alvo in alvos:
             save_ok, *_ = await self._save_mostrado(alvo, "vontade", self._dif_magia(caster, magia))
-            if not save_ok:
+            if not save_ok and not self._imune_a_medo(alvo):
                 alvo["com_medo"] = True; alvo["medo_rodadas"] = dur
                 self._set_mod_magia(alvo, {"ataque": -1}, dur); n += 1
                 frightened_ids.append(alvo.get("id"))
@@ -55049,6 +55101,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 continue
             if not self._tem_linha_de_visao(m["pos"], p["pos"]):
                 continue
+            if self._imune_a_medo(p):
+                continue
             passou, d20, bonus, total = self._testar_save(p, ab.get("save", "vontade"), dc, fonte=m)
             if not passou:
                 p["ciclope_ataque_penalty_ate"] = self.round_num + int(ab.get("duration_rounds", 1) or 1)
@@ -63718,7 +63772,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             cd = self._instrumento_cd(m, instrumento)
             for p in candidatos:
                 resistiu, *_ = await self._save_mostrado(p, "vontade", cd)
-                if not resistiu:
+                if not resistiu and not self._imune_a_medo(p):
                     p["com_medo"] = True
                     p["medo_rodadas"] = int(stats.get("medo", 1))
                     self._set_mod_magia(p, {"ataque": -1}, int(stats.get("medo", 1)))
@@ -63785,7 +63839,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         if tuple(p["pos"]) not in tiles:
                             continue
                         resistiu, *_ = await self._save_mostrado(p, "vontade", self._instrumento_cd(m, instrumento))
-                        if not resistiu:
+                        if not resistiu and not self._imune_a_medo(p):
                             p["com_medo"] = True
                             p["medo_rodadas"] = 1
             else:
@@ -69626,6 +69680,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if self._eh_refem(protegido):   # foto antiga guardava o apelido: manda o id
                 snapshot["protetor_alvo"] = protegido.get("id")
             snapshot["esplendor_celestial"] = self._esplendor_nivel(p)
+            snapshot["balada_herois"] = self._balada_nivel(p)
             players_state.append(snapshot)
         players_state.extend(dict(a, initiative=0) for a in self.training_allies.values())
         _alvos_hostis = self._alvos_hostis_para_monstros()

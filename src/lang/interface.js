@@ -12964,6 +12964,8 @@ window.LANG_INTERFACE = {
   "ui.mobile_minificha.titulo": {"en":"Quick hero sheet: {nome}","pt":"Ficha rápida do herói: {nome}"},
   "ui.mobile_minificha.ocultar": {"en":"Hide quick hero sheet","pt":"Ocultar ficha rápida"},
   "ui.mobile_minificha.mostrar": {"en":"Show quick hero sheet","pt":"Mostrar ficha rápida"},
+  "ui.status.balada_herois": {"en":"Ballad of Heroes","pt":"Balada dos Heróis"},
+  "ui.status.balada_herois_ef": {"en":"Recovers {n} HP at the start of each turn; immune to fear","pt":"Recupera {n} PV no começo de cada turno; imune a medo"},
   "ui.status.juizo_solar": {"en":"Solar Judgement","pt":"Juízo Solar"},
   "ui.status.juizo_solar_ef": {"en":"Melee hits burst with light: {n}d8 holy damage to other enemies next to the target, once per round","pt":"Acertos corpo a corpo explodem em luz: {n}d8 sagrado nos outros inimigos encostados no alvo, uma vez por rodada"},
   "ui.status.esplendor_celestial": {"en":"Celestial Splendor","pt":"Esplendor Celestial"},

@@ -766,6 +766,14 @@ window.LANG_CATALOGO = {
     "en": "Song: Resistance +1",
     "pt": "Canção: Resistência +1"
   },
+  "cat.guilda.bardo_balada_herois.desc": {
+    "en": "With all five Heroic Song modifiers, each ally in range recovers HP at the start of their turn and is immune to fear: 1 HP with all at +1, 2 HP with all at +2.",
+    "pt": "Com os cinco modificadores da Canção Heroica, cada aliado no raio recupera PV no começo do turno e fica imune a medo: 1 PV com todos em +1, 2 PV com todos em +2."
+  },
+  "cat.guilda.bardo_balada_herois.nome": {
+    "en": "Ballad of Heroes",
+    "pt": "Balada dos Heróis"
+  },
   "cat.guilda.bardo_cancao_suprema.desc": {
     "en": "Maintaining the Heroic Song costs -1🍖 and -1💧 (minimum 0).",
     "pt": "A manutenção da Canção Heroica custa -1🍖 e -1💧 (mínimo 0)."

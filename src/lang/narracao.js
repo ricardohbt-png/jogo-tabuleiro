@@ -4,6 +4,8 @@
 // Mantido À MÃO: depois da migração o server.py não contém mais o texto
 // em português, só a chave. A chave é o slug do texto SEM as interpolações.
 window.LANG_NARRACAO = {
+  "narracao.balada_cura": {"en":"🎼 The Ballad of Heroes restores {pv} HP to **{heroi}**.","pt":"🎼 A Balada dos Heróis devolve {pv} PV a **{heroi}**."},
+  "narracao.balada_afasta_o_medo": {"en":"🎼 The Ballad of Heroes drives fear away from **{heroi}**.","pt":"🎼 A Balada dos Heróis afasta o medo de **{heroi}**."},
   "narracao.juizo_solar": {"en":"☀️ **{heroi}**'s Solar Judgement bursts from **{alvo}**!","pt":"☀️ O Juízo Solar de **{heroi}** explode em luz sobre **{alvo}**!"},
   "narracao.perde_a_vez": {"pt": "⛔ **{heroi}** perde a vez: {motivo}.", "en": "⛔ **{heroi}** loses the turn: {motivo}."},
   "narracao.vez_perdida.petrificado": {"pt": "está petrificado", "en": "petrified"},
