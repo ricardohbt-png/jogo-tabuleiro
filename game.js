@@ -106,6 +106,7 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   paladino_ataque_sagrado_3: 'assets/habilidades/ataque_sagrado.png',
   paladino_luz_2: 'assets/habilidades/guerreiro_da_luz.png',
   paladino_luz_3: 'assets/habilidades/guerreiro_da_luz.png',
+  paladino_esplendor: 'assets/habilidades/guerreiro_da_luz.png',
   paladino_defensor_2: 'assets/habilidades/defensor.png',
   paladino_defensor_3: 'assets/habilidades/defensor.png',
   regeneracao_divina: 'assets/habilidades/regeneracao_divina.png',
@@ -9199,6 +9200,121 @@ function _desenharChamasPeao2D(ctx, cx, baseY, larg, now, seed){
   _agendarChamas2D();
 }
 
+// ── Esplendor Celestial: halo dourado do paladino (nível 1 tênue, 2 pleno) ──
+// Sem PointLight (o pool de luzes tem de ficar constante) e em mistura normal,
+// porque a aditiva some sobre piso claro.
+const _esplendorFx3D = new Set();
+let _esplendorTex = null;
+function _esplendorTextura(T){
+  if(_esplendorTex) return _esplendorTex;
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const x = c.getContext('2d');
+  const rg = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  rg.addColorStop(0, 'rgba(255,244,190,0.95)');
+  rg.addColorStop(0.45, 'rgba(255,206,70,0.55)');
+  rg.addColorStop(1, 'rgba(255,190,40,0)');
+  x.fillStyle = rg; x.fillRect(0, 0, 64, 64);
+  _esplendorTex = new T.CanvasTexture(c);
+  return _esplendorTex;
+}
+function _makeEsplendorFx3D(nivel){
+  const T = g3.T, tex = _esplendorTextura(T), pleno = nivel >= 2;
+  const grp = new T.Group();
+  grp.userData.nivel = nivel;
+  grp.userData.criadoEm = performance.now();
+  const opts = o => Object.assign({transparent:true, depthWrite:false, toneMapped:false}, o);
+  const chao = new T.Mesh(new T.PlaneGeometry(1, 1),
+    new T.MeshBasicMaterial(opts({map:tex, opacity:pleno ? 0.85 : 0.55})));
+  chao.rotation.x = -Math.PI / 2; chao.position.y = 0.262;
+  chao.userData.papel = 'chao'; grp.add(chao);
+  const anel = new T.Mesh(new T.RingGeometry(0.44, 0.50, 48),
+    new T.MeshBasicMaterial(opts({color:0xffd257, side:T.DoubleSide, opacity:pleno ? 0.95 : 0.6})));
+  anel.rotation.x = -Math.PI / 2; anel.position.y = 0.268;
+  anel.userData.papel = 'anel'; grp.add(anel);
+  for(let i = 0; i < (pleno ? 14 : 7); i++){
+    const sp = new T.Sprite(new T.SpriteMaterial(opts({map:tex, opacity:0})));
+    sp.userData.papel = 'fagulha'; sp.userData.indice = i;
+    grp.add(sp);
+  }
+  _esplendorFx3D.add(grp);
+  return grp;
+}
+// Liga, troca de intensidade ou apaga o halo preso à figura do paladino.
+function _sincronizarEsplendor3D(fig, nivel){
+  if(!fig) return;
+  const atual = fig.userData.esplendorFx;
+  if(atual && atual.userData.nivel === nivel) return;
+  if(atual){
+    fig.remove(atual); _esplendorFx3D.delete(atual);
+    atual.children.forEach(o => { o.material.dispose(); if(o.isMesh) o.geometry.dispose(); });
+    fig.userData.esplendorFx = null;
+  }
+  if(nivel > 0){
+    const fx = _makeEsplendorFx3D(nivel);
+    fig.add(fx); fig.userData.esplendorFx = fx;
+  }
+}
+function _updateEsplendorFx3D(now){
+  if(!_esplendorFx3D.size || !g3 || !g3.scene) return;
+  for(const grp of _esplendorFx3D){
+    let raiz = grp; while(raiz.parent) raiz = raiz.parent;
+    if(raiz !== g3.scene){
+      if(now - grp.userData.criadoEm > 1000) _esplendorFx3D.delete(grp);
+      continue;
+    }
+    const pleno = grp.userData.nivel >= 2;
+    const pulso = 0.5 + 0.5 * Math.sin(now * 0.0032);
+    for(const o of grp.children){
+      const papel = o.userData.papel;
+      if(papel === 'chao'){
+        const d = (pleno ? 2.3 : 1.6) * (0.94 + 0.08 * pulso);
+        o.scale.set(d, d, 1);
+      } else if(papel === 'anel'){
+        const k = (pleno ? 1.6 : 1.2) * (0.95 + 0.1 * pulso);
+        o.scale.set(k, k, 1);
+      } else {
+        const i = o.userData.indice, vida = 1900;
+        const p = ((now + i * 271) % vida) / vida;
+        const a = i * 2.399 + now * 0.0006;
+        const r = (pleno ? 0.52 : 0.42) + 0.08 * Math.sin(i * 1.7);
+        o.position.set(Math.cos(a) * r, 0.3 + p * (pleno ? 1.3 : 0.9), Math.sin(a) * r);
+        const s = (pleno ? 0.17 : 0.12) * (1 - p * 0.5);
+        o.scale.set(s, s, 1);
+        o.material.opacity = Math.sin(Math.PI * p);
+      }
+    }
+  }
+}
+
+function _desenharEsplendorPeao2D(ctx, cx, baseY, larg, now, nivel){
+  const pleno = nivel >= 2;
+  const pulso = 0.5 + 0.5 * Math.sin(now * 0.0032);
+  const raio = larg * (pleno ? 1.20 : 0.95) * (0.95 + 0.08 * pulso);
+  ctx.save();
+  ctx.translate(cx, baseY);
+  ctx.scale(1, 0.55);
+  const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, raio);
+  rg.addColorStop(0, `rgba(255,240,170,${pleno ? 0.72 : 0.52})`);
+  rg.addColorStop(1, 'rgba(255,195,40,0)');
+  ctx.fillStyle = rg;
+  ctx.beginPath(); ctx.arc(0, 0, raio, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = `rgba(232,176,20,${pleno ? 1 : 0.85})`;
+  ctx.lineWidth = Math.max(1, larg * (pleno ? 0.085 : 0.06));
+  ctx.beginPath(); ctx.arc(0, 0, raio * 0.72, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+  ctx.save();
+  ctx.fillStyle = '#ffdc5a';
+  for(let i = 0; i < (pleno ? 8 : 4); i++){
+    const vida = 1900, p = ((now + i * 431) % vida) / vida;
+    const x = cx + Math.cos(i * 2.399) * larg * 0.45;
+    const y = baseY + Math.sin(i * 2.399) * larg * 0.2 - p * larg * 1.0;
+    ctx.globalAlpha = Math.sin(Math.PI * p);
+    ctx.beginPath(); ctx.arc(x, y, Math.max(1, larg * 0.04), 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+  _agendarChamas2D();
+}
+
 // Geada discreta aos pés: mantém o peão legível e, junto ao tom azul, deixa
 // inequívoco que a paralisia é causada por frio. Usa o mesmo agendamento leve
 // do fogo (12 fps) e não cria estado paralelo ao `paralisado` do servidor.
@@ -14605,6 +14721,8 @@ function renderMap(state){
     });
     if(_poseQueda2D) ctx.restore();
     if(_playerVortexPreso) ctx.restore();
+    if(Number(p.esplendor_celestial) > 0 && !_invisP)
+      _desenharEsplendorPeao2D(ctx, cx, cy + CELL * 0.36, CELL * 0.8, performance.now(), Number(p.esplendor_celestial));
     if(_estaParalisado(p) && !_invisP)
       _desenharGeadaPeao2D(ctx, cx, cy + CELL * 0.36, CELL * 0.8, performance.now(), _semente2D(p.id));
     if(_queimando(p) && !_invisP)
@@ -34759,6 +34877,8 @@ function _modificadoresTemporariosStatus(p){
     add(S('guerreiro_luz'), Object.entries(b).filter(([,v]) => v)
       .map(([k,v]) => `+${v} ${_rotulo(k, 'ui.status.atrib', k)}`).join(' · ') || S('bencao_ativa'));
   }
+  if(Number(p.esplendor_celestial) > 0)
+    add(S('esplendor_celestial'), S('esplendor_celestial_ef', {n: Number(p.esplendor_celestial)}));
   if(p.golpe_sagrado_ativo) add(S('golpe_sagrado'), S('golpe_sagrado_ef'));
   if(p.regeneracao_ativa) add(S('regeneracao_divina'), S('regeneracao_divina_ef'));
   const maldicaoCorpoPesado = Number(p.maldicao_corpo_pesado_rodadas || 0);
@@ -36118,7 +36238,7 @@ function abrirMenuHabilidades(pid){
   const upgradesPorBase = new Map();
   especializacoes.forEach(item => {
     const baseId = basePorLinha[item.linha];
-    if(!baseId || !(item.nivel >= 2)) return;
+    if(!baseId || !(item.nivel >= 2) || item.id === 'paladino_esplendor') return;
     const anterior = upgradesPorBase.get(baseId);
     if(!anterior || (item.nivel || 0) > (anterior.nivel || 0)) upgradesPorBase.set(baseId, item);
   });
@@ -54193,6 +54313,7 @@ function startLoop3D(){
     _updateFumaca3D(now);
     _updateSombras3D(now);
     _updateChamasFx3D(now);
+    _updateEsplendorFx3D(now);
     _syncLootBadges3D();
     _updateAchados3D(now);
     _updateCongelamentoFx3D(now);
@@ -57378,7 +57499,7 @@ function renderMap3D(state){
   // luzes força o Three.js a recompilar shaders (travadas perceptíveis).
   const gamepadAttackTarget3D = _gamepadSelectedAttackTarget(state);
   const entitySig = JSON.stringify([
-    state.players.map(p => [p.id, p.pos, p.altura, p.alive, p.color, p.class_id, p.pawn_override, !!p.metamorfose_ativa, p.metamorfose_forma_type, p.bau_engolido, p.fosso_oculto, !!p.invisivel_magico, !!p.petrificado, _estaParalisado(p), _invisibilidadeAnimAtiva(p.id), _queimando(p),
+    state.players.map(p => [p.id, p.pos, p.altura, p.alive, p.color, p.class_id, p.pawn_override, !!p.metamorfose_ativa, p.metamorfose_forma_type, p.bau_engolido, p.fosso_oculto, !!p.invisivel_magico, !!p.petrificado, _estaParalisado(p), _invisibilidadeAnimAtiva(p.id), _queimando(p), Number(p.esplendor_celestial) || 0,
       p.acido_residual > 0, (p.efeitos_veneno||[]).length > 0,
       (p.animados||[]).map(a => [a.id, a.pos, a.vida_atual, a.tipo, a.image, a.porte, a.size, a.oriented, a.facing])]),
     state.monsters.map(m => [m.id, m.type, m.pos, m.hp, m.image, _monstroOcultadoParaJogador(m), !!m.metamorfose_ativa, m.metamorfose_forma_type, m.vscale, m.size, !!m.oriented, !!m.fill_footprint_3d, m.facing, _queimando(m), _estaParalisado(m),
@@ -57521,6 +57642,7 @@ function renderMap3D(state){
     _sincronizarPeaoHeroi3D(_figInvis, isCur, (_facingPreview && _facingPreview.pid === p.id) ? _facingPreview.f : p.facing, !!pSel);
     // Metamorfoseado: a direção mora no modelo de monstro, como num monstro.
     if(formaVisual) _setMonsterMeshFacing3D(_figInvis, p.facing);
+    _sincronizarEsplendor3D(_figInvis, Number(p.esplendor_celestial) || 0);
     _figInvis.userData.magicalInvisible = !!p.invisivel_magico || _invisibilidadeAnimAtiva(p.id);
     _figInvis.userData.whirlpoolTrapped = !!(p.rodamoinho_preso || p.rodamoinho_profundo_preso);
   }

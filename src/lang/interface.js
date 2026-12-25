@@ -12961,6 +12961,8 @@ window.LANG_INTERFACE = {
   "ui.dano_tipo.necrotic": {"en":"necrotic","pt":"necrótico"},
   "ui.mobile_minificha.titulo": {"en":"Quick hero sheet: {nome}","pt":"Ficha rápida do herói: {nome}"},
   "ui.mobile_minificha.ocultar": {"en":"Hide quick hero sheet","pt":"Ocultar ficha rápida"},
-  "ui.mobile_minificha.mostrar": {"en":"Show quick hero sheet","pt":"Mostrar ficha rápida"}
+  "ui.mobile_minificha.mostrar": {"en":"Show quick hero sheet","pt":"Mostrar ficha rápida"},
+  "ui.status.esplendor_celestial": {"en":"Celestial Splendor","pt":"Esplendor Celestial"},
+  "ui.status.esplendor_celestial_ef": {"en":"Reveals hidden enemies within 3 squares; adjacent enemies get -{n} to hit","pt":"Revela inimigos ocultos a até 3 casas; inimigos encostados têm -{n} no acerto"}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);

@@ -1886,6 +1886,14 @@ window.LANG_CATALOGO = {
     "en": "Defender III",
     "pt": "Defensor III"
   },
+  "cat.guilda.paladino_esplendor.desc": {
+    "en": "With all 4 Warrior of Light attributes active, a light reveals hidden enemies within 3 squares and dazzles adjacent ones: -1 to hit with all at +1, -2 with all at +2.",
+    "pt": "Com os 4 atributos do Guerreiro da Luz ativos, uma luz revela inimigos ocultos a até 3 casas e ofusca os encostados: -1 no acerto com tudo em +1, -2 com tudo em +2."
+  },
+  "cat.guilda.paladino_esplendor.nome": {
+    "en": "Celestial Splendor",
+    "pt": "Esplendor Celestial"
+  },
   "cat.guilda.paladino_luz_2.desc": {
     "en": "Keeps 3 attributes active; with Vision, detects traps within radius 2.",
     "pt": "Mantém 3 atributos ativos; com Visão, detecta armadilhas em raio 2."
