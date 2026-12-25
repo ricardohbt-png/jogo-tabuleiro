@@ -2127,8 +2127,8 @@ window.LANG_CATALOGO = {
     "pt": "Resistência Absoluta"
   },
   "cat.guilda.tecnica_sangue_frio.desc": {
-    "en": "The first time you miss an attack, you may reroll it.",
-    "pt": "A primeira vez que errar um ataque, você pode rolá-lo novamente."
+    "en": "Passive. When a weapon attack misses, the die is rolled again automatically. Then it recharges.",
+    "pt": "Passiva. Ao errar um ataque com arma, rola o dado de novo automaticamente. Depois entra em recarga."
   },
   "cat.guilda.tecnica_sangue_frio.nome": {
     "en": "Cold Blood",

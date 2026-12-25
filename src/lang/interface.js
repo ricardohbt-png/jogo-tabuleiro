@@ -409,6 +409,7 @@ window.LANG_INTERFACE = {
     "en": "{nome} — Stealth",
     "pt": "{nome} — Furtividade"
   },
+  "dado.sangue_frio": {"en":"Cold Blood (discarded)","pt":"Sangue Frio (descartado)"},
   "dado.juizo_solar": {"en":"Solar Judgement","pt":"Juízo Solar"},
   "dado.golpe_sagrado": {
     "en": "Holy Strike",

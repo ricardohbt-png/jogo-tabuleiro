@@ -4726,10 +4726,10 @@ GUILD_CATALOG = {
     "tecnica_sangue_frio": {
         "id": "tecnica_sangue_frio", "categoria": "tecnica", "classe": None,
         "linha": None, "nivel": None, "requer": None, "exclusiva": False,
-        "preco": 180, "custo_fome": 2, "custo_sede": 2, "recarga_rodadas": 5,
-        "nome": "Sangue Frio", "icon": "🧊",
-        "desc": "A primeira vez que errar um ataque, você pode rolá-lo novamente.",
-        "efeito": {"tipo": "sangue_frio"},
+        "preco": 180, "custo_fome": 2, "custo_sede": 2, "recarga_rodadas": 8,
+        "nome": "Sangue Frio", "icon": "🧊", "automatica": True,
+        "desc": "Passiva. Ao errar um ataque com arma, rola o dado de novo automaticamente. Depois entra em recarga.",
+        "efeito": {"tipo": "passiva_sangue_frio"},
     },
     "tecnica_resistencia_absoluta": {
         "id": "tecnica_resistencia_absoluta", "categoria": "tecnica", "classe": None,
@@ -15481,7 +15481,6 @@ def make_player(pid, name, cls_id, slot):
         "passo_fantasma_ate": 0,            # Passo Fantasma atÃ© esta rodada
         "coordenado_alvo": None,            # Ataque Coordenado: aliado par (este turno)
         "coordenado_turno": -1,             # turn_index em que o par foi armado
-        "sangue_frio_armado": False,        # Sangue Frio: re-rolagem disponÃ­vel
         "resistencia_saves_ate": 0,         # ResistÃªncia Absoluta atÃ© esta rodada
         "resistencia_saves_val": 0,
         "contra_ataque_ate": 0,             # Contra-Ataque atÃ© esta rodada
@@ -20153,9 +20152,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
             # Sangue Frio trata a varredura como um único ataque: no máximo um
             # reroll para todos os alvos, nunca um reroll por direção.
-            if resultados and not any(r["hit"] for r in resultados) and self._sangue_frio_consumir(p):
-                await self.gm_say(T("narracao.mantem_o_sangue_frio_e_rola_novamente",
-                                    heroi=p["name"]))
+            if resultados and await self._sangue_frio(p, any(r["hit"] for r in resultados), roll):
                 roll, descartado, roll_oculto = rolar_varredura(primeira_ca)
                 for r in resultados:
                     atualizar_resultado(r)
@@ -20774,13 +20771,22 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """+N em todos os testes de resistência (Técnica Resistência Absoluta) enquanto válido nesta rodada."""
         return p.get("resistencia_saves_val", 0) if p.get("resistencia_saves_ate", 0) >= self.round_num else 0
 
-    def _sangue_frio_consumir(self, p):
-        """Consome a re-rolagem do Sangue Frio se armada. Retorna True se deve re-rolar."""
-        if p.get("sangue_frio_armado"):
-            p["sangue_frio_armado"] = False
-            self._consumir_tecnica_apos_efeito(p, "tecnica_sangue_frio")
-            return True
-        return False
+    async def _sangue_frio(self, p, acertou, d20):
+        """Sangue Frio (passiva): um ataque com arma que erra é rolado de novo.
+        `d20` é o dado que errou, mostrado como descartado. True = role outra vez."""
+        tid = "tecnica_sangue_frio"
+        if acertou or not tem_tecnica_equipada(p, tid) or self.tecnica_restante(p, tid) > 0:
+            return False
+        item = guild_item(tid)
+        fome, sede = self._custo_fome_sede_efetivo(p, item["custo_fome"], item["custo_sede"])
+        if p.get("fome", 0) < fome or p.get("sede", 0) < sede:
+            return False
+        self._pagar_fome_sede(p, item["custo_fome"], item["custo_sede"])
+        p["technique_cooldowns"][tid] = self.round_num + item["recarga_rodadas"]
+        await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
+                              "label": T("dado.sangue_frio"), "discarded": True})
+        await self.gm_say(T("narracao.mantem_o_sangue_frio_e_rola_novamente", heroi=p["name"]))
+        return True
 
     def _bonus_atributo_dano_arma(self, p, weapon):
         """Modificador de atributo somado ao dado da arma (acuidade usa o melhor
@@ -22094,8 +22100,6 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         elif ef.get("tipo") == "buff_saves":
             p["resistencia_saves_ate"] = self.round_num + ef.get("rodadas", 2)
             p["resistencia_saves_val"] = ef.get("saves", 2)
-        elif ef.get("tipo") == "sangue_frio":
-            p["sangue_frio_armado"] = True
         elif ef.get("tipo") == "ataque_coordenado":
             alvo = self.players.get(target_id) if target_id else None
             if not alvo or not alvo.get("alive") or alvo["id"] == pid:
@@ -22179,7 +22183,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         # efeito realmente for aplicado (handle_attack / handle_magia).
         efeitos_adiados = {
             "buff_turno", "mira_perfeita", "investida", "ataque_coordenado",
-            "sangue_frio", "golpe_decisivo", "tec_ex_aprimorar", "tec_ex_estender",
+            "golpe_decisivo", "tec_ex_aprimorar", "tec_ex_estender",
             "tec_ex_canalizacao_arcana", "tec_ex_empoderar", "tec_ex_geminada",
             "tec_ex_canalizacao_perfeita", "tec_ex_acelerada",
         }
@@ -30242,6 +30246,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             offhand_atk, eff_target_ac, vantagem, desvantagem, atacante=p)
         if p.pop("_moeda_sorte_rolada", False):
             await self.gm_say(T("narracao.moeda_sorte_rolou_ataque", heroi=p["name"]))
+        if await self._sangue_frio(p, hit, roll):
+            hit, roll, total, crit, _desc = self._rolar_ataque(
+                offhand_atk, eff_target_ac, vantagem, desvantagem)
         crit_min_nat = _crit_min_nat_roll_ataque(off, projectile)
         if hit and crit_min_nat is not None and roll >= crit_min_nat:
             crit = True
@@ -30430,6 +30437,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             attack_bonus, eff_target_ac, vantagem, desvantagem, atacante=p)
         if p.pop("_moeda_sorte_rolada", False):
             await self.gm_say(T("narracao.moeda_sorte_rolou_ataque", heroi=p["name"]))
+        if await self._sangue_frio(p, hit, roll):
+            hit, roll, total, crit, _desc = self._rolar_ataque(
+                attack_bonus, eff_target_ac, vantagem, desvantagem)
         crit_min_nat = _crit_min_nat_roll_ataque(weapon, projectile)
         if hit and crit_min_nat is not None and roll >= crit_min_nat:
             crit = True
@@ -31167,8 +31177,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 eff_atk, eff_target_ac, vantagem, desvantagem, atacante=p)
             if p.pop("_moeda_sorte_rolada", False):
                 await self.gm_say(T("narracao.moeda_sorte_rolou_ataque", heroi=p["name"]))
-            if not hit and self._sangue_frio_consumir(p):
-                await self.gm_say(T("narracao.mantem_o_sangue_frio_e_rola_novamente", heroi=p['name']))
+            if await self._sangue_frio(p, hit, roll):
                 hit, roll, total, crit, _desc = self._rolar_ataque(eff_atk, eff_target_ac, vantagem, desvantagem)
             if not hit and await self._oferecer_sorte(p, {
                     "kind": "attack", "texto": T("quadro.voce_errou_o_ataque_usar_sorte_para_rerrolar")}):
@@ -31601,6 +31610,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     + self._cancao_monstro_bonus(tgt, "ca"), atacante=p)
                 if p.pop("_moeda_sorte_rolada", False):
                     await self.gm_say(T("narracao.moeda_sorte_rolou_ataque", heroi=p["name"]))
+                if await self._sangue_frio(p, ohit, oroll):
+                    ohit, oroll, ototal, ocrit, _off_discarded = self._rolar_ataque(
+                        offhand_atk, tgt["ac"] + self._mod_magia(tgt, "ca")
+                        + self._cancao_monstro_bonus(tgt, "ca"))
                 if ohit and tgt.get("type") == "ciclope" and oroll >= 19:
                     ocrit = True
                 await self.broadcast({"type": "dice_roll", "die": "d20", "value": oroll,
@@ -31785,6 +31798,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             hit, roll, total, crit, _ = self._rolar_ataque(
                 mods["eff_atk"], mods["eff_target_ac"],
                 mods["vantagem"], mods["desvantagem"], atacante=p)
+            if await self._sangue_frio(p, hit, roll):
+                hit, roll, total, crit, _ = self._rolar_ataque(
+                    mods["eff_atk"], mods["eff_target_ac"],
+                    mods["vantagem"], mods["desvantagem"])
             await self.broadcast({"type": "dice_roll", "die": "d20", "value": roll,
                                   "label": T("dado.ataque_da_lanca"), "hit": hit, "crit": crit})
             if hit:
@@ -32436,6 +32453,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         nat1 = (roll == 1)
         crit = (roll == 20)
         hit = (not nat1) and (crit or total >= target["ac"])
+        if await self._sangue_frio(p, hit, roll):
+            roll = random.randint(1, 20)
+            total = roll + throw_atk
+            nat1 = (roll == 1)
+            crit = (roll == 20)
+            hit = (not nat1) and (crit or total >= target["ac"])
 
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": roll,
                                "label": T("dado.arremesso"), "hit": hit, "crit": crit})

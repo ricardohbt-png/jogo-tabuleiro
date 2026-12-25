@@ -231,7 +231,7 @@ async def main():
 
     # [12] Catálogo — Reações (2c)
     print("\n[12] Catálogo — Reações")
-    for tid, rec, preco, cf in [("tecnica_ataque_coordenado",5,180,4),("tecnica_sangue_frio",5,180,2),
+    for tid, rec, preco, cf in [("tecnica_ataque_coordenado",5,180,4),("tecnica_sangue_frio",8,180,2),
                                 ("tecnica_resistencia_absoluta",5,180,4),("tecnica_contra_ataque",8,280,6)]:
         it = S.guild_item(tid)
         check(f"existe {tid}", it is not None)
@@ -284,11 +284,9 @@ async def main():
     print("\n[15] Sangue Frio")
     r = setup(); r.current_pid = lambda: "h"; r.round_num = 1
     p = hero("warrior", "tecnica_sangue_frio"); r.players["h"] = p
-    await r.handle_usar_tecnica("h", "tecnica_sangue_frio")
-    check("sangue frio: armado", p.get("sangue_frio_armado") is True)
-    check("sangue frio: consome e retorna True quando armado", r._sangue_frio_consumir(p) is True)
-    check("sangue frio: desarmado após consumir", p.get("sangue_frio_armado") is False)
-    check("sangue frio: sem re-roll se desarmado", r._sangue_frio_consumir(p) is False)
+    check("sangue frio: dispara sozinho no erro", await r._sangue_frio(p, False, 3) is True)
+    check("sangue frio: entra em recarga", r.tecnica_restante(p, "tecnica_sangue_frio") > 0)
+    check("sangue frio: não repete em recarga", await r._sangue_frio(p, False, 3) is False)
 
     # [16] Ataque Coordenado
     print("\n[16] Ataque Coordenado")

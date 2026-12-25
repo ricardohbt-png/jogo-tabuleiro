@@ -9660,7 +9660,7 @@ window.EDITOR_CATALOG = {
       "source_id": "tecnica_sangue_frio",
       "name": "Sangue Frio",
       "icon": "✦",
-      "descricao": "A primeira vez que errar um ataque, você pode rolá-lo novamente.",
+      "descricao": "Passiva. Ao errar um ataque com arma, rola o dado de novo automaticamente. Depois entra em recarga.",
       "action_type": "acao",
       "monster_effect": "vantagem_combate",
       "guild_category": "tecnica"
