@@ -1966,6 +1966,10 @@ Na sala 46 do Campo, o rato e o escorpião (`autonomous_hostility`) atacam só u
 
 Especialização da Guilda `paladino_esplendor` (Paladino, 300 moedas, requer Guerreiro da Luz III). Passiva: acende quando o Guerreiro da Luz está ativo com os **quatro atributos**; o nível é o menor dos quatro (tudo em +1 = tênue, tudo em +2 = pleno), em `_esplendor_nivel`. Sem custo extra. (1) **Ofuscamento:** inimigo encostado (8 casas, qualquer casa do corpo) perde 1 ou 2 no acerto (`_esplendor_atk_pen`, nos dois caminhos de ataque de monstro). (2) **Revelação:** criaturas ocultas a até `ESPLENDOR_RAIO`=3 casas, com linha de visão, ficam visíveis e alvejáveis sem perder a ocultação (`_esplendor_revela`, pelo mesmo metadado da Lâmpada). O `game_state` manda `esplendor_celestial` (0/1/2) por herói; o halo dourado é `_sincronizarEsplendor3D`/`_desenharEsplendorPeao2D` em `game.js` (sem PointLight). Teste: `python -X utf8 tools/test_esplendor_celestial.py`.
 
+### Aviso com resposta não pode travar o comando que o abriu (2026-12-24)
+
+O laço da conexão processa uma mensagem por vez: um comando que abre um aviso e espera a resposta (chamas na virada de rodada, Sorte, Guarda Reflexa, Juramento, Intercessão, Veredito) travava até o prazo, porque a resposta ficava na fila (Solo, ou quem encerrou o turno é quem responde). `_run_smoke_capable_command` roda o comando e, se um aviso abre (`_pergunta_aberta`), o deixa em segundo plano e volta a ler; só respostas passam enquanto isso. **Comando novo que possa abrir aviso: despache por ele. Aviso novo: inclua em `_pergunta_aberta` e a resposta na lista liberada do handler.** Teste: `python -X utf8 tools/test_aviso_nao_trava.py`.
+
 ## Visão Geral
 
 ### Rumores (2026-12-18)

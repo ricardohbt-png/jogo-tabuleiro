@@ -21645,8 +21645,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             and int(weapon.get("veredito_radiante_ready_round", 0) or 0) <= int(self.round_num or 0)
             for p in self.players.values()))
         if not (smoke_possible or veredito_possible):
-            await coroutine
-            return None
+            return await self._rodar_ate_pergunta(coroutine, label)
         async def run():
             try:
                 await self._isolar(coroutine, label)
@@ -21655,6 +21654,35 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     self._smoke_command_task = None
         task = asyncio.create_task(run())
         self._smoke_command_task = task
+        return task
+
+    def _pergunta_aberta(self):
+        """Há um aviso esperando a resposta de um jogador (chamas, Sorte e afins)?"""
+        return bool(self._fire_prompt or self.sorte_reacao or self._smoke_hold
+                    or self._veredito_radiante_pendente())
+
+    def _veredito_radiante_pendente(self):
+        return any(p.get("veredito_radiante_pending") for p in self.players.values())
+
+    async def _rodar_ate_pergunta(self, coroutine, label):
+        """Roda o comando como de costume; se ele abrir um aviso, devolve o laço da
+        conexão para ele poder LER a resposta (senão o servidor esperava por uma
+        mensagem que ele mesmo não lia, até o prazo estourar). Devolve a tarefa que
+        ficou em segundo plano, ou None se o comando terminou."""
+        task = asyncio.create_task(coroutine)
+        while not task.done() and not self._pergunta_aberta():
+            await asyncio.wait({task}, timeout=0.02)
+        if task.done():
+            task.result()           # erros seguem para o tratamento do handler
+            return None
+
+        def fim(t):
+            if self._smoke_command_task is t:
+                self._smoke_command_task = None
+            if not t.cancelled() and t.exception() is not None:
+                print(f"[erro] {label}: {t.exception()!r}")
+        self._smoke_command_task = task
+        task.add_done_callback(fim)
         return task
 
     async def _oferecer_sorte(self, p, contexto):
@@ -70219,7 +70247,8 @@ async def handler(ws):
                 continue
             if room and (room._smoke_hold or (room._smoke_command_task and not room._smoke_command_task.done())):
                 if t not in {"set_lang", "ping", "prever_ataque", "prever_intencoes",
-                             "pedir_metamorfose_catalog", "logout", "leave", "leave_room"}:
+                             "pedir_metamorfose_catalog", "logout", "leave", "leave_room",
+                             "fire_choice", "sorte_reacao", "veredito_radiante_choice"}:
                     continue
 
             if (room and t not in MENSAGENS_DA_CONEXAO
@@ -70927,8 +70956,9 @@ async def handler(ws):
                     if room: await room.handle_guild_equip(pid, msg.get("slot"), msg.get("item_id"))
 
                 elif t == "usar_tecnica":
-                    if room: await room.handle_usar_tecnica(
-                        pid, msg.get("tecnica_id"), msg.get("target_id"), msg.get("ataques", 1))
+                    if room: await room._run_smoke_capable_command(room.handle_usar_tecnica(
+                        pid, msg.get("tecnica_id"), msg.get("target_id"), msg.get("ataques", 1)),
+                        "técnica com aviso")
 
                 elif t == "sorte_reacao":
                     if room: await room.handle_sorte_reacao(pid, msg.get("usar"))
@@ -71268,13 +71298,15 @@ async def handler(ws):
                     if room: await room.handle_use_scroll(pid, msg.get("item_id"), msg)
 
                 elif t == "end_turn":
-                    if room: await room.handle_end_turn(pid, facing=msg.get("facing"))
+                    if room: await room._run_smoke_capable_command(
+                        room.handle_end_turn(pid, facing=msg.get("facing")), "fim de turno com aviso")
 
                 elif t == "desfazer_movimento":
                     if room: await room.handle_desfazer_movimento(pid)
 
                 elif t == "esperar_vez":
-                    if room: await room.handle_esperar_vez(pid)
+                    if room: await room._run_smoke_capable_command(
+                        room.handle_esperar_vez(pid), "esperar a vez com aviso")
 
                 elif t == "set_group_gold_sharing":
                     if room: await room.handle_set_group_gold_sharing(pid, msg.get("enabled"))
