@@ -1973,6 +1973,10 @@ O laço da conexão processa uma mensagem por vez: um comando que abre um aviso 
 
 Especialização da Guilda `paladino_juizo_solar` (Paladino, 300 moedas, requer Guerreiro da Luz II **e** Ataque Sagrado II, pelo campo novo `requer_tambem`). Com Guerreiro da Luz e Golpe Sagrado ativos, o acerto corpo a corpo explode em luz e fere os outros inimigos encostados no alvo: 1d8 ou 2d8 sagrado (menor entre os bônus de acerto e de dano), uma vez por rodada; sem vizinho a explosão fica guardada (`_juizo_solar`, reaproveita a animação `solar_flare`). Teste: `python -X utf8 tools/test_juizo_solar.py`.
 
+### Sangue Frio passivo (2026-12-24)
+
+`tecnica_sangue_frio` é automática (equipada no 4º slot, sem botão): o primeiro ataque com arma do herói que errar é rolado de novo, custa 2🍖/2💧 nesse momento e entra em recarga por 8 rodadas; sem recursos não dispara. O dado que errou aparece como descartado. Ganchos (`_sangue_frio`): ataque principal, mão secundária, Disparo Duplo, besta repetidora, arremesso de arma, Ataque Giratório e a lança da Descarga em Linha; reações fora do turno e consumíveis arremessados ficam de fora. **Ataque novo com arma: chame `_sangue_frio` logo após rolar.** Teste: `python -X utf8 tools/test_sangue_frio.py`.
+
 ## Visão Geral
 
 ### Rumores (2026-12-18)

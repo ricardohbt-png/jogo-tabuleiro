@@ -35739,7 +35739,6 @@ function _habilidadeSustentadaAtiva(player, skillId){
     tecnica_mira_perfeita: !!player.tecnica_mira_perfeita,
     tecnica_investida: !!player.investida_armada,
     tecnica_ataque_coordenado: !!player.coordenado_alvo,
-    tecnica_sangue_frio: !!player.sangue_frio_armado,
     tecnica_golpe_decisivo: !!player.tecnica_golpe_decisivo_armado,
     tecnica_tatica_defensiva: !!player.tatica_alvo && player.tatica_ate >= rodada,
     tecnica_defesa_impecavel: player.defesa_impecavel_ate >= rodada,
