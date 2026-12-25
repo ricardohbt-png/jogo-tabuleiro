@@ -4,6 +4,7 @@
 // Mantido À MÃO: depois da migração o server.py não contém mais o texto
 // em português, só a chave. A chave é o slug do texto SEM as interpolações.
 window.LANG_NARRACAO = {
+  "narracao.juizo_solar": {"en":"☀️ **{heroi}**'s Solar Judgement bursts from **{alvo}**!","pt":"☀️ O Juízo Solar de **{heroi}** explode em luz sobre **{alvo}**!"},
   "narracao.perde_a_vez": {"pt": "⛔ **{heroi}** perde a vez: {motivo}.", "en": "⛔ **{heroi}** loses the turn: {motivo}."},
   "narracao.vez_perdida.petrificado": {"pt": "está petrificado", "en": "petrified"},
   "narracao.vez_perdida.dormindo": {"pt": "está dormindo", "en": "asleep"},

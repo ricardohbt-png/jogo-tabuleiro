@@ -10128,6 +10128,17 @@ window.EDITOR_CATALOG = {
       "guild_category": "especializacao"
     },
     {
+      "id": "guild_paladino_juizo_solar",
+      "source": "guilda",
+      "source_id": "paladino_juizo_solar",
+      "name": "Juízo Solar",
+      "icon": "✦",
+      "descricao": "Com Guerreiro da Luz e Golpe Sagrado ativos, o acerto corpo a corpo explode em luz e fere os outros inimigos encostados no alvo: 1d8 com acerto e dano em +1, 2d8 com os dois em +2.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "guild_paladino_luz_2",
       "source": "guilda",
       "source_id": "paladino_luz_2",
