@@ -36682,7 +36682,7 @@ function beginLightningLineWeapon(slot='weapon'){
   const item = slot === 'off_hand' ? me?.gear?.off_hand : (me?.gear?.weapon || me?.weapon);
   if(!state || !me || item?.id !== 'relampago_de_mao') return;
   const range = new Set(), targets = new Set(), origin = me.pos || [0,0];
-  for(let y=0; y<state.map_h; y++) for(let x=0; x<state.map_w; x++){
+  for(let y=0; y<(state.tiles?.length||0); y++) for(let x=0; x<(state.tiles?.[0]?.length||0); x++){
     const dx=x-origin[0], dy=y-origin[1], d=Math.max(Math.abs(dx),Math.abs(dy));
     if(d<1 || d>4 || (dx!==0 && dy!==0 && Math.abs(dx)!==Math.abs(dy))) continue;
     if(!GS.hasLineOfSight(state, origin[0], origin[1], x, y)) continue;
@@ -36760,7 +36760,7 @@ function beginHorizonShockWeapon(slot='weapon'){
   if(!state || !me || !item?.horizon_shock) return;
   const alcance = Number(item.horizon_shock_power || 2) >= 4 ? 4 : 3;
   const range = new Set(), targets = new Set(), origin = me.pos || [0,0];
-  for(let y=0; y<state.map_h; y++) for(let x=0; x<state.map_w; x++){
+  for(let y=0; y<(state.tiles?.length||0); y++) for(let x=0; x<(state.tiles?.[0]?.length||0); x++){
     const dx=x-origin[0], dy=y-origin[1], d=Math.max(Math.abs(dx),Math.abs(dy));
     if(d<1 || d>alcance || (dx!==0 && dy!==0 && Math.abs(dx)!==Math.abs(dy))) continue;
     if(!GS.hasLineOfSight(state, origin[0], origin[1], x, y)) continue;
@@ -36848,7 +36848,7 @@ function beginWindLineWeapon(slot='weapon'){
   const item = slot === 'off_hand' ? me?.gear?.off_hand : (me?.gear?.weapon || me?.weapon);
   if(!state || !me || item?.id !== 'alabarda_vendaval') return;
   const range = new Set(), targets = new Set(), origin = me.pos || [0,0];
-  for(let y=0; y<state.map_h; y++) for(let x=0; x<state.map_w; x++){
+  for(let y=0; y<(state.tiles?.length||0); y++) for(let x=0; x<(state.tiles?.[0]?.length||0); x++){
     const dx=x-origin[0], dy=y-origin[1], d=Math.max(Math.abs(dx),Math.abs(dy));
     if(d<1 || d>4 || (dx!==0 && dy!==0 && Math.abs(dx)!==Math.abs(dy))) continue;
     if(!GS.hasLineOfSight(state, origin[0], origin[1], x, y)) continue;
@@ -36917,7 +36917,7 @@ function beginTempestadeStaff(slot='weapon'){
   const item=slot==='off_hand'?me?.gear?.off_hand:(me?.gear?.weapon||me?.weapon);
   if(!state||!me||item?.id!=='cajado_tempestade') return;
   const range=new Set(), targets=new Set(), origin=me.pos||[0,0];
-  for(let y=0;y<state.map_h;y++) for(let x=0;x<state.map_w;x++){
+  for(let y=0; y<(state.tiles?.length||0); y++) for(let x=0; x<(state.tiles?.[0]?.length||0); x++){
     const dx=x-origin[0],dy=y-origin[1],d=Math.max(Math.abs(dx),Math.abs(dy));
     if(d<1||d>4||(dx!==0&&dy!==0&&Math.abs(dx)!==Math.abs(dy))) continue;
     if(!GS.hasLineOfSight(state,origin[0],origin[1],x,y)) continue;
