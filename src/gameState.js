@@ -4891,6 +4891,17 @@ const GS = (() => {
     if (e.includes('clerigo_cura_2')) return 2;
     return 1;
   }
+  // Graça Transbordante: faixa de escudo que a Cura daria a este alvo (espelha
+  // _conceder_graca do servidor, sem a maldição Tocado pela Morte).
+  function previsaoGraca(me, alvo, dados) {
+    if (!(me?.guild_owned?.especializacoes || []).includes('clerigo_graca_transbordante')) return null;
+    const bonus = Math.floor((Number(me.int_ ?? 10) - 10) / 2);
+    const teto = Math.floor(Number(alvo?.max_hp || 0) / 2);
+    const falta = Math.max(0, Number(alvo?.max_hp || 0) - Number(alvo?.hp || 0));
+    const escudo = (soma) => Math.max(0, Math.min(teto, Math.max(1, soma + bonus) - falta));
+    return { min: escudo(dados), max: escudo(dados * 8) };
+  }
+
   function clericMassaNivel() {
     const e = (guildOwnedOf(myPid).especializacoes) || [];
     if (e.includes('clerigo_massa_3')) return 3;
@@ -5452,6 +5463,7 @@ const GS = (() => {
     // ── Linha de visão (paredes/portas barram ataques/magias à distância) ──
     hasLineOfSight,
     planoCura,
+    previsaoGraca,
     custoEfetivo,
     planoAliado,
     planoInimigo,

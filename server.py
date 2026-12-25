@@ -4601,6 +4601,8 @@ def apply_guild_save(player):
 # Estilo GRIMORIO/DECOR_TYPES. categoria: "tecnica" | "especializacao".
 # classe: None = todas; ou class_id. exclusiva: tÃ©cnica exclusiva Mago/ClÃ©rigo.
 # efeito: descrito por dados; casos complexos usam {"tipo":"hook","handler":...}.
+GRACA_TURNOS = 2   # turnos do protegido que o escudo da Graça Transbordante dura
+
 GUILD_CATALOG = {
     "sorrateiro": {
         "id": "sorrateiro", "categoria": "tecnica", "classe": None,
@@ -5090,6 +5092,12 @@ GUILD_CATALOG = {
         "linha": "clerigo_cura", "nivel": 3, "requer": "clerigo_cura_2", "exclusiva": False,
         "preco": 200, "nome": "Cura III", "icon": "🙌",
         "desc": "Cura pode usar até 3d8 + INT.",
+    },
+    "clerigo_graca_transbordante": {
+        "id": "clerigo_graca_transbordante", "categoria": "especializacao", "classe": "cleric",
+        "linha": "clerigo_graca", "nivel": 1, "requer": "clerigo_cura_3", "exclusiva": False,
+        "preco": 250, "nome": "Graça Transbordante", "icon": "🛡️",
+        "desc": "A cura que passaria da vida máxima vira um escudo, até metade da vida máxima do protegido, por 2 turnos dele.",
     },
     "clerigo_massa_2": {
         "id": "clerigo_massa_2", "categoria": "especializacao", "classe": "cleric",
@@ -20270,7 +20278,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
             self._registrar_dano_combate(alvo, dmg, [DMG_PHYSICAL] + golpe_types,
                                          critical=crit, impact_pos=tile)
-            alvo["hp"] = max(0, alvo.get("hp", 0) - dmg)
+            alvo["hp"] = max(0, alvo.get("hp", 0) - dmg)  # sem graça: só monstro
             await self._aplicar_dano_critico_elemental_arma(
                 p, alvo, weapon, crit, impact_pos=tile)
             await self._juizo_solar(p, alvo)
@@ -20299,7 +20307,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     p["_extra_damage_once_per_turn_round"] = self.round_num
                 extra_roll = self._apply_damage_types(extra_roll, [extra.get("type")], alvo)
                 self._registrar_dano_combate(alvo, extra_roll, [extra.get("type")])
-                alvo["hp"] = max(0, alvo.get("hp", 0) - extra_roll)
+                alvo["hp"] = max(0, alvo.get("hp", 0) - extra_roll)  # sem graça: só monstro
 
             if alvo.get("hp", 0) <= 0:
                 await self._monster_dies(alvo, pid)
@@ -20778,6 +20786,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             parcelas.append(transferencia)
         for recipiente, parcela in parcelas:
             parcela = self._reduzir_dano_protetor(recipiente, parcela)
+            parcela = self._absorver_graca(recipiente, parcela)
             minimo = max(0, int(piso_hp or 0)) if recipiente is alvo else 0
             perda = min(parcela, max(0, recipiente.get("hp", 0) - minimo))
             recipiente["hp"] = max(minimo, recipiente.get("hp", 0) - perda)
@@ -21489,14 +21498,14 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                   "label": T("dado.riposta_lamina"), "hit": hit,
                                   "crit": False, "modifier": attack_bonus, "total": total})
             if int(roll) == 1:
-                hero["hp"] = max(0, int(hero.get("hp", 0)) - 2)
+                hero["hp"] = max(0, int(hero.get("hp", 0)) - self._absorver_graca(hero, 2))
                 await self.gm_say(T("narracao.riposta_falha_critica", heroi=hero.get('name', 'Ladino')))
                 for venom_id in _ammo_stack_poison_ids(result.get("item", {})) or ():
                     await self._aplicar_veneno(hero, venom_id, fonte="ataque")
                 if hero["hp"] <= 0:
                     await self._player_dies(hero["id"])
             elif hit:
-                attacker["hp"] = max(0, int(attacker.get("hp", 0)) - 2)
+                attacker["hp"] = max(0, int(attacker.get("hp", 0)) - 2)  # sem graça: só monstro
                 await self.gm_say(T("narracao.riposta_acerto", heroi=hero.get('name', 'Ladino'), alvo=nome_criatura(attacker)))
                 for venom_id in _ammo_stack_poison_ids(result.get("item", {})) or ():
                     if attacker.get("hp", 0) > 0:
@@ -22175,7 +22184,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     bonus_extra=int(perdido.get("ammo_damage_bonus", 0) or 0),
                     weapon_override=damage_weapon,
                     crit_multiplier_override=(int(perdido.get("ammo_crit_damage_multiplier", 0) or 0) or None))
-                alvo["hp"] -= dmg
+                alvo["hp"] -= dmg  # sem graça: só monstro
                 await self._aplicar_dano_critico_elemental_arma(
                     p, alvo, p.get("weapon"), crit, impact_pos=alvo.get("pos"))
                 await self.gm_say(T("narracao.forca_a_sorte_e_acerta_com", heroi=p['name'], alvo=nome_criatura(alvo), weapon_name=weapon_name, dmg_detail=dmg_detail, dmg=dmg))
@@ -22368,7 +22377,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             save_ok, *_ = await self._save_mostrado(m, "reflexos", cd)
             if save_ok:
                 dano = max(1, dano // 2)
-            m["hp"] = max(0, m["hp"] - dano)
+            m["hp"] = max(0, m["hp"] - dano)  # sem graça: só monstro
             await self.gm_say(T("narracao.sofre", monstro=nome_criatura(m), dano=dano, metade_if_save_ok_else=' (metade)' if save_ok else ''))
             if m["hp"] <= 0:
                 await self._monster_dies(m, p["id"])
@@ -22420,7 +22429,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             save_ok, *_ = await self._save_mostrado(m, "reflexos", cd)
             if save_ok:
                 dano = dano // 2
-            m["hp"] = max(0, m["hp"] - dano)
+            m["hp"] = max(0, m["hp"] - dano)  # sem graça: só monstro
             runico = inst.get("encantamento") == "runico"
             if not save_ok:
                 if st.get("push", 0) > 0:
@@ -22476,7 +22485,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         })
         self._registrar_dano_combate(m, dano, ["sound"], impact_pos=m.get("pos"),
                                      source="ecos_dolorosos")
-        m["hp"] = max(0, m["hp"] - dano)
+        m["hp"] = max(0, m["hp"] - dano)  # sem graça: só monstro
         await self.gm_say(T("narracao.os_ecos_dolorosos_ferem_em", monstro=nome_criatura(m), dano=dano))
         if m["hp"] <= 0:
             await self._monster_dies(m, p["id"])
@@ -22806,7 +22815,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.gm_say(T("narracao.resiste_ao_lamento_improvisado", monstro=nome_criatura(m)))
             return
         dano = roll_dice(st["dado"])
-        m["hp"] = max(0, m["hp"] - dano)
+        m["hp"] = max(0, m["hp"] - dano)  # sem graça: só monstro
         await self._broadcast_requiem_animation(p, "attack", m, damage=dano, attack_ms=680,
                                                  pulse_only=True)
         await self.gm_say(T("narracao.o_requiem_improvisado_fere_em", monstro=nome_criatura(m), dano=dano))
@@ -22958,7 +22967,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
            and alvo and alvo.get("hp", 0) > 0:
             eco = (dmg * atacante.get("dueto_fantasma_fracao", 0)) // 100
             if eco > 0:
-                alvo["hp"] = max(0, alvo["hp"] - eco)
+                alvo["hp"] = max(0, alvo["hp"] - eco)  # sem graça: só monstro
                 await self.gm_say(T("narracao.a_ilusao_do_dueto_fantasma_repete_o_golp", alvo=nome_criatura(alvo), eco=eco))
                 if alvo["hp"] <= 0:
                     await self._monster_dies(alvo, atacante.get("id"))
@@ -25521,6 +25530,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
     async def _start_initiative_player_turn(self, p):
         """Preparação comum de um turno de herói iniciado pela fila individual."""
+        self._tique_graca(p)
         if p.get("pending_spell_pick") and p.get("alive"):
             # Subiu de nível fora da vez (ou o aviso se perdeu): o painel abre agora
             # e a vez fica parada até a escolha.
@@ -28074,6 +28084,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         bruto = self._rolar_dado("1d4")
         dano = self._apply_damage_types(bruto, [DMG_PHYSICAL], alvo)
         dano = self._reduzir_dano_barreira_arcana(alvo, dano, DMG_PHYSICAL)
+        dano = self._absorver_graca(alvo, dano)
         self._registrar_dano_combate(alvo, dano, [DMG_PHYSICAL], impact_pos=pos)
         alvo["hp"] = max(0, int(alvo.get("hp", 0) or 0) - dano)
         botas["investida_ready_round"] = int(self.round_num or 0) + 5
@@ -28110,6 +28121,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         bruto = self._rolar_dado("1d4")
         dano = self._apply_damage_types(bruto, [DMG_FIRE], alvo)
         dano = self._reduzir_dano_barreira_arcana(alvo, dano, DMG_FIRE)
+        dano = self._absorver_graca(alvo, dano)
         self._registrar_dano_combate(alvo, dano, [DMG_FIRE], impact_pos=pos)
         alvo["hp"] = max(0, int(alvo.get("hp", 0) or 0) - dano)
         botas["passada_flamejante_ready_round"] = int(self.round_num or 0) + 4
@@ -29922,7 +29934,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.broadcast({"type": "dice_roll", "die": "d4", "value": dano,
                                "label": T("dado.ataque_furtivo_reacao"), "damage_type": DMG_PHYSICAL,
                                "dice_theme": "sneak_attack"})
-        target["hp"] -= dano
+        target["hp"] -= dano  # sem graça: só monstro
         await self.gm_say(T("narracao.reage_ao_ataque_de_ataque_furtivo_suprem", luccas=nome_criatura(luccas), atacante=nome_criatura(atacante), dano=dano, nd4=nd4, target=nome_criatura(target)))
 
     async def _ataque_basico_reativo(self, atacante, alvo):
@@ -29983,7 +29995,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                    + int(w.get("sneak_attack_extra_d4", 0) or 0))
             fdano = sum(random.randint(1, 4) for _ in range(nd4))
             dmg += fdano; extra = f" +🗡️{fdano} furtivo [{nd4}d4]"
-        alvo["hp"] = max(0, alvo["hp"] - dmg)
+        alvo["hp"] = max(0, alvo["hp"] - dmg)  # sem graça: só monstro
         if feedback_id:
             await self._emitir_feedback_ataque(
                 "result", atacante, alvo, feedback_attack, attack_id=feedback_id,
@@ -30325,7 +30337,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         dmg = self._reduzir_dano_barreira_arcana(target, dmg)
         self._registrar_dano_combate(target, dmg, [DMG_PHYSICAL],
                                      critical=crit, impact_pos=tile)
-        target["hp"] = max(0, target.get("hp", 0) - dmg)
+        target["hp"] = max(0, target.get("hp", 0) - dmg)  # sem graça: só monstro
         await self._registrar_dano_desbloqueio_metamorfose(p, target, dmg)
         await self._harpia_reagir_dano(target, dmg, pid)
         if ammo_explosive:
@@ -30333,7 +30345,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             explosion = self._apply_damage_types(raw_explosion, [DMG_PHYSICAL], target)
             explosion = self._reduzir_dano_barreira_arcana(target, explosion)
             self._registrar_dano_combate(target, explosion, [DMG_PHYSICAL], impact_pos=tile)
-            target["hp"] = max(0, target.get("hp", 0) - explosion)
+            target["hp"] = max(0, target.get("hp", 0) - explosion)  # sem graça: só monstro
             await self._registrar_dano_desbloqueio_metamorfose(p, target, explosion)
             await self._harpia_reagir_dano(target, explosion, pid)
             dmg += explosion
@@ -30353,7 +30365,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             extra = self._apply_damage_types(extra, ammo_extra_types, target)
             extra = self._reduzir_dano_barreira_arcana(target, extra, ammo_extra_types)
             self._registrar_dano_combate(target, extra, ammo_extra_types)
-            target["hp"] = max(0, target.get("hp", 0) - extra)
+            target["hp"] = max(0, target.get("hp", 0) - extra)  # sem graça: só monstro
             await self._registrar_dano_desbloqueio_metamorfose(p, target, extra)
             await self._harpia_reagir_dano(target, extra, pid)
             await self.broadcast({"type": "dice_roll", "die": "d" + str(ammo_extra).split("d")[-1],
@@ -30514,7 +30526,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                   "repeating_crossbow": True})
         dmg = self._reduzir_dano_barreira_arcana(target, dmg)
         self._registrar_dano_combate(target, dmg, [DMG_PHYSICAL], critical=crit, impact_pos=tile)
-        target["hp"] = max(0, target.get("hp", 0) - dmg)
+        target["hp"] = max(0, target.get("hp", 0) - dmg)  # sem graça: só monstro
         await self._registrar_dano_desbloqueio_metamorfose(p, target, dmg)
         await self._harpia_reagir_dano(target, dmg, pid)
         if ammo_explosive:
@@ -30522,7 +30534,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             explosion = self._apply_damage_types(raw_explosion, [DMG_PHYSICAL], target)
             explosion = self._reduzir_dano_barreira_arcana(target, explosion)
             self._registrar_dano_combate(target, explosion, [DMG_PHYSICAL], impact_pos=tile)
-            target["hp"] = max(0, target.get("hp", 0) - explosion)
+            target["hp"] = max(0, target.get("hp", 0) - explosion)  # sem graça: só monstro
             await self._registrar_dano_desbloqueio_metamorfose(p, target, explosion)
             await self._harpia_reagir_dano(target, explosion, pid)
             dmg += explosion
@@ -30542,7 +30554,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             extra = self._apply_damage_types(extra, ammo_extra_types, target)
             extra = self._reduzir_dano_barreira_arcana(target, extra, ammo_extra_types)
             self._registrar_dano_combate(target, extra, ammo_extra_types)
-            target["hp"] = max(0, target.get("hp", 0) - extra)
+            target["hp"] = max(0, target.get("hp", 0) - extra)  # sem graça: só monstro
             await self._registrar_dano_desbloqueio_metamorfose(p, target, extra)
             await self._harpia_reagir_dano(target, extra, pid)
             await self.broadcast({"type": "dice_roll", "die": "d" + str(ammo_extra).split("d")[-1],
@@ -31439,7 +31451,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     self._registrar_dano_combate(
                         target, dmg, [DMG_PHYSICAL] + golpe_types,
                         critical=crit, impact_pos=target_tile)
-                    target["hp"] -= dmg
+                    target["hp"] -= dmg  # sem graça: só monstro
                     await self._aplicar_dano_critico_elemental_arma(
                         p, target, weapon_here, crit, impact_pos=target_tile)
                     await self._registrar_dano_desbloqueio_metamorfose(p, target, dmg)
@@ -31455,7 +31467,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         explosion = self._reduzir_dano_barreira_arcana(target, explosion)
                         self._registrar_dano_combate(target, explosion, [DMG_PHYSICAL],
                                                      impact_pos=target_tile)
-                        target["hp"] = max(0, target.get("hp", 0) - explosion)
+                        target["hp"] = max(0, target.get("hp", 0) - explosion)  # sem graça: só monstro
                         await self._registrar_dano_desbloqueio_metamorfose(p, target, explosion)
                         await self._harpia_reagir_dano(target, explosion, pid)
                         dmg += explosion
@@ -31479,7 +31491,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     xdmg = self._apply_damage_types(xdmg, _ammo_extra_types, target)
                     xdmg = self._reduzir_dano_barreira_arcana(target, xdmg, _ammo_extra_types)
                     self._registrar_dano_combate(target, xdmg, _ammo_extra_types)
-                    target["hp"] = max(0, target["hp"] - xdmg)
+                    target["hp"] = max(0, target["hp"] - xdmg)  # sem graça: só monstro
                     await self._registrar_dano_desbloqueio_metamorfose(p, target, xdmg)
                     await self._harpia_reagir_dano(target, xdmg, pid)
                     await self.gm_say(T("narracao.projetil_incendiario_de_dano_de_fogo", xdmg=xdmg))
@@ -31501,7 +31513,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     _xr = self._apply_damage_types(_xr, [_xd.get("type")], target)
                     _xr = self._reduzir_dano_barreira_arcana(target, _xr, [_xd.get("type")])
                     self._registrar_dano_combate(target, _xr, [_xd.get("type")])
-                    target["hp"] = max(0, target["hp"] - _xr)
+                    target["hp"] = max(0, target["hp"] - _xr)  # sem graça: só monstro
                     await self._registrar_dano_desbloqueio_metamorfose(p, target, _xr)
                     await self._harpia_reagir_dano(target, _xr, pid)
                     _elem_pt = {DMG_FIRE: "fogo", DMG_COLD: "frio", DMG_LIGHTNING: "relâmpago",
@@ -31670,7 +31682,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     await self.broadcast({"type": "dice_roll", "die": odie_type,
                                            "value": oraw, "label": T("dado.dano_2a_mao"),
                                            "damage_type": DMG_PHYSICAL})
-                    tgt["hp"] -= odmg
+                    tgt["hp"] -= odmg  # sem graça: só monstro
                     odmg += await self._aplicar_passada_flamejante(p, tgt, tgt.get("pos"))
                     odmg += await self._aplicar_botas_investida(p, tgt, tgt.get("pos"))
                     await self._aplicar_dano_critico_elemental_arma(
@@ -32511,7 +32523,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                    "value": raw, "label": T("dado.dano_arremesso"),
                                    "damage_type": DMG_PHYSICAL})
             dmg = self._reduzir_dano_barreira_arcana(target, dmg)
-            target["hp"] -= dmg
+            target["hp"] -= dmg  # sem graça: só monstro
             await self._registrar_dano_desbloqueio_metamorfose(p, target, dmg)
             await self._furtivo_reativo(p, target)
             sb = f"+{throw_stat_mod}" if throw_stat_mod >= 0 else str(throw_stat_mod)
@@ -33640,7 +33652,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     total = roll + bonus_ataque
                     if roll == 20 or total >= target["ac"]:
                         dmg = max(1, roll_dice(ataque.get("damage", a.get("dano", "1d4"))) * (2 if roll == 20 else 1))
-                        target["hp"] -= dmg
+                        target["hp"] -= dmg  # sem graça: só monstro
                         await self._registrar_dano_desbloqueio_metamorfose(p, target, dmg)
                         await self.gm_say(
                             T("narracao.ataca_d20_vs_ca_de_dano_2", a_nome=nome_criatura(a), target=nome_criatura(target), roll=roll, bonus_ataque=bonus_ataque, total=total, target_ac=target['ac'], dmg=dmg))
@@ -35631,7 +35643,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                "modifier": bonus_ataque, "total": total})
         if hit:
             dmg = max(1, roll_dice(ataque.get("damage", a.get("dano", "1d4"))) * (2 if roll == 20 else 1))
-            m["hp"] -= dmg
+            m["hp"] -= dmg  # sem graça: só monstro
             await self._dano_retaliacao(m, a, True, dmg)
             await self.gm_say(
                 T("narracao.ataca_d20_vs_ca_de_dano", a_nome=nome_criatura(a), monstro=nome_criatura(m), roll=roll, bonus_ataque=bonus_ataque, total=total, m_ac=m['ac'], dmg=dmg))
@@ -36513,6 +36525,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                   "label": T("dado.manto_misericordia_cura")})
 
         cura_real = self._curar_hp(alvo, cura, "Cura")
+        escudo = self._conceder_graca(p, alvo, cura, cura_real)
+        if escudo:
+            await self.gm_say(T("narracao.graca_transbordante", alvo=nome_criatura(alvo), escudo=escudo))
         if usar_manto and cura_real > 0:
             manto["manto_misericordia_cura_ready_round"] = rodada + 10
             await self.gm_say(T("narracao.manto_misericordia_cura",
@@ -36607,6 +36622,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                       "label": T("dado.manto_misericordia_area",
                                                  alvo=nome_criatura(aliado))})
             cura_real = self._curar_hp(aliado, cura + bonus_manto, "Cura em Massa")
+            escudo = self._conceder_graca(p, aliado, cura + bonus_manto, cura_real)
+            if escudo:
+                await self.gm_say(T("narracao.graca_transbordante", alvo=nome_criatura(aliado), escudo=escudo))
             if cura_real > 0:
                 await self._training_event(p, "curar", aliado, cura_real)
                 curados.append(f"{aliado['name']}(+{cura_real})")
@@ -37361,6 +37379,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 "msg": T("erro.provisoes_insuficientes_ir_e_voltar", fome=fome, sede=sede)}); return
         p["fome"] -= fome; p["sede"] -= sede
         # Na cidade a espera ainda não conta: ela começa em handle_voltar_masmorra.
+        self._encerrar_graca(p)
         p["fora_masmorra"] = {"fase": "cidade"}
         p["pos"] = [-1, -1]   # fora do tabuleiro: monstros ignoram, não ocupa casa
         await self.gm_say(
@@ -37482,6 +37501,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         # Masmorra ainda aberta (todos subiram a escada): a foto passa a ser a
         # "cidade_com_masmorra", gravada no fim; senão a aventura acabou.
         self._training_cleanup()
+        for pp in self.players.values():
+            self._encerrar_graca(pp)
         self.cooperative_markers.clear()
         self._cooperative_marker_last_at.clear()
         self.cooperative_vision_preferences.clear()
@@ -40703,6 +40724,76 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         cfg["estagio"] = estagio
         return cfg
 
+    def _conceder_graca(self, curador, alvo, cura, curado):
+        """Graça Transbordante: o que a cura passaria do máximo vira escudo.
+
+        `cura` é o valor lançado e `curado` o PV que ela devolveu de fato. Não
+        acumula: fica o maior valor, até metade da vida máxima do protegido."""
+        if not tem_espec(curador, "clerigo_graca_transbordante") or not self._eh_jogador(alvo):
+            return 0
+        sobra = self._cura_reduzida(alvo, cura) - curado
+        teto = int(alvo.get("max_hp", 0) or 0) // 2
+        novo = min(teto, sobra)
+        if novo <= 0:
+            return 0
+        alvo["graca_escudo"] = max(novo, int(alvo.get("graca_escudo", 0) or 0))
+        alvo["graca_turnos"] = GRACA_TURNOS
+        return alvo["graca_escudo"]
+
+    def _absorver_graca(self, alvo, dano):
+        """Gasta o escudo da Graça Transbordante e devolve o dano que sobrou.
+
+        É o ÚLTIMO passo antes de tirar PV de um herói (depois de armadura,
+        barreiras e Protetor). Toda perda de PV passa por aqui: o teste
+        `test_graca_transbordante` cobra."""
+        if not alvo or dano <= 0 or not self._eh_jogador(alvo):
+            return dano
+        escudo = int(alvo.get("graca_escudo", 0) or 0)
+        if escudo <= 0:
+            return dano
+        absorvido = min(escudo, dano)
+        resta = escudo - absorvido
+        if resta:
+            alvo["graca_escudo"] = resta
+        else:
+            self._encerrar_graca(alvo)
+        self._avisar_graca(alvo, "hit" if resta else "break", absorvido, resta)
+        return dano - absorvido
+
+    def _avisar_graca(self, alvo, fase, absorvido=0, resta=0):
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            return
+        loop.create_task(self.broadcast({
+            "type": "spell_animation", "spell_id": "graca", "phase": fase,
+            "caster_id": alvo.get("id"), "target_id": alvo.get("id"),
+            "target": list(alvo.get("pos", [0, 0])),
+            "absorbed": absorvido, "remaining": resta,
+        }))
+
+    def _tique_graca(self, p):
+        """No começo do turno do protegido: o escudo dura GRACA_TURNOS turnos."""
+        if not p.get("graca_escudo"):
+            return
+        p["graca_turnos"] = int(p.get("graca_turnos", 0) or 0) - 1
+        if p["graca_turnos"] <= 0:
+            self._encerrar_graca(p)
+
+    def _encerrar_graca(self, p):
+        p.pop("graca_escudo", None)
+        p.pop("graca_turnos", None)
+
+    def _cura_reduzida(self, alvo, cura):
+        """Quanto de uma cura o alvo de fato pode receber (Tocado pela Morte)."""
+        cura = max(0, int(cura))
+        cfg = self._maldicao_estagio_cfg(alvo, "tocado_morte") if self._eh_jogador(alvo) else None
+        if cfg and cura > 0:
+            # Piso de 1: sem ele, uma poção de 1 HP no estágio V curaria zero e
+            # o jogador acharia que está bugado.
+            cura = max(1, cura - (cura * cfg["reducao_cura_pct"]) // 100)
+        return cura
+
     def _curar_hp(self, alvo, cura, fonte=""):
         """Cura HP respeitando o teto. Ponto ÚNICO de cura de herói — é aqui
         que Tocado pela Morte reduz a recuperação e onde qualquer regra
@@ -40718,11 +40809,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         # só termina quando sua duração acaba ou quando é estancado.
         if self._eh_jogador(alvo) and alvo.get("ferida_aberta"):
             alvo.pop("ferida_aberta", None)
-        cfg = self._maldicao_estagio_cfg(alvo, "tocado_morte") if self._eh_jogador(alvo) else None
-        if cfg:
-            # Piso de 1: sem ele, uma poção de 1 HP no estágio V curaria zero e
-            # o jogador acharia que está bugado.
-            cura = max(1, cura - (cura * cfg["reducao_cura_pct"]) // 100)
+        cura = self._cura_reduzida(alvo, cura)
         antes = alvo.get("hp", 0)
         alvo["hp"] = min(alvo.get("max_hp", antes), antes + cura)
         efetiva = alvo["hp"] - antes
@@ -40847,7 +40934,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self._aplicar_dano_alvo(alvo, dano, DMG_PHYSICAL,
                                           alvo.get("id"))
         else:
-            alvo["hp"] = max(0, alvo.get("hp", 0) - dano)
+            alvo["hp"] = max(0, alvo.get("hp", 0) - dano)  # sem graça: só monstro
         await self.gm_say(T(
             "narracao.sofre_pv_de_dano_recorrente",
             alvo=nome_criatura(alvo), dano=dano, dano_sangramento=dano_sangramento,
@@ -42269,7 +42356,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     alvo.pop(k, None)
             for k, v in original.items():
                 alvo[k] = deepcopy(v)
-            alvo["hp"] = 0 if morreu else max(1, min(max_original, hp_original - dano))
+            alvo["hp"] = 0 if morreu else max(1, min(max_original, hp_original - dano))  # sem graça: o dano já passou pelo escudo na forma
             alvo["alive"] = alvo["hp"] > 0
             alvo["pawn_override"] = original.get("pawn_override")
             alvo["moves_left"] = 0 if morreu else self._water_turn_moves(alvo, self._moves_base(alvo))
@@ -42281,10 +42368,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             alvo.update(deepcopy(original))
             alvo["id"], alvo["pos"] = mid, pos
             if morreu:
-                alvo["hp"] = 0
+                alvo["hp"] = 0  # sem graça: o dano já passou pelo escudo na forma
             else:
                 hp_original = int(original.get("hp", 1) or 1)
-                alvo["hp"] = max(1, min(int(original.get("max_hp", hp_original) or hp_original), hp_original - dano))
+                alvo["hp"] = max(1, min(int(original.get("max_hp", hp_original) or hp_original), hp_original - dano))  # sem graça: o dano já passou pelo escudo na forma
         alvo["metamorfose_ativa"] = False
         alvo.pop("metamorfose_caster_id", None)
         alvo.pop("metamorfose_forma_type", None)
@@ -43362,7 +43449,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if self._eh_jogador(alvo):
             await self._aplicar_dano_alvo(alvo, dano, DMG_HOLY, caster["id"])
         else:
-            alvo["hp"] = max(0, alvo["hp"] - dano)
+            alvo["hp"] = max(0, alvo["hp"] - dano)  # sem graça: só monstro
         await self.gm_say(T("narracao.atinge_com_raio_divino_de_dano_sagrado", caster=caster['name'], alvo=nome_criatura(alvo), dano=dano))
         if not save_ok:
             await self._enviar_resultado_falha_magia_dano(
@@ -43535,18 +43622,20 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if alvo["kind"] == "player":
                 dano, transferencia = await self._processar_dano_protetor(obj, dano, is_attack=True)
                 dano = self._reduzir_dano_protetor(obj, dano)
+                dano = self._absorver_graca(obj, dano)
                 obj["hp"] = max(0, obj["hp"] - dano)
                 if transferencia:
                     richard, dano_richard = transferencia
                     dano_richard = self._reduzir_dano_escudo(richard, dano_richard, p)
                     dano_richard = self._reduzir_dano_barreira_arcana(richard, dano_richard)
                     dano_richard = self._reduzir_dano_protetor(richard, dano_richard)
+                    dano_richard = self._absorver_graca(richard, dano_richard)
                     richard["hp"] = max(0, richard["hp"] - dano_richard)
                     if richard["hp"] <= 0:
                         await self._player_dies(richard["id"])
                 if obj["hp"] <= 0: await self._player_dies(obj["id"])
             else:
-                obj["hp"] -= dano
+                obj["hp"] -= dano  # sem graça: só monstro
                 if obj["hp"] <= 0: await self._monster_dies(obj, p["id"])
             await self.gm_say(T("narracao.acerta_em_dano", heroi=p['name'], nome=nome, obj=nome_criatura(obj), dano=dano))
 
@@ -43615,6 +43704,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 raw = roll_dice(m["damage"])
                 if crit: raw *= 2
                 dmg = max(1, raw + self._pen(m, "dano") + self._mod_magia(m, "dano"))
+                dmg = self._absorver_graca(alvo, dmg)
                 alvo["hp"] = max(0, alvo["hp"] - dmg)
                 await self.gm_say(T("narracao.dominado_ataca_de_dano", monstro=nome_criatura(m), alvo=nome_criatura(alvo), dmg=dmg))
                 if alvo["hp"] <= 0:
@@ -44117,6 +44207,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if not _vinculo_bypass:
                 dano = await self._aplicar_vinculo_maldito_da_dor(
                     alvo, dano, elemento, killer_pid, is_attack=is_attack)
+            dano = self._absorver_graca(alvo, dano)
             self._registrar_dano_combate(alvo, dano, [elemento])
             alvo["hp"] = max(0, alvo["hp"] - dano)
             await self._acordar_se_dormindo(alvo)      # dano acorda quem dorme
@@ -44124,7 +44215,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 await self._player_dies(alvo["id"])
         elif self._eh_refem(alvo):
             self._registrar_dano_combate(alvo, dano, [elemento])
-            alvo["hp"] = max(0, alvo.get("hp", 0) - dano)
+            alvo["hp"] = max(0, alvo.get("hp", 0) - dano)  # sem graça: refém não tem escudo
             if alvo["hp"] <= 0:
                 await self._prisioneiro_morre(alvo)
         else:                                          # monstro
@@ -44134,7 +44225,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             dano = await self._aplicar_vinculo_invertido_lorde(
                 alvo, dano, elemento, killer_pid, is_attack=is_attack)
             self._registrar_dano_combate(alvo, dano, [_NORM_ELEMENTO.get(elemento, elemento)])
-            alvo["hp"] = max(0, alvo["hp"] - dano)
+            alvo["hp"] = max(0, alvo["hp"] - dano)  # sem graça: só monstro
             await self._acordar_se_dormindo(alvo)
             if alvo["hp"] <= 0:
                 await self._monster_dies(alvo, killer_pid)
@@ -46753,7 +46844,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 if salvou:
                     await self.gm_say(
                         T("narracao.esquiva_parcial_d20_12_de_dano", monstro=nome_criatura(m), d20=d20, bonus=bonus, total=total, d=d))
-                m["hp"] = max(0, m["hp"] - d)
+                m["hp"] = max(0, m["hp"] - d)  # sem graça: só monstro
                 if m["hp"] <= 0:
                     await self._monster_dies(m, kp)
 
@@ -46892,7 +46983,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 d2 = max(1, roll_dice(a.get("dano", "1d8")))
                 await self.broadcast({"type": "dice_roll", "die": f"d{faces}", "value": d2,
                                       "label": T("dado.linha"), "damage_type": DMG_LIGHTNING})
-                extra["hp"] = max(0, extra["hp"] - d2)
+                extra["hp"] = max(0, extra["hp"] - d2)  # sem graça: só monstro
                 await self.gm_say(T("narracao.a_linha_eletrica_do_atinge_de_dano", a_nome=nome_criatura(a), extra=nome_criatura(extra), d2=d2))
                 await self._rx_registrar(DMG_LIGHTNING, self._rx_tiles_da(extra), dano=d2, atingidos={extra.get("id")})
                 if extra["hp"] <= 0:
@@ -47522,7 +47613,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 if "vida_atual" in ator:
                     ator["vida_atual"] = max(0, ator["vida_atual"] - d)
                 else:
-                    ator["hp"] = max(0, ator["hp"] - d)
+                    ator["hp"] = max(0, ator["hp"] - d)  # sem graça: só monstro
             await self.gm_say(T("narracao.entrou_na_zona_de_fogo_e_sofre", ator=nome_criatura(ator), d=d))
             if not (self._eh_jogador(ator) or self._eh_refem(ator)) and ator.get("hp", ator.get("vida_atual", 0)) <= 0:
                 if "vida_atual" in ator:
@@ -47692,7 +47783,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self._aplicar_dano_alvo(alvo, dano, DMG_COLD, caster["id"])
         else:
             self._registrar_dano_combate(alvo, dano, [DMG_COLD])
-            alvo["hp"] = max(0, alvo["hp"] - dano)
+            alvo["hp"] = max(0, alvo["hp"] - dano)  # sem graça: só monstro
         await self.gm_say(T("narracao.lanca_raio_congelante_d4_sem_save_em", caster=caster['name'], nd=nd, dano=dano, alvo=nome_criatura(alvo)))
 
         # Fortitude evita a paralisaÃ§Ã£o (nÃ£o o dano). desvantagem: CanalizaÃ§Ã£o
@@ -47827,6 +47918,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         dano = self._apply_damage_types(
             dano_bruto, [DMG_FIRE], alvo, arma,
             attacker_pos=atacante.get("pos"), target_pos=impact_pos)
+        dano = self._absorver_graca(alvo, dano)
         self._registrar_dano_combate(
             alvo, dano, [DMG_FIRE], critical=True, impact_pos=impact_pos)
         if "hp" in alvo:
@@ -47867,7 +47959,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.gm_say(T("narracao.resiste_ao_requiem_nesta_rodada", monstro=nome_criatura(m)))
             return
         dano = roll_dice(f"{n}{st['dado']}")
-        m["hp"] = max(0, m["hp"] - dano)
+        m["hp"] = max(0, m["hp"] - dano)  # sem graça: só monstro
         await self._broadcast_requiem_animation(bardo, "attack", m, damage=dano, attack_ms=680)
         await self.gm_say(T("narracao.o_requiem_final_dilacera", monstro=nome_criatura(m), n=n, st_dado=st['dado'], dano=dano))
         if m["hp"] <= 0:
@@ -48182,7 +48274,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if self._eh_jogador(alvo) or self._eh_refem(alvo):
             await self._aplicar_dano_alvo(alvo, dano, DMG_POISON, m.get("id"))
         else:
-            alvo["hp"] = max(0, alvo.get("hp", 0) - dano)
+            alvo["hp"] = max(0, alvo.get("hp", 0) - dano)  # sem graça: só monstro
         await self.gm_say(T("narracao.sofre_de_dano_adicional_do_veneno", alvo_nome=nome_criatura(alvo), dano=dano))
         if alvo.get("hp", 0) <= 0 and not (self._eh_jogador(alvo) or self._eh_refem(alvo)):
             await self._monster_dies(alvo, m.get("id"))
@@ -48737,7 +48829,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 for m in self.monsters.values():
                     if m.get("hp", 0) > 0 and m.get("pos") == [x, y] and m.get("subtipo") in {"morto_vivo", "abissal"}:
                         dano = roll_dice("1d4")
-                        m["hp"] = max(0, m["hp"] - dano); m["regeneracao_bloqueada"] = True
+                        m["hp"] = max(0, m["hp"] - dano); m["regeneracao_bloqueada"] = True  # sem graça: só monstro
                         await self.gm_say(T("narracao.solo_sagrado_fere_em_de_dano_sagrado", monstro=nome_criatura(m), dano=dano))
                         if m["hp"] <= 0: await self._monster_dies(m, None)
                 z["duracao"] -= 1
@@ -49923,7 +50015,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     await self._aplicar_dano_alvo(
                         criatura, bruto, DMG_WATER, None)
                 else:
-                    criatura["hp"] = max(0, criatura.get("hp", 0) - bruto)
+                    criatura["hp"] = max(0, criatura.get("hp", 0) - bruto)  # sem graça: só monstro
                     if criatura["hp"] <= 0 and criatura.get("id") in self.monsters and self.monsters.get(criatura.get("id")) is criatura:
                         await self._monster_dies(criatura, None)
             await self.broadcast({"type": "dice_roll", "die": "d6", "value": bruto,
@@ -52065,10 +52157,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             alvo["vida_atual"] = 0
             await self._animado_morre(alvo, killer_pid)
         elif self.players.get(alvo.get("id")) is alvo:
-            alvo["hp"] = 0
+            alvo["hp"] = 0  # sem graça: morte instantânea
             await self._player_dies(alvo["id"], force=True)
         elif self.monsters.get(alvo.get("id")) is alvo:
-            alvo["hp"] = 0
+            alvo["hp"] = 0  # sem graça: morte instantânea
             await self._monster_dies(alvo, killer_pid, force=True)
         elif self._eh_refem(alvo):
             await self._prisioneiro_morre(alvo)
@@ -52262,6 +52354,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             dano = self._reduzir_dano_barreira_arcana(alvo, dano, elemento)
             dano = await self._aplicar_vinculo_invertido_lorde(
                 alvo, dano, elemento, killer_pid, is_attack=is_attack)
+        dano = self._absorver_graca(alvo, dano)
         self._registrar_dano_combate(alvo, dano, [elemento])
         alvo["hp"] = max(0, alvo.get("hp", 0) - dano)
         await self._harpia_reagir_dano(alvo, dano, killer_pid)
@@ -55675,7 +55768,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self._aplicar_dano_alvo(target, extra, DMG_PHYSICAL,
                                           m.get("id"), is_attack=True)
         elif target_obj["kind"] == "monster":
-            target["hp"] = max(0, target["hp"] - extra)
+            target["hp"] = max(0, target["hp"] - extra)  # sem graça: só monstro
         else:
             target["vida_atual"] = max(0, target["vida_atual"] - extra)
         await self.gm_say(T("narracao.dilacera_e_causa_de_dano_extra_2", monstro=nome_criatura(m), target_get_name_or_targe=nome_criatura(target), extra=extra))
@@ -59731,6 +59824,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 dmg_alvo = await self._aplicar_vinculo_maldito_da_dor(
                     target, dmg_alvo, tipo_energia or DMG_PHYSICAL,
                     m.get("id"), is_attack=True)
+                dmg_alvo = self._absorver_graca(target, dmg_alvo)
                 self._registrar_dano_combate(
                     target, dmg_alvo, atk_def.get("damage_types", [DMG_PHYSICAL]),
                     critical=crit, impact_pos=target.get("pos"))
@@ -59753,6 +59847,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     dano_r = await self._aplicar_vinculo_maldito_da_dor(
                         richard, dano_r, tipo_energia or DMG_PHYSICAL,
                         m.get("id"), is_attack=True)
+                    dano_r = self._absorver_graca(richard, dano_r)
                     richard["hp"] = max(0, richard["hp"] - dano_r)
                     if richard["hp"] <= 0:
                         await self._player_dies(richard["id"])
@@ -59825,7 +59920,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     target, dmg, atk_def.get("damage_types", [DMG_PHYSICAL]),
                     critical=crit, impact_pos=target.get("pos"),
                     fire_damage_amount=fire_component_resolved)
-                target["hp"] = max(0, target["hp"] - dmg)
+                target["hp"] = max(0, target["hp"] - dmg)  # sem graça: só monstro
                 for extra_raw, extra_type in weapon_extra_components:
                     if target.get("hp", 0) <= 0:
                         break
@@ -59835,7 +59930,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     extra_dmg = await self._aplicar_vinculo_invertido_lorde(
                         target, extra_dmg, extra_type, m.get("id"), is_attack=True)
                     self._registrar_dano_combate(target, extra_dmg, [extra_type])
-                    target["hp"] = max(0, target["hp"] - extra_dmg)
+                    target["hp"] = max(0, target["hp"] - extra_dmg)  # sem graça: só monstro
                 await self._registrar_dano_desbloqueio_metamorfose(m, target, dmg)
                 dano_sofrido = dmg
                 await self.gm_say(
@@ -59854,7 +59949,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 self._registrar_dano_combate(
                     target, dmg, atk_def.get("damage_types", [DMG_PHYSICAL]),
                     critical=crit, impact_pos=target.get("pos"))
-                target["hp"] = max(0, target.get("hp", 0) - dmg)
+                target["hp"] = max(0, target.get("hp", 0) - dmg)  # sem graça: só monstro
                 dano_sofrido = dmg
                 await self.gm_say(
                     T("narracao.em_d20_vs_ca_de_dano_hp_2", monstro=nome_criatura(m), atk_name=atk_name,
@@ -60271,7 +60366,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 # monstros. Eles usam `hp`; somente servos/animados usam
                 # `vida_atual` (o antigo `else` tratava ambos como animados e
                 # causava KeyError ao Soldado estar no raio da granada).
-                alvo["hp"] = max(0, alvo["hp"] - dmg)
+                alvo["hp"] = max(0, alvo["hp"] - dmg)  # sem graça: só monstro
                 if alvo["hp"] <= 0:
                     await self._monster_dies(alvo, None)
             await self.gm_say(T("narracao.sofre_de_dano_3", defn_get_emoji=defn.get('emoji', '💥'), alvo_get_name_alvo_get_n=nome_criatura(alvo), dmg=dmg))
@@ -62113,7 +62208,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             dano = self._apply_damage_types(
                 bruto // 2 if passou else bruto,
                 ability.get("damage_types", [DMG_PHYSICAL]), alvo)
-            alvo["hp"] = max(0, alvo["hp"] - dano)
+            alvo["hp"] = max(0, alvo["hp"] - dano)  # sem graça: só monstro
             if passou:
                 alvo["turbilhao_perde_movimento"] = True
             else:
@@ -62944,7 +63039,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self._aplicar_dano_alvo(preso, dmg, DMG_PHYSICAL,
                                           m.get("id"))
         else:
-            preso["hp"] = max(0, preso["hp"] - dmg)
+            preso["hp"] = max(0, preso["hp"] - dmg)  # sem graça: só monstro
         await self.gm_say(T(narracao, m=nome_criatura(m), a=nome_criatura(preso), d=dmg))
         if preso["hp"] <= 0:
             await self._soltar_agarrado(preso)
@@ -63227,7 +63322,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             captor["_tirano_perde_proximo_ataque"] = True
             interno = roll_dice(ab.get("internal_damage", "2d6"))
             interno = self._apply_damage_types(interno, [DMG_PHYSICAL], captor, None)
-            captor["hp"] = max(0, captor.get("hp", 0) - interno)
+            captor["hp"] = max(0, captor.get("hp", 0) - interno)  # sem graça: só monstro
             await self.gm_say(T("narracao.o_estomago_e_rompido_por_dentro_sofre_de", captor=nome_criatura(captor), interno=interno))
             await self._tirano_cuspir(captor, p, "o estômago foi aberto por dentro")
         return True
@@ -65645,7 +65740,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         await self._aplicar_dano_alvo(alvo, dano, DMG_PHYSICAL,
                                                       m.get("id"))
                     else:
-                        alvo["hp"] = max(0, alvo.get("hp", 0) - dano)
+                        alvo["hp"] = max(0, alvo.get("hp", 0) - dano)  # sem graça: só monstro
                     if passou:
                         alvo["turbilhao_perde_movimento"] = True
                     else:
@@ -66117,7 +66212,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self._aplicar_dano_alvo(alvo, dano, DMG_ACID, None)
             await self.gm_say(T("narracao.sofre_de_dano_hp", alvo_nome=nome_criatura(alvo), dano=dano, elemento="acid", alvo_hp=alvo["hp"], alvo_get_max_hp=alvo.get("max_hp", "?")))
         else:
-            alvo["hp"] = max(0, alvo.get("hp", 0) - dano)
+            alvo["hp"] = max(0, alvo.get("hp", 0) - dano)  # sem graça: só monstro
             await self.gm_say(T("narracao.sofre_de_dano_hp", alvo_nome=nome_criatura(alvo), dano=dano, elemento="acid", alvo_hp=alvo["hp"], alvo_get_max_hp=alvo.get("max_hp", "?")))
             if alvo["hp"] <= 0:
                 if not (self._eh_jogador(alvo) or self._eh_refem(alvo)):
@@ -66175,7 +66270,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self._aplicar_dano_alvo(alvo, dano, DMG_ACID, m.get("id"))
         else:
             self._registrar_dano_combate(alvo, dano, [DMG_ACID])
-            alvo["hp"] = max(0, alvo["hp"] - dano)
+            alvo["hp"] = max(0, alvo["hp"] - dano)  # sem graça: só monstro
         if not passou and dano > 0:
             alvo["_jato_acido_residual"] = max(
                 int(alvo.get("_jato_acido_residual", 0) or 0), dano // 2)
@@ -66971,6 +67066,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         dmg_alvo = self._reduzir_dano_protetor(target, dmg_alvo)
                         dmg_alvo = await self._aplicar_vinculo_maldito_da_dor(
                             target, dmg_alvo, DMG_PHYSICAL, m.get("id"), is_attack=True)
+                        dmg_alvo = self._absorver_graca(target, dmg_alvo)
                         target["hp"] = max(0, target["hp"] - dmg_alvo)
                         await self._retaliacao_cota_ourico(target, m, m)
                         await self.gm_say(
@@ -66984,6 +67080,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                             dano_richard = await self._aplicar_vinculo_maldito_da_dor(
                                 richard, dano_richard, DMG_PHYSICAL,
                                 m.get("id"), is_attack=True)
+                            dano_richard = self._absorver_graca(richard, dano_richard)
                             richard["hp"] = max(0, richard["hp"] - dano_richard)
                             if richard["hp"] <= 0:
                                 await self._player_dies(richard["id"])
@@ -67144,7 +67241,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             m["_ultimo_esforco_monstro_turnos"] = restantes
             return
         m.pop("_ultimo_esforco_monstro_turnos", None)
-        m["hp"] = 0
+        m["hp"] = 0  # sem graça: só monstro
         await self._monster_dies(m, None)
 
     async def _monster_dies(self, m, killer_pid, force=False):
@@ -67772,7 +67869,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if p.get("metamorfose_ativa"):
             await self._reverter_metamorfose(p, T("narracao.motivo_meta.forma_zerou"), morreu=True)
         p["alive"] = False
-        p["hp"] = 0
+        p["hp"] = 0  # sem graça: registro da morte
+        self._encerrar_graca(p)
         p["vinculos_malditos_dor"] = []
         # Registro separado dos cadáveres de monstros: a lápide aparece no
         # tabuleiro, mas nunca pode ser selecionada por Animar Mortos.
@@ -68508,6 +68606,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self.world_adventure_index = indice
         self.dungeon_generated = False
         self._objetivo_concluido = False
+        for pp in self.players.values():
+            self._encerrar_graca(pp)
         self._emendando = True    # suprime os resets "por masmorra nova" (ver enter_dungeon)
         self._apagar_foto()       # a etapa anterior acabou; a nova grava na 1ª virada
         await self.gm_say(T("narracao.sem_descanso_o_grupo_avanca_direto_para", indice_1=indice + 1, len_stages=len(stages), adventure_get_nome_avent=nome_criatura(adventure)))
