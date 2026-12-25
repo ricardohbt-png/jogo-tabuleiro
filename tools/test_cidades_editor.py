@@ -49,6 +49,17 @@ def reset_mundo():
     S._aplicar_estado_cidades([], {}, [], None)
     S._sincronizar_cidades_derivadas()
 
+def viajar_sem_emboscada(sala, destino):
+    """A estrada sorteia emboscada (10% ou mais): aqui o sorteio é fixo, senão o
+    teste falhava de vez em quando."""
+    sorteio = S.random.random
+    S.random.random = lambda: 0.99
+    try:
+        asyncio.run(sala.handle_world_travel("p1", destino))
+    finally:
+        S.random.random = sorteio
+
+
 def _rodar_verificacoes():
     print("\n[1] Criar cidade")
     reset_mundo()
@@ -148,7 +159,7 @@ def _rodar_verificacoes():
     heroi = S.make_player("p1", "Victor", "warrior", 0)
     heroi["fome"], heroi["sede"] = 20, 20
     sala.players["p1"] = heroi
-    asyncio.run(sala.handle_world_travel("p1", "porto_negro"))
+    viajar_sem_emboscada(sala, "porto_negro")
     check("viajou para a cidade nova", sala.world_location == "porto_negro")
     check("não gastou fome", heroi["fome"] == 20)
     check("não gastou sede", heroi["sede"] == 20)
@@ -159,7 +170,7 @@ def _rodar_verificacoes():
                               [{"from": "alva_e_luz", "to": "porto_negro", "fome": 5, "sede": 3}])
     S._sincronizar_cidades_derivadas()
     sala.world_location = "alva_e_luz"; heroi["fome"], heroi["sede"] = 20, 20
-    asyncio.run(sala.handle_world_travel("p1", "porto_negro"))
+    viajar_sem_emboscada(sala, "porto_negro")
     check("custo de fome debitado", heroi["fome"] == 15)
     check("custo de sede debitado", heroi["sede"] == 17)
     enviados.clear()
