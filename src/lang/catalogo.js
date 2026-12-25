@@ -1006,6 +1006,14 @@ window.LANG_CATALOGO = {
     "en": "Formula: Gas Chamber",
     "pt": "Fórmula: Câmara de Gás"
   },
+  "cat.guilda.ladino_beijo_vibora.desc": {
+    "en": "On a Sneak Attack with a poisoned weapon, the target rolls against the poison with disadvantage (two dice, the worse counts).",
+    "pt": "No Ataque Furtivo com arma envenenada, o alvo testa o veneno com desvantagem (dois dados, vale o pior)."
+  },
+  "cat.guilda.ladino_beijo_vibora.nome": {
+    "en": "Viper's Kiss",
+    "pt": "Beijo da Víbora"
+  },
   "cat.guilda.ladino_desarme_2.desc": {
     "en": "+2 to the chance of disarming traps.",
     "pt": "+2 na chance de desarmar armadilhas."
