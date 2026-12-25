@@ -70,6 +70,11 @@ class Ofuscamento(unittest.TestCase):
             self.assertEqual(r._esplendor_atk_pen(monstro((6, 6))), -bonus)
             self.assertEqual(r._esplendor_atk_pen(monstro((7, 5))), 0)
 
+    def test_monstro_sem_posicao_nao_quebra(self):
+        r, _ = sala()
+        self.assertEqual(r._esplendor_atk_pen({"id": "x", "type": "goblin"}), 0)
+        self.assertFalse(r._esplendor_revela({"id": "x", "invisivel_sombras": True}))
+
     def test_criatura_grande_conta_qualquer_casa(self):
         r, _ = sala()
         self.assertEqual(r._esplendor_atk_pen(monstro((3, 3), size=[2, 2])), -2)

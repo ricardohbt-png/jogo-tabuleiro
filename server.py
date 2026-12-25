@@ -52323,6 +52323,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
     def _esplendor_atk_pen(self, m):
         """Ofuscamento: inimigo encostado (8 casas) no paladino aceso perde 1 ou 2 no acerto."""
+        if not m.get("pos"):
+            return 0
         pior = 0
         casas = self._monster_tiles(m)
         for p in self.players.values():
@@ -52334,7 +52336,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
     def _esplendor_revela(self, monstro):
         """A luz revela criaturas ocultas a até 3 casas, com linha de visão, sem quebrar a ocultação."""
-        if (not monstro or monstro.get("class_id")
+        if (not monstro or not monstro.get("pos") or monstro.get("class_id")
                 or not (self._ocultacao_completa(monstro) or monstro.get("oculto_sombras"))):
             return False
         for p in self.players.values():
