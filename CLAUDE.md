@@ -1985,6 +1985,10 @@ Especialização da Guilda `bardo_balada_herois` (Bardo, 300 moedas, requer Can�
 
 Especializações da Guilda do Bardo que só valem com a Canção Heroica ativa: **Verso Ferino** (200, requer Provocação II): o provocado sofre 1d6 sônico a cada ataque que faz (`_verso_ferino`, nos dois caminhos de ataque); **Desafino** (350, requer Provocação III): o provocado perde habilidades não passivas e magias (`_sem_poderes` no turno da IA, recusa no controle manual); **Coro do Escárnio** (300, requer Provocação II): a Provocação alcança também os demais inimigos a 3 casas, que testam Vontade (CD 8 + mod DES), recarga 8 (`_coro_do_escarnio`). As três se somam. **Ataque de monstro novo: chame `_verso_ferino`.** Item de outra linha como requisito leva `requer_outra_linha`. Teste: `python -X utf8 tools/test_provocacao_cantada.py`.
 
+### Graça Transbordante (2026-12-25)
+
+Especialização da Guilda `clerigo_graca_transbordante` (Clérigo, 250 moedas, requer Cura III). O que a Cura ou a Cura em Massa passaria da vida máxima vira escudo (`_conceder_graca`): teto de metade da vida máxima do protegido, não acumula (fica o maior), dura até o começo do 2º turno seguinte dele (`GRACA_TURNOS`, `_tique_graca`), some ao morrer, sair pela escada, voltar à cidade ou emendar etapa. **O escudo é o ÚLTIMO passo antes de tirar PV de herói: toda linha que subtrai `hp` chama `dano = self._absorver_graca(alvo, dano)` antes, ou leva o comentário `# sem graça: <motivo>`** (o teste varre o código por AST e cobra). Cliente: `graca_escudo` do `game_state` desenha a bolha em 2D/3D, a faixa na barra de vida (`renderHeroVitals`), o status e a prévia na mira (`GS.previsaoGraca`, espelho sem a maldição Tocado pela Morte); o evento `spell_animation` `graca` (`hit`/`break`) só pisca a bolha e sobe o "-N". Testes: `python -X utf8 tools/test_graca_transbordante.py` e `node tools/test_graca_cliente.js`.
+
 ## Visão Geral
 
 ### Rumores (2026-12-18)

@@ -94,6 +94,7 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   mago_reviver_3: 'assets/habilidades/animar_mortos_vivos.png',
   clerigo_cura_2: 'assets/habilidades/cura.png',
   clerigo_cura_3: 'assets/habilidades/cura.png',
+  clerigo_graca_transbordante: 'assets/habilidades/cura.png',
   clerigo_massa_2: 'assets/habilidades/cura_em_massa.png',
   clerigo_massa_3: 'assets/habilidades/cura_em_massa.png',
   clerigo_purif_2: 'assets/habilidades/purificar.png',
@@ -9292,6 +9293,189 @@ function _updateEsplendorFx3D(now){
   }
 }
 
+// ── Graça Transbordante: bolha branco-dourada com o valor do escudo ──
+// Só visual: o valor vem de `player.graca_escudo`; os eventos `graca` apenas
+// piscam a bolha, sobem o "-N" e dizem se ela se partiu ou só venceu o prazo.
+const _gracaGolpes = new Map();      // id do herói → {at, fase, absorvido}
+const GRACA_FLASH_MS = 450, GRACA_SAIDA_MS = 650, GRACA_NUMERO_MS = 900;
+function _receberAnimacaoGraca(msg){
+  if(msg?.spell_id !== 'graca') return;
+  _gracaGolpes.set(String(msg.target_id), {at:performance.now(), fase:msg.phase,
+    absorvido:Math.max(0, Number(msg.absorbed) || 0)});
+  _tocarSomBarreiraHit();
+  if(!mode3D && GS.gameState) renderMap(GS.gameState);
+}
+const _gracaFx3D = new Set();
+let _gracaTex = null;
+function _gracaTexturas(T){
+  if(_gracaTex) return _gracaTex;
+  const tela = (desenhar) => {
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    desenhar(c.getContext('2d'));
+    return new T.CanvasTexture(c);
+  };
+  const bolha = tela(x => {
+    const g = x.createRadialGradient(64, 64, 20, 64, 64, 62);
+    g.addColorStop(0, 'rgba(255,252,235,0.03)');
+    g.addColorStop(0.72, 'rgba(255,236,170,0.20)');
+    g.addColorStop(0.90, 'rgba(255,214,95,0.85)');
+    g.addColorStop(0.96, 'rgba(255,250,225,0.95)');
+    g.addColorStop(1, 'rgba(255,214,95,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  });
+  const brilho = tela(x => {
+    const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.35, 'rgba(255,224,120,0.85)');
+    g.addColorStop(1, 'rgba(255,200,60,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  });
+  return (_gracaTex = {bolha, brilho});
+}
+function _gracaRotulo(T, sprite, texto, cor){
+  if(sprite.userData.texto === texto) return;
+  sprite.userData.texto = texto;
+  const c = document.createElement('canvas'); c.width = 192; c.height = 64;
+  const x = c.getContext('2d');
+  x.font = 'bold 40px Cinzel, serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.lineWidth = 8; x.strokeStyle = 'rgba(30,18,0,0.95)'; x.strokeText(texto, 96, 34);
+  x.fillStyle = cor; x.fillText(texto, 96, 34);
+  sprite.material.map?.dispose();
+  sprite.material.map = new T.CanvasTexture(c);
+  sprite.material.needsUpdate = true;
+}
+function _makeGracaFx3D(id){
+  const T = g3.T, tex = _gracaTexturas(T);
+  const grp = new T.Group();
+  grp.userData = {id, valor:0, criadoEm:performance.now(), saindoEm:0};
+  const sprite = (map, papel, extra) => {
+    const s = new T.Sprite(new T.SpriteMaterial(Object.assign(
+      {map, transparent:true, depthWrite:false, toneMapped:false}, extra || {})));
+    s.userData.papel = papel; grp.add(s); return s;
+  };
+  sprite(tex.bolha, 'bolha');
+  for(let i = 0; i < 6; i++) sprite(tex.brilho, 'brilho').userData.indice = i;
+  sprite(null, 'rotulo', {depthTest:false}).scale.set(0.9, 0.3, 1);
+  const numero = sprite(null, 'numero', {depthTest:false});
+  numero.scale.set(0.9, 0.3, 1); numero.visible = false;
+  _gracaFx3D.add(grp);
+  return grp;
+}
+function _descartarGracaFx3D(grp){
+  grp.parent?.remove(grp);
+  _gracaFx3D.delete(grp);
+  grp.children.forEach(o => {
+    if(o.userData.papel === 'rotulo' || o.userData.papel === 'numero') o.material.map?.dispose();
+    o.material.dispose();
+  });
+}
+function _sincronizarGraca3D(fig, id, valor){
+  if(!fig) return;
+  let fx = fig.userData.gracaFx;
+  if(fx && !_gracaFx3D.has(fx)) fx = fig.userData.gracaFx = null;
+  if(valor > 0){
+    if(!fx){ fx = fig.userData.gracaFx = _makeGracaFx3D(String(id)); fig.add(fx); }
+    fx.userData.valor = valor; fx.userData.saindoEm = 0;
+  } else if(fx && !fx.userData.saindoEm){
+    fx.userData.saindoEm = performance.now();
+  }
+}
+function _updateGracaFx3D(now){
+  if(!_gracaFx3D.size || !g3 || !g3.scene) return;
+  for(const grp of [..._gracaFx3D]){
+    let raiz = grp; while(raiz.parent) raiz = raiz.parent;
+    if(raiz !== g3.scene){
+      if(now - grp.userData.criadoEm > 1000) _descartarGracaFx3D(grp);
+      continue;
+    }
+    const d = grp.userData, golpe = _gracaGolpes.get(d.id);
+    const desde = golpe ? now - golpe.at : Infinity;
+    const flash = desde < GRACA_FLASH_MS ? 1 - desde / GRACA_FLASH_MS : 0;
+    const saida = d.saindoEm ? Math.min(1, (now - d.saindoEm) / GRACA_SAIDA_MS) : 0;
+    if(saida >= 1){ _descartarGracaFx3D(grp); continue; }
+    const partiu = d.saindoEm && golpe?.fase === 'break' && desde < 2000;
+    const pulso = 0.5 + 0.5 * Math.sin(now * 0.004);
+    for(const o of grp.children){
+      const papel = o.userData.papel;
+      if(papel === 'bolha'){
+        const s = 1.45 + 0.07 * pulso + flash * 0.25 + saida * (partiu ? 0.5 : -0.3);
+        o.position.set(0, 0.72, 0); o.scale.set(s, s * 1.12, 1);
+        o.material.opacity = (0.62 + 0.18 * pulso + flash * 0.2) * (1 - saida);
+      } else if(papel === 'brilho'){
+        const i = o.userData.indice, a = now * 0.0016 + i * Math.PI / 3;
+        const r = 0.6 + (partiu ? saida * 0.9 : 0);
+        o.position.set(Math.cos(a) * r, 0.72 + Math.sin(a * 1.7 + i) * 0.42 - (partiu ? saida * 0.4 : 0), Math.sin(a) * r);
+        const s = 0.13 + 0.05 * Math.sin(now * 0.009 + i) + flash * 0.08;
+        o.scale.set(s, s, 1);
+        o.material.opacity = 1 - saida;
+      } else if(papel === 'rotulo'){
+        _gracaRotulo(g3.T, o, `🛡 ${d.valor}`, '#ffe9a8');
+        o.position.set(0, 0.22, 0);   // aos pés: acima da cabeça fica a seta da vez
+        o.visible = !d.saindoEm;
+      } else {
+        const ver = golpe && golpe.absorvido > 0 && desde < GRACA_NUMERO_MS;
+        o.visible = !!ver;
+        if(ver){
+          const u = desde / GRACA_NUMERO_MS;
+          _gracaRotulo(g3.T, o, `-${golpe.absorvido}`, '#fff6cf');
+          o.position.set(0, 1.25 + u * 0.7, 0);
+          o.material.opacity = 1 - u * u;
+        }
+      }
+    }
+  }
+}
+function _desenharGracaPeao2D(ctx, cx, cy, larg, now, id, valor){
+  const golpe = _gracaGolpes.get(String(id));
+  const desde = golpe ? now - golpe.at : Infinity;
+  const partindo = !(valor > 0) && golpe?.fase === 'break' && desde < GRACA_SAIDA_MS;
+  const numero = golpe && golpe.absorvido > 0 && desde < GRACA_NUMERO_MS;
+  if(!(valor > 0) && !partindo && !numero) return;
+  const flash = desde < GRACA_FLASH_MS ? 1 - desde / GRACA_FLASH_MS : 0;
+  const pulso = 0.5 + 0.5 * Math.sin(now * 0.004);
+  const saida = partindo ? desde / GRACA_SAIDA_MS : 0;
+  const rx = larg * (0.62 + 0.03 * pulso + flash * 0.1 + saida * 0.25), ry = rx * 1.08;
+  ctx.save();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if(valor > 0 || partindo){
+    ctx.globalAlpha = 1 - saida;
+    const g = ctx.createRadialGradient(cx, cy, rx * 0.35, cx, cy, ry);
+    g.addColorStop(0, 'rgba(255,252,235,0.02)');
+    g.addColorStop(1, `rgba(255,224,130,${0.30 + flash * 0.3})`);
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+    // Orla escura sob a dourada: sem ela o ouro some sobre piso claro.
+    for(const [cor, esp] of [['rgba(80,52,0,0.7)', 0.06], [flash ? '#ffffff' : '#ffd96a', 0.03]]){
+      ctx.strokeStyle = cor; ctx.lineWidth = Math.max(1.5, larg * esp);
+      ctx.setLineDash(partindo ? [larg * 0.14, larg * 0.14] : []);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#fff6cf';
+    for(let i = 0; i < 3; i++){
+      const a = now * 0.0018 + i * Math.PI * 2 / 3;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, Math.max(1.5, larg * 0.045), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+  const texto = (s, y, cor, x = cx) => {
+    ctx.font = `bold ${Math.max(10, Math.round(larg * 0.26))}px monospace`;
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(30,18,0,0.95)'; ctx.strokeText(s, x, y);
+    ctx.fillStyle = cor; ctx.fillText(s, x, y);
+  };
+  // no canto: embaixo o nome do herói cobriria o número
+  if(valor > 0) texto(`🛡${valor}`, cy - ry * 0.55, '#ffe9a8', cx + rx * 0.85);
+  if(numero){
+    const u = desde / GRACA_NUMERO_MS;
+    ctx.globalAlpha = 1 - u * u;
+    texto(`-${golpe.absorvido}`, cy - ry - u * larg * 0.35, '#fff6cf');
+  }
+  ctx.restore();
+  _agendarChamas2D();
+}
+
 function _desenharEsplendorPeao2D(ctx, cx, baseY, larg, now, nivel){
   const pleno = nivel >= 2;
   const pulso = 0.5 + 0.5 * Math.sin(now * 0.0032);
@@ -14729,6 +14913,8 @@ function renderMap(state){
     if(_playerVortexPreso) ctx.restore();
     if(Number(p.esplendor_celestial) > 0 && !_invisP)
       _desenharEsplendorPeao2D(ctx, cx, cy + CELL * 0.36, CELL * 0.8, performance.now(), Number(p.esplendor_celestial));
+    if(!_invisP)
+      _desenharGracaPeao2D(ctx, cx, cy - CELL * 0.1, CELL * 0.8, performance.now(), p.id, Number(p.graca_escudo) || 0);
     if(_estaParalisado(p) && !_invisP)
       _desenharGeadaPeao2D(ctx, cx, cy + CELL * 0.36, CELL * 0.8, performance.now(), _semente2D(p.id));
     if(_queimando(p) && !_invisP)
@@ -22677,7 +22863,8 @@ const _ALIADO_HABILIDADES = {
         modo.manto, recarga > 0, () => { modo.manto = !modo.manto; });
     },
     descricao: (modo, me, alvo) =>
-      `${modo.dados}d8${_bonusTexto(me.int_)} · ${_curaTextoCusto(modo.plano.custos[alvo.nivel])} · PV ${alvo.hp}/${alvo.max_hp}`,
+      `${modo.dados}d8${_bonusTexto(me.int_)} · ${_curaTextoCusto(modo.plano.custos[alvo.nivel])} · PV ${alvo.hp}/${alvo.max_hp}`
+      + _textoPrevisaoGraca(me, alvo, modo.dados),
     enviar: (modo, alvo) => send({ type:'cura', target_id:alvo.id, num_dados:modo.dados, alcance_extra:alvo.nivel,
       usar_manto_misericordia_cura:modo.manto }),
   },
@@ -23062,6 +23249,13 @@ function _aliadoBarra(){
 function _aliadosEm(tx, ty){
   const casa = `${tx},${ty}`;
   return (window._modoAliado?.plano?.alvos || []).filter(a => a.corpo ? a.corpo.includes(casa) : a.casa === casa);
+}
+
+function _textoPrevisaoGraca(me, alvo, dados){
+  const prev = GS.previsaoGraca(me, alvo, dados);
+  if(!prev || !(prev.max > 0)) return '';
+  const n = prev.min === prev.max ? String(prev.max) : `${prev.min}–${prev.max}`;
+  return ` · 🛡️ ${t('ui.cura_mira.escudo_previsto', {n})}`;
 }
 
 function _aliadoDescricao(alvo, quantos){
@@ -30202,11 +30396,12 @@ window._renderAcoesExplicacaoHTML = _renderAcoesExplicacaoHTML;
 function renderHeroVitals(hero, {guide = false, completa = true} = {}){
   const hp = Math.max(0, Number(hero.hp) || 0);
   const max = Math.max(1, Number(hero.max_hp) || 1);
+  const escudo = Math.max(0, Number(hero.graca_escudo) || 0);
   return `<div class="bars">
     <div class="bar-row"${guide ? ' data-guia="hud:vida"' : ''}>
       <span class="bar-label">HP</span>
-      <div class="bar-bg"><div class="bar-fill hp" style="width:${Math.min(100, hp / max * 100)}%"></div></div>
-      <span class="bar-val">${hp}/${max}</span>
+      <div class="bar-bg${escudo ? ' com-graca' : ''}"><div class="bar-fill hp" style="width:${Math.min(100, hp / max * 100)}%"></div>${escudo ? `<div class="bar-graca" style="width:${Math.min(100, escudo / max * 100)}%"></div>` : ''}</div>
+      <span class="bar-val">${hp}/${max}${escudo ? ` <b class="val-graca">🛡️${escudo}</b>` : ''}</span>
     </div>
     <div class="survival-bars">${renderBarrasSobrevivencia(hero, {mostrarSede:completa})}</div>
   </div>`;
@@ -34897,6 +35092,8 @@ function _modificadoresTemporariosStatus(p){
   const maldicaoCorpoPesado = Number(p.maldicao_corpo_pesado_rodadas || 0);
   if(maldicaoCorpoPesado > 0)
     addRestante(S('maldicao_corpo_pesado'), S('maldicao_corpo_pesado_ef'), maldicaoCorpoPesado);
+  if(Number(p.graca_escudo || 0) > 0)
+    add(S('graca'), S('graca_ef', {n: Number(p.graca_escudo), r: Number(p.graca_turnos || 0)}));
   if(Number(p.barreira_arcana_rodadas || 0) > 0){
     add(S('barreira_arcana'), S('barreira_arcana_ef', {
       n: Number(p.barreira_arcana_reducao || 0), r: Number(p.barreira_arcana_rodadas)}));
@@ -54328,6 +54525,7 @@ function startLoop3D(){
     _updateSombras3D(now);
     _updateChamasFx3D(now);
     _updateEsplendorFx3D(now);
+    _updateGracaFx3D(now);
     _syncLootBadges3D();
     _updateAchados3D(now);
     _updateCongelamentoFx3D(now);
@@ -57513,7 +57711,7 @@ function renderMap3D(state){
   // luzes força o Three.js a recompilar shaders (travadas perceptíveis).
   const gamepadAttackTarget3D = _gamepadSelectedAttackTarget(state);
   const entitySig = JSON.stringify([
-    state.players.map(p => [p.id, p.pos, p.altura, p.alive, p.color, p.class_id, p.pawn_override, !!p.metamorfose_ativa, p.metamorfose_forma_type, p.bau_engolido, p.fosso_oculto, !!p.invisivel_magico, !!p.petrificado, _estaParalisado(p), _invisibilidadeAnimAtiva(p.id), _queimando(p), Number(p.esplendor_celestial) || 0,
+    state.players.map(p => [p.id, p.pos, p.altura, p.alive, p.color, p.class_id, p.pawn_override, !!p.metamorfose_ativa, p.metamorfose_forma_type, p.bau_engolido, p.fosso_oculto, !!p.invisivel_magico, !!p.petrificado, _estaParalisado(p), _invisibilidadeAnimAtiva(p.id), _queimando(p), Number(p.esplendor_celestial) || 0, Number(p.graca_escudo) || 0,
       p.acido_residual > 0, (p.efeitos_veneno||[]).length > 0,
       (p.animados||[]).map(a => [a.id, a.pos, a.vida_atual, a.tipo, a.image, a.porte, a.size, a.oriented, a.facing])]),
     state.monsters.map(m => [m.id, m.type, m.pos, m.hp, m.image, _monstroOcultadoParaJogador(m), !!m.metamorfose_ativa, m.metamorfose_forma_type, m.vscale, m.size, !!m.oriented, !!m.fill_footprint_3d, m.facing, _queimando(m), _estaParalisado(m),
@@ -57657,6 +57855,7 @@ function renderMap3D(state){
     // Metamorfoseado: a direção mora no modelo de monstro, como num monstro.
     if(formaVisual) _setMonsterMeshFacing3D(_figInvis, p.facing);
     _sincronizarEsplendor3D(_figInvis, Number(p.esplendor_celestial) || 0);
+    _sincronizarGraca3D(_figInvis, p.id, Number(p.graca_escudo) || 0);
     _figInvis.userData.magicalInvisible = !!p.invisivel_magico || _invisibilidadeAnimAtiva(p.id);
     _figInvis.userData.whirlpoolTrapped = !!(p.rodamoinho_preso || p.rodamoinho_profundo_preso);
   }
@@ -66819,6 +67018,7 @@ const _spellAnimationReceivers = [
   _receberAnimacaoSilencio,
   _receberAnimacaoMedo,
   _receberAnimacaoBarreira,
+  _receberAnimacaoGraca,
   _receberAnimacaoGuardaMaxima,
   _receberAnimacaoMaldicao,
   _receberAnimacaoInvisibilidade,
