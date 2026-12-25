@@ -1959,6 +1959,10 @@ A janela de condição (queda e Metamorfose chegam por broadcast) só abre quand
 
 `cerca_reta`, `cerca_curva` e `porteira_fechada` são objetos **baixos** (sem `alto`): barram o passo, mas não a visão nem o tiro; quem ataca através delas enfrenta a meia cobertura (+2 CA), e passar voando por cima pede 1 quadrado de altura. Teste: `python -X utf8 tools/test_cercas_visao.py`.
 
+### Lição da hostilidade: foco e vida (2026-12-24)
+
+Na sala 46 do Campo, o rato e o escorpião (`autonomous_hostility`) atacam só um ao outro e não comparam com os heróis; quem for atacado por um herói (ou servo) deixa a luta e volta a agir normalmente, o outro continua. Cada colocação de monstro aceita `hp` (vida própria no mapa, preservada pelo editor): rato 12 e escorpião 8, para o rato sobreviver aos primeiros golpes e a Granada Superior poder terminar os dois. Teste: `python -X utf8 tools/test_hostilidade_foco.py`.
+
 ## Visão Geral
 
 ### Rumores (2026-12-18)
