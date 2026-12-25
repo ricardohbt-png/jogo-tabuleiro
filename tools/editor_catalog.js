@@ -9533,6 +9533,14 @@ window.EDITOR_CATALOG = {
           "name": "Guerreiro da Luz III",
           "icon": "💡",
           "description": "Mantém 4 atributos ativos; com Visão, detecta armadilhas em raio 3."
+        },
+        {
+          "id": "paladino_esplendor",
+          "level": 4,
+          "requires": "paladino_luz_3",
+          "name": "Esplendor Celestial",
+          "icon": "🌟",
+          "description": "Com os 4 atributos do Guerreiro da Luz ativos, uma luz revela inimigos ocultos a até 3 casas e ofusca os encostados: -1 no acerto com tudo em +1, -2 com tudo em +2."
         }
       ]
     },
@@ -10137,6 +10145,17 @@ window.EDITOR_CATALOG = {
       "name": "Guerreiro da Luz III",
       "icon": "✦",
       "descricao": "Mantém 4 atributos ativos; com Visão, detecta armadilhas em raio 3.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_paladino_esplendor",
+      "source": "guilda",
+      "source_id": "paladino_esplendor",
+      "name": "Esplendor Celestial",
+      "icon": "✦",
+      "descricao": "Com os 4 atributos do Guerreiro da Luz ativos, uma luz revela inimigos ocultos a até 3 casas e ofusca os encostados: -1 no acerto com tudo em +1, -2 com tudo em +2.",
       "action_type": "passiva",
       "monster_effect": "passiva_combate",
       "guild_category": "especializacao"

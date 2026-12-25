@@ -5137,6 +5137,13 @@ GUILD_CATALOG = {
         "preco": 200, "nome": "Guerreiro da Luz III", "icon": "💡",
         "desc": "Mantém 4 atributos ativos; com Visão, detecta armadilhas em raio 3.",
     },
+    "paladino_esplendor": {
+        "id": "paladino_esplendor", "categoria": "especializacao", "classe": "paladin",
+        "linha": "paladino_luz", "nivel": 4, "requer": "paladino_luz_3", "exclusiva": False,
+        "preco": 300, "nome": "Esplendor Celestial", "icon": "🌟",
+        "desc": "Com os 4 atributos do Guerreiro da Luz ativos, uma luz revela inimigos ocultos a até 3 casas "
+                "e ofusca os encostados: -1 no acerto com tudo em +1, -2 com tudo em +2.",
+    },
     "paladino_defensor_2": {
         "id": "paladino_defensor_2", "categoria": "especializacao", "classe": "paladin",
         "linha": "paladino_defensor", "nivel": 2, "requer": None, "exclusiva": False,
@@ -5237,6 +5244,9 @@ def tem_espec(player, espec_id):
     if espec_id in player.get("guild_owned", {}).get("especializacoes", []):
         return True
     return f"guild_{espec_id}" in _habilidades_concedidas(player)
+
+ESPLENDOR_RAIO = 3     # casas reveladas pela luz do Esplendor Celestial
+
 
 def tem_tecnica_equipada(player, tecnica_id):
     """True se a técnica está no 4º slot equipado do jogador (normal ou exclusiva)
@@ -43348,7 +43358,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if self._cardinal_adjacent(m["pos"], alvo["pos"]):
             m_atk = m["atk_bonus"] + self._pen(m, "ataque") + self._mod_magia(m, "ataque") \
                     + self._consumir_penalidade_vinculo_dor(m)
-            hit, roll, total, crit = d20_attack(m_atk, alvo["ac"] + self._mod_magia(alvo, "ca"))
+            hit, roll, total, crit = d20_attack(m_atk + self._esplendor_atk_pen(m), alvo["ac"] + self._mod_magia(alvo, "ca"))
             await self.broadcast({"type": "dice_roll", "die": "d20", "value": roll,
                                   "label": T("dado.dominado", nome=nome_criatura(m)), "hit": hit, "crit": crit})
             if hit:
@@ -52311,8 +52321,47 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_oculto_nas_sombras")})
         return True
 
+    def _esplendor_nivel(self, p):
+        """Esplendor Celestial: 0 apagado, 1 tênue (quatro atributos em +1), 2 pleno (todos em +2)."""
+        if (not p or not p.get("alive") or p.get("fora_masmorra")
+                or not p.get("guerreiro_luz_ativo") or not tem_espec(p, "paladino_esplendor")):
+            return 0
+        bonus = p.get("guerreiro_luz_bonus") or {}
+        menor = min(int(bonus.get(k, 0) or 0) for k in ("visao", "ataque", "dano", "ca"))
+        return max(0, min(2, menor))
+
+    def _esplendor_atk_pen(self, m):
+        """Ofuscamento: inimigo encostado (8 casas) no paladino aceso perde 1 ou 2 no acerto."""
+        if not m.get("pos"):
+            return 0
+        pior = 0
+        casas = self._monster_tiles(m)
+        for p in self.players.values():
+            nivel = self._esplendor_nivel(p)
+            if nivel > pior and any(max(abs(x - p["pos"][0]), abs(y - p["pos"][1])) <= 1
+                                    for x, y in casas):
+                pior = nivel
+        return -pior
+
+    def _esplendor_revela(self, monstro):
+        """A luz revela criaturas ocultas a até 3 casas, com linha de visão, sem quebrar a ocultação."""
+        if (not monstro or not monstro.get("pos") or monstro.get("class_id")
+                or not (self._ocultacao_completa(monstro) or monstro.get("oculto_sombras"))):
+            return False
+        for p in self.players.values():
+            if not self._esplendor_nivel(p):
+                continue
+            pos = p["pos"]
+            if any(max(abs(x - pos[0]), abs(y - pos[1])) <= ESPLENDOR_RAIO
+                   and self._tem_linha_de_visao(pos, [x, y])
+                   for x, y in self._monster_tiles(monstro)):
+                return True
+        return False
+
     def _lampada_vigilia_arcana_revela_monstro(self, monstro):
-        """Revela monstros ocultos no raio da Lâmpada ativa ou de um Círio equipado."""
+        """Revela monstros ocultos pelo Esplendor Celestial, pela Lâmpada ativa ou por um Círio equipado."""
+        if self._esplendor_revela(monstro):
+            return True
         if not monstro or not monstro.get("invisivel_sombras"):
             return False
         rodada = int(self.round_num or 1)
@@ -59127,6 +59176,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                  + self._sombras_atk_bonus(m, target)               # Ataque das Sombras (+2)
                  + self._luz_atk_pen(m)                             # Fraqueza de Luz (-2 sob luz direta)
                  + self._acorde_atk_pen(m)                          # Tambor RÃºnico: -1 (sucesso no Acorde)
+                 + self._esplendor_atk_pen(m)                       # Esplendor Celestial (ofuscado)
                  + self._furia_ataque_bonus(m)
                   + self._ciclope_furia_ataque(m)
                   + self._ciclope_cercado_bonus(m)
@@ -65902,7 +65952,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.gm_say(T("narracao.varre_a_cauda_pela_retaguarda", monstro=nome_criatura(m)))
         for tobj in alvos:
             vitima = tobj["obj"]
-            hit, roll, total, crit = d20_attack(atk, self._player_effective_ac(vitima, m))
+            hit, roll, total, crit = d20_attack(atk + self._esplendor_atk_pen(m), self._player_effective_ac(vitima, m))
             if not hit:
                 continue
             dano = self._apply_damage_types(roll_dice(dano_expr) * (2 if crit else 1), [DMG_PHYSICAL], vitima)
@@ -66601,7 +66651,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                          + self._cancao_monstro_bonus(m, "acerto")
                          + self._consumir_penalidade_vinculo_dor(m)
                          + self._privacao_monstro_penalidade(m, "ataque")
-                         + self._acorde_atk_pen(m))  # AmaldiÃ§oar / Desnutrição / Tambor RÃºnico
+                         + self._acorde_atk_pen(m) + self._esplendor_atk_pen(m))  # AmaldiÃ§oar / Desnutrição / Tambor RÃºnico
                 if flash_attack_penalty:
                     m_atk -= flash_attack_penalty
                 # Desvantagem: ProvocaÃ§Ã£o OU atacar Ã s cegas na escuridÃ£o. Vantagem: ver na escuridÃ£o.
@@ -68612,7 +68662,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if m["hp"] <= 0:
                 continue
             if max(abs(m["pos"][0] - pr["pos"][0]), abs(m["pos"][1] - pr["pos"][1])) <= 1:
-                hit, _roll, _total, _crit = d20_attack(m.get("atk_bonus", 0), pr.get("ac", PRIS_AC))
+                hit, _roll, _total, _crit = d20_attack(m.get("atk_bonus", 0) + self._esplendor_atk_pen(m), pr.get("ac", PRIS_AC))
                 if not hit:
                     await self.gm_say(T("narracao.o_prisioneiro_esquiva_de_um_monstro"))
                     continue
@@ -69469,6 +69519,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             protegido = self._protetor_target(p.get("protetor_alvo"))
             if self._eh_refem(protegido):   # foto antiga guardava o apelido: manda o id
                 snapshot["protetor_alvo"] = protegido.get("id")
+            snapshot["esplendor_celestial"] = self._esplendor_nivel(p)
             players_state.append(snapshot)
         players_state.extend(dict(a, initiative=0) for a in self.training_allies.values())
         _alvos_hostis = self._alvos_hostis_para_monstros()
