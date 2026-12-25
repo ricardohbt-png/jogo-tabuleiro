@@ -1977,6 +1977,10 @@ Especialização da Guilda `paladino_juizo_solar` (Paladino, 300 moedas, requer 
 
 `tecnica_sangue_frio` é automática (equipada no 4º slot, sem botão): o primeiro ataque com arma do herói que errar é rolado de novo, custa 2🍖/2💧 nesse momento e entra em recarga por 8 rodadas; sem recursos não dispara. O dado que errou aparece como descartado. Ganchos (`_sangue_frio`): ataque principal, mão secundária, Disparo Duplo, besta repetidora, arremesso de arma, Ataque Giratório e a lança da Descarga em Linha; reações fora do turno e consumíveis arremessados ficam de fora. **Ataque novo com arma: chame `_sangue_frio` logo após rolar.** Teste: `python -X utf8 tools/test_sangue_frio.py`.
 
+### Balada dos Heróis (2026-12-25)
+
+Especialização da Guilda `bardo_balada_herois` (Bardo, 300 moedas, requer Canção Heroica Suprema). Com a canção ativa e os **cinco** modificadores (acerto, dano, CA, movimento, resistência), cada herói no raio, o bardo inclusive, recupera 1 PV no começo do próprio turno (2 com os cinco em +2) e fica imune a medo (magia Medo, instrumentos do bardo inimigo, Presença Aterradora; o medo que já tinha sai no começo do turno). Silêncio suspende. Regra em `_balada_nivel`/`_imune_a_medo`/`_processar_balada_inicio_turno`. **Fonte nova de medo sobre herói: consulte `_imune_a_medo`.** Teste: `python -X utf8 tools/test_balada_dos_herois.py`.
+
 ## Visão Geral
 
 ### Rumores (2026-12-18)

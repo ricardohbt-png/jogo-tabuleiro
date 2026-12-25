@@ -108,6 +108,7 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   paladino_luz_3: 'assets/habilidades/guerreiro_da_luz.png',
   paladino_esplendor: 'assets/habilidades/guerreiro_da_luz.png',
   paladino_juizo_solar: 'assets/habilidades/ataque_sagrado.png',
+  bardo_balada_herois: 'assets/habilidades/cancao_heroica.png',
   paladino_defensor_2: 'assets/habilidades/defensor.png',
   paladino_defensor_3: 'assets/habilidades/defensor.png',
   regeneracao_divina: 'assets/habilidades/regeneracao_divina.png',
@@ -34881,6 +34882,8 @@ function _modificadoresTemporariosStatus(p){
   }
   if(Number(p.esplendor_celestial) > 0)
     add(S('esplendor_celestial'), S('esplendor_celestial_ef', {n: Number(p.esplendor_celestial)}));
+  if(Number(p.balada_herois) > 0)
+    add(S('balada_herois'), S('balada_herois_ef', {n: Number(p.balada_herois)}));
   if(p.golpe_sagrado_ativo) add(S('golpe_sagrado'), S('golpe_sagrado_ef'));
   if(p.golpe_sagrado_ativo && p.guerreiro_luz_ativo
       && (p.guild_owned?.especializacoes || []).includes('paladino_juizo_solar')){
