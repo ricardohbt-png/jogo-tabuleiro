@@ -9842,6 +9842,39 @@ window.EDITOR_CATALOG = {
       "guild_category": "especializacao"
     },
     {
+      "id": "guild_bardo_verso_ferino",
+      "source": "guilda",
+      "source_id": "bardo_verso_ferino",
+      "name": "Verso Ferino",
+      "icon": "✦",
+      "descricao": "Com a Canção Heroica ativa, o inimigo provocado sofre 1d6 de dano sônico a cada ataque que faz.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_bardo_desafino",
+      "source": "guilda",
+      "source_id": "bardo_desafino",
+      "name": "Desafino",
+      "icon": "✦",
+      "descricao": "Com a Canção Heroica ativa, o inimigo provocado perde as habilidades especiais e as magias.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_bardo_coro_escarnio",
+      "source": "guilda",
+      "source_id": "bardo_coro_escarnio",
+      "name": "Coro do Escárnio",
+      "icon": "✦",
+      "descricao": "Com a Canção Heroica ativa, a Provocação alcança todos os inimigos a até 3 casas; os demais testam Vontade. Recarga de 8 rodadas.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "guild_bardo_provocacao_2",
       "source": "guilda",
       "source_id": "bardo_provocacao_2",

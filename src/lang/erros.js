@@ -5,6 +5,7 @@
 // o slug do texto original, o que garante que a mesma recusa use sempre a
 // mesma frase.
 window.LANG_ERROS = {
+  "erro.monstro_desafinado": {"en":"This monster is in discord: it can only attack.","pt":"Este monstro está desafinado: só pode atacar."},
   "erro.sala_exclusiva_heroi": {
     "en": "This room is reserved for {heroi}. Find your hero’s training room.",
     "pt": "Esta sala é destinada a {heroi}. Procure a sala do seu herói."

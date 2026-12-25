@@ -108,6 +108,9 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   paladino_luz_3: 'assets/habilidades/guerreiro_da_luz.png',
   paladino_esplendor: 'assets/habilidades/guerreiro_da_luz.png',
   paladino_juizo_solar: 'assets/habilidades/ataque_sagrado.png',
+  bardo_verso_ferino: 'assets/habilidades/provocacao.png',
+  bardo_desafino: 'assets/habilidades/provocacao.png',
+  bardo_coro_escarnio: 'assets/habilidades/provocacao.png',
   bardo_balada_herois: 'assets/habilidades/cancao_heroica.png',
   paladino_defensor_2: 'assets/habilidades/defensor.png',
   paladino_defensor_3: 'assets/habilidades/defensor.png',
@@ -45350,6 +45353,7 @@ function _cancaoHeroicaAnimFromMessage(msg){
     animationId: msg.animation_id == null ? null : String(msg.animation_id),
     casterId: msg.caster_id == null ? null : String(msg.caster_id),
     origin, targets, atributos: Array.isArray(msg.atributos) ? msg.atributos.map(String) : [],
+    escarnio: !!msg.escarnio,
     travelMs: Math.max(260, Number(msg.travel_ms) || 420),
     impactMs: Math.max(600, Number(msg.impact_ms) || 1100),
     start: performance.now(), success:null, group:null, beams:[], rings:[], innerRings:[], particles:[]
@@ -45400,6 +45404,7 @@ function _cancaoHeroicaBuild3D(anim){
     mote.userData.index = i; mote.userData.phase = _senhorAguasHash(0x31 + i * 43);
     mote.renderOrder = 146; group.add(mote); anim.particles.push(mote);
   }
+  if(anim.escarnio) group.traverse(o => { if(o.material?.color) o.material.color.setHex(0xff4a3d); });
   g3.scene.add(group); anim.group = group; return true;
 }
 
@@ -45452,15 +45457,15 @@ function _cancaoHeroicaDraw2D(ctx, state, anim, now){
   const fade = p.finished ? Math.max(0, 1 - (p.elapsed - anim.travelMs - anim.impactMs - 1120) / 500) : 1;
   const pulse = .84 + .16 * Math.sin(now / 110), impactPulse = p.impacting ? Math.sin(Math.PI * p.impact) : 0;
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
-  ctx.shadowColor = '#ffd17e'; ctx.shadowBlur = CELL * .20;
+  ctx.shadowColor = (anim.escarnio ? '#ff4a3d' : '#ffd17e'); ctx.shadowBlur = CELL * .20;
   for(const target of anim.targets){
     const tx = target[0] * CELL + CELL / 2, ty = target[1] * CELL + CELL / 2;
     const dx = tx - ox, dy = ty - oy, fx = ox + dx * p.travel, fy = oy + dy * p.travel;
-    ctx.strokeStyle = `rgba(255,190,112,${(.42 * (1-p.impact) * fade).toFixed(3)})`; ctx.lineWidth = Math.max(4, CELL * .085);
+    ctx.strokeStyle = `rgba(255,${anim.escarnio ? 70 : 190},${anim.escarnio ? 55 : 112},${(.42 * (1-p.impact) * fade).toFixed(3)})`; ctx.lineWidth = Math.max(4, CELL * .085);
     ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(fx, fy); ctx.stroke();
     ctx.strokeStyle = `rgba(255,250,220,${(.78 * (1-p.impact) * fade).toFixed(3)})`; ctx.lineWidth = Math.max(1.2, CELL * .024); ctx.stroke();
     if(p.impacting){
-      ctx.strokeStyle = `rgba(255,210,130,${((.44 + .20*pulse) * impactPulse * fade).toFixed(3)})`; ctx.lineWidth = Math.max(1.5, CELL * .030);
+      ctx.strokeStyle = `rgba(255,${anim.escarnio ? 90 : 210},${anim.escarnio ? 70 : 130},${((.44 + .20*pulse) * impactPulse * fade).toFixed(3)})`; ctx.lineWidth = Math.max(1.5, CELL * .030);
       ctx.beginPath(); ctx.arc(tx, ty, CELL * (.16 + impactPulse * .52), now / 300, now / 300 + Math.PI * 1.6); ctx.stroke();
       ctx.strokeStyle = `rgba(255,251,224,${((.56 + .22*pulse) * impactPulse * fade).toFixed(3)})`; ctx.lineWidth = Math.max(1, CELL * .018);
       ctx.beginPath(); ctx.arc(tx, ty, CELL * (.10 + impactPulse * .30), -now / 220, -now / 220 + Math.PI * 1.45); ctx.stroke();

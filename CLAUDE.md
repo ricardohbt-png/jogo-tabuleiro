@@ -1981,6 +1981,10 @@ Especialização da Guilda `paladino_juizo_solar` (Paladino, 300 moedas, requer 
 
 Especialização da Guilda `bardo_balada_herois` (Bardo, 300 moedas, requer Canção Heroica Suprema). Com a canção ativa e os **cinco** modificadores (acerto, dano, CA, movimento, resistência), cada herói no raio, o bardo inclusive, recupera 1 PV no começo do próprio turno (2 com os cinco em +2) e fica imune a medo (magia Medo, instrumentos do bardo inimigo, Presença Aterradora; o medo que já tinha sai no começo do turno). Silêncio suspende. Regra em `_balada_nivel`/`_imune_a_medo`/`_processar_balada_inicio_turno`. **Fonte nova de medo sobre herói: consulte `_imune_a_medo`.** Teste: `python -X utf8 tools/test_balada_dos_herois.py`.
 
+### Provocação cantada: Verso Ferino, Desafino e Coro do Escárnio (2026-12-25)
+
+Especializações da Guilda do Bardo que só valem com a Canção Heroica ativa: **Verso Ferino** (200, requer Provocação II): o provocado sofre 1d6 sônico a cada ataque que faz (`_verso_ferino`, nos dois caminhos de ataque); **Desafino** (350, requer Provocação III): o provocado perde habilidades não passivas e magias (`_sem_poderes` no turno da IA, recusa no controle manual); **Coro do Escárnio** (300, requer Provocação II): a Provocação alcança também os demais inimigos a 3 casas, que testam Vontade (CD 8 + mod DES), recarga 8 (`_coro_do_escarnio`). As três se somam. **Ataque de monstro novo: chame `_verso_ferino`.** Item de outra linha como requisito leva `requer_outra_linha`. Teste: `python -X utf8 tools/test_provocacao_cantada.py`.
+
 ## Visão Geral
 
 ### Rumores (2026-12-18)

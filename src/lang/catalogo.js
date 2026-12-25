@@ -774,6 +774,30 @@ window.LANG_CATALOGO = {
     "en": "Ballad of Heroes",
     "pt": "Balada dos Heróis"
   },
+  "cat.guilda.bardo_verso_ferino.desc": {
+    "en": "With Heroic Song active, the taunted enemy takes 1d6 sonic damage with every attack it makes.",
+    "pt": "Com a Canção Heroica ativa, o inimigo provocado sofre 1d6 de dano sônico a cada ataque que faz."
+  },
+  "cat.guilda.bardo_verso_ferino.nome": {
+    "en": "Barbed Verse",
+    "pt": "Verso Ferino"
+  },
+  "cat.guilda.bardo_desafino.desc": {
+    "en": "With Heroic Song active, the taunted enemy loses its special abilities and spells.",
+    "pt": "Com a Canção Heroica ativa, o inimigo provocado perde as habilidades especiais e as magias."
+  },
+  "cat.guilda.bardo_desafino.nome": {
+    "en": "Discord",
+    "pt": "Desafino"
+  },
+  "cat.guilda.bardo_coro_escarnio.desc": {
+    "en": "With Heroic Song active, Taunt reaches every enemy within 3 squares; the others roll Will. 8-round recharge.",
+    "pt": "Com a Canção Heroica ativa, a Provocação alcança todos os inimigos a até 3 casas; os demais testam Vontade. Recarga de 8 rodadas."
+  },
+  "cat.guilda.bardo_coro_escarnio.nome": {
+    "en": "Mocking Chorus",
+    "pt": "Coro do Escárnio"
+  },
   "cat.guilda.bardo_cancao_suprema.desc": {
     "en": "Maintaining the Heroic Song costs -1🍖 and -1💧 (minimum 0).",
     "pt": "A manutenção da Canção Heroica custa -1🍖 e -1💧 (mínimo 0)."
