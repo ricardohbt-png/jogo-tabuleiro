@@ -23574,6 +23574,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     m["hostility_override"] = override
             if mo.get("autonomous_hostility") is True:
                 m["autonomous_hostility"] = True
+            hp = mo.get("hp")
+            if isinstance(hp, int) and not isinstance(hp, bool) and hp > 0:
+                m["hp"] = m["max_hp"] = hp
             if isinstance(mo.get("fuga_chefe"), dict):
                 m["fuga_chefe"] = {"fato": str(mo["fuga_chefe"]["fato"]),
                                    "texto": str(mo["fuga_chefe"]["texto"])}
@@ -27186,6 +27189,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         if not attacker.get("pos"):
             return
+        target["_atacado_por_heroi"] = True      # herói ou servo: encerra a luta autônoma
 
         room_id = target.get("room_id")
         if room_id is None:
@@ -33227,6 +33231,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         attacks = self._monster_hostility_attacks(monster)
         if not attacks:
             return False
+        # Luta autônoma (tutorial): os rivais ficam um no outro, sem comparar com os
+        # heróis, até um herói atacar este monstro.
+        autonomo = bool(monster.get("autonomous_hostility"))
+        if autonomo and monster.get("_atacado_por_heroi"):
+            return False
         retaliation = self._monster_retaliation_target(monster)
         target_obj = next((t for t in hostile_targets
                            if t["obj"] is retaliation), None)
@@ -33247,7 +33256,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             hostile_is_already_in_range = any(self._monster_attack_in_range(
                 monster, best_hostile["obj"].get("pos", []), attack)
                 for attack in attacks)
-            if forced_semi_target or forced_ability_target or (normal_target and not hostile_is_already_in_range and not (
+            if forced_semi_target or forced_ability_target or (not autonomo and normal_target and not hostile_is_already_in_range and not (
                     self._monster_target_score(monster, best_hostile)
                     < self._monster_target_score(monster, normal_target))):
                 return False
