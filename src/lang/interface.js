@@ -410,6 +410,7 @@ window.LANG_INTERFACE = {
     "pt": "{nome} — Furtividade"
   },
   "dado.sangue_frio": {"en":"Cold Blood (discarded)","pt":"Sangue Frio (descartado)"},
+  "dado.verso_ferino": {"en":"Barbed Verse","pt":"Verso Ferino"},
   "dado.juizo_solar": {"en":"Solar Judgement","pt":"Juízo Solar"},
   "dado.golpe_sagrado": {
     "en": "Holy Strike",

@@ -7,6 +7,7 @@ Requirements: python -m pip install -r requirements.txt
 Run: python server.py
 """
 
+import contextlib
 import asyncio
 import functools
 import base64
@@ -1452,6 +1453,7 @@ CANCAO_ATRIBUTOS = [
 
 CANCAO_RAIO      = 5    # alcance (Chebyshev) dos buffs da canÃ§Ã£o
 PROVOCACAO_RAIO  = 3    # alcance (Chebyshev) da ProvocaÃ§Ã£o
+CORO_RECARGA     = 8    # rodadas do Coro do Escárnio
 PROVOCACAO_TURNOS = 4   # 1 turno de desvantagem + 3 turnos de alvo forÃ§ado
 
 def _calcular_custo_cancao(atributos_escolhidos):
@@ -4965,6 +4967,24 @@ GUILD_CATALOG = {
         "linha": "bardo_cancao", "nivel": 4, "requer": "bardo_cancao_suprema", "exclusiva": False,
         "preco": 300, "nome": "Balada dos Heróis", "icon": "🎼",
         "desc": "Com os cinco modificadores da Canção Heroica, cada aliado no raio recupera PV no começo do turno e fica imune a medo: 1 PV com todos em +1, 2 PV com todos em +2.",
+    },
+    "bardo_verso_ferino": {
+        "id": "bardo_verso_ferino", "categoria": "especializacao", "classe": "bard",
+        "linha": "bardo_verso", "nivel": 1, "requer": "bardo_provocacao_2", "requer_outra_linha": True, "exclusiva": False,
+        "preco": 200, "nome": "Verso Ferino", "icon": "🗡️",
+        "desc": "Com a Canção Heroica ativa, o inimigo provocado sofre 1d6 de dano sônico a cada ataque que faz.",
+    },
+    "bardo_desafino": {
+        "id": "bardo_desafino", "categoria": "especializacao", "classe": "bard",
+        "linha": "bardo_desafino", "nivel": 1, "requer": "bardo_provocacao_3", "requer_outra_linha": True, "exclusiva": False,
+        "preco": 350, "nome": "Desafino", "icon": "🔕",
+        "desc": "Com a Canção Heroica ativa, o inimigo provocado perde as habilidades especiais e as magias.",
+    },
+    "bardo_coro_escarnio": {
+        "id": "bardo_coro_escarnio", "categoria": "especializacao", "classe": "bard",
+        "linha": "bardo_coro", "nivel": 1, "requer": "bardo_provocacao_2", "requer_outra_linha": True, "exclusiva": False,
+        "preco": 300, "nome": "Coro do Escárnio", "icon": "📢",
+        "desc": "Com a Canção Heroica ativa, a Provocação alcança todos os inimigos a até 3 casas; os demais testam Vontade. Recarga de 8 rodadas.",
     },
     "bardo_provocacao_2": {
         "id": "bardo_provocacao_2", "categoria": "especializacao", "classe": "bard",
@@ -34038,7 +34058,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         continue
                     base = GUILD_CATALOG.get(requer)
                     if (not base or base.get("categoria") != "especializacao"
-                            or (not item.get("requer_tambem") and base.get("linha") != item.get("linha"))
+                            or (not (item.get("requer_tambem") or item.get("requer_outra_linha"))
+                                and base.get("linha") != item.get("linha"))
                             or not _guild_classe_ok(base.get("classe"), class_id)
                             or int(base.get("nivel", 0) or 0) > level):
                         return None, "Um pré-requisito da evolução da guilda não está disponível."
@@ -36254,17 +36275,88 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         p["sede"] = max(0, p["sede"] - _ps)
         p["bonus_action_used"] = True
 
-        alvo["provocado"]              = True
-        alvo["provocado_turnos"]       = PROVOCACAO_TURNOS   # 1 turno de desvantagem + 3 de alvo forÃ§ado
-        alvo["provocado_turno_efeito"] = True                # prÃ³ximo ataque do inimigo Ã© com desvantagem
-        alvo["provocado_por"]          = pid                 # Henrique Ã© o alvo forÃ§ado
-        if tem_espec(p, "bardo_provocacao_3"):
-            alvo["provocado_aliados_vantagem_round"] = self.round_num
+        self._marcar_provocado(p, alvo)
 
         await self.gm_say(
             T("narracao.provoca_desvantagem_no_proximo_ataque_e", heroi=p['name'], alvo=nome_criatura(alvo), fome_cost=fome_cost, sede_cost=sede_cost))
+        await self._coro_do_escarnio(p, alvo)
         await self._licao_evento(p, "usar_habilidade", alvo="provocacao")
         await self.push_state()
+
+    def _marcar_provocado(self, p, alvo):
+        alvo["provocado"]              = True
+        alvo["provocado_turnos"]       = PROVOCACAO_TURNOS   # 1 turno de desvantagem + 3 de alvo forçado
+        alvo["provocado_turno_efeito"] = True                # próximo ataque do inimigo é com desvantagem
+        alvo["provocado_por"]          = p["id"]             # o bardo é o alvo forçado
+        if tem_espec(p, "bardo_provocacao_3"):
+            alvo["provocado_aliados_vantagem_round"] = self.round_num
+
+    async def _coro_do_escarnio(self, p, escolhido):
+        """Coro do Escárnio: com a canção ativa, a Provocação alcança os demais inimigos no raio
+        (teste de Vontade), uma vez a cada 8 rodadas."""
+        tid = "bardo_coro_escarnio"
+        if (not tem_espec(p, tid) or not p.get("cancao_ativa")
+                or p.setdefault("technique_cooldowns", {}).get(tid, 0) > self.round_num):
+            return
+        outros = [m for m in self.monsters.values()
+                  if m is not escolhido and m.get("hp", 0) > 0 and not m.get("provocado_turnos", 0)
+                  and self._no_raio(p, m, PROVOCACAO_RAIO)]
+        if not outros:
+            return
+        p["technique_cooldowns"][tid] = self.round_num + CORO_RECARGA
+        onde = list(p.get("pos", [0, 0]))
+        alvos = [{"id": m["id"], "pos": list(m["pos"])} for m in [escolhido, *outros]]
+        animacao = {"type": "spell_animation", "spell_id": "cancao_heroica", "caster_id": p["id"],
+                    "target_id": p["id"], "targets": alvos, "atributos": [], "escarnio": True,
+                    "animation_id": f"coro_{p['id']}_{self.round_num}_{new_id()}"}
+        await self.broadcast({**animacao, "phase": "start", "origin": onde, "target": onde,
+                              "travel_ms": 420, "impact_ms": 1000})
+        await self.gm_say(T("narracao.coro_do_escarnio", heroi=p["name"]))
+        cd = 8 + mod(p.get("dex", 10))
+        for m in outros:
+            resistiu, *_ = await self._save_mostrado(m, "vontade", cd)
+            if resistiu:
+                await self.gm_say(T("narracao.coro_resiste", monstro=nome_criatura(m)))
+            else:
+                self._marcar_provocado(p, m)
+        await self.broadcast({**animacao, "phase": "resolve", "success": True})
+
+    def _provocado_cantado(self, monstro, espec_id):
+        """O bardo que provocou este monstro, se canta agora e tem a especialização."""
+        b = self._provocador(monstro)
+        return b if b and b.get("cancao_ativa") and tem_espec(b, espec_id) else None
+
+    async def _verso_ferino(self, m):
+        """Verso Ferino: cada ataque do provocado devolve 1d6 de dano sônico nele."""
+        b = self._provocado_cantado(m, "bardo_verso_ferino")
+        if not b or m.get("hp", 0) <= 0:
+            return
+        rolado = roll_dice("1d6")
+        await self.broadcast({"type": "dice_roll", "die": "d6", "value": rolado,
+                              "label": T("dado.verso_ferino"), "damage_type": DMG_MAGIC})
+        dano = self._apply_damage_types(rolado, [DMG_MAGIC], m, None)
+        await self.gm_say(T("narracao.verso_ferino", monstro=nome_criatura(m), dano=dano))
+        await self._aplicar_dano_alvo(m, dano, DMG_MAGIC, b["id"])
+
+    def _desafinado(self, m):
+        return self._provocado_cantado(m, "bardo_desafino") is not None
+
+    @contextlib.contextmanager
+    def _sem_poderes(self, m):
+        """Desafino: durante o turno, o monstro fica só com as passivas e sem magias."""
+        if not self._desafinado(m):
+            yield
+            return
+        chaves = ("special_abilities", "monster_spells")
+        antes = {k: m[k] for k in chaves if k in m}
+        if "special_abilities" in m:
+            m["special_abilities"] = [a for a in m["special_abilities"] if a.get("action_type") == "passiva"]
+        if "monster_spells" in m:
+            m["monster_spells"] = []
+        try:
+            yield
+        finally:
+            m.update(antes)
 
     def _provocador(self, monstro):
         """Retorna o bardo (vivo) que provocou este monstro, ou None."""
@@ -59211,6 +59303,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     await self._aplicar_veneno(target, venom_id, fonte="ataque")
             if hit:
                 await self._xama_suplica_vital_apos_acerto(m, atk_def)
+            await self._verso_ferino(m)
             return hit
 
     async def _xama_suplica_vital_apos_acerto(self, m, attack):
@@ -61448,6 +61541,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         m = self.monsters.get(monster_id)
         if not m or m["hp"] <= 0:
             return
+        if self._desafinado(m):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.monstro_desafinado")}); return
         ability = next((a for a in m.get("special_abilities", []) if a.get("id") == ability_id), None)
         arremesso_colossal_teste = bool(
             getattr(self, "test_mode", False)
@@ -61906,6 +62001,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         magia = GRIMORIO.get(spell_id)
         if not m or m.get("hp", 0) <= 0 or not cfg or not magia:
             await self.send_to(pid, {"type": "error", "msg": T("erro.magia_indisponivel_para_este_monstro")}); return
+        if self._desafinado(m):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.monstro_desafinado")}); return
         if m.get("rodamoinho_profundo_preso"):
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.o_rodamoinho_profundo_prende_este_monstr_2")})
@@ -66756,7 +66853,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # legado abaixo lê m["atk_bonus"] e estourava KeyError, engolindo
             # o turno do Mago das Trevas e das formas animais ND 0.
             if m.get("ai_type") or m.get("foge_se_nd_zero") or "atk_bonus" not in m:
-                await self._run_monster_ai(m, targets)
+                with self._sem_poderes(m):
+                    await self._run_monster_ai(m, targets)
                 await self._encerrar_ultimo_esforco_monstro_turno(m)
                 # ProvocaÃ§Ã£o tick (igual para todos)
                 if m.get("provocado"):
@@ -66915,6 +67013,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         await self._ataque_basico_reativo(target, m)
                     elif is_player:
                         await self._prepare_counter_blade_reaction(m, tobj)
+                await self._verso_ferino(m)
             else:
                 # Move em direÃ§Ã£o ao alvo â€” cardinal, sem empilhar (monstros/jogadores/animados)
                 dx = 0 if m["pos"][0] == target["pos"][0] else (1 if target["pos"][0] > m["pos"][0] else -1)
