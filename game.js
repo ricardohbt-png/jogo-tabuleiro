@@ -107,6 +107,7 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   paladino_luz_2: 'assets/habilidades/guerreiro_da_luz.png',
   paladino_luz_3: 'assets/habilidades/guerreiro_da_luz.png',
   paladino_esplendor: 'assets/habilidades/guerreiro_da_luz.png',
+  paladino_juizo_solar: 'assets/habilidades/ataque_sagrado.png',
   paladino_defensor_2: 'assets/habilidades/defensor.png',
   paladino_defensor_3: 'assets/habilidades/defensor.png',
   regeneracao_divina: 'assets/habilidades/regeneracao_divina.png',
@@ -4302,7 +4303,8 @@ function _guildLineLabel(key){
 function _guildItemRow(i, owned, me){
   const lista = i.categoria === 'tecnica' ? (owned.tecnicas || []) : (owned.especializacoes || []);
   const has   = lista.includes(i.id);
-  const reqOk = !i.requer || lista.includes(i.requer);
+  const falta = [i.requer, i.requer_tambem].find(r => r && !lista.includes(r));
+  const reqOk = !falta;
   const gold  = _ouroDisponivelCidade(me);
   const custo = i.categoria === 'tecnica'
     ? ` · 🍖${i.custo_fome} 💧${i.custo_sede} · ⏱️${i.recarga_rodadas}r` : '';
@@ -4314,7 +4316,7 @@ function _guildItemRow(i, owned, me){
   } else if((me.level || 1) < (i.nivel_min || 0)){
     action = `<span class="guild-locked">${t('ui.guilda.requer_nivel', {nivel: i.nivel_min})}</span>`;
   } else if(!reqOk){
-    const reqNome = (GS.guildCatalogFor(me.class_id).find(x=>x.id===i.requer)||{}).nome || i.requer;
+    const reqNome = (GS.guildCatalogFor(me.class_id).find(x=>x.id===falta)||{}).nome || falta;
     action = `<span class="guild-locked">${t('ui.guilda.requer', {nome:reqNome})}</span>`;
   } else {
     const can = gold >= i.preco;
@@ -34880,6 +34882,11 @@ function _modificadoresTemporariosStatus(p){
   if(Number(p.esplendor_celestial) > 0)
     add(S('esplendor_celestial'), S('esplendor_celestial_ef', {n: Number(p.esplendor_celestial)}));
   if(p.golpe_sagrado_ativo) add(S('golpe_sagrado'), S('golpe_sagrado_ef'));
+  if(p.golpe_sagrado_ativo && p.guerreiro_luz_ativo
+      && (p.guild_owned?.especializacoes || []).includes('paladino_juizo_solar')){
+    const juizo = Math.min(Number(p.guerreiro_luz_bonus?.ataque) || 0, Number(p.guerreiro_luz_bonus?.dano) || 0);
+    if(juizo > 0) add(S('juizo_solar'), S('juizo_solar_ef', {n: juizo}));
+  }
   if(p.regeneracao_ativa) add(S('regeneracao_divina'), S('regeneracao_divina_ef'));
   const maldicaoCorpoPesado = Number(p.maldicao_corpo_pesado_rodadas || 0);
   if(maldicaoCorpoPesado > 0)

@@ -1894,6 +1894,14 @@ window.LANG_CATALOGO = {
     "en": "Celestial Splendor",
     "pt": "Esplendor Celestial"
   },
+  "cat.guilda.paladino_juizo_solar.desc": {
+    "en": "With Warrior of Light and Holy Strike active, a melee hit bursts with light and harms the other enemies next to the target: 1d8 with accuracy and damage at +1, 2d8 with both at +2.",
+    "pt": "Com Guerreiro da Luz e Golpe Sagrado ativos, o acerto corpo a corpo explode em luz e fere os outros inimigos encostados no alvo: 1d8 com acerto e dano em +1, 2d8 com os dois em +2."
+  },
+  "cat.guilda.paladino_juizo_solar.nome": {
+    "en": "Solar Judgement",
+    "pt": "Juízo Solar"
+  },
   "cat.guilda.paladino_luz_2.desc": {
     "en": "Keeps 3 attributes active; with Vision, detects traps within radius 2.",
     "pt": "Mantém 3 atributos ativos; com Visão, detecta armadilhas em raio 2."

@@ -409,6 +409,7 @@ window.LANG_INTERFACE = {
     "en": "{nome} — Stealth",
     "pt": "{nome} — Furtividade"
   },
+  "dado.juizo_solar": {"en":"Solar Judgement","pt":"Juízo Solar"},
   "dado.golpe_sagrado": {
     "en": "Holy Strike",
     "pt": "Golpe Sagrado"
@@ -12962,6 +12963,8 @@ window.LANG_INTERFACE = {
   "ui.mobile_minificha.titulo": {"en":"Quick hero sheet: {nome}","pt":"Ficha rápida do herói: {nome}"},
   "ui.mobile_minificha.ocultar": {"en":"Hide quick hero sheet","pt":"Ocultar ficha rápida"},
   "ui.mobile_minificha.mostrar": {"en":"Show quick hero sheet","pt":"Mostrar ficha rápida"},
+  "ui.status.juizo_solar": {"en":"Solar Judgement","pt":"Juízo Solar"},
+  "ui.status.juizo_solar_ef": {"en":"Melee hits burst with light: {n}d8 holy damage to other enemies next to the target, once per round","pt":"Acertos corpo a corpo explodem em luz: {n}d8 sagrado nos outros inimigos encostados no alvo, uma vez por rodada"},
   "ui.status.esplendor_celestial": {"en":"Celestial Splendor","pt":"Esplendor Celestial"},
   "ui.status.esplendor_celestial_ef": {"en":"Reveals hidden enemies within 3 squares; adjacent enemies get -{n} to hit","pt":"Revela inimigos ocultos a até 3 casas; inimigos encostados têm -{n} no acerto"}
 };

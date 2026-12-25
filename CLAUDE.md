@@ -1969,6 +1969,9 @@ Especialização da Guilda `paladino_esplendor` (Paladino, 300 moedas, requer Gu
 ### Aviso com resposta não pode travar o comando que o abriu (2026-12-24)
 
 O laço da conexão processa uma mensagem por vez: um comando que abre um aviso e espera a resposta (chamas na virada de rodada, Sorte, Guarda Reflexa, Juramento, Intercessão, Veredito) travava até o prazo, porque a resposta ficava na fila (Solo, ou quem encerrou o turno é quem responde). `_run_smoke_capable_command` roda o comando e, se um aviso abre (`_pergunta_aberta`), o deixa em segundo plano e volta a ler; só respostas passam enquanto isso. **Comando novo que possa abrir aviso: despache por ele. Aviso novo: inclua em `_pergunta_aberta` e a resposta na lista liberada do handler.** Teste: `python -X utf8 tools/test_aviso_nao_trava.py`.
+### Juízo Solar (2026-12-24)
+
+Especialização da Guilda `paladino_juizo_solar` (Paladino, 300 moedas, requer Guerreiro da Luz II **e** Ataque Sagrado II, pelo campo novo `requer_tambem`). Com Guerreiro da Luz e Golpe Sagrado ativos, o acerto corpo a corpo explode em luz e fere os outros inimigos encostados no alvo: 1d8 ou 2d8 sagrado (menor entre os bônus de acerto e de dano), uma vez por rodada; sem vizinho a explosão fica guardada (`_juizo_solar`, reaproveita a animação `solar_flare`). Teste: `python -X utf8 tools/test_juizo_solar.py`.
 
 ## Visão Geral
 

@@ -5125,6 +5125,14 @@ GUILD_CATALOG = {
         "preco": 200, "nome": "Ataque Sagrado III", "icon": "⚔️",
         "desc": "Golpe Sagrado causa +2d8 sagrado e +1d8 de fogo, gelo, eletricidade ou sagrado escolhido por ataque.",
     },
+    "paladino_juizo_solar": {
+        "id": "paladino_juizo_solar", "categoria": "especializacao", "classe": "paladin",
+        "linha": "paladino_juizo", "nivel": 1, "requer": "paladino_luz_2",
+        "requer_tambem": "paladino_ataque_sagrado_2", "exclusiva": False,
+        "preco": 300, "nome": "Juízo Solar", "icon": "☀️",
+        "desc": "Com Guerreiro da Luz e Golpe Sagrado ativos, o acerto corpo a corpo explode em luz e fere "
+                "os outros inimigos encostados no alvo: 1d8 com acerto e dano em +1, 2d8 com os dois em +2.",
+    },
     "paladino_luz_2": {
         "id": "paladino_luz_2", "categoria": "especializacao", "classe": "paladin",
         "linha": "paladino_luz", "nivel": 2, "requer": None, "exclusiva": False,
@@ -19861,8 +19869,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error", "msg": T("erro.voce_ja_possui_isto")})
             return
         # PrÃ©-requisito
-        req = item.get("requer")
-        if req and req not in owned:
+        req = next((r for r in (item.get("requer"), item.get("requer_tambem"))
+                    if r and r not in owned), None)
+        if req:
             nome_req = (guild_item(req) or {}).get("nome", req)
             await self.send_to(pid, {"type": "error", "msg": T("erro.requer_antes", requisito=nome_req)})
             return
@@ -20241,6 +20250,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             alvo["hp"] = max(0, alvo.get("hp", 0) - dmg)
             await self._aplicar_dano_critico_elemental_arma(
                 p, alvo, weapon, crit, impact_pos=tile)
+            await self._juizo_solar(p, alvo)
             await self._registrar_dano_desbloqueio_metamorfose(p, alvo, dmg)
             await self._harpia_reagir_dano(alvo, dmg, pid)
             await self._furtivo_reativo(p, alvo)
@@ -20634,6 +20644,45 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             total += extra
             types.append(extra_type)
         return total, detail, types
+
+    def _juizo_solar_dados(self, p):
+        """Juízo Solar: d8 da explosão (0 = apagado), pelo menor entre acerto e dano da Luz."""
+        if (not p or not p.get("golpe_sagrado_ativo") or not p.get("guerreiro_luz_ativo")
+                or not tem_espec(p, "paladino_juizo_solar")):
+            return 0
+        bonus = p.get("guerreiro_luz_bonus") or {}
+        menor = min(int(bonus.get(k, 0) or 0) for k in ("ataque", "dano"))
+        return max(0, min(2, menor))
+
+    async def _juizo_solar(self, p, alvo):
+        """Acerto corpo a corpo: a luz explode no alvo e fere os outros inimigos encostados
+        nele. Uma explosão por rodada; sem vizinho ela fica guardada."""
+        dados = self._juizo_solar_dados(p)
+        if not dados or p.get("juizo_solar_round") == self.round_num or not alvo.get("pos"):
+            return
+        centro = self._monster_tiles(alvo)
+        vizinhos = [m for m in list(self.monsters.values())
+                    if m is not alvo and m.get("hp", 0) > 0 and m.get("pos")
+                    and any(max(abs(x - cx), abs(y - cy)) <= 1
+                            for x, y in self._monster_tiles(m) for cx, cy in centro)]
+        if not vizinhos:
+            return
+        p["juizo_solar_round"] = self.round_num
+        rolado = sum(roll_dice("1d8") for _ in range(dados))
+        await self.broadcast({"type": "dice_roll", "die": "d8", "value": rolado,
+                              "label": T("dado.juizo_solar"), "damage_type": DMG_HOLY})
+        area = sorted({(cx + dx, cy + dy) for cx, cy in centro
+                       for dx in (-1, 0, 1) for dy in (-1, 0, 1)}, key=lambda t: (t[1], t[0]))
+        animacao = {"type": "spell_animation", "spell_id": "solar_flare", "caster_id": p["id"],
+                    "animation_id": f"juizo_{p['id']}_{self.round_num}_{new_id()}",
+                    "origin": list(alvo["pos"]), "tiles": [list(t) for t in area]}
+        await self.broadcast({**animacao, "phase": "start", "charge_ms": 120, "impact_ms": 700})
+        await self.gm_say(T("narracao.juizo_solar", heroi=p["name"], alvo=nome_criatura(alvo)))
+        for m in vizinhos:
+            dano = self._apply_damage_types(rolado, [DMG_HOLY], m, None)
+            await self._aplicar_dano_alvo(m, dano, DMG_HOLY, p["id"])
+        await self.broadcast({**animacao, "phase": "resolve",
+                              "target_ids": [str(m["id"]) for m in vizinhos]})
 
     def _gdl_max_atributos(self, p):
         """Máx. de atributos simultâneos do Guerreiro da Luz (2 base / 3 / 4)."""
@@ -31359,6 +31408,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         p, target, weapon_here, crit, impact_pos=target_tile)
                     await self._registrar_dano_desbloqueio_metamorfose(p, target, dmg)
                     await self._harpia_reagir_dano(target, dmg, pid)
+                    if w_range is None:
+                        await self._juizo_solar(p, target)
                     if w_range is None and not dano_interno:
                         dmg += await self._aplicar_passada_flamejante(p, target, target_tile)
                         dmg += await self._aplicar_botas_investida(p, target, target_tile)
@@ -33943,21 +33994,25 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     or str(item.get("linha")) != str(line)
                     or int(item.get("nivel", 0) or 0) > level):
                 return None, "Uma evolução da guilda é inválida para esta classe ou nível."
-            atual = item
+            fila = [item]
             visitados = set()
-            while atual:
+            while fila:
+                atual = fila.pop()
                 aid = atual.get("id")
                 if aid in visitados:
-                    return None, "Há uma dependência circular nas evoluções da guilda."
+                    continue
                 visitados.add(aid)
                 owned.add(aid)
-                requer = atual.get("requer")
-                atual = GUILD_CATALOG.get(requer) if requer else None
-                if atual and (atual.get("categoria") != "especializacao"
-                              or atual.get("linha") != item.get("linha")
-                              or not _guild_classe_ok(atual.get("classe"), class_id)
-                              or int(atual.get("nivel", 0) or 0) > level):
-                    return None, "Um pré-requisito da evolução da guilda não está disponível."
+                for requer in (atual.get("requer"), atual.get("requer_tambem")):
+                    if not requer:
+                        continue
+                    base = GUILD_CATALOG.get(requer)
+                    if (not base or base.get("categoria") != "especializacao"
+                            or (not item.get("requer_tambem") and base.get("linha") != item.get("linha"))
+                            or not _guild_classe_ok(base.get("classe"), class_id)
+                            or int(base.get("nivel", 0) or 0) > level):
+                        return None, "Um pré-requisito da evolução da guilda não está disponível."
+                    fila.append(base)
 
         return {"level": level, "gear": gear_ids, "all_spells": all_spells,
                 "spells": spells, "guild_evolutions": sorted(owned)}, None
