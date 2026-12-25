@@ -5151,6 +5151,7 @@
         if (m.hostility_override && typeof m.hostility_override === "object")
           o.hostility_override = JSON.parse(JSON.stringify(m.hostility_override));
         if (m.autonomous_hostility === true) o.autonomous_hostility = true;
+        if (Number.isInteger(m.hp) && m.hp > 0) o.hp = m.hp;
         if (m.fuga_chefe && m.fuga_chefe.fato && m.fuga_chefe.texto)
           o.fuga_chefe = { fato: m.fuga_chefe.fato, texto: m.fuga_chefe.texto };
         if (Array.isArray(m.vscale) && (m.vscale[0] !== 1 || m.vscale[1] !== 1)) o.vscale = [m.vscale[0], m.vscale[1]];
@@ -5760,6 +5761,7 @@
       ...(m.hostility_override && typeof m.hostility_override === "object"
         ? { hostility_override: JSON.parse(JSON.stringify(m.hostility_override)) } : {}),
       ...(m.autonomous_hostility === true ? { autonomous_hostility: true } : {}),
+      ...(Number.isInteger(m.hp) && m.hp > 0 ? { hp: m.hp } : {}),
       ...(m.fuga_chefe && m.fuga_chefe.fato && m.fuga_chefe.texto ? { fuga_chefe: { fato: String(m.fuga_chefe.fato), texto: String(m.fuga_chefe.texto) } } : {}),
       ...(Array.isArray(m.vscale) && m.vscale.length === 2 ? { vscale: [Number(m.vscale[0]), Number(m.vscale[1])] } : {}),
       ...(m.altura !== undefined ? { altura: altitudeClamp(m.altura, 2) } : {}),

@@ -1959,6 +1959,9 @@ A janela de condição (queda e Metamorfose chegam por broadcast) só abre quand
 
 `cerca_reta`, `cerca_curva` e `porteira_fechada` são objetos **baixos** (sem `alto`): barram o passo, mas não a visão nem o tiro; quem ataca através delas enfrenta a meia cobertura (+2 CA), e passar voando por cima pede 1 quadrado de altura. Teste: `python -X utf8 tools/test_cercas_visao.py`.
 
+### Lição da hostilidade: foco e vida (2026-12-24)
+
+Na sala 46 do Campo, o rato e o escorpião (`autonomous_hostility`) atacam só um ao outro e não comparam com os heróis; quem for atacado por um herói (ou servo) deixa a luta e volta a agir normalmente, o outro continua. Cada colocação de monstro aceita `hp` (vida própria no mapa, preservada pelo editor): rato 12 e escorpião 8, para o rato sobreviver aos primeiros golpes e a Granada Superior poder terminar os dois. Teste: `python -X utf8 tools/test_hostilidade_foco.py`.
 ### Esplendor Celestial (2026-12-24)
 
 Especialização da Guilda `paladino_esplendor` (Paladino, 300 moedas, requer Guerreiro da Luz III). Passiva: acende quando o Guerreiro da Luz está ativo com os **quatro atributos**; o nível é o menor dos quatro (tudo em +1 = tênue, tudo em +2 = pleno), em `_esplendor_nivel`. Sem custo extra. (1) **Ofuscamento:** inimigo encostado (8 casas, qualquer casa do corpo) perde 1 ou 2 no acerto (`_esplendor_atk_pen`, nos dois caminhos de ataque de monstro). (2) **Revelação:** criaturas ocultas a até `ESPLENDOR_RAIO`=3 casas, com linha de visão, ficam visíveis e alvejáveis sem perder a ocultação (`_esplendor_revela`, pelo mesmo metadado da Lâmpada). O `game_state` manda `esplendor_celestial` (0/1/2) por herói; o halo dourado é `_sincronizarEsplendor3D`/`_desenharEsplendorPeao2D` em `game.js` (sem PointLight). Teste: `python -X utf8 tools/test_esplendor_celestial.py`.
