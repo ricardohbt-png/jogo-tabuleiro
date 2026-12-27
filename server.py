@@ -4601,6 +4601,8 @@ def apply_guild_save(player):
 # Estilo GRIMORIO/DECOR_TYPES. categoria: "tecnica" | "especializacao".
 # classe: None = todas; ou class_id. exclusiva: tÃ©cnica exclusiva Mago/ClÃ©rigo.
 # efeito: descrito por dados; casos complexos usam {"tipo":"hook","handler":...}.
+# Rodadas de recarga das habilidades armadas do Guerreiro (Mira Certeira é livre).
+RECARGA_GUERREIRO = {"furia_berserker": 10, "golpe_devastador": 5}
 IMPETO_TETO = 15     # máximo de dano que o Ímpeto do Carrasco guarda
 IMPETO_TURNOS = 2    # fim do turno atual e do seguinte
 GRACA_TURNOS = 2   # turnos do protegido que o escudo da Graça Transbordante dura
@@ -31123,19 +31125,28 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 if _teste_furia_ja_consumida:
                     _buffs_para_resolver = [sid for sid in _buffs_para_resolver
                                             if sid != "furia_berserker"]
+                # O Golpe já armado vale o turno inteiro: reenviá-lo num ataque
+                # seguinte não cobra de novo nem esbarra na própria recarga.
+                if p.get("skill_dobrar_dano"):
+                    _buffs_para_resolver = [sid for sid in _buffs_para_resolver
+                                            if sid != "golpe_devastador"]
                 sel = [s for s in p.get("skills", []) if s["id"] in _buffs_para_resolver]
                 teto = self._teto_combinacao(p)
                 if len(sel) > teto:
                     sel = sel[:teto]
                     await self.gm_say(T("narracao.so_pode_combinar_habilidade_s_por_turno", heroi=p['name'], teto=teto))
                 furia_sel = next((s for s in sel if s.get("id") == "furia_berserker"), None)
-                pronta_em = int((p.get("technique_cooldowns") or {}).get("furia_berserker", 0) or 0)
-                if furia_sel and pronta_em > self.round_num:
-                    await self.send_to(pid, {"type": "error",
-                        "msg": T("erro.tecnica_em_recarga",
-                                 tecnica=self._nome_habilidade(p, "furia_berserker"),
-                                 rodadas=pronta_em - self.round_num)})
-                    return
+                # Boneco de treino não gasta recarga: errar o golpe não pode
+                # deixar a lição parada por várias rodadas.
+                _recargas = {} if target.get("training_target") else RECARGA_GUERREIRO
+                for _sk in sel:
+                    pronta_em = int((p.get("technique_cooldowns") or {}).get(_sk["id"], 0) or 0)
+                    if _sk["id"] in _recargas and pronta_em > self.round_num:
+                        await self.send_to(pid, {"type": "error",
+                            "msg": T("erro.tecnica_em_recarga",
+                                     tecnica=self._nome_habilidade(p, _sk["id"]),
+                                     rodadas=pronta_em - self.round_num)})
+                        return
                 furia_total = 2
                 if furia_sel:
                     try:
@@ -31169,14 +31180,16 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         p["skill_bonus_dano"] = p.get("skill_bonus_dano", 0) + self._mira_dano_bonus(p)
                     elif sid == "golpe_devastador":
                         p["skill_dobrar_dano"] = True
+                        if sid in _recargas:
+                            p.setdefault("technique_cooldowns", {})[sid] = self.round_num + _recargas[sid]
                     elif sid == "furia_berserker":
                         furia_ativada_nesta_acao = True
                         p["skill_ataques_extras"] = max(1, furia_total - 1)
                         p["furia_alvo_id"] = str(target_id)
                         p["furia_troca_disponivel"] = False
                         p["furia_troca_usada"] = False
-                        recarga = 5 if tem_espec(p, "guerreiro_furia_3") else 3
-                        p.setdefault("technique_cooldowns", {})["furia_berserker"] = self.round_num + recarga
+                        if sid in _recargas:
+                            p.setdefault("technique_cooldowns", {})[sid] = self.round_num + _recargas[sid]
                         # No simulador do Mestre a ficha local pode reenviar a
                         # seleção enquanto ainda há ataques extras pendentes.
                         # A Fúria, porém, é preparada uma única vez por turno;

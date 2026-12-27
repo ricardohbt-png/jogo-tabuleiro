@@ -27889,10 +27889,12 @@ function _testeFuriaAtaques(heroId){
 // seleção fica apenas no navegador (o herói temporário não possui um cliente
 // próprio), então removemos o marcador depois de enviá-la para que o segundo
 // ataque consuma somente a carga extra já concedida, sem rearmá-la.
+// Espelho de RECARGA_GUERREIRO (server.py).
+const _RECARGA_GUERREIRO = {furia_berserker:10, golpe_devastador:5};
 function _testeConsumirFuriaAposAtaque(heroId){
   const all = window._testeHeroiBuffs;
-  if(!all || !Array.isArray(all[heroId]) || !all[heroId].includes('furia_berserker')) return;
-  all[heroId] = all[heroId].filter(id => id !== 'furia_berserker');
+  if(!all || !Array.isArray(all[heroId]) || !all[heroId].some(id => _RECARGA_GUERREIRO[id])) return;
+  all[heroId] = all[heroId].filter(id => !_RECARGA_GUERREIRO[id]);
   if(window._testeFuriaAtaques) delete window._testeFuriaAtaques[heroId];
   if(GS.gameState) renderMasterPanel(GS.gameState);
 }
@@ -32346,9 +32348,9 @@ function renderMyPanel(state){
         desc = _esp.includes('guerreiro_furia_3')
           ? t('ui.hud.2_ataques_extras_neste_turno')
           : t('ui.hud.1_ataque_extra_neste_turno');
-      if (sk.id === 'furia_berserker') {
-        const recarga = _esp.includes('guerreiro_furia_3') ? 5 : 3;
-        const restante = GS.tecnicaRestante(me, 'furia_berserker');
+      const recarga = _RECARGA_GUERREIRO[sk.id];
+      if (recarga) {
+        const restante = GS.tecnicaRestante(me, sk.id);
         desc += ` · ${restante
           ? t('ui.menuacoes.em_recarga', {n: restante})
           : t('ui.hud.furia_recarga', {n: recarga})}`;
@@ -32361,10 +32363,10 @@ function renderMyPanel(state){
     // pode armar mesmo sem ter o recurso, esgotando fome/sede até 0 (risco de
     // exaustão). Quem administra o recurso é o jogador.
     const selected = _wSel(sk.id);
-    const recargaFuria = sk.id === 'furia_berserker'
-      ? GS.tecnicaRestante(me, 'furia_berserker') : 0;
+    const emRecarga = me.class_id === 'warrior' && _RECARGA_GUERREIRO[sk.id]
+      ? GS.tecnicaRestante(me, sk.id) : 0;
     const podeMarcar = GS.isMyTurn && me.alive && state.phase === 'playing'
-      && (!recargaFuria || selected);
+      && (!emRecarga || selected);
     btn.className = 'skill-btn' + (selected ? ' skill-active' : '');
     btn.disabled = !podeMarcar;
     btn.innerHTML = `

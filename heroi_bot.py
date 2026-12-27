@@ -322,7 +322,8 @@ class HeroiBot:
         skills_ids = {s.get("id") for s in hero.get("skills", [])}
         for hab in BOT_HABILIDADE_PREFERIDA.get(cls, []):
             tipo, hid = hab["tipo"], hab["id"]
-            if tipo == "buff" and hid in skills_ids and not buffs:
+            if (tipo == "buff" and hid in skills_ids and not buffs
+                    and int((hero.get("technique_cooldowns") or {}).get(hid, 0) or 0) <= self.round_num):
                 buffs.append(hid)
             elif tipo == "ativar" and not hero.get(hab["flag"]) and (p["bonus"] or not hab.get("bonus")):
                 await self._bot_acao(hero, "hero_skill", {"skill_id": hid}, "ativar:" + hid,
