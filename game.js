@@ -31864,7 +31864,6 @@ function _heroiDeProcuracaoEmFoco(state){
 }
 
 function renderMyPanel(state){
-  _renderCalorEscolha(state, GS.me);
   _atualizarBotaoEncerrarTurno(state);
   $('side-actions').hidden = !state.test_mode && !GS.isMyTurn;
   // Mestre: sem ficha de personagem — mostra o HUD de controle de monstros
@@ -63899,6 +63898,7 @@ GS.on('sceneEndWarning', msg => { if(confirm(t('ui.cena.encerrar_com_pendencias'
 GS.on('sceneEnd', _sceneEnd);
 GS.on('storyComplete', _storyComplete);
 GS.on('cityState', msg => {
+  document.getElementById('calor-escolha')?.remove();   // a faixa é da masmorra
   fecharQuadrosFlutuantes();
   _limparMortesVisuais();
   _limparAnimacoesTempestade();
@@ -64225,6 +64225,7 @@ GS.on('gameState', msg => {
   _garantirLoopRaioGelo();  // mantém a camada de gelo enquanto a paralisia existir
   _garantirLoopJatoAr();     // mantém o cone visível até o impacto terminar
   _atualizarMenuMagiasSeAberto();
+  _renderCalorEscolha(msg, GS.me);
   _refreshTurnTimerOption(); _refreshVisaoCompartilhadaOption(); _refreshAtravessarOption(); _refreshVelocidadeInimigosOption();
   _atualizarFichaFab();    // mantém o Mapa de CR disponível apenas ao mestre
   // Sincroniza os animados autoritativos do servidor no registro do Pedro,
