@@ -4931,6 +4931,18 @@ GUILD_CATALOG = {
         "preco": 250, "nome": "Ímpeto do Carrasco", "icon": "⚔️",
         "desc": "O dano que sobra de um Golpe Devastador letal (até 15) entra no seu próximo ataque que acertar, até o fim do próximo turno.",
     },
+    "guerreiro_calor_batalha": {
+        "id": "guerreiro_calor_batalha", "categoria": "especializacao", "classe": "warrior",
+        "linha": "guerreiro_calor", "nivel": 1, "requer": "guerreiro_combinar_2", "exclusiva": False,
+        "preco": 300, "nome": "Calor da Batalha", "icon": "♨️",
+        "desc": "Usar uma habilidade desconta 1 rodada da recarga de outra (Fúria ou Golpe), uma vez por turno.",
+    },
+    "guerreiro_calor_batalha_2": {
+        "id": "guerreiro_calor_batalha_2", "categoria": "especializacao", "classe": "warrior",
+        "linha": "guerreiro_calor", "nivel": 2, "requer": "guerreiro_calor_batalha", "exclusiva": False,
+        "preco": 250, "nome": "Calor da Batalha II", "icon": "♨️",
+        "desc": "Cada habilidade usada desconta 1 rodada, e as técnicas da Guilda também contam e podem ser reduzidas.",
+    },
     "guerreiro_furia_3": {
         "id": "guerreiro_furia_3", "categoria": "especializacao", "classe": "warrior",
         "linha": "guerreiro_furia", "nivel": 3, "requer": "guerreiro_combinar_2", "exclusiva": False,
@@ -20008,6 +20020,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return False
         self._pagar_fome_sede(p, item["custo_fome"], item["custo_sede"])
         p["technique_cooldowns"][tid] = self.round_num + item["recarga_rodadas"]
+        self._calor_usou(p, [tid])
         return True
 
     def _tecnica_bonus_dano(self, p):
@@ -20353,6 +20366,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             self._consumir_recursos(p, "apenas_acao")
             p["action_done"] = True
             p["technique_cooldowns"][tecnica_id] = self.round_num + item["recarga_rodadas"]
+            self._calor_usou(p, [tecnica_id])
             await self._licao_evento(p, "usar_tecnica", alvo=tecnica_id)
         if _narrar:
             await self._narracao_ataque_giratorio(p, len(alvos), acertos)
@@ -20413,6 +20427,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self._consumir_recursos(p, "apenas_acao")
         p["action_done"] = True
         p["technique_cooldowns"][tecnica_id] = self.round_num + recarga
+        self._calor_usou(p, [tecnica_id])
         await self._licao_evento(p, "usar_tecnica", alvo=tecnica_id)
         await self.gm_say(T("narracao.redemoinho_morte", heroi=p["name"], ataques=ataques,
                             fome=fome, recarga=recarga))
@@ -20607,6 +20622,91 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             p["impeto_turnos"] = IMPETO_TURNOS
             await self.gm_say(T("narracao.impeto_guarda", heroi=p.get("name", ""), dano=sobra))
         return dano
+
+    # ── Calor da Batalha ─────────────────────────────────────────────────
+    def _calor_tecnica(self, tid):
+        item = guild_item(tid)
+        return bool(item and item.get("categoria") == "tecnica" and not item.get("automatica"))
+
+    def _calor_usou(self, p, ids):
+        """Habilidades usadas agora (já com a recarga própria iniciada)."""
+        if p.get("class_id") != "warrior" or not tem_espec(p, "guerreiro_calor_batalha"):
+            return
+        ii = tem_espec(p, "guerreiro_calor_batalha_2")
+        ids = [i for i in ids
+               if i == "mira_certeira" or i in RECARGA_GUERREIRO or (ii and self._calor_tecnica(i))]
+        if not ids:
+            return
+        p["calor_usadas"] = sorted(set(p.get("calor_usadas") or []) | set(ids))
+        if ii:
+            p["calor_pontos"] = list(p.get("calor_pontos") or []) + list(ids)
+        elif not p.get("calor_ganho"):
+            p["calor_pontos"] = [None]
+        p["calor_ganho"] = True
+        self._calor_resolver(p)
+
+    def _calor_alvos(self, p, fonte):
+        """Recargas que um ponto pode descontar. `fonte` nunca reduz a si mesma."""
+        if fonte is None:                      # versão I: só se foi a única usada
+            usadas = p.get("calor_usadas") or []
+            fonte = usadas[0] if len(usadas) == 1 else None
+        ii = tem_espec(p, "guerreiro_calor_batalha_2")
+        return [tid for tid in sorted(p.get("technique_cooldowns") or {})
+                if tid != fonte and self.tecnica_restante(p, tid) > 0
+                and (tid in RECARGA_GUERREIRO or (ii and self._calor_tecnica(tid)))]
+
+    def _calor_descontar(self, p, tid):
+        p["technique_cooldowns"][tid] -= 1
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            return
+        loop.create_task(self.gm_say(T("narracao.calor_batalha", heroi=p.get("name", ""),
+                                       tecnica=self._calor_nome(p, tid),
+                                       resta=self.tecnica_restante(p, tid))))
+
+    def _calor_nome(self, p, tid):
+        return (self._nome_habilidade(p, tid) if tid in RECARGA_GUERREIRO
+                else nome_de("guilda", tid))
+
+    def _calor_resolver(self, p, final=False):
+        """Gasta os pontos sem escolha a fazer (uma recarga só). No fim do
+        turno, o que sobrou vai para a maior recarga."""
+        restantes = []
+        for fonte in list(p.get("calor_pontos") or []):
+            alvos = self._calor_alvos(p, fonte)
+            if len(alvos) == 1 or (final and alvos):
+                self._calor_descontar(p, max(alvos, key=lambda t: self.tecnica_restante(p, t)))
+            else:
+                restantes.append(fonte)
+        if restantes and not final:
+            p["calor_pontos"] = restantes
+        else:
+            p.pop("calor_pontos", None)
+
+    def _calor_opcoes(self, p):
+        opcoes = set()
+        for fonte in p.get("calor_pontos") or []:
+            opcoes.update(self._calor_alvos(p, fonte))
+        return sorted(opcoes)
+
+    async def handle_calor_escolher(self, pid, tecnica_id):
+        p = self.players.get(pid)
+        if self.phase != "playing" or not p or not self._is_turn(pid):
+            return
+        pontos = list(p.get("calor_pontos") or [])
+        for i, fonte in enumerate(pontos):
+            if tecnica_id in self._calor_alvos(p, fonte):
+                self._calor_descontar(p, tecnica_id)
+                del pontos[i]
+                p["calor_pontos"] = pontos
+                self._calor_resolver(p)
+                await self.push_state()
+                return
+
+    def _encerrar_calor(self, p):
+        for chave in ("calor_pontos", "calor_usadas", "calor_ganho"):
+            p.pop(chave, None)
 
     def _encerrar_impeto(self, p):
         p.pop("impeto_dano", None)
@@ -22274,6 +22374,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         else:
             self._pagar_fome_sede(p, item["custo_fome"], item["custo_sede"])
             p["technique_cooldowns"][tecnica_id] = self.round_num + item["recarga_rodadas"]
+            self._calor_usou(p, [tecnica_id])
             await self.gm_say(T("narracao.ativa", heroi=p['name'], item_nome=nome_item(item)))
         await self._licao_evento(p, "usar_tecnica", alvo=tecnica_id)
         await self.push_state()
@@ -31201,6 +31302,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                             p["_teste_furia_consumida_round"] = self.round_num
                     nomes.append(f"{s.get('icon','')}{s.get('name', sid)}")
                 if sel:
+                    self._calor_usou(p, [s["id"] for s in sel])
                     await self.gm_say(
                         T("narracao.ativa_3", heroi=p['name'], join_nomes=', '.join(nomes), total_fome=total_fome, f_total_sede_if_total_se=f' 💧-{total_sede}' if total_sede else ''))
 
@@ -37449,6 +37551,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         # Na cidade a espera ainda não conta: ela começa em handle_voltar_masmorra.
         self._encerrar_graca(p)
         self._encerrar_impeto(p)
+        self._encerrar_calor(p)
         p["fora_masmorra"] = {"fase": "cidade"}
         p["pos"] = [-1, -1]   # fora do tabuleiro: monstros ignoram, não ocupa casa
         await self.gm_say(
@@ -37573,6 +37676,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         for pp in self.players.values():
             self._encerrar_graca(pp)
             self._encerrar_impeto(pp)
+            self._encerrar_calor(pp)
         self.cooperative_markers.clear()
         self._cooperative_marker_last_at.clear()
         self.cooperative_vision_preferences.clear()
@@ -54867,6 +54971,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         p["skill_bonus_dano"]   = 0
         p["skill_dobrar_dano"]  = False
         self._tique_impeto(p)
+        self._calor_resolver(p, final=True)
+        self._encerrar_calor(p)
         p["skill_ataques_extras"] = 0
         p.pop("furia_alvo_id", None)
         p.pop("furia_troca_disponivel", None)
@@ -67950,6 +68056,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         p["hp"] = 0  # sem graça: registro da morte
         self._encerrar_graca(p)
         self._encerrar_impeto(p)
+        self._encerrar_calor(p)
         p["vinculos_malditos_dor"] = []
         # Registro separado dos cadáveres de monstros: a lápide aparece no
         # tabuleiro, mas nunca pode ser selecionada por Animar Mortos.
@@ -68688,6 +68795,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         for pp in self.players.values():
             self._encerrar_graca(pp)
             self._encerrar_impeto(pp)
+            self._encerrar_calor(pp)
         self._emendando = True    # suprime os resets "por masmorra nova" (ver enter_dungeon)
         self._apagar_foto()       # a etapa anterior acabou; a nova grava na 1ª virada
         await self.gm_say(T("narracao.sem_descanso_o_grupo_avanca_direto_para", indice_1=indice + 1, len_stages=len(stages), adventure_get_nome_avent=nome_criatura(adventure)))
@@ -69960,6 +70068,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 snapshot["protetor_alvo"] = protegido.get("id")
             snapshot["esplendor_celestial"] = self._esplendor_nivel(p)
             snapshot["balada_herois"] = self._balada_nivel(p)
+            snapshot["calor_opcoes"] = self._calor_opcoes(p)
             players_state.append(snapshot)
         players_state.extend(dict(a, initiative=0) for a in self.training_allies.values())
         _alvos_hostis = self._alvos_hostis_para_monstros()
@@ -71366,6 +71475,9 @@ async def handler(ws):
 
                 elif t == "guild_equip":
                     if room: await room.handle_guild_equip(pid, msg.get("slot"), msg.get("item_id"))
+
+                elif t == "calor_escolher":
+                    if room: await room.handle_calor_escolher(pid, msg.get("tecnica_id"))
 
                 elif t == "usar_tecnica":
                     if room: await room._run_smoke_capable_command(room.handle_usar_tecnica(

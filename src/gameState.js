@@ -3938,6 +3938,8 @@ const GS = (() => {
   function refugioGold(scope, action, amount) { send({ type:'refugio_gold', scope, action, amount }); }
   function quartoCustomize(background, trophies) { send({ type:'quarto_customize', background, trophies }); }
   function guildEquip(slot, itemId)   { send({ type: 'guild_equip', slot: slot, item_id: itemId }); }
+  function calorEscolher(tid) { send({ type: 'calor_escolher', tecnica_id: tid }); }
+
   function usarTecnica(tid, targetId, ataques = 1) {
     send({ type: 'usar_tecnica', tecnica_id: tid,
       target_id: targetId != null ? targetId : null, ataques });
@@ -5464,6 +5466,7 @@ const GS = (() => {
     hasLineOfSight,
     planoCura,
     previsaoGraca,
+    calorEscolher,
     custoEfetivo,
     planoAliado,
     planoInimigo,

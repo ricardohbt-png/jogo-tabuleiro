@@ -9809,6 +9809,28 @@ window.EDITOR_CATALOG = {
       "guild_category": "especializacao"
     },
     {
+      "id": "guild_guerreiro_calor_batalha",
+      "source": "guilda",
+      "source_id": "guerreiro_calor_batalha",
+      "name": "Calor da Batalha",
+      "icon": "✦",
+      "descricao": "Usar uma habilidade desconta 1 rodada da recarga de outra (Fúria ou Golpe), uma vez por turno.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_guerreiro_calor_batalha_2",
+      "source": "guilda",
+      "source_id": "guerreiro_calor_batalha_2",
+      "name": "Calor da Batalha II",
+      "icon": "✦",
+      "descricao": "Cada habilidade usada desconta 1 rodada, e as técnicas da Guilda também contam e podem ser reduzidas.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "guild_guerreiro_furia_3",
       "source": "guilda",
       "source_id": "guerreiro_furia_3",
