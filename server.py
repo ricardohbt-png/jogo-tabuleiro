@@ -1173,6 +1173,7 @@ PROTETOR_PRISIONEIRO_ID = "__prisioneiro__"
 ANIMAIS_FORA_DE_DERROTAR_TODOS = frozenset({"vaca", "cavalo_sela"})
 XP_POR_NIVEL = 1040  # custo para avançar do nível N ao N+1: N × este valor (13 inimigos de ND equivalente solo)
 XP_MONSTRO_POR_ND = 80  # XP total de um monstro por ponto de ND, antes do ajuste relativo
+ANIMAIS_PACIFICOS = frozenset({"vaca", "cavalo_sela", "gato", "ovelha", "pombo"})
 OBJ_BONUS_XP = 50   # XP concedido por objetivo secundÃ¡rio cumprido (Fase 3)
 OBJ_BONUS_OURO = 25 # ouro concedido por objetivo secundÃ¡rio cumprido (Fase 3)
 
@@ -4930,6 +4931,18 @@ GUILD_CATALOG = {
         "linha": "guerreiro_impeto", "nivel": 1, "requer": "guerreiro_golpe_3", "exclusiva": False,
         "preco": 250, "nome": "Ímpeto do Carrasco", "icon": "⚔️",
         "desc": "O dano que sobra de um Golpe Devastador letal (até 15) entra no seu próximo ataque que acertar, até o fim do próximo turno.",
+    },
+    "guerreiro_sede_batalha": {
+        "id": "guerreiro_sede_batalha", "categoria": "especializacao", "classe": "warrior",
+        "linha": "guerreiro_sede", "nivel": 1, "requer": None, "exclusiva": False,
+        "preco": 200, "nome": "Sede de Batalha", "icon": "🗡️",
+        "desc": "Cada inimigo que você mata dá +1 de dano (até +3). Cada morte renova o prazo de 10 rodadas.",
+    },
+    "guerreiro_sede_batalha_2": {
+        "id": "guerreiro_sede_batalha_2", "categoria": "especializacao", "classe": "warrior",
+        "linha": "guerreiro_sede", "nivel": 2, "requer": "guerreiro_sede_batalha", "exclusiva": False,
+        "preco": 250, "nome": "Sede de Batalha II", "icon": "🗡️",
+        "desc": "Sede de Batalha chega a +5 de dano e dura 15 rodadas.",
     },
     "guerreiro_calor_batalha": {
         "id": "guerreiro_calor_batalha", "categoria": "especializacao", "classe": "warrior",
@@ -20611,6 +20624,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         a nova sobra. O valor somado não é multiplicado por crítico nem Golpe."""
         if dano <= 0 or alvo.get("hp", 0) <= 0:
             return dano
+        dano += self._sede_bonus(p)          # Sede de Batalha: vale em todo acerto
         guardado = int(p.get("impeto_dano", 0) or 0)
         if guardado:
             self._encerrar_impeto(p)
@@ -20622,6 +20636,44 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             p["impeto_turnos"] = IMPETO_TURNOS
             await self.gm_say(T("narracao.impeto_guarda", heroi=p.get("name", ""), dano=sobra))
         return dano
+
+    def _sede_regra(self, p):
+        """(teto, rodadas) da Sede de Batalha comprada, ou None."""
+        if p.get("class_id") != "warrior" or not tem_espec(p, "guerreiro_sede_batalha"):
+            return None
+        return (5, 15) if tem_espec(p, "guerreiro_sede_batalha_2") else (3, 10)
+
+    def _sede_bonus(self, p):
+        """Bônus de dano ainda válido (um relógio só para o bônus inteiro)."""
+        if int(p.get("sede_expira", 0) or 0) <= int(self.round_num or 1):
+            return 0
+        return int(p.get("sede_bonus", 0) or 0)
+
+    async def _sede_contar_morte(self, m, killer_pid):
+        """Uma morte definitiva feita pelo próprio guerreiro: +1 e prazo renovado."""
+        p = self.players.get(killer_pid)
+        if (not p or m.get("_sede_contada") or m.get("training_target")
+                or m.get("type") in ANIMAIS_PACIFICOS):
+            return
+        regra = self._sede_regra(p)
+        if not regra:
+            return
+        m["_sede_contada"] = True
+        teto, rodadas = regra
+        p["sede_bonus"] = min(teto, self._sede_bonus(p) + 1)
+        p["sede_expira"] = int(self.round_num or 1) + rodadas
+        await self.gm_say(T("narracao.sede_batalha", heroi=p.get("name", ""),
+                            bonus=p["sede_bonus"], rodadas=rodadas))
+
+    def _encerrar_sede(self, p):
+        p.pop("sede_bonus", None)
+        p.pop("sede_expira", None)
+
+    async def _tique_sede(self, p):
+        """No começo do turno do guerreiro: avisa quando o prazo venceu."""
+        if p.get("sede_bonus") and not self._sede_bonus(p):
+            self._encerrar_sede(p)
+            await self.gm_say(T("narracao.sede_batalha_acabou", heroi=p.get("name", "")))
 
     # ── Calor da Batalha ─────────────────────────────────────────────────
     def _calor_tecnica(self, tid):
@@ -21190,7 +21242,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     + self._mod_magia(p, "dano") + self._tecnica_bonus_dano(p)
                     + int(p.get("gear_melee_damage_bonus", 0) or 0))
             golpe = False
-        fixo += int(p.get("impeto_dano", 0) or 0)
+        fixo += int(p.get("impeto_dano", 0) or 0) + self._sede_bonus(p)
         furtivo = ((self._dados_furtivo(p.get("level", 1))
                     + int((weapon or {}).get("sneak_attack_extra_d4", 0) or 0))
                    if mods["furtivo_planejado"] else 0)
@@ -25678,6 +25730,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     async def _start_initiative_player_turn(self, p):
         """Preparação comum de um turno de herói iniciado pela fila individual."""
         self._tique_graca(p)
+        await self._tique_sede(p)
         if p.get("pending_spell_pick") and p.get("alive"):
             # Subiu de nível fora da vez (ou o aviso se perdeu): o painel abre agora
             # e a vez fica parada até a escolha.
@@ -37551,6 +37604,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         # Na cidade a espera ainda não conta: ela começa em handle_voltar_masmorra.
         self._encerrar_graca(p)
         self._encerrar_impeto(p)
+        self._encerrar_sede(p)
         self._encerrar_calor(p)
         p["fora_masmorra"] = {"fase": "cidade"}
         p["pos"] = [-1, -1]   # fora do tabuleiro: monstros ignoram, não ocupa casa
@@ -37676,6 +37730,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         for pp in self.players.values():
             self._encerrar_graca(pp)
             self._encerrar_impeto(pp)
+            self._encerrar_sede(pp)
             self._encerrar_calor(pp)
         self.cooperative_markers.clear()
         self._cooperative_marker_last_at.clear()
@@ -67587,6 +67642,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                              "kills": result["milestone"],
                                              "monster_type": m["type"],
                                              "level": result["level"]})
+        await self._sede_contar_morte(m, killer_pid)
         await self._processar_fim_de_combate()
         await self._licao_verificar_sala_limpa(m.get("room_id"))
 
@@ -68056,6 +68112,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         p["hp"] = 0  # sem graça: registro da morte
         self._encerrar_graca(p)
         self._encerrar_impeto(p)
+        self._encerrar_sede(p)
         self._encerrar_calor(p)
         p["vinculos_malditos_dor"] = []
         # Registro separado dos cadáveres de monstros: a lápide aparece no
@@ -68795,6 +68852,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         for pp in self.players.values():
             self._encerrar_graca(pp)
             self._encerrar_impeto(pp)
+            self._encerrar_sede(pp)
             self._encerrar_calor(pp)
         self._emendando = True    # suprime os resets "por masmorra nova" (ver enter_dungeon)
         self._apagar_foto()       # a etapa anterior acabou; a nova grava na 1ª virada
@@ -70068,6 +70126,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 snapshot["protetor_alvo"] = protegido.get("id")
             snapshot["esplendor_celestial"] = self._esplendor_nivel(p)
             snapshot["balada_herois"] = self._balada_nivel(p)
+            snapshot["sede_batalha"] = self._sede_bonus(p)
+            snapshot["sede_batalha_rodadas"] = (
+                int(p.get("sede_expira", 0) or 0) - int(self.round_num or 1)
+                if snapshot["sede_batalha"] else 0)
             snapshot["calor_opcoes"] = self._calor_opcoes(p)
             players_state.append(snapshot)
         players_state.extend(dict(a, initiative=0) for a in self.training_allies.values())
