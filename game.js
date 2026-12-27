@@ -70,6 +70,7 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   tec_ex_magia_acelerada: 'assets/habilidades/acelerar_magia.png',
   guerreiro_mira_3: 'assets/habilidades/mira_certeira.png',
   guerreiro_golpe_3: 'assets/habilidades/golpe_devastador.png',
+  guerreiro_impeto_carrasco: 'assets/habilidades/golpe_devastador.png',
   guerreiro_furia_3: 'assets/habilidades/furia_berserker.png',
   guerreiro_combinar_2: 'assets/habilidades/combinar_duas.png',
   guerreiro_mestre_combate: 'assets/habilidades/mestre_de_combate.png',
@@ -9477,6 +9478,79 @@ function _desenharGracaPeao2D(ctx, cx, cy, larg, now, id, valor){
   _agendarChamas2D();
 }
 
+// ── Ímpeto do Carrasco: brasa vermelha com o dano guardado ──
+const _impetoFx3D = new Set();
+function _sincronizarImpeto3D(fig, valor){
+  if(!fig) return;
+  let fx = fig.userData.impetoFx;
+  if(fx && !_impetoFx3D.has(fx)) fx = fig.userData.impetoFx = null;
+  if(!(valor > 0)){
+    if(fx){ _descartarImpetoFx3D(fx); fig.userData.impetoFx = null; }
+    return;
+  }
+  if(!fx){
+    const T = g3.T, tex = _gracaTexturas(T).brilho;
+    fx = new T.Group();
+    fx.userData.criadoEm = performance.now();
+    for(let i = 0; i < 6; i++){
+      const s = new T.Sprite(new T.SpriteMaterial({map:tex, color:0xff3b24, transparent:true, depthWrite:false, toneMapped:false}));
+      s.userData.indice = i; fx.add(s);
+    }
+    const rotulo = new T.Sprite(new T.SpriteMaterial({transparent:true, depthWrite:false, depthTest:false, toneMapped:false}));
+    rotulo.userData.rotulo = true; rotulo.scale.set(0.9, 0.3, 1); rotulo.position.set(0, 0.52, 0);
+    fx.add(rotulo);
+    _impetoFx3D.add(fx);
+    fig.add(fx); fig.userData.impetoFx = fx;
+  }
+  _gracaRotulo(g3.T, fx.children.find(o => o.userData.rotulo), `⚔ +${valor}`, '#ff8a70');
+}
+function _descartarImpetoFx3D(grp){
+  grp.parent?.remove(grp);
+  _impetoFx3D.delete(grp);
+  grp.children.forEach(o => { if(o.userData.rotulo) o.material.map?.dispose(); o.material.dispose(); });
+}
+function _updateImpetoFx3D(now){
+  if(!_impetoFx3D.size || !g3 || !g3.scene) return;
+  for(const grp of [..._impetoFx3D]){
+    let raiz = grp; while(raiz.parent) raiz = raiz.parent;
+    if(raiz !== g3.scene){
+      if(now - grp.userData.criadoEm > 1000) _descartarImpetoFx3D(grp);
+      continue;
+    }
+    for(const o of grp.children){
+      if(o.userData.rotulo) continue;
+      const i = o.userData.indice, p = ((now + i * 233) % 1400) / 1400;
+      const a = i * Math.PI / 3 + now * 0.0012, r = 0.42 * (1 - p * 0.4);
+      o.position.set(Math.cos(a) * r, 0.3 + p * 1.1, Math.sin(a) * r);
+      const s = 0.2 * (1 - p * 0.6);
+      o.scale.set(s, s, 1);
+      o.material.opacity = Math.sin(Math.PI * p);
+    }
+  }
+}
+function _desenharImpetoPeao2D(ctx, cx, cy, larg, now, valor){
+  if(!(valor > 0)) return;
+  ctx.save();
+  for(let i = 0; i < 6; i++){
+    const p = ((now + i * 233) % 1400) / 1400;
+    const a = i * Math.PI / 3 + now * 0.0012;
+    ctx.globalAlpha = Math.sin(Math.PI * p);
+    ctx.fillStyle = '#ff3b24';
+    ctx.beginPath();
+    ctx.arc(cx + Math.cos(a) * larg * 0.45, cy + larg * 0.45 - p * larg, Math.max(1.5, larg * 0.06 * (1 - p * 0.6)), 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // à esquerda: o escudo da Graça usa o canto direito e o nome fica embaixo
+  const x = cx - larg * 0.55, y = cy - larg * 0.45;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `bold ${Math.max(10, Math.round(larg * 0.26))}px monospace`;
+  ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(40,0,0,0.95)'; ctx.strokeText(`⚔+${valor}`, x, y);
+  ctx.fillStyle = '#ff9a80'; ctx.fillText(`⚔+${valor}`, x, y);
+  ctx.restore();
+  _agendarChamas2D();
+}
+
 function _desenharEsplendorPeao2D(ctx, cx, baseY, larg, now, nivel){
   const pleno = nivel >= 2;
   const pulso = 0.5 + 0.5 * Math.sin(now * 0.0032);
@@ -14916,6 +14990,8 @@ function renderMap(state){
       _desenharEsplendorPeao2D(ctx, cx, cy + CELL * 0.36, CELL * 0.8, performance.now(), Number(p.esplendor_celestial));
     if(!_invisP)
       _desenharGracaPeao2D(ctx, cx, cy - CELL * 0.1, CELL * 0.8, performance.now(), p.id, Number(p.graca_escudo) || 0);
+    if(!_invisP)
+      _desenharImpetoPeao2D(ctx, cx, cy - CELL * 0.1, CELL * 0.8, performance.now(), Number(p.impeto_dano) || 0);
     if(_estaParalisado(p) && !_invisP)
       _desenharGeadaPeao2D(ctx, cx, cy + CELL * 0.36, CELL * 0.8, performance.now(), _semente2D(p.id));
     if(_queimando(p) && !_invisP)
@@ -35093,6 +35169,8 @@ function _modificadoresTemporariosStatus(p){
   const maldicaoCorpoPesado = Number(p.maldicao_corpo_pesado_rodadas || 0);
   if(maldicaoCorpoPesado > 0)
     addRestante(S('maldicao_corpo_pesado'), S('maldicao_corpo_pesado_ef'), maldicaoCorpoPesado);
+  if(Number(p.impeto_dano || 0) > 0)
+    add(S('impeto'), S('impeto_ef', {n: Number(p.impeto_dano)}));
   if(Number(p.graca_escudo || 0) > 0)
     add(S('graca'), S('graca_ef', {n: Number(p.graca_escudo), r: Number(p.graca_turnos || 0)}));
   if(Number(p.barreira_arcana_rodadas || 0) > 0){
@@ -54527,6 +54605,7 @@ function startLoop3D(){
     _updateChamasFx3D(now);
     _updateEsplendorFx3D(now);
     _updateGracaFx3D(now);
+    _updateImpetoFx3D(now);
     _syncLootBadges3D();
     _updateAchados3D(now);
     _updateCongelamentoFx3D(now);
@@ -57712,7 +57791,7 @@ function renderMap3D(state){
   // luzes força o Three.js a recompilar shaders (travadas perceptíveis).
   const gamepadAttackTarget3D = _gamepadSelectedAttackTarget(state);
   const entitySig = JSON.stringify([
-    state.players.map(p => [p.id, p.pos, p.altura, p.alive, p.color, p.class_id, p.pawn_override, !!p.metamorfose_ativa, p.metamorfose_forma_type, p.bau_engolido, p.fosso_oculto, !!p.invisivel_magico, !!p.petrificado, _estaParalisado(p), _invisibilidadeAnimAtiva(p.id), _queimando(p), Number(p.esplendor_celestial) || 0, Number(p.graca_escudo) || 0,
+    state.players.map(p => [p.id, p.pos, p.altura, p.alive, p.color, p.class_id, p.pawn_override, !!p.metamorfose_ativa, p.metamorfose_forma_type, p.bau_engolido, p.fosso_oculto, !!p.invisivel_magico, !!p.petrificado, _estaParalisado(p), _invisibilidadeAnimAtiva(p.id), _queimando(p), Number(p.esplendor_celestial) || 0, Number(p.graca_escudo) || 0, Number(p.impeto_dano) || 0,
       p.acido_residual > 0, (p.efeitos_veneno||[]).length > 0,
       (p.animados||[]).map(a => [a.id, a.pos, a.vida_atual, a.tipo, a.image, a.porte, a.size, a.oriented, a.facing])]),
     state.monsters.map(m => [m.id, m.type, m.pos, m.hp, m.image, _monstroOcultadoParaJogador(m), !!m.metamorfose_ativa, m.metamorfose_forma_type, m.vscale, m.size, !!m.oriented, !!m.fill_footprint_3d, m.facing, _queimando(m), _estaParalisado(m),
@@ -57857,6 +57936,7 @@ function renderMap3D(state){
     if(formaVisual) _setMonsterMeshFacing3D(_figInvis, p.facing);
     _sincronizarEsplendor3D(_figInvis, Number(p.esplendor_celestial) || 0);
     _sincronizarGraca3D(_figInvis, p.id, Number(p.graca_escudo) || 0);
+    _sincronizarImpeto3D(_figInvis, Number(p.impeto_dano) || 0);
     _figInvis.userData.magicalInvisible = !!p.invisivel_magico || _invisibilidadeAnimAtiva(p.id);
     _figInvis.userData.whirlpoolTrapped = !!(p.rodamoinho_preso || p.rodamoinho_profundo_preso);
   }

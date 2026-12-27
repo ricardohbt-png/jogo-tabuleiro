@@ -1993,6 +1993,10 @@ Especialização da Guilda `clerigo_graca_transbordante` (Clérigo, 250 moedas, 
 
 Especialização da Guilda `ladino_beijo_vibora` (Ladino, 300 moedas, requer Veneno Rápido III). Passiva: quando o ataque principal sai como Ataque Furtivo (`dano_furtivo`) e a arma ou munição está envenenada, `_aplicar_veneno(..., desvantagem=True)` faz o alvo testar com o pior de dois dados. Veneno que só testa por rodada (Agonia Sufocante) leva a desvantagem apenas no primeiro teste (`desvantagem_primeiro` no efeito). Furtivo reativo, mão secundária, Disparo Duplo e Ataque Giratório não entram. **Novo caminho que some o furtivo E aplique veneno da arma: passe `desvantagem`.** Teste: `python -X utf8 tools/test_beijo_da_vibora.py`.
 
+### Ímpeto do Carrasco (2026-12-27)
+
+Especialização da Guilda `guerreiro_impeto_carrasco` (Guerreiro, 250 moedas, requer Golpe Devastador III). Passiva: se o golpe com o Golpe Devastador armado matar, a sobra (teto `IMPETO_TETO` = 15) fica em `impeto_dano` e entra no próximo ataque com arma que acertar, sem multiplicar; vale até o fim do próximo turno. **Todo ataque com arma que acerta chama `dano = await self._impeto_golpe(p, alvo, dano)` antes de tirar PV** (principal, secundária, Giratório, Disparo Duplo, besta repetidora, arremesso, reações, Sorte e a lança da Descarga em Linha; atacar aliado sob Comando não entra). Ataque com arma novo: chame também. Teste: `python -X utf8 tools/test_impeto_do_carrasco.py`.
+
 ## Visão Geral
 
 ### Rumores (2026-12-18)

@@ -958,6 +958,14 @@ window.LANG_CATALOGO = {
     "en": "Devastating Strike III",
     "pt": "Golpe Devastador III"
   },
+  "cat.guilda.guerreiro_impeto_carrasco.desc": {
+    "en": "Leftover damage from a lethal Devastating Blow (up to 15) is added to your next weapon hit, until the end of your next turn.",
+    "pt": "O dano que sobra de um Golpe Devastador letal (até 15) entra no seu próximo ataque que acertar, até o fim do próximo turno."
+  },
+  "cat.guilda.guerreiro_impeto_carrasco.nome": {
+    "en": "Executioner's Momentum",
+    "pt": "Ímpeto do Carrasco"
+  },
   "cat.guilda.guerreiro_mestre_combate.desc": {
     "en": "Lets you arm all THREE abilities in the same turn. After a Berserker Rage kill, you may redirect the remaining attacks once to an adjacent enemy within weapon range.",
     "pt": "Permite armar as TRÊS habilidades no mesmo turno. Ao matar com Fúria Berserker, pode redirecionar uma vez os ataques restantes para um inimigo adjacente no alcance da arma."
