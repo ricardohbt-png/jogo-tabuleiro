@@ -9,6 +9,8 @@ window.LANG_NARRACAO = {
   "narracao.verso_ferino": {"en":"🗡️ The Barbed Verse hurts **{monstro}** for {dano}.","pt":"🗡️ O Verso Ferino fere **{monstro}** em {dano}."},
   "narracao.graca_transbordante": {"en":"🛡️ Overflowing Grace shields **{alvo}** ({escudo}).","pt":"🛡️ A Graça Transbordante protege **{alvo}** com um escudo de {escudo}."},
   "narracao.beijo_da_vibora": {"en":"🐍 Viper's Kiss: **{alvo}** rolls against the poison with disadvantage.","pt":"🐍 Beijo da Víbora: **{alvo}** testa o veneno com desvantagem."},
+  "narracao.impeto_guarda": {"en":"⚔️ Executioner's Momentum: **{heroi}** carries {dano} leftover damage.","pt":"⚔️ Ímpeto do Carrasco: **{heroi}** guarda {dano} de dano que sobrou."},
+  "narracao.impeto_descarrega": {"en":"⚔️ Executioner's Momentum adds +{dano} to **{heroi}**'s hit.","pt":"⚔️ Ímpeto do Carrasco soma +{dano} ao golpe de **{heroi}**."},
   "narracao.balada_cura": {"en":"🎼 The Ballad of Heroes restores {pv} HP to **{heroi}**.","pt":"🎼 A Balada dos Heróis devolve {pv} PV a **{heroi}**."},
   "narracao.balada_afasta_o_medo": {"en":"🎼 The Ballad of Heroes drives fear away from **{heroi}**.","pt":"🎼 A Balada dos Heróis afasta o medo de **{heroi}**."},
   "narracao.juizo_solar": {"en":"☀️ **{heroi}**'s Solar Judgement bursts from **{alvo}**!","pt":"☀️ O Juízo Solar de **{heroi}** explode em luz sobre **{alvo}**!"},

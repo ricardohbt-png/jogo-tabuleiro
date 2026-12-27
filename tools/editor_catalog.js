@@ -9798,6 +9798,17 @@ window.EDITOR_CATALOG = {
       "guild_category": "especializacao"
     },
     {
+      "id": "guild_guerreiro_impeto_carrasco",
+      "source": "guilda",
+      "source_id": "guerreiro_impeto_carrasco",
+      "name": "Ímpeto do Carrasco",
+      "icon": "✦",
+      "descricao": "O dano que sobra de um Golpe Devastador letal (até 15) entra no seu próximo ataque que acertar, até o fim do próximo turno.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "guild_guerreiro_furia_3",
       "source": "guilda",
       "source_id": "guerreiro_furia_3",

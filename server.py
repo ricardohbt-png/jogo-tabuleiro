@@ -4601,6 +4601,8 @@ def apply_guild_save(player):
 # Estilo GRIMORIO/DECOR_TYPES. categoria: "tecnica" | "especializacao".
 # classe: None = todas; ou class_id. exclusiva: tÃ©cnica exclusiva Mago/ClÃ©rigo.
 # efeito: descrito por dados; casos complexos usam {"tipo":"hook","handler":...}.
+IMPETO_TETO = 15     # máximo de dano que o Ímpeto do Carrasco guarda
+IMPETO_TURNOS = 2    # fim do turno atual e do seguinte
 GRACA_TURNOS = 2   # turnos do protegido que o escudo da Graça Transbordante dura
 
 GUILD_CATALOG = {
@@ -4920,6 +4922,12 @@ GUILD_CATALOG = {
         "linha": "guerreiro_golpe", "nivel": 3, "requer": "guerreiro_combinar_2", "exclusiva": False,
         "preco": 200, "nome": "Golpe Devastador III", "icon": "💥",
         "desc": "Golpe Devastador passa a multiplicar os dados de dano por 2 (era ×1,5).",
+    },
+    "guerreiro_impeto_carrasco": {
+        "id": "guerreiro_impeto_carrasco", "categoria": "especializacao", "classe": "warrior",
+        "linha": "guerreiro_impeto", "nivel": 1, "requer": "guerreiro_golpe_3", "exclusiva": False,
+        "preco": 250, "nome": "Ímpeto do Carrasco", "icon": "⚔️",
+        "desc": "O dano que sobra de um Golpe Devastador letal (até 15) entra no seu próximo ataque que acertar, até o fim do próximo turno.",
     },
     "guerreiro_furia_3": {
         "id": "guerreiro_furia_3", "categoria": "especializacao", "classe": "warrior",
@@ -20279,6 +20287,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 golpe_bonus, golpe_detail, golpe_types = await self._rolar_dano_golpe_sagrado(p, alvo)
                 dmg += golpe_bonus
 
+            dmg = await self._impeto_golpe(p, alvo, dmg)
             self._registrar_dano_combate(alvo, dmg, [DMG_PHYSICAL] + golpe_types,
                                          critical=crit, impact_pos=tile)
             alvo["hp"] = max(0, alvo.get("hp", 0) - dmg)  # sem graça: só monstro
@@ -20578,6 +20587,36 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             else:
                 alcance = base + escala * (nivel - 1)
         return self._alcance_com_altura(caster, alvo2["pos"], alcance, destino=alvo2)
+
+    async def _impeto_golpe(self, p, alvo, dano):
+        """Ímpeto do Carrasco, chamado em todo ataque com arma que acertou, antes
+        de tirar PV: soma a sobra guardada e, se o Golpe Devastador matar, guarda
+        a nova sobra. O valor somado não é multiplicado por crítico nem Golpe."""
+        if dano <= 0 or alvo.get("hp", 0) <= 0:
+            return dano
+        guardado = int(p.get("impeto_dano", 0) or 0)
+        if guardado:
+            self._encerrar_impeto(p)
+            dano += guardado
+            await self.gm_say(T("narracao.impeto_descarrega", heroi=p.get("name", ""), dano=guardado))
+        sobra = min(IMPETO_TETO, dano - alvo.get("hp", 0))
+        if sobra > 0 and p.get("skill_dobrar_dano") and tem_espec(p, "guerreiro_impeto_carrasco"):
+            p["impeto_dano"] = sobra
+            p["impeto_turnos"] = IMPETO_TURNOS
+            await self.gm_say(T("narracao.impeto_guarda", heroi=p.get("name", ""), dano=sobra))
+        return dano
+
+    def _encerrar_impeto(self, p):
+        p.pop("impeto_dano", None)
+        p.pop("impeto_turnos", None)
+
+    def _tique_impeto(self, p):
+        """No fim do turno do guerreiro: a sobra vale até o fim do próximo."""
+        if not p.get("impeto_dano"):
+            return
+        p["impeto_turnos"] = int(p.get("impeto_turnos", 0) or 0) - 1
+        if p["impeto_turnos"] <= 0:
+            self._encerrar_impeto(p)
 
     def _golpe_raw(self, p, raw):
         """Golpe Devastador nos dados: ×2 com Nível III, ×1,5 (floor) no base; sem efeito se não armado."""
@@ -21049,6 +21088,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     + self._mod_magia(p, "dano") + self._tecnica_bonus_dano(p)
                     + int(p.get("gear_melee_damage_bonus", 0) or 0))
             golpe = False
+        fixo += int(p.get("impeto_dano", 0) or 0)
         furtivo = ((self._dados_furtivo(p.get("level", 1))
                     + int((weapon or {}).get("sneak_attack_extra_d4", 0) or 0))
                    if mods["furtivo_planejado"] else 0)
@@ -22187,6 +22227,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     bonus_extra=int(perdido.get("ammo_damage_bonus", 0) or 0),
                     weapon_override=damage_weapon,
                     crit_multiplier_override=(int(perdido.get("ammo_crit_damage_multiplier", 0) or 0) or None))
+                dmg = await self._impeto_golpe(p, alvo, dmg)
                 alvo["hp"] -= dmg  # sem graça: só monstro
                 await self._aplicar_dano_critico_elemental_arma(
                     p, alvo, p.get("weapon"), crit, impact_pos=alvo.get("pos"))
@@ -29998,6 +30039,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                    + int(w.get("sneak_attack_extra_d4", 0) or 0))
             fdano = sum(random.randint(1, 4) for _ in range(nd4))
             dmg += fdano; extra = f" +🗡️{fdano} furtivo [{nd4}d4]"
+        dmg = await self._impeto_golpe(atacante, alvo, dmg)
         alvo["hp"] = max(0, alvo["hp"] - dmg)  # sem graça: só monstro
         if feedback_id:
             await self._emitir_feedback_ataque(
@@ -30338,6 +30380,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                   "expression": die, "damage_type": DMG_PHYSICAL,
                                   "offhand": True})
         dmg = self._reduzir_dano_barreira_arcana(target, dmg)
+        dmg = await self._impeto_golpe(p, target, dmg)
         self._registrar_dano_combate(target, dmg, [DMG_PHYSICAL],
                                      critical=crit, impact_pos=tile)
         target["hp"] = max(0, target.get("hp", 0) - dmg)  # sem graça: só monstro
@@ -30528,6 +30571,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                   "expression": die, "damage_type": DMG_PHYSICAL,
                                   "repeating_crossbow": True})
         dmg = self._reduzir_dano_barreira_arcana(target, dmg)
+        dmg = await self._impeto_golpe(p, target, dmg)
         self._registrar_dano_combate(target, dmg, [DMG_PHYSICAL], critical=crit, impact_pos=tile)
         target["hp"] = max(0, target.get("hp", 0) - dmg)  # sem graça: só monstro
         await self._registrar_dano_desbloqueio_metamorfose(p, target, dmg)
@@ -31451,6 +31495,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     dmg = self._reduzir_dano_barreira_arcana(target, dmg)
                     dmg = await self._aplicar_vinculo_invertido_lorde(
                         target, dmg, DMG_PHYSICAL, pid, is_attack=True)
+                    dmg = await self._impeto_golpe(p, target, dmg)
                     self._registrar_dano_combate(
                         target, dmg, [DMG_PHYSICAL] + golpe_types,
                         critical=crit, impact_pos=target_tile)
@@ -31689,6 +31734,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     await self.broadcast({"type": "dice_roll", "die": odie_type,
                                            "value": oraw, "label": T("dado.dano_2a_mao"),
                                            "damage_type": DMG_PHYSICAL})
+                    odmg = await self._impeto_golpe(p, tgt, odmg)
                     tgt["hp"] -= odmg  # sem graça: só monstro
                     odmg += await self._aplicar_passada_flamejante(p, tgt, tgt.get("pos"))
                     odmg += await self._aplicar_botas_investida(p, tgt, tgt.get("pos"))
@@ -31863,6 +31909,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     + int(weapon.get("damage_bonus", 0) or 0))
                 dano_arma = self._apply_damage_types(
                     dano_arma, [DMG_PHYSICAL], target, weapon, p.get("pos"), [tx, ty], pid)
+                dano_arma = await self._impeto_golpe(p, target, dano_arma)
                 await self._aplicar_dano_alvo(target, dano_arma, DMG_PHYSICAL, pid, is_attack=True)
                 await self.gm_say(T("narracao.relampago_de_mao_acerta", heroi=p['name'], alvo=nome_criatura(target),
                                     total=total, ca=mods['eff_target_ac'], dano=dano_arma))
@@ -32530,6 +32577,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                    "value": raw, "label": T("dado.dano_arremesso"),
                                    "damage_type": DMG_PHYSICAL})
             dmg = self._reduzir_dano_barreira_arcana(target, dmg)
+            dmg = await self._impeto_golpe(p, target, dmg)
             target["hp"] -= dmg  # sem graça: só monstro
             await self._registrar_dano_desbloqueio_metamorfose(p, target, dmg)
             await self._furtivo_reativo(p, target)
@@ -37387,6 +37435,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         p["fome"] -= fome; p["sede"] -= sede
         # Na cidade a espera ainda não conta: ela começa em handle_voltar_masmorra.
         self._encerrar_graca(p)
+        self._encerrar_impeto(p)
         p["fora_masmorra"] = {"fase": "cidade"}
         p["pos"] = [-1, -1]   # fora do tabuleiro: monstros ignoram, não ocupa casa
         await self.gm_say(
@@ -37510,6 +37559,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self._training_cleanup()
         for pp in self.players.values():
             self._encerrar_graca(pp)
+            self._encerrar_impeto(pp)
         self.cooperative_markers.clear()
         self._cooperative_marker_last_at.clear()
         self.cooperative_vision_preferences.clear()
@@ -54803,6 +54853,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         p["skill_bonus_acerto"] = 0
         p["skill_bonus_dano"]   = 0
         p["skill_dobrar_dano"]  = False
+        self._tique_impeto(p)
         p["skill_ataques_extras"] = 0
         p.pop("furia_alvo_id", None)
         p.pop("furia_troca_disponivel", None)
@@ -67885,6 +67936,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         p["alive"] = False
         p["hp"] = 0  # sem graça: registro da morte
         self._encerrar_graca(p)
+        self._encerrar_impeto(p)
         p["vinculos_malditos_dor"] = []
         # Registro separado dos cadáveres de monstros: a lápide aparece no
         # tabuleiro, mas nunca pode ser selecionada por Animar Mortos.
@@ -68622,6 +68674,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self._objetivo_concluido = False
         for pp in self.players.values():
             self._encerrar_graca(pp)
+            self._encerrar_impeto(pp)
         self._emendando = True    # suprime os resets "por masmorra nova" (ver enter_dungeon)
         self._apagar_foto()       # a etapa anterior acabou; a nova grava na 1ª virada
         await self.gm_say(T("narracao.sem_descanso_o_grupo_avanca_direto_para", indice_1=indice + 1, len_stages=len(stages), adventure_get_nome_avent=nome_criatura(adventure)))
