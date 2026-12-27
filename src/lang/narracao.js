@@ -11,6 +11,8 @@ window.LANG_NARRACAO = {
   "narracao.beijo_da_vibora": {"en":"🐍 Viper's Kiss: **{alvo}** rolls against the poison with disadvantage.","pt":"🐍 Beijo da Víbora: **{alvo}** testa o veneno com desvantagem."},
   "narracao.impeto_guarda": {"en":"⚔️ Executioner's Momentum: **{heroi}** carries {dano} leftover damage.","pt":"⚔️ Ímpeto do Carrasco: **{heroi}** guarda {dano} de dano que sobrou."},
   "narracao.impeto_descarrega": {"en":"⚔️ Executioner's Momentum adds +{dano} to **{heroi}**'s hit.","pt":"⚔️ Ímpeto do Carrasco soma +{dano} ao golpe de **{heroi}**."},
+  "narracao.sede_batalha": {"en":"🗡️ Battle Thirst: **{heroi}** now deals +{bonus} damage ({rodadas} rounds).","pt":"🗡️ Sede de Batalha: **{heroi}** agora causa +{bonus} de dano ({rodadas} rodadas)."},
+  "narracao.sede_batalha_acabou": {"en":"🗡️ **{heroi}**'s Battle Thirst fades.","pt":"🗡️ A Sede de Batalha de **{heroi}** se esgota."},
   "narracao.balada_cura": {"en":"🎼 The Ballad of Heroes restores {pv} HP to **{heroi}**.","pt":"🎼 A Balada dos Heróis devolve {pv} PV a **{heroi}**."},
   "narracao.balada_afasta_o_medo": {"en":"🎼 The Ballad of Heroes drives fear away from **{heroi}**.","pt":"🎼 A Balada dos Heróis afasta o medo de **{heroi}**."},
   "narracao.juizo_solar": {"en":"☀️ **{heroi}**'s Solar Judgement bursts from **{alvo}**!","pt":"☀️ O Juízo Solar de **{heroi}** explode em luz sobre **{alvo}**!"},

@@ -9809,6 +9809,28 @@ window.EDITOR_CATALOG = {
       "guild_category": "especializacao"
     },
     {
+      "id": "guild_guerreiro_sede_batalha",
+      "source": "guilda",
+      "source_id": "guerreiro_sede_batalha",
+      "name": "Sede de Batalha",
+      "icon": "✦",
+      "descricao": "Cada inimigo que você mata dá +1 de dano (até +3). Cada morte renova o prazo de 10 rodadas.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_guerreiro_sede_batalha_2",
+      "source": "guilda",
+      "source_id": "guerreiro_sede_batalha_2",
+      "name": "Sede de Batalha II",
+      "icon": "✦",
+      "descricao": "Sede de Batalha chega a +5 de dano e dura 15 rodadas.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "guild_guerreiro_furia_3",
       "source": "guilda",
       "source_id": "guerreiro_furia_3",

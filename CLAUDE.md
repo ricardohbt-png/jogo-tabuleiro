@@ -1997,6 +1997,10 @@ Especialização da Guilda `ladino_beijo_vibora` (Ladino, 300 moedas, requer Ven
 
 Especialização da Guilda `guerreiro_impeto_carrasco` (Guerreiro, 250 moedas, requer Golpe Devastador III). Passiva: se o golpe com o Golpe Devastador armado matar, a sobra (teto `IMPETO_TETO` = 15) fica em `impeto_dano` e entra no próximo ataque com arma que acertar, sem multiplicar; vale até o fim do próximo turno. **Todo ataque com arma que acerta chama `dano = await self._impeto_golpe(p, alvo, dano)` antes de tirar PV** (principal, secundária, Giratório, Disparo Duplo, besta repetidora, arremesso, reações, Sorte e a lança da Descarga em Linha; atacar aliado sob Comando não entra). Ataque com arma novo: chame também. Teste: `python -X utf8 tools/test_impeto_do_carrasco.py`.
 
+### Sede de Batalha (2026-12-27)
+
+Especializações do Guerreiro: `guerreiro_sede_batalha` (200, sem requisito; +1 de dano por morte, até +3, 10 rodadas) e `guerreiro_sede_batalha_2` (250, requer a I; até +5, 15 rodadas). **Um relógio só:** cada morte soma 1 e renova o prazo do bônus inteiro; vencido, volta a zero (`_sede_bonus`). Só conta morte definitiva feita pelo próprio guerreiro (`_sede_contar_morte`, depois de troll/vampiro/Último Suspiro), nunca boneco de treino nem `ANIMAIS_PACIFICOS`; dano por tempo (sangramento, veneno) não tem autor e não conta. O bônus entra em `_impeto_golpe` (o funil de todo acerto com arma), sem multiplicar por crítico ou Golpe. Some ao morrer, sair pela escada, voltar à cidade ou emendar etapa. Teste: `python -X utf8 tools/test_sede_de_batalha.py`.
+
 ## Visão Geral
 
 ### Rumores (2026-12-18)

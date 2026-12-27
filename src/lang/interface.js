@@ -12970,6 +12970,8 @@ window.LANG_INTERFACE = {
   "ui.cura_mira.escudo_previsto": {"en":"shield {n}","pt":"escudo {n}"},
   "ui.status.impeto": {"en":"Executioner's Momentum","pt":"Ímpeto do Carrasco"},
   "ui.status.impeto_ef": {"en":"Your next weapon hit deals +{n} damage","pt":"Seu próximo acerto com arma causa +{n} de dano"},
+  "ui.status.sede_batalha": {"en":"Battle Thirst","pt":"Sede de Batalha"},
+  "ui.status.sede_batalha_ef": {"en":"+{n} weapon damage ({r} rounds left)","pt":"+{n} de dano com armas (faltam {r} rodadas)"},
   "ui.status.balada_herois": {"en":"Ballad of Heroes","pt":"Balada dos Heróis"},
   "ui.status.balada_herois_ef": {"en":"Recovers {n} HP at the start of each turn; immune to fear","pt":"Recupera {n} PV no começo de cada turno; imune a medo"},
   "ui.status.juizo_solar": {"en":"Solar Judgement","pt":"Juízo Solar"},
