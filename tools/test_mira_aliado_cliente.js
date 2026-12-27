@@ -37,7 +37,7 @@ function mundo({ classe = "cleric", eu = {}, outros = [], refens = [], monstros 
   const log = { envios: [], toasts: [], modais: [], status: [], sessao: null };
   const win = { matchMedia: () => ({ matches: coarse }), _spellHL: {} };
   const G = { get gameState() { return GS.gameState; }, get me() { return GS.gameState.players[0]; }, isMyTurn: true, myPid: 'eu', hasLineOfSight: GS.hasLineOfSight,
-    planoCura: GS.planoCura, planoAliado: GS.planoAliado, purificacaoTipos: GS.purificacaoTipos,
+    planoCura: GS.planoCura, previsaoGraca: GS.previsaoGraca, planoAliado: GS.planoAliado, purificacaoTipos: GS.purificacaoTipos,
     custoEfetivo: GS.custoEfetivo, refensNoMapa: GS.refensNoMapa, planoInimigo: GS.planoInimigo, vinculosAtivos: GS.vinculosAtivos, paladinDefensorRaio: () => 4,
     guildCatalogFor: () => (tecnica ? [tecnica] : []), tecnicaRestante: () => restante, tecnicaPendente: () => pendente,
     itemSourceFields: o => (o ? { source: o.source } : {}),

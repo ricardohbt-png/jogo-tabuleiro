@@ -862,6 +862,14 @@ window.LANG_CATALOGO = {
     "en": "Second Elemental",
     "pt": "Segundo Elemental"
   },
+  "cat.guilda.clerigo_graca_transbordante.desc": {
+    "en": "Healing beyond max HP becomes a shield, up to half the target's max HP, for 2 of their turns.",
+    "pt": "A cura que passaria da vida máxima vira um escudo, até metade da vida máxima do protegido, por 2 turnos dele."
+  },
+  "cat.guilda.clerigo_graca_transbordante.nome": {
+    "en": "Overflowing Grace",
+    "pt": "Graça Transbordante"
+  },
   "cat.guilda.clerigo_massa_2.desc": {
     "en": "Mass Heal: up to 2d8 + INT, radius 4.",
     "pt": "Cura em Massa: até 2d8 + INT, raio 4."

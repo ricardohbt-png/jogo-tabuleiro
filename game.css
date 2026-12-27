@@ -473,6 +473,10 @@ input:focus { outline: none; border-color: var(--gold); }
 .bar-bg { flex: 1; height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
 .bar-fill { height: 100%; border-radius: 3px; transition: width .3s; }
 .bar-fill.hp { background: var(--hp); }
+.bar-bg.com-graca { position: relative; box-shadow: 0 0 6px #ffd96a; }
+.bar-graca { position: absolute; top: 0; right: 0; height: 100%; opacity: .9; border-radius: 3px;
+  background: repeating-linear-gradient(45deg, #ffe9a8 0 3px, #d9a521 3px 6px); }
+.val-graca { color: #ffe9a8; white-space: nowrap; }
 .bar-val { font-size: .65rem; color: var(--text2); width: 42px; text-align: right; }
 
 /* My actions */

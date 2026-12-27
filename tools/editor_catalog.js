@@ -10062,6 +10062,17 @@ window.EDITOR_CATALOG = {
       "guild_category": "especializacao"
     },
     {
+      "id": "guild_clerigo_graca_transbordante",
+      "source": "guilda",
+      "source_id": "clerigo_graca_transbordante",
+      "name": "Graça Transbordante",
+      "icon": "✦",
+      "descricao": "A cura que passaria da vida máxima vira um escudo, até metade da vida máxima do protegido, por 2 turnos dele.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "guild_clerigo_massa_2",
       "source": "guilda",
       "source_id": "clerigo_massa_2",

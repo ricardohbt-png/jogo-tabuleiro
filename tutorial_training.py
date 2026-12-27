@@ -374,13 +374,13 @@ class TutorialTraining:
             if lesson.get("id") == "treino_purificar":
                 await self._training_dialogue(p, 1, "narracao.aprendiz_treino_purificacao_veneno")
         if aid == "ressurreicao" and allies:
-            a = allies[0]; a["alive"] = False; a["hp"] = 0
+            a = allies[0]; a["alive"] = False; a["hp"] = 0  # sem graça: aprendiz de treino
             self.hero_corpses[a["id"]] = {"id": a["id"], "pos": list(a["pos"]),
                                             "class_id": a["class_id"], "name": a["name"]}
             if lesson.get("id") == "treino_ressuscitar":
                 await self._training_dialogue(p, 2, "narracao.aprendiz_treino_ressurreicao_panico")
         if aid == "regeneracao_divina":
-            p["hp"] = max(2, p["max_hp"] - 2)
+            p["hp"] = max(2, p["max_hp"] - 2)  # sem graça: vida inicial da lição
         if tar.get("tipo") == "proteger":
             p["hp"] = max(2, p["hp"])
         if aid == "veneno_rapido":
