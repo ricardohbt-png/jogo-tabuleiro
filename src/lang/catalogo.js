@@ -966,6 +966,22 @@ window.LANG_CATALOGO = {
     "en": "Executioner's Momentum",
     "pt": "Ímpeto do Carrasco"
   },
+  "cat.guilda.guerreiro_sede_batalha.desc": {
+    "en": "Each enemy you kill grants +1 damage (up to +3). Every kill restarts the 10-round timer.",
+    "pt": "Cada inimigo que você mata dá +1 de dano (até +3). Cada morte renova o prazo de 10 rodadas."
+  },
+  "cat.guilda.guerreiro_sede_batalha.nome": {
+    "en": "Battle Thirst",
+    "pt": "Sede de Batalha"
+  },
+  "cat.guilda.guerreiro_sede_batalha_2.desc": {
+    "en": "Battle Thirst reaches +5 damage and lasts 15 rounds.",
+    "pt": "Sede de Batalha chega a +5 de dano e dura 15 rodadas."
+  },
+  "cat.guilda.guerreiro_sede_batalha_2.nome": {
+    "en": "Battle Thirst II",
+    "pt": "Sede de Batalha II"
+  },
   "cat.guilda.guerreiro_mestre_combate.desc": {
     "en": "Lets you arm all THREE abilities in the same turn. After a Berserker Rage kill, you may redirect the remaining attacks once to an adjacent enemy within weapon range.",
     "pt": "Permite armar as TRÊS habilidades no mesmo turno. Ao matar com Fúria Berserker, pode redirecionar uma vez os ataques restantes para um inimigo adjacente no alcance da arma."
