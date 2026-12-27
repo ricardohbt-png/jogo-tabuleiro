@@ -78,6 +78,15 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   segundo_folego_2: 'assets/habilidades/cura.png',
   espirito_alfa: 'assets/habilidades/cura.png',
   espirito_alcateia: 'assets/habilidades/cura.png',
+  mago_legiao_1: 'assets/habilidades/cura.png',
+  mago_legiao_2: 'assets/habilidades/cura.png',
+  mago_dominio_1: 'assets/habilidades/cura.png',
+  mago_dominio_2: 'assets/habilidades/cura.png',
+  mago_pacto_1: 'assets/habilidades/cura.png',
+  mago_pacto_2: 'assets/habilidades/cura.png',
+  mago_comandante: 'assets/habilidades/cura.png',
+  mago_comandante_2: 'assets/habilidades/cura.png',
+  mago_comandante_3: 'assets/habilidades/cura.png',
   guerreiro_triunfo: 'assets/habilidades/furia_berserker.png',
   guerreiro_impeto_carrasco: 'assets/habilidades/golpe_devastador.png',
   guerreiro_furia_3: 'assets/habilidades/furia_berserker.png',
@@ -4694,7 +4703,7 @@ function renderAbaMagiasPedro(heroi) {
         <div style="flex:1;">
           <div style="color:#e06b6b;font-family:'Cinzel Decorative',serif;font-size:13px;margin-bottom:3px;" data-i18n="ui.animar.senhor_da_morte">Senhor da Morte</div>
           <div style="color:#b78a8a;font-size:10px;letter-spacing:1px;" data-i18n="ui.magia.versao_alternativa_ficha_completa_nd_2_slo">Versão alternativa · ficha completa · ND + 2 slots</div>
-          <div style="color:#ff7777;font-size:10px;margin-top:3px;" data-i18n="ui.animar.senhor_da_morte_penalidades">−20% sucesso · +10% hostilidade · morto-vivo</div>
+          <div style="color:#ff7777;font-size:10px;margin-top:3px;" >${t('ui.animar.senhor_da_morte_penalidades', GS.magoSenhorMortePenalidade())}</div>
         </div>
       </div>` : ''}
     </div>
@@ -9592,6 +9601,48 @@ function _receberAnimacaoFolego(msg){
   if(msg?.spell_id !== 'folego' || !Array.isArray(msg.target)) return;
   const n = Number(msg.amount) || 0;
   _spawnCombatFeedback({key:`p:${msg.target_id}`, pos:msg.target}, `+${n}🍖 +${n}💧`, 'heal', performance.now());
+}
+
+// Comandante dos Mortos: a maior versão comprada (custo mostrado no botão).
+function _comandanteRegra(me){
+  const tem = (GS.guildOwnedOf(me.id).especializacoes) || [];
+  return [['mago_comandante_3', 8], ['mago_comandante_2', 6], ['mago_comandante', 4]]
+    .filter(([id]) => tem.includes(id)).map(([id, custo]) => ({id, custo}))[0] || null;
+}
+// Aura do comando: quadrado de (2r+1) casas em torno do mago, que anda com o peão.
+function _desenharComando2D(ctx, cx, cy, cell, raio){
+  const lado = cell * (2 * raio + 1);
+  ctx.save();
+  ctx.fillStyle = 'rgba(150,80,220,0.07)';
+  ctx.strokeStyle = 'rgba(190,120,255,0.75)';
+  ctx.lineWidth = Math.max(1.5, cell * 0.05);
+  ctx.fillRect(cx - lado / 2, cy - lado / 2, lado, lado);
+  ctx.strokeRect(cx - lado / 2, cy - lado / 2, lado, lado);
+  ctx.restore();
+}
+function _sincronizarComando3D(fig, raio){
+  if(!fig || !window.THREE) return;
+  const atual = fig.userData.comandoFx;
+  if((atual?.userData.raio || 0) === raio) return;
+  if(atual){
+    fig.remove(atual);
+    atual.children.forEach(o => { o.geometry.dispose(); o.material.dispose(); });
+    fig.userData.comandoFx = null;
+  }
+  if(!raio) return;
+  const T = window.THREE, lado = 2 * raio + 1;
+  const grupo = new T.Group();
+  grupo.userData.raio = raio;
+  const area = new T.Mesh(new T.PlaneGeometry(lado, lado).rotateX(-Math.PI / 2),
+    new T.MeshBasicMaterial({color: 0x9650dc, transparent: true, opacity: 0.08, depthWrite: false, side: T.DoubleSide}));
+  area.position.y = 0.236;
+  const m = lado / 2;
+  const borda = new T.Line(new T.BufferGeometry().setFromPoints(
+      [[-m, -m], [m, -m], [m, m], [-m, m], [-m, -m]].map(([x, z]) => new T.Vector3(x, 0.25, z))),
+    new T.LineBasicMaterial({color: 0xbe78ff, transparent: true, opacity: 0.85}));
+  grupo.add(area, borda);
+  fig.add(grupo);
+  fig.userData.comandoFx = grupo;
 }
 
 function _desenharEsplendorPeao2D(ctx, cx, baseY, larg, now, nivel){
@@ -14764,6 +14815,7 @@ function renderMap(state){
     if(m.procurando)
       _drawProcurandoBadge2D(ctx, cx, cy, fp, performance.now(), _provocadoAtivo ? CELL * 0.30 : 0);
     _anelInimigo2D(ctx, cx, cy, fp, m, performance.now());
+    if(m.comando_mortos) _desenharComando2D(ctx, cx, cy, CELL, m.comando_mortos.raio);   // necromante
     // Ícones de magias em monstros são exclusivos do simulador do mestre.
     // O jogo normal continua exibindo somente os indicadores de condição
     // existentes acima, sem expor efeitos fora do modo de teste.
@@ -15029,6 +15081,7 @@ function renderMap(state){
     });
     if(_poseQueda2D) ctx.restore();
     if(_playerVortexPreso) ctx.restore();
+    if(p.comando_mortos) _desenharComando2D(ctx, cx, cy, CELL, p.comando_mortos.raio);
     if(Number(p.esplendor_celestial) > 0 && !_invisP)
       _desenharEsplendorPeao2D(ctx, cx, cy + CELL * 0.36, CELL * 0.8, performance.now(), Number(p.esplendor_celestial));
     if(!_invisP)
@@ -28155,12 +28208,13 @@ const _MP_HAB_EXTRAIDAS = ['mestre_dos_mortos','sopro_dragao','amaldicoar_monstr
                            'investida_brutal_troll','arremesso','dominar_morto_vivo','kobold_disparo_duplo',
                            'bardo_habilidade_instrumento',
                            'encantar_vampirico','encantar_area_vampirico','encantar_supremo_vampirico',
-                           'hero_rogue_esconder_sombras','bandido_esconder_se','assassino_veneno_rapido','bardo_provocacao'];
+                           'hero_rogue_esconder_sombras','bandido_esconder_se','assassino_veneno_rapido','bardo_provocacao','comandante_dos_mortos','comandante_dos_mortos_2','comandante_dos_mortos_3'];
 // Ativações manuais sem mira: o servidor resolve sozinho (self-buff ou
 // escolha automática do alvo).
 const _MP_HAB_SEM_MIRA = new Set(['golpe_devastador_troll','investida_brutal_troll',
                                   'dominar_morto_vivo','hero_rogue_esconder_sombras',
-                                  'bandido_esconder_se','assassino_veneno_rapido']);
+                                  'bandido_esconder_se','assassino_veneno_rapido',
+                                  'comandante_dos_mortos', 'comandante_dos_mortos_2', 'comandante_dos_mortos_3']);
 // Habilidades nativas do Gigante da Guerra e do Ciclope que o servidor aceita
 // no controle manual. A exceção fica separada e só é usada no modo de teste,
 // para não abrir ações novas no modo Mestre-jogador.
@@ -32480,6 +32534,25 @@ function renderMyPanel(state){
     sl.appendChild(btnOp);
   }
 
+  // ── Mago: Comandante dos Mortos (aura, ação bônus) ──
+  const _cmd = me.class_id === 'mage' && _comandanteRegra(me);
+  if(_cmd){
+    const custo = _custoFomeSedeVisivel(me, _cmd.custo, _cmd.custo);
+    const ativo = me.comando_mortos;
+    const btnCmd = document.createElement('button');
+    btnCmd.className = 'skill-btn' + (ativo ? ' skill-active' : '');
+    btnCmd.disabled = !(GS.isMyTurn && me.alive && state.phase === 'playing'
+      && !me.bonus_action_used && me.fome >= custo.fome && me.sede >= custo.sede);
+    btnCmd.innerHTML = `
+      <div class="skill-info">
+        <div class="skill-name" data-ability-id="${_cmd.id}">⚔️ ${t('cat.guilda.'+_cmd.id+'.nome')}${ativo ? ` <small style="color:var(--gold);font-size:.62rem;">● ${t('ui.comando.rodadas', {n: ativo.rodadas})}</small>` : ''}</div>
+        <div class="skill-desc">${t('cat.guilda.'+_cmd.id+'.desc')}</div>
+      </div>
+      <div class="skill-cost">🍖${custo.fome} 💧${custo.sede}<br><small style="font-size:.6rem;">${t('ui.recursos.acao_bonus')}</small></div>`;
+    btnCmd.onclick = () => send({type:'comandante_mortos'});
+    sl.appendChild(btnCmd);
+  }
+
   // ── Fase I: habilidades de herói concedidas por item (renderiza o botão da
   // classe de origem; o servidor manda a definição real em granted_hero_skills) ──
   for(const sk of (me.granted_hero_skills || [])){
@@ -35197,6 +35270,9 @@ function _modificadoresTemporariosStatus(p){
   // O texto de cada linha vem de `painel` (as chaves que o painel já usava) ou, sem ele, do
   // ícone, nome e efeito do tooltip.
   const conds = new Map(GS.condicoesDe(p, false, state).map(c => [c.id, c]));
+  const cmd = p.comando_mortos;
+  if(cmd) addRestante('⚔️ ' + t('ui.comando.nome'),
+    t('ui.comando.efeito', {acerto: cmd.acerto, ca: cmd.ca, dano: cmd.dano}), cmd.rodadas);
   const addCond = id => {
     const c = conds.get(id);
     if(!c) return;
@@ -58008,6 +58084,7 @@ function renderMap3D(state){
     // Metamorfoseado: a direção mora no modelo de monstro, como num monstro.
     if(formaVisual) _setMonsterMeshFacing3D(_figInvis, p.facing);
     _sincronizarEsplendor3D(_figInvis, Number(p.esplendor_celestial) || 0);
+    _sincronizarComando3D(_figInvis, Number(p.comando_mortos?.raio) || 0);
     _sincronizarGraca3D(_figInvis, p.id, Number(p.graca_escudo) || 0);
     _sincronizarImpeto3D(_figInvis, Number(p.impeto_dano) || 0);
     _sincronizarSede3D(_figInvis, Number(p.sede_batalha) || 0);
@@ -58082,6 +58159,7 @@ function renderMap3D(state){
     _monFig3D.userData.whirlpoolTrapped = !!(m.rodamoinho_preso || m.rodamoinho_profundo_preso);
     _syncProvocacaoMark3D(_monFig3D, m);
     _syncProcurandoMark3D(_monFig3D, m);
+    _sincronizarComando3D(_monFig3D, Number(m.comando_mortos?.raio) || 0);
     // m.pos continua sendo a âncora autoritativa para seleção e colisão; a
     // raiz visual é deslocada para o centro geométrico do footprint.
     // A âncora é a fileira frontal. Centralizamos qualquer footprint orientado

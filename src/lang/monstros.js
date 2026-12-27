@@ -2,6 +2,10 @@
 // A chave é o TEXTO português da ficha nativa (ver o cabeçalho do
 // gerador). Preencha só a coluna "en".
 window.LANG_MONSTROS = {
+  "cat.texto.10_de_chance_no_senhor_da_morte_8fa060": {
+    "en": "+10% success chance for Lord of Death.",
+    "pt": "+10% de chance no Senhor da Morte."
+  },
   "cat.texto.1_2_em_visao_ataque_dano_e_ca_ap_a727fc": {
     "en": "+1/+2 to Sight, Attack, Damage and AC. Richard only",
     "pt": "+1/+2 em Visão, Ataque, Dano e CA. Apenas Richard"
@@ -382,9 +386,17 @@ window.LANG_MONSTROS = {
     "en": "+2 vision radius; sneak attacks against the creature take -2 to hit.",
     "pt": "+2 no raio de visão; ataques furtivos contra a criatura sofrem -2 no acerto."
   },
+  "cat.texto.2_slots_de_controle_756edd": {
+    "en": "+2 Control Slots.",
+    "pt": "+2 Slots de Controle."
+  },
   "cat.texto.2_slots_de_controle_chance_de_su_9c4623": {
     "en": "+2 Control Slots. Success chance: 100% − CR×10%.",
     "pt": "+2 Slots de Controle. Chance de sucesso: 100% − ND×10%."
+  },
+  "cat.texto.2_slots_de_controle_total_4_6a728a": {
+    "en": "+2 Control Slots (+4 total).",
+    "pt": "+2 Slots de Controle (total +4)."
   },
   "cat.texto.3_em_todos_os_testes_de_fortitud_e91ac8": {
     "en": "+3 on all Fortitude saves.",
@@ -417,6 +429,10 @@ window.LANG_MONSTROS = {
   "cat.texto.a_criatura_presa_acompanha_os_mo_7b7953": {
     "en": "The Grabbed creature follows the Tyrannosaur's movement, staying adjacent.",
     "pt": "A criatura Presa acompanha os movimentos do Tiranossauro, permanecendo adjacente."
+  },
+  "cat.texto.a_cura_que_passaria_da_vida_maxi_b6425f": {
+    "en": "Healing beyond max HP becomes a shield, up to half the target's max HP, for 2 of their turns.",
+    "pt": "A cura que passaria da vida máxima vira um escudo, até metade da vida máxima do protegido, por 2 turnos dele."
   },
   "cat.texto.a_desvantagem_dura_toda_a_provoc_bcc99e": {
     "en": "The disadvantage lasts for the whole taunt; Henrique gains +2 AC and attacks the target with advantage.",
@@ -469,6 +485,10 @@ window.LANG_MONSTROS = {
   "cat.texto.acao_bonus_alternavel_revela_arm_9e3954": {
     "en": "Bonus action (toggle). Reveals nearby traps and hidden caches and does not set off the dungeon's traps. Upkeep 💧-1/turn.",
     "pt": "Ação bônus (alternável). Revela armadilhas e esconderijos próximos e não dispara as armadilhas da masmorra. Manutenção 💧-1/turno."
+  },
+  "cat.texto.acao_bonus_aura_de_3_casas_por_5_8daf6f": {
+    "en": "Bonus action: 3-square aura for 5 rounds, your undead gain +2 to hit. Costs 4 hunger and thirst.",
+    "pt": "Ação bônus: aura de 3 casas por 5 rodadas em que seus mortos-vivos têm +2 no acerto. Custa 4 de fome e sede."
   },
   "cat.texto.acao_bonus_d20_des_vs_percepcao_ba3025": {
     "en": "Bonus action. d20+DEX vs the monsters' perception. You may attack in the same round using the main action, with advantage. Invisible (not a valid target) while active. Upkeep 🍖-1 💧-1/turn.",
@@ -958,13 +978,41 @@ window.LANG_MONSTROS = {
     "en": "Increases the next attack's die by 50%.",
     "pt": "Aumenta em 50% o dado do próximo ataque."
   },
+  "cat.texto.aura_de_3_casas_por_5_rodadas_os_5ceefb": {
+    "en": "3-square aura for 5 rounds: undead under its command gain +2 to hit.",
+    "pt": "Aura de 3 casas por 5 rodadas: os mortos-vivos sob seu comando têm +2 no acerto."
+  },
+  "cat.texto.aura_de_4_casas_por_6_rodadas_3_f77579": {
+    "en": "4-square aura for 6 rounds: your undead gain +3 to hit and +2 AC. Costs 6 hunger and thirst. Requires Raise the Dead II.",
+    "pt": "Aura de 4 casas por 6 rodadas: +3 no acerto e +2 na CA dos seus mortos-vivos. Custa 6 de fome e sede. Requer Reviver os Mortos II."
+  },
+  "cat.texto.aura_de_4_casas_por_6_rodadas_os_534f13": {
+    "en": "4-square aura for 6 rounds: undead under its command gain +3 to hit and +2 AC.",
+    "pt": "Aura de 4 casas por 6 rodadas: os mortos-vivos sob seu comando têm +3 no acerto e +2 na CA."
+  },
+  "cat.texto.aura_de_5_casas_por_7_rodadas_4_c14a7d": {
+    "en": "5-square aura for 7 rounds: your undead gain +4 to hit, +2 AC and +2 damage. Costs 8 hunger and thirst.",
+    "pt": "Aura de 5 casas por 7 rodadas: +4 no acerto, +2 na CA e +2 no dano dos seus mortos-vivos. Custa 8 de fome e sede."
+  },
+  "cat.texto.aura_de_5_casas_por_7_rodadas_os_20a11d": {
+    "en": "5-square aura for 7 rounds: undead under its command gain +4 to hit, +2 AC and +2 damage.",
+    "pt": "Aura de 5 casas por 7 rodadas: os mortos-vivos sob seu comando têm +4 no acerto, +2 na CA e +2 no dano."
+  },
   "cat.texto.aura_escaldante_4f5bc6": {
     "en": "Scorching Aura",
     "pt": "Aura Escaldante"
   },
+  "cat.texto.balada_dos_herois_de10ff": {
+    "en": "Ballad of Heroes",
+    "pt": "Balada dos Heróis"
+  },
   "cat.texto.bau_armadilha_90aecf": {
     "en": "Trapped chest",
     "pt": "Baú-armadilha"
+  },
+  "cat.texto.beijo_da_vibora_d9b975": {
+    "en": "Viper's Kiss",
+    "pt": "Beijo da Víbora"
   },
   "cat.texto.besta_a4acb4": {
     "en": "Crossbow",
@@ -1002,6 +1050,26 @@ window.LANG_MONSTROS = {
     "en": "Each bandit rolls hidden blade, fire trap or net. It sets up its known formula on a free adjacent square; setting it up replaces the turn's attack. 3-round cooldown.",
     "pt": "Cada bandido sorteia lâmina escondida, armadilha incendiária ou rede. Prepara sua fórmula conhecida em uma casa livre adjacente; a preparação substitui o ataque do turno. Recarga de 3 rodadas."
   },
+  "cat.texto.cada_habilidade_usada_desconta_1_cd9b95": {
+    "en": "Every ability used takes off 1 round, and Guild techniques also count and can be reduced.",
+    "pt": "Cada habilidade usada desconta 1 rodada, e as técnicas da Guilda também contam e podem ser reduzidas."
+  },
+  "cat.texto.cada_inimigo_que_voce_derrota_de_201825": {
+    "en": "Each enemy you defeat takes 1 round off an ability's cooldown (up to 3 per turn).",
+    "pt": "Cada inimigo que você derrota desconta 1 rodada da recarga de uma habilidade (até 3 por turno)."
+  },
+  "cat.texto.cada_inimigo_que_voce_elimina_de_48bf85": {
+    "en": "Every enemy you defeat restores 5 hunger and 5 thirst.",
+    "pt": "Cada inimigo que você elimina devolve 5 de fome e 5 de sede."
+  },
+  "cat.texto.cada_inimigo_que_voce_elimina_de_f9b9b8": {
+    "en": "Every enemy you defeat restores 3 hunger and 3 thirst.",
+    "pt": "Cada inimigo que você elimina devolve 3 de fome e 3 de sede."
+  },
+  "cat.texto.cada_inimigo_que_voce_mata_da_1_e16235": {
+    "en": "Each enemy you kill grants +1 damage (up to +3). Every kill restarts the 10-round timer.",
+    "pt": "Cada inimigo que você mata dá +1 de dano (até +3). Cada morte renova o prazo de 10 rodadas."
+  },
   "cat.texto.cada_veneno_corpo_a_corpo_dura_6_0b0ef6": {
     "en": "Each melee poison application now lasts 6 successful hits instead of 3. One vial also coats up to 20 arrows or bolts instead of 10.",
     "pt": "Cada veneno corpo a corpo dura 6 acertos em vez de 3; um frasco envenena até 20 flechas ou virotes."
@@ -1013,6 +1081,14 @@ window.LANG_MONSTROS = {
   "cat.texto.cajado_de_madeira_9f20b8": {
     "en": "Wooden Staff",
     "pt": "Cajado de Madeira"
+  },
+  "cat.texto.calor_da_batalha_60e830": {
+    "en": "Heat of Battle",
+    "pt": "Calor da Batalha"
+  },
+  "cat.texto.calor_da_batalha_ii_6e6b68": {
+    "en": "Heat of Battle II",
+    "pt": "Calor da Batalha II"
   },
   "cat.texto.camuflagem_natural_c80f01": {
     "en": "Natural Camouflage",
@@ -1118,6 +1194,22 @@ window.LANG_MONSTROS = {
     "en": "With 2 or more living, active wolves in the same room, all gain +1 to hit.",
     "pt": "Com 2 ou mais lobos vivos e ativos na mesma sala, todos recebem +1 no acerto."
   },
+  "cat.texto.com_a_cancao_heroica_ativa_a_pro_39bb1a": {
+    "en": "With Heroic Song active, Taunt reaches every enemy within 3 squares; the others roll Will. 8-round recharge.",
+    "pt": "Com a Canção Heroica ativa, a Provocação alcança todos os inimigos a até 3 casas; os demais testam Vontade. Recarga de 8 rodadas."
+  },
+  "cat.texto.com_a_cancao_heroica_ativa_o_ini_7a16f6": {
+    "en": "With Heroic Song active, the taunted enemy takes 1d6 sonic damage with every attack it makes.",
+    "pt": "Com a Canção Heroica ativa, o inimigo provocado sofre 1d6 de dano sônico a cada ataque que faz."
+  },
+  "cat.texto.com_a_cancao_heroica_ativa_o_ini_964430": {
+    "en": "With Heroic Song active, the taunted enemy loses its special abilities and spells.",
+    "pt": "Com a Canção Heroica ativa, o inimigo provocado perde as habilidades especiais e as magias."
+  },
+  "cat.texto.com_guerreiro_da_luz_e_golpe_sag_692d62": {
+    "en": "With Warrior of Light and Holy Strike active, a melee hit bursts with light and harms the other enemies next to the target: 1d8 with accuracy and damage at +1, 2d8 with both at +2.",
+    "pt": "Com Guerreiro da Luz e Golpe Sagrado ativos, o acerto corpo a corpo explode em luz e fere os outros inimigos encostados no alvo: 1d8 com acerto e dano em +1, 2d8 com os dois em +2."
+  },
   "cat.texto.com_hp_50_2_de_dano_em_todos_os_45887e": {
     "en": "Below 50% HP: +2 damage on all attacks",
     "pt": "Com HP < 50%: +2 de dano em todos os ataques"
@@ -1129,6 +1221,30 @@ window.LANG_MONSTROS = {
   "cat.texto.com_o_alfa_e_outros_lobos_vivos_7422ea": {
     "en": "With the Alpha and other living, active wolves in the same room, each wolf gains +1 to attack and damage for every other wolf. Stacks with Pack Hunting.",
     "pt": "Com o Alfa e outros lobos vivos e ativos na mesma sala, cada lobo recebe +1 no ataque e no dano por cada outro lobo. Soma com Caça em Bando."
+  },
+  "cat.texto.com_os_4_atributos_do_guerreiro_678b35": {
+    "en": "With all 4 Warrior of Light attributes active, a light reveals hidden enemies within 3 squares and dazzles adjacent ones: -1 to hit with all at +1, -2 with all at +2.",
+    "pt": "Com os 4 atributos do Guerreiro da Luz ativos, uma luz revela inimigos ocultos a até 3 casas e ofusca os encostados: -1 no acerto com tudo em +1, -2 com tudo em +2."
+  },
+  "cat.texto.com_os_cinco_modificadores_da_ca_5323e2": {
+    "en": "With all five Heroic Song modifiers, each ally in range recovers HP at the start of their turn and is immune to fear: 1 HP with all at +1, 2 HP with all at +2.",
+    "pt": "Com os cinco modificadores da Canção Heroica, cada aliado no raio recupera PV no começo do turno e fica imune a medo: 1 PV com todos em +1, 2 PV com todos em +2."
+  },
+  "cat.texto.comandante_dos_mortos_98bdc2": {
+    "en": "Commander of the Dead",
+    "pt": "Comandante dos Mortos"
+  },
+  "cat.texto.comandante_dos_mortos_i_1fe0f3": {
+    "en": "Commander of the Dead I",
+    "pt": "Comandante dos Mortos I"
+  },
+  "cat.texto.comandante_dos_mortos_ii_1265e4": {
+    "en": "Commander of the Dead II",
+    "pt": "Comandante dos Mortos II"
+  },
+  "cat.texto.comandante_dos_mortos_iii_a72e02": {
+    "en": "Commander of the Dead III",
+    "pt": "Comandante dos Mortos III"
   },
   "cat.texto.comandar_escravos_ef16df": {
     "en": "Command Slaves",
@@ -1197,6 +1313,10 @@ window.LANG_MONSTROS = {
   "cat.texto.contundente_55a8db": {
     "en": "Bludgeoning",
     "pt": "Contundente"
+  },
+  "cat.texto.coro_do_escarnio_b0daff": {
+    "en": "Mocking Chorus",
+    "pt": "Coro do Escárnio"
   },
   "cat.texto.coronhada_da_besta_2f6153": {
     "en": "Crossbow butt",
@@ -1394,6 +1514,10 @@ window.LANG_MONSTROS = {
     "en": "Knock Down",
     "pt": "Derrubar"
   },
+  "cat.texto.desafino_38cd9d": {
+    "en": "Discord",
+    "pt": "Desafino"
+  },
   "cat.texto.desaparecer_nas_sombras_d1bbd9": {
     "en": "Vanish into Shadows",
     "pt": "Desaparecer nas Sombras"
@@ -1530,6 +1654,14 @@ window.LANG_MONSTROS = {
     "en": "Dominate Undead",
     "pt": "Dominar Morto-Vivo"
   },
+  "cat.texto.dominio_da_morte_i_30bb44": {
+    "en": "Death Mastery I",
+    "pt": "Domínio da Morte I"
+  },
+  "cat.texto.dominio_da_morte_ii_9f8a6d": {
+    "en": "Death Mastery II",
+    "pt": "Domínio da Morte II"
+  },
   "cat.texto.drenar_vida_91e1b2": {
     "en": "Drain Life",
     "pt": "Drenar Vida"
@@ -1662,9 +1794,21 @@ window.LANG_MONSTROS = {
     "en": "Magic Longsword",
     "pt": "Espada Longa Mágica"
   },
+  "cat.texto.espirito_da_alcateia_55bbbe": {
+    "en": "Spirit of the Pack",
+    "pt": "Espírito da Alcateia"
+  },
+  "cat.texto.espirito_do_alfa_56bfb8": {
+    "en": "Spirit of the Alpha",
+    "pt": "Espírito do Alfa"
+  },
   "cat.texto.espirito_indomavel_a92e18": {
     "en": "Indomitable Spirit",
     "pt": "Espírito Indomável"
+  },
+  "cat.texto.esplendor_celestial_42fa0b": {
+    "en": "Celestial Splendor",
+    "pt": "Esplendor Celestial"
   },
   "cat.texto.essencia_profana_1cdc67": {
     "en": "Profane Essence",
@@ -1974,6 +2118,10 @@ window.LANG_MONSTROS = {
     "en": "Holy Strike deals +2d8 holy and +1d8 fire, ice, lightning or holy chosen per attack.",
     "pt": "Golpe Sagrado causa +2d8 sagrado e +1d8 de fogo, gelo, eletricidade ou sagrado escolhido por ataque."
   },
+  "cat.texto.graca_transbordante_196fa0": {
+    "en": "Overflowing Grace",
+    "pt": "Graça Transbordante"
+  },
   "cat.texto.grito_de_guerra_40b174": {
     "en": "War Cry",
     "pt": "Grito de Guerra"
@@ -2038,6 +2186,10 @@ window.LANG_MONSTROS = {
     "en": "Devastating Impact",
     "pt": "Impacto Devastador"
   },
+  "cat.texto.impeto_do_carrasco_44f936": {
+    "en": "Executioner's Momentum",
+    "pt": "Ímpeto do Carrasco"
+  },
   "cat.texto.impoe_desvantagem_ao_inimigo_e_o_ece311": {
     "en": "Imposes disadvantage on the enemy and forces it to attack Henrique for 3 turns",
     "pt": "Impõe desvantagem ao inimigo e o força a atacar Henrique por 3 turnos"
@@ -2090,6 +2242,10 @@ window.LANG_MONSTROS = {
     "en": "An item at level 3 is destroyed and the Devourer recovers 1d6 HP",
     "pt": "Item a 3 níveis é destruído e o Devorador recupera 1d6 HP"
   },
+  "cat.texto.juizo_solar_a28e87": {
+    "en": "Solar Judgement",
+    "pt": "Juízo Solar"
+  },
   "cat.texto.lanca_curta_a2f425": {
     "en": "Short Spear",
     "pt": "Lança Curta"
@@ -2097,6 +2253,14 @@ window.LANG_MONSTROS = {
   "cat.texto.lanca_grande_660468": {
     "en": "Great Spear",
     "pt": "Lança Grande"
+  },
+  "cat.texto.legiao_sombria_i_f40896": {
+    "en": "Dark Legion I",
+    "pt": "Legião Sombria I"
+  },
+  "cat.texto.legiao_sombria_ii_3b0498": {
+    "en": "Dark Legion II",
+    "pt": "Legião Sombria II"
   },
   "cat.texto.lenda_aranha_sombria_36b698": {
     "en": "Lore: Shadow Spider",
@@ -2458,6 +2622,14 @@ window.LANG_MONSTROS = {
     "en": "Cloak of Darkness",
     "pt": "Manto de Escuridão"
   },
+  "cat.texto.manutencao_dos_mortos_vivos_2_de_1b2c29": {
+    "en": "Undead upkeep −2 hunger and thirst per round (minimum 1).",
+    "pt": "Manutenção dos mortos-vivos −2 de fome e sede por rodada (mínimo 1)."
+  },
+  "cat.texto.manutencao_dos_mortos_vivos_3_de_1c1b1c": {
+    "en": "Undead upkeep −3 hunger and thirst per round (minimum 1).",
+    "pt": "Manutenção dos mortos-vivos −3 de fome e sede por rodada (mínimo 1)."
+  },
   "cat.texto.mare_viva_658f57": {
     "en": "Living Tide",
     "pt": "Maré Viva"
@@ -2582,6 +2754,10 @@ window.LANG_MONSTROS = {
     "en": "Takes no damage from physical weapons.",
     "pt": "Não sofre dano de armas físicas."
   },
+  "cat.texto.no_ataque_furtivo_com_arma_enven_949e4b": {
+    "en": "On a Sneak Attack with a poisoned weapon, the target rolls against the poison with disadvantage (two dice, the worse counts).",
+    "pt": "No Ataque Furtivo com arma envenenada, o alvo testa o veneno com desvantagem (dois dados, vale o pior)."
+  },
   "cat.texto.no_inicio_do_combate_herois_em_a_98b8d7": {
     "en": "At the start of combat, heroes within 4 squares make a Will save; failure: -1 to attack in the first round.",
     "pt": "No início do combate, heróis em até 4 quadrados testam Vontade; falha: -1 no ataque na primeira rodada."
@@ -2666,6 +2842,10 @@ window.LANG_MONSTROS = {
     "en": "The Heroic Song's Resistance bonus rises from +1 to +2.",
     "pt": "O bônus de Resistência da Canção Heroica sobe de +1 para +2."
   },
+  "cat.texto.o_dano_que_sobra_de_um_golpe_dev_cb7962": {
+    "en": "Leftover damage from a lethal Devastating Blow (up to 15) is added to your next weapon hit, until the end of your next turn.",
+    "pt": "O dano que sobra de um Golpe Devastador letal (até 15) entra no seu próximo ataque que acertar, até o fim do próximo turno."
+  },
   "cat.texto.o_primeiro_ataque_ao_sair_das_so_00f9fd": {
     "en": "The first attack after leaving the shadows has advantage and deals +2d4 damage.",
     "pt": "O primeiro ataque ao sair das sombras tem vantagem e causa +2d4 de dano."
@@ -2698,9 +2878,21 @@ window.LANG_MONSTROS = {
     "en": "Opportunity",
     "pt": "Oportunidade"
   },
+  "cat.texto.pacto_austero_i_23d678": {
+    "en": "Austere Pact I",
+    "pt": "Pacto Austero I"
+  },
+  "cat.texto.pacto_austero_ii_41dee4": {
+    "en": "Austere Pact II",
+    "pt": "Pacto Austero II"
+  },
   "cat.texto.passiva_2d4_dano_extra_ao_atacar_f7228b": {
     "en": "Passive. +2d4 extra damage when attacking while hidden in the shadows, invisible or from behind the target. +1d4 per level band.",
     "pt": "Passiva. +2d4 dano extra ao atacar escondido nas sombras, invisível ou pelas costas do alvo. +1d4 por faixa de nível."
+  },
+  "cat.texto.passiva_ao_errar_um_ataque_com_a_47263f": {
+    "en": "Passive. When a weapon attack misses, the die is rolled again automatically. Then it recharges.",
+    "pt": "Passiva. Ao errar um ataque com arma, rola o dado de novo automaticamente. Depois entra em recarga."
   },
   "cat.texto.passiva_enquanto_equipada_dobra_4b093e": {
     "en": "Passive. While equipped, doubles the armor bonus and damage reduction of all shields.",
@@ -2734,6 +2926,10 @@ window.LANG_MONSTROS = {
     "en": "Piercing",
     "pt": "Perfurante"
   },
+  "cat.texto.permite_armar_as_tres_habilidade_868e92": {
+    "en": "Lets you arm all THREE abilities in the same turn. After a Berserker Rage kill, you may redirect the remaining attacks once to an adjacent enemy within weapon range.",
+    "pt": "Permite armar as TRÊS habilidades no mesmo turno. Ao matar com Fúria Berserker, pode redirecionar uma vez os ataques restantes para um inimigo adjacente no alcance da arma."
+  },
   "cat.texto.permite_armar_as_tres_habilidade_a597ce": {
     "en": "Lets you arm all THREE abilities in the same turn.",
     "pt": "Permite armar as TRÊS habilidades no mesmo turno."
@@ -2749,6 +2945,10 @@ window.LANG_MONSTROS = {
   "cat.texto.permite_empilhar_as_3_metamagias_a3792e": {
     "en": "Lets you stack all 3 metamagics on the same cast.",
     "pt": "Permite empilhar as 3 metamagias no mesmo lançamento."
+  },
+  "cat.texto.permite_manter_dois_elementais_d_904f4c": {
+    "en": "Lets you keep two elementals of different elements. With both in play, each costs 🍖2 💧2 per turn. Requires level 5.",
+    "pt": "Permite manter dois elementais de elementos diferentes. Com os dois em campo, cada um custa 🍖2 💧2 por turno. Requer nível 5."
   },
   "cat.texto.personagens_usando_esconder_se_r_aea91e": {
     "en": "Characters using Hide get +2 on the check against the Cyclops.",
@@ -2890,6 +3090,10 @@ window.LANG_MONSTROS = {
     "en": "When two or more heroes attack it, they all get +2 to attack against it.",
     "pt": "Quando dois ou mais heróis o atacam, todos recebem +2 no ataque contra ele."
   },
+  "cat.texto.quando_um_aliado_a_ate_3_casas_e_42ddb6": {
+    "en": "When an ally within 3 squares defeats an enemy, you recover 1 hunger and 1 thirst.",
+    "pt": "Quando um aliado a até 3 casas elimina um inimigo, você recupera 1 de fome e 1 de sede."
+  },
   "cat.texto.quando_um_dano_reduziria_o_minot_0e87f1": {
     "en": "When damage would reduce the minotaur to 0 HP, it stays at 1 HP for 2 turns; during that time it has advantage and every hit is a critical, it cannot be healed, and then it dies.",
     "pt": "Quando um dano reduziria o minotauro a 0 PV, ele permanece com 1 PV por 2 turnos; nesse período tem vantagem e todo acerto é crítico, não pode ser curado e depois morre."
@@ -3009,6 +3213,10 @@ window.LANG_MONSTROS = {
   "cat.texto.recupera_2_hp_no_inicio_do_turno_085bd6": {
     "en": "Recovers 2 HP at the start of its turn, except after magic or silver damage.",
     "pt": "Recupera 2 HP no início do turno, exceto após dano mágico ou de prata."
+  },
+  "cat.texto.recupera_2_quando_um_aliado_a_at_c5ae82": {
+    "en": "Recover 2 when an ally within 5 squares defeats an enemy. When you defeat one, allies within 5 squares recover 1.",
+    "pt": "Recupera 2 quando um aliado a até 5 casas elimina um inimigo. Quando você elimina, os aliados a até 5 casas recuperam 1."
   },
   "cat.texto.recupera_4_pv_no_inicio_do_turno_f212da": {
     "en": "Recovers 4 HP at the start of its turn; acid blocks regeneration. If it drops to 0 HP, it comes back with 1 HP next turn, unless the final damage was fire or regeneration is blocked by acid.",
@@ -3234,6 +3442,30 @@ window.LANG_MONSTROS = {
     "en": "If it took damage the previous round: +1 damage, but -1 AC",
     "pt": "Se sofreu dano na rodada anterior: +1 de dano, mas -1 CA"
   },
+  "cat.texto.sede_de_batalha_32f632": {
+    "en": "Battle Thirst",
+    "pt": "Sede de Batalha"
+  },
+  "cat.texto.sede_de_batalha_chega_a_5_de_dan_d2b3a9": {
+    "en": "Battle Thirst reaches +5 damage and lasts 15 rounds.",
+    "pt": "Sede de Batalha chega a +5 de dano e dura 15 rodadas."
+  },
+  "cat.texto.sede_de_batalha_ii_68f3e5": {
+    "en": "Battle Thirst II",
+    "pt": "Sede de Batalha II"
+  },
+  "cat.texto.segundo_elemental_91b3e4": {
+    "en": "Second Elemental",
+    "pt": "Segundo Elemental"
+  },
+  "cat.texto.segundo_folego_ee40f3": {
+    "en": "Second Wind",
+    "pt": "Segundo Fôlego"
+  },
+  "cat.texto.segundo_folego_ii_4d6fd1": {
+    "en": "Second Wind II",
+    "pt": "Segundo Fôlego II"
+  },
   "cat.texto.sem_dor_4bdae0": {
     "en": "No Pain",
     "pt": "Sem Dor"
@@ -3257,6 +3489,10 @@ window.LANG_MONSTROS = {
   "cat.texto.sempre_que_eliminar_uma_criatura_a55d91": {
     "en": "Whenever it kills a creature, it immediately makes an additional Bite. The additional Bite does not trigger another reaction.",
     "pt": "Sempre que eliminar uma criatura, realiza imediatamente uma Mordida adicional. A Mordida adicional não gera outra reação."
+  },
+  "cat.texto.senhor_da_morte_20_de_chance_no_311b7c": {
+    "en": "Lord of Death: +20% total success chance and −10% hostile risk.",
+    "pt": "Senhor da Morte: +20% de chance no total e −10% de risco de o morto voltar hostil."
   },
   "cat.texto.senhor_da_morte_de8101": {
     "en": "Death Lord",
@@ -3366,6 +3602,10 @@ window.LANG_MONSTROS = {
     "en": "Brings an adjacent dead ally back with 1 HP. 🍖-10 💧-10.",
     "pt": "Traz um aliado morto adjacente de volta com 1 HP. 🍖-10 💧-10."
   },
+  "cat.texto.triunfo_dc38cd": {
+    "en": "Triumph",
+    "pt": "Triunfo"
+  },
   "cat.texto.turbilhao_43040f": {
     "en": "Whirlwind",
     "pt": "Turbilhão"
@@ -3410,6 +3650,10 @@ window.LANG_MONSTROS = {
     "en": "Uses a poison from its bag to poison its weapon as a free action",
     "pt": "Usa um veneno da bolsa para envenenar a arma como ação livre"
   },
+  "cat.texto.usar_uma_habilidade_desconta_1_r_74fac3": {
+    "en": "Using an ability takes 1 round off another's cooldown (Berserk or Blow), once per turn.",
+    "pt": "Usar uma habilidade desconta 1 rodada da recarga de outra (Fúria ou Golpe), uma vez por turno."
+  },
   "cat.texto.velocidade_do_vento_75188d": {
     "en": "Wind Speed",
     "pt": "Velocidade do Vento"
@@ -3445,6 +3689,10 @@ window.LANG_MONSTROS = {
   "cat.texto.versao_alternativa_de_animar_os_77c9d8": {
     "en": "Alternative version of Animate Dead: keeps the creature's full sheet, costs CR+2 slots, −20 success points and +10 hostility points.",
     "pt": "Versão alternativa de Animar os Mortos: preserva a ficha completa da criatura, custa ND+2 slots, −20 pontos de sucesso e +10 pontos de hostilidade."
+  },
+  "cat.texto.verso_ferino_f81ffa": {
+    "en": "Barbed Verse",
+    "pt": "Verso Ferino"
   },
   "cat.texto.vigor_colossal_15cb69": {
     "en": "Colossal Vigor",

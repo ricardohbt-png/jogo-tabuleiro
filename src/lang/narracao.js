@@ -4,6 +4,10 @@
 // Mantido À MÃO: depois da migração o server.py não contém mais o texto
 // em português, só a chave. A chave é o slug do texto SEM as interpolações.
 window.LANG_NARRACAO = {
+  "narracao.comandante_dos_mortos": {
+    "en": "⚔️ {heroi} commands the dead ({rodadas} rounds).",
+    "pt": "⚔️ {heroi} comanda os mortos ({rodadas} rodadas)."
+  },
   "narracao.coro_do_escarnio": {"en":"📢 **{heroi}**'s Mocking Chorus rings out!","pt":"📢 O Coro do Escárnio de **{heroi}** ecoa!"},
   "narracao.coro_resiste": {"en":"**{monstro}** ignores the chorus.","pt":"**{monstro}** ignora o coro."},
   "narracao.verso_ferino": {"en":"🗡️ The Barbed Verse hurts **{monstro}** for {dano}.","pt":"🗡️ O Verso Ferino fere **{monstro}** em {dano}."},
