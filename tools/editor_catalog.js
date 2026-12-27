@@ -9853,6 +9853,17 @@ window.EDITOR_CATALOG = {
       "guild_category": "especializacao"
     },
     {
+      "id": "guild_guerreiro_triunfo",
+      "source": "guilda",
+      "source_id": "guerreiro_triunfo",
+      "name": "Triunfo",
+      "icon": "✦",
+      "descricao": "Cada inimigo que você derrota desconta 1 rodada da recarga de uma habilidade (até 3 por turno).",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "guild_guerreiro_furia_3",
       "source": "guilda",
       "source_id": "guerreiro_furia_3",
