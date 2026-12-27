@@ -4628,7 +4628,6 @@ GUILD_CATALOG = {
     },
     "segundo_folego": {
         "id": "segundo_folego", "categoria": "especializacao", "classe": None,
-        "secao": "tecnica",
         "linha": None, "nivel": None, "requer": None, "exclusiva": False,
         "preco": 250, "custo_fome": 0, "custo_sede": 0, "recarga_rodadas": 0,
         "nome": "Segundo Fôlego", "icon": "🍃",
@@ -4636,7 +4635,6 @@ GUILD_CATALOG = {
     },
     "espirito_alcateia": {
         "id": "espirito_alcateia", "categoria": "especializacao", "classe": None,
-        "secao": "tecnica",
         "linha": None, "nivel": None, "requer": None, "exclusiva": False,
         "preco": 150, "custo_fome": 0, "custo_sede": 0, "recarga_rodadas": 0,
         "nome": "Espírito da Alcateia", "icon": "🐺",
@@ -4644,7 +4642,6 @@ GUILD_CATALOG = {
     },
     "segundo_folego_2": {
         "id": "segundo_folego_2", "categoria": "especializacao", "classe": None,
-        "secao": "tecnica",
         "linha": None, "nivel": None, "requer": "segundo_folego", "exclusiva": False,
         "preco": 300, "custo_fome": 0, "custo_sede": 0, "recarga_rodadas": 0,
         "nome": "Segundo Fôlego II", "icon": "🍃",
@@ -4652,7 +4649,6 @@ GUILD_CATALOG = {
     },
     "espirito_alfa": {
         "id": "espirito_alfa", "categoria": "especializacao", "classe": None,
-        "secao": "tecnica",
         "linha": None, "nivel": None, "requer": "espirito_alcateia", "exclusiva": False,
         "preco": 250, "custo_fome": 0, "custo_sede": 0, "recarga_rodadas": 0,
         "nome": "Espírito do Alfa", "icon": "🐺",
