@@ -1038,6 +1038,38 @@ window.LANG_CATALOGO = {
     "en": "Spirit of the Alpha",
     "pt": "Espírito do Alfa"
   },
+  "cat.guilda.ladino_presa_marcada.desc": {
+    "en": "An enemy hurt by your trap is marked for 2 rounds: your next attack that hits it is a Sneak Attack from any side.",
+    "pt": "O inimigo ferido por uma armadilha sua fica marcado por 2 rodadas: seu próximo ataque que o acertar é Furtivo, de qualquer lado."
+  },
+  "cat.guilda.ladino_presa_marcada.nome": {
+    "en": "Marked Prey",
+    "pt": "Presa Marcada"
+  },
+  "cat.guilda.ladino_armador.desc": {
+    "en": "Place traps up to 3 squares away, in line of sight.",
+    "pt": "Coloca armadilhas a até 3 casas, com linha de visão."
+  },
+  "cat.guilda.ladino_armador.nome": {
+    "en": "Nimble Trapper",
+    "pt": "Armador Ágil"
+  },
+  "cat.guilda.ladino_armador_2.desc": {
+    "en": "+2 to the save DC of your traps.",
+    "pt": "+2 na CD dos testes de resistência das suas armadilhas."
+  },
+  "cat.guilda.ladino_armador_2.nome": {
+    "en": "Nimble Trapper II",
+    "pt": "Armador Ágil II"
+  },
+  "cat.guilda.ladino_golpe_sumico.desc": {
+    "en": "When your Sneak Attack kills an enemy, you hide again (once per turn).",
+    "pt": "Quando um Ataque Furtivo seu mata um inimigo, você volta a ficar escondido (uma vez por turno)."
+  },
+  "cat.guilda.ladino_golpe_sumico.nome": {
+    "en": "Strike and Vanish",
+    "pt": "Golpe e Sumiço"
+  },
   "cat.guilda.mago_legiao_1.desc": {
     "en": "+2 Control Slots.",
     "pt": "+2 Slots de Controle."
@@ -1109,6 +1141,14 @@ window.LANG_CATALOGO = {
   "cat.guilda.mago_comandante_3.nome": {
     "en": "Commander of the Dead III",
     "pt": "Comandante dos Mortos III"
+  },
+  "cat.guilda.ladino_embusteiro.desc": {
+    "en": "Place 1 trap with your bonus action or 2 with your main action, paying only the coins.",
+    "pt": "Coloca 1 armadilha com a ação bônus ou 2 com a ação normal, pagando só as moedas."
+  },
+  "cat.guilda.ladino_embusteiro.nome": {
+    "en": "Trickster",
+    "pt": "Embusteiro"
   },
   "cat.guilda.guerreiro_mestre_combate.desc": {
     "en": "Lets you arm all THREE abilities in the same turn. After a Berserker Rage kill, you may redirect the remaining attacks once to an adjacent enemy within weapon range.",

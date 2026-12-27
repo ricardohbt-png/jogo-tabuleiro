@@ -15,6 +15,34 @@
 // os catálogos do cliente guardam descrição mais rica (card HTML com alcance e
 // efeito por rodada) que a frase curta do servidor. Ver aplicarCatalogo.
 window.LANG_INTERFACE = {
+  "ui.ladino.modo_bonus": {
+    "en": "1 trap · bonus action",
+    "pt": "1 armadilha · ação bônus"
+  },
+  "ui.ladino.modo_principal": {
+    "en": "2 traps · action",
+    "pt": "2 armadilhas · ação"
+  },
+  "ui.ladino.segunda_gratis": {
+    "en": "2nd trap free",
+    "pt": "2ª armadilha grátis"
+  },
+  "ui.armadilha.selecione_casa_ate_3": {
+    "en": "Choose a square up to 3 squares away",
+    "pt": "Escolha uma casa a até 3 casas"
+  },
+  "ui.condicao.tip.presa_marcada.nome": {
+    "en": "Marked prey",
+    "pt": "Presa marcada"
+  },
+  "ui.condicao.tip.presa_marcada.efeito": {
+    "en": "The rogue's next hit on it is a Sneak Attack",
+    "pt": "O próximo acerto do ladino nela é um Ataque Furtivo"
+  },
+  "ui.condicao.tip.presa_marcada.remover": {
+    "en": "Ends when the rogue hits it or time runs out",
+    "pt": "Acaba quando o ladino a acerta ou o tempo termina"
+  },
   "ui.comando.nome": {
     "en": "Commander of the Dead",
     "pt": "Comandante dos Mortos"

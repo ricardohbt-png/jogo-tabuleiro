@@ -5,6 +5,18 @@
 // o slug do texto original, o que garante que a mesma recusa use sempre a
 // mesma frase.
 window.LANG_ERROS = {
+  "erro.limite_de_armadilhas_no_turno": {
+    "en": "You already placed 2 traps this turn.",
+    "pt": "Você já colocou 2 armadilhas neste turno."
+  },
+  "erro.armadilha_fora_do_alcance": {
+    "en": "The trap must be within 3 squares and in sight.",
+    "pt": "A armadilha precisa ficar a até 3 casas e à vista."
+  },
+  "erro.armadilha_sobre_criatura": {
+    "en": "You cannot place a trap on a creature.",
+    "pt": "Não dá para colocar uma armadilha em cima de uma criatura."
+  },
   "erro.monstro_desafinado": {"en":"This monster is in discord: it can only attack.","pt":"Este monstro está desafinado: só pode atacar."},
   "erro.sala_exclusiva_heroi": {
     "en": "This room is reserved for {heroi}. Find your hero’s training room.",

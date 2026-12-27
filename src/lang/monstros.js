@@ -366,6 +366,10 @@ window.LANG_MONSTROS = {
     "en": "-2 on Will saves",
     "pt": "-2 em testes de Vontade"
   },
+  "cat.texto.2_na_cd_dos_testes_de_resistenci_1ed287": {
+    "en": "+2 to the save DC of your traps.",
+    "pt": "+2 na CD dos testes de resistência das suas armadilhas."
+  },
   "cat.texto.2_na_chance_de_desarmar_armadilh_a58f6c": {
     "en": "+2 to the chance of disarming traps.",
     "pt": "+2 na chance de desarmar armadilhas."
@@ -810,6 +814,14 @@ window.LANG_MONSTROS = {
     "en": "dart trap",
     "pt": "armadilha de dardos"
   },
+  "cat.texto.armador_agil_b302bb": {
+    "en": "Nimble Trapper",
+    "pt": "Armador Ágil"
+  },
+  "cat.texto.armador_agil_ii_ca8141": {
+    "en": "Nimble Trapper II",
+    "pt": "Armador Ágil II"
+  },
   "cat.texto.armas_comuns_sofrem_5_prata_magi_f9d699": {
     "en": "Common weapons take –5; silver, magic and spells ignore it.",
     "pt": "Armas comuns sofrem –5; prata, magia e magias ignoram."
@@ -1185,6 +1197,14 @@ window.LANG_MONSTROS = {
   "cat.texto.coice_b898be": {
     "en": "Kick",
     "pt": "Coice"
+  },
+  "cat.texto.coloca_1_armadilha_com_a_acao_bo_ed5000": {
+    "en": "Place 1 trap with your bonus action or 2 with your main action, paying only the coins.",
+    "pt": "Coloca 1 armadilha com a ação bônus ou 2 com a ação normal, pagando só as moedas."
+  },
+  "cat.texto.coloca_armadilhas_a_ate_3_casas_9409a8": {
+    "en": "Place traps up to 3 squares away, in line of sight.",
+    "pt": "Coloca armadilhas a até 3 casas, com linha de visão."
   },
   "cat.texto.com_12_hp_ou_menos_2_ataque_e_da_306f53": {
     "en": "At 12 HP or less: +2 attack and damage.",
@@ -1682,6 +1702,10 @@ window.LANG_MONSTROS = {
     "en": "In a dark area: +2 AC, +1 attack and can always use Shadow Attack",
     "pt": "Em área escura: +2 CA, +1 ataque e sempre pode usar Ataque das Sombras"
   },
+  "cat.texto.embusteiro_9423b8": {
+    "en": "Trickster",
+    "pt": "Embusteiro"
+  },
   "cat.texto.encantar_b8260d": {
     "en": "Enchant",
     "pt": "Encantar"
@@ -2097,6 +2121,10 @@ window.LANG_MONSTROS = {
   "cat.texto.golpe_devastador_passa_a_multipl_2bbac0": {
     "en": "Devastating Strike now multiplies the damage dice by ×2 (was ×1.5).",
     "pt": "Golpe Devastador passa a multiplicar os dados de dano por 2 (era ×1,5)."
+  },
+  "cat.texto.golpe_e_sumico_cfb981": {
+    "en": "Strike and Vanish",
+    "pt": "Golpe e Sumiço"
   },
   "cat.texto.golpe_ef9ec5": {
     "en": "Strike",
@@ -2846,6 +2874,10 @@ window.LANG_MONSTROS = {
     "en": "Leftover damage from a lethal Devastating Blow (up to 15) is added to your next weapon hit, until the end of your next turn.",
     "pt": "O dano que sobra de um Golpe Devastador letal (até 15) entra no seu próximo ataque que acertar, até o fim do próximo turno."
   },
+  "cat.texto.o_inimigo_ferido_por_uma_armadil_29721f": {
+    "en": "An enemy hurt by your trap is marked for 2 rounds: your next attack that hits it is a Sneak Attack from any side.",
+    "pt": "O inimigo ferido por uma armadilha sua fica marcado por 2 rodadas: seu próximo ataque que o acertar é Furtivo, de qualquer lado."
+  },
   "cat.texto.o_primeiro_ataque_ao_sair_das_so_00f9fd": {
     "en": "The first attack after leaving the shadows has advantage and deals +2d4 damage.",
     "pt": "O primeiro ataque ao sair das sombras tem vantagem e causa +2d4 de dano."
@@ -3022,6 +3054,10 @@ window.LANG_MONSTROS = {
     "en": "Set Trap",
     "pt": "Preparar Armadilha"
   },
+  "cat.texto.presa_marcada_41d420": {
+    "en": "Marked Prey",
+    "pt": "Presa Marcada"
+  },
   "cat.texto.presenca_aterradora_3e53c4": {
     "en": "Terrifying Presence",
     "pt": "Presença Aterradora"
@@ -3093,6 +3129,10 @@ window.LANG_MONSTROS = {
   "cat.texto.quando_um_aliado_a_ate_3_casas_e_42ddb6": {
     "en": "When an ally within 3 squares defeats an enemy, you recover 1 hunger and 1 thirst.",
     "pt": "Quando um aliado a até 3 casas elimina um inimigo, você recupera 1 de fome e 1 de sede."
+  },
+  "cat.texto.quando_um_ataque_furtivo_seu_mat_8c6cc7": {
+    "en": "When your Sneak Attack kills an enemy, you hide again (once per turn).",
+    "pt": "Quando um Ataque Furtivo seu mata um inimigo, você volta a ficar escondido (uma vez por turno)."
   },
   "cat.texto.quando_um_dano_reduziria_o_minot_0e87f1": {
     "en": "When damage would reduce the minotaur to 0 HP, it stays at 1 HP for 2 turns; during that time it has advantage and every hit is a critical, it cannot be healed, and then it dies.",

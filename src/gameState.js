@@ -2833,6 +2833,9 @@ const GS = (() => {
       efeito: _TIP + 'imobilizado.efeito', remover: () => _TIP + 'imobilizado.remover',
       painel: (a, r) => ({ nome: ['ui.status.imobilizado'], efeito: ['ui.status.perde_o_turno_e_nao_pode_agir'], rodadas: a.perde_turno_rodadas || 1 }),
       detecta: a => a.perde_turno ? { valor: '', rodadas: _numCond(a.perde_turno_rodadas) || 1 } : null },
+    { id: 'presa_marcada', icone: '🎯', nome: _TIP + 'presa_marcada.nome', resumo: false,
+      efeito: _TIP + 'presa_marcada.efeito', remover: () => _TIP + 'presa_marcada.remover',
+      detecta: a => a.presa_marcada > 0 ? { valor: '', rodadas: a.presa_marcada } : null },
   ];
   // ── Avisos de condição: janela completa só na 1ª vez (puro) ───────────────
   // Os avisos de condição repetem a mesma janela a cada ocorrência. Aqui se decide, por TIPO de

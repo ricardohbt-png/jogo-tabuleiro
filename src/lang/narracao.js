@@ -4,6 +4,10 @@
 // Mantido À MÃO: depois da migração o server.py não contém mais o texto
 // em português, só a chave. A chave é o slug do texto SEM as interpolações.
 window.LANG_NARRACAO = {
+  "narracao.golpe_e_sumico": {
+    "en": "🌑 {heroi} strikes and vanishes into the shadows.",
+    "pt": "🌑 {heroi} golpeia e some nas sombras."
+  },
   "narracao.comandante_dos_mortos": {
     "en": "⚔️ {heroi} commands the dead ({rodadas} rounds).",
     "pt": "⚔️ {heroi} comanda os mortos ({rodadas} rodadas)."

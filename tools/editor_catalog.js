@@ -10169,6 +10169,50 @@ window.EDITOR_CATALOG = {
       "guild_category": "especializacao"
     },
     {
+      "id": "guild_ladino_presa_marcada",
+      "source": "guilda",
+      "source_id": "ladino_presa_marcada",
+      "name": "Presa Marcada",
+      "icon": "✦",
+      "descricao": "O inimigo ferido por uma armadilha sua fica marcado por 2 rodadas: seu próximo ataque que o acertar é Furtivo, de qualquer lado.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_ladino_armador",
+      "source": "guilda",
+      "source_id": "ladino_armador",
+      "name": "Armador Ágil",
+      "icon": "✦",
+      "descricao": "Coloca armadilhas a até 3 casas, com linha de visão.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_ladino_armador_2",
+      "source": "guilda",
+      "source_id": "ladino_armador_2",
+      "name": "Armador Ágil II",
+      "icon": "✦",
+      "descricao": "+2 na CD dos testes de resistência das suas armadilhas.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_ladino_golpe_sumico",
+      "source": "guilda",
+      "source_id": "ladino_golpe_sumico",
+      "name": "Golpe e Sumiço",
+      "icon": "✦",
+      "descricao": "Quando um Ataque Furtivo seu mata um inimigo, você volta a ficar escondido (uma vez por turno).",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "guild_mago_legiao_1",
       "source": "guilda",
       "source_id": "mago_legiao_1",
@@ -10263,6 +10307,17 @@ window.EDITOR_CATALOG = {
       "name": "Comandante dos Mortos III",
       "icon": "✦",
       "descricao": "Aura de 5 casas por 7 rodadas: +4 no acerto, +2 na CA e +2 no dano dos seus mortos-vivos. Custa 8 de fome e sede.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_ladino_embusteiro",
+      "source": "guilda",
+      "source_id": "ladino_embusteiro",
+      "name": "Embusteiro",
+      "icon": "✦",
+      "descricao": "Coloca 1 armadilha com a ação bônus ou 2 com a ação normal, pagando só as moedas.",
       "action_type": "passiva",
       "monster_effect": "passiva_combate",
       "guild_category": "especializacao"
