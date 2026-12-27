@@ -4611,6 +4611,13 @@ FOLEGO_2_GANHO = 5          # Segundo Fôlego II substitui o ganho do I
 ALFA_GANHO = 2              # Espírito do Alfa substitui o ganho da Alcateia
 ALFA_RAIO = 5
 ALFA_LIDERANCA_GANHO = 1    # o que o bando recebe quando o Alfa elimina
+DOMINIO_CHANCE = (0, 10, 20)   # Domínio da Morte: alívio na chance do Senhor da Morte
+DOMINIO_RISCO = 10             # Domínio II: alívio no risco de voltar hostil
+COMANDANTE_NIVEIS = {          # Comandante dos Mortos (aura ativada, ação bônus)
+    1: {"acerto": 2, "ca": 0, "dano": 0, "raio": 3, "duracao": 5, "custo": 4},
+    2: {"acerto": 3, "ca": 2, "dano": 0, "raio": 4, "duracao": 6, "custo": 6},
+    3: {"acerto": 4, "ca": 2, "dano": 2, "raio": 5, "duracao": 7, "custo": 8},
+}
 TRIUNFO_POR_TURNO = 3       # pontos de recarga do Triunfo por turno
 PONTO_TRIUNFO = "triunfo"   # marca do ponto de recarga vindo de uma morte
 IMPETO_TETO = 15     # máximo de dano que o Ímpeto do Carrasco guarda
@@ -5151,6 +5158,61 @@ GUILD_CATALOG = {
         "preco": 0, "nome": "Senhor da Morte", "icon": "☠️",
         "desc": "Versão alternativa de Animar os Mortos: preserva a ficha completa da criatura, "
                 "custa ND+2 slots, −20 pontos de sucesso e +10 pontos de hostilidade.",
+    },
+    "mago_legiao_1": {
+        "id": "mago_legiao_1", "categoria": "especializacao", "classe": "mage",
+        "linha": "mago_legiao", "nivel": 1, "requer": "mago_reviver_3", "exclusiva": False,
+        "preco": 200, "nome": "Legião Sombria I", "icon": "🦴",
+        "desc": "+2 Slots de Controle.",
+    },
+    "mago_legiao_2": {
+        "id": "mago_legiao_2", "categoria": "especializacao", "classe": "mage",
+        "linha": "mago_legiao", "nivel": 2, "requer": "mago_legiao_1", "exclusiva": False,
+        "preco": 300, "nome": "Legião Sombria II", "icon": "🦴",
+        "desc": "+2 Slots de Controle (total +4).",
+    },
+    "mago_dominio_1": {
+        "id": "mago_dominio_1", "categoria": "especializacao", "classe": "mage",
+        "linha": "mago_dominio", "nivel": 1, "requer": "mago_reviver_4", "exclusiva": False,
+        "preco": 200, "nome": "Domínio da Morte I", "icon": "🕯️",
+        "desc": "+10% de chance no Senhor da Morte.",
+    },
+    "mago_dominio_2": {
+        "id": "mago_dominio_2", "categoria": "especializacao", "classe": "mage",
+        "linha": "mago_dominio", "nivel": 2, "requer": "mago_dominio_1", "exclusiva": False,
+        "preco": 250, "nome": "Domínio da Morte II", "icon": "🕯️",
+        "desc": "Senhor da Morte: +20% de chance no total e −10% de risco de o morto voltar hostil.",
+    },
+    "mago_pacto_1": {
+        "id": "mago_pacto_1", "categoria": "especializacao", "classe": "mage",
+        "linha": "mago_pacto", "nivel": 1, "requer": "mago_reviver_2", "exclusiva": False,
+        "preco": 200, "nome": "Pacto Austero I", "icon": "⚖️",
+        "desc": "Manutenção dos mortos-vivos −2 de fome e sede por rodada (mínimo 1).",
+    },
+    "mago_pacto_2": {
+        "id": "mago_pacto_2", "categoria": "especializacao", "classe": "mage",
+        "linha": "mago_pacto", "nivel": 2, "requer": "mago_pacto_1", "exclusiva": False,
+        "preco": 300, "nome": "Pacto Austero II", "icon": "⚖️",
+        "desc": "Manutenção dos mortos-vivos −3 de fome e sede por rodada (mínimo 1).",
+    },
+    "mago_comandante": {
+        "id": "mago_comandante", "categoria": "especializacao", "classe": "mage",
+        "linha": "mago_comandante", "nivel": 1, "requer": None, "exclusiva": False,
+        "preco": 200, "nome": "Comandante dos Mortos I", "icon": "⚔️",
+        "desc": "Ação bônus: aura de 3 casas por 5 rodadas em que seus mortos-vivos têm +2 no acerto. Custa 4 de fome e sede.",
+    },
+    "mago_comandante_2": {
+        "id": "mago_comandante_2", "categoria": "especializacao", "classe": "mage",
+        "linha": "mago_comandante", "nivel": 2, "requer": "mago_comandante", "exclusiva": False,
+        "requer_tambem": "mago_reviver_2",
+        "preco": 250, "nome": "Comandante dos Mortos II", "icon": "⚔️",
+        "desc": "Aura de 4 casas por 6 rodadas: +3 no acerto e +2 na CA dos seus mortos-vivos. Custa 6 de fome e sede. Requer Reviver os Mortos II.",
+    },
+    "mago_comandante_3": {
+        "id": "mago_comandante_3", "categoria": "especializacao", "classe": "mage",
+        "linha": "mago_comandante", "nivel": 3, "requer": "mago_comandante_2", "exclusiva": False,
+        "preco": 300, "nome": "Comandante dos Mortos III", "icon": "⚔️",
+        "desc": "Aura de 5 casas por 7 rodadas: +4 no acerto, +2 na CA e +2 no dano dos seus mortos-vivos. Custa 8 de fome e sede.",
     },
     "clerigo_elemental_2": {
         "id": "clerigo_elemental_2", "categoria": "especializacao", "classe": "cleric",
@@ -17462,7 +17524,10 @@ SERVO_HABILIDADES_PROPRIAS = SERVO_HABILIDADES_SEM_ALVO | frozenset({
     "turbilhao", "arremesso", "arremesso_colossal", "furia_berserker",
 })
 # Só miram heróis ou erguem inimigos: nas mãos do servo seriam contra o grupo.
-SERVO_HABILIDADES_BLOQUEADAS = frozenset({"mestre_dos_mortos", "amaldicoar_monstro"})
+# Comandante dos Mortos de monstro: id da habilidade -> versão (COMANDANTE_NIVEIS).
+COMANDANTE_HABILIDADES = {"comandante_dos_mortos": 1, "comandante_dos_mortos_2": 2,
+                          "comandante_dos_mortos_3": 3}
+SERVO_HABILIDADES_BLOQUEADAS = frozenset({"mestre_dos_mortos", "amaldicoar_monstro", *COMANDANTE_HABILIDADES})
 SERVO_MAGIAS_EM_SI = frozenset({"buff_self", "area_centrada"})
 SERVO_MAGIAS_BENEFICAS = frozenset({"abencoar"})
 
@@ -20557,7 +20622,144 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         bonus_int = mod(p.get("int_", 10))
         base = max(1, bonus_int + p.get("level", 1) // 2)
         bonus_item = max(0, int(p.get("gear_reviver_slots_bonus", 0) or 0))
-        return (base + 2 if self._reviver_nivel(p) == 3 else base) + bonus_item
+        legiao = 2 * sum(tem_espec(p, i) for i in ("mago_legiao_1", "mago_legiao_2"))
+        return (base + 2 if self._reviver_nivel(p) == 3 else base) + bonus_item + legiao
+
+    def _chance_senhor_da_morte(self, p, chance, zona_hostil):
+        """(chance, risco hostil) do Senhor da Morte: −20 / +10 de base, aliviados
+        pelo Domínio da Morte I (+10 de chance) e II (+20 e −10 de risco)."""
+        nivel = 2 if tem_espec(p, "mago_dominio_2") else 1 if tem_espec(p, "mago_dominio_1") else 0
+        chance = max(1, min(99, chance - 20 + DOMINIO_CHANCE[nivel]))
+        zona_hostil = max(0, min(100, zona_hostil + 10) - (DOMINIO_RISCO if nivel == 2 else 0))
+        return chance, zona_hostil
+
+    def _eh_morto_vivo_servo(self, ent):
+        """Servo erguido (ou dominado) pelo dono: não vale para elemental, nem para
+        morto hostil ou tomado por um necromante."""
+        return bool(ent.get("owner") and "vida_atual" in ent
+                    and not ent.get("summoned_elemental") and ent.get("tipo") != "elemental"
+                    and not ent.get("hostil") and not ent.get("dominado_por_monstro"))
+
+    def _comandante_nivel(self, p):
+        return next((n for n, tid in ((3, "mago_comandante_3"), (2, "mago_comandante_2"),
+                                      (1, "mago_comandante")) if tem_espec(p, tid)), 0)
+
+    def _comando_ativo(self, p):
+        """Aura de Comandante dos Mortos em vigor para o mago, ou None."""
+        if not self._ativo(p) or int(p.get("comandante_ate", 0) or 0) <= int(self.round_num or 1):
+            return None
+        return COMANDANTE_NIVEIS.get(int(p.get("comandante_nivel", 0) or 0))
+
+    def _comandante_efeito(self, ent):
+        """O que a aura dá a este servo agora (morto-vivo do mago, dentro do raio)."""
+        if not self._eh_morto_vivo_servo(ent):
+            return self._comando_inimigo(ent)
+        dono = self.players.get(ent["owner"])
+        regra = self._comando_ativo(dono) if dono else None
+        if not regra or not self._no_raio(dono, ent, regra["raio"]):
+            return None
+        return regra
+
+    def _aura_do_necromante(self, m):
+        """Aura em vigor de um monstro que comanda mortos, ou None."""
+        if m.get("hp", 0) <= 0 or int(m.get("comandante_ate", 0) or 0) <= int(self.round_num or 1):
+            return None
+        return COMANDANTE_NIVEIS.get(int(m.get("comandante_nivel", 1) or 1))
+
+    def _sob_comando_de(self, necro, ent):
+        """`ent` é um morto-vivo do lado do necromante (monstro, ou servo que ele dominou)."""
+        if "vida_atual" in ent:
+            return ent.get("dominado_por_monstro") == necro["id"]
+        return bool(ent is not necro and ent.get("id") != necro["id"] and ent.get("undead")
+                    and ent.get("hp", 0) > 0 and not ent.get("dominado_por"))
+
+    def _comando_inimigo(self, ent):
+        for necro in self.monsters.values():
+            regra = self._aura_do_necromante(necro)
+            if (regra and self._sob_comando_de(necro, ent)
+                    and self._no_raio(necro, ent, regra["raio"])):
+                return regra
+        return None
+
+    async def _comandar_mortos_monstro(self, m, ability_id=None):
+        """Ação bônus de um monstro com Comandante dos Mortos (marcada na ficha pelo
+        autor). Usa a maior versão disponível, respeitando usos e recarga, e só
+        quando há um morto-vivo dentro da aura."""
+        if m.get("hp", 0) <= 0 or self._aura_do_necromante(m):
+            return False
+        fichadas = [a for a in m.get("special_abilities", []) if a.get("id") in COMANDANTE_HABILIDADES
+                    and ability_id in (None, a.get("id"))]
+        if not fichadas:
+            return False
+        cds = m.setdefault("monster_ability_cooldowns", {})
+        usos = m.setdefault("monster_ability_uses", {})
+        comandaveis = list(self.monsters.values()) + [
+            a for p in self.players.values() for a in p.get("animados", []) if a.get("vida_atual", 0) > 0]
+        for hab in sorted(fichadas, key=lambda a: -COMANDANTE_HABILIDADES[a["id"]]):
+            hid = hab["id"]
+            restam = usos.get(hid, hab.get("uses_per_day"))
+            if cds.get(hid, 0) > 0 or (restam is not None and restam <= 0):
+                continue
+            regra = COMANDANTE_NIVEIS[COMANDANTE_HABILIDADES[hid]]
+            if not any(self._sob_comando_de(m, x) and self._no_raio(m, x, regra["raio"])
+                       for x in comandaveis):
+                continue
+            m["comandante_nivel"] = COMANDANTE_HABILIDADES[hid]
+            m["comandante_ate"] = int(self.round_num or 1) + regra["duracao"]
+            if restam is not None:
+                usos[hid] = restam - 1
+            recarga = max(0, int(hab.get("cooldown_turns", 0) or 0))
+            if recarga:
+                cds[hid] = recarga
+            await self.gm_say(T("narracao.comandante_dos_mortos", heroi=nome_criatura(m),
+                                rodadas=regra["duracao"]))
+            return True
+        return False
+
+    def _comandante_bonus(self, ent):
+        return (self._comandante_efeito(ent) or {}).get("acerto", 0)
+
+    def _comandante_ca(self, ent):
+        return (self._comandante_efeito(ent) or {}).get("ca", 0)
+
+    def _comandante_dano(self, ent):
+        return (self._comandante_efeito(ent) or {}).get("dano", 0)
+
+    def _servo_com_comando(self, a):
+        """Cópia do servo com o efeito da aura, só para o game_state."""
+        regra = self._comandante_efeito(a)
+        return dict(a, comando={k: regra[k] for k in ("acerto", "ca", "dano")}) if regra else a
+
+    def _encerrar_comandante(self, p):
+        p.pop("comandante_ate", None)
+        p.pop("comandante_nivel", None)
+
+    async def handle_comandante_mortos(self, pid):
+        """Ação bônus do mago: liga (ou renova) a aura sobre os mortos-vivos."""
+        if not self._is_turn(pid):
+            await self._avisar_controle_de_monstro(pid)
+            return
+        p = self.players.get(pid)
+        if not p or not p["alive"]:
+            return
+        nivel = self._comandante_nivel(p)
+        if not nivel:
+            await self.send_to(pid, {"type": "error", "msg": T("erro.voce_nao_tem_este_aprimoramento")}); return
+        if p.get("bonus_action_used"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.acao_bonus_ja_usada_neste_turno")}); return
+        regra = COMANDANTE_NIVEIS[nivel]
+        fome, sede = self._corpo_pesado(p, regra["custo"], regra["custo"])
+        if p["fome"] < fome or p["sede"] < sede:
+            await self.send_to(pid, {"type": "error",
+                "msg": T("erro.recursos_insuficientes_precisa_fome_sede", fome=fome, sede=sede)}); return
+        p["fome"] -= fome
+        p["sede"] -= sede
+        p["bonus_action_used"] = True
+        p["comandante_nivel"] = nivel
+        p["comandante_ate"] = int(self.round_num or 1) + regra["duracao"]
+        self._verificar_estado_sobrevivencia(p)
+        await self.gm_say(T("narracao.comandante_dos_mortos", heroi=p["name"], rodadas=regra["duracao"]))
+        await self.push_state()
 
     def _custo_manutencao_animados(self, p, quantidade):
         """Cada minion vivo custa 1 fome e 1 sede por rodada.
@@ -20567,7 +20769,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """
         quantidade = max(0, int(quantidade or 0))
         desconto = max(0, int(p.get("gear_undead_upkeep_discount", 0) or 0))
-        return max(0, quantidade - desconto)
+        custo = max(0, quantidade - desconto)
+        pacto = 3 if tem_espec(p, "mago_pacto_2") else 2 if tem_espec(p, "mago_pacto_1") else 0
+        mortos = sum(1 for a in p.get("animados", [])
+                     if a.get("vida_atual", 0) > 0 and self._eh_morto_vivo_servo(a))
+        # O Pacto só alivia mortos-vivos e nunca leva a conta abaixo de 1.
+        return max(min(custo, 1), custo - min(pacto, mortos))
 
     def _reviver_slot_custo(self, p, nd):
         """Slots ocupados por uma criatura de ND `nd` (fracionário): 1 fixo no
@@ -20777,6 +20984,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """No começo do turno do guerreiro: avisa quando o prazo venceu."""
         if p.get("sede_bonus") and not self._sede_bonus(p):
             self._encerrar_sede(p)
+            self._encerrar_comandante(p)
             await self.gm_say(T("narracao.sede_batalha_acabou", heroi=p.get("name", "")))
 
     # ── Calor da Batalha ─────────────────────────────────────────────────
@@ -33449,8 +33657,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         chance = self._reviver_chance(p, nd)
         zona_hostil = max(0, diferenca * 10)
         if senhor_da_morte:
-            chance = max(1, min(99, chance - 20))
-            zona_hostil = min(100, zona_hostil + 10)
+            chance, zona_hostil = self._chance_senhor_da_morte(p, chance, zona_hostil)
 
         # d100 = dois d10 (dezena + unidade); 00 = 100
         d10_dezena  = random.randint(0, 9)
@@ -33978,11 +34185,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     else:
                         await self._monster_execute_attacks(a, {"kind": "monster", "obj": target})
                 else:
-                    bonus_ataque = ataque.get("atk_bonus", a.get("nivel", 1))
+                    bonus_ataque = ataque.get("atk_bonus", a.get("nivel", 1)) + self._comandante_bonus(a)
                     roll, _esc = self._rolar_d20_escuridao(a, target)
                     total = roll + bonus_ataque
                     if roll == 20 or total >= target["ac"]:
-                        dmg = max(1, roll_dice(ataque.get("damage", a.get("dano", "1d4"))) * (2 if roll == 20 else 1))
+                        dmg = max(1, roll_dice(ataque.get("damage", a.get("dano", "1d4"))) * (2 if roll == 20 else 1)
+                            + self._comandante_dano(a))
                         target["hp"] -= dmg  # sem graça: só monstro
                         await self._registrar_dano_desbloqueio_metamorfose(p, target, dmg)
                         await self.gm_say(
@@ -35956,6 +36164,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         a["acted"] = True
         roll, _esc = self._rolar_d20_escuridao(a, m)   # escuridÃ£o: desvantagem/vantagem
         bonus_ataque = ataque.get("atk_bonus", a.get("nivel", 1))
+        bonus_ataque += self._comandante_bonus(a)
         total = roll + bonus_ataque
         hit = roll == 20 or total >= m["ac"]
         attack_name = ataque.get("name") or a.get("nome") or "Ataque"
@@ -35973,7 +36182,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                "label": a["nome"], "hit": hit, "crit": roll == 20,
                                "modifier": bonus_ataque, "total": total})
         if hit:
-            dmg = max(1, roll_dice(ataque.get("damage", a.get("dano", "1d4"))) * (2 if roll == 20 else 1))
+            dmg = max(1, roll_dice(ataque.get("damage", a.get("dano", "1d4"))) * (2 if roll == 20 else 1)
+                + self._comandante_dano(a))
             m["hp"] -= dmg  # sem graça: só monstro
             await self._dano_retaliacao(m, a, True, dmg)
             await self.gm_say(
@@ -37713,6 +37923,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self._encerrar_graca(p)
         self._encerrar_impeto(p)
         self._encerrar_sede(p)
+        self._encerrar_comandante(p)
         self._encerrar_calor(p)
         p["fora_masmorra"] = {"fase": "cidade"}
         p["pos"] = [-1, -1]   # fora do tabuleiro: monstros ignoram, não ocupa casa
@@ -37839,6 +38050,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             self._encerrar_graca(pp)
             self._encerrar_impeto(pp)
             self._encerrar_sede(pp)
+            self._encerrar_comandante(pp)
             self._encerrar_calor(pp)
         self.cooperative_markers.clear()
         self._cooperative_marker_last_at.clear()
@@ -45048,13 +45260,14 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not self._cardinal_adjacent(a["pos"], target["pos"]):
             return
         roll  = random.randint(1, 20)
-        total = roll + a.get("nivel", 1)
+        total = roll + a.get("nivel", 1) + self._comandante_bonus(a)
         eff_ac = target["ac"] + self.temp_def.get(target["id"], 0) + self._mod_magia(target, "ca")
         hit = roll == 20 or total >= eff_ac
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": roll,
                                "label": T("dado.dominado", nome=nome_criatura(a)), "hit": hit, "crit": roll == 20})
         if hit:
-            dmg = max(1, roll_dice(a.get("dano", "1d4")) * (2 if roll == 20 else 1))
+            dmg = max(1, roll_dice(a.get("dano", "1d4")) * (2 if roll == 20 else 1)
+                      + self._comandante_dano(a))
             await self._aplicar_dano_alvo(target, dmg, DMG_PHYSICAL,
                                           a.get("owner_pid"), is_attack=True)
             await self.gm_say(T("narracao.dominado_ataca_de_dano_2", a_nome=nome_criatura(a), target=nome_criatura(target), dmg=dmg))
@@ -59836,6 +60049,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         if is_player
                         else target.get("ac", target.get("ca", 10))
                              + self._cancao_monstro_bonus(target, "ca")
+                             + self._comandante_ca(target)
                              - self._ca_perdida_escudo(target, m))
         if is_player and self._tem_habilidade(m, "salto_eletrico"):
             effective_ac -= self._metal_armor_ac(target)
@@ -59883,6 +60097,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             m_atk -= flash_attack_penalty
         _posicional = self._bonus_posicional(m, target)   # simétrico: monstro também flanqueia
         m_atk += _posicional["total"]
+        m_atk += self._comandante_bonus(m)
         await self._narrar_posicional(target, _posicional)
         esc = self._verificar_escuridao(m, target)
         prov = bool(m.get("provocado_turno_efeito"))
@@ -60068,6 +60283,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 # rolagem; aqui entra somente o bônus fixo de dano.
                 charge_bonus += charge_damage
             dmg = max(1, raw_dmg + attr_dmg + charge_bonus + self._pen(m, "dano") + self._mod_magia(m, "dano")
+                      + self._comandante_dano(m)
                       + self._cancao_monstro_bonus(m, "dano")
                       + self._privacao_monstro_penalidade(m, "dano")
                       + self._furia_bonus(m)                         # FÃºria (HP < 50%)
@@ -60655,7 +60871,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # Servo animado guarda a CA em `ca`; monstro (hostilidade entre
             # monstros) em `ac`, como no ataque comum.
             ac = (self._player_effective_ac(target, m) if is_player
-                  else target.get("ac", target.get("ca", 10)) - self._ca_perdida_escudo(target, m))
+                  else target.get("ac", target.get("ca", 10)) + self._comandante_ca(target)
+                  - self._ca_perdida_escudo(target, m))
             hit = roll != 1 and (roll == 20 or roll + atk >= ac)
             await self.broadcast({"type": "dice_roll", "die": "d20", "value": roll,
                                   "label": T("dado.nome_item", nome=nome_criatura(m), item=defn['name']), "hit": hit, "crit": roll == 20,
@@ -61904,6 +62121,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return True
         if aid == "bardo_provocacao" and not ability.get("source"):
             return True   # Provocação do Bardo inimigo (ficha nativa)
+        if aid in COMANDANTE_HABILIDADES:
+            return True   # Necromante: aura sobre os mortos-vivos (ação bônus)
         if aid == "assassino_veneno_rapido":
             return True   # Assassino da Serra: o Mestre unta a arma (ação livre)
         if aid in {"hero_rogue_esconder_sombras", "bandido_esconder_se"} and not ability.get("source"):
@@ -62023,6 +62242,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if alvo.get("bardo_provocado_por") and int(alvo.get("bardo_provocacao_turnos", 0) or 0) > 0:
                 await self.send_to(pid, {"type": "error", "msg": T("erro.heroi_ja_provocado")}); return
             await self._bardo_iniciar_provocacao(m, alvo)
+            self._debitar_acao_mestre(m, custo, "habilidade")
+            await self.push_state(); return
+        if ability_id in COMANDANTE_HABILIDADES:
+            if not await self._comandar_mortos_monstro(m, ability_id):
+                await self.send_to(pid, {"type": "error", "msg": T("erro.habilidade_sem_usos_ou_em_recarga")}); return
             self._debitar_acao_mestre(m, custo, "habilidade")
             await self.push_state(); return
         if ability_id == "assassino_veneno_rapido":
@@ -64083,6 +64307,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         # usa a própria CA. _player_effective_ac leria campos de jogador.
         eff_ac = (self._player_effective_ac(target, m) if target_obj["kind"] == "player"
                   else target.get("ac", target.get("ca", 10)) + self._cancao_monstro_bonus(target, "ca")
+                  + self._comandante_ca(target)
                   - self._ca_perdida_escudo(target, m))
         total  = d20 + throw_atk
         if d20 == 20 or total >= eff_ac:
@@ -66773,7 +66998,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not m.get("_ja_executou_acao"):
             if await self._conjurar_mestre_dos_mortos(
                     m, random.choice(("esqueleto_humano", "esqueleto_animal"))):
+                await self._comandar_mortos_monstro(m)      # ação bônus: os recém-erguidos já ganham
                 return
+        await self._comandar_mortos_monstro(m)
         # Concentração Sombria: o teste de Vontade mora no prólogo comum
         # (`_upkeep_inicio_turno_monstro`); aqui só se lê o resultado.
         pode_magia = not m.get("_sem_magia_turno")
@@ -67278,6 +67505,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             editor_cds = m.get("monster_ability_cooldowns", {})
             for aid in list(editor_cds):
                 editor_cds[aid] = max(0, editor_cds[aid] - 1)
+            await self._comandar_mortos_monstro(m)   # ação bônus, com qualquer IA
 
             if await self._monster_try_hostility_turn(m, targets):
                 await self._encerrar_ultimo_esforco_monstro_turno(m)
@@ -67340,7 +67568,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                     + self._provocacao_ca_bonus(target, m)    # ProvocaÃ§Ã£o II
                                     - self._ca_perdida_escudo(target, m))
                 else:
-                    effective_ac = target["ca"] + self._cancao_monstro_bonus(target, "ca")
+                    effective_ac = (target["ca"] + self._cancao_monstro_bonus(target, "ca")
+                                    + self._comandante_ca(target))
                 # ProvocaÃ§Ã£o: o 1Âº ataque do inimigo provocado Ã© com DESVANTAGEM
                 # (rola 2d20 e usa o pior). Vale uma vez â€” salvo ProvocaÃ§Ã£o II, que
                 # mantÃ©m a desvantagem por toda a duraÃ§Ã£o da provocaÃ§Ã£o.
@@ -67351,7 +67580,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                          + self._cancao_monstro_bonus(m, "acerto")
                          + self._consumir_penalidade_vinculo_dor(m)
                          + self._privacao_monstro_penalidade(m, "ataque")
-                         + self._acorde_atk_pen(m) + self._esplendor_atk_pen(m))  # AmaldiÃ§oar / Desnutrição / Tambor RÃºnico
+                         + self._acorde_atk_pen(m) + self._esplendor_atk_pen(m)
+                         + self._comandante_bonus(m))  # AmaldiÃ§oar / Desnutrição / Tambor RÃºnico
                 if flash_attack_penalty:
                     m_atk -= flash_attack_penalty
                 # Desvantagem: ProvocaÃ§Ã£o OU atacar Ã s cegas na escuridÃ£o. Vantagem: ver na escuridÃ£o.
@@ -67393,6 +67623,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     raw_dmg = roll_dice(m["damage"])
                     if crit: raw_dmg *= 2
                     dmg = max(1, raw_dmg + self._pen(m, "dano") + self._mod_magia(m, "dano")
+                              + self._comandante_dano(m)
                               + self._cancao_monstro_bonus(m, "dano")
                               + (int(m.get("desnutricao_dano_penalidade", 0) or 0)
                                  if m.get("_desnutricao_restrito_turno") else 0))  # Amaldiçoar / Desnutrição
@@ -68223,6 +68454,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self._encerrar_graca(p)
         self._encerrar_impeto(p)
         self._encerrar_sede(p)
+        self._encerrar_comandante(p)
         self._encerrar_calor(p)
         p["vinculos_malditos_dor"] = []
         # Registro separado dos cadáveres de monstros: a lápide aparece no
@@ -68963,6 +69195,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             self._encerrar_graca(pp)
             self._encerrar_impeto(pp)
             self._encerrar_sede(pp)
+            self._encerrar_comandante(pp)
             self._encerrar_calor(pp)
         self._emendando = True    # suprime os resets "por masmorra nova" (ver enter_dungeon)
         self._apagar_foto()       # a etapa anterior acabou; a nova grava na 1ª virada
@@ -70241,12 +70474,21 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 int(p.get("sede_expira", 0) or 0) - int(self.round_num or 1)
                 if snapshot["sede_batalha"] else 0)
             snapshot["calor_opcoes"] = self._calor_opcoes(p)
+            if p.get("animados"):
+                snapshot["animados"] = [self._servo_com_comando(a) for a in p["animados"]]
+            aura = self._comando_ativo(p)
+            snapshot["comando_mortos"] = ({
+                "raio": aura["raio"],
+                "rodadas": int(p["comandante_ate"]) - int(self.round_num or 1),
+                **{k: aura[k] for k in ("acerto", "ca", "dano")}} if aura else None)
             players_state.append(snapshot)
         players_state.extend(dict(a, initiative=0) for a in self.training_allies.values())
         _alvos_hostis = self._alvos_hostis_para_monstros()
         monsters_state = [dict(m, initiative=self.initiative_value(m),
                                initiative_engaged=self._monstro_ativo_em_combate(m),
                                vision_radius=self._get_raio_visao_monstro(m),
+                               comando_mortos=({"raio": self._aura_do_necromante(m)["raio"]}
+                                               if self._aura_do_necromante(m) else None),
                                percepcao=self._get_percepcao_monstro(m),
                                procurando=self._monstro_procurando(m, _alvos_hostis),
                                queimando=self._queimando(m),
@@ -70965,7 +71207,7 @@ async def handler(ws):
             _ability_types = {
                 "usar_tecnica", "usar_instrumento", "improviso_alvo", "improviso_encore_choice", "voto_guardiao_choice", "guild_equip",
                 "aprimorar_magia", "estender_magia", "fortalecer_magia",
-                "ativar_cancao", "provocacao", "cura", "cura_area",
+                "ativar_cancao", "provocacao", "cura", "cura_area", "comandante_mortos",
                 "purificacao", "ressurreicao", "imposicao_maos", "golpe_sagrado",
                 "protetor", "acao_livre_richard", "animar_mortos",
                 "criar_armadilha", "desarmar_armadilha", "detectar_armadilhas",
@@ -71861,6 +72103,9 @@ async def handler(ws):
                 elif t == "desativar_cancao":
                     if room: await room.handle_desativar_cancao(pid)
 
+                elif t == "comandante_mortos":
+                    if room: await room.handle_comandante_mortos(pid)
+
                 elif t == "provocacao":
                     if room: await room.handle_provocacao(pid, msg)
 
@@ -72345,6 +72590,24 @@ def _base_ability_library():
             "descricao": ("Ação livre antes de atacar. Consome um frasco de Agonia Sufocante "
                           "e envenena uma arma por 3 acertos; prioriza a adaga e, se ela já "
                           "estiver envenenada, usa a espada. Recarga: 4 rodadas."),
+        },
+        "comandante_dos_mortos": {
+            "id": "comandante_dos_mortos", "source": "monstro", "name": "Comandante dos Mortos I",
+            "icon": "⚔️", "action_type": "acao_bonus",
+            "uses_per_day": None, "cooldown_turns": 8,
+            "descricao": "Aura de 3 casas por 5 rodadas: os mortos-vivos sob seu comando têm +2 no acerto.",
+        },
+        "comandante_dos_mortos_2": {
+            "id": "comandante_dos_mortos_2", "source": "monstro", "name": "Comandante dos Mortos II",
+            "icon": "⚔️", "action_type": "acao_bonus",
+            "uses_per_day": None, "cooldown_turns": 8,
+            "descricao": "Aura de 4 casas por 6 rodadas: os mortos-vivos sob seu comando têm +3 no acerto e +2 na CA.",
+        },
+        "comandante_dos_mortos_3": {
+            "id": "comandante_dos_mortos_3", "source": "monstro", "name": "Comandante dos Mortos III",
+            "icon": "⚔️", "action_type": "acao_bonus",
+            "uses_per_day": None, "cooldown_turns": 8,
+            "descricao": "Aura de 5 casas por 7 rodadas: os mortos-vivos sob seu comando têm +4 no acerto, +2 na CA e +2 no dano.",
         },
         "agarrar_aereo": {
             "id": "agarrar_aereo", "source": "monstro", "name": "Agarrão Aéreo",

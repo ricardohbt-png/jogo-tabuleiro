@@ -7289,6 +7289,36 @@ window.EDITOR_CATALOG = {
       "descricao": "Ação livre antes de atacar. Consome um frasco de Agonia Sufocante e envenena uma arma por 3 acertos; prioriza a adaga e, se ela já estiver envenenada, usa a espada. Recarga: 4 rodadas."
     },
     {
+      "id": "comandante_dos_mortos",
+      "source": "monstro",
+      "name": "Comandante dos Mortos I",
+      "icon": "⚔️",
+      "action_type": "acao_bonus",
+      "uses_per_day": null,
+      "cooldown_turns": 8,
+      "descricao": "Aura de 3 casas por 5 rodadas: os mortos-vivos sob seu comando têm +2 no acerto."
+    },
+    {
+      "id": "comandante_dos_mortos_2",
+      "source": "monstro",
+      "name": "Comandante dos Mortos II",
+      "icon": "⚔️",
+      "action_type": "acao_bonus",
+      "uses_per_day": null,
+      "cooldown_turns": 8,
+      "descricao": "Aura de 4 casas por 6 rodadas: os mortos-vivos sob seu comando têm +3 no acerto e +2 na CA."
+    },
+    {
+      "id": "comandante_dos_mortos_3",
+      "source": "monstro",
+      "name": "Comandante dos Mortos III",
+      "icon": "⚔️",
+      "action_type": "acao_bonus",
+      "uses_per_day": null,
+      "cooldown_turns": 8,
+      "descricao": "Aura de 5 casas por 7 rodadas: os mortos-vivos sob seu comando têm +4 no acerto, +2 na CA e +2 no dano."
+    },
+    {
       "id": "agarrar_aereo",
       "source": "monstro",
       "name": "Agarrão Aéreo",
@@ -10134,6 +10164,105 @@ window.EDITOR_CATALOG = {
       "name": "Senhor da Morte",
       "icon": "✦",
       "descricao": "Versão alternativa de Animar os Mortos: preserva a ficha completa da criatura, custa ND+2 slots, −20 pontos de sucesso e +10 pontos de hostilidade.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_mago_legiao_1",
+      "source": "guilda",
+      "source_id": "mago_legiao_1",
+      "name": "Legião Sombria I",
+      "icon": "✦",
+      "descricao": "+2 Slots de Controle.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_mago_legiao_2",
+      "source": "guilda",
+      "source_id": "mago_legiao_2",
+      "name": "Legião Sombria II",
+      "icon": "✦",
+      "descricao": "+2 Slots de Controle (total +4).",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_mago_dominio_1",
+      "source": "guilda",
+      "source_id": "mago_dominio_1",
+      "name": "Domínio da Morte I",
+      "icon": "✦",
+      "descricao": "+10% de chance no Senhor da Morte.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_mago_dominio_2",
+      "source": "guilda",
+      "source_id": "mago_dominio_2",
+      "name": "Domínio da Morte II",
+      "icon": "✦",
+      "descricao": "Senhor da Morte: +20% de chance no total e −10% de risco de o morto voltar hostil.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_mago_pacto_1",
+      "source": "guilda",
+      "source_id": "mago_pacto_1",
+      "name": "Pacto Austero I",
+      "icon": "✦",
+      "descricao": "Manutenção dos mortos-vivos −2 de fome e sede por rodada (mínimo 1).",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_mago_pacto_2",
+      "source": "guilda",
+      "source_id": "mago_pacto_2",
+      "name": "Pacto Austero II",
+      "icon": "✦",
+      "descricao": "Manutenção dos mortos-vivos −3 de fome e sede por rodada (mínimo 1).",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_mago_comandante",
+      "source": "guilda",
+      "source_id": "mago_comandante",
+      "name": "Comandante dos Mortos I",
+      "icon": "✦",
+      "descricao": "Ação bônus: aura de 3 casas por 5 rodadas em que seus mortos-vivos têm +2 no acerto. Custa 4 de fome e sede.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_mago_comandante_2",
+      "source": "guilda",
+      "source_id": "mago_comandante_2",
+      "name": "Comandante dos Mortos II",
+      "icon": "✦",
+      "descricao": "Aura de 4 casas por 6 rodadas: +3 no acerto e +2 na CA dos seus mortos-vivos. Custa 6 de fome e sede. Requer Reviver os Mortos II.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_mago_comandante_3",
+      "source": "guilda",
+      "source_id": "mago_comandante_3",
+      "name": "Comandante dos Mortos III",
+      "icon": "✦",
+      "descricao": "Aura de 5 casas por 7 rodadas: +4 no acerto, +2 na CA e +2 no dano dos seus mortos-vivos. Custa 8 de fome e sede.",
       "action_type": "passiva",
       "monster_effect": "passiva_combate",
       "guild_category": "especializacao"

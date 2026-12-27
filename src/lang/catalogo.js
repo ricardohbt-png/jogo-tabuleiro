@@ -1038,6 +1038,78 @@ window.LANG_CATALOGO = {
     "en": "Spirit of the Alpha",
     "pt": "Espírito do Alfa"
   },
+  "cat.guilda.mago_legiao_1.desc": {
+    "en": "+2 Control Slots.",
+    "pt": "+2 Slots de Controle."
+  },
+  "cat.guilda.mago_legiao_1.nome": {
+    "en": "Dark Legion I",
+    "pt": "Legião Sombria I"
+  },
+  "cat.guilda.mago_legiao_2.desc": {
+    "en": "+2 Control Slots (+4 total).",
+    "pt": "+2 Slots de Controle (total +4)."
+  },
+  "cat.guilda.mago_legiao_2.nome": {
+    "en": "Dark Legion II",
+    "pt": "Legião Sombria II"
+  },
+  "cat.guilda.mago_dominio_1.desc": {
+    "en": "+10% success chance for Lord of Death.",
+    "pt": "+10% de chance no Senhor da Morte."
+  },
+  "cat.guilda.mago_dominio_1.nome": {
+    "en": "Death Mastery I",
+    "pt": "Domínio da Morte I"
+  },
+  "cat.guilda.mago_dominio_2.desc": {
+    "en": "Lord of Death: +20% total success chance and −10% hostile risk.",
+    "pt": "Senhor da Morte: +20% de chance no total e −10% de risco de o morto voltar hostil."
+  },
+  "cat.guilda.mago_dominio_2.nome": {
+    "en": "Death Mastery II",
+    "pt": "Domínio da Morte II"
+  },
+  "cat.guilda.mago_pacto_1.desc": {
+    "en": "Undead upkeep −2 hunger and thirst per round (minimum 1).",
+    "pt": "Manutenção dos mortos-vivos −2 de fome e sede por rodada (mínimo 1)."
+  },
+  "cat.guilda.mago_pacto_1.nome": {
+    "en": "Austere Pact I",
+    "pt": "Pacto Austero I"
+  },
+  "cat.guilda.mago_pacto_2.desc": {
+    "en": "Undead upkeep −3 hunger and thirst per round (minimum 1).",
+    "pt": "Manutenção dos mortos-vivos −3 de fome e sede por rodada (mínimo 1)."
+  },
+  "cat.guilda.mago_pacto_2.nome": {
+    "en": "Austere Pact II",
+    "pt": "Pacto Austero II"
+  },
+  "cat.guilda.mago_comandante.desc": {
+    "en": "Bonus action: 3-square aura for 5 rounds, your undead gain +2 to hit. Costs 4 hunger and thirst.",
+    "pt": "Ação bônus: aura de 3 casas por 5 rodadas em que seus mortos-vivos têm +2 no acerto. Custa 4 de fome e sede."
+  },
+  "cat.guilda.mago_comandante.nome": {
+    "en": "Commander of the Dead I",
+    "pt": "Comandante dos Mortos I"
+  },
+  "cat.guilda.mago_comandante_2.desc": {
+    "en": "4-square aura for 6 rounds: your undead gain +3 to hit and +2 AC. Costs 6 hunger and thirst. Requires Raise the Dead II.",
+    "pt": "Aura de 4 casas por 6 rodadas: +3 no acerto e +2 na CA dos seus mortos-vivos. Custa 6 de fome e sede. Requer Reviver os Mortos II."
+  },
+  "cat.guilda.mago_comandante_2.nome": {
+    "en": "Commander of the Dead II",
+    "pt": "Comandante dos Mortos II"
+  },
+  "cat.guilda.mago_comandante_3.desc": {
+    "en": "5-square aura for 7 rounds: your undead gain +4 to hit, +2 AC and +2 damage. Costs 8 hunger and thirst.",
+    "pt": "Aura de 5 casas por 7 rodadas: +4 no acerto, +2 na CA e +2 no dano dos seus mortos-vivos. Custa 8 de fome e sede."
+  },
+  "cat.guilda.mago_comandante_3.nome": {
+    "en": "Commander of the Dead III",
+    "pt": "Comandante dos Mortos III"
+  },
   "cat.guilda.guerreiro_mestre_combate.desc": {
     "en": "Lets you arm all THREE abilities in the same turn. After a Berserker Rage kill, you may redirect the remaining attacks once to an adjacent enemy within weapon range.",
     "pt": "Permite armar as TRÊS habilidades no mesmo turno. Ao matar com Fúria Berserker, pode redirecionar uma vez os ataques restantes para um inimigo adjacente no alcance da arma."

@@ -15,6 +15,18 @@
 // os catálogos do cliente guardam descrição mais rica (card HTML com alcance e
 // efeito por rodada) que a frase curta do servidor. Ver aplicarCatalogo.
 window.LANG_INTERFACE = {
+  "ui.comando.nome": {
+    "en": "Commander of the Dead",
+    "pt": "Comandante dos Mortos"
+  },
+  "ui.comando.rodadas": {
+    "en": "{n} round(s)",
+    "pt": "{n} rodada(s)"
+  },
+  "ui.comando.efeito": {
+    "en": "Undead in the aura: +{acerto} to hit, +{ca} AC, +{dano} damage",
+    "pt": "Mortos-vivos na aura: +{acerto} no acerto, +{ca} na CA, +{dano} no dano"
+  },
   "ui.status.bebida_ataque_ef": {"pt": "−{n} ataque", "en": "−{n} attack"},
   "ui.status.bebida_ca_ef": {"pt": "−{n} CA", "en": "−{n} AC"},
   "ui.status.bebida_movimento_ef": {"pt": "−{n} movimento", "en": "−{n} movement"},
@@ -961,8 +973,8 @@ window.LANG_INTERFACE = {
     "pt": "Senhor da Morte"
   },
   "ui.animar.senhor_da_morte_penalidades": {
-    "en": "−20% success · +10% hostility · undead",
-    "pt": "−20% sucesso · +10% hostilidade · morto-vivo"
+    "en": "−{sucesso}% success · +{hostil}% hostility · undead",
+    "pt": "−{sucesso}% sucesso · +{hostil}% hostilidade · morto-vivo"
   },
   "ui.animar.servo_imune": {
     "en": "⚠️ Immune to healing • Does not recover HP",

@@ -2910,12 +2910,13 @@ const GS = (() => {
     if (!ent || kind === 'refem') return [];
     const atks = Array.isArray(ent.attacks) ? ent.attacks : [];
     const completo = !!ent.senhor_da_morte || (ent.tipo === 'elemental' && !!ent.tipo_elemental);
+    const extra = Number(ent.comando?.acerto) || 0;   // aura do Comandante dos Mortos
     if (completo) {
-      return atks.map(a => ({ nome: a.name || ent.nome, bonus: Number(a.atk_bonus) || 0,
+      return atks.map(a => ({ nome: a.name || ent.nome, bonus: (Number(a.atk_bonus) || 0) + extra,
                               dano: a.damage || ent.dano || '1d4', vezes: Math.max(1, Number(a.num_attacks) || 1) }));
     }
     const a = atks[0] || {};
-    return [{ nome: a.name || ent.nome, bonus: a.atk_bonus != null ? Number(a.atk_bonus) : Number(ent.nivel || 1),
+    return [{ nome: a.name || ent.nome, bonus: (a.atk_bonus != null ? Number(a.atk_bonus) : Number(ent.nivel || 1)) + extra,
               dano: a.damage || ent.dano || '1d4', vezes: 1 }];
   }
   // Prévia do Esperar (puro): espelho de handle_esperar_vez, que tira a entrada da
@@ -3470,7 +3471,7 @@ const GS = (() => {
     'investida_brutal_troll', 'arremesso', 'dominar_morto_vivo', 'kobold_disparo_duplo',
     'bardo_habilidade_instrumento',
     'encantar_vampirico', 'encantar_area_vampirico', 'encantar_supremo_vampirico',
-    'hero_rogue_esconder_sombras', 'bandido_esconder_se', 'assassino_veneno_rapido', 'bardo_provocacao'];
+    'hero_rogue_esconder_sombras', 'bandido_esconder_se', 'assassino_veneno_rapido', 'bardo_provocacao', 'comandante_dos_mortos', 'comandante_dos_mortos_2', 'comandante_dos_mortos_3'];
   const _AM_HAB_GIGANTE_TESTE = ['mira_certeira', 'investida_heroica', 'furia_berserker', 'arremesso_colossal'];
   const _AM_ESMAGAR_PRESO = ['atq_mandibula', 'esmagar'];
   const _AM_SACUDIDA_PRESA = ['sacudida_brutal'];
@@ -5193,7 +5194,15 @@ const GS = (() => {
     return 1;
   }
   function magoReviverSlotsExtra() {
-    return magoReviverNivel() === 3 ? 2 : 0;
+    const e = (guildOwnedOf(myPid).especializacoes) || [];
+    const legiao = 2 * ['mago_legiao_1', 'mago_legiao_2'].filter(id => e.includes(id)).length;
+    return (magoReviverNivel() === 3 ? 2 : 0) + legiao;
+  }
+  // Penalidades do Senhor da Morte já aliviadas pelo Domínio da Morte.
+  function magoSenhorMortePenalidade() {
+    const e = (guildOwnedOf(myPid).especializacoes) || [];
+    if (e.includes('mago_dominio_2')) return { sucesso: 0, hostil: 0 };
+    return { sucesso: e.includes('mago_dominio_1') ? 10 : 20, hostil: 10 };
   }
   function magoReviverSlotCusto(nd) {
     return magoReviverNivel() === 1 ? 1 : Math.max(0.25, nd);
@@ -5902,6 +5911,7 @@ const GS = (() => {
     magoEstenderBonus,
     magoReviverNivel,
     magoReviverSlotsExtra,
+    magoSenhorMortePenalidade,
     magoReviverSlotCusto,
     magoReviverChance,
 
