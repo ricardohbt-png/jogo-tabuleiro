@@ -998,6 +998,14 @@ window.LANG_CATALOGO = {
     "en": "Heat of Battle II",
     "pt": "Calor da Batalha II"
   },
+  "cat.guilda.guerreiro_triunfo.desc": {
+    "en": "Each enemy you defeat takes 1 round off an ability's cooldown (up to 3 per turn).",
+    "pt": "Cada inimigo que você derrota desconta 1 rodada da recarga de uma habilidade (até 3 por turno)."
+  },
+  "cat.guilda.guerreiro_triunfo.nome": {
+    "en": "Triumph",
+    "pt": "Triunfo"
+  },
   "cat.guilda.guerreiro_mestre_combate.desc": {
     "en": "Lets you arm all THREE abilities in the same turn. After a Berserker Rage kill, you may redirect the remaining attacks once to an adjacent enemy within weapon range.",
     "pt": "Permite armar as TRÊS habilidades no mesmo turno. Ao matar com Fúria Berserker, pode redirecionar uma vez os ataques restantes para um inimigo adjacente no alcance da arma."

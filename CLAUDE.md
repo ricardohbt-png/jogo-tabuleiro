@@ -2005,6 +2005,10 @@ Especializações do Guerreiro: `guerreiro_sede_batalha` (200, sem requisito; +1
 
 Especializações do Guerreiro: `guerreiro_calor_batalha` (300, requer Combinar Duas) e `_2` (250, requer a I). Usar uma habilidade dá um ponto que desconta 1 rodada de outra recarga (nunca a própria). I: um ponto por turno, gatilho e alvo só nas habilidades armadas (Mira, Golpe, Fúria; alvo Fúria/Golpe). II: um ponto por habilidade, com as técnicas da Guilda não automáticas como gatilho e alvo. Uma recarga só: desconta na hora; duas ou mais: `calor_opcoes` no `game_state` e faixa `#calor-escolha` (mensagem `calor_escolher`); no fim do turno o que sobrou vai na maior (`_calor_resolver(final=True)`). **Toda recarga de habilidade do guerreiro que começar chama `_calor_usou(p, [id])`** (técnica armada conta quando o efeito é aplicado). Teste: `python -X utf8 tools/test_calor_da_batalha.py`.
 
+### Triunfo (2026-12-27)
+
+Especialização do Guerreiro `guerreiro_triunfo` (250, sem requisito). Cada morte definitiva feita por ele (`_autor_da_morte`, a mesma regra da Sede de Batalha) dá um ponto de recarga, até `TRIUNFO_POR_TURNO` = 3, na fila do Calor da Batalha (`calor_pontos`, marca `PONTO_TRIUNFO`): desconta Fúria, Golpe ou técnica não automática, inclusive a usada no golpe. Sem destino, o ponto espera até o fim do turno (técnicas entram em recarga depois) e então se perde; fora da própria vez, vai direto para a maior recarga. Teste: `python -X utf8 tools/test_triunfo.py`.
+
 ## Visão Geral
 
 ### Rumores (2026-12-18)

@@ -74,6 +74,7 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   guerreiro_sede_batalha_2: 'assets/habilidades/furia_berserker.png',
   guerreiro_calor_batalha: 'assets/habilidades/furia_berserker.png',
   guerreiro_calor_batalha_2: 'assets/habilidades/furia_berserker.png',
+  guerreiro_triunfo: 'assets/habilidades/furia_berserker.png',
   guerreiro_impeto_carrasco: 'assets/habilidades/golpe_devastador.png',
   guerreiro_furia_3: 'assets/habilidades/furia_berserker.png',
   guerreiro_combinar_2: 'assets/habilidades/combinar_duas.png',
@@ -20736,7 +20737,7 @@ function _renderCalorEscolha(state, me){
   }
   const nome = tid => (me.skills || []).find(s => s.id === tid)?.name
     || GS.guildCatalogFor(me.class_id).find(i => i.id === tid)?.nome || tid;
-  barra.innerHTML = `<span>♨️ ${t('ui.calor.escolha')}</span>`;
+  barra.innerHTML = `<span>♨️ ${t('ui.calor.escolha', {n: (me.calor_pontos || []).length})}</span>`;
   for(const tid of opcoes){
     const b = document.createElement('button');
     b.type = 'button';
