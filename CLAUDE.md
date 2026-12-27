@@ -3151,8 +3151,9 @@ de salvamento. Gerenciar pontos/capítulos com o jogo fechado continua só do Me
 > exigem `guerreiro_combinar_2`. Ouro é o único custo. Efeitos em `handle_attack`
 > via `tem_espec` + helpers `_teto_combinacao`/`_golpe_raw`/`_furia_extras`/
 > `_mira_dano_bonus`; o servidor **trunca** os `buffs` ao teto (autoritativo).
-> Fúria base concede 1 ataque extra (2 ataques totais), com recarga de 3 rodadas;
-> Fúria III mantém 2 ataques extras (3 ataques totais), com recarga de 5 rodadas.
+> Fúria base concede 1 ataque extra (2 ataques totais); Fúria III, 2 extras (3 totais).
+> **Recargas (2026-12-27, `RECARGA_GUERREIRO`):** Fúria Berserker 10 rodadas em qualquer nível,
+> Golpe Devastador 5; Mira Certeira sem recarga. Bonecos de treino não gastam recarga.
 > A sequência usa ataques manuais independentes; cada extra é consumido depois
 > do ataque que arma a Fúria. Se o primeiro errar, o ataque seguinte continua
 > contra o mesmo alvo. Com Mestre de Combate, um abate com ataques restantes
