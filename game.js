@@ -121,6 +121,7 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   ladino_furtivo_3: 'assets/habilidades/ataque_furtivo.jpeg',
   ladino_veneno_2: 'assets/habilidades/veneno_rapido.png',
   ladino_veneno_3: 'assets/habilidades/veneno_rapido.png',
+  ladino_beijo_vibora: 'assets/habilidades/veneno_rapido.png',
   ladino_esconder_2: 'assets/habilidades/esconder-se.png',
   ladino_esconder_3: 'assets/habilidades/esconder-se.png',
   // Desarme é a progressão da técnica de armadilhas do ladino.

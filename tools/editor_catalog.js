@@ -10326,6 +10326,17 @@ window.EDITOR_CATALOG = {
       "guild_category": "especializacao"
     },
     {
+      "id": "guild_ladino_beijo_vibora",
+      "source": "guilda",
+      "source_id": "ladino_beijo_vibora",
+      "name": "Beijo da Víbora",
+      "icon": "✦",
+      "descricao": "No Ataque Furtivo com arma envenenada, o alvo testa o veneno com desvantagem (dois dados, vale o pior).",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "guild_ladino_esconder_2",
       "source": "guilda",
       "source_id": "ladino_esconder_2",

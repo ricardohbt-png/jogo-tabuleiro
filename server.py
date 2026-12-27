@@ -5222,6 +5222,9 @@ GUILD_CATALOG = {
     "ladino_veneno_3": { "id":"ladino_veneno_3","categoria":"especializacao","classe":"rogue",
         "linha":"ladino_veneno","nivel":3,"requer":"ladino_veneno_2","exclusiva":False,"preco":200,
         "nome":"Veneno Rápido III","icon":"☠️","desc":"Pode combinar 2 venenos diferentes na mesma munição e mantê-los em sequência na arma corpo a corpo." },
+    "ladino_beijo_vibora": { "id":"ladino_beijo_vibora","categoria":"especializacao","classe":"rogue",
+        "linha":"ladino_beijo","nivel":1,"requer":"ladino_veneno_3","exclusiva":False,"preco":300,
+        "nome":"Beijo da Víbora","icon":"🐍","desc":"No Ataque Furtivo com arma envenenada, o alvo testa o veneno com desvantagem (dois dados, vale o pior)." },
     "ladino_esconder_2": { "id":"ladino_esconder_2","categoria":"especializacao","classe":"rogue",
         "linha":"ladino_esconder","nivel":2,"requer":None,"exclusiva":False,"preco":150,
         "nome":"Esconder nas Sombras II","icon":"🌑","desc":"+2 na chance de se esconder nas sombras." },
@@ -31544,14 +31547,18 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     # Covardia Instintiva (kobolds): checa ao sofrer dano
                     if target.get("ai_type", "").startswith("kobold_"):
                         await self._verificar_covardia_kobold(target)
+                    # Beijo da Víbora: o veneno de um golpe furtivo é testado com desvantagem.
+                    _beijo = bool(dano_furtivo and tem_espec(p, "ladino_beijo_vibora"))
+                    if _beijo and (_ranged_poison_vid or _ammo_poison_list or _melee_poison_vid):
+                        await self.gm_say(T("narracao.beijo_da_vibora", alvo=nome_criatura(target)))
                     if _ranged_poison_vid:
                         # Ranged: carga jÃ¡ consumida antes do roll; aplica efeito no acerto.
-                        await self._aplicar_veneno(target, _ranged_poison_vid, fonte="ataque")
+                        await self._aplicar_veneno(target, _ranged_poison_vid, fonte="ataque", desvantagem=_beijo)
                     elif _ammo_poison_list:
                         for _ammo_veneno_id in _ammo_poison_list:
-                            await self._aplicar_veneno(target, _ammo_veneno_id, fonte="ataque")
+                            await self._aplicar_veneno(target, _ammo_veneno_id, fonte="ataque", desvantagem=_beijo)
                     elif _melee_poison_vid:
-                        await self._aplicar_veneno(target, _melee_poison_vid, fonte="ataque")
+                        await self._aplicar_veneno(target, _melee_poison_vid, fonte="ataque", desvantagem=_beijo)
                     if (target.get("hp", 0) > 0
                             and (weapon_here or {}).get("fire_on_hit")):
                         self._aplicar_em_chamas(target, self._rolar_dado("1d4"), True)
@@ -50171,7 +50178,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             poison_effect=poison_effect, fonte=fonte, rerolled=rerolled)
         return passou, d20, bonus, total
 
-    async def _aplicar_veneno(self, alvo, veneno_id, fonte="ataque", dificuldade=None):
+    async def _aplicar_veneno(self, alvo, veneno_id, fonte="ataque", dificuldade=None,
+                              desvantagem=False):
         """Aplica um veneno em qualquer alvo (jogador ou monstro)."""
         veneno = _veneno_com_melhorias(veneno_id)
         if not veneno:
@@ -50222,6 +50230,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 )
                 save_ok, d20, sb, stot = self._testar_save(
                     alvo, veneno.get("save", "fortitude"), veneno.get("dificuldade", 10), extra_mod=_save_pen,
+                    desvantagem=desvantagem,
                     poison_effect=(veneno.get("save", "fortitude") == "fortitude"))
                 sb_str = f"+{sb}" if sb >= 0 else str(sb)
                 await self.gm_say(
@@ -50239,6 +50248,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 "duracao": dur, "save": veneno.get("save", "fortitude"),
                 "dificuldade": veneno.get("dificuldade", 10),
                 "save_neutraliza_por_rodada": bool(veneno.get("save_neutraliza_por_rodada")),
+                # Beijo da Víbora: veneno que só testa por rodada leva a
+                # desvantagem no primeiro desses testes.
+                "desvantagem_primeiro": bool(desvantagem and veneno.get("save_neutraliza_por_rodada")),
                 "potencia": potencia,
             })
             await self._enviar_resultado_veneno(alvo, veneno, dur,
@@ -50258,6 +50270,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 _save_pen += _w.get("bonus_flat", 0)
         save_ok, d20, sb, stot = self._testar_save(
             alvo, veneno.get("save", "fortitude"), veneno.get("dificuldade", 10), extra_mod=_save_pen,
+            desvantagem=desvantagem,
             poison_effect=(veneno.get("save", "fortitude") == "fortitude"))
         sb_str = f"+{sb}" if sb >= 0 else str(sb)
         pen_str = f" (fraqueza a venenos: {_save_pen:+d})" if _save_pen else ""
@@ -50710,7 +50723,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if efeito.get("operacao") == "dano":
                 if efeito.get("save_neutraliza_por_rodada"):
                     ok, _d20, _sb, _st = self._testar_save(
-                        alvo, efeito.get("save", "fortitude"), efeito.get("dificuldade", 10))
+                        alvo, efeito.get("save", "fortitude"), efeito.get("dificuldade", 10),
+                        desvantagem=bool(efeito.pop("desvantagem_primeiro", False)))
                     if ok:
                         await self.gm_say(
                             T("narracao.neutraliza", alvo_nome=nome_criatura(alvo), efeito_get_nome_veneno=nome_criatura(efeito)))
