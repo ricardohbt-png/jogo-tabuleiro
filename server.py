@@ -4604,6 +4604,13 @@ def apply_guild_save(player):
 # efeito: descrito por dados; casos complexos usam {"tipo":"hook","handler":...}.
 # Rodadas de recarga das habilidades armadas do Guerreiro (Mira Certeira é livre).
 RECARGA_GUERREIRO = {"furia_berserker": 10, "golpe_devastador": 5}
+FOLEGO_GANHO = 3            # fome e sede por inimigo eliminado (Segundo Fôlego)
+ALCATEIA_GANHO = 1           # fome e sede quando um aliado perto elimina
+ALCATEIA_RAIO = 3
+FOLEGO_2_GANHO = 5          # Segundo Fôlego II substitui o ganho do I
+ALFA_GANHO = 2              # Espírito do Alfa substitui o ganho da Alcateia
+ALFA_RAIO = 5
+ALFA_LIDERANCA_GANHO = 1    # o que o bando recebe quando o Alfa elimina
 TRIUNFO_POR_TURNO = 3       # pontos de recarga do Triunfo por turno
 PONTO_TRIUNFO = "triunfo"   # marca do ponto de recarga vindo de uma morte
 IMPETO_TETO = 15     # máximo de dano que o Ímpeto do Carrasco guarda
@@ -4618,6 +4625,38 @@ GUILD_CATALOG = {
         "automatica": True, "nome": "Sorrateiro", "icon": "👁️",
         "desc": "Enquanto equipada, revela o círculo de alcance da visão de cada monstro visível.",
         "efeito": {"tipo": "visao_monstro"},
+    },
+    "segundo_folego": {
+        "id": "segundo_folego", "categoria": "especializacao", "classe": None,
+        "secao": "tecnica",
+        "linha": None, "nivel": None, "requer": None, "exclusiva": False,
+        "preco": 250, "custo_fome": 0, "custo_sede": 0, "recarga_rodadas": 0,
+        "nome": "Segundo Fôlego", "icon": "🍃",
+        "desc": "Cada inimigo que você elimina devolve 3 de fome e 3 de sede.",
+    },
+    "espirito_alcateia": {
+        "id": "espirito_alcateia", "categoria": "especializacao", "classe": None,
+        "secao": "tecnica",
+        "linha": None, "nivel": None, "requer": None, "exclusiva": False,
+        "preco": 150, "custo_fome": 0, "custo_sede": 0, "recarga_rodadas": 0,
+        "nome": "Espírito da Alcateia", "icon": "🐺",
+        "desc": "Quando um aliado a até 3 casas elimina um inimigo, você recupera 1 de fome e 1 de sede.",
+    },
+    "segundo_folego_2": {
+        "id": "segundo_folego_2", "categoria": "especializacao", "classe": None,
+        "secao": "tecnica",
+        "linha": None, "nivel": None, "requer": "segundo_folego", "exclusiva": False,
+        "preco": 300, "custo_fome": 0, "custo_sede": 0, "recarga_rodadas": 0,
+        "nome": "Segundo Fôlego II", "icon": "🍃",
+        "desc": "Cada inimigo que você elimina devolve 5 de fome e 5 de sede.",
+    },
+    "espirito_alfa": {
+        "id": "espirito_alfa", "categoria": "especializacao", "classe": None,
+        "secao": "tecnica",
+        "linha": None, "nivel": None, "requer": "espirito_alcateia", "exclusiva": False,
+        "preco": 250, "custo_fome": 0, "custo_sede": 0, "recarga_rodadas": 0,
+        "nome": "Espírito do Alfa", "icon": "🐺",
+        "desc": "Recupera 2 quando um aliado a até 5 casas elimina um inimigo. Quando você elimina, os aliados a até 5 casas recuperam 1.",
     },
     "disparo_duplo": {
         "id": "disparo_duplo", "categoria": "especializacao", "classe": None,
@@ -20678,6 +20717,46 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if m.get("training_target") or m.get("type") in ANIMAIS_PACIFICOS:
             return None
         return self.players.get(killer_pid)
+
+    async def _folego_contar_morte(self, m, killer_pid):
+        """Segundo Fôlego (quem eliminou) e Espírito da Alcateia (aliados a até
+        ALCATEIA_RAIO casas do autor). Nunca os dois pela mesma morte."""
+        autor = self._autor_da_morte(m, killer_pid)
+        if not autor or m.get("_folego_contado"):
+            return
+        m["_folego_contado"] = True
+        if tem_espec(autor, "segundo_folego"):
+            await self._recuperar_vitais(autor, FOLEGO_2_GANHO
+                                         if tem_espec(autor, "segundo_folego_2") else FOLEGO_GANHO)
+        lidera = tem_espec(autor, "espirito_alfa")
+        for aliado in self.players.values():
+            if aliado is autor or not self._ativo(aliado):
+                continue
+            ganho = 0
+            if tem_espec(aliado, "espirito_alfa"):
+                if self._no_raio(autor, aliado, ALFA_RAIO):
+                    ganho = ALFA_GANHO
+            elif tem_espec(aliado, "espirito_alcateia") and self._no_raio(autor, aliado, ALCATEIA_RAIO):
+                ganho = ALCATEIA_GANHO
+            # O Alfa lidera o bando: quem está perto ganha mesmo sem ter comprado.
+            if lidera and self._no_raio(autor, aliado, ALFA_RAIO):
+                ganho = max(ganho, ALFA_LIDERANCA_GANHO)
+            if ganho:
+                await self._recuperar_vitais(aliado, ganho)
+
+    async def _recuperar_vitais(self, p, ganho):
+        """Devolve fome e sede até o máximo e mostra o ganho sobre o herói."""
+        antes = (p.get("fome", 0), p.get("sede", 0))
+        p["fome"] = min(p.get("fome_max", 100), antes[0] + ganho)
+        p["sede"] = min(p.get("sede_max", 100), antes[1] + ganho)
+        if (p["fome"], p["sede"]) == antes:
+            return
+        self._verificar_estado_sobrevivencia(p)
+        await self.broadcast({
+            "type": "spell_animation", "spell_id": "folego", "phase": "resolve",
+            "caster_id": p["id"], "target_id": p["id"], "target": list(p.get("pos", [0, 0])),
+            "amount": ganho,
+        })
 
     async def _triunfo_contar_morte(self, m, killer_pid):
         """Triunfo: um ponto de recarga por inimigo derrotado, até TRIUNFO_POR_TURNO."""
@@ -67677,6 +67756,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                              "level": result["level"]})
         await self._sede_contar_morte(m, killer_pid)
         await self._triunfo_contar_morte(m, killer_pid)
+        await self._folego_contar_morte(m, killer_pid)
         await self._processar_fim_de_combate()
         await self._licao_verificar_sala_limpa(m.get("room_id"))
 

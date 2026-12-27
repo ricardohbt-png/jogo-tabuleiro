@@ -1006,6 +1006,38 @@ window.LANG_CATALOGO = {
     "en": "Triumph",
     "pt": "Triunfo"
   },
+  "cat.guilda.segundo_folego.desc": {
+    "en": "Every enemy you defeat restores 3 hunger and 3 thirst.",
+    "pt": "Cada inimigo que você elimina devolve 3 de fome e 3 de sede."
+  },
+  "cat.guilda.segundo_folego.nome": {
+    "en": "Second Wind",
+    "pt": "Segundo Fôlego"
+  },
+  "cat.guilda.espirito_alcateia.desc": {
+    "en": "When an ally within 3 squares defeats an enemy, you recover 1 hunger and 1 thirst.",
+    "pt": "Quando um aliado a até 3 casas elimina um inimigo, você recupera 1 de fome e 1 de sede."
+  },
+  "cat.guilda.espirito_alcateia.nome": {
+    "en": "Spirit of the Pack",
+    "pt": "Espírito da Alcateia"
+  },
+  "cat.guilda.segundo_folego_2.desc": {
+    "en": "Every enemy you defeat restores 5 hunger and 5 thirst.",
+    "pt": "Cada inimigo que você elimina devolve 5 de fome e 5 de sede."
+  },
+  "cat.guilda.segundo_folego_2.nome": {
+    "en": "Second Wind II",
+    "pt": "Segundo Fôlego II"
+  },
+  "cat.guilda.espirito_alfa.desc": {
+    "en": "Recover 2 when an ally within 5 squares defeats an enemy. When you defeat one, allies within 5 squares recover 1.",
+    "pt": "Recupera 2 quando um aliado a até 5 casas elimina um inimigo. Quando você elimina, os aliados a até 5 casas recuperam 1."
+  },
+  "cat.guilda.espirito_alfa.nome": {
+    "en": "Spirit of the Alpha",
+    "pt": "Espírito do Alfa"
+  },
   "cat.guilda.guerreiro_mestre_combate.desc": {
     "en": "Lets you arm all THREE abilities in the same turn. After a Berserker Rage kill, you may redirect the remaining attacks once to an adjacent enemy within weapon range.",
     "pt": "Permite armar as TRÊS habilidades no mesmo turno. Ao matar com Fúria Berserker, pode redirecionar uma vez os ataques restantes para um inimigo adjacente no alcance da arma."

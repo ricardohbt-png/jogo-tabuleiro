@@ -9556,6 +9556,50 @@ window.EDITOR_CATALOG = {
       "guild_category": "tecnica"
     },
     {
+      "id": "guild_segundo_folego",
+      "source": "guilda",
+      "source_id": "segundo_folego",
+      "name": "Segundo Fôlego",
+      "icon": "✦",
+      "descricao": "Cada inimigo que você elimina devolve 3 de fome e 3 de sede.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_espirito_alcateia",
+      "source": "guilda",
+      "source_id": "espirito_alcateia",
+      "name": "Espírito da Alcateia",
+      "icon": "✦",
+      "descricao": "Quando um aliado a até 3 casas elimina um inimigo, você recupera 1 de fome e 1 de sede.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_segundo_folego_2",
+      "source": "guilda",
+      "source_id": "segundo_folego_2",
+      "name": "Segundo Fôlego II",
+      "icon": "✦",
+      "descricao": "Cada inimigo que você elimina devolve 5 de fome e 5 de sede.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_espirito_alfa",
+      "source": "guilda",
+      "source_id": "espirito_alfa",
+      "name": "Espírito do Alfa",
+      "icon": "✦",
+      "descricao": "Recupera 2 quando um aliado a até 5 casas elimina um inimigo. Quando você elimina, os aliados a até 5 casas recuperam 1.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "guild_disparo_duplo",
       "source": "guilda",
       "source_id": "disparo_duplo",

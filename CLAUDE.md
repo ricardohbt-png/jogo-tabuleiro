@@ -2009,6 +2009,10 @@ Especializações do Guerreiro: `guerreiro_calor_batalha` (300, requer Combinar 
 
 Especialização do Guerreiro `guerreiro_triunfo` (250, sem requisito). Cada morte definitiva feita por ele (`_autor_da_morte`, a mesma regra da Sede de Batalha) dá um ponto de recarga, até `TRIUNFO_POR_TURNO` = 3, na fila do Calor da Batalha (`calor_pontos`, marca `PONTO_TRIUNFO`): desconta Fúria, Golpe ou técnica não automática, inclusive a usada no golpe. Sem destino, o ponto espera até o fim do turno (técnicas entram em recarga depois) e então se perde; fora da própria vez, vai direto para a maior recarga. Teste: `python -X utf8 tools/test_triunfo.py`.
 
+### Segundo Fôlego e Espírito da Alcateia (2026-12-27)
+
+Passivas da Guilda para todas as classes. `segundo_folego` (250): +`FOLEGO_GANHO` = 3 de fome e sede a cada inimigo eliminado pelo herói (servo e armadilha contam como do dono; dano por tempo não). `espirito_alcateia` (300): +`ALCATEIA_GANHO` = 1 quando um **aliado** a até `ALCATEIA_RAIO` = 3 casas elimina (nunca pela própria morte). Mesma regra de crédito da Sede de Batalha (`_autor_da_morte`), uma vez por monstro, sem passar do máximo. **Evoluções** (substituem o ganho, não somam): `segundo_folego_2` (300, requer a I) dá 5; `espirito_alfa` (250, requer a Alcateia) dá 2 com raio `ALFA_RAIO` = 5 e **lidera**: quando o dono elimina, aliados a até 5 casas recebem 1 mesmo sem comprar nada (fica o maior, nunca os dois). A Alcateia custa 150. O evento `spell_animation` `folego` mostra o ganho. Teste: `python -X utf8 tools/test_segundo_folego.py`.
+
 ## Visão Geral
 
 ### Rumores (2026-12-18)

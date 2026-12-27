@@ -74,6 +74,10 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   guerreiro_sede_batalha_2: 'assets/habilidades/furia_berserker.png',
   guerreiro_calor_batalha: 'assets/habilidades/furia_berserker.png',
   guerreiro_calor_batalha_2: 'assets/habilidades/furia_berserker.png',
+  segundo_folego: 'assets/habilidades/cura.png',
+  segundo_folego_2: 'assets/habilidades/cura.png',
+  espirito_alfa: 'assets/habilidades/cura.png',
+  espirito_alcateia: 'assets/habilidades/cura.png',
   guerreiro_triunfo: 'assets/habilidades/furia_berserker.png',
   guerreiro_impeto_carrasco: 'assets/habilidades/golpe_devastador.png',
   guerreiro_furia_3: 'assets/habilidades/furia_berserker.png',
@@ -9581,6 +9585,13 @@ function _desenharSedePeao2D(ctx, cx, cy, larg, bonus){
   ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(40,14,0,0.95)'; ctx.strokeText(`🗡+${bonus}`, x, y);
   ctx.fillStyle = '#ffb070'; ctx.fillText(`🗡+${bonus}`, x, y);
   ctx.restore();
+}
+
+// Segundo Fôlego / Espírito da Alcateia: o ganho de fome e sede sobe sobre o herói.
+function _receberAnimacaoFolego(msg){
+  if(msg?.spell_id !== 'folego' || !Array.isArray(msg.target)) return;
+  const n = Number(msg.amount) || 0;
+  _spawnCombatFeedback({key:`p:${msg.target_id}`, pos:msg.target}, `+${n}🍖 +${n}💧`, 'heal', performance.now());
 }
 
 function _desenharEsplendorPeao2D(ctx, cx, baseY, larg, now, nivel){
@@ -67165,6 +67176,7 @@ const _spellAnimationReceivers = [
   _receberAnimacaoMedo,
   _receberAnimacaoBarreira,
   _receberAnimacaoGraca,
+  _receberAnimacaoFolego,
   _receberAnimacaoGuardaMaxima,
   _receberAnimacaoMaldicao,
   _receberAnimacaoInvisibilidade,
