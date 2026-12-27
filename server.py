@@ -4611,6 +4611,10 @@ FOLEGO_2_GANHO = 5          # Segundo Fôlego II substitui o ganho do I
 ALFA_GANHO = 2              # Espírito do Alfa substitui o ganho da Alcateia
 ALFA_RAIO = 5
 ALFA_LIDERANCA_GANHO = 1    # o que o bando recebe quando o Alfa elimina
+PRESA_RODADAS = 2              # Presa Marcada: rodadas além da atual
+ARMADOR_ALCANCE = 3            # Armador Ágil: casas, com linha de visão
+ARMADOR_2_CD = 2               # Armador Ágil II: somado à CD das armadilhas do ladino
+EMBUSTEIRO_MAX = 2             # Embusteiro: armadilhas por turno
 DOMINIO_CHANCE = (0, 10, 20)   # Domínio da Morte: alívio na chance do Senhor da Morte
 DOMINIO_RISCO = 10             # Domínio II: alívio no risco de voltar hostil
 COMANDANTE_NIVEIS = {          # Comandante dos Mortos (aura ativada, ação bônus)
@@ -5159,6 +5163,30 @@ GUILD_CATALOG = {
         "desc": "Versão alternativa de Animar os Mortos: preserva a ficha completa da criatura, "
                 "custa ND+2 slots, −20 pontos de sucesso e +10 pontos de hostilidade.",
     },
+    "ladino_presa_marcada": {
+        "id": "ladino_presa_marcada", "categoria": "especializacao", "classe": "rogue",
+        "linha": "ladino_presa_marcada", "nivel": 1, "requer": None, "exclusiva": False,
+        "preco": 250, "nome": "Presa Marcada", "icon": "🎯",
+        "desc": "O inimigo ferido por uma armadilha sua fica marcado por 2 rodadas: seu próximo ataque que o acertar é Furtivo, de qualquer lado.",
+    },
+    "ladino_armador": {
+        "id": "ladino_armador", "categoria": "especializacao", "classe": "rogue",
+        "linha": "ladino_armador", "nivel": 1, "requer": None, "exclusiva": False,
+        "preco": 200, "nome": "Armador Ágil", "icon": "🪤",
+        "desc": "Coloca armadilhas a até 3 casas, com linha de visão.",
+    },
+    "ladino_armador_2": {
+        "id": "ladino_armador_2", "categoria": "especializacao", "classe": "rogue",
+        "linha": "ladino_armador_2", "nivel": 1, "requer": "ladino_armador", "exclusiva": False,
+        "preco": 300, "nome": "Armador Ágil II", "icon": "🪤",
+        "desc": "+2 na CD dos testes de resistência das suas armadilhas.",
+    },
+    "ladino_golpe_sumico": {
+        "id": "ladino_golpe_sumico", "categoria": "especializacao", "classe": "rogue",
+        "linha": "ladino_golpe_sumico", "nivel": 1, "requer": "ladino_esconder_2", "exclusiva": False,
+        "preco": 250, "nome": "Golpe e Sumiço", "icon": "🌑",
+        "desc": "Quando um Ataque Furtivo seu mata um inimigo, você volta a ficar escondido (uma vez por turno).",
+    },
     "mago_legiao_1": {
         "id": "mago_legiao_1", "categoria": "especializacao", "classe": "mage",
         "linha": "mago_legiao", "nivel": 1, "requer": "mago_reviver_3", "exclusiva": False,
@@ -5213,6 +5241,12 @@ GUILD_CATALOG = {
         "linha": "mago_comandante", "nivel": 3, "requer": "mago_comandante_2", "exclusiva": False,
         "preco": 300, "nome": "Comandante dos Mortos III", "icon": "⚔️",
         "desc": "Aura de 5 casas por 7 rodadas: +4 no acerto, +2 na CA e +2 no dano dos seus mortos-vivos. Custa 8 de fome e sede.",
+    },
+    "ladino_embusteiro": {
+        "id": "ladino_embusteiro", "categoria": "especializacao", "classe": "rogue",
+        "linha": "ladino_embusteiro", "nivel": 1, "requer": "ladino_veneno_2", "exclusiva": False,
+        "preco": 300, "nome": "Embusteiro", "icon": "🕳️",
+        "desc": "Coloca 1 armadilha com a ação bônus ou 2 com a ação normal, pagando só as moedas.",
     },
     "clerigo_elemental_2": {
         "id": "clerigo_elemental_2", "categoria": "especializacao", "classe": "cleric",
@@ -30179,6 +30213,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         — ao alvo."""
         if alvo.get("defesa_impecavel_ate", 0) >= self.round_num:
             return False   # Defesa ImpecÃ¡vel: imune a Ataque Furtivo (inerte hoje â€” nenhum monstro dÃ¡ furtivo a jogador)
+        if tem_espec(luccas, "ladino_presa_marcada") and self._presa_marcada_por(alvo) == luccas["id"]:
+            return True
         if ((luccas.get("invisivel_sombras") or luccas.get("invisivel_magico")
                 or luccas.get("oculto_vela"))
                 and not self._visao_do_oculto_revela(alvo, luccas)):
@@ -30199,6 +30235,55 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if max(abs(aliado["pos"][0] - ax), abs(aliado["pos"][1] - ay)) <= 1:
                 return True
         return False
+
+    # ── Ladino: Presa Marcada, Armador Ágil e Golpe e Sumiço ─────────────────
+    def _presa_marcada_por(self, alvo):
+        """pid do ladino que marcou este inimigo, ou None se não há marca válida."""
+        if int(alvo.get("presa_ate", 0) or 0) < int(self.round_num or 1):
+            return None
+        return alvo.get("presa_por")
+
+    @staticmethod
+    def _sinais_de_armadilha(m):
+        """O que uma armadilha pode mudar num monstro (vida e condições)."""
+        return (m.get("hp", 0),) + tuple(bool(m.get(k)) for k in (
+            "perde_turno", "movimento_perdido", "paralisado", "dormindo", "preso",
+            "cego", "em_chamas_rodadas", "mov_reduzido_rodadas", "fosso_oculto")) + (
+            len(m.get("efeitos_veneno") or []), len(m.get("efeitos_ativos") or []))
+
+    def _marcar_presas(self, arm, antes):
+        """Marca os monstros que a armadilha de um ladino com Presa Marcada atingiu."""
+        dono = self.players.get(arm.get("criador"))
+        if not dono or not tem_espec(dono, "ladino_presa_marcada"):
+            return
+        for mid, sinais in antes.items():
+            m = self.monsters.get(mid)
+            if m and m.get("hp", 0) > 0 and self._sinais_de_armadilha(m) != sinais:
+                m["presa_por"] = dono["id"]
+                m["presa_ate"] = int(self.round_num or 1) + PRESA_RODADAS
+
+    def _consumir_presa(self, p, alvo):
+        if alvo.get("presa_por") == p.get("id"):
+            alvo.pop("presa_por", None)
+            alvo.pop("presa_ate", None)
+
+    def _casa_com_criatura(self, tx, ty):
+        if any([tx, ty] in self._monster_tiles(m) for m in self.monsters.values() if m.get("hp", 0) > 0):
+            return True
+        outros = [p for p in self.players.values() if self._ativo(p)] + list(self._all_animados())
+        outros += list(self._refens_no_mapa())
+        return any(list(o.get("pos") or []) == [tx, ty] for o in outros)
+
+    async def _golpe_e_sumico(self, p, alvo):
+        """Golpe e Sumiço: o furtivo que mata esconde o ladino de novo, 1x por turno."""
+        if (not tem_espec(p, "ladino_golpe_sumico") or alvo.get("hp", 0) > 0
+                or alvo.get("troll_regenerando") or alvo.get("training_target")
+                or p.get("golpe_sumico_round") == self.round_num):
+            return False
+        p["golpe_sumico_round"] = self.round_num
+        p["invisivel_sombras"] = True
+        await self.gm_say(T("narracao.golpe_e_sumico", heroi=p["name"]))
+        return True
 
     def _desarme_bonus(self, p):
         return 2 if (tem_espec(p, "ladino_desarme_2") or tem_espec(p, "ladino_desarme_3")) else 0
@@ -31918,6 +32003,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                            "dice_theme": "sneak_attack"})
                     _bonus_extra += dano_furtivo
                     furtivo_detail = f" +🗡️{dano_furtivo} furtivo [{nd4}d4]"
+                    self._consumir_presa(p, target)
                     await self._licao_evento(
                         p, "usar_habilidade", alvo="ataque_furtivo",
                         contexto={"setor": (_mods.get("posicional") or {}).get("setor"),
@@ -32126,6 +32212,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # Atacar quebra a invisibilidade das sombras (o furtivo jÃ¡ foi aplicado).
             if p.get("class_id") == "rogue":
                 await self._quebrar_invisibilidade(p, "ao atacar")
+                if hit and furtivo_planejado:
+                    await self._golpe_e_sumico(p, target)
         else:
             await self.send_to(pid, {"type": "error", "msg": T("erro.alvo_invalido")})
             return
@@ -51564,7 +51652,20 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error", "msg": T("erro.voce_nao_sabe_criar_armadilhas")}); return
         if p.get("petrificado"):
             await self.send_to(pid, {"type": "error", "msg": T("erro.voce_esta_petrificado_e_nao_pode_agir")}); return
-        if self._acao_bloqueada(p):
+        embusteiro = tem_espec(p, "ladino_embusteiro")
+        rodada = int(self.round_num or 1)
+        credito, postas = False, 0
+        if embusteiro:
+            # 1 armadilha na ação bônus, ou 2 na ação normal; nunca mais que 2.
+            postas = p.get("armadilhas_turno", 0) if p.get("armadilhas_turno_round") == rodada else 0
+            if postas >= EMBUSTEIRO_MAX:
+                await self.send_to(pid, {"type": "error", "msg": T("erro.limite_de_armadilhas_no_turno")}); return
+            credito = p.get("embusteiro_credito_round") == rodada
+            usar_bonus = (not credito and not p.get("bonus_action_used")
+                          and (msg.get("modo") == "bonus" or bool(p.get("action_done"))))
+        else:
+            usar_bonus = False
+        if not credito and not usar_bonus and self._acao_bloqueada(p):
             await self.send_to(pid, {"type": "error", "msg": T("erro.acao_principal_ja_usada_neste_turno")}); return
 
         tipo_id = msg.get("tipo")
@@ -51580,7 +51681,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if p["gold"] < custo_ouro:
             await self.send_to(pid, {"type": "error", "msg": T("erro.ouro_insuficiente_precisa", ouro=custo_ouro)}); return
         _ef, _es = self._custo_fome_sede_efetivo(p, ARMADILHA_CUSTO_FOME, ARMADILHA_CUSTO_SEDE)
-        if p["fome"] < _ef or p["sede"] < _es:
+        if not embusteiro and (p["fome"] < _ef or p["sede"] < _es):
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.recursos_insuficientes_parenteses_fome_sede", fome=ARMADILHA_CUSTO_FOME, sede=ARMADILHA_CUSTO_SEDE)}); return
 
@@ -51598,7 +51699,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         ty = int(msg.get("ty", p["pos"][1]))
         if not (0 <= tx < self.map_w and 0 <= ty < self.map_h) or self.tiles[ty][tx] == WALL:
             await self.send_to(pid, {"type": "error", "msg": T("erro.posicao_invalida_para_a_armadilha")}); return
-        if abs(tx - p["pos"][0]) + abs(ty - p["pos"][1]) > 1:
+        a_distancia = tem_espec(p, "ladino_armador") and not decor_alvo
+        if a_distancia:
+            if (not self._alcance_com_altura(p, [tx, ty], ARMADOR_ALCANCE)
+                    or self._blocks_tile(tx, ty)
+                    or not self._tem_linha_de_visao(p["pos"], [tx, ty])):
+                await self.send_to(pid, {"type": "error", "msg": T("erro.armadilha_fora_do_alcance")}); return
+            if [tx, ty] != list(p["pos"]) and self._casa_com_criatura(tx, ty):
+                await self.send_to(pid, {"type": "error", "msg": T("erro.armadilha_sobre_criatura")}); return
+        elif abs(tx - p["pos"][0]) + abs(ty - p["pos"][1]) > 1:
             await self.send_to(pid, {"type": "error", "msg": T("erro.coloque_a_armadilha_na_sua_casa_ou_casa")}); return
         if self._armadilha_no_tile(tx, ty) or any(t["pos"] == [tx, ty] and not t["triggered"] for t in self.traps):
             await self.send_to(pid, {"type": "error", "msg": T("erro.ja_existe_uma_armadilha_nessa_casa")}); return
@@ -51622,8 +51731,18 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error", "msg": T("erro.armadilha_invalida")}); return
 
         p["gold"] -= custo_ouro
-        self._pagar_fome_sede(p, ARMADILHA_CUSTO_FOME, ARMADILHA_CUSTO_SEDE)
-        p["action_done"] = True
+        if not embusteiro:                      # o Embusteiro paga só as moedas
+            self._pagar_fome_sede(p, ARMADILHA_CUSTO_FOME, ARMADILHA_CUSTO_SEDE)
+        if embusteiro:
+            p["armadilhas_turno_round"], p["armadilhas_turno"] = rodada, postas + 1
+        if credito:
+            p.pop("embusteiro_credito_round", None)
+        elif usar_bonus:
+            p["bonus_action_used"] = True
+        else:
+            p["action_done"] = True
+            if embusteiro and postas + 1 < EMBUSTEIRO_MAX:
+                p["embusteiro_credito_round"] = rodada      # a 2ª sai sem gastar nada
 
         if decor_alvo:
             decor_alvo["trap"] = {"tipo": tipo_id}
@@ -51632,6 +51751,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             decor_alvo["trap_revealed"] = False
             if veneno_id:
                 decor_alvo["trap"]["veneno_id"] = veneno_id
+            if tem_espec(p, "ladino_armador_2"):
+                decor_alvo["trap"]["dificuldade"] = tipo.get("dificuldade", 10) + ARMADOR_2_CD
         else:
             self._armadilha_seq += 1
             self.armadilhas.append({
@@ -51644,6 +51765,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 "veneno_id": veneno_id,
                 "efeitos_ativos": [],         # dano progressivo agendado (incendiÃ¡ria)
             })
+        if tem_espec(p, "ladino_armador_2") and not decor_alvo:
+            self.armadilhas[-1]["dificuldade"] = tipo.get("dificuldade", 10) + ARMADOR_2_CD
         await self.gm_say(T("narracao.prepara_em", heroi=p['name'], tipo_nome=nome_criatura(tipo), tx=tx, ty=ty))
         await self._licao_evento(p, "usar_habilidade", alvo="criar_armadilha")
         await self.push_state()
@@ -51691,7 +51814,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
     async def _disparar_armadilha(self, alvo, arm):
         async with self.evento_elemental({"tipo": "armadilha", "id": arm.get("tipo"), "caster_id": None}):
-            return await self._disparar_armadilha_impl(alvo, arm)
+            antes = {mid: self._sinais_de_armadilha(m) for mid, m in self.monsters.items()}
+            resultado = await self._disparar_armadilha_impl(alvo, arm)
+            self._marcar_presas(arm, antes)
+            return resultado
 
     async def _disparar_armadilha_impl(self, alvo, arm):
         """Dispara a armadilha sobre `alvo` (jogador OU monstro)."""
@@ -51819,7 +51945,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             sb_str = f"+{sb}" if sb >= 0 else str(sb)
             await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                                   "label": T("dado.nome_save", nome=alvo_nome, save=T("dado.save." + str(tipo['save'])))})
-            await self.gm_say(T("narracao.save_d20_vs_dif_2", tipo_save=tipo['save'], d20=d20, sb_str=sb_str, stot=stot, tipo_dificuldade=tipo['dificuldade'], evitou_if_save_ok_else_f='evitou' if save_ok else 'falhou'))
+            await self.gm_say(T("narracao.save_d20_vs_dif_2", tipo_save=tipo['save'], d20=d20, sb_str=sb_str, stot=stot, tipo_dificuldade=_trap_cd(arm, tipo), evitou_if_save_ok_else_f='evitou' if save_ok else 'falhou'))
             if arm.get("tipo") in ("armadilha_urso", "rede", "buraco"):
                 await self._avisar_impacto_armadilha(arm["tipo"], alvo, save_ok=save_ok)
             if not save_ok:
@@ -70487,6 +70613,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         monsters_state = [dict(m, initiative=self.initiative_value(m),
                                initiative_engaged=self._monstro_ativo_em_combate(m),
                                vision_radius=self._get_raio_visao_monstro(m),
+                               presa_marcada=(int(m.get("presa_ate", 0) or 0) - int(self.round_num or 1) + 1
+                                              if self._presa_marcada_por(m) else 0),
                                comando_mortos=({"raio": self._aura_do_necromante(m)["raio"]}
                                                if self._aura_do_necromante(m) else None),
                                percepcao=self._get_percepcao_monstro(m),

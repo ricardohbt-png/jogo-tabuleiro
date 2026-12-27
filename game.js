@@ -78,6 +78,10 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   segundo_folego_2: 'assets/habilidades/cura.png',
   espirito_alfa: 'assets/habilidades/cura.png',
   espirito_alcateia: 'assets/habilidades/cura.png',
+  ladino_presa_marcada: 'assets/habilidades/preparar_armadilhas.png',
+  ladino_armador: 'assets/habilidades/preparar_armadilhas.png',
+  ladino_armador_2: 'assets/habilidades/preparar_armadilhas.png',
+  ladino_golpe_sumico: 'assets/habilidades/preparar_armadilhas.png',
   mago_legiao_1: 'assets/habilidades/cura.png',
   mago_legiao_2: 'assets/habilidades/cura.png',
   mago_dominio_1: 'assets/habilidades/cura.png',
@@ -87,6 +91,7 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   mago_comandante: 'assets/habilidades/cura.png',
   mago_comandante_2: 'assets/habilidades/cura.png',
   mago_comandante_3: 'assets/habilidades/cura.png',
+  ladino_embusteiro: 'assets/habilidades/preparar_armadilhas.png',
   guerreiro_triunfo: 'assets/habilidades/furia_berserker.png',
   guerreiro_impeto_carrasco: 'assets/habilidades/golpe_devastador.png',
   guerreiro_furia_3: 'assets/habilidades/furia_berserker.png',
@@ -22503,6 +22508,11 @@ function abrirPainelCriarArmadilha(){
   const estoqueBolsa = _estoqueBolsaArmadilhas(me);
   let selecionada = null;
   let veneno_id   = null;
+  // Embusteiro: escolhe entre 1 armadilha (ação bônus) e 2 (ação normal).
+  const emb = _embusteiroEstado(me);
+  const escolheModo = emb.tem && !emb.credito && !me.action_done && !me.bonus_action_used;
+  let modoAcao = 'bonus';
+  window.selecionarModoArmadilha = modo => { modoAcao = modo; renderPainel(); };
 
   const painel = document.createElement('div');
   painel.id = 'painel-armadilha';
@@ -22513,7 +22523,11 @@ function abrirPainelCriarArmadilha(){
   function renderPainel(){
     painel.innerHTML = `
       <div style="font-family:'Cinzel Decorative',serif; color:#c8a951; font-size:13px; margin-bottom:12px; text-align:center;">${t('ui.ladino.criar_armadilha_titulo')}</div>
-      <div style="color:#8a7a5a; font-size:9px; letter-spacing:2px; margin-bottom:10px; text-align:center;">${t('ui.ladino.criar_armadilha_custo', {ouro, fome:ARMADILHA_FOME, sede:ARMADILHA_SEDE})}</div>
+      <div style="color:#8a7a5a; font-size:9px; letter-spacing:2px; margin-bottom:10px; text-align:center;">${t('ui.ladino.criar_armadilha_custo', {ouro, fome:emb.tem ? 0 : ARMADILHA_FOME, sede:emb.tem ? 0 : ARMADILHA_SEDE})}</div>
+      ${emb.credito ? `<div style="color:#8bd17c; font-size:10px; text-align:center; margin-bottom:8px;">${t('ui.ladino.segunda_gratis')}</div>` : ''}
+      ${escolheModo ? `<div style="display:flex; gap:6px; margin-bottom:10px;">${['bonus','principal'].map(m => `
+        <button onclick="selecionarModoArmadilha('${m}')" style="flex:1; padding:6px; cursor:pointer; font-family:'Cinzel',serif; font-size:10px;
+          background:${modoAcao===m?'rgba(200,169,81,0.18)':'transparent'}; border:1px solid ${modoAcao===m?'#c8a951':'#3a3a3a'}; color:${modoAcao===m?'#c8a951':'#8a7a5a'};">${t('ui.ladino.modo_'+m)}</button>`).join('')}</div>` : ''}
       ${ARMADILHAS_LUCCAS.map(arm => {
         const estocada = estoqueBolsa[arm.id] || 0;
         const desbloqueada = estocada > 0 || (GS.ladinoArmadilhasDesbloqueadas ? GS.ladinoArmadilhasDesbloqueadas() : ['buraco']).includes(arm.id);
@@ -22567,7 +22581,7 @@ function abrirPainelCriarArmadilha(){
   // veneno") é que posiciona.
   function posicionar(tipoId, vid){
     document.getElementById('painel-armadilha')?.remove();
-    _ativarModoPlacementArmadilha(tipoId, vid || null);
+    _ativarModoPlacementArmadilha(tipoId, vid || null, escolheModo ? modoAcao : null);
   }
   window.selecionarArmadilha = function(id){
     const arm = ARMADILHAS_LUCCAS.find(a => a.id === id);
@@ -22582,13 +22596,24 @@ function abrirPainelCriarArmadilha(){
   };
 }
 
-function _ativarModoPlacementArmadilha(tipoId, venenoId){
-  window._modoPlacementArmadilha = { tipoId, venenoId };
+// Embusteiro: quantas armadilhas já saíram neste turno e se há a 2ª grátis.
+function _embusteiroEstado(me){
+  const tem = ((GS.guildOwnedOf?.(me?.id)?.especializacoes) || []).includes('ladino_embusteiro');
+  const rodada = GS.gameState?.round;
+  return { tem, credito: tem && me.embusteiro_credito_round === rodada,
+           postas: tem && me.armadilhas_turno_round === rodada ? (me.armadilhas_turno || 0) : 0 };
+}
+
+function _ativarModoPlacementArmadilha(tipoId, venenoId, modo){
+  window._modoPlacementArmadilha = { tipoId, venenoId, modo };
   const meta = ARMADILHAS_LUCCAS.find(a => a.id === tipoId);
   const me = GS.me;
   const range = new Set(), area = new Set();
+  // Armador Ágil: até 3 casas (o servidor confere linha de visão e ocupação).
+  const longe = !meta?.apenas_objeto
+    && ((GS.guildOwnedOf(me?.id).especializacoes) || []).includes('ladino_armador');
   if (me?.pos) {
-    _addCheb(me.pos[0], me.pos[1], 1, range);
+    _addCheb(me.pos[0], me.pos[1], longe ? 3 : 1, range);
     if (meta?.apenas_objeto) {
       for (const decor of GS.decorations || []) {
         if (decor.pisavel) continue;
@@ -22600,7 +22625,8 @@ function _ativarModoPlacementArmadilha(tipoId, venenoId){
   }
   _aimStart({
     kind: 'armadilha', title: `🪤 ${meta?.nome || t('ui.armadilha.posicionar_armadilha')}`,
-    instruction: meta?.apenas_objeto ? t('ui.armadilha.selecione_um_objeto_solido_adjacente') : t('ui.armadilha.selecione_a_sua_casa_ou_uma_casa_adjacente'),
+    instruction: meta?.apenas_objeto ? t('ui.armadilha.selecione_um_objeto_solido_adjacente')
+      : longe ? t('ui.armadilha.selecione_casa_ate_3') : t('ui.armadilha.selecione_a_sua_casa_ou_uma_casa_adjacente'),
     color: '#c8a951', targetLabel: meta?.apenas_objeto ? t('ui.armadilha.objeto') : t('ui.armadilha.casa'), range, area,
     cancelText: t('ui.armadilha.posicionamento_de_armadilha_cancelado'),
     cleanup: () => { window._modoPlacementArmadilha = null; },
@@ -22616,7 +22642,7 @@ function _cancelarPlacementArmadilha(){
 
 function onClickTileParaArmadilha(tx, ty){
   if(!window._modoPlacementArmadilha) return;
-  const { tipoId, venenoId } = window._modoPlacementArmadilha;
+  const { tipoId, venenoId, modo } = window._modoPlacementArmadilha;
   const meta = ARMADILHAS_LUCCAS.find(a => a.id === tipoId);
   if(meta?.apenas_objeto){
     const objetos = (GS.decorations || []).filter(d =>
@@ -22626,9 +22652,9 @@ function onClickTileParaArmadilha(tx, ty){
       _aimSetStatus(t('ui.armadilha.selecione_um_objeto_solido_adjacente'), '#ffb168');
       toast(t('ui.armadilha.selecione_um_objeto_ao_alcance'), 'var(--orange)'); return;
     }
-    send({ type:'criar_armadilha', tipo:tipoId, decor_id:objeto.id, tx:tx, ty:ty, veneno_id:venenoId || null });
+    send({ type:'criar_armadilha', tipo:tipoId, decor_id:objeto.id, tx:tx, ty:ty, veneno_id:venenoId || null, modo });
   } else {
-    send({ type:'criar_armadilha', tipo:tipoId, tx:tx, ty:ty, veneno_id:venenoId || null });
+    send({ type:'criar_armadilha', tipo:tipoId, tx:tx, ty:ty, veneno_id:venenoId || null, modo });
   }
   _cancelarPlacementArmadilha();
 }
@@ -22968,9 +22994,14 @@ function _rogueSkillBtn(me, sk){
            t('ui.ladino.custo_por_frasco'), !pode, () => abrirPainelVenenoRapido(), ativo);
 
   } else if(sk.id === 'criar_armadilha'){
-    const pode  = myTurnPlay && !me.action_done;
-    const aviso = me.action_done ? ` <small style="color:var(--text2);font-size:.62rem;">${t('ui.hud.acao_usada')}</small>` : '';
-    setBtn(`🪤 ${sk.name}${aviso}`, sk.description || sk.desc || '', costStr, !pode,
+    const emb = _embusteiroEstado(me);
+    const pode  = myTurnPlay && (emb.tem
+      ? emb.postas < 2 && (emb.credito || !me.action_done || !me.bonus_action_used)
+      : !me.action_done);
+    const aviso = emb.credito ? ` <small style="color:#8bd17c;font-size:.62rem;">${t('ui.ladino.segunda_gratis')}</small>`
+      : emb.tem ? ''
+      : me.action_done ? ` <small style="color:var(--text2);font-size:.62rem;">${t('ui.hud.acao_usada')}</small>` : '';
+    setBtn(`🪤 ${sk.name}${aviso}`, sk.description || sk.desc || '', emb.tem ? '🪙' : costStr, !pode,
            () => abrirPainelCriarArmadilha(), false);
 
   } else if(sk.id === 'desarmar_armadilha'){
