@@ -982,6 +982,22 @@ window.LANG_CATALOGO = {
     "en": "Battle Thirst II",
     "pt": "Sede de Batalha II"
   },
+  "cat.guilda.guerreiro_calor_batalha.desc": {
+    "en": "Using an ability takes 1 round off another's cooldown (Berserk or Blow), once per turn.",
+    "pt": "Usar uma habilidade desconta 1 rodada da recarga de outra (Fúria ou Golpe), uma vez por turno."
+  },
+  "cat.guilda.guerreiro_calor_batalha.nome": {
+    "en": "Heat of Battle",
+    "pt": "Calor da Batalha"
+  },
+  "cat.guilda.guerreiro_calor_batalha_2.desc": {
+    "en": "Every ability used takes off 1 round, and Guild techniques also count and can be reduced.",
+    "pt": "Cada habilidade usada desconta 1 rodada, e as técnicas da Guilda também contam e podem ser reduzidas."
+  },
+  "cat.guilda.guerreiro_calor_batalha_2.nome": {
+    "en": "Heat of Battle II",
+    "pt": "Calor da Batalha II"
+  },
   "cat.guilda.guerreiro_mestre_combate.desc": {
     "en": "Lets you arm all THREE abilities in the same turn. After a Berserker Rage kill, you may redirect the remaining attacks once to an adjacent enemy within weapon range.",
     "pt": "Permite armar as TRÊS habilidades no mesmo turno. Ao matar com Fúria Berserker, pode redirecionar uma vez os ataques restantes para um inimigo adjacente no alcance da arma."

@@ -13,6 +13,7 @@ window.LANG_NARRACAO = {
   "narracao.impeto_descarrega": {"en":"⚔️ Executioner's Momentum adds +{dano} to **{heroi}**'s hit.","pt":"⚔️ Ímpeto do Carrasco soma +{dano} ao golpe de **{heroi}**."},
   "narracao.sede_batalha": {"en":"🗡️ Battle Thirst: **{heroi}** now deals +{bonus} damage ({rodadas} rounds).","pt":"🗡️ Sede de Batalha: **{heroi}** agora causa +{bonus} de dano ({rodadas} rodadas)."},
   "narracao.sede_batalha_acabou": {"en":"🗡️ **{heroi}**'s Battle Thirst fades.","pt":"🗡️ A Sede de Batalha de **{heroi}** se esgota."},
+  "narracao.calor_batalha": {"en":"♨️ Heat of Battle: **{heroi}** speeds up {tecnica} ({resta} rounds left).","pt":"♨️ Calor da Batalha: **{heroi}** adianta {tecnica} (faltam {resta} rodadas)."},
   "narracao.balada_cura": {"en":"🎼 The Ballad of Heroes restores {pv} HP to **{heroi}**.","pt":"🎼 A Balada dos Heróis devolve {pv} PV a **{heroi}**."},
   "narracao.balada_afasta_o_medo": {"en":"🎼 The Ballad of Heroes drives fear away from **{heroi}**.","pt":"🎼 A Balada dos Heróis afasta o medo de **{heroi}**."},
   "narracao.juizo_solar": {"en":"☀️ **{heroi}**'s Solar Judgement bursts from **{alvo}**!","pt":"☀️ O Juízo Solar de **{heroi}** explode em luz sobre **{alvo}**!"},

@@ -473,6 +473,12 @@ input:focus { outline: none; border-color: var(--gold); }
 .bar-bg { flex: 1; height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
 .bar-fill { height: 100%; border-radius: 3px; transition: width .3s; }
 .bar-fill.hp { background: var(--hp); }
+#calor-escolha { position: fixed; left: 50%; top: 150px; transform: translateX(-50%); z-index: 1200;
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: 92vw;
+  padding: 8px 12px; border: 1px solid #ff9b45; border-radius: 10px; background: rgba(30,14,4,.94);
+  color: #ffd9a8; font: 700 12px Cinzel, serif; box-shadow: 0 0 14px rgba(255,140,50,.45); }
+#calor-escolha button { min-height: 32px; padding: 4px 12px; cursor: pointer; font: inherit;
+  color: #fff3df; background: rgba(255,140,50,.22); border: 1px solid #ff9b45; border-radius: 6px; }
 .bar-bg.com-graca { position: relative; box-shadow: 0 0 6px #ffd96a; }
 .bar-graca { position: absolute; top: 0; right: 0; height: 100%; opacity: .9; border-radius: 3px;
   background: repeating-linear-gradient(45deg, #ffe9a8 0 3px, #d9a521 3px 6px); }

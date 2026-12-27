@@ -2001,6 +2001,10 @@ Especialização da Guilda `guerreiro_impeto_carrasco` (Guerreiro, 250 moedas, r
 
 Especializações do Guerreiro: `guerreiro_sede_batalha` (200, sem requisito; +1 de dano por morte, até +3, 10 rodadas) e `guerreiro_sede_batalha_2` (250, requer a I; até +5, 15 rodadas). **Um relógio só:** cada morte soma 1 e renova o prazo do bônus inteiro; vencido, volta a zero (`_sede_bonus`). Só conta morte definitiva feita pelo próprio guerreiro (`_sede_contar_morte`, depois de troll/vampiro/Último Suspiro), nunca boneco de treino nem `ANIMAIS_PACIFICOS`; dano por tempo (sangramento, veneno) não tem autor e não conta. O bônus entra em `_impeto_golpe` (o funil de todo acerto com arma), sem multiplicar por crítico ou Golpe. Some ao morrer, sair pela escada, voltar à cidade ou emendar etapa. Teste: `python -X utf8 tools/test_sede_de_batalha.py`.
 
+### Calor da Batalha (2026-12-27)
+
+Especializações do Guerreiro: `guerreiro_calor_batalha` (300, requer Combinar Duas) e `_2` (250, requer a I). Usar uma habilidade dá um ponto que desconta 1 rodada de outra recarga (nunca a própria). I: um ponto por turno, gatilho e alvo só nas habilidades armadas (Mira, Golpe, Fúria; alvo Fúria/Golpe). II: um ponto por habilidade, com as técnicas da Guilda não automáticas como gatilho e alvo. Uma recarga só: desconta na hora; duas ou mais: `calor_opcoes` no `game_state` e faixa `#calor-escolha` (mensagem `calor_escolher`); no fim do turno o que sobrou vai na maior (`_calor_resolver(final=True)`). **Toda recarga de habilidade do guerreiro que começar chama `_calor_usou(p, [id])`** (técnica armada conta quando o efeito é aplicado). Teste: `python -X utf8 tools/test_calor_da_batalha.py`.
+
 ## Visão Geral
 
 ### Rumores (2026-12-18)

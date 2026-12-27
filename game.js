@@ -72,6 +72,8 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   guerreiro_golpe_3: 'assets/habilidades/golpe_devastador.png',
   guerreiro_sede_batalha: 'assets/habilidades/furia_berserker.png',
   guerreiro_sede_batalha_2: 'assets/habilidades/furia_berserker.png',
+  guerreiro_calor_batalha: 'assets/habilidades/furia_berserker.png',
+  guerreiro_calor_batalha_2: 'assets/habilidades/furia_berserker.png',
   guerreiro_impeto_carrasco: 'assets/habilidades/golpe_devastador.png',
   guerreiro_furia_3: 'assets/habilidades/furia_berserker.png',
   guerreiro_combinar_2: 'assets/habilidades/combinar_duas.png',
@@ -20720,6 +20722,30 @@ function renderPlayers(state){
 // Pré-visualiza as habilidades ARMADAS (toggle, client-side via GS) com o custo
 // total que será cobrado ao atacar. Mostra também flags já APLICADAS no servidor
 // (durante a janela de combate). Retorna '' quando não há nada armado/ativo.
+// Calor da Batalha: com duas recargas e um ponto na mão, o jogador escolhe
+// aqui. É uma faixa solta: não trava o jogo; sem clique, o fim do turno decide.
+function _renderCalorEscolha(state, me){
+  let barra = document.getElementById('calor-escolha');
+  const opcoes = (state?.phase === 'playing' && GS.isMyTurn && me?.alive && me.calor_opcoes) || [];
+  if(!opcoes.length){ barra?.remove(); return; }
+  if(!barra){
+    barra = document.createElement('div');
+    barra.id = 'calor-escolha';
+    barra.setAttribute('role', 'group');
+    document.body.appendChild(barra);
+  }
+  const nome = tid => (me.skills || []).find(s => s.id === tid)?.name
+    || GS.guildCatalogFor(me.class_id).find(i => i.id === tid)?.nome || tid;
+  barra.innerHTML = `<span>♨️ ${t('ui.calor.escolha')}</span>`;
+  for(const tid of opcoes){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = `−1 ${nome(tid)} (${GS.tecnicaRestante(me, tid)})`;
+    b.onclick = () => GS.calorEscolher(tid);
+    barra.appendChild(b);
+  }
+}
+
 function renderFlagsWarrior(me) {
   const armadas = (typeof GS !== 'undefined' && GS.getWarriorSelected) ? GS.getWarriorSelected() : []
   const EFEITO = {
@@ -63872,6 +63898,7 @@ GS.on('sceneEndWarning', msg => { if(confirm(t('ui.cena.encerrar_com_pendencias'
 GS.on('sceneEnd', _sceneEnd);
 GS.on('storyComplete', _storyComplete);
 GS.on('cityState', msg => {
+  document.getElementById('calor-escolha')?.remove();   // a faixa é da masmorra
   fecharQuadrosFlutuantes();
   _limparMortesVisuais();
   _limparAnimacoesTempestade();
@@ -64198,6 +64225,7 @@ GS.on('gameState', msg => {
   _garantirLoopRaioGelo();  // mantém a camada de gelo enquanto a paralisia existir
   _garantirLoopJatoAr();     // mantém o cone visível até o impacto terminar
   _atualizarMenuMagiasSeAberto();
+  _renderCalorEscolha(msg, GS.me);
   _refreshTurnTimerOption(); _refreshVisaoCompartilhadaOption(); _refreshAtravessarOption(); _refreshVelocidadeInimigosOption();
   _atualizarFichaFab();    // mantém o Mapa de CR disponível apenas ao mestre
   // Sincroniza os animados autoritativos do servidor no registro do Pedro,
