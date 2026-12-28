@@ -69,27 +69,32 @@ c.window.selecionarVenenoPara("veneno_aranha");
 check("o clique no veneno fecha o quadro e liga a mira com ele",
   c.painel() === null && c.mira.length === 1 && c.mira[0][0] === "fosso_envenenado" && c.mira[0][1] === "veneno_aranha");
 
-console.log("\n[3] Lâmina Escondida: veneno opcional, com 'Sem veneno'");
-c = montar([{ id: "veneno_aranha", veneno_id: "veneno_aranha", nome: "Veneno de Aranha" }]);
+console.log("\n[3] Lâmina Escondida: um clique posiciona sem veneno; 'com veneno' abre a lista");
+const BOLSA = [{ id: "veneno_aranha", veneno_id: "veneno_aranha", nome: "Veneno de Aranha" }];
+c = montar(BOLSA);
 c.abrir();
+check("há o botão 'com veneno' na Lâmina Escondida, e só nela",
+  (c.painel().innerHTML.match(/escolherVenenoArmadilha\(/g) || []).length === 1
+  && /escolherVenenoArmadilha\('lamina_escondida'\)/.test(c.painel().innerHTML));
 c.window.selecionarArmadilha("lamina_escondida");
-check("o quadro continua aberto e oferece 'Sem veneno'",
-  !!c.painel() && c.mira.length === 0 && /selecionarVenenoPara\(''\)/.test(c.painel().innerHTML));
-c.window.selecionarVenenoPara("");
-check("'Sem veneno' fecha e liga a mira sem veneno",
+check("o clique fecha o quadro e liga a mira sem veneno",
   c.painel() === null && c.mira.length === 1 && c.mira[0][0] === "lamina_escondida" && !c.mira[0][1]);
-c = montar([{ id: "veneno_aranha", veneno_id: "veneno_aranha", nome: "Veneno de Aranha" }]);
+c = montar(BOLSA);
 c.abrir();
-c.window.selecionarArmadilha("lamina_escondida");
+c.window.escolherVenenoArmadilha("lamina_escondida");
+check("'com veneno' mantém o quadro e mostra os venenos",
+  !!c.painel() && c.mira.length === 0 && /selecionarVenenoPara\('veneno_aranha'\)/.test(c.painel().innerHTML));
 c.window.selecionarVenenoPara("veneno_aranha");
-check("escolher um veneno também liga a mira com ele",
-  c.mira.length === 1 && c.mira[0][1] === "veneno_aranha");
-
-console.log("\n[4] Clicar de novo na armadilha de veneno escolhida desfaz a escolha");
-c = montar([{ id: "veneno_aranha", veneno_id: "veneno_aranha", nome: "Veneno de Aranha" }]);
+check("escolher um veneno liga a mira com ele", c.mira.length === 1 && c.mira[0][1] === "veneno_aranha");
+c = montar();
 c.abrir();
-c.window.selecionarArmadilha("lamina_escondida");
-c.window.selecionarArmadilha("lamina_escondida");
+check("sem veneno na bolsa o botão não aparece", !/escolherVenenoArmadilha\(/.test(c.painel().innerHTML));
+
+console.log("\n[4] Clicar de novo em 'com veneno' desfaz a escolha");
+c = montar(BOLSA);
+c.abrir();
+c.window.escolherVenenoArmadilha("lamina_escondida");
+c.window.escolherVenenoArmadilha("lamina_escondida");
 check("a lista de venenos some e nada é posicionado",
   !!c.painel() && c.mira.length === 0 && !/selecionarVenenoPara\(/.test(c.painel().innerHTML));
 
