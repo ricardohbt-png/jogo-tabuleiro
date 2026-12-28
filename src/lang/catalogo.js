@@ -1942,6 +1942,14 @@ window.LANG_CATALOGO = {
     "en": "Enhance III",
     "pt": "Aprimorar III"
   },
+  "cat.guilda.mago_banquete_ossos.desc": {
+    "en": "Bonus action: one of your undead turns to dust and its HP heals the others. A temporary skeleton gives only half.",
+    "pt": "Ação bônus: um morto-vivo seu vira pó e os PV dele curam os outros. Um esqueleto temporário entrega só metade."
+  },
+  "cat.guilda.mago_banquete_ossos.nome": {
+    "en": "Bone Feast",
+    "pt": "Banquete de Ossos"
+  },
   "cat.guilda.mago_comandante.desc": {
     "en": "Bonus action: 3-square aura for 5 rounds, your undead gain +2 to hit. Costs 4 hunger and thirst.",
     "pt": "Ação bônus: aura de 3 casas por 5 rodadas em que seus mortos-vivos têm +2 no acerto. Custa 4 de fome e sede."

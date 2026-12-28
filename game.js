@@ -88,6 +88,7 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   mago_dominio_2: 'assets/habilidades/cura.png',
   mago_pacto_1: 'assets/habilidades/cura.png',
   mago_pacto_2: 'assets/habilidades/cura.png',
+  mago_banquete_ossos: 'assets/habilidades/cura.png',
   mago_comandante: 'assets/habilidades/cura.png',
   mago_comandante_2: 'assets/habilidades/cura.png',
   mago_comandante_3: 'assets/habilidades/cura.png',
@@ -9616,6 +9617,186 @@ function _receberAnimacaoFolego(msg){
   _spawnCombatFeedback({key:`p:${msg.target_id}`, pos:msg.target}, `+${n}🍖 +${n}💧`, 'heal', performance.now());
 }
 
+// ── Banquete de Ossos ──────────────────────────────────────────────────────
+// O servo se desfaz em estilhaços e fumaça verde; fios de energia atravessam
+// até cada morto-vivo curado, onde sobem espirais necromânticas.
+const BANQUETE_MS = { consumo: 700, voo: 800, cura: 1100 };
+const BANQUETE_FIM = BANQUETE_MS.consumo + BANQUETE_MS.voo + BANQUETE_MS.cura;
+const _banquetes = [];
+let _banqueteRaf = null;
+
+function _banqueteFases(ms){
+  const clamp = v => Math.max(0, Math.min(1, v));
+  return {
+    consumo: clamp(ms / BANQUETE_MS.consumo),
+    voo: clamp((ms - BANQUETE_MS.consumo * 0.55) / BANQUETE_MS.voo),
+    cura: clamp((ms - BANQUETE_MS.consumo * 0.55 - BANQUETE_MS.voo) / BANQUETE_MS.cura),
+    fim: ms >= BANQUETE_FIM,
+  };
+}
+// Ponto do fio de energia: arco entre a origem e o alvo, com uma leve torção.
+function _banquetePonto(de, ate, u, fio){
+  const dx = ate[0] - de[0], dy = ate[1] - de[1], d = Math.hypot(dx, dy) || 1;
+  const torce = Math.sin(u * Math.PI * 2 + fio * 2.1) * 0.16 * Math.sin(u * Math.PI);
+  return [de[0] + dx * u - dy / d * torce, de[1] + dy * u + dx / d * torce,
+          Math.sin(u * Math.PI) * (0.7 + fio * 0.18)];
+}
+
+function _receberAnimacaoBanquete(msg){
+  if(msg?.spell_id !== 'banquete_ossos' || !Array.isArray(msg.origin)) return;
+  const anim = { origem: msg.origin.map(Number), start: performance.now(), group: null,
+    alvos: (msg.targets || []).map(a => ({ pos: a.pos.map(Number), n: Number(a.amount) || 0, id: a.id })) };
+  _banquetes.push(anim);
+  const chegada = anim.start + BANQUETE_MS.consumo * 0.55 + BANQUETE_MS.voo;
+  for(const a of anim.alvos) _spawnCombatFeedback({key:`a:${a.id}`, pos:a.pos}, `+${a.n}`, 'heal', chegada);
+  sfx('morte_morto_vivo', {pos: anim.origem});
+  if(!_banqueteRaf) _banqueteRaf = _scheduleVisualFrame(_tickBanquete);
+}
+
+function _tickBanquete(now){
+  for(let i = _banquetes.length - 1; i >= 0; i--){
+    const anim = _banquetes[i];
+    if(now - anim.start >= BANQUETE_FIM){ _banqueteDispose3D(anim); _banquetes.splice(i, 1); continue; }
+    if(mode3D && g3) _banqueteUpdate3D(anim, now);
+  }
+  if(!mode3D && GS.gameState) renderMap(GS.gameState);
+  _banqueteRaf = _banquetes.length ? _scheduleVisualFrame(_tickBanquete) : null;
+}
+
+function _banqueteDraw2D(ctx, anim, now){
+  const f = _banqueteFases(now - anim.start);
+  if(f.fim) return;
+  const C = CELL, centro = p => [p[0] * C + C / 2, p[1] * C + C / 2];
+  const bola = (x, y, r, cor) => { ctx.fillStyle = cor; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
+  const [ox, oy] = centro(anim.origem);
+  ctx.save();
+  if(f.consumo < 1){
+    const some = 1 - f.consumo;
+    bola(ox, oy, C * (0.25 + 0.35 * f.consumo), `rgba(8,20,10,${(0.75 * some).toFixed(3)})`);
+    ctx.strokeStyle = `rgba(110,255,140,${(0.9 * some).toFixed(3)})`; ctx.lineWidth = C * 0.06;
+    ctx.beginPath(); ctx.arc(ox, oy, C * 0.6 * (1 - f.consumo * 0.7), 0, Math.PI * 2); ctx.stroke();
+    for(let i = 0; i < 12; i++){   // estilhaços de osso girando para dentro
+      const a = i * Math.PI / 6 + f.consumo * 5, r = C * 0.55 * some;
+      ctx.save(); ctx.translate(ox + Math.cos(a) * r, oy + Math.sin(a) * r - C * 0.3 * f.consumo); ctx.rotate(a * 2);
+      ctx.fillStyle = `rgba(232,226,200,${some.toFixed(3)})`; ctx.fillRect(-C * 0.07, -C * 0.018, C * 0.14, C * 0.036);
+      ctx.restore();
+    }
+  }
+  for(const alvo of anim.alvos){
+    if(f.voo > 0 && f.voo < 1){
+      for(let fio = 0; fio < 3; fio++){
+        for(let k = 0; k < 9; k++){
+          const u = f.voo - k * 0.045 - fio * 0.05;
+          if(u <= 0 || u >= 1) continue;
+          const [x, y, alt] = _banquetePonto(anim.origem, alvo.pos, u, fio);
+          bola(x * C + C / 2, y * C + C / 2 - alt * C * 0.5, C * 0.075 * (1 - k / 11),
+            fio === 1 ? `rgba(190,110,255,${(0.9 - k * 0.09).toFixed(3)})` : `rgba(120,255,150,${(0.9 - k * 0.09).toFixed(3)})`);
+        }
+      }
+    }
+    if(f.cura > 0 && f.cura < 1){
+      const [x, y] = centro(alvo.pos), some = 1 - f.cura;
+      ctx.strokeStyle = `rgba(120,255,150,${(0.95 * some).toFixed(3)})`; ctx.lineWidth = C * 0.07;
+      ctx.beginPath(); ctx.arc(x, y, C * (0.2 + 0.4 * f.cura), 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = `rgba(170,90,240,${(0.8 * some).toFixed(3)})`; ctx.lineWidth = C * 0.035;
+      ctx.beginPath(); ctx.arc(x, y, C * 0.46, f.cura * 7, f.cura * 7 + 4.2); ctx.stroke();
+      for(let i = 0; i < 10; i++){
+        const a = i * 0.63 + f.cura * 8, sobe = (f.cura + i * 0.07) % 1;
+        bola(x + Math.cos(a) * C * 0.34 * (1 - sobe * 0.5), y + C * 0.3 - sobe * C * 0.85, C * 0.04,
+          i % 3 ? `rgba(150,255,170,${some.toFixed(3)})` : `rgba(200,130,255,${some.toFixed(3)})`);
+      }
+    }
+  }
+  ctx.restore();
+}
+
+function _banqueteBuild3D(anim){
+  const T = window.THREE, group = new T.Group();
+  group.name = 'banquete-animation';
+  const mat = (cor, aditivo) => new T.MeshBasicMaterial({color: cor, transparent: true, opacity: 0,
+    depthWrite: false, toneMapped: false, side: T.DoubleSide, blending: aditivo ? T.AdditiveBlending : T.NormalBlending});
+  const add = (geo, m) => { const o = new T.Mesh(geo, m); o.renderOrder = 85; group.add(o); return o; };
+  const sombra = add(new T.SphereGeometry(0.34, 16, 12), mat(0x07140a));
+  const aro = add(new T.TorusGeometry(0.5, 0.035, 8, 36).rotateX(Math.PI / 2), mat(0x66ff8a));
+  const ossos = Array.from({length: 12}, () => add(new T.BoxGeometry(0.16, 0.035, 0.035), mat(0xe8e2c8)));
+  const alvos = anim.alvos.map(() => ({
+    fios: Array.from({length: 27}, (_, i) => add(new T.SphereGeometry(0.06 * (1 - (i % 9) / 11), 8, 6),
+      mat(Math.floor(i / 9) === 1 ? 0xbe6eff : 0x78ff96))),
+    anel: add(new T.TorusGeometry(0.4, 0.04, 8, 36).rotateX(Math.PI / 2), mat(0x78ff96)),
+    anel2: add(new T.TorusGeometry(0.46, 0.022, 8, 36, 4.2).rotateX(Math.PI / 2), mat(0xaa5af0)),
+    brasas: Array.from({length: 10}, (_, i) => add(new T.SphereGeometry(0.035, 8, 6), mat(i % 3 ? 0x96ffaa : 0xc882ff))),
+  }));
+  g3.scene.add(group);
+  anim.group = group; anim.partes = {sombra, aro, ossos, alvos};
+}
+function _banqueteDispose3D(anim){
+  if(!anim.group) return;
+  anim.group.parent?.remove(anim.group);
+  anim.group.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
+  anim.group = null;
+}
+function _banqueteUpdate3D(anim, now){
+  if(!anim.group || anim.group.parent !== g3.scene){ _banqueteDispose3D(anim); _banqueteBuild3D(anim); }
+  const f = _banqueteFases(now - anim.start), {sombra, aro, ossos, alvos} = anim.partes;
+  const [ox, oy] = anim.origem, some = f.consumo < 1 ? 1 - f.consumo : 0;
+  sombra.position.set(ox, 0.6, oy); sombra.scale.setScalar(0.8 + f.consumo * 0.8); sombra.material.opacity = 0.7 * some;
+  aro.position.set(ox, 0.34 + f.consumo * 0.5, oy); aro.scale.setScalar(1 - f.consumo * 0.7); aro.material.opacity = 0.95 * some;
+  ossos.forEach((o, i) => {
+    const a = i * Math.PI / 6 + f.consumo * 5, r = 0.5 * some;
+    o.position.set(ox + Math.cos(a) * r, 0.35 + (i % 4) * 0.2 + f.consumo * 0.4, oy + Math.sin(a) * r);
+    o.rotation.set(a, a * 2, a); o.material.opacity = some;
+  });
+  alvos.forEach((p, n) => {
+    const alvo = anim.alvos[n], [ax, ay] = alvo.pos;
+    p.fios.forEach((o, i) => {
+      const fio = Math.floor(i / 9), k = i % 9, u = f.voo - k * 0.045 - fio * 0.05;
+      const vivo = f.voo > 0 && f.voo < 1 && u > 0 && u < 1;
+      o.material.opacity = vivo ? 0.95 - k * 0.09 : 0;
+      if(vivo){ const [x, y, alt] = _banquetePonto(anim.origem, alvo.pos, u, fio); o.position.set(x, 0.55 + alt, y); }
+    });
+    const viva = f.cura > 0 && f.cura < 1 ? 1 - f.cura : 0;
+    p.anel.position.set(ax, 0.3 + f.cura * 0.9, ay); p.anel.scale.setScalar(0.7 + f.cura * 0.5); p.anel.material.opacity = 0.95 * viva;
+    p.anel2.position.set(ax, 0.45 + f.cura * 0.45, ay); p.anel2.rotation.y = f.cura * 7; p.anel2.material.opacity = 0.85 * viva;
+    p.brasas.forEach((o, i) => {
+      const a = i * 0.63 + f.cura * 8, sobe = (f.cura + i * 0.07) % 1;
+      o.position.set(ax + Math.cos(a) * 0.36 * (1 - sobe * 0.5), 0.3 + sobe * 1.1, ay + Math.sin(a) * 0.36 * (1 - sobe * 0.5));
+      o.material.opacity = viva;
+    });
+  });
+}
+
+// Quem pode ser consumido: morto-vivo do mago, com outro ferido para curar.
+function _banqueteOpcoes(me){
+  const mortos = (me.animados || []).filter(a => a && a.vida_atual > 0 && !a.summoned_elemental
+    && a.tipo !== 'elemental' && !a.hostil && !a.dominado_por_monstro);
+  return mortos.filter(a => mortos.some(o => o !== a && o.vida_atual < o.vida_max));
+}
+function _abrirPickerBanquete(me){
+  _fecharPickerElemental();
+  const box = document.createElement('div');
+  box.id = 'picker-elemental';
+  box.style.cssText = 'position:fixed;bottom:140px;left:50%;transform:translateX(-50%);display:flex;' +
+    'flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;max-width:min(820px,94vw);' +
+    'background:rgba(8,14,9,0.96);border:1px solid #5fbf74;padding:10px 14px;z-index:1001;';
+  const titulo = document.createElement('span');
+  titulo.style.cssText = "color:#8fe0a0;font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px;";
+  titulo.textContent = t('ui.banquete.qual');
+  box.appendChild(titulo);
+  const botao = (rotulo, acao) => {
+    const b = document.createElement('button');
+    b.textContent = rotulo;
+    b.style.cssText = 'background:rgba(255,255,255,0.05);border:1px solid #5fbf7466;color:#dff5e2;' +
+      "font-family:'Cinzel',serif;font-size:12px;padding:6px 10px;cursor:pointer;border-radius:4px;";
+    b.onclick = () => { _fecharPickerElemental(); acao(); };
+    box.appendChild(b);
+  };
+  _banqueteOpcoes(me).forEach(a => botao(
+    `${a.icone || '💀'} ${a.name || a.nome} (${a.vida_atual}/${a.vida_max})${a.erguido_rodadas ? ' ⏳½' : ''}`,
+    () => GS.banqueteOssos(a.id)));
+  botao('✕', () => {});
+  document.body.appendChild(box);
+}
+
 // Comandante dos Mortos: a maior versão comprada (custo mostrado no botão).
 function _comandanteRegra(me){
   const tem = (GS.guildOwnedOf(me.id).especializacoes) || [];
@@ -15230,6 +15411,8 @@ function renderMap(state){
     _sonoDraw2D(ctx, state, _animSono, _agoraRelampago);
   for(const _animSilencio of _silencioAnims)
     _silencioDrawForeground2D(ctx, state, _animSilencio, _agoraRelampago);
+  for(const _animBanquete of _banquetes)
+    _banqueteDraw2D(ctx, _animBanquete, _agoraRelampago);
   for(const _animMedo of _medoAnims)
     _medoDrawForeground2D(ctx, state, _animMedo, _agoraRelampago);
   for(const _animBarreira of _barreiraAnims)
@@ -32706,6 +32889,22 @@ function renderMyPanel(state){
       <div class="skill-cost">🍖${custo.fome} 💧${custo.sede}<br><small style="font-size:.6rem;">${t('ui.recursos.acao_bonus')}</small></div>`;
     btnCmd.onclick = () => send({type:'comandante_mortos'});
     sl.appendChild(btnCmd);
+  }
+
+  // ── Mago: Banquete de Ossos (ação bônus) ──
+  if(me.class_id === 'mage' && (GS.guildOwnedOf(me.id).especializacoes || []).includes('mago_banquete_ossos')){
+    const btnBanq = document.createElement('button');
+    btnBanq.className = 'skill-btn';
+    btnBanq.disabled = !(GS.isMyTurn && me.alive && state.phase === 'playing'
+      && !me.bonus_action_used && _banqueteOpcoes(me).length);
+    btnBanq.innerHTML = `
+      <div class="skill-info">
+        <div class="skill-name" data-ability-id="mago_banquete_ossos">🍖 ${t('cat.guilda.mago_banquete_ossos.nome')}</div>
+        <div class="skill-desc">${t('cat.guilda.mago_banquete_ossos.desc')}</div>
+      </div>
+      <div class="skill-cost"><small style="font-size:.6rem;">${t('ui.recursos.acao_bonus')}</small></div>`;
+    btnBanq.onclick = () => _abrirPickerBanquete(me);
+    sl.appendChild(btnBanq);
   }
 
   // ── Fase I: habilidades de herói concedidas por item (renderiza o botão da
@@ -67436,6 +67635,7 @@ const _spellAnimationReceivers = [
   _receberAnimacaoBarreira,
   _receberAnimacaoGraca,
   _receberAnimacaoFolego,
+  _receberAnimacaoBanquete,
   _receberAnimacaoGuardaMaxima,
   _receberAnimacaoMaldicao,
   _receberAnimacaoInvisibilidade,

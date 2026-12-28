@@ -2372,6 +2372,7 @@ window.LANG_ERROS = {
   "erro.fila_ja_agiu": {"en": "Only monsters that have not acted yet this round can be moved.", "pt": "Só dá para mexer em monstros que ainda não agiram nesta rodada."},
   "erro.fila_nada_a_fazer": {"en": "There is nothing to change in the order.", "pt": "Não há o que mudar na ordem."},
   "erro.escolha_de_esqueletos_invalida": {"en": "Choose which skeletons to raise.", "pt": "Escolha quais esqueletos erguer."},
-  "erro.sem_espaco_para_erguer_esqueletos": {"en": "There is no free space around you for the skeletons.", "pt": "Não há espaço livre ao seu redor para os esqueletos."}
+  "erro.sem_espaco_para_erguer_esqueletos": {"en": "There is no free space around you for the skeletons.", "pt": "Não há espaço livre ao seu redor para os esqueletos."},
+  "erro.nenhum_morto_vivo_ferido": {"en": "No other undead of yours is wounded.", "pt": "Nenhum outro morto-vivo seu está ferido."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_ERROS);

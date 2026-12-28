@@ -10279,6 +10279,17 @@ window.EDITOR_CATALOG = {
       "guild_category": "especializacao"
     },
     {
+      "id": "guild_mago_banquete_ossos",
+      "source": "guilda",
+      "source_id": "mago_banquete_ossos",
+      "name": "Banquete de Ossos",
+      "icon": "✦",
+      "descricao": "Ação bônus: um morto-vivo seu vira pó e os PV dele curam os outros. Um esqueleto temporário entrega só metade.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "guild_mago_comandante",
       "source": "guilda",
       "source_id": "mago_comandante",

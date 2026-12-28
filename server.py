@@ -5226,6 +5226,12 @@ GUILD_CATALOG = {
         "preco": 300, "nome": "Pacto Austero II", "icon": "⚖️",
         "desc": "Manutenção dos mortos-vivos −3 de fome e sede por rodada (mínimo 1).",
     },
+    "mago_banquete_ossos": {
+        "id": "mago_banquete_ossos", "categoria": "especializacao", "classe": "mage",
+        "linha": "mago_banquete", "nivel": 1, "requer": "mago_reviver_2", "exclusiva": False,
+        "preco": 250, "nome": "Banquete de Ossos", "icon": "🍖",
+        "desc": "Ação bônus: um morto-vivo seu vira pó e os PV dele curam os outros. Um esqueleto temporário entrega só metade.",
+    },
     "mago_comandante": {
         "id": "mago_comandante", "categoria": "especializacao", "classe": "mage",
         "linha": "mago_comandante", "nivel": 1, "requer": None, "exclusiva": False,
@@ -20846,6 +20852,54 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _encerrar_comandante(self, p):
         p.pop("comandante_ate", None)
         p.pop("comandante_nivel", None)
+
+    async def handle_banquete_ossos(self, pid, animado_id):
+        """Ação bônus do mago: um morto-vivo vira pó e os PV dele curam os outros."""
+        if not self._is_turn(pid):
+            await self._avisar_controle_de_monstro(pid)
+            return
+        p = self.players.get(pid)
+        if not p or not p["alive"]:
+            return
+        async def recusa(chave):
+            await self.send_to(pid, {"type": "error", "msg": T(chave)})
+        if not tem_espec(p, "mago_banquete_ossos"):
+            return await recusa("erro.voce_nao_tem_este_aprimoramento")
+        if p.get("bonus_action_used"):
+            return await recusa("erro.acao_bonus_ja_usada_neste_turno")
+        mortos = [a for a in p.get("animados", [])
+                  if a.get("vida_atual", 0) > 0 and self._eh_morto_vivo_servo(a)]
+        comido = next((a for a in mortos if a.get("id") == animado_id), None)
+        if not comido:
+            return await recusa("erro.animado_invalido")
+        falta = lambda a: a.get("vida_max", 0) - a.get("vida_atual", 0)
+        feridos = sorted((a for a in mortos if a is not comido and falta(a) > 0), key=falta, reverse=True)
+        if not feridos:
+            return await recusa("erro.nenhum_morto_vivo_ferido")
+        # Um temporário não custou nada para manter: rende só metade.
+        sobra = comido["vida_atual"]
+        if "erguido_rodadas" in comido:
+            sobra = max(1, sobra // 2)
+        curas = []
+        for a in feridos:
+            cura = min(sobra, falta(a))
+            if cura <= 0:
+                break
+            a["vida_atual"] += cura
+            sobra -= cura
+            curas.append((a, cura))
+        p["bonus_action_used"] = True
+        nome = nome_criatura(comido)
+        await self.broadcast({
+            "type": "spell_animation", "spell_id": "banquete_ossos",
+            "origin": list(comido["pos"]), "source_id": comido["id"],
+            "targets": [{"id": a["id"], "pos": list(a["pos"]), "amount": n} for a, n in curas],
+        })
+        self._remover_animado(comido["id"])
+        await self._soltar_presos_do_servo(comido["id"])
+        await self.gm_say(T("narracao.banquete_de_ossos", heroi=p["name"], servo=nome,
+                            curados=[nome_criatura(a) for a, _ in curas], total=sum(n for _, n in curas)))
+        await self.push_state()
 
     async def handle_comandante_mortos(self, pid):
         """Ação bônus do mago: liga (ou renova) a aura sobre os mortos-vivos."""
@@ -71651,7 +71705,7 @@ async def handler(ws):
             _ability_types = {
                 "usar_tecnica", "usar_instrumento", "improviso_alvo", "improviso_encore_choice", "voto_guardiao_choice", "guild_equip",
                 "aprimorar_magia", "estender_magia", "fortalecer_magia",
-                "ativar_cancao", "provocacao", "cura", "cura_area", "comandante_mortos",
+                "ativar_cancao", "provocacao", "cura", "cura_area", "comandante_mortos", "banquete_ossos",
                 "purificacao", "ressurreicao", "imposicao_maos", "golpe_sagrado",
                 "protetor", "acao_livre_richard", "animar_mortos",
                 "criar_armadilha", "desarmar_armadilha", "detectar_armadilhas",
@@ -72546,6 +72600,9 @@ async def handler(ws):
 
                 elif t == "desativar_cancao":
                     if room: await room.handle_desativar_cancao(pid)
+
+                elif t == "banquete_ossos":
+                    if room: await room.handle_banquete_ossos(pid, msg.get("animado_id"))
 
                 elif t == "comandante_mortos":
                     if room: await room.handle_comandante_mortos(pid)
