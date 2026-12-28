@@ -26887,6 +26887,16 @@ function _addQuadrado(cx, cy, lado, out) {
     for (let x = cx - h + 1; x <= cx + h; x++)
       out.add(`${x},${y}`);
 }
+// Lados de casa que ficam na beirada de uma área: "x,y,N|S|L|O".
+function _bordasDaArea(casas){
+  const lados = [];
+  for(const k of casas){
+    const [x, y] = k.split(',').map(Number);
+    for(const [dx, dy, lado] of [[0,-1,'N'], [0,1,'S'], [1,0,'L'], [-1,0,'O']])
+      if(!casas.has(`${x+dx},${y+dy}`)) lados.push(`${x},${y},${lado}`);
+  }
+  return lados;
+}
 function _addQuadradoChamadoInverno(cx, cy, lado, out) {
   lado = Math.max(1, Math.floor(Number(lado) || 1));
   const deslocamento = Math.floor(lado / 2) - (lado % 2 === 0 ? 1 : 0);
@@ -27235,6 +27245,8 @@ function _aplicarSpellHL3D() {
   const toggle = (pool, keys) => { if (!pool) return; _overlayShowOnly(pool, limitarVisibilidade(keys)); };
   toggle(g3.spellEscuridaoMeshes, escSet);   // névoa escura (no chão, sob os peões)
   toggle(g3.spellSilencioMeshes,  silSet);   // véu de silêncio
+  if (g3.spellSilencioBordaMeshes) _overlayShowOnly(g3.spellSilencioBordaMeshes,
+    _bordasDaArea(silSet).filter(b => !visiveis || visiveis.has(b.slice(0, b.lastIndexOf(',')))));
   toggle(g3.spellRangeMeshes,  hl.range);
   const vermelhoAim=!!window._modoDirecaoInstrumento?.previewNota || !!window._acordeTrovejantePreview;
   for(const key in (g3.spellRangeMeshes || {})){
@@ -27398,10 +27410,24 @@ function _desenharSpellHL2D(ctx, exploredSet) {
   const escSet = new Set();
   for (const z of (hl.escuridao || [])) z.lado ? _addQuadrado(z.cx, z.cy, z.lado, escSet) : _addCheb(z.cx, z.cy, z.raio, escSet);
   for (const k of escSet) draw(k, 'rgba(10,6,26,0.62)');
-  // Silêncio 4x4 — véu azul-acinzentado suave.
+  // Silêncio — véu azul com borda, para a área ser lida também no piso claro.
   const silSet = new Set();
   for (const z of (hl.silencio || [])) _addQuadrado(z.cx, z.cy, z.lado, silSet);
-  for (const k of silSet) draw(k, 'rgba(120,140,200,0.26)');
+  for (const k of silSet) draw(k, 'rgba(64,84,190,0.34)');
+  ctx.save();
+  ctx.strokeStyle = 'rgba(70,100,255,0.95)';
+  ctx.lineWidth = Math.max(2, CELL * 0.08);
+  ctx.beginPath();
+  for (const borda of _bordasDaArea(silSet)) {
+    const [bx, by, lado] = borda.split(',');
+    if (exploredSet && !exploredSet.has(`${bx},${by}`)) continue;
+    const x0 = +bx * CELL, y0 = +by * CELL, x1 = x0 + CELL, y1 = y0 + CELL;
+    const [ax, ay, cx, cy] = lado === 'N' ? [x0, y0, x1, y0] : lado === 'S' ? [x0, y1, x1, y1]
+      : lado === 'L' ? [x1, y0, x1, y1] : [x0, y0, x0, y1];
+    ctx.moveTo(ax, ay); ctx.lineTo(cx, cy);
+  }
+  ctx.stroke();
+  ctx.restore();
   const rangeFill=window._modoDirecaoInstrumento?.previewNota || window._acordeTrovejantePreview
     ? AIM_COLORS.blocked.fill : AIM_COLORS.range.fill;
   for (const k of hl.range) draw(k, rangeFill);                  // Nota Cortante/Acorde = área potencial vermelha
@@ -52935,7 +52961,24 @@ function init3D(state){
     new T.MeshBasicMaterial({ color: hex, opacity: op, transparent: true, depthWrite: false }),
     yoff, _ehChao));
   const spellEscuridaoMeshes = _mkSpell(0x0a061a, 0.60, 0.007);   // névoa escura (sob os peões)
-  const spellSilencioMeshes  = _mkSpell(0x7888c8, 0.26, 0.0072);  // véu de silêncio
+  const spellSilencioMeshes  = _mkSpell(0x4054be, 0.34, 0.0072);  // véu de silêncio
+  // Borda da área de silêncio: uma faixa por lado de casa na beirada.
+  const silBordaGeo = new T.PlaneGeometry(1, 0.09).rotateX(-Math.PI / 2);
+  const silBordaMat = new T.MeshBasicMaterial({ color: 0x3a5cff, opacity: 0.95, transparent: true,
+    depthWrite: false, side: T.DoubleSide, toneMapped: false });
+  const spellSilencioBordaMeshes = _mkOverlayPool(key => {
+    const [xs, ys, lado] = key.split(',');
+    const x = +xs, y = +ys;
+    if(!_ehChao(x, y)) return null;
+    const dx = lado === 'L' ? 0.455 : lado === 'O' ? -0.455 : 0;
+    const dz = lado === 'S' ? 0.455 : lado === 'N' ? -0.455 : 0;
+    const m = new T.Mesh(silBordaGeo, silBordaMat);
+    if(dx) m.rotation.y = Math.PI / 2;
+    m.position.set(x + dx, topoSuperficie3D(state, x, y, TH) + 0.016, y + dz);
+    m.visible = false;
+    scene.add(m);
+    return m;
+  });
   // A intensidade das duas camadas de MIRA vem de AIM_COLORS (fonte unica,
   // com a calibragem medida documentada la). As demais sao efeitos do jogo,
   // nao mira, e mantem os proprios valores.
@@ -53964,7 +54007,7 @@ function init3D(state){
     weaponRangeMeshes,
     masterAttackRangeMeshes, masterAttackZoneMeshes, inspectorAttackMeshes, inspectorMoveMeshes, masterFootprintMeshes,
     masterHistoryAttackerMeshes, masterHistoryTargetMeshes,
-    spellRangeMeshes, spellZonaMeshes, spellDoubleMeshes, spellAreaMeshes, spellTargetMeshes, spellReageMeshes, spellReageAlvoMeshes, spellAtingidoMeshes, spellAliadoMeshes, spellLivingFlameBaixoFx, spellEscuridaoMeshes, spellSilencioMeshes, spellFireFx, spellLivingFlameFx,
+    spellRangeMeshes, spellZonaMeshes, spellDoubleMeshes, spellAreaMeshes, spellTargetMeshes, spellReageMeshes, spellReageAlvoMeshes, spellAtingidoMeshes, spellAliadoMeshes, spellLivingFlameBaixoFx, spellEscuridaoMeshes, spellSilencioMeshes, spellSilencioBordaMeshes, spellFireFx, spellLivingFlameFx,
     dustPts, dustVel: _dVel, dustXZ: _dXZ, dustY: _dY,
     dustCount: DUST_N, dustCeil: DUST_CEIL,
     W, H, boardVisualSig, animFrame:null, resizeObs,
