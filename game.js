@@ -1878,6 +1878,37 @@ const CITY_HERO_CARD_OFFSETS = (() => {
   } catch { return new Map(); }
 })();
 
+// Os cartões podem ir para onde o jogador quiser, desde que continuem na tela:
+// `base` é o lugar do cartão sem deslocamento; devolve o deslocamento permitido.
+function _limitarCartaoCidade(base, off, area){
+  const faixa = (v, min, max) => Math.min(Math.max(v, min), Math.max(min, max));
+  return { x: faixa(off.x, area.left - base.left, area.right - base.left - base.width),
+           y: faixa(off.y, area.top - base.top, area.bottom - base.top - base.height) };
+}
+// Desenha o cartão no deslocamento pedido, já limitado à parte visível do mapa.
+function _aplicarPosicaoCartaoCidade(card, off){
+  card.style.transform = '';
+  const base = card.getBoundingClientRect();
+  const quadro = document.getElementById('city-hero-bar')?.parentElement?.getBoundingClientRect();
+  if(!base.width || !quadro?.width) return off;   // tela escondida: o observador repõe depois
+  // O cartão tem `zoom`: 1px de translate vale mais de 1px na tela. Mede-se aqui.
+  card.style.transform = 'translate(100px, 0px)';
+  const escala = (card.getBoundingClientRect().left - base.left) / 100 || 1;
+  const tela = _limitarCartaoCidade(base, { x: off.x * escala, y: off.y * escala }, {
+    left: Math.max(0, quadro.left), top: Math.max(0, quadro.top),
+    right: Math.min(window.innerWidth, quadro.right), bottom: Math.min(window.innerHeight, quadro.bottom) });
+  const p = { x: tela.x === off.x * escala ? off.x : tela.x / escala,
+              y: tela.y === off.y * escala ? off.y : tela.y / escala };
+  card.style.transform = p.x || p.y ? `translate(${p.x}px, ${p.y}px)` : '';
+  return p;
+}
+// A posição salva não muda aqui: se a janela voltar a crescer, o cartão volta a ela.
+function _ajustarCartoesCidade(){
+  document.querySelectorAll('#city-hero-bar .city-hcard[data-pid]').forEach(card =>
+    _aplicarPosicaoCartaoCidade(card, CITY_HERO_CARD_OFFSETS.get(card.getAttribute('data-pid')) || {x:0,y:0}));
+}
+let _observadorCartoesCidade = null;
+
 function _updateCityHeroBar(msg){
   const bar=document.getElementById('city-hero-bar'); if(!bar||!msg) return;
   const gold=msg.players.reduce((s,p)=>s+(p.gold||0),0);
@@ -1910,15 +1941,14 @@ function _updateCityHeroBar(msg){
     : `<div class="city-gold-badge">${t('ui.cidade.badge_ouro', {n: gold})}</div>`);
   bar.querySelectorAll('.city-hcard[data-pid]').forEach(card => {
     const pid0 = card.getAttribute('data-pid');
-    const offset = CITY_HERO_CARD_OFFSETS.get(pid0) || {x:0,y:0};
-    if(offset.x || offset.y) card.style.transform=`translate(${offset.x}px, ${offset.y}px)`;
     card.style.touchAction='none';
     card.style.cursor='grab';
     card.title=t('ui.cidade.card_reposicionar');
     card.onpointerdown = e => {
       if(e.button!==0) return;
       const startX=e.clientX,startY=e.clientY;
-      const startOffset=CITY_HERO_CARD_OFFSETS.get(pid0)||{x:0,y:0};
+      // Parte de onde o cartão está na tela (pode ter sido trazido de volta).
+      const startOffset=_aplicarPosicaoCartaoCidade(card, CITY_HERO_CARD_OFFSETS.get(pid0)||{x:0,y:0});
       let moved=false;
       card.setPointerCapture(e.pointerId);
       card.onpointermove = ev => {
@@ -1927,8 +1957,7 @@ function _updateCityHeroBar(msg){
         }
         if(!moved) return;
         const next={x:startOffset.x+ev.clientX-startX,y:startOffset.y+ev.clientY-startY};
-        CITY_HERO_CARD_OFFSETS.set(pid0,next);
-        card.style.transform=`translate(${next.x}px, ${next.y}px)`;
+        CITY_HERO_CARD_OFFSETS.set(pid0, _aplicarPosicaoCartaoCidade(card, next));
       };
       card.onpointerup = () => {
         card.onpointermove=null; card.onpointerup=null;
@@ -1969,6 +1998,13 @@ function _updateCityHeroBar(msg){
       abrirFichaCidade(pid);
     };
   });
+  // Só agora todos os cartões têm o lugar definitivo na barra.
+  _ajustarCartoesCidade();
+  if(!_observadorCartoesCidade && window.ResizeObserver && bar.parentElement){
+    _observadorCartoesCidade = new ResizeObserver(() => _ajustarCartoesCidade());
+    _observadorCartoesCidade.observe(bar.parentElement);
+    _observadorCartoesCidade.observe(bar);
+  }
 }
 
 function _ouroDisponivelCidade(me){

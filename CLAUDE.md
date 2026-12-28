@@ -2053,6 +2053,10 @@ A janela da Guilda tem abas: **Minha árvore** (especializações exclusivas da 
 
 **Fileira de técnicas exclusivas:** abaixo da árvore da classe (Guilda e H) vêm as técnicas com `classe` própria (`ArvoreHabilidades.exclusivas`), automaticamente; continuam também na aba Técnicas. A raiz de cada coluna usa a arte da habilidade inicial.
 
+### Cartões dos heróis no mapa da cidade ficam na tela (2026-12-28)
+
+Os cartões arrastáveis da cidade (`cityHeroCardOffsets`) são limitados à parte visível do mapa (`_limitarCartaoCidade`) no arrasto, a cada desenho e quando a tela muda de tamanho; um cartão salvo fora da tela volta sozinho. Teste: `node tools/test_cartoes_cidade_na_tela.js`.
+
 ## Visão Geral
 
 ### Rumores (2026-12-18)
