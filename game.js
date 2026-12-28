@@ -18,6 +18,7 @@ const t = (chave, params) => I18N.t(chave, params);
 // imagem correspondente em assets/habilidades.
 const ABILITY_ICON_ASSETS = Object.freeze({
   usar_bola_cristal: 'assets/itens/bola_cristal_clarividencia.png',
+  guarda_maxima: 'assets/habilidades/guarda_maxima.png',
   brutalidade: 'assets/habilidades/brutalidade.png',
   tecnica_mira_perfeita: 'assets/habilidades/mira_perfeita.png',
   tecnica_espirito_indomavel: 'assets/habilidades/espirito_indomavel.png',
@@ -4500,7 +4501,9 @@ function _renderGuild(){
   const view = $('guild-view'); if(!view) return;
   const rolagem = [view.scrollTop, view.querySelector('.guild-arvore')?.scrollLeft || 0];
   const focado = document.activeElement?.dataset?.guildNo;
-  if(_guildAbaAtual === 'tecnicas') view.innerHTML = _secTecnicas(tecs);
+  // As exclusivas da classe já aparecem na árvore dela: aqui ficam só as gerais.
+  const naArvore = new Set(A.exclusivas(catalog, me.class_id).map(i => i.id));
+  if(_guildAbaAtual === 'tecnicas') view.innerHTML = _secTecnicas(tecs.filter(i => !naArvore.has(i.id)));
   else if(_guildAbaAtual === 'lendas' || _guildAbaAtual === 'formulas') view.innerHTML = lista(avulsas);
   else {
     const atual = _guildAbaAtual === 'gerais' ? gerais : arvore;

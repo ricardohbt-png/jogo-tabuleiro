@@ -46,7 +46,7 @@ check('cadeia inclui o que já foi comprado', A.cadeia(por, 'paladino_esplendor'
 check('requisito circular não trava', A.cadeia({ a: { id: 'a', requer: 'b' }, b: { id: 'b', requer: 'a' } }, 'a').length === 2);
 
 console.log('\n[4] Desenho na janela (funções reais do game.js)');
-const { executar } = require(path.join(__dirname, 'js_teste_util.js'));
+const { executar, funcao } = require(path.join(__dirname, 'js_teste_util.js'));
 const fs = require('fs');
 const src = fs.readFileSync(path.join(__dirname, '..', 'game.js'), 'utf8');
 const desenhar = (sel, tem, ouro) => executar(src, ['_guildAcao', '_guildArvoreHtml', '_guildDetalheHtml'], {
@@ -147,6 +147,14 @@ check('com o requisito comprado dá para comprar', e.fila.includes('is-disponive
 e = desenho('tec_redemoinho', ['tecnica_giro', 'tec_redemoinho']);
 check('comprada aparece como possuída', e.fila.includes('is-comprada') && e.det.includes('ui.guilda.possuido'));
 check('as duas árvores (Guilda e H) trazem a fileira', (src.match(/_guildExclusivasHtml\(/g) || []).length >= 3);
+
+console.log('\n[9] Sem repetir entre abas, e Guarda Máxima com arte');
+const render = funcao(src, '_renderGuild');
+check('a aba Técnicas tira as exclusivas, que já estão na árvore',
+  /A\.exclusivas\(catalog, me\.class_id\)/.test(render) && /_secTecnicas\(tecs\.filter\(/.test(render));
+check('Guarda Máxima tem ícone próprio e o arquivo existe',
+  src.includes("guarda_maxima: 'assets/habilidades/guarda_maxima.png'")
+  && fs.existsSync(path.join(__dirname, '..', 'assets', 'habilidades', 'guarda_maxima.png')));
 
 console.log(`\n=== ${pass} passaram, ${fail} falharam ===`);
 process.exit(fail ? 1 : 0);

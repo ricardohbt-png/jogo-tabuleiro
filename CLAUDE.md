@@ -2051,7 +2051,7 @@ A janela da Guilda tem abas: **Minha árvore** (especializações exclusivas da 
 
 **Técnicas no menu H (mesma data):** a fileira **Espaços de técnica** (1, +1 a cada 5 níveis) é o único lugar de equipar: clicar numa técnica solta a põe no 1º livre (com um só espaço, troca), arrastar escolhe o espaço, ✕ retira. A ficha (C) só mostra. `guild_equip` agora vale na cidade **e na masmorra fora de combate** (`_combate_na_masmorra`, mesmo critério de `_autoTurnCombatActive`); uma técnica ocupa um espaço só e sair do espaço a desarma. Testes: `tools/test_tecnicas_no_h.py` e `tools/test_tecnicas_no_h_cliente.js`.
 
-**Fileira de técnicas exclusivas:** abaixo da árvore da classe (Guilda e H) vêm as técnicas com `classe` própria (`ArvoreHabilidades.exclusivas`), automaticamente; continuam também na aba Técnicas. A raiz de cada coluna usa a arte da habilidade inicial.
+**Fileira de técnicas exclusivas:** abaixo da árvore da classe (Guilda e H) vêm as técnicas com `classe` própria (`ArvoreHabilidades.exclusivas`), automaticamente, e **saem da aba Técnicas** para não repetir. Ícone da Guarda Máxima: `tools/create_icone_guarda_maxima.py`. A raiz de cada coluna usa a arte da habilidade inicial.
 
 ## Visão Geral
 
