@@ -3209,6 +3209,9 @@ const GS = (() => {
   function tornarPermanente(animadoId, heroi) {
     send({ type: 'tornar_permanente', animado_id: animadoId, heroi });
   }
+  function banqueteOssos(animadoId) {
+    send({ type: 'banquete_ossos', animado_id: animadoId });
+  }
   function atacarAnimado(animadoId, targetId, targetPos) {
     const msg = { type: 'atacar_animado', animado_id: animadoId, target_id: targetId };
     if (Array.isArray(targetPos)) msg.target_pos = targetPos.slice(0, 2);
@@ -5715,6 +5718,7 @@ const GS = (() => {
     atacarAnimado,
     dispensarAnimado,
     tornarPermanente,
+    banqueteOssos,
     alterarAlturaServo,
     usarHabilidadeAnimado,
     moverPrisioneiro,
