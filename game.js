@@ -4319,7 +4319,7 @@ document.addEventListener('keydown', (e) => {
 // ■  GUILDA DOS HERÓIS (Fase 0) — compra de especializações e técnicas
 //    Overlay próprio (#guild-modal) criado sob demanda. A compra vai pelo
 //    servidor (GS.guildBuy → guild_buy) e o city_state re-broadcast reabre/
-//    re-renderiza o painel. Equipar técnica é feito na FICHA (não aqui).
+//    re-renderiza o painel. Equipar técnica é feito no menu H (não aqui).
 // ═══════════════════════════════════════════════════════════════════════════
 // A janela tem abas: a árvore do herói, a dos aprimoramentos gerais, as técnicas
 // (por recarga) e, para Bardo e Ladino, a coleção avulsa (Lendas/Fórmulas).
@@ -4377,7 +4377,11 @@ function _guildArvoreHtml(arvore, catalog, owned, me, sel = _guildSel, escolher 
     nos += `<div class="guild-col-tit" style="left:${8 + x * _GUILD_COL}px">${_rotulo(c.id, 'ui.arvore.col', c.id)}</div>`;
     if(!c.base) return;
     const raiz = { x: 12 + x * _GUILD_COL, y: _GUILD_TOPO };
-    nos += `<div class="guild-no is-raiz" style="left:${raiz.x}px;top:${raiz.y}px"><span class="guild-no-ic">★</span><span class="guild-no-nome">${t('ui.arvore.inicial')}</span></div>`;
+    // A raiz é a habilidade que o herói já tem, com a arte dela.
+    const idBase = A.habilidadeDaColuna(c.id);
+    const skill = (me.skills || []).find(h => h.id === idBase);
+    const nomeBase = skill?.name || _rotulo(c.id, 'ui.arvore.col', c.id);
+    nos += `<div class="guild-no is-raiz" style="left:${raiz.x}px;top:${raiz.y}px" title="${_esc(nomeBase)}"><span class="guild-no-ic">${abilityIconHtml({id: idBase}, skill?.icon || '✦')}</span><span class="guild-no-nome">${t('ui.arvore.inicial')}</span></div>`;
     fios += fio(raiz, pos[c.nos[0].id], 'is-base', '', c.nos[0].id);
   });
   for(const id in pos){
@@ -4393,17 +4397,34 @@ function _guildArvoreHtml(arvore, catalog, owned, me, sel = _guildSel, escolher 
     <svg width="${largura}" height="${altura}">${fios}</svg>${nos}</div></div>`;
 }
 
+function _guildExclusivasHtml(catalog, owned, me, sel = _guildSel, escolher = '_guildEscolher'){
+  const A = window.ArvoreHabilidades;
+  const lista = A.exclusivas(catalog, me.class_id);
+  if(!lista.length) return '';
+  const tem = [...(owned.especializacoes || []), ...(owned.tecnicas || [])];
+  const nos = lista.map(item => {
+    const estado = A.estado(item, tem, me.level);
+    const rodape = estado === 'comprada' ? '✓' : `${estado === 'bloqueada' ? '🔒 ' : ''}${item.preco} 💰`;
+    return `<button type="button" class="guild-no is-solto is-${estado}${sel === item.id ? ' is-sel' : ''}" data-guild-no="${item.id}"
+      onclick="${escolher}('${item.id}')" aria-label="${_esc(item.nome)}">
+      <span class="guild-no-ic">${abilityIconHtml(item, item.icon||'✨')}</span>
+      <span class="guild-no-nome">${item.nome}</span><span class="guild-no-preco">${rodape}</span></button>`;
+  }).join('');
+  return `<h3 class="guild-excl-tit">${t('ui.arvore.exclusivas')}</h3><div class="guild-exclusivas">${nos}</div>`;
+}
+
 function _guildDetalheHtml(catalog, owned, me, sel = _guildSel, comprar = true){
   const A = window.ArvoreHabilidades;
   const por = A.indice(catalog), item = por[sel];
   if(!item) return `<aside class="guild-detalhe is-vazio"><p>${t('ui.arvore.dica')}</p></aside>`;
-  const tem = owned.especializacoes || [];
+  const tem = [...(owned.especializacoes || []), ...(owned.tecnicas || [])];
   const exige = A.requisitos(item).map(r => `${tem.includes(r) ? '✓' : '✗'} ${(por[r]||{}).nome || r}`);
   const abre = A.abre(catalog, item.id).map(i => i.nome);
   const passos = A.caminho(por, item.id, tem);
   return `<aside class="guild-detalhe">
     <div class="guild-detalhe-tit"><span class="gi-icon">${abilityIconHtml(item, item.icon||'✨')}</span><b>${item.nome}</b></div>
     <p>${item.desc||''}</p>
+    ${item.categoria === 'tecnica' ? `<p class="guild-detalhe-custo">${item.custo_fome ? `🍖 ${item.custo_fome} ` : ''}${item.custo_sede ? `💧 ${item.custo_sede} ` : ''}${item.recarga_rodadas ? `⏱️ ${item.recarga_rodadas}r · ` : ''}${t('ui.arvore.ocupa_espaco')}</p>` : ''}
     ${exige.length ? `<p><b>${t('ui.arvore.exige')}</b> ${exige.join(' · ')}</p>` : ''}
     ${abre.length ? `<p><b>${t('ui.arvore.abre')}</b> ${abre.join(', ')}</p>` : ''}
     ${passos.ids.length > 1 ? `<p><b>${t('ui.arvore.caminho', {ouro: passos.total})}</b></p>
@@ -4491,6 +4512,7 @@ function _renderGuild(){
     view.innerHTML = `<div class="guild-resumo">${resumo}</div>
       <div class="guild-painel"><div class="guild-painel-arvore">
         ${_guildArvoreHtml(atual, catalog, owned, me)}
+        ${_guildAbaAtual === 'arvore' ? _guildExclusivasHtml(catalog, owned, me) : ''}
         ${atual.fora.length ? lista(atual.fora) : ''}
       </div>${_guildDetalheHtml(catalog, owned, me)}</div>`;
   }
@@ -35603,57 +35625,24 @@ function renderFichaCidadeBody(panel, player, editable){
     body.appendChild(magicBtn);
   }
 
-  // ── Técnica da Guilda (Fase 0) — equipar no 4º slot (só o próprio herói, na cidade) ──
+  // ── Técnicas da Guilda equipadas (a troca é feita no menu de habilidades, H) ──
+  const catalog = GS.guildCatalogFor(player.class_id);
+  const equipadas = (GS.guildEquipOf(player.id).tecnicas || []).filter(Boolean)
+    .map(id => (catalog.find(x => x.id === id) || {}).nome || id);
+  const tecTitle = document.createElement('div');
+  tecTitle.className = 'section-title'; tecTitle.style.marginTop = '4px';
+  tecTitle.textContent = t('ui.ficha.tecnica_guilda');
+  body.appendChild(tecTitle);
+  const tecLista = document.createElement('div');
+  tecLista.className = 'guild-equip-lista';
+  tecLista.textContent = equipadas.length ? equipadas.join(' · ') : t('ui.ficha.nenhuma_tecnica');
+  body.appendChild(tecLista);
   if(editable){
-    const owned   = (GS.guildOwnedOf(player.id).tecnicas) || [];
-    const eq      = GS.guildEquipOf(player.id);
-    const catalog = GS.guildCatalogFor(player.class_id);
-    const nomeDe = id => { const c = catalog.find(x => x.id === id); return c ? c.nome : id; };
-    const isEx = () => false; // todas as técnicas usam os slots genéricos
-
-    const mkSelect = (slotKey, cur, filtro, labelVazio) => {
-      const sel = document.createElement('select');
-      sel.className = 'guild-equip-sel';
-      const optVazio = new Option(labelVazio, '');
-      if(!cur) optVazio.selected = true;
-      sel.appendChild(optVazio);
-      owned.filter(filtro).forEach(id => {
-        const o = new Option(nomeDe(id), id);
-        if(id === cur) o.selected = true;
-        sel.appendChild(o);
-      });
-      sel.onchange = () => GS.guildEquip(slotKey, sel.value || null);
-      return sel;
-    };
-
-    const tecTitle = document.createElement('div');
-    tecTitle.className = 'section-title'; tecTitle.style.marginTop = '4px';
-    tecTitle.textContent = t('ui.ficha.tecnica_guilda');
-    body.appendChild(tecTitle);
-    body.appendChild(mkSelect('tecnica', eq.tecnica, id => !isEx(id), t('ui.ficha.nenhuma_tecnica')));
-
-    if(false && (player.class_id === 'mage' || player.class_id === 'cleric')){
-      const exTitle = document.createElement('div');
-      exTitle.className = 'section-title'; exTitle.style.marginTop = '4px';
-      exTitle.textContent = t('ui.ficha.tecnica_exclusiva');
-      body.appendChild(exTitle);
-      body.appendChild(mkSelect('tecnica_exclusiva', eq.tecnica_exclusiva, id => isEx(id), t('ui.ficha.nenhuma_exclusiva')));
-    }
-
-    (eq.tecnicas || []).slice(1).forEach((cur, indice) => {
-      const tituloExtra = document.createElement('div');
-      tituloExtra.className = 'section-title'; tituloExtra.style.marginTop = '4px';
-      tituloExtra.textContent = t('ui.ficha.tecnica_guilda_n', {n:indice + 2});
-      body.appendChild(tituloExtra);
-      body.appendChild(mkSelect(`tecnica_${indice + 1}`, cur, () => true, t('ui.ficha.nenhuma_tecnica')));
-    });
-
-    if(!owned.length){
-      const hint = document.createElement('div');
-      hint.className = 'guild-empty'; hint.style.padding = '2px 2px 0';
-      hint.textContent = t('ui.ficha.compre_tecnicas');
-      body.appendChild(hint);
-    }
+    const hint = document.createElement('div');
+    hint.className = 'guild-empty'; hint.style.padding = '2px 2px 0';
+    hint.textContent = (GS.guildOwnedOf(player.id).tecnicas || []).length
+      ? t('ui.ficha.trocar_tecnicas_no_h') : t('ui.ficha.compre_tecnicas');
+    body.appendChild(hint);
   }
 }
 
@@ -37044,6 +37033,62 @@ function _menuHabDetalheHtml(h){
     <p>${h.description || h.desc || t('ui.habilidade.sem_descricao')}</p>`;
 }
 
+// ── Espaços de técnica (menu H) ─────────────────────────────────────────────
+// 1 espaço no nível 1 e mais um nos níveis 5, 10, 15... (espelho do servidor).
+// Trocar vale na cidade ou na masmorra sem combate; o servidor confere.
+function _mhEspacos(player){
+  const total = 1 + Math.floor((Number(player.level) || 1) / 5);
+  const atuais = GS.guildEquipOf(player.id).tecnicas || [];
+  return Array.from({length: total}, (_, i) => atuais[i] || null);
+}
+function _mhChave(i){ return i ? `tecnica_${i}` : 'tecnica'; }
+function _mhPodeTrocarTecnicas(pid){
+  if(pid !== GS.myPid) return false;
+  if(GS.cityState) return true;
+  return GS.gameState?.phase === 'playing' && !_autoTurnCombatActive(GS.gameState);
+}
+function _mhEspacosHtml(player, catalog){
+  const editavel = _mhPodeTrocarTecnicas(player.id);
+  const espacos = _mhEspacos(player);
+  const cheios = espacos.map((id, i) => {
+    const item = id && catalog.find(c => c.id === id);
+    const soltar = editavel ? ` ondragover="event.preventDefault(); this.classList.add('drop-hover')" ondragleave="this.classList.remove('drop-hover')" ondrop="_mhSoltarTecnica(event,${i})"` : '';
+    if(!item) return `<div class="mh-espaco is-vazio"${soltar}><span>${t('ui.habilidade.espaco_vazio')}</span></div>`;
+    return `<div class="mh-espaco is-cheio"${soltar}><span class="mh-icon">${abilityIconHtml(item, item.icon || item.icone || '⚔️')}</span>
+      <b>${item.nome}</b>${editavel ? `<button type="button" onclick="_mhTirarTecnica(${i})" aria-label="${_esc(t('ui.habilidade.retirar'))}">✕</button>` : ''}</div>`;
+  }).join('');
+  const dica = editavel ? t('ui.habilidade.dica_espacos') : t('ui.habilidade.espacos_em_combate');
+  return `<section class="mh-section"><h3>${t('ui.habilidade.sec_espacos')}</h3>
+    <div class="mh-espacos">${cheios}<div class="mh-espaco is-trancado"><span>🔒 ${t('ui.habilidade.espaco_trancado', {nivel: espacos.length * 5})}</span></div></div>
+    <p class="mh-empty">${dica}</p></section>`;
+}
+function _mhEquiparTecnica(id){
+  const player = _playerMenuMagias(window._menuHabPid);
+  if(!player || !_mhPodeTrocarTecnicas(player.id)) return;
+  const espacos = _mhEspacos(player);
+  let livre = espacos.indexOf(null);
+  if(livre < 0 && espacos.length === 1) livre = 0;
+  if(livre < 0){ toast(t('ui.habilidade.espacos_cheios'), 'var(--gold)'); return; }
+  GS.guildEquip(_mhChave(livre), id);
+}
+function _mhTirarTecnica(i){ GS.guildEquip(_mhChave(i), null); }
+function _mhSoltarTecnica(ev, i){
+  ev.preventDefault(); ev.currentTarget.classList.remove('drop-hover');
+  let dado = null;
+  try{ dado = JSON.parse(ev.dataTransfer.getData('application/x-lfh-shortcut') || ev.dataTransfer.getData('text/shortcut')); }catch(_e){}
+  const minhas = GS.guildOwnedOf(window._menuHabPid).tecnicas || [];
+  if(dado && minhas.includes(dado.id)) GS.guildEquip(_mhChave(i), dado.id);
+}
+// O menu aberto acompanha o que muda por fora dele (equipar, começar combate).
+function _mhAssinatura(pid){
+  return JSON.stringify([pid, GS.guildEquipOf(pid).tecnicas, GS.guildOwnedOf(pid), _mhPodeTrocarTecnicas(pid)]);
+}
+function _mhSincronizarMenu(){
+  const overlay = document.getElementById('menu-habilidades-overlay');
+  if(!overlay?.classList.contains('open') || !overlay.querySelector('.guild-tabs')) return;
+  if(_mhAssinatura(window._menuHabPid) !== window._menuHabAssinatura) abrirMenuHabilidades(window._menuHabPid);
+}
+
 function abrirMenuHabilidades(pid){
   const player = _playerMenuMagias(pid);
   if(!player){ toast(t('ui.habilidade.ficha_indisponivel')); return; }
@@ -37060,6 +37105,7 @@ function abrirMenuHabilidades(pid){
   }
   if(!overlay.classList.contains('open')){ _menuHabAba = 'usar'; _menuHabSel = null; }
   window._menuHabPid = pid;
+  window._menuHabAssinatura = _mhAssinatura(pid);
   const owned = GS.guildOwnedOf(pid);
   const equip = GS.guildEquipOf(pid);
   const catalog = GS.guildCatalogFor(player.class_id) || [];
@@ -37182,13 +37228,14 @@ function abrirMenuHabilidades(pid){
       : !guilda && podeAgir ? `onclick="ativarHabilidadeDoMenu('${h.id}')"`
       : comboGuilda && podeAgir ? `onclick="iniciarComboGuerreiroMenu(${h.id === 'guerreiro_mestre_combate' ? 3 : 2})"`
       : tecelagemGuilda && podeAgir ? `onclick="iniciarTecelagemArcanaMenu(${h.id === 'mago_tecelagem_3' ? 3 : 2})"`
-      : tecnicaAtivavel && podeAgir ? `onclick="ativarTecnicaGuildaDoMenu('${h.id}')"` : '';
+      : tecnicaAtivavel && podeAgir ? `onclick="ativarTecnicaGuildaDoMenu('${h.id}')"`
+      : guilda && h.categoria === 'tecnica' && !equipada && _mhPodeTrocarTecnicas(pid) ? `onclick="_mhEquiparTecnica('${h.id}')"` : '';
     const gamepadAction = onclick ? 'data-gamepad-action="activate" role="button"' : '';
     const shortcutSource = guilda && h.categoria === 'tecnica' ? 'technique' : 'skill';
     const dragShortcut = ` draggable="true" data-shortcut-kind="skill" data-shortcut-source="${shortcutSource}" data-shortcut-id="${_esc(h.id)}" data-guia="hud:atalho_habilidade_${_esc(h.id)}"`;
-    const solta = guilda && h.categoria === 'tecnica' && !h.automatica && !equipada;
+    const solta = guilda && h.categoria === 'tecnica' && !equipada;
     const nota = equipada ? t('ui.magia.equipada_i') : pendente ? t('ui.magia.preparada_i') : solta ? t('ui.habilidade.nao_equipada') : '';
-    return `<div class="mh-card ${chip ? 'mh-chip' : 'mh-tile'}${guilda ? ' mh-guild' : ''}${onclick ? ' mh-acionavel' : ''}${selecionada || pendente ? ' mh-selected' : ''}${restante > 0 ? ' mh-cooldown' : ''}${solta ? ' mh-solta' : ''}" data-skill-id="${h.id}" ${onclick} ${gamepadAction} tabindex="0" aria-label="${_esc(nome)}"${dragShortcut}
+    return `<div class="mh-card ${chip ? 'mh-chip' : 'mh-tile'}${guilda ? ' mh-guild' : ''}${onclick ? (solta ? ' mh-equipavel' : ' mh-acionavel') : ''}${selecionada || pendente ? ' mh-selected' : ''}${restante > 0 ? ' mh-cooldown' : ''}${solta ? ' mh-solta' : ''}" data-skill-id="${h.id}" ${onclick} ${gamepadAction} tabindex="0" aria-label="${_esc(nome)}"${dragShortcut}
       onmouseenter="mostrarTooltipMenuHabilidade(event,'${h.id}')" onfocus="mostrarTooltipMenuHabilidade(event,'${h.id}')">
       <span class="mh-icon">${abilityIconHtml(h, h.icon || h.icone || '⚔️')}${restante > 0 ? `<strong class="mh-cooldown-badge">${restante}</strong>` : ''}</span>
       <b>${nome}</b>${chip ? '' : `${custo(h) ? `<em class="mh-cost">${custo(h)}</em>` : ''}${_acaoEtiquetaHTML(ehPassiva(h) ? 'passiva' : h)}`}${nota ? `<i>${nota}</i>` : ''}
@@ -37221,6 +37268,7 @@ function abrirMenuHabilidades(pid){
     const classe = A.montar(catalog, player.class_id), gerais = A.montar(catalog, null);
     corpo = `<div class="guild-painel"><div class="guild-painel-arvore">
         ${_guildArvoreHtml(classe, catalog, owned, player, _menuHabSel, '_menuHabEscolher')}
+        ${_guildExclusivasHtml(catalog, owned, player, _menuHabSel, '_menuHabEscolher')}
         <h3>${t('ui.guilda.aba_gerais')}</h3>
         ${_guildArvoreHtml(gerais, catalog, owned, player, _menuHabSel, '_menuHabEscolher')}
       </div>${_guildDetalheHtml(catalog, owned, player, _menuHabSel, false)}</div>`;
@@ -37228,6 +37276,7 @@ function abrirMenuHabilidades(pid){
     corpo = `${_renderAcoesExplicacaoHTML()}
       <div class="guild-painel"><div class="mh-usar">
         ${secao(t('ui.habilidade.sec_ativas'), habilidadesAtivas.map(h => familia(h, false)).join(''), t('ui.habilidade.sem_ativas'))}
+        ${_mhEspacosHtml(player, catalog)}
         ${secao(t('ui.guilda.tecnicas_caixa'), tecnicas.map(h => card(h, true)).join(''), t('ui.habilidade.sem_tecnicas'))}
         ${secao(t('ui.habilidade.sec_passivas'), passivasHtml, t('ui.habilidade.sem_passivas'))}
         ${colecoesHtml}
@@ -64535,6 +64584,7 @@ GS.on('cityState', msg => {
   // Painel da Guilda aberto → re-renderiza (compra recém-concluída atualiza saldo/estado).
   const _gm = $('guild-modal');
   if(_gm && _gm.classList.contains('open')) _renderGuild();
+  _mhSincronizarMenu();
   const execucaoTour = msg.tutorial?.tour_cidade_id || null;
   const iniciarTourTutorial = !!execucaoTour || (vindoDaMasmorra && _cidadeTourPendenteDoTutorial);
   if(iniciarTourTutorial) _cidadeTourPendenteDoTutorial = false;
@@ -64794,6 +64844,7 @@ function _atualizarFichaFab(){
 if(_fpsMostrar) _setFpsMostrar(true);
 
 GS.on('gameState', msg => {
+  queueMicrotask(_mhSincronizarMenu);   // depois de o estado ser desenhado
   _avisarCondicoesMestre(msg);
   const _votoPrompt = document.getElementById('voto-guardiao-overlay');
   if(_votoPrompt && msg?.current_turn != null

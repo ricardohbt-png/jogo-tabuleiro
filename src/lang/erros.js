@@ -1829,9 +1829,9 @@ window.LANG_ERROS = {
     "en": "Not enough slots — {necessarios} needed, {disponiveis} available.",
     "pt": "Slots insuficientes — {necessarios} necessários, {disponiveis} disponíveis."
   },
-  "erro.so_e_possivel_equipar_tecnicas_na_cidade": {
-    "en": "Techniques can only be equipped in town.",
-    "pt": "Só é possível equipar técnicas na cidade."
+  "erro.tecnicas_so_fora_de_combate": {
+    "en": "Techniques can only be swapped out of combat.",
+    "pt": "Só dá para trocar técnicas fora de combate."
   },
   "erro.so_e_possivel_sair_no_seu_turno": {
     "en": "You can only leave on your turn.",

@@ -1137,6 +1137,8 @@ input:focus { outline: none; border-color: var(--gold); }
             color: var(--text); font-family: inherit; line-height: 1.15; cursor: pointer; }
 .guild-no-ic { font-size: 1.45rem; line-height: 30px; height: 30px; }
 .guild-no-ic .ability-icon { width: 30px; height: 30px; margin: 0; }
+.guild-no.is-raiz .guild-no-ic { height: 52px; line-height: 52px; font-size: 2rem; }
+.guild-no.is-raiz .guild-no-ic .ability-icon { width: 52px; height: 52px; border-radius: 50%; }
 .guild-no-nome { font-size: .7rem; font-weight: bold; }
 .guild-no-preco { margin-top: auto; font-size: .68rem; color: var(--text2); }
 .guild-no.is-comprada { background: #3a2c10; border-color: var(--gold); }
@@ -1148,6 +1150,9 @@ input:focus { outline: none; border-color: var(--gold); }
 .guild-no.is-caminho { border-color: #fff3c4; }
 .guild-no.is-sel { outline: 3px solid #fff3c4; outline-offset: 2px; }
 .guild-no.is-raiz { justify-content: center; border-color: var(--gold); border-radius: 45px; cursor: default; color: var(--gold); }
+.guild-excl-tit { margin: 6px 0 0; color: var(--gold); font-size: .86rem; letter-spacing: 1px; }
+.guild-exclusivas { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; }
+.guild-no.is-solto { position: static; }
 .guild-detalhe { position: sticky; top: 0; background: var(--bg3); border: 1px solid var(--border);
                  border-radius: var(--radius); padding: 12px; font-size: .86rem; line-height: 1.45;
                  max-height: 60vh; overflow-y: auto; }
@@ -1185,10 +1190,16 @@ input:focus { outline: none; border-color: var(--gold); }
 /* Técnica equipada no HUD (4º slot) + seletor de equipar na ficha */
 .skill-btn.guild-tec { border-color: var(--gold); }
 .skill-btn.guild-tec.skill-cooldown { opacity: .6; }
-.guild-equip-sel { width: 100%; padding: 5px 8px; background: var(--bg3); color: var(--text);
-                   border: 1px solid var(--border2); border-radius: var(--radius);
-                   font-family: inherit; font-size: .8rem; cursor: pointer; }
-.guild-equip-sel:hover { border-color: var(--gold); }
+.guild-equip-lista { padding: 4px 2px; color: var(--text); font-size: .86rem; }
+.mh-espacos{display:flex;flex-wrap:wrap;gap:8px;}
+.mh-espaco{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:104px;min-height:96px;
+  box-sizing:border-box;padding:6px;border:2px dashed rgba(200,169,81,.45);border-radius:10px;text-align:center;font-size:11px;color:#b7ac9a;}
+.mh-espaco.is-cheio{border-style:solid;border-color:#c8a951;color:#f0e8dc;}
+.mh-espaco.is-cheio .mh-icon{width:46px;height:46px;border:none;background:none;}
+.mh-espaco.is-cheio .mh-icon .ability-icon{width:42px;height:42px;}
+.mh-espaco.is-trancado{opacity:.55;}
+.mh-espaco.drop-hover{background:rgba(200,169,81,.18);border-color:#f0d98a;}
+.mh-espaco>button{position:absolute;top:2px;right:2px;min-width:26px;min-height:26px;background:none;border:none;color:#e0c777;cursor:pointer;}
 
 /* ── 3D View Controls ── */
 #view-3d-ctrls  { display:flex; align-items:center; gap:6px; margin-left:auto; flex-shrink:0; }
@@ -1945,7 +1956,7 @@ input:focus { outline: none; border-color: var(--gold); }
 .mh-chip>i{display:none;}
 .mh-chip .mh-icon{width:34px;height:34px;border-radius:50%;font-size:17px;}
 .mh-chip .mh-icon .ability-icon{width:28px;height:28px;border-radius:50%;}
-.mh-card.mh-acionavel{cursor:pointer;}
+.mh-card.mh-acionavel,.mh-card.mh-equipavel{cursor:pointer;}
 .mh-card.mh-acionavel .mh-icon{border-color:#2ecc71;box-shadow:0 0 8px rgba(46,204,113,.35);}
 .mh-card:hover{background:rgba(200,169,81,.12);}
 .mh-card:focus-visible{outline:2px solid #f0d98a;outline-offset:2px;}

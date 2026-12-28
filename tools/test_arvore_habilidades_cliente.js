@@ -118,5 +118,35 @@ h = menu('arvore', 'paladino_luz_3');
 check('aba Árvore mostra a árvore e o detalhe, sem comprar',
   h.includes('data-guild-no="paladino_luz_3"') && h.includes('_menuHabEscolher(') && !h.includes('guild-buy') && !h.includes('GS.guildBuy'));
 
+console.log('\n[7] A habilidade inicial usa a arte dela');
+const comArte = executar(src, ['_guildArvoreHtml'], { window: { ArvoreHabilidades: A }, _GUILD_COL: 104, _GUILD_LIN: 124,
+  _GUILD_TOPO: 46, _guildSel: null, t: k => k, _rotulo: id => id, _esc: String,
+  abilityIconHtml: (h, reserva) => h.id === 'guerreiro_luz' ? '<img data-arte="guerreiro_luz">' : reserva }).api
+  ._guildArvoreHtml(A.montar(catalogo, 'paladin'), catalogo, { especializacoes: [] }, { skills: [] });
+check('a raiz mostra o ícone da habilidade, sem a estrela', /is-raiz[\s\S]*?data-arte="guerreiro_luz"/.test(comArte) && !comArte.includes('★'));
+
+console.log('\n[8] Fileira de técnicas exclusivas');
+const tec = (id, classe, extra) => Object.assign({ id, classe, categoria: 'tecnica', nome: id, preco: 200, recarga_rodadas: 5 }, extra || {});
+const comTec = catalogo.concat([tec('tecnica_giro', null), tec('tec_redemoinho', 'warrior', { requer: 'tecnica_giro', recarga_rodadas: 6 }),
+  tec('tec_magia', ['mage', 'cleric']), tec('guarda', 'paladin', { recarga_rodadas: 0 })]);
+const ids = c => A.exclusivas(comTec, c).map(i => i.id).join();
+check('só as da classe, inclusive as de duas classes; as gerais ficam fora',
+  ids('paladin') === 'guarda' && ids('mage') === 'tec_magia' && ids('cleric') === 'tec_magia' && ids('warrior') === 'tec_redemoinho' && ids('bard') === '');
+const desenho = (sel, donas) => {
+  const r = executar(src, ['_guildExclusivasHtml', '_guildDetalheHtml', '_guildAcao'], { window: { ArvoreHabilidades: A },
+    _guildSel: sel, t: (k, p) => k + (p ? JSON.stringify(p) : ''), _esc: String, abilityIconHtml: () => '',
+    _ouroDisponivelCidade: () => 999, GS: { guildCatalogFor: () => comTec } }).api;
+  const owned = { especializacoes: [], tecnicas: donas }, me = { class_id: 'warrior', level: 5 };
+  return { fila: r._guildExclusivasHtml(comTec, owned, me), det: r._guildDetalheHtml(comTec, owned, me) };
+};
+let e = desenho('tec_redemoinho', []);
+check('a fileira mostra a exclusiva, bloqueada sem o requisito', /is-bloqueada is-sel[^>]*data-guild-no="tec_redemoinho"/.test(e.fila));
+check('o detalhe cita a técnica exigida e o caminho', e.det.includes('tecnica_giro') && e.det.includes('ui.arvore.caminho{"ouro":400}') && e.det.includes('ui.arvore.ocupa_espaco'));
+e = desenho('tec_redemoinho', ['tecnica_giro']);
+check('com o requisito comprado dá para comprar', e.fila.includes('is-disponivel') && e.det.includes("GS.guildBuy('tec_redemoinho')"));
+e = desenho('tec_redemoinho', ['tecnica_giro', 'tec_redemoinho']);
+check('comprada aparece como possuída', e.fila.includes('is-comprada') && e.det.includes('ui.guilda.possuido'));
+check('as duas árvores (Guilda e H) trazem a fileira', (src.match(/_guildExclusivasHtml\(/g) || []).length >= 3);
+
 console.log(`\n=== ${pass} passaram, ${fail} falharam ===`);
 process.exit(fail ? 1 : 0);
