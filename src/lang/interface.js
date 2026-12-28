@@ -3605,13 +3605,281 @@ window.LANG_INTERFACE = {
     "en": "Sight",
     "pt": "Visão"
   },
+  "ui.guilda.aba_arvore": {
+    "pt": "Minha árvore",
+    "en": "My tree"
+  },
+  "ui.guilda.aba_gerais": {
+    "pt": "Gerais",
+    "en": "General"
+  },
+  "ui.guilda.aba_lendas": {
+    "pt": "Lendas",
+    "en": "Legends"
+  },
+  "ui.guilda.aba_formulas": {
+    "pt": "Fórmulas",
+    "en": "Formulas"
+  },
+  "ui.arvore.inicial": {
+    "pt": "Inicial",
+    "en": "Starting"
+  },
+  "ui.arvore.dica": {
+    "pt": "Toque numa habilidade para ver o que ela faz, o que exige e comprar. Dourado: comprada. Verde: disponível. Tracejado: falta um requisito.",
+    "en": "Tap a skill to see what it does, what it requires, and to buy it. Gold: owned. Green: available. Dashed: a requirement is missing."
+  },
+  "ui.arvore.resumo": {
+    "pt": "{tem} de {total} compradas · árvore completa: {ouro} 💰",
+    "en": "{tem} of {total} bought · full tree: {ouro} 💰"
+  },
+  "ui.arvore.exige": {
+    "pt": "Exige:",
+    "en": "Requires:"
+  },
+  "ui.arvore.abre": {
+    "pt": "Abre:",
+    "en": "Unlocks:"
+  },
+  "ui.arvore.caminho": {
+    "pt": "Caminho até aqui: {ouro} 💰",
+    "en": "Path to get here: {ouro} 💰"
+  },
+  "ui.arvore.col.folego": {
+    "pt": "Fôlego",
+    "en": "Second Wind"
+  },
+  "ui.arvore.col.alcateia": {
+    "pt": "Alcateia",
+    "en": "Pack"
+  },
+  "ui.arvore.col.combate": {
+    "pt": "Combate",
+    "en": "Combat"
+  },
+  "ui.arvore.col.mira": {
+    "pt": "Mira Certeira",
+    "en": "Sure Aim"
+  },
+  "ui.arvore.col.golpe": {
+    "pt": "Golpe Devastador",
+    "en": "Devastating Blow"
+  },
+  "ui.arvore.col.furia": {
+    "pt": "Fúria Berserker",
+    "en": "Berserker Fury"
+  },
+  "ui.arvore.col.calor": {
+    "pt": "Calor da Batalha",
+    "en": "Heat of Battle"
+  },
+  "ui.arvore.col.sede": {
+    "pt": "Sede de Batalha",
+    "en": "Battle Thirst"
+  },
+  "ui.arvore.col.triunfo": {
+    "pt": "Triunfo",
+    "en": "Triumph"
+  },
+  "ui.arvore.col.tecelagem": {
+    "pt": "Tecelagem",
+    "en": "Weaving"
+  },
+  "ui.arvore.col.fortalecer": {
+    "pt": "Fortalecer",
+    "en": "Empower"
+  },
+  "ui.arvore.col.aprimorar": {
+    "pt": "Aprimorar",
+    "en": "Heighten"
+  },
+  "ui.arvore.col.estender": {
+    "pt": "Estender",
+    "en": "Extend"
+  },
+  "ui.arvore.col.banquete": {
+    "pt": "Banquete",
+    "en": "Feast"
+  },
+  "ui.arvore.col.pacto": {
+    "pt": "Pacto Austero",
+    "en": "Austere Pact"
+  },
+  "ui.arvore.col.reviver": {
+    "pt": "Reviver os Mortos",
+    "en": "Raise the Dead"
+  },
+  "ui.arvore.col.legiao": {
+    "pt": "Legião Sombria",
+    "en": "Dark Legion"
+  },
+  "ui.arvore.col.dominio": {
+    "pt": "Domínio da Morte",
+    "en": "Mastery of Death"
+  },
+  "ui.arvore.col.comandante": {
+    "pt": "Comandante",
+    "en": "Commander"
+  },
+  "ui.arvore.col.cura": {
+    "pt": "Cura",
+    "en": "Heal"
+  },
+  "ui.arvore.col.massa": {
+    "pt": "Cura em Massa",
+    "en": "Mass Heal"
+  },
+  "ui.arvore.col.aura": {
+    "pt": "Aura Sagrada",
+    "en": "Holy Aura"
+  },
+  "ui.arvore.col.purificacao": {
+    "pt": "Purificação",
+    "en": "Purification"
+  },
+  "ui.arvore.col.ressurreicao": {
+    "pt": "Ressurreição",
+    "en": "Resurrection"
+  },
+  "ui.arvore.col.elementais": {
+    "pt": "Elementais",
+    "en": "Elementals"
+  },
+  "ui.arvore.col.imposicao": {
+    "pt": "Imposição das Mãos",
+    "en": "Lay on Hands"
+  },
+  "ui.arvore.col.bravura": {
+    "pt": "Bravura",
+    "en": "Bravery"
+  },
+  "ui.arvore.col.golpe_sagrado": {
+    "pt": "Golpe Sagrado",
+    "en": "Holy Strike"
+  },
+  "ui.arvore.col.juizo": {
+    "pt": "Juízo Solar",
+    "en": "Solar Judgment"
+  },
+  "ui.arvore.col.luz": {
+    "pt": "Guerreiro da Luz",
+    "en": "Warrior of Light"
+  },
+  "ui.arvore.col.partilha": {
+    "pt": "Luz Compartilhada",
+    "en": "Shared Light"
+  },
+  "ui.arvore.col.protetor": {
+    "pt": "Protetor",
+    "en": "Protector"
+  },
+  "ui.arvore.col.juramento": {
+    "pt": "Juramento",
+    "en": "Oath"
+  },
+  "ui.arvore.col.regeneracao": {
+    "pt": "Regeneração",
+    "en": "Regeneration"
+  },
+  "ui.arvore.col.devocao": {
+    "pt": "Devoção",
+    "en": "Devotion"
+  },
+  "ui.arvore.col.furtivo": {
+    "pt": "Ataque Furtivo",
+    "en": "Sneak Attack"
+  },
+  "ui.arvore.col.veneno": {
+    "pt": "Veneno Rápido",
+    "en": "Quick Poison"
+  },
+  "ui.arvore.col.embusteiro": {
+    "pt": "Embusteiro",
+    "en": "Trickster"
+  },
+  "ui.arvore.col.esconder": {
+    "pt": "Esconder nas Sombras",
+    "en": "Hide in Shadows"
+  },
+  "ui.arvore.col.sumico": {
+    "pt": "Golpe e Sumiço",
+    "en": "Strike and Vanish"
+  },
+  "ui.arvore.col.desarme": {
+    "pt": "Desarme",
+    "en": "Disarm"
+  },
+  "ui.arvore.col.armador": {
+    "pt": "Armador Ágil",
+    "en": "Nimble Trapper"
+  },
+  "ui.arvore.col.presa": {
+    "pt": "Presa Marcada",
+    "en": "Marked Prey"
+  },
+  "ui.arvore.col.cancao_acerto": {
+    "pt": "Canção: Acerto",
+    "en": "Song: Accuracy"
+  },
+  "ui.arvore.col.cancao_dano": {
+    "pt": "Canção: Dano",
+    "en": "Song: Damage"
+  },
+  "ui.arvore.col.cancao_ca": {
+    "pt": "Canção: Armadura",
+    "en": "Song: Armor"
+  },
+  "ui.arvore.col.cancao_movimento": {
+    "pt": "Canção: Movimento",
+    "en": "Song: Movement"
+  },
+  "ui.arvore.col.cancao_resistencia": {
+    "pt": "Canção: Resistência",
+    "en": "Song: Resistance"
+  },
+  "ui.arvore.col.suprema": {
+    "pt": "Canção Suprema",
+    "en": "Supreme Song"
+  },
+  "ui.arvore.col.verso": {
+    "pt": "Verso Ferino",
+    "en": "Cutting Verse"
+  },
+  "ui.arvore.col.provocacao": {
+    "pt": "Provocação",
+    "en": "Taunt"
+  },
+  "ui.arvore.col.coro": {
+    "pt": "Coro do Escárnio",
+    "en": "Chorus of Scorn"
+  },
+  "ui.arvore.col.lendas_supremas": {
+    "pt": "Lendas",
+    "en": "Legends"
+  },
+  "ui.habilidade.aba_usar": {
+    "pt": "Usar",
+    "en": "Use"
+  },
+  "ui.habilidade.aba_arvore": {
+    "pt": "Árvore",
+    "en": "Tree"
+  },
+  "ui.habilidade.nao_equipada": {
+    "pt": "não equipada",
+    "en": "not equipped"
+  },
+  "ui.habilidade.ver_detalhes": {
+    "pt": "Ver detalhes",
+    "en": "Show details"
+  },
+  "ui.habilidade.dica_detalhe": {
+    "pt": "Passe o mouse (ou toque em ⓘ) para ler o que a habilidade faz. Borda verde: dá para usar agora.",
+    "en": "Hover (or tap ⓘ) to read what a skill does. Green border: usable now."
+  },
   "ui.guilda.comprar_preco": {
     "en": "Buy 🪙{preco}",
     "pt": "Comprar 🪙{preco}"
-  },
-  "ui.guilda.especializacoes": {
-    "en": "🌟 Specialisations",
-    "pt": "🌟 Especializações"
   },
   "ui.guilda.exclusiva_badge": {
     "en": "★ Mage/Cleric only",
@@ -3624,10 +3892,6 @@ window.LANG_INTERFACE = {
   "ui.guilda.possuido": {
     "en": "Owned ✓",
     "pt": "Possuído ✓"
-  },
-  "ui.guilda.linha.bardo_lendas": {
-    "en": "Legends",
-    "pt": "Lendas"
   },
   "ui.guilda.recarga_zero": {
     "en": "No Recharge (always active)",

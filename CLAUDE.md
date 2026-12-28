@@ -2043,6 +2043,12 @@ Três magias (`ERGUER_ESQUELETOS`): `erguer_esqueletos` (1º: 2 entre humano e a
 
 `paladino_juramento_vinganca` (300, req Defensor II): ataque que fere o protegido jura o monstro por `JURAMENTO_RODADAS`; o próximo acerto principal nele tem vantagem e +1d8 sagrado. `paladino_aura_devocao` (250, req Regen II): +1 CA e testes no raio da Regeneração, inclusive o paladino. `paladino_toque_bravura` (250, req Cura II): Imposição que cura dá +2 acerto e dano. `paladino_luz_partilhada` (300, req Defensor II e Luz II) e `_2` (250): o protegido recebe o Guerreiro da Luz (+1 / valor inteiro) enquanto os dois poderes estão ligados, em qualquer ordem (`_luz_partilhada`, derivado). **Bônus de Guerreiro da Luz: leia por `_gl_bonus(p, atributo)`.** Teste: `python -X utf8 tools/test_paladino_luz.py`.
 
+### Árvore de habilidades na Guilda (2026-12-28)
+
+A janela da Guilda tem abas: **Minha árvore** (especializações exclusivas da classe, em colunas, com linhas de pré-requisito e painel de detalhe com o caminho e o custo até a habilidade), **Gerais**, **Técnicas** (por recarga) e **Lendas** (Bardo) / **Fórmulas** (Ladino). Só o cliente: compra, preços e saves não mudaram. Colunas e estados são puros em `src/arvoreHabilidades.js`; a linha vem da cadeia `requer`/`requer_tambem`. **Especialização nova: acrescente o id numa coluna de `CLASSES`/`GERAIS` e o rótulo `ui.arvore.col.<coluna>`** (sem coluna ela aparece solta abaixo da árvore, e o teste reprova). Testes: `python -X utf8 tools/test_arvore_habilidades.py` e `node tools/test_arvore_habilidades_cliente.js`.
+
+**Menu H (mesma data):** abas **Usar** (ícones; cada habilidade leva penduradas as compras dela, pelo `HABILIDADE_DA_COLUNA` do módulo; texto no painel lateral, ⓘ no toque) e **Árvore** (a mesma da Guilda, sem comprar). Os botões continuam `.mh-card[data-skill-id]` (combos, atalhos e controle dependem disso). Coluna nova que melhore uma habilidade: acrescente em `HABILIDADE_DA_COLUNA`.
+
 ## Visão Geral
 
 ### Rumores (2026-12-18)

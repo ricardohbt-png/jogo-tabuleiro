@@ -1,0 +1,45 @@
+"""Árvore da Guilda × catálogo real: toda especialização tem lugar.
+Roda da raiz: python -X utf8 tools/test_arvore_habilidades.py"""
+import contextlib, io, json, os, subprocess, sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, RAIZ)
+with contextlib.redirect_stdout(io.StringIO()):
+    import server as S
+
+catalogo = [{k: v.get(k) for k in ("id", "classe", "categoria", "requer", "requer_tambem", "secao", "linha", "preco")}
+            for v in S.GUILD_CATALOG.values()]
+JS = r"""
+const A = require(process.argv[1]);
+const cat = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+const erros = [];
+const classes = [null, ...new Set(cat.map(i => i.classe).filter(c => typeof c === 'string'))];
+for (const classe of classes) {
+  const m = A.montar(cat, classe);
+  const nome = classe || 'gerais';
+  for (const i of m.fora) erros.push(`${nome}: sem coluna: ${i.id}`);
+  const postos = {};
+  for (const col of m.colunas) {
+    const linhas = new Set();
+    for (const n of col.nos) {
+      if (linhas.has(n.linha)) erros.push(`${nome}/${col.id}: duas na linha ${n.linha}`);
+      linhas.add(n.linha); postos[n.id] = n.linha;
+    }
+  }
+  const por = A.indice(cat);
+  for (const id of Object.keys(postos))
+    for (const r of A.requisitos(por[id]))
+      if (!(r in postos)) erros.push(`${nome}: ${id} exige ${r}, fora da árvore`);
+}
+console.log(JSON.stringify(erros));
+"""
+r = subprocess.run(["node", "-e", JS, os.path.join(RAIZ, "src", "arvoreHabilidades.js")],
+                   input=json.dumps(catalogo), capture_output=True, text=True, encoding="utf-8")
+if r.returncode:
+    print(r.stderr); sys.exit(1)
+erros = json.loads(r.stdout)
+for e in erros:
+    print("  ❌", e)
+if not erros:
+    print("  ✅ toda especialização tem coluna, sem sobreposição e com os requisitos visíveis")
+sys.exit(1 if erros else 0)

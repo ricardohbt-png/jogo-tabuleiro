@@ -1,0 +1,122 @@
+// Árvore de habilidades da Guilda: lógica pura (colunas, linhas, estados, caminho).
+// Roda da raiz: node tools/test_arvore_habilidades_cliente.js
+'use strict';
+const path = require('path');
+const A = require(path.join(__dirname, '..', 'src', 'arvoreHabilidades.js'));
+let pass = 0, fail = 0;
+function check(label, ok) { if (ok) { pass++; console.log('  ✅ ' + label); } else { fail++; console.log('  ❌ ' + label); } }
+
+const esp = (id, classe, requer, extra) => Object.assign(
+  { id, classe, categoria: 'especializacao', requer: requer || null, preco: 100 }, extra || {});
+const catalogo = [
+  esp('paladino_luz_2', 'paladin'), esp('paladino_ataque_sagrado_2', 'paladin'),
+  esp('paladino_juizo_solar', 'paladin', 'paladino_luz_2', { requer_tambem: 'paladino_ataque_sagrado_2', preco: 300 }),
+  esp('paladino_luz_3', 'paladin', 'paladino_luz_2', { preco: 200 }),
+  esp('paladino_esplendor', 'paladin', 'paladino_luz_3', { preco: 300 }),
+  esp('paladino_novidade', 'paladin'),
+  esp('segundo_folego', null), esp('segundo_folego_2', null, 'segundo_folego'),
+  esp('disparo_duplo', null, null, { secao: 'tecnica' }),
+];
+
+console.log('\n[1] Montagem');
+const m = A.montar(catalogo, 'paladin');
+const linha = id => { for (const c of m.colunas) for (const n of c.nos) if (n.id === id) return n.linha; return null; };
+check('a linha vem da cadeia de pré-requisitos', linha('paladino_luz_2') === 1 && linha('paladino_luz_3') === 2 && linha('paladino_esplendor') === 3);
+check('habilidade sem coluna cai em "fora", sem sumir', m.fora.map(i => i.id).join() === 'paladino_novidade');
+check('geral e passiva de técnica não entram na árvore da classe', linha('segundo_folego') === null && linha('disparo_duplo') === null);
+check('colunas sem nada no catálogo não aparecem', m.colunas.every(c => c.nos.length > 0));
+const g = A.montar(catalogo, null);
+check('a árvore geral traz as duas do fôlego, sem a passiva de técnica',
+  g.colunas.flatMap(c => c.nos.map(n => n.id)).join() === 'segundo_folego,segundo_folego_2' && g.fora.length === 0);
+
+console.log('\n[2] Estado e motivo');
+const por = A.indice(catalogo);
+const est = (id, tem, nivel) => A.estado(por[id], tem, nivel);
+check('comprada', est('paladino_luz_2', ['paladino_luz_2'], 1) === 'comprada');
+check('disponível quando não falta nada', est('paladino_luz_2', [], 1) === 'disponivel');
+check('bloqueada se falta um dos dois requisitos', est('paladino_juizo_solar', ['paladino_luz_2'], 9) === 'bloqueada');
+check('bloqueada por nível', A.estado({ id: 'x', nivel_min: 5 }, [], 4) === 'bloqueada' && A.estado({ id: 'x', nivel_min: 5 }, [], 5) === 'disponivel');
+
+console.log('\n[3] Caminho, abre e cadeia');
+const c = A.caminho(por, 'paladino_juizo_solar', []);
+check('caminho lista o que falta, requisitos antes', c.ids.join() === 'paladino_luz_2,paladino_ataque_sagrado_2,paladino_juizo_solar' && c.total === 500);
+check('o que já foi comprado sai do caminho', A.caminho(por, 'paladino_juizo_solar', ['paladino_luz_2']).total === 400);
+check('abre lista quem exige', A.abre(catalogo, 'paladino_luz_2').map(i => i.id).join() === 'paladino_juizo_solar,paladino_luz_3');
+check('cadeia inclui o que já foi comprado', A.cadeia(por, 'paladino_esplendor').join() === 'paladino_luz_2,paladino_luz_3,paladino_esplendor');
+check('requisito circular não trava', A.cadeia({ a: { id: 'a', requer: 'b' }, b: { id: 'b', requer: 'a' } }, 'a').length === 2);
+
+console.log('\n[4] Desenho na janela (funções reais do game.js)');
+const { executar } = require(path.join(__dirname, 'js_teste_util.js'));
+const fs = require('fs');
+const src = fs.readFileSync(path.join(__dirname, '..', 'game.js'), 'utf8');
+const desenhar = (sel, tem, ouro) => executar(src, ['_guildAcao', '_guildArvoreHtml', '_guildDetalheHtml'], {
+  window: { ArvoreHabilidades: A },
+  _GUILD_COL: 104, _GUILD_LIN: 124, _GUILD_TOPO: 46, _guildSel: sel,
+  t: (k, p) => k + (p ? JSON.stringify(p) : ''), _rotulo: (id) => id, _esc: String,
+  abilityIconHtml: () => '', _ouroDisponivelCidade: () => ouro,
+  GS: { guildCatalogFor: () => catalogo },
+}).api;
+const me = { class_id: 'paladin', level: 5 };
+let r = desenhar('paladino_juizo_solar', [], 1000);
+const arvore = A.montar(catalogo, 'paladin');
+const html = r._guildArvoreHtml(arvore, catalogo, { especializacoes: ['paladino_luz_2'] }, me);
+check('um nó por especialização, com o estado', /is-comprada[^>]*data-guild-no="paladino_luz_2"/.test(html)
+  && /is-disponivel[^>]*data-guild-no="paladino_luz_3"/.test(html) && /is-bloqueada is-sel[^>]*data-guild-no="paladino_juizo_solar"/.test(html));
+check('o requisito cruzado vira linha, acesa só se comprado', /is-aceso" data-de="paladino_luz_2" data-para="paladino_juizo_solar"/.test(html)
+  && /class="guild-fio " data-de="paladino_ataque_sagrado_2"/.test(html));
+let det = r._guildDetalheHtml(catalogo, { especializacoes: [] }, me);
+check('detalhe mostra o caminho e o que falta, sem botão', det.includes('ui.arvore.caminho{"ouro":500}') && det.includes('✗') && !det.includes('guild-buy'));
+r = desenhar('paladino_luz_3', [], 1000);
+det = r._guildDetalheHtml(catalogo, { especializacoes: ['paladino_luz_2'] }, me);
+check('disponível com ouro tem botão que compra', det.includes("GS.guildBuy('paladino_luz_3')") && !det.includes('disabled'));
+r = desenhar('paladino_luz_3', [], 10);
+check('sem ouro o botão fica desativado', r._guildDetalheHtml(catalogo, { especializacoes: ['paladino_luz_2'] }, me).includes('disabled'));
+
+console.log('\n[5] Famílias: que compras penduram em cada habilidade');
+const fam = A.familias(catalogo, 'paladin', ['paladino_luz_3', 'paladino_luz_2', 'paladino_juizo_solar', 'segundo_folego']);
+check('melhorias e derivadas ficam na habilidade, na ordem da cadeia',
+  fam.get('guerreiro_luz').map(i => i.id).join() === 'paladino_luz_2,paladino_luz_3,paladino_juizo_solar');
+check('gerais não entram em família', [...fam.values()].flat().every(i => i.id !== 'segundo_folego'));
+
+console.log('\n[6] Menu H (função real do game.js)');
+const conhecidas = ['paladino_luz_2', 'segundo_folego'];
+const menu = (aba, sel) => {
+  const overlay = { innerHTML: '', classList: { contains: () => true, add(){} }, querySelector: () => null };
+  const ctx = {
+    window: { ArvoreHabilidades: A }, _menuHabAba: aba, _menuHabSel: sel || null, _atalhosAbertos: false, _atalhosMenuAtual: null,
+    _GUILD_COL: 104, _GUILD_LIN: 124, _GUILD_TOPO: 46,
+    document: { activeElement: null, getElementById: id => id === 'menu-habilidades-overlay' ? overlay
+      : { classList: { contains: () => true } } },
+    _playerMenuMagias: () => ({ id: 'p1', class_id: 'paladin', level: 5, name: 'R', gear: {},
+      skills: [{ id: 'guerreiro_luz', name: 'Guerreiro da Luz' }, { id: 'protetor', name: 'Protetor' }] }),
+    _weaponThrowSkillEntries: () => [], _custoFomeSedeVisivel: (p, f, s) => ({ fome: f, sede: s }),
+    _testeHeroiPodeAgir: () => false, _testeHeroiBuffs: () => [], _modificadorMagiaAtivo: () => false,
+    _habilidadeSustentadaAtiva: () => false, _MP_TESTE_WARRIOR_SKILLS: new Set(), _MP_TESTE_HERO_SKILLS: new Set(),
+    t: k => k, _rotulo: id => id, _esc: String, abilityIconHtml: () => '', _assetURL: x => x,
+    _acaoEtiquetaHTML: () => '', _renderAcoesExplicacaoHTML: () => '', _renderAtalhos(){}, _guiaMenuTutorialAberto(){},
+    fecharMenuMagias(){}, requestAnimationFrame(){}, InventoryModal: { close(){} }, _ouroDisponivelCidade: () => 999,
+    GS: { myPid: 'p1', gameState: {}, CATALOGO_ITENS: {},
+      guildOwnedOf: () => ({ especializacoes: conhecidas, tecnicas: ['t_equipada', 't_solta'] }),
+      guildEquipOf: () => ({ tecnicas: ['t_equipada'] }),
+      guildCatalogFor: () => catalogo.concat([
+        { id: 't_equipada', categoria: 'tecnica', classe: null, nome: 'Equipada', recarga_rodadas: 5 },
+        { id: 't_solta', categoria: 'tecnica', classe: null, nome: 'Solta', recarga_rodadas: 5 }]),
+      tecnicaRestante: (p, id) => id === 't_equipada' ? 0 : 3, tecnicaPendente: () => false },
+  };
+  executar(src, ['abrirMenuHabilidades', '_guildArvoreHtml', '_guildDetalheHtml', '_guildAcao'], ctx).api.abrirMenuHabilidades('p1');
+  return overlay.innerHTML;
+};
+let h = menu('usar');
+const tag = id => (h.match(new RegExp(`<div class="mh-card[^"]*" data-skill-id="${id}"[^>]*>`)) || [''])[0];
+check('habilidade usável continua clicável e com atalho arrastável',
+  tag('guerreiro_luz').includes("ativarHabilidadeDoMenu('guerreiro_luz')") && tag('guerreiro_luz').includes('data-shortcut-id="guerreiro_luz"'));
+check('a melhoria comprada pendura na habilidade, menor', /mh-fam[\s\S]*data-skill-id="guerreiro_luz"[\s\S]*mh-chips[\s\S]*mh-chip[^"]*" data-skill-id="paladino_luz_2"/.test(h));
+check('técnica equipada ativa; a solta não', tag('t_equipada').includes('ativarTecnicaGuildaDoMenu') && !tag('t_solta').includes('onclick'));
+check('técnica em recarga mostra o número', /data-skill-id="t_solta"[\s\S]*?mh-cooldown-badge">3</.test(h));
+check('tem as abas e o painel de detalhe', h.includes("_menuHabTrocar('arvore')") && h.includes('mh-detalhe'));
+h = menu('arvore', 'paladino_luz_3');
+check('aba Árvore mostra a árvore e o detalhe, sem comprar',
+  h.includes('data-guild-no="paladino_luz_3"') && h.includes('_menuHabEscolher(') && !h.includes('guild-buy') && !h.includes('GS.guildBuy'));
+
+console.log(`\n=== ${pass} passaram, ${fail} falharam ===`);
+process.exit(fail ? 1 : 0);
