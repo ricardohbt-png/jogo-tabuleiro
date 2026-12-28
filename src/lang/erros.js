@@ -171,8 +171,8 @@ window.LANG_ERROS = {
     "pt": "Escolha 1, 2 ou 3 ataques giratórios."
   },
   "erro.redemoinho_morte_requer_furia_iii": {
-    "en": "Three spinning attacks require Berserker Fury III.",
-    "pt": "Três ataques giratórios exigem Fúria Berserker III."
+    "en": "Three spinning attacks require Berserker Fury II.",
+    "pt": "Três ataques giratórios exigem Fúria Berserker II."
   },
   "erro.rodar_tudo_sem_heroi": {
     "pt": "Adicione um herói de teste antes de rodar tudo.",

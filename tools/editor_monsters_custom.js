@@ -1281,7 +1281,7 @@ window.EDITOR_CUSTOM_MONSTERS = [
             "id": "guerreiro_golpe_3",
             "level": 3,
             "requires": "guerreiro_combinar_2",
-            "name": "Golpe Devastador III",
+            "name": "Golpe Devastador II",
             "icon": "💥",
             "description": "Golpe Devastador passa a multiplicar os dados de dano por 2 (era ×1,5)."
           }
@@ -4244,7 +4244,7 @@ window.EDITOR_CUSTOM_MONSTERS = [
             "id": "guerreiro_mira_3",
             "level": 3,
             "requires": "guerreiro_combinar_2",
-            "name": "Mira Certeira III",
+            "name": "Mira Certeira II",
             "icon": "🎯",
             "description": "Mira Certeira também concede +2 de dano (além do +2 de acerto)."
           }

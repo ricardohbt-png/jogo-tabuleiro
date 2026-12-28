@@ -3718,12 +3718,12 @@ window.LANG_INTERFACE = {
     "pt": "Escolha quantos ataques a Fúria Berserker concederá."
   },
   "ui.habilidade.furia_opcao": {
-    "en": "{n} attacks · 🍖-{fome} 💧-{sede}",
-    "pt": "{n} ataques · 🍖-{fome} 💧-{sede}"
+    "en": "{n} attacks · 🍖-{fome} 💧-{sede} · cooldown {recarga}",
+    "pt": "{n} ataques · 🍖-{fome} 💧-{sede} · recarga {recarga}"
   },
   "ui.habilidade.furia_titulo": {
-    "en": "Berserker Fury III",
-    "pt": "Fúria Berserker III"
+    "en": "Berserker Fury II",
+    "pt": "Fúria Berserker II"
   },
   "ui.habilidade.combo_so_turno": {
     "en": "The combination can only be prepared on the warrior's turn.",
@@ -10591,8 +10591,8 @@ window.LANG_INTERFACE = {
     "pt": "Concede um ataque extra (2º ataque manual) neste turno."
   },
   "ui.selecao.skill.desc.golpe_devastador": {
-    "en": "Doubles every damage die this turn. The Strength bonus is not doubled.",
-    "pt": "Dobra cada dado de dano neste turno. O bônus de Força não é dobrado."
+    "en": "Multiplies the damage dice by 1.5 this turn. The Strength bonus is not multiplied.",
+    "pt": "Multiplica os dados de dano por 1,5 neste turno. O bônus de Força não é multiplicado."
   },
   "ui.selecao.skill.desc.golpe_sagrado": {
     "en": "Bonus action. Choose level 1/2/3: +1d8/+2d8 holy, and level 3 adds +1d8 fire, ice, lightning or holy. Activation 🍖-3/4/5 💧-3/3/4; upkeep 🍖-1/2/2 💧-1/1/2.",
@@ -11582,8 +11582,8 @@ window.LANG_INTERFACE = {
     "pt": "{n} ataque(s) · {custo} · recarga de {recarga} rodadas"
   },
   "ui.tecnica.redemoinho_requer": {
-    "en": "Requires Berserker Fury III",
-    "pt": "Requer Fúria Berserker III"
+    "en": "Requires Berserker Fury II",
+    "pt": "Requer Fúria Berserker II"
   },
   "ui.tecnica.so_turno_masmorra": {
     "en": "The technique can only be used on your turn in the dungeon.",

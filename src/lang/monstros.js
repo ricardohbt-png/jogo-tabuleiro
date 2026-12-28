@@ -514,6 +514,10 @@ window.LANG_MONSTROS = {
     "en": "Bonus action: tries to hide against the observers' Perception; on success it becomes invisible to the players until it attacks. The AI prioritizes hiding.",
     "pt": "Ação bônus: tenta esconder-se contra a Percepção dos observadores; sucesso o deixa invisível aos jogadores até atacar. A IA prioriza esconder-se."
   },
+  "cat.texto.acao_bonus_um_morto_vivo_seu_vir_c48ef7": {
+    "en": "Bonus action: one of your undead turns to dust and its HP heals the others. A temporary skeleton gives only half.",
+    "pt": "Ação bônus: um morto-vivo seu vira pó e os PV dele curam os outros. Um esqueleto temporário entrega só metade."
+  },
   "cat.texto.acao_livre_1_na_dificuldade_cd_d_ad5d0a": {
     "en": "Free action. +1 to the spell's saving throw DC. 🍖-3 when casting.",
     "pt": "Ação livre. +1 na dificuldade (CD) do teste de resistência da magia. 🍖-3 ao lançar."
@@ -902,9 +906,9 @@ window.LANG_MONSTROS = {
     "en": "Jaw Attack",
     "pt": "Ataque de Mandíbula"
   },
-  "cat.texto.ataque_extra_neste_turno_com_hab_44a0ac": {
-    "en": "Extra attack this turn with active abilities; Berserker Fury III lets you choose 2 or 3 attacks",
-    "pt": "Ataque extra neste turno com habilidades ativas (Fúria Berserker III permite escolher 2 ou 3 ataques)"
+  "cat.texto.ataque_extra_neste_turno_com_hab_d736d0": {
+    "en": "Extra attack this turn with active abilities; Berserker Fury II lets you choose 2 or 3 attacks",
+    "pt": "Ataque extra neste turno com habilidades ativas (Fúria Berserker II permite escolher 2 ou 3 ataques)"
   },
   "cat.texto.ataque_furtivo_1_694c58": {
     "en": "Sneak Attack 1",
@@ -1041,6 +1045,10 @@ window.LANG_MONSTROS = {
   "cat.texto.balada_dos_herois_de10ff": {
     "en": "Ballad of Heroes",
     "pt": "Balada dos Heróis"
+  },
+  "cat.texto.banquete_de_ossos_5fe354": {
+    "en": "Bone Feast",
+    "pt": "Banquete de Ossos"
   },
   "cat.texto.bau_armadilha_90aecf": {
     "en": "Trapped chest",
@@ -1778,9 +1786,9 @@ window.LANG_MONSTROS = {
     "en": "Sees perfectly in the dark — suffers no penalties in darkness",
     "pt": "Enxerga perfeitamente no escuro — não sofre penalidades nas trevas"
   },
-  "cat.texto.escolha_1_2_ou_3_ataques_girator_b108a7": {
-    "en": "Choose 1, 2, or 3 Spinning Attacks. Costs 4/8/14 hunger and thirst and recharges in 6/8/10 rounds. The 3-attack option requires Berserker Fury III.",
-    "pt": "Escolha 1, 2 ou 3 Ataques Giratórios. Custa 4/8/14 de fome e sede e recarrega em 6/8/10 rodadas. A opção de 3 exige Fúria Berserker III."
+  "cat.texto.escolha_1_2_ou_3_ataques_girator_2b1541": {
+    "en": "Choose 1, 2, or 3 Spinning Attacks. Costs 4/8/14 hunger and thirst and recharges in 6/8/10 rounds. The 3-attack option requires Berserker Fury II.",
+    "pt": "Escolha 1, 2 ou 3 Ataques Giratórios. Custa 4/8/14 de fome e sede e recarrega em 6/8/10 rodadas. A opção de 3 exige Fúria Berserker II."
   },
   "cat.texto.escolha_nivel_1_2_3_1d8_2d8_sagr_e3736c": {
     "en": "+1d8 holy damage. Doubled against undead and demons",
@@ -2070,13 +2078,17 @@ window.LANG_MONSTROS = {
     "en": "Berserker Fury",
     "pt": "Fúria Berserker"
   },
+  "cat.texto.furia_berserker_concede_2_ataque_73d6af": {
+    "en": "Berserker Rage grants 2 extra attacks (3 total). Using all 3 attacks recharges in 15 rounds.",
+    "pt": "Fúria Berserker concede 2 ataques extras (3 ataques no total). Usar os 3 ataques recarrega em 15 rodadas."
+  },
   "cat.texto.furia_berserker_concede_2_ataque_f2b71f": {
     "en": "Berserker Rage grants 2 extra attacks (3 attacks total).",
     "pt": "Fúria Berserker concede 2 ataques extras (3 ataques no total)."
   },
-  "cat.texto.furia_berserker_iii_3aba2c": {
-    "en": "Berserker Rage III",
-    "pt": "Fúria Berserker III"
+  "cat.texto.furia_berserker_ii_8b81d0": {
+    "en": "Berserker Rage II",
+    "pt": "Fúria Berserker II"
   },
   "cat.texto.furia_bestial_4ff42c": {
     "en": "Bestial Fury",
@@ -2150,13 +2162,13 @@ window.LANG_MONSTROS = {
     "en": "Devastating Blow II",
     "pt": "Golpe Devastador II"
   },
-  "cat.texto.golpe_devastador_iii_bc8490": {
-    "en": "Devastating Strike III",
-    "pt": "Golpe Devastador III"
-  },
   "cat.texto.golpe_devastador_passa_a_multipl_2bbac0": {
     "en": "Devastating Strike now multiplies the damage dice by ×2 (was ×1.5).",
     "pt": "Golpe Devastador passa a multiplicar os dados de dano por 2 (era ×1,5)."
+  },
+  "cat.texto.golpe_devastador_passa_a_multipl_ff0ed1": {
+    "en": "Devastating Strike now multiplies the damage dice by 2 (was ×1.5) and recharges in 7 rounds.",
+    "pt": "Golpe Devastador passa a multiplicar os dados de dano por 2 (era ×1,5) e a recarregar em 7 rodadas."
   },
   "cat.texto.golpe_e_sumico_cfb981": {
     "en": "Strike and Vanish",
@@ -2750,9 +2762,9 @@ window.LANG_MONSTROS = {
     "en": "Careful Aim",
     "pt": "Mira Certeira"
   },
-  "cat.texto.mira_certeira_iii_7e0ab2": {
-    "en": "Sure Aim III",
-    "pt": "Mira Certeira III"
+  "cat.texto.mira_certeira_ii_e62b26": {
+    "en": "Sure Aim II",
+    "pt": "Mira Certeira II"
   },
   "cat.texto.mira_certeira_tambem_concede_2_d_8eac5a": {
     "en": "Sure Aim also grants +2 damage (in addition to the +2 to hit).",
@@ -2809,6 +2821,10 @@ window.LANG_MONSTROS = {
   "cat.texto.movimento_erratico_66fd1a": {
     "en": "Erratic Movement",
     "pt": "Movimento Errático"
+  },
+  "cat.texto.multiplica_os_dados_de_dano_por_ad2967": {
+    "en": "Multiplies the damage dice by 1.5 this turn",
+    "pt": "Multiplica os dados de dano por 1,5 neste turno"
   },
   "cat.texto.na_primeira_acao_conjura_2_esque_a3520b": {
     "en": "On its first action, summons 2 human or animal skeletons of the Master's choice",
