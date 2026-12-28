@@ -542,6 +542,10 @@ window.LANG_MONSTROS = {
     "en": "Free action. Removes Fear, Stun, and Slow; 1 round immune to Silence.",
     "pt": "Ação livre. Remove Medo, Atordoamento e Lentidão; 1 rodada imune a Silêncio."
   },
+  "cat.texto.acao_livre_remove_medo_atordoame_866afa": {
+    "en": "Free action. Removes Fear, Stun, and Slow; 1 round immune to Silence. If a stun would cost you your turn, the game asks whether to use it.",
+    "pt": "Ação livre. Remove Medo, Atordoamento e Lentidão; 1 rodada imune a Silêncio. Se o atordoamento fosse tirar a sua vez, o jogo pergunta se você quer usá-la."
+  },
   "cat.texto.acao_livre_solta_a_criatura_agar_84ccbe": {
     "en": "Free action. Releases the grabbed creature; it takes fall damage based on the current height.",
     "pt": "Ação livre. Solta a criatura agarrada; ela sofre dano de queda conforme a altura atual."
@@ -985,6 +989,10 @@ window.LANG_MONSTROS = {
   "cat.texto.atinge_todos_atras_5_1d8_3_falha_624ea1": {
     "en": "Hits everyone behind: +5, 1d8+3; failure knocks down",
     "pt": "Atinge todos atrás: +5, 1d8+3; falha derruba"
+  },
+  "cat.texto.atirador_ambidestro_bd86be": {
+    "en": "Ambidextrous Shooter",
+    "pt": "Atirador Ambidestro"
   },
   "cat.texto.ativa_a_habilidade_do_instrument_53f825": {
     "en": "Activates the equipped instrument's ability. 3-round cooldown.",
@@ -3002,6 +3010,10 @@ window.LANG_MONSTROS = {
     "en": "Passive. With a Hand Crossbow in each hand, when you attack an enemy you also fire the off-hand crossbow at the same target as a bonus action. The target must still be alive, in range and visible; each shot consumes 1 bolt, even on a miss. Once per turn.",
     "pt": "Passivo. Com uma Besta de Mão em cada mão, ao atacar um inimigo dispara também a besta secundária contra o mesmo alvo como ação bônus. O alvo precisa continuar vivo, ao alcance e visível; cada disparo consome 1 virote, mesmo se errar. Uma vez por turno."
   },
+  "cat.texto.passivo_revela_o_circulo_de_alca_20a013": {
+    "en": "Passive. Shows the sight range circle of every visible monster.",
+    "pt": "Passivo. Revela o círculo de alcance da visão de cada monstro visível."
+  },
   "cat.texto.passivo_uma_vez_por_turno_depois_f18b55": {
     "en": "Passive. Once per turn, after throwing a throwable consumable with your main action, you can throw a second one with your bonus action. Each flask keeps its normal range and resolution and can target a different creature or location; each use consumes the item.",
     "pt": "Passivo. Uma vez por turno, depois de arremessar um consumível arremessável com a ação principal, você pode arremessar um segundo com a ação bônus. Cada frasco mantém seu alcance e resolução normal e pode mirar um alvo ou local diferente; cada uso consome o item."
@@ -3261,6 +3273,10 @@ window.LANG_MONSTROS = {
   "cat.texto.rd_7_contra_armas_comuns_9f8501": {
     "en": "DR 7 against common weapons.",
     "pt": "RD 7 contra armas comuns."
+  },
+  "cat.texto.reacao_antes_de_um_teste_de_resi_3d50ab": {
+    "en": "Reaction. Before a saving throw, you may accept to gain +4 to all saves for 2 rounds.",
+    "pt": "Reação. Antes de um teste de resistência, pode aceitar para receber +4 em todos os testes por 2 rodadas."
   },
   "cat.texto.recarga_3_rodadas_recebe_2_na_pr_6cc3a7": {
     "en": "3-round cooldown. Gets +2 on the next attack roll.",

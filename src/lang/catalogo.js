@@ -947,8 +947,8 @@ window.LANG_CATALOGO = {
     "pt": "Passivo. Com uma Besta de Mão em cada mão, ao atacar um inimigo dispara também a besta secundária contra o mesmo alvo como ação bônus. O alvo precisa continuar vivo, ao alcance e visível; cada disparo consome 1 virote, mesmo se errar. Uma vez por turno."
   },
   "cat.guilda.disparo_duplo.nome": {
-    "en": "Double Shot",
-    "pt": "Disparo Duplo"
+    "en": "Ambidextrous Shooter",
+    "pt": "Atirador Ambidestro"
   },
   "cat.guilda.espirito_alcateia.desc": {
     "en": "When an ally within 3 squares defeats an enemy, you recover 1 hunger and 1 thirst.",
@@ -2247,8 +2247,8 @@ window.LANG_CATALOGO = {
     "pt": "Segundo Fôlego II"
   },
   "cat.guilda.sorrateiro.desc": {
-    "en": "While equipped, reveals the vision range circle of every visible monster.",
-    "pt": "Enquanto equipada, revela o círculo de alcance da visão de cada monstro visível."
+    "en": "Passive. Shows the sight range circle of every visible monster.",
+    "pt": "Passivo. Revela o círculo de alcance da visão de cada monstro visível."
   },
   "cat.guilda.sorrateiro.nome": {
     "en": "Sneaky",
@@ -2284,7 +2284,7 @@ window.LANG_CATALOGO = {
   },
   "cat.guilda.tec_ex_empoderar_magia.nome": {
     "en": "Empower Spell",
-    "pt": "Empoderar Magia"
+    "pt": "Fortalecer Magia"
   },
   "cat.guilda.tec_ex_estender_magia.desc": {
     "en": "The next spell gets +1 round of duration, or +1 square of range if it has no duration.",
@@ -2343,8 +2343,8 @@ window.LANG_CATALOGO = {
     "pt": "Defesa Impecável"
   },
   "cat.guilda.tecnica_espirito_indomavel.desc": {
-    "en": "Free action. Removes Fear, Stun, and Slow; 1 round immune to Silence.",
-    "pt": "Ação livre. Remove Medo, Atordoamento e Lentidão; 1 rodada imune a Silêncio."
+    "en": "Free action. Removes Fear, Stun, and Slow; 1 round immune to Silence. If a stun would cost you your turn, the game asks whether to use it.",
+    "pt": "Ação livre. Remove Medo, Atordoamento e Lentidão; 1 rodada imune a Silêncio. Se o atordoamento fosse tirar a sua vez, o jogo pergunta se você quer usá-la."
   },
   "cat.guilda.tecnica_espirito_indomavel.nome": {
     "en": "Indomitable Spirit",
@@ -2431,8 +2431,8 @@ window.LANG_CATALOGO = {
     "pt": "Redemoinho da Morte"
   },
   "cat.guilda.tecnica_resistencia_absoluta.desc": {
-    "en": "Gain +2 to all saving throws for 2 rounds.",
-    "pt": "Recebe +2 em todos os testes de resistência por 2 rodadas."
+    "en": "Reaction. Before a saving throw, you may accept to gain +4 to all saves for 2 rounds.",
+    "pt": "Reação. Antes de um teste de resistência, pode aceitar para receber +4 em todos os testes por 2 rodadas."
   },
   "cat.guilda.tecnica_resistencia_absoluta.nome": {
     "en": "Absolute Resistance",
@@ -3503,32 +3503,32 @@ window.LANG_CATALOGO = {
     "pt": "Besta de Cerne de Titã"
   },
   "cat.item.besta_duelista.desc": {
-    "en": "Duelist's Crossbow: a one-handed weapon dealing 1d6 piercing damage using Dexterity, with a range of 4 squares in a straight orthogonal line. Accepts all bolt types and can be used by characters of any class. It works with the existing Double Shot specialization when paired with another Hand Crossbow or Duelist's Crossbow.",
-    "pt": "Besta do Duelista: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Disparo Duplo quando pareada com outra Besta de Mão ou Besta do Duelista."
+    "en": "Duelist's Crossbow: a one-handed weapon dealing 1d6 piercing damage using Dexterity, with a range of 4 squares in a straight orthogonal line. Accepts all bolt types and can be used by characters of any class. It works with the existing Ambidextrous Shooter specialization when paired with another Hand Crossbow or Duelist's Crossbow.",
+    "pt": "Besta do Duelista: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Atirador Ambidestro quando pareada com outra Besta de Mão ou Besta do Duelista."
   },
   "cat.item.besta_duelista.nome": {
     "en": "Duelist's Crossbow",
     "pt": "Besta do Duelista"
   },
   "cat.item.besta_duelista_cedro_rubro.desc": {
-    "en": "Red Cedar Duelist Crossbow: a one-handed weapon dealing 1d6 piercing damage using Dexterity, with a range of 4 squares in a straight orthogonal line. Accepts all bolt types and can be used by characters of any class. It works with the existing Double Shot specialization when paired with another Hand Crossbow or Duelist's Crossbow. Nonmagical Red Cedar variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
-    "pt": "Besta do Duelista de Cedro Rubro: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Disparo Duplo quando pareada com outra Besta de Mão ou Besta do Duelista. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+    "en": "Red Cedar Duelist Crossbow: a one-handed weapon dealing 1d6 piercing damage using Dexterity, with a range of 4 squares in a straight orthogonal line. Accepts all bolt types and can be used by characters of any class. It works with the existing Ambidextrous Shooter specialization when paired with another Hand Crossbow or Duelist's Crossbow. Nonmagical Red Cedar variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
+    "pt": "Besta do Duelista de Cedro Rubro: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Atirador Ambidestro quando pareada com outra Besta de Mão ou Besta do Duelista. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.besta_duelista_cedro_rubro.nome": {
     "en": "Red Cedar Duelist Crossbow",
     "pt": "Besta do Duelista de Cedro Rubro"
   },
   "cat.item.besta_duelista_cerne_tita.desc": {
-    "en": "Titan Heartwood Duelist Crossbow: a one-handed weapon dealing 1d6 piercing damage using Dexterity, with a range of 4 squares in a straight orthogonal line. Accepts all bolt types and can be used by characters of any class. It works with the existing Double Shot specialization when paired with another Hand Crossbow or Duelist's Crossbow. Mundane Titan Heartwood variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
-    "pt": "Besta do Duelista de Cerne de Titã: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Disparo Duplo quando pareada com outra Besta de Mão ou Besta do Duelista. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    "en": "Titan Heartwood Duelist Crossbow: a one-handed weapon dealing 1d6 piercing damage using Dexterity, with a range of 4 squares in a straight orthogonal line. Accepts all bolt types and can be used by characters of any class. It works with the existing Ambidextrous Shooter specialization when paired with another Hand Crossbow or Duelist's Crossbow. Mundane Titan Heartwood variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
+    "pt": "Besta do Duelista de Cerne de Titã: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Atirador Ambidestro quando pareada com outra Besta de Mão ou Besta do Duelista. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.besta_duelista_cerne_tita.nome": {
     "en": "Titan Heartwood Duelist Crossbow",
     "pt": "Besta do Duelista de Cerne de Titã"
   },
   "cat.item.besta_duelista_freixo_negro.desc": {
-    "en": "Black Ash Duelist Crossbow: a one-handed weapon dealing 1d6 piercing damage using Dexterity, with a range of 4 squares in a straight orthogonal line. Accepts all bolt types and can be used by characters of any class. It works with the existing Double Shot specialization when paired with another Hand Crossbow or Duelist's Crossbow. Nonmagical Black Ash variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
-    "pt": "Besta do Duelista de Freixo Negro: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Disparo Duplo quando pareada com outra Besta de Mão ou Besta do Duelista. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    "en": "Black Ash Duelist Crossbow: a one-handed weapon dealing 1d6 piercing damage using Dexterity, with a range of 4 squares in a straight orthogonal line. Accepts all bolt types and can be used by characters of any class. It works with the existing Ambidextrous Shooter specialization when paired with another Hand Crossbow or Duelist's Crossbow. Nonmagical Black Ash variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
+    "pt": "Besta do Duelista de Freixo Negro: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Atirador Ambidestro quando pareada com outra Besta de Mão ou Besta do Duelista. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.besta_duelista_freixo_negro.nome": {
     "en": "Black Ash Duelist Crossbow",

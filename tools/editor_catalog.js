@@ -9580,10 +9580,10 @@ window.EDITOR_CATALOG = {
       "source_id": "sorrateiro",
       "name": "Sorrateiro",
       "icon": "✦",
-      "descricao": "Enquanto equipada, revela o círculo de alcance da visão de cada monstro visível.",
-      "action_type": "acao",
-      "monster_effect": "vantagem_combate",
-      "guild_category": "tecnica"
+      "descricao": "Passivo. Revela o círculo de alcance da visão de cada monstro visível.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
     },
     {
       "id": "guild_segundo_folego",
@@ -9633,7 +9633,7 @@ window.EDITOR_CATALOG = {
       "id": "guild_disparo_duplo",
       "source": "guilda",
       "source_id": "disparo_duplo",
-      "name": "Disparo Duplo",
+      "name": "Atirador Ambidestro",
       "icon": "✦",
       "descricao": "Passivo. Com uma Besta de Mão em cada mão, ao atacar um inimigo dispara também a besta secundária contra o mesmo alvo como ação bônus. O alvo precisa continuar vivo, ao alcance e visível; cada disparo consome 1 virote, mesmo se errar. Uma vez por turno.",
       "action_type": "passiva",
@@ -9668,7 +9668,7 @@ window.EDITOR_CATALOG = {
       "source_id": "tecnica_espirito_indomavel",
       "name": "Espírito Indomável",
       "icon": "✦",
-      "descricao": "Ação livre. Remove Medo, Atordoamento e Lentidão; 1 rodada imune a Silêncio.",
+      "descricao": "Ação livre. Remove Medo, Atordoamento e Lentidão; 1 rodada imune a Silêncio. Se o atordoamento fosse tirar a sua vez, o jogo pergunta se você quer usá-la.",
       "action_type": "acao",
       "monster_effect": "vantagem_combate",
       "guild_category": "tecnica"
@@ -9745,7 +9745,7 @@ window.EDITOR_CATALOG = {
       "source_id": "tecnica_resistencia_absoluta",
       "name": "Resistência Absoluta",
       "icon": "✦",
-      "descricao": "Recebe +2 em todos os testes de resistência por 2 rodadas.",
+      "descricao": "Reação. Antes de um teste de resistência, pode aceitar para receber +4 em todos os testes por 2 rodadas.",
       "action_type": "acao",
       "monster_effect": "vantagem_combate",
       "guild_category": "tecnica"
@@ -12596,7 +12596,7 @@ window.EDITOR_CATALOG = {
       "icon": "assets/itens/besta_do_duelista.png",
       "range": 4,
       "categoria": "perfurante",
-      "descricao": "Besta do Duelista: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Disparo Duplo quando pareada com outra Besta de Mão ou Besta do Duelista."
+      "descricao": "Besta do Duelista: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Atirador Ambidestro quando pareada com outra Besta de Mão ou Besta do Duelista."
     },
     {
       "id": "lanca_curta",
@@ -15015,7 +15015,7 @@ window.EDITOR_CATALOG = {
       "range": 4,
       "categoria": "perfurante",
       "atk_bonus": 1,
-      "descricao": "Besta do Duelista de Freixo Negro: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Disparo Duplo quando pareada com outra Besta de Mão ou Besta do Duelista. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+      "descricao": "Besta do Duelista de Freixo Negro: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Atirador Ambidestro quando pareada com outra Besta de Mão ou Besta do Duelista. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
     },
     {
       "id": "besta_freixo_negro",
@@ -15741,7 +15741,7 @@ window.EDITOR_CATALOG = {
       "range": 4,
       "categoria": "perfurante",
       "damage_bonus": 1,
-      "descricao": "Besta do Duelista de Cedro Rubro: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Disparo Duplo quando pareada com outra Besta de Mão ou Besta do Duelista. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+      "descricao": "Besta do Duelista de Cedro Rubro: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Atirador Ambidestro quando pareada com outra Besta de Mão ou Besta do Duelista. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
     },
     {
       "id": "besta_cedro_rubro",
@@ -16413,7 +16413,7 @@ window.EDITOR_CATALOG = {
       "material": "madeira",
       "range": 4,
       "categoria": "perfurante",
-      "descricao": "Besta do Duelista de Cerne de Titã: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Disparo Duplo quando pareada com outra Besta de Mão ou Besta do Duelista. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+      "descricao": "Besta do Duelista de Cerne de Titã: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Atirador Ambidestro quando pareada com outra Besta de Mão ou Besta do Duelista. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
     },
     {
       "id": "besta_cerne_tita",

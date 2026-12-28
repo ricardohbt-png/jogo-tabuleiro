@@ -3609,6 +3609,50 @@ window.LANG_INTERFACE = {
     "pt": "Fórmulas",
     "en": "Formulas"
   },
+  "ui.arvore.col.canalizacao": {
+    "en": "Channeling",
+    "pt": "Canalização"
+  },
+  "ui.arvore.col.percepcao": {
+    "en": "Perception",
+    "pt": "Percepção"
+  },
+  "ui.arvore.col.arremesso": {
+    "en": "Throwing",
+    "pt": "Arremesso"
+  },
+  "ui.arvore.col.atirador": {
+    "en": "Shooting",
+    "pt": "Atirador"
+  },
+  "ui.arvore.col.movimento": {
+    "en": "Movement",
+    "pt": "Movimento"
+  },
+  "ui.arvore.col.defesa": {
+    "en": "Defense",
+    "pt": "Defesa"
+  },
+  "ui.arvore.col.aliados": {
+    "en": "Allies",
+    "pt": "Aliados"
+  },
+  "ui.arvore.col.mente": {
+    "en": "Resilience",
+    "pt": "Resistência"
+  },
+  "ui.arvore.col.sobrevivencia": {
+    "en": "Survival",
+    "pt": "Sobrevivência"
+  },
+  "ui.arvore.col.golpe_tecnica": {
+    "en": "Strike",
+    "pt": "Golpe"
+  },
+  "ui.arvore.avulsas": {
+    "en": "No requirement",
+    "pt": "Sem requisito"
+  },
   "ui.arvore.inicial": {
     "pt": "Inicial",
     "en": "Starting"

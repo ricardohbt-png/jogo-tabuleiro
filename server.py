@@ -4636,11 +4636,11 @@ GRACA_TURNOS = 2   # turnos do protegido que o escudo da Graça Transbordante du
 
 GUILD_CATALOG = {
     "sorrateiro": {
-        "id": "sorrateiro", "categoria": "tecnica", "classe": None,
+        "id": "sorrateiro", "categoria": "especializacao", "classe": None,
         "linha": None, "nivel": None, "requer": None, "exclusiva": False,
         "preco": 0, "custo_fome": 0, "custo_sede": 0, "recarga_rodadas": 0,
-        "automatica": True, "nome": "Sorrateiro", "icon": "👁️",
-        "desc": "Enquanto equipada, revela o círculo de alcance da visão de cada monstro visível.",
+        "nome": "Sorrateiro", "icon": "👁️",
+        "desc": "Passivo. Revela o círculo de alcance da visão de cada monstro visível.",
         "efeito": {"tipo": "visao_monstro"},
     },
     "segundo_folego": {
@@ -4673,10 +4673,9 @@ GUILD_CATALOG = {
     },
     "disparo_duplo": {
         "id": "disparo_duplo", "categoria": "especializacao", "classe": None,
-        "secao": "tecnica",   # só a LISTAGEM (faixa de recarga zero); segue passiva e sem slot
         "linha": None, "nivel": None, "requer": None, "exclusiva": False,
         "preco": 250, "custo_fome": 0, "custo_sede": 0, "recarga_rodadas": 0,
-        "nome": "Disparo Duplo", "icon": "🏹",
+        "nome": "Atirador Ambidestro", "icon": "🏹",
         "desc": ("Passivo. Com uma Besta de Mão em cada mão, ao atacar um inimigo "
                  "dispara também a besta secundária contra o mesmo alvo como ação bônus. "
                  "O alvo precisa continuar vivo, ao alcance e visível; cada disparo "
@@ -4685,7 +4684,6 @@ GUILD_CATALOG = {
     },
     "arremesso_rapido": {
         "id": "arremesso_rapido", "categoria": "especializacao", "classe": None,
-        "secao": "tecnica",   # só a LISTAGEM (faixa de recarga zero); segue passiva e sem slot
         "linha": None, "nivel": None, "requer": None, "exclusiva": False,
         "preco": 250, "custo_fome": 0, "custo_sede": 0, "recarga_rodadas": 0,
         "nome": "Arremesso Rápido", "icon": "🧪",
@@ -4714,10 +4712,10 @@ GUILD_CATALOG = {
     },
     "tecnica_espirito_indomavel": {
         "id": "tecnica_espirito_indomavel", "categoria": "tecnica", "classe": None,
-        "linha": None, "nivel": None, "requer": None, "exclusiva": False,
-        "preco": 100, "custo_fome": 2, "custo_sede": 2, "recarga_rodadas": 3,
+        "linha": None, "nivel": None, "requer": "tecnica_resistencia_absoluta", "exclusiva": False,
+        "preco": 280, "custo_fome": 2, "custo_sede": 2, "recarga_rodadas": 8,
         "nome": "Espírito Indomável", "icon": "🧘", "acao_livre": True,
-        "desc": "Ação livre. Remove Medo, Atordoamento e Lentidão; 1 rodada imune a Silêncio.",
+        "desc": "Ação livre. Remove Medo, Atordoamento e Lentidão; 1 rodada imune a Silêncio. Se o atordoamento fosse tirar a sua vez, o jogo pergunta se você quer usá-la.",
         "efeito": {"tipo": "remove_status"},
     },
     "tecnica_grito_guerra": {
@@ -4739,7 +4737,7 @@ GUILD_CATALOG = {
     # â”€â”€ TÃ©cnicas de Recarga MÃ©dia (Fase 2b) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     "tecnica_investida": {
         "id": "tecnica_investida", "categoria": "tecnica", "classe": None,
-        "linha": None, "nivel": None, "requer": None, "exclusiva": False,
+        "linha": None, "nivel": None, "requer": "tecnica_pressa", "exclusiva": False,
         "preco": 180, "custo_fome": 4, "custo_sede": 4, "recarga_rodadas": 5,
         "nome": "Investida Heroica", "icon": "⚡",
         "desc": "Dobra o movimento; se andar ≥2 casas em linha reta, o próximo ataque corpo a corpo tem vantagem +2 dano.",
@@ -4797,10 +4795,10 @@ GUILD_CATALOG = {
     "tecnica_resistencia_absoluta": {
         "id": "tecnica_resistencia_absoluta", "categoria": "tecnica", "classe": None,
         "linha": None, "nivel": None, "requer": None, "exclusiva": False,
-        "preco": 180, "custo_fome": 4, "custo_sede": 4, "recarga_rodadas": 5,
-        "nome": "Resistência Absoluta", "icon": "🛡️",
-        "desc": "Recebe +2 em todos os testes de resistência por 2 rodadas.",
-        "efeito": {"tipo": "buff_saves", "saves": 2, "rodadas": 2},
+        "preco": 220, "custo_fome": 4, "custo_sede": 4, "recarga_rodadas": 6,
+        "nome": "Resistência Absoluta", "icon": "🛡️", "automatica": True,
+        "desc": "Reação. Antes de um teste de resistência, pode aceitar para receber +4 em todos os testes por 2 rodadas.",
+        "efeito": {"tipo": "buff_saves", "saves": 4, "rodadas": 2},
     },
     "tecnica_ataque_giratorio": {
         "id": "tecnica_ataque_giratorio", "categoria": "tecnica", "classe": None,
@@ -4829,7 +4827,7 @@ GUILD_CATALOG = {
     },
     "tecnica_contra_ataque": {
         "id": "tecnica_contra_ataque", "categoria": "tecnica", "classe": None,
-        "linha": None, "nivel": None, "requer": None, "exclusiva": False,
+        "linha": None, "nivel": None, "requer": "tecnica_defesa_impecavel", "exclusiva": False,
         "preco": 280, "custo_fome": 6, "custo_sede": 6, "recarga_rodadas": 8,
         "nome": "Contra-Ataque", "icon": "🗡️",
         "desc": "Até o próximo turno, quando um inimigo errar você (arma corpo a corpo/alcance ou besta de mão, e ele no alcance), você o ataca de volta.",
@@ -4837,7 +4835,7 @@ GUILD_CATALOG = {
     },
     "tecnica_oportunidade": {
         "id": "tecnica_oportunidade", "categoria": "tecnica", "classe": None,
-        "linha": None, "nivel": None, "requer": None, "exclusiva": False,
+        "linha": None, "nivel": None, "requer": "tecnica_ataque_coordenado", "exclusiva": False,
         "preco": 350, "custo_fome": 6, "custo_sede": 6, "recarga_rodadas": 10,
         "nome": "Oportunidade", "icon": "⏳", "alvo": "aliado",
         "desc": "Escolha um aliado (não pode ser você); no PRÓPRIO turno dele, ganha uma "
@@ -4857,7 +4855,7 @@ GUILD_CATALOG = {
     },
     "tecnica_ultimo_esforco": {
         "id": "tecnica_ultimo_esforco", "categoria": "tecnica", "classe": None,
-        "linha": None, "nivel": None, "requer": None, "exclusiva": False,
+        "linha": None, "nivel": None, "requer": "tecnica_instinto_sobrevivencia", "exclusiva": False,
         "preco": 700, "custo_fome": 6, "custo_sede": 6, "recarga_rodadas": 10,
         "nome": "Último Esforço", "icon": "🔥", "automatica": True,
         "desc": "Automática. Se um dano zeraria seu HP, você fica com 1 e ganha 2 "
@@ -4868,7 +4866,8 @@ GUILD_CATALOG = {
     },
     "tecnica_golpe_decisivo": {
         "id": "tecnica_golpe_decisivo", "categoria": "tecnica", "classe": None,
-        "linha": None, "nivel": None, "requer": None, "exclusiva": False,
+        "linha": None, "nivel": None, "requer": "tecnica_mira_perfeita",
+        "requer_tambem": ["brutalidade", "tecnica_pressao_constante"], "exclusiva": False,
         "preco": 350, "custo_fome": 6, "custo_sede": 6, "recarga_rodadas": 10,
         "nome": "Golpe Decisivo", "icon": "💥",
         "desc": "Arma o próximo ataque básico (corpo a corpo ou à distância): se "
@@ -4921,14 +4920,14 @@ GUILD_CATALOG = {
         "classe": ["cleric"], "exclusiva": True,
         "linha": None, "nivel": None, "requer": None,
         "preco": 280, "custo_fome": 4, "custo_sede": 4, "recarga_rodadas": 8,
-        "nome": "Empoderar Magia", "icon": "💥",
+        "nome": "Fortalecer Magia", "icon": "💥",
         "desc": "A próxima magia ofensiva causa 50% a mais de dano (×1,5).",
         "efeito": {"tipo": "tec_ex_empoderar"},
     },
     "tec_ex_magia_geminada": {
         "id": "tec_ex_magia_geminada", "categoria": "tecnica",
         "classe": ["mage", "cleric"], "exclusiva": True, "alvo": "qualquer_vivo",
-        "linha": None, "nivel": None, "requer": None,
+        "linha": None, "nivel": None, "requer": "tec_ex_canalizacao_perfeita",
         "preco": 280, "custo_fome": 6, "custo_sede": 6, "recarga_rodadas": 8,
         "nome": "Magia Geminada", "icon": "👯",
         "desc": "Escolha um 2º alvo agora; a próxima magia de alvo único também "
@@ -4949,7 +4948,7 @@ GUILD_CATALOG = {
     "tec_ex_magia_acelerada": {
         "id": "tec_ex_magia_acelerada", "categoria": "tecnica",
         "classe": ["mage", "cleric"], "exclusiva": True,
-        "linha": None, "nivel": None, "requer": None,
+        "linha": None, "nivel": None, "requer": "tec_ex_magia_geminada",
         "preco": 350, "custo_fome": 6, "custo_sede": 6, "recarga_rodadas": 10,
         "nome": "Magia Acelerada", "icon": "⚡",
         "desc": "A próxima magia é lançada como Ação Bônus — não gasta sua "
@@ -5494,6 +5493,29 @@ def _guild_classe_ok(item_classe, class_id):
 TECNICAS_REPETIDAS_DO_MAGO = ("tec_ex_aprimorar_magia", "tec_ex_estender_magia",
                               "tec_ex_empoderar_magia")
 
+def _atualizar_guilda(player):
+    """Ajustes de saves antigos; True se a ficha mudou."""
+    passivo = _sorrateiro_virou_passivo(player)
+    return bool(_devolver_tecnicas_repetidas(player)) or passivo
+
+
+def _sorrateiro_virou_passivo(player):
+    """Era técnica equipada; agora é passiva geral."""
+    owned = player.get("guild_owned") or {}
+    if "sorrateiro" not in (owned.get("tecnicas") or []):
+        return False
+    owned["tecnicas"].remove("sorrateiro")
+    if "sorrateiro" not in owned.setdefault("especializacoes", []):
+        owned["especializacoes"].append("sorrateiro")
+    equip = player.get("guild_equip") or {}
+    for chave in ("tecnica", "tecnica_exclusiva"):
+        if equip.get(chave) == "sorrateiro":
+            equip[chave] = None
+    if equip.get("tecnicas"):
+        equip["tecnicas"] = [None if t == "sorrateiro" else t for t in equip["tecnicas"]]
+    return True
+
+
 def _devolver_tecnicas_repetidas(player):
     """Tira do Mago as técnicas repetidas e devolve o preço. Só mexe em quem
     ainda as tem, então chamar de novo não paga duas vezes."""
@@ -5511,6 +5533,13 @@ def _devolver_tecnicas_repetidas(player):
         if equip.get("tecnica") in saem:
             equip["tecnica"] = None
     return saem
+
+def requisitos_guilda(item):
+    """Ids exigidos por um item da Guilda; `requer_tambem` aceita um id ou uma lista."""
+    extra = item.get("requer_tambem")
+    extra = list(extra) if isinstance(extra, (list, tuple)) else [extra]
+    return [r for r in [item.get("requer"), *extra] if r]
+
 
 def guild_items_for_class(class_id):
     """Itens do catálogo disponíveis para uma classe (cópias para envio)."""
@@ -8487,7 +8516,7 @@ SHOP_WEAPONS = [
     {"id": "chicote",       "name": "Chicote",            "emoji": "🪢",  "die": "1d4",  "stat": "dex",  "price": 8,  "range": 2, "off_hand_weapon": True, "categoria": "cortante",
      "allowed_classes": ["bard", "rogue", "paladin", "warrior"]},
     {"id": "hand_crossbow", "name": "Besta de Mão",       "emoji": "🏹",  "die": "1d4",  "stat": "dex",  "price": 10, "range": 4, "categoria": "perfurante"},
-    {"id": "besta_duelista", "name": "Besta do Duelista", "emoji": "🏹", "icon": "assets/itens/besta_do_duelista.png", "die": "1d6", "stat": "dex", "price": 30, "range": 4, "categoria": "perfurante", "descricao": "Besta do Duelista: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Disparo Duplo quando pareada com outra Besta de Mão ou Besta do Duelista."},
+    {"id": "besta_duelista", "name": "Besta do Duelista", "emoji": "🏹", "icon": "assets/itens/besta_do_duelista.png", "die": "1d6", "stat": "dex", "price": 30, "range": 4, "categoria": "perfurante", "descricao": "Besta do Duelista: arma de uma mão que causa 1d6 de dano perfurante usando Destreza, com alcance de 4 casas em linha reta ortogonal. Aceita todos os tipos de virote, pode ser usada por personagens de qualquer classe e é compatível com a especialização Atirador Ambidestro quando pareada com outra Besta de Mão ou Besta do Duelista."},
     # â”€â”€â”€ MÃ©dias (1d6) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     {"id": "lanca_curta",   "name": "Lança Curta",        "emoji": "🔱",  "die": "1d6",  "stat": "str_", "price": 7,  "throw_range": 4, "categoria": "perfurante",
      "allowed_classes": ["bard", "rogue", "paladin", "warrior"]},
@@ -18593,7 +18622,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # reintroduziria o vazamento entre jogos que a Fase 1 eliminou.
         else:
             apply_guild_save(novo)   # jogo sem savegame (fluxo antigo)
-        if _devolver_tecnicas_repetidas(novo) and self.savegame is None:
+        if _atualizar_guilda(novo) and self.savegame is None:
             write_guild_save(novo)   # senão a próxima partida devolveria de novo
         # Magias de teste de 4º círculo (ver MAGIAS_TESTE_AUTO): entram além
         # das 2 do lobby, inclusive numa ficha antiga que não as tenha.
@@ -20195,8 +20224,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error", "msg": T("erro.voce_ja_possui_isto")})
             return
         # PrÃ©-requisito
-        req = next((r for r in (item.get("requer"), item.get("requer_tambem"))
-                    if r and r not in owned), None)
+        req = next((r for r in requisitos_guilda(item) if r not in owned), None)
         if req:
             nome_req = (guild_item(req) or {}).get("nome", req)
             await self.send_to(pid, {"type": "error", "msg": T("erro.requer_antes", requisito=nome_req)})
@@ -22540,11 +22568,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _veredito_radiante_pendente(self):
         return any(p.get("veredito_radiante_pending") for p in self.players.values())
 
-    async def _rodar_ate_pergunta(self, coroutine, label):
+    async def _rodar_ate_pergunta(self, coroutine, label=None):
         """Roda o comando como de costume; se ele abrir um aviso, devolve o laço da
         conexão para ele poder LER a resposta (senão o servidor esperava por uma
         mensagem que ele mesmo não lia, até o prazo estourar). Devolve a tarefa que
         ficou em segundo plano, ou None se o comando terminou."""
+        label = label or coroutine.__qualname__
         task = asyncio.create_task(coroutine)
         while not task.done() and not self._pergunta_aberta():
             await asyncio.wait({task}, timeout=0.02)
@@ -22560,6 +22589,53 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self._smoke_command_task = task
         task.add_done_callback(fim)
         return task
+
+    async def _reagir_com_tecnica(self, p, tecnica_id, pergunta):
+        """Oferece uma técnica em reação; True = aceita, paga e em recarga."""
+        if (self.sorte_reacao or not self._eh_jogador(p) or not p.get("connected", False)
+                or not tem_tecnica_equipada(p, tecnica_id) or self.tecnica_restante(p, tecnica_id) > 0):
+            return False
+        item = guild_item(tecnica_id)
+        fome, sede = self._custo_fome_sede_efetivo(p, item["custo_fome"], item["custo_sede"])
+        if p.get("fome", 0) < fome or p.get("sede", 0) < sede:
+            return False
+        pendente = {"pid": p["id"], "event": asyncio.Event(), "usar": False}
+        self.sorte_reacao = pendente
+        await self.send_to(p["id"], {"type": "sorte_reacao", "kind": tecnica_id, "pergunta": pergunta})
+        try:
+            await asyncio.wait_for(pendente["event"].wait(), timeout=12)
+        except asyncio.TimeoutError:
+            pass
+        if self.sorte_reacao is pendente:
+            self.sorte_reacao = None
+        if not pendente["usar"]:
+            return False
+        self._pagar_fome_sede(p, item["custo_fome"], item["custo_sede"])
+        p["technique_cooldowns"][tecnica_id] = self.round_num + item["recarga_rodadas"]
+        self._calor_usou(p, [tecnica_id])
+        await self.gm_say(T("narracao.ativa", heroi=p["name"], item_nome=nome_item(item)))
+        return True
+
+    async def _oferecer_resistencia(self, alvo, tipo_save, dificuldade):
+        """Resistência Absoluta: perguntada antes de rolar o teste."""
+        if not self._eh_jogador(alvo) or alvo.get("resistencia_saves_ate", 0) >= self.round_num:
+            return
+        pergunta = T("quadro.usar_resistencia_absoluta", tipo_save=tipo_save, cd=dificuldade)
+        if await self._reagir_com_tecnica(alvo, "tecnica_resistencia_absoluta", pergunta):
+            ef = guild_item("tecnica_resistencia_absoluta")["efeito"]
+            alvo["resistencia_saves_ate"] = self.round_num + ef["rodadas"]
+            alvo["resistencia_saves_val"] = ef["saves"]
+
+    async def _testar_save_reagindo(self, alvo, tipo_save, dificuldade, *args, **kwargs):
+        await self._oferecer_resistencia(alvo, tipo_save, dificuldade)
+        return self._testar_save(alvo, tipo_save, dificuldade, *args, **kwargs)
+
+    def _aplicar_espirito_indomavel(self, p):
+        # Medo, Atordoamento (perde_turno) e Lentidão (o campo do status é "lento").
+        for k in ("com_medo", "medo_rodadas", "perde_turno",
+                  "lento", "lento_rodadas", "lento_pulou"):
+            p.pop(k, None)
+        p["imune_silencio_ate"] = self.round_num + 1
 
     async def _oferecer_sorte(self, p, contexto):
         """Pausa a resolução para a reação passiva Sorte; True = rerrolar."""
@@ -22800,6 +22876,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             reaction["event"].set()
 
     async def _testar_save_com_sorte(self, alvo, tipo_save, dificuldade, extra_mod=0, fonte=None, desvantagem=False):
+        await self._oferecer_resistencia(alvo, tipo_save, dificuldade)
         resultado = self._testar_save(alvo, tipo_save, dificuldade, extra_mod, fonte, desvantagem)
         passou, _, _, _ = resultado
         if passou or not self._eh_jogador(alvo):
@@ -22881,13 +22958,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 q["mov_bonus_ate"] = self.round_num + 1
                 q["mov_bonus_val"] = b
         elif ef.get("tipo") == "remove_status":
-            # Medo, Atordoamento (perde_turno) e LentidÃ£o (status "lento": perde
-            # metade dos turnos). O campo do status Ã© "lento", nÃ£o "lentidao"
-            # (esse Ã© sÃ³ o id da magia no GRIMORIO).
-            for k in ("com_medo", "medo_rodadas", "perde_turno",
-                      "lento", "lento_rodadas", "lento_pulou"):
-                p.pop(k, None)
-            p["imune_silencio_ate"] = self.round_num + 1
+            self._aplicar_espirito_indomavel(p)
         elif ef.get("tipo") == "mira_perfeita":
             p["tecnica_mira_perfeita"] = True
         elif ef.get("tipo") == "debuff_ca_alvo":
@@ -26425,6 +26496,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if p.pop("derrubado_sem_movimento", False):
             p["moves_left"] = 0
             await self.gm_say(T("narracao.esta_derrubado_e_perde_o_movimento_deste", heroi=p['name']))
+        if (p.get("perde_turno") and p.get("alive") and not p.get("fosso_pular_proximo_turno")
+                and not self._motivo_vez_perdida({**p, "perde_turno": False}, petrificado_ao_abrir,
+                                                 dormia, congelado_pula_turno, paralisado_nesta_vez)):
+            if await self._reagir_com_tecnica(p, "tecnica_espirito_indomavel",
+                                              T("quadro.usar_espirito_indomavel")):
+                self._aplicar_espirito_indomavel(p)
         if p.get("perde_turno"):
             p["action_done"] = p["bonus_action_used"] = True; p["moves_left"] = 0
         # Fosso: o marcador vira a rodada perdida aqui (na iniciativa que o herói
@@ -27772,7 +27849,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             "origin": list(fonte.get("pos") or alvo.get("pos") or [0, 0]),
             "target": list(alvo.get("pos") or [0, 0]), "travel_ms": 520, "impact_ms": 700,
         })
-        ok, d20, bonus, total = self._testar_save(alvo, "vontade", dc, fonte=fonte)
+        ok, d20, bonus, total = await self._testar_save_reagindo(alvo, "vontade", dc, fonte=fonte)
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                               "label": T("dado.olhar_petrificante_alvo", alvo=nome_criatura(alvo)),
                               "modifier": bonus, "total": total, "dc": dc})
@@ -38981,7 +39058,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 p.clear()
                 p.update(ficha)
                 p.update(manter)
-                _devolver_tecnicas_repetidas(p)
+                _atualizar_guilda(p)
                 # A foto pode tê-lo guardado fora do tabuleiro: ausente numa
                 # retomada anterior (casa em _pos_retomada) ou caído na sessão
                 # passada. Presente agora, ele joga.
@@ -38997,7 +39074,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # Ausente: igual a quem caiu (handle_disconnect_em_jogo), lembrando
             # a casa onde estava para voltar a ela.
             p = dict(ficha, id=ausentes[cid], connected=False)
-            _devolver_tecnicas_repetidas(p)
+            _atualizar_guilda(p)
             if (not p.get("fora_masmorra") and p.get("alive")
                     and list(p.get("pos") or [-1, -1]) != [-1, -1]):
                 p["_pos_retomada"] = list(p["pos"])
@@ -43415,7 +43492,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                             "imagem": "assets/armadilhas/armadilha_teletransporte.png"})
             return
         if not self._eh_jogador(alvo) and not bool((data or {}).get("falha_voluntaria")):
-            passou, d20, _bonus, total = self._testar_save(alvo, "vontade", dc, fonte=caster)
+            passou, d20, _bonus, total = await self._testar_save_reagindo(alvo, "vontade", dc, fonte=caster)
             if passou:
                 await self._teleporte_resultado_resistido(caster, alvo, d20, total, dc)
                 await self.broadcast({"type": "spell_animation", "spell_id": "teleporte", "phase": "resolve",
@@ -43434,7 +43511,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not caster or not self._teleporte_alvo_vivo(alvo):
             return
         if not falha_voluntaria:
-            passou, d20, _bonus, total = self._testar_save(alvo, "vontade", req.get("dc", 0), fonte=caster)
+            passou, d20, _bonus, total = await self._testar_save_reagindo(alvo, "vontade", req.get("dc", 0), fonte=caster)
             if passou:
                 await self._teleporte_resultado_resistido(caster, alvo, d20, total, req.get("dc"))
                 await self.broadcast({"type": "spell_animation", "spell_id": "teleporte", "phase": "resolve",
@@ -43499,7 +43576,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                             "forma":form, "dc":dc})
             return
         if not bool((data or {}).get("falha_voluntaria")):
-            passou, *_ = self._testar_save(alvo, "vontade", dc, fonte=caster)
+            passou, *_ = await self._testar_save_reagindo(alvo, "vontade", dc, fonte=caster)
             if passou:
                 await self.gm_say(T("narracao.resistiu_a_metamorfose", nome_criatura_alvo=nome_criatura(alvo)))
                 return
@@ -43516,7 +43593,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not caster or not alvo or not form:
             return
         if not aceitar:
-            passou, *_ = self._testar_save(alvo, "vontade", req["dc"], fonte=caster)
+            passou, *_ = await self._testar_save_reagindo(alvo, "vontade", req["dc"], fonte=caster)
             if passou:
                 await self.gm_say(T("narracao.resistiu_a_metamorfose", nome_criatura_alvo=nome_criatura(alvo)))
                 await self.push_state(); return
@@ -43553,7 +43630,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type":"error", "msg":T("erro.fome_sede_insuficientes_permanencia", custo=custo)}); return
         alvo["metamorfose_permanencia_ultima_tentativa"] = self.round_num
         self._pagar_fome_sede(caster, custo, custo, contexto="permanência de Metamorfose")
-        passou, *_ = self._testar_save(alvo, "vontade", self._dif_magia(caster, GRIMORIO["metamorfose"]), fonte=caster)
+        passou, *_ = await self._testar_save_reagindo(alvo, "vontade", self._dif_magia(caster, GRIMORIO["metamorfose"]), fonte=caster)
         if passou:
             alvo["metamorfose_permanencia_resistencias"] = int(alvo.get("metamorfose_permanencia_resistencias", 0) or 0) + 1
             n = alvo["metamorfose_permanencia_resistencias"]
@@ -48888,7 +48965,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return False
         dif   = alvo.get("paralisado_dificuldade", 12)
         max_r = alvo.get("paralisado_rodada_max", 2)
-        save_ok, *_ = self._testar_save(alvo, alvo.get("paralisado_save", "fortitude"), dif)
+        save_ok, *_ = await self._testar_save_reagindo(alvo, alvo.get("paralisado_save", "fortitude"), dif)
         if save_ok:
             alvo["paralisado"] = False; alvo["paralisado_rodadas"] = 0
             if alvo.get("paralisado_save") == "forca":
@@ -49288,7 +49365,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.gm_say(T("narracao.e_imune_ao_veneno_do_lacralion", alvo_get_name_alvo=nome_criatura(alvo)))
             return
         dc = max(1, min(40, int(ability.get("poison_dc", 14) or 14)))
-        ok, d20, sb, total = self._testar_save(alvo, "fortitude", dc, fonte=m, poison_effect=True)
+        ok, d20, sb, total = await self._testar_save_reagindo(alvo, "fortitude", dc, fonte=m, poison_effect=True)
         alvo_nome = alvo.get("name", "Alvo")
         sb_txt = f"+{sb}" if sb >= 0 else str(sb)
         await self.gm_say(T("narracao.fortitude_d20_vs_cd_ao_veneno_do_lacrali", alvo_nome=nome_criatura(alvo), d20=d20, sb_txt=sb_txt, total=total, dc=dc, resistiu_if_ok_else_falh='resistiu' if ok else 'falhou'))
@@ -49327,7 +49404,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         dc = max(1, min(40, int(ability.get("poison_dc", ability.get("dc", 15)) or 15)))
         save = ability.get("save", "fortitude")
-        ok, d20, sb, total = self._testar_save(alvo, save, dc, fonte=m, poison_effect=(save == "fortitude"))
+        ok, d20, sb, total = await self._testar_save_reagindo(alvo, save, dc, fonte=m, poison_effect=(save == "fortitude"))
         alvo_nome = alvo.get("name") or alvo.get("nome", "Alvo")
         await self.gm_say(T("narracao.d20_vs_cd_a", alvo_nome=nome_criatura(alvo), save_title=save.title(), d20=d20, if_sb_0_else='+' if sb >= 0 else '', sb=sb, total=total, dc=dc, resistiu_if_ok_else_falh='resistiu' if ok else 'falhou', nome=nome))
         if not ok:
@@ -51343,7 +51420,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     w.get("bonus_flat", 0) for w in alvo.get("weaknesses", [])
                     if w.get("type") == "save_penalty" and w.get("save") == veneno.get("save", "fortitude")
                 )
-                save_ok, d20, sb, stot = self._testar_save(
+                save_ok, d20, sb, stot = await self._testar_save_reagindo(
                     alvo, veneno.get("save", "fortitude"), veneno.get("dificuldade", 10), extra_mod=_save_pen,
                     desvantagem=desvantagem,
                     poison_effect=(veneno.get("save", "fortitude") == "fortitude"))
@@ -51383,7 +51460,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         for _w in alvo.get("weaknesses", []):
             if _w.get("type") == "save_penalty" and _w.get("save") == veneno.get("save", "fortitude"):
                 _save_pen += _w.get("bonus_flat", 0)
-        save_ok, d20, sb, stot = self._testar_save(
+        save_ok, d20, sb, stot = await self._testar_save_reagindo(
             alvo, veneno.get("save", "fortitude"), veneno.get("dificuldade", 10), extra_mod=_save_pen,
             desvantagem=desvantagem,
             poison_effect=(veneno.get("save", "fortitude") == "fortitude"))
@@ -51837,7 +51914,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # segue (nÃ£o usa o decremento/reversÃ£o genÃ©rico de efeitos de atributo).
             if efeito.get("operacao") == "dano":
                 if efeito.get("save_neutraliza_por_rodada"):
-                    ok, _d20, _sb, _st = self._testar_save(
+                    ok, _d20, _sb, _st = await self._testar_save_reagindo(
                         alvo, efeito.get("save", "fortitude"), efeito.get("dificuldade", 10),
                         desvantagem=bool(efeito.pop("desvantagem_primeiro", False)))
                     if ok:
@@ -51890,7 +51967,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 if isinstance(reteste, dict) and (alvo.get("alive") or alvo.get("hp", 0) > 0):
                     save_tipo = reteste.get("save", "fortitude")
                     save_cd = int(reteste.get("dificuldade", 14) or 14)
-                    passou, d20, bonus, total = self._testar_save(
+                    passou, d20, bonus, total = await self._testar_save_reagindo(
                         alvo, save_tipo, save_cd, poison_effect=True)
                     bonus_txt = f"+{bonus}" if bonus >= 0 else str(bonus)
                     await self.gm_say(T(
@@ -52257,7 +52334,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if tipo.get("special") == "maldicao":
             save = arm.get("save", tipo["save"])
             cd = _trap_cd(arm, tipo)
-            save_ok, d20, sb, stot = self._testar_save(alvo, save, cd)
+            save_ok, d20, sb, stot = await self._testar_save_reagindo(alvo, save, cd)
             aplicada = False
             await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                                   "label": T("dado.nome_save", nome=alvo_nome, save=T("dado.save." + str(save)))})
@@ -52333,7 +52410,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if tipo.get("area"):
             await self._aplicar_armadilha_area(arm, tipo)
         else:
-            save_ok, d20, sb, stot = self._testar_save(alvo, tipo["save"], _trap_cd(arm, tipo))
+            save_ok, d20, sb, stot = await self._testar_save_reagindo(alvo, tipo["save"], _trap_cd(arm, tipo))
             sb_str = f"+{sb}" if sb >= 0 else str(sb)
             await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                                   "label": T("dado.nome_save", nome=alvo_nome, save=T("dado.save." + str(tipo['save'])))})
@@ -52411,7 +52488,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         nome = nome_cat("armadilha", arm["tipo"], tipo["nome"])
         alvo_nome = nome_criatura(alvo)
         cd = _trap_cd(arm, tipo)
-        passou, d20, bonus, total = self._testar_save(alvo, "reflexos", cd)
+        passou, d20, bonus, total = await self._testar_save_reagindo(alvo, "reflexos", cd)
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                               "label": T("dado.nome_save", nome=alvo_nome,
                                           save=T("dado.save.reflexos"))})
@@ -52498,7 +52575,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         nome = tipo["nome"]
         origem = list(alvo.get("pos") or arm.get("pos") or [])
         alvo_id = alvo.get("id")
-        save_ok, d20, sb, stot = self._testar_save(alvo, "vontade", _trap_cd(arm, tipo))
+        save_ok, d20, sb, stot = await self._testar_save_reagindo(alvo, "vontade", _trap_cd(arm, tipo))
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                               "label": T("dado.nome_save", nome=nome_criatura(alvo), save=T("dado.save.vontade"))})
         if save_ok:
@@ -52544,7 +52621,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not self._eh_jogador(alvo) or not alvo.get("alive"):
             return
         alvo_nome = alvo.get("name") or "Alvo"
-        save_ok, d20, sb, stot = self._testar_save(alvo, "reflexos", _trap_cd(arm, tipo))
+        save_ok, d20, sb, stot = await self._testar_save_reagindo(alvo, "reflexos", _trap_cd(arm, tipo))
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                               "label": T("dado.nome_save", nome=alvo_nome, save=T("dado.save.reflexos"))})
         sb_str = f"+{sb}" if sb >= 0 else str(sb)
@@ -52579,7 +52656,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(p["id"], {"type": "error", "msg": T("erro.acao_principal_ja_usada_neste_turno")})
             return False
         dc = 20
-        passou, d20, sb, total = self._testar_save(p, "forca", dc)
+        passou, d20, sb, total = await self._testar_save_reagindo(p, "forca", dc)
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                               "label": T("dado.nome_save", nome=p.get('name', ''), save=T("dado.save.forca"))})
         p["action_done"] = True
@@ -52610,7 +52687,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """
         alvo_nome = alvo.get("name") or alvo.get("nome", "Alvo")
         cd = _trap_cd(arm, tipo)
-        save_ok, d20, sb, stot = self._testar_save(alvo, "reflexos", cd)
+        save_ok, d20, sb, stot = await self._testar_save_reagindo(alvo, "reflexos", cd)
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                               "label": T("dado.nome_save", nome=alvo_nome, save=T("dado.save.reflexos"))})
         if save_ok:
@@ -52662,7 +52739,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
         cd_paralisia = _monster_int(
             tipo.get("paralisia_dificuldade", 15), 15, 1, 40)
-        save_ok, d20, sb, stot = self._testar_save(alvo, "fortitude", cd_paralisia)
+        save_ok, d20, sb, stot = await self._testar_save_reagindo(alvo, "fortitude", cd_paralisia)
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                               "label": T("dado.nome_save", nome=alvo_nome, save=T("dado.save.fortitude"))})
         sb_str = f"+{sb}" if sb >= 0 else str(sb)
@@ -52751,7 +52828,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         for alvo in alvos:
             alvo_nome = alvo.get("name") or alvo.get("nome", "Alvo")
-            save_ok, d20, sb, stot = self._testar_save(alvo, "reflexos", _trap_cd(arm, tipo))
+            save_ok, d20, sb, stot = await self._testar_save_reagindo(alvo, "reflexos", _trap_cd(arm, tipo))
             await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                                   "label": T("dado.nome_save", nome=alvo_nome, save=T("dado.save.reflexos"))})
             sb_str = f"+{sb}" if sb >= 0 else str(sb)
@@ -52782,7 +52859,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         toda a rodada que perder e só reaparece ao encerrá-la.
         """
         alvo_nome = alvo.get("name") or alvo.get("nome", "Alvo")
-        save_ok, d20, sb, stot = self._testar_save(alvo, "reflexos", _trap_cd(arm, tipo))
+        save_ok, d20, sb, stot = await self._testar_save_reagindo(alvo, "reflexos", _trap_cd(arm, tipo))
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                               "label": T("dado.nome_save", nome=alvo_nome, save=T("dado.save.reflexos"))})
         sb_str = f"+{sb}" if sb >= 0 else str(sb)
@@ -52845,7 +52922,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         if not self._alvo_no_gas(alvo, zona):
             return
-        save_ok, d20, sb, stot = self._testar_save(alvo, "fortitude", _trap_cd(zona, ARMADILHAS["camara_gas"]))
+        save_ok, d20, sb, stot = await self._testar_save_reagindo(alvo, "fortitude", _trap_cd(zona, ARMADILHAS["camara_gas"]))
         nome = alvo.get("name") or alvo.get("nome", "Alvo")
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                               "label": T("dado.nome_save", nome=nome, save=T("dado.save.fortitude"))})
@@ -53022,7 +53099,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         duracao_sono = None
         for alvo in alvos:
             alvo_nome = alvo.get("name") or alvo.get("nome", "Alvo")
-            save_ok, d20, sb, stot = self._testar_save(alvo, tipo["save"], _trap_cd(arm, tipo))
+            save_ok, d20, sb, stot = await self._testar_save_reagindo(alvo, tipo["save"], _trap_cd(arm, tipo))
             await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                                   "label": T("dado.nome_save", nome=alvo_nome, save=T("dado.save." + str(tipo['save'])))})
             if save_ok and not tipo.get("save_reduz"):
@@ -56366,7 +56443,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 continue
             if self._imune_a_medo(p):
                 continue
-            passou, d20, bonus, total = self._testar_save(p, ab.get("save", "vontade"), dc, fonte=m)
+            passou, d20, bonus, total = await self._testar_save_reagindo(p, ab.get("save", "vontade"), dc, fonte=m)
             if not passou:
                 p["ciclope_ataque_penalty_ate"] = self.round_num + int(ab.get("duration_rounds", 1) or 1)
                 await self._enviar_trap_result(
@@ -56411,7 +56488,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         ab = self._ciclope_ability(m, "golpe_esmagador")
         if not ab or not atk_def.get("ciclope_melee") or not self._vivo(target):
             return
-        passou, d20, bonus, total = self._testar_save(target, ab.get("save", "fortitude"), int(ab.get("dc", 17) or 17), fonte=m)
+        passou, d20, bonus, total = await self._testar_save_reagindo(target, ab.get("save", "fortitude"), int(ab.get("dc", 17) or 17), fonte=m)
         if not passou and self._eh_jogador(target):
             target["perde_turno"] = True
             await self._enviar_resultado_atordoamento(
@@ -56824,7 +56901,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not salto or target.get("preso"):
             return
         dc = int(salto.get("reflex_dc", salto.get("dc", 14)) or 14)
-        save_ok, d20, bonus, total = self._testar_save(target, salto.get("save", "reflexos"), dc, fonte=m)
+        save_ok, d20, bonus, total = await self._testar_save_reagindo(target, salto.get("save", "reflexos"), dc, fonte=m)
         bonus_txt = f"+{bonus}" if bonus >= 0 else str(bonus)
         if save_ok:
             await self.gm_say(T("narracao.evita_o_salto_selvagem_de_reflexos_vs_cd", target_get_name_or_targe=target.get('name') or target.get('nome', 'Alvo'), monstro=nome_criatura(m), d20=d20, bonus_txt=bonus_txt, total=total, dc=dc))
@@ -58551,7 +58628,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         monstro["pos"] = destino
         monstro["room_id"] = sala.get("id")
         self.monsters[monstro["id"]] = monstro
-        save_ok, d20, sb, stot = self._testar_save(p, "reflexos", 12)
+        save_ok, d20, sb, stot = await self._testar_save_reagindo(p, "reflexos", 12)
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                               "label": T("dado.nome_save", nome=p['name'], save=T("dado.save.reflexos"))})
         extras = [T("quadro.salta_do_objeto_em", name=nome_criatura(monstro), v0=destino[0], v1=destino[1])]
@@ -60946,7 +61023,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 if infection and target.get("hp", 0) > 0:
                     dc = infection.get("dc", 10)
                     save = infection.get("save", "fortitude")
-                    ok, _d20, _sb, total_save = self._testar_save(target, save, dc, fonte=m)
+                    ok, _d20, _sb, total_save = await self._testar_save_reagindo(target, save, dc, fonte=m)
                     if ok:
                         await self.gm_say(T("narracao.resiste_a_infeccao_fortitude_vs_cd_2", target=nome_criatura(target), total_save=total_save, dc=dc))
                     else:
@@ -61433,7 +61510,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 continue
             passou = False
             if save.get("cd"):
-                passou, *_ = self._testar_save(alvo, save.get("tipo", "reflexos"), save["cd"], fonte=m)
+                passou, *_ = await self._testar_save_reagindo(alvo, save.get("tipo", "reflexos"), save["cd"], fonte=m)
             dmg = self._apply_damage_types((raw + 1) // 2 if passou else raw, [damage_type], alvo)
             if self._eh_jogador(alvo) or self._eh_refem(alvo):
                 await self._aplicar_dano_alvo(alvo, dmg, damage_type,
@@ -62441,7 +62518,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         impacts = []
         for item in victims:
             target = item["obj"]
-            passed, d20, bonus, total = self._testar_save(target, ability.get("save", "reflexos"), ability.get("dc", 13), fonte=m)
+            passed, d20, bonus, total = await self._testar_save_reagindo(target, ability.get("save", "reflexos"), ability.get("dc", 13), fonte=m)
             raw = roll_dice(ability.get("damage", "2d6"))
             amount = 0 if (passed and ability.get("success_effect") == "nega") else (raw // 2 if passed else raw)
             damage = self._apply_damage_types(amount, [element], target)
@@ -62490,7 +62567,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.gm_say(T("narracao.usa_explosao_de_vapor_em_cone_de_quadrad", monstro=nome_criatura(m), ability_get_range_3=ability.get('range', 3)))
         for item in victims:
             alvo = item["obj"]
-            passou, d20, bonus, total = self._testar_save(alvo, "reflexos", cd, fonte=m)
+            passou, d20, bonus, total = await self._testar_save_reagindo(alvo, "reflexos", cd, fonte=m)
             bruto = roll_dice(expressao)
             dano = self._apply_damage_types((bruto + 1) // 2 if passou else bruto, [DMG_FIRE], alvo)
             await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
@@ -62517,7 +62594,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return False
         if not self._ativar_habilidade_nativa(m, ability):
             return False
-        passou, d20, bonus, total = self._testar_save(alvo, ability.get("save", "vontade"),
+        passou, d20, bonus, total = await self._testar_save_reagindo(alvo, ability.get("save", "vontade"),
                                                         ability.get("dc", 13), fonte=m)
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                               "label": T("dado.amaldicoar_de", nome=nome_criatura(m)), "hit": not passou})
@@ -63289,7 +63366,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                  and max(abs(monstro["pos"][0] - centro[0]),
                          abs(monstro["pos"][1] - centro[1])) <= raio]
         for alvo in alvos:
-            passou, *_ = self._testar_save(
+            passou, *_ = await self._testar_save_reagindo(
                 alvo, ability.get("save", "reflexos"),
                 int(ability.get("dc", 13) or 13), fonte=m)
             bruto = roll_dice(ability.get("damage", "1d8"))
@@ -63343,7 +63420,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         tgt_name  = target.get("name") or target.get("nome", "Alvo")
         ab_name   = ability["name"]
 
-        save_ok, d20, sb, stot = self._testar_save(target, ability["save"], ability["dc"], fonte=m)
+        save_ok, d20, sb, stot = await self._testar_save_reagindo(target, ability["save"], ability["dc"], fonte=m)
         sb_str = f"+{sb}" if sb >= 0 else str(sb)
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                                "label": T("dado.nome_habilidade", nome=nome_criatura(m), habilidade=ab_name), "hit": not save_ok})
@@ -63588,7 +63665,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if m["hp"] > threshold:
             return
         m["covardia_testada"] = True
-        save_ok, d20, sb, stot = self._testar_save(m, "vontade", 10)
+        save_ok, d20, sb, stot = await self._testar_save_reagindo(m, "vontade", 10)
         sb_str = f"+{sb}" if sb >= 0 else str(sb)
         if save_ok:
             await self.gm_say(
@@ -63814,7 +63891,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         for aliado in self.monsters.values())
                     if alfa_presente:
                         dc += 2
-                save_ok, d20, sb, stot = self._testar_save(target, "reflexos", dc, fonte=m)
+                save_ok, d20, sb, stot = await self._testar_save_reagindo(target, "reflexos", dc, fonte=m)
                 sb_str = f"+{sb}" if sb >= 0 else str(sb)
                 if not save_ok:
                     target["moves_left"] = 0
@@ -63925,7 +64002,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     or self._agarrados_por(m)):
                 return
             dc = int(ab.get("dc", 14) or 14)
-            save_ok, d20, sb, stot = self._testar_save(
+            save_ok, d20, sb, stot = await self._testar_save_reagindo(
                 target, ab.get("save") or "forca", dc, fonte=m)
             sb_str = f"+{sb}" if sb >= 0 else str(sb)
             rolagem = f"(d20={d20}{sb_str}={stot} vs CD {dc})"
@@ -63967,7 +64044,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         emoji, txt_preso, txt_livre = self._AGARRAO_ON_HIT[ab["id"]]
         dc   = int(ab.get("dc", 12) or 12)
-        save_ok, d20, sb, stot = self._testar_save(
+        save_ok, d20, sb, stot = await self._testar_save_reagindo(
             target, ab.get("save") or "fortitude", dc, fonte=m)
         sb_str  = f"+{sb}" if sb >= 0 else str(sb)
         rolagem = f"(d20={d20}{sb_str}={stot} vs CD {dc})"
@@ -63985,7 +64062,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not ability or self._indice_ataque_monstro(m, atk_def) != int(ability.get("attack_index", 1) or 1):
             return
         dc = int(ability.get("dc", 16) or 16)
-        passou, d20, bonus, total = self._testar_save(target, ability.get("save", "reflexos"), dc, fonte=m)
+        passou, d20, bonus, total = await self._testar_save_reagindo(target, ability.get("save", "reflexos"), dc, fonte=m)
         if passou:
             await self.gm_say(T("narracao.tiranossauro_resiste_cauda", alvo=nome_criatura(target),
                                 total=total, dc=dc))
@@ -64209,7 +64286,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         sucesso = False
         partes  = []
         for s in saves:
-            ok, d20, sb, tot = self._testar_save(p, s, dc, fonte=captor)   # Lenda: resistir Ã  mesma espÃ©cie
+            ok, d20, sb, tot = await self._testar_save_reagindo(p, s, dc, fonte=captor)   # Lenda: resistir Ã  mesma espÃ©cie
             sb_str = f"+{sb}" if sb >= 0 else str(sb)
             partes.append(f"{SAVE_LBL.get(s, s.upper())} d20={d20}{sb_str}={tot}")
             sucesso = sucesso or ok
@@ -64353,7 +64430,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not ab or not preso or not self._ativar_habilidade_nativa(m, ab):
             return False
         dc = int(ab.get("dc", 22) or 22)
-        passou, _d20, _bonus, total = self._testar_save(preso, "fortitude", dc, fonte=m)
+        passou, _d20, _bonus, total = await self._testar_save_reagindo(preso, "fortitude", dc, fonte=m)
         if passou:
             await self.gm_say(T("narracao.resiste_a_engolir_de_fortitude_vs_cd", preso_get_name_or_preso=nome_criatura(preso), monstro=nome_criatura(m), total=total, dc=dc))
             return True
@@ -64388,7 +64465,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return False
         ab = self._habilidade_monstro(captor, "engolir") or {}
         dc = int(ab.get("escape_dc", ab.get("dc", 22)) or 22)
-        passou, _d20, _bonus, total = self._testar_save(p, "forca", dc, fonte=captor)
+        passou, _d20, _bonus, total = await self._testar_save_reagindo(p, "forca", dc, fonte=captor)
         p["action_done"] = True
         self._consumir_recursos(p, "apenas_acao")
         if passou:
@@ -65674,7 +65751,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 and target_obj["kind"] == "player" and target.get("hp", 1) > 0):
             inf = next((ab for ab in m.get("special_abilities", []) if ab["id"] == "infeccao"), None)
             dc = inf.get("dc", 10) if inf else 10
-            ok, d20, sb, tot = self._testar_save(target, "fortitude", dc, fonte=m)
+            ok, d20, sb, tot = await self._testar_save_reagindo(target, "fortitude", dc, fonte=m)
             if ok:
                 await self.gm_say(T("narracao.resiste_a_infeccao_fortitude_vs_cd", target=nome_criatura(target), tot=tot, dc=dc))
             else:
@@ -66840,7 +66917,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     m, m.get("pos", [0, 0]), turbilhao.get("radius", 1))
                 for item in alvos:
                     alvo = item["obj"]
-                    passou, *_ = self._testar_save(alvo, "reflexos", int(turbilhao.get("dc", 13)), fonte=m)
+                    passou, *_ = await self._testar_save_reagindo(alvo, "reflexos", int(turbilhao.get("dc", 13)), fonte=m)
                     bruto = roll_dice(turbilhao.get("damage", "1d8"))
                     dano = self._apply_damage_types(bruto // 2 if passou else bruto, [DMG_PHYSICAL], alvo)
                     if item.get("kind") == "animado":
@@ -67221,7 +67298,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.gm_say(T("narracao.ataca_com_forca_descomunal", monstro=nome_criatura(m)))
             hit = await self._execute_one_monster_attack(m, atk, target_obj)
             if hit and self._alvo_vivo(target_obj):
-                passou, d20, sb, stot = self._testar_save(target, "fortitude", dc, fonte=m)
+                passou, d20, sb, stot = await self._testar_save_reagindo(target, "fortitude", dc, fonte=m)
                 sbs = f"+{sb}" if sb >= 0 else str(sb)
                 await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
                                        "label": T("dado.forca_descomunal_de", nome=nome_criatura(m)), "hit": not passou})
@@ -67358,7 +67435,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             "travel_ms": max(480, min(1100, 360 + alcance_visual * 120)),
             "impact_ms": 720, "damage_type": "acid",
         })
-        passou, d20, bonus, total = self._testar_save(alvo, ability.get("save", "reflexos"), cd, fonte=m)
+        passou, d20, bonus, total = await self._testar_save_reagindo(alvo, ability.get("save", "reflexos"), cd, fonte=m)
         raw = roll_dice(dano_expr)
         dano = self._apply_damage_types(raw // 2 if passou else raw, ["acid"], alvo)
         await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
@@ -67419,7 +67496,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             dano = self._apply_damage_types(roll_dice(dano_expr) * (2 if crit else 1), [DMG_PHYSICAL], vitima)
             await self._aplicar_dano_alvo(vitima, dano, DMG_PHYSICAL,
                                           m.get("id"), is_attack=True)
-            passou, d20, sb, st = self._testar_save(vitima, ability.get("save", "reflexos"), cd, fonte=m)
+            passou, d20, sb, st = await self._testar_save_reagindo(vitima, ability.get("save", "reflexos"), cd, fonte=m)
             if not passou:
                 vitima["derrubado_sem_movimento"] = True
                 await self._enviar_resultado_derrubado(vitima, nome_criatura(m), "proximo")
@@ -67886,7 +67963,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             m["_cs_hp_ref"] = m["hp"]
             if sofreu and (any(ab["id"] == "concentracao_sombria" for ab in m.get("special_abilities", []))
                            or any(w.get("type") == "concentracao_fragil" for w in m.get("weaknesses", []))):
-                ok, d20, sb, tot = self._testar_save(m, "vontade", 10)
+                ok, d20, sb, tot = await self._testar_save_reagindo(m, "vontade", 10)
                 if ok:
                     await self.gm_say(T("narracao.mantem_a_concentracao_vontade_vs_cd_10", monstro=nome_criatura(m), tot=tot))
                 else:
@@ -68326,7 +68403,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         for alvo in list(self._alvos_na_area(centro[0], centro[1], raio)):
             if alvo is m or not self._vivo(alvo):
                 continue
-            passou, d20, bonus, total = self._testar_save(alvo, "reflexos", cd, fonte=m)
+            passou, d20, bonus, total = await self._testar_save_reagindo(alvo, "reflexos", cd, fonte=m)
             valor = (bruto + 1) // 2 if passou else bruto
             dano = self._apply_damage_types(valor, ability.get("damage_types", [DMG_FIRE]), alvo)
             await self.broadcast({"type": "dice_roll", "die": "d20", "value": d20,
@@ -68485,7 +68562,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 # 1 ponto excedente já adiciona 1 à CD, 3 adicionam 2, e assim por diante.
                 excesso = max(0, -m.get("hp", 0))
                 cd = int(rm.get("dc", 10)) + ((excesso + 1) // 2)
-                ok, d20, sb, tot = self._testar_save(m, "fortitude", cd)
+                ok, d20, sb, tot = await self._testar_save_reagindo(m, "fortitude", cd)
                 if ok:
                     m["hp"] = 1
                     await self.gm_say(
@@ -72324,30 +72401,30 @@ async def handler(ws):
                     if room: await room.select_class(pid, _key(msg.get("class_id")))
 
                 elif t == "select_party":
-                    if room: await room.handle_select_party(pid, msg.get("classes"))
+                    if room: await room._rodar_ate_pergunta(room.handle_select_party(pid, msg.get("classes")))
 
                 elif t == "campaign_vote":
-                    if room: await room.handle_campaign_vote(pid, msg.get("vote_id"), bool(msg.get("approve")))
+                    if room: await room._rodar_ate_pergunta(room.handle_campaign_vote(pid, msg.get("vote_id"), bool(msg.get("approve"))))
 
                 elif t == "shortcut_set":
-                    if room: await room.handle_shortcut_set(pid, msg.get("slot"), msg.get("entry"))
+                    if room: await room._rodar_ate_pergunta(room.handle_shortcut_set(pid, msg.get("slot"), msg.get("entry")))
 
                 elif t == "shortcut_activate":
-                    if room: await room.handle_shortcut_activate(pid, msg.get("entry"), msg.get("slot"))
+                    if room: await room._rodar_ate_pergunta(room.handle_shortcut_activate(pid, msg.get("entry"), msg.get("slot")))
 
                 elif t == "claim_role":
                     if room: await room.claim_role(pid, msg.get("role"))
 
                 elif t == "mestre_set_modo":
-                    if room: await room.handle_mestre_set_modo(pid, msg.get("monster_ids"), msg.get("modo"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_set_modo(pid, msg.get("monster_ids"), msg.get("modo")))
 
                 elif t == "mestre_set_alvo":
-                    if room: await room.handle_mestre_set_alvo(pid, msg.get("monster_ids"), msg.get("target_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_set_alvo(pid, msg.get("monster_ids"), msg.get("target_id")))
 
                 elif t == "mestre_desfazer_movimento":
-                    if room: await room.handle_mestre_desfazer_movimento(pid, msg.get("monster_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_desfazer_movimento(pid, msg.get("monster_id")))
                 elif t == "mestre_mover_monstro_para":
-                    if room: await room.handle_mestre_mover_monstro_para(pid, msg.get("monster_id"), msg.get("tx"), msg.get("ty"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_mover_monstro_para(pid, msg.get("monster_id"), msg.get("tx"), msg.get("ty")))
 
                 elif t == "mestre_atacar_monstro":
                     if room: await room._run_smoke_capable_command(room.handle_mestre_atacar_monstro(pid, msg.get("monster_id"), msg.get("target_id"), msg.get("attack_index")), "ataque manual com reação")
@@ -72356,92 +72433,92 @@ async def handler(ws):
                         pid, msg.get("monster_id"), msg.get("ability_id"), msg.get("target_id"),
                         msg.get("tipo_esqueleto"), msg.get("atributos")), "habilidade manual com reação")
                 elif t == "mestre_usar_magia":
-                    if room: await room.handle_mestre_usar_magia(
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_usar_magia(
                         pid, msg.get("monster_id"), msg.get("spell_id"), msg.get("target_id"),
-                        msg.get("tx"), msg.get("ty"), msg.get("dir"))
+                        msg.get("tx"), msg.get("ty"), msg.get("dir")))
 
                 elif t == "mestre_premio_catalogo":
-                    if room: await room.handle_mestre_premio_catalogo(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_premio_catalogo(pid))
                 elif t == "mestre_premio":
-                    if room: await room.handle_mestre_premio(pid, msg.get("alvo"), msg.get("xp"), msg.get("ouro"), msg.get("item_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_premio(pid, msg.get("alvo"), msg.get("xp"), msg.get("ouro"), msg.get("item_id")))
                 elif t == "mestre_rolar":
-                    if room: await room.handle_mestre_rolar(pid, msg.get("expr"), msg.get("rotulo"), bool(msg.get("secreto")))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_rolar(pid, msg.get("expr"), msg.get("rotulo"), bool(msg.get("secreto"))))
                 elif t == "mestre_fila":
-                    if room: await room.handle_mestre_fila(pid, msg.get("acao"), msg.get("monster_id"), msg.get("ligado"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_fila(pid, msg.get("acao"), msg.get("monster_id"), msg.get("ligado")))
                 elif t == "mestre_cena_criar_monstro":
-                    if room: await room.handle_mestre_cena_criar_monstro(pid, msg.get("monster_type"), msg.get("tx"), msg.get("ty"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_cena_criar_monstro(pid, msg.get("monster_type"), msg.get("tx"), msg.get("ty")))
                 elif t == "mestre_cena_remover_monstro":
-                    if room: await room.handle_mestre_cena_remover_monstro(pid, msg.get("monster_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_cena_remover_monstro(pid, msg.get("monster_id")))
                 elif t == "mestre_cena_mover_monstro":
-                    if room: await room.handle_mestre_cena_mover_monstro(pid, msg.get("monster_id"), msg.get("tx"), msg.get("ty"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_cena_mover_monstro(pid, msg.get("monster_id"), msg.get("tx"), msg.get("ty")))
                 elif t == "mestre_cena_set_pv":
-                    if room: await room.handle_mestre_cena_set_pv(pid, msg.get("monster_id"), msg.get("hp"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_cena_set_pv(pid, msg.get("monster_id"), msg.get("hp")))
                 elif t == "mestre_cena_dar_item":
-                    if room: await room.handle_mestre_cena_dar_item(pid, msg.get("monster_id"), msg.get("item_id"), msg.get("onde"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_cena_dar_item(pid, msg.get("monster_id"), msg.get("item_id"), msg.get("onde")))
                 elif t == "mestre_cena_largar_item":
-                    if room: await room.handle_mestre_cena_largar_item(pid, msg.get("item_id"), msg.get("tx"), msg.get("ty"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_cena_largar_item(pid, msg.get("item_id"), msg.get("tx"), msg.get("ty")))
                 elif t == "mestre_pegar_item":
-                    if room: await room.handle_mestre_pegar_item(pid, msg.get("monster_id"), msg.get("ground_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_pegar_item(pid, msg.get("monster_id"), msg.get("ground_id")))
                 elif t == "mestre_equipar_item":
-                    if room: await room.handle_mestre_equipar_item(pid, msg.get("monster_id"), msg.get("item_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_equipar_item(pid, msg.get("monster_id"), msg.get("item_id")))
                 elif t == "mestre_desequipar_item":
-                    if room: await room.handle_mestre_desequipar_item(pid, msg.get("monster_id"), msg.get("item_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_desequipar_item(pid, msg.get("monster_id"), msg.get("item_id")))
                 elif t == "mestre_usar_item":
                     if room: await room._run_smoke_capable_command(room.handle_mestre_usar_item(pid, msg.get("monster_id"), msg.get("item_id"), msg.get("target_id"), msg.get("tx"), msg.get("ty"), msg.get("attack_index")), "item manual com reação")
 
                 elif t == "mestre_encerrar_monstro":
-                    if room: await room.handle_mestre_encerrar_monstro(pid, msg.get("monster_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_encerrar_monstro(pid, msg.get("monster_id")))
                 elif t == "mestre_ia_joga":
-                    if room: await room.handle_mestre_ia_joga(pid, msg.get("monster_id"), auto=msg.get("auto") is True)
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_ia_joga(pid, msg.get("monster_id"), auto=msg.get("auto") is True))
                 elif t == "mestre_selecionar_teste":
-                    if room: await room.handle_mestre_selecionar_teste(pid, msg.get("monster_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_selecionar_teste(pid, msg.get("monster_id")))
 
                 elif t == "mestre_opcoes_heroi_teste":
-                    if room: await room.handle_mestre_opcoes_heroi_teste(
-                        pid, msg.get("class_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_opcoes_heroi_teste(
+                        pid, msg.get("class_id")))
 
                 elif t == "mestre_adicionar_heroi_teste":
-                    if room: await room.handle_mestre_adicionar_heroi_teste(
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_adicionar_heroi_teste(
                         pid, msg.get("class_id"), msg.get("tx"), msg.get("ty"),
-                        msg.get("config"))
+                        msg.get("config")))
 
                 elif t == "teste_bot_ligar":
-                    if room: await room.handle_teste_bot_ligar(pid, msg.get("hero_id"), msg.get("ligado"))
+                    if room: await room._rodar_ate_pergunta(room.handle_teste_bot_ligar(pid, msg.get("hero_id"), msg.get("ligado")))
                 elif t == "teste_bot_rodar":
-                    if room: await room.handle_teste_bot_rodar(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_teste_bot_rodar(pid))
                 elif t == "teste_bot_parar":
-                    if room: await room.handle_teste_bot_parar(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_teste_bot_parar(pid))
                 elif t == "teste_bot_grupo":
-                    if room: await room.handle_teste_bot_grupo(pid, msg.get("ligado"))
+                    if room: await room._rodar_ate_pergunta(room.handle_teste_bot_grupo(pid, msg.get("ligado")))
                 elif t == "teste_mesa_parar":
-                    if room: await room.handle_teste_mesa_parar(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_teste_mesa_parar(pid))
                 elif t == "teste_iniciar_combate":
-                    if room: await room.handle_teste_iniciar_combate(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_teste_iniciar_combate(pid))
                 elif t == "teste_encerrar_vez":
-                    if room: await room.handle_teste_encerrar_vez(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_teste_encerrar_vez(pid))
                 elif t == "teste_encerrar_combate":
-                    if room: await room.handle_teste_encerrar_combate(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_teste_encerrar_combate(pid))
                 elif t == "teste_escolher_magia_nivel":
-                    if room: await room.handle_teste_escolher_magia_nivel(
-                        pid, _key(msg.get("hero_id")), msg.get("magia_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_teste_escolher_magia_nivel(
+                        pid, _key(msg.get("hero_id")), msg.get("magia_id")))
                 elif t == "teste_acao_heroi":
                     if room: await room._run_smoke_capable_command(room.handle_teste_acao_heroi(
                         pid, _key(msg.get("hero_id")), msg.get("action"), msg.get("data")), "ação de teste com reação")
 
                 elif t == "mestre_implantar_reforco":
-                    if room: await room.handle_mestre_implantar_reforco(
-                        pid, msg.get("monster_type"), msg.get("tx"), msg.get("ty"))
+                    if room: await room._rodar_ate_pergunta(room.handle_mestre_implantar_reforco(
+                        pid, msg.get("monster_type"), msg.get("tx"), msg.get("ty")))
                 elif t == "disparar_fala":
-                    if room: await room.handle_disparar_fala(pid, msg.get("fala_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_disparar_fala(pid, msg.get("fala_id")))
 
                 elif t == "guild_buy":
-                    if room: await room.handle_guild_buy(pid, msg.get("item_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_guild_buy(pid, msg.get("item_id")))
 
                 elif t == "guild_equip":
-                    if room: await room.handle_guild_equip(pid, msg.get("slot"), msg.get("item_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_guild_equip(pid, msg.get("slot"), msg.get("item_id")))
 
                 elif t == "calor_escolher":
-                    if room: await room.handle_calor_escolher(pid, msg.get("tecnica_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_calor_escolher(pid, msg.get("tecnica_id")))
 
                 elif t == "usar_tecnica":
                     if room: await room._run_smoke_capable_command(room.handle_usar_tecnica(
@@ -72452,28 +72529,28 @@ async def handler(ws):
                     if room: await room.handle_sorte_reacao(pid, msg.get("usar"))
 
                 elif t == "usar_instrumento":
-                    if room: await room.handle_usar_instrumento(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_usar_instrumento(pid, msg))
 
                 elif t == "improviso_alvo":
-                    if room: await room.handle_improviso_alvo(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_improviso_alvo(pid, msg))
 
                 elif t == "improviso_encore_choice":
-                    if room: await room.handle_improviso_encore_choice(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_improviso_encore_choice(pid, msg))
 
                 elif t == "voto_guardiao_choice":
-                    if room: await room.handle_voto_guardiao_choice(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_voto_guardiao_choice(pid, msg))
 
                 elif t == "veredito_radiante_choice":
                     if room: await room.handle_veredito_radiante_choice(pid, msg)
 
                 elif t == "usar_oportunidade_movimento":
-                    if room: await room.handle_usar_oportunidade_movimento(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_usar_oportunidade_movimento(pid))
 
                 elif t == "set_known_spells":
-                    if room: await room.handle_set_known_spells(pid, msg.get("ids"))
+                    if room: await room._rodar_ate_pergunta(room.handle_set_known_spells(pid, msg.get("ids")))
 
                 elif t == "escolher_magia_nivel":
-                    if room: await room.handle_escolher_magia_nivel(pid, msg.get("magia_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_escolher_magia_nivel(pid, msg.get("magia_id")))
 
                 elif t == "start_game":
                     if room: await room.start_game(pid)
@@ -72482,7 +72559,7 @@ async def handler(ws):
                     dx, dy = _delta(msg.get("dx", 0)), _delta(msg.get("dy", 0))
                     # Exatamente 1 casa ortogonal por mensagem (regra do tabuleiro)
                     if room and abs(dx) + abs(dy) == 1:
-                        await room.handle_move(pid, dx, dy)
+                        await room._rodar_ate_pergunta(room.handle_move(pid, dx, dy))
 
                 elif t == "move_path":
                     raw_path = msg.get("path")
@@ -72490,44 +72567,44 @@ async def handler(ws):
                         # Mesma sanitização do `move`: cada passo vira -1/0/+1.
                         path = [[_delta(st[0]), _delta(st[1])] for st in raw_path
                                 if isinstance(st, (list, tuple)) and len(st) == 2]
-                        await room.handle_move_path(pid, path)
+                        await room._rodar_ate_pergunta(room.handle_move_path(pid, path))
 
                 elif t == "montar_cavalo":
-                    if room: await room.handle_montar_cavalo(pid, _key(msg.get("monster_id")))
+                    if room: await room._rodar_ate_pergunta(room.handle_montar_cavalo(pid, _key(msg.get("monster_id"))))
 
                 elif t == "desmontar_cavalo":
                     if room:
-                        await room.handle_desmontar_cavalo(
-                            pid, _num(msg.get("tx")), _num(msg.get("ty")))
+                        await room._rodar_ate_pergunta(room.handle_desmontar_cavalo(
+                            pid, _num(msg.get("tx")), _num(msg.get("ty"))))
 
                 elif t == "disparada_cavalo":
-                    if room: await room.handle_disparada_cavalo(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_disparada_cavalo(pid))
 
                 elif t == "alterar_altura":
                     if room:
-                        await room.handle_alterar_altura(
+                        await room._rodar_ate_pergunta(room.handle_alterar_altura(
                             pid, msg.get("delta"), _key(msg.get("monster_id")),
                             animado_id=msg.get("animado_id")
-                        )
+                        ))
 
                 elif t == "open_door":
-                    if room: await room.handle_open_door(pid, _num(msg.get("tx")), _num(msg.get("ty")))
+                    if room: await room._rodar_ate_pergunta(room.handle_open_door(pid, _num(msg.get("tx")), _num(msg.get("ty"))))
 
                 elif t == "toggle_portcullis":
-                    if room: await room.handle_toggle_portcullis(pid, _num(msg.get("tx")), _num(msg.get("ty")))
+                    if room: await room._rodar_ate_pergunta(room.handle_toggle_portcullis(pid, _num(msg.get("tx")), _num(msg.get("ty"))))
 
                 elif t == "libertar_prisioneiro":
-                    if room: await room.handle_libertar_prisioneiro(pid, msg.get("refem_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_libertar_prisioneiro(pid, msg.get("refem_id")))
 
                 elif t == "set_modo_refem":
-                    if room: await room.handle_set_modo_refem(pid, msg.get("refem_id"), msg.get("modo"))
+                    if room: await room._rodar_ate_pergunta(room.handle_set_modo_refem(pid, msg.get("refem_id"), msg.get("modo")))
 
                 elif t == "repetir_tutorial":
-                    if room: await room.handle_repetir_tutorial(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_repetir_tutorial(pid))
                 elif t == "avancar_passo":
-                    if room: await room.handle_avancar_passo(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_avancar_passo(pid))
                 elif t == "encerrar_missao":
-                    if room: await room.handle_encerrar_missao(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_encerrar_missao(pid))
 
                 elif t == "attack":
                     if room: await room._run_smoke_capable_command(
@@ -72536,7 +72613,7 @@ async def handler(ws):
                         "ataque com opção do Veredito Radiante", allow_veredito=True)
 
                 elif t == "prever_intencoes":
-                    if room: await room.handle_prever_intencoes(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_prever_intencoes(pid))
 
                 elif t == "pedir_estado_completo":
                     # O cliente recebeu um game_state sem campos que ainda não tinha.
@@ -72545,174 +72622,174 @@ async def handler(ws):
                         await room.push_state()
 
                 elif t == "prever_ataque":
-                    if room: await room.handle_prever_ataque(
-                        pid, {**msg, "target_id": _key(msg.get("target_id"))})
+                    if room: await room._rodar_ate_pergunta(room.handle_prever_ataque(
+                        pid, {**msg, "target_id": _key(msg.get("target_id"))}))
 
                 elif t == "pedir_metamorfose_catalog":
-                    if room: await room.handle_pedir_metamorfose_catalog(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_pedir_metamorfose_catalog(pid))
 
                 elif t == "throw":
-                    if room: await room.handle_throw(pid, msg.get("target_id"), msg.get("slot"))
+                    if room: await room._rodar_ate_pergunta(room.handle_throw(pid, msg.get("target_id"), msg.get("slot")))
 
                 elif t == "lightning_line_weapon":
-                    if room: await room.handle_lightning_line_weapon(
-                        pid, msg.get("target_id"), msg.get("target_pos"), msg.get("slot", "weapon"))
+                    if room: await room._rodar_ate_pergunta(room.handle_lightning_line_weapon(
+                        pid, msg.get("target_id"), msg.get("target_pos"), msg.get("slot", "weapon")))
 
                 elif t == "wind_line_weapon":
-                    if room: await room.handle_wind_line_weapon(
-                        pid, msg.get("target_id"), msg.get("target_pos"), msg.get("slot", "weapon"))
+                    if room: await room._rodar_ate_pergunta(room.handle_wind_line_weapon(
+                        pid, msg.get("target_id"), msg.get("target_pos"), msg.get("slot", "weapon")))
 
                 elif t == "cajado_tempestade_weapon":
-                    if room: await room.handle_tempestade_staff(
-                        pid, msg.get("target_id"), msg.get("target_pos"), msg.get("slot", "weapon"))
+                    if room: await room._rodar_ate_pergunta(room.handle_tempestade_staff(
+                        pid, msg.get("target_id"), msg.get("target_pos"), msg.get("slot", "weapon")))
 
                 elif t == "horizon_shock_weapon":
-                    if room: await room.handle_horizon_shock_weapon(
-                        pid, msg.get("target_id"), msg.get("target_pos"))
+                    if room: await room._rodar_ate_pergunta(room.handle_horizon_shock_weapon(
+                        pid, msg.get("target_id"), msg.get("target_pos")))
 
                 elif t == "thunder_pulse_weapon":
-                    if room: await room.handle_thunder_pulse_weapon(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_thunder_pulse_weapon(pid))
 
                 elif t == "solar_flare_weapon":
-                    if room: await room.handle_solar_flare_weapon(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_solar_flare_weapon(pid))
 
                 elif t == "repeating_crossbow_weapon":
-                    if room: await room.handle_repeating_crossbow_weapon(
-                        pid, msg.get("target_id"), msg.get("target_pos"))
+                    if room: await room._rodar_ate_pergunta(room.handle_repeating_crossbow_weapon(
+                        pid, msg.get("target_id"), msg.get("target_pos")))
 
                 elif t == "throw_item":
-                    if room: await room.handle_throw_item(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_throw_item(pid, msg))
 
                 elif t == "apagar_chamas":
-                    if room: await room.handle_apagar_chamas(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_apagar_chamas(pid))
 
                 elif t == "fire_choice":
                     if room: await room.handle_fire_choice(pid, msg.get("choice"))
 
                 elif t == "estancar_sangramento":
-                    if room: await room.handle_estancar_sangramento(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_estancar_sangramento(pid))
 
                 elif t == "escapar_estomago":
-                    if room: await room.handle_escapar_estomago(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_escapar_estomago(pid))
 
                 elif t == "escapar_bau":
-                    if room: await room.handle_escapar_bau(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_escapar_bau(pid))
 
                 elif t == "magia":
-                    if room: await room.handle_magia(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_magia(pid, msg))
 
                 elif t == "teleporte_consent":
-                    if room: await room.handle_teleporte_consent(pid, msg.get("request_id"), bool(msg.get("falha_voluntaria")))
+                    if room: await room._rodar_ate_pergunta(room.handle_teleporte_consent(pid, msg.get("request_id"), bool(msg.get("falha_voluntaria"))))
 
                 elif t == "teleporte_destino":
-                    if room: await room.handle_teleporte_destino(pid, msg.get("request_id"), msg.get("tx"), msg.get("ty"))
+                    if room: await room._rodar_ate_pergunta(room.handle_teleporte_destino(pid, msg.get("request_id"), msg.get("tx"), msg.get("ty")))
 
                 elif t == "senhor_das_aguas_rodamoinhos":
-                    if room: await room.handle_senhor_das_aguas_rodamoinhos(pid, msg.get("tiles"))
+                    if room: await room._rodar_ate_pergunta(room.handle_senhor_das_aguas_rodamoinhos(pid, msg.get("tiles")))
 
                 elif t == "ira_rocha_ardente_chamas":
-                    if room: await room.handle_ira_rocha_ardente_chamas(pid, msg.get("zone_id"), msg.get("tiles"))
+                    if room: await room._rodar_ate_pergunta(room.handle_ira_rocha_ardente_chamas(pid, msg.get("zone_id"), msg.get("tiles")))
 
                 elif t == "chamado_inverno_congelar":
-                    if room: await room.handle_chamado_inverno_congelar(
-                        pid, msg.get("zone_id"), msg.get("targets"))
+                    if room: await room._rodar_ate_pergunta(room.handle_chamado_inverno_congelar(
+                        pid, msg.get("zone_id"), msg.get("targets")))
 
                 elif t == "tempestade_ciclones_mover":
-                    if room: await room.handle_tempestade_ciclones_mover(pid, msg.get("zone_id"), msg.get("ciclone_id"), msg.get("pos"))
+                    if room: await room._rodar_ate_pergunta(room.handle_tempestade_ciclones_mover(pid, msg.get("zone_id"), msg.get("ciclone_id"), msg.get("pos")))
 
                 elif t == "tempestade_ciclones_posicoes":
-                    if room: await room.handle_tempestade_ciclones_posicoes(pid, msg.get("zone_id"), msg.get("tiles"))
+                    if room: await room._rodar_ate_pergunta(room.handle_tempestade_ciclones_posicoes(pid, msg.get("zone_id"), msg.get("tiles")))
 
                 elif t == "encerrar_magia_zona":
-                    if room: await room.handle_encerrar_magia_zona(pid, msg.get("zone_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_encerrar_magia_zona(pid, msg.get("zone_id")))
 
                 elif t == "encerrar_prisao_chamas":
-                    if room: await room.handle_encerrar_prisao_chamas(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_encerrar_prisao_chamas(pid))
 
                 elif t == "metamorfose_consent":
-                    if room: await room.handle_metamorfose_consent(pid, msg.get("request_id"), bool(msg.get("aceitar")))
+                    if room: await room._rodar_ate_pergunta(room.handle_metamorfose_consent(pid, msg.get("request_id"), bool(msg.get("aceitar"))))
 
                 elif t == "cancelar_metamorfose":
-                    if room: await room.handle_cancelar_metamorfose(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_cancelar_metamorfose(pid))
 
                 elif t == "metamorfose_permanencia":
-                    if room: await room.handle_tentar_metamorfose_permanente(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_tentar_metamorfose_permanente(pid))
 
                 elif t == "aprimorar_magia":
-                    if room: await room.handle_aprimorar_magia(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_aprimorar_magia(pid, msg))
 
                 elif t == "estender_magia":
-                    if room: await room.handle_estender_magia(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_estender_magia(pid, msg))
 
                 elif t == "fortalecer_magia":
-                    if room: await room.handle_fortalecer_magia(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_fortalecer_magia(pid, msg))
 
                 elif t == "ativar_cancao":
-                    if room: await room.handle_ativar_cancao(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_ativar_cancao(pid, msg))
 
                 elif t == "desativar_cancao":
-                    if room: await room.handle_desativar_cancao(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_desativar_cancao(pid))
 
                 elif t == "banquete_ossos":
-                    if room: await room.handle_banquete_ossos(pid, msg.get("animado_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_banquete_ossos(pid, msg.get("animado_id")))
 
                 elif t == "comandante_mortos":
-                    if room: await room.handle_comandante_mortos(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_comandante_mortos(pid))
 
                 elif t == "provocacao":
-                    if room: await room.handle_provocacao(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_provocacao(pid, msg))
 
                 elif t == "cura":
-                    if room: await room.handle_cura(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_cura(pid, msg))
 
                 elif t == "cura_area":
-                    if room: await room.handle_cura_area(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_cura_area(pid, msg))
 
                 elif t == "purificacao":
-                    if room: await room.handle_purificacao(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_purificacao(pid, msg))
 
                 elif t == "temple_remove_curse":
-                    if room: await room.handle_templo_remover_maldicao(pid, msg.get("maldicao_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_templo_remover_maldicao(pid, msg.get("maldicao_id")))
 
                 elif t == "temple_resurrect":
-                    if room: await room.handle_templo_ressuscitar(pid, msg.get("target_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_templo_ressuscitar(pid, msg.get("target_id")))
 
                 elif t == "ressurreicao":
-                    if room: await room.handle_ressurreicao(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_ressurreicao(pid, msg))
 
                 elif t == "imposicao_maos":
-                    if room: await room.handle_imposicao_maos(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_imposicao_maos(pid, msg))
 
                 elif t == "golpe_sagrado":
-                    if room: await room.handle_golpe_sagrado(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_golpe_sagrado(pid, msg))
 
                 elif t == "desativar_golpe_sagrado":
-                    if room: await room.handle_desativar_golpe_sagrado(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_desativar_golpe_sagrado(pid))
 
                 elif t == "protetor":
-                    if room: await room.handle_protetor(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_protetor(pid, msg))
 
                 elif t == "desativar_protetor":
-                    if room: await room.handle_desativar_protetor(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_desativar_protetor(pid))
 
                 elif t == "acao_livre_richard":
-                    if room: await room.handle_acao_livre_richard(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_acao_livre_richard(pid, msg))
 
                 elif t == "animar_mortos":
-                    if room: await room.handle_animar_mortos(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_animar_mortos(pid, msg))
 
                 elif t == "comandar_animados":
-                    if room: await room.handle_comandar_animados(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_comandar_animados(pid))
 
                 elif t == "mover_animado":
                     dx, dy = _delta(msg.get("dx", 0)), _delta(msg.get("dy", 0))
                     if room and abs(dx) + abs(dy) == 1:
-                        await room.handle_mover_animado(pid, msg.get("animado_id"), dx, dy)
+                        await room._rodar_ate_pergunta(room.handle_mover_animado(pid, msg.get("animado_id"), dx, dy))
 
                 elif t == "mover_prisioneiro":
                     dx, dy = _delta(msg.get("dx", 0)), _delta(msg.get("dy", 0))
                     if room and abs(dx) + abs(dy) == 1:
-                        await room.handle_mover_prisioneiro(pid, dx, dy, refem_id=msg.get("refem_id"))
+                        await room._rodar_ate_pergunta(room.handle_mover_prisioneiro(pid, dx, dy, refem_id=msg.get("refem_id")))
 
                 elif t in ("mover_animado_caminho", "mover_prisioneiro_caminho"):
                     raw_path = msg.get("path")
@@ -72720,233 +72797,233 @@ async def handler(ws):
                         path = [[_delta(st[0]), _delta(st[1])] for st in raw_path
                                 if isinstance(st, (list, tuple)) and len(st) == 2]
                         if t == "mover_animado_caminho":
-                            await room.handle_mover_animado_caminho(pid, msg.get("animado_id"), path)
+                            await room._rodar_ate_pergunta(room.handle_mover_animado_caminho(pid, msg.get("animado_id"), path))
                         else:
-                            await room.handle_mover_prisioneiro_caminho(pid, path, msg.get("refem_id"))
+                            await room._rodar_ate_pergunta(room.handle_mover_prisioneiro_caminho(pid, path, msg.get("refem_id")))
 
                 elif t == "encerrar_animado":
-                    if room: await room.handle_encerrar_animado(pid, msg.get("animado_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_encerrar_animado(pid, msg.get("animado_id")))
 
                 elif t == "dispensar_animado":
-                    if room: await room.handle_dispensar_animado(pid, msg.get("animado_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_dispensar_animado(pid, msg.get("animado_id")))
 
                 elif t == "tornar_permanente":
-                    if room: await room.handle_tornar_permanente(pid, msg.get("animado_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_tornar_permanente(pid, msg.get("animado_id")))
 
                 elif t == "atacar_animado":
-                    if room: await room.handle_atacar_animado(
-                        pid, msg.get("animado_id"), msg.get("target_id"), msg.get("target_pos"))
+                    if room: await room._rodar_ate_pergunta(room.handle_atacar_animado(
+                        pid, msg.get("animado_id"), msg.get("target_id"), msg.get("target_pos")))
 
                 elif t == "usar_habilidade_animado":
                     if room:
-                        await room.handle_usar_habilidade_animado(
-                            pid, msg.get("animado_id"), msg.get("ability_id"), msg.get("target_id"))
+                        await room._rodar_ate_pergunta(room.handle_usar_habilidade_animado(
+                            pid, msg.get("animado_id"), msg.get("ability_id"), msg.get("target_id")))
 
                 elif t == "criar_armadilha":
-                    if room: await room.handle_criar_armadilha(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_criar_armadilha(pid, msg))
 
                 elif t == "desarmar_armadilha":
-                    if room: await room.handle_desarmar_armadilha(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_desarmar_armadilha(pid, msg))
 
                 elif t == "detectar_armadilhas":
-                    if room: await room.handle_detectar_armadilhas(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_detectar_armadilhas(pid, msg))
 
                 elif t == "esconder_sombras":
-                    if room: await room.handle_esconder_sombras(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_esconder_sombras(pid, msg))
 
                 elif t == "veneno_rapido":
-                    if room: await room.handle_veneno_rapido(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_veneno_rapido(pid, msg))
 
                 elif t == "envenenar_municao":
-                    if room: await room.handle_envenenar_municao(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_envenenar_municao(pid, msg))
                 elif t == "envenenar_laminas":
-                    if room: await room.handle_envenenar_laminas(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_envenenar_laminas(pid, msg))
 
                 elif t == "use_item":
                     if room:
-                        await room.handle_use_item(pid, msg.get("item_id"), msg.get("target_id"),
-                                                   msg.get("source", "bag"), msg.get("gear_slot"), msg.get("pocket_index"), msg.get("belt_token"), msg.get("target_pos"), msg.get("weapon_slot", "weapon"))
+                        await room._rodar_ate_pergunta(room.handle_use_item(pid, msg.get("item_id"), msg.get("target_id"),
+                                                   msg.get("source", "bag"), msg.get("gear_slot"), msg.get("pocket_index"), msg.get("belt_token"), msg.get("target_pos"), msg.get("weapon_slot", "weapon")))
 
                 elif t == "move_illusion":
                     if room:
-                        await room.handle_move_illusion(pid, msg.get("illusion_id"),
-                                                        msg.get("target_pos"))
+                        await room._rodar_ate_pergunta(room.handle_move_illusion(pid, msg.get("illusion_id"),
+                                                        msg.get("target_pos")))
 
                 elif t == "use_crystal_ball":
-                    if room: await room.handle_use_crystal_ball(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_use_crystal_ball(pid, msg))
 
                 elif t == "use_shadow_cloak":
-                    if room: await room.handle_use_shadow_cloak(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_use_shadow_cloak(pid, msg))
 
                 elif t == "use_runic_armor":
-                    if room: await room.handle_use_runic_armor(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_use_runic_armor(pid, msg))
 
                 elif t == "use_thundering_shield":
-                    if room: await room.handle_use_thundering_shield(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_use_thundering_shield(pid, msg))
 
                 elif t == "use_thorn_bond_shield":
-                    if room: await room.handle_use_thorn_bond_shield(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_use_thorn_bond_shield(pid, msg))
 
                 elif t == "read_item":
                     if room:
-                        await room.handle_read_item(pid, msg.get("item_id"), msg.get("bag_index"))
+                        await room._rodar_ate_pergunta(room.handle_read_item(pid, msg.get("item_id"), msg.get("bag_index")))
 
                 elif t == "use_scroll":
-                    if room: await room.handle_use_scroll(pid, msg.get("item_id"), msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_use_scroll(pid, msg.get("item_id"), msg))
 
                 elif t == "end_turn":
                     if room: await room._run_smoke_capable_command(
                         room.handle_end_turn(pid, facing=msg.get("facing")), "fim de turno com aviso")
 
                 elif t == "desfazer_movimento":
-                    if room: await room.handle_desfazer_movimento(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_desfazer_movimento(pid))
 
                 elif t == "esperar_vez":
                     if room: await room._run_smoke_capable_command(
                         room.handle_esperar_vez(pid), "esperar a vez com aviso")
 
                 elif t == "set_group_gold_sharing":
-                    if room: await room.handle_set_group_gold_sharing(pid, msg.get("enabled"))
+                    if room: await room._rodar_ate_pergunta(room.handle_set_group_gold_sharing(pid, msg.get("enabled")))
 
                 elif t == "shop_buy":
-                    if room: await room.handle_shop_buy(pid, msg.get("shop"), msg.get("item_id"), msg.get("poison_upgrades"))
+                    if room: await room._rodar_ate_pergunta(room.handle_shop_buy(pid, msg.get("shop"), msg.get("item_id"), msg.get("poison_upgrades")))
 
                 elif t == "repair_item":
-                    if room: await room.handle_repair_item(pid, msg.get("slot"), msg.get("bag_index"))
+                    if room: await room._rodar_ate_pergunta(room.handle_repair_item(pid, msg.get("slot"), msg.get("bag_index")))
 
                 elif t == "sell_item":
-                    if room: await room.handle_shop_sell(pid, msg.get("item_slot"))
+                    if room: await room._rodar_ate_pergunta(room.handle_shop_sell(pid, msg.get("item_slot")))
 
                 elif t == "transfer_item":
-                    if room: await room.handle_transfer_item(pid, msg.get("source"), msg.get("index"), msg.get("slot_key"), msg.get("to_hero"))
+                    if room: await room._rodar_ate_pergunta(room.handle_transfer_item(pid, msg.get("source"), msg.get("index"), msg.get("slot_key"), msg.get("to_hero")))
 
                 elif t == "drop_item":
-                    if room: await room.handle_drop_item(pid, msg.get("source"), msg.get("index"), msg.get("slot_key"))
+                    if room: await room._rodar_ate_pergunta(room.handle_drop_item(pid, msg.get("source"), msg.get("index"), msg.get("slot_key")))
 
                 elif t == "pickup_item":
-                    if room: await room.handle_pickup_item(pid, _key(msg.get("ground_id")))
+                    if room: await room._rodar_ate_pergunta(room.handle_pickup_item(pid, _key(msg.get("ground_id"))))
 
                 elif t == "equip_from_bag":
-                    if room: await room.handle_equip_from_bag(pid, _num(msg.get("slot_index")))
+                    if room: await room._rodar_ate_pergunta(room.handle_equip_from_bag(pid, _num(msg.get("slot_index"))))
 
                 elif t == "quick_equip_from_bag":
-                    if room: await room.handle_quick_equip_from_bag(pid, _num(msg.get("slot_index")))
+                    if room: await room._rodar_ate_pergunta(room.handle_quick_equip_from_bag(pid, _num(msg.get("slot_index"))))
 
                 elif t == "equip_offhand":
-                    if room: await room.handle_equip_offhand(pid, _num(msg.get("slot_index")))
+                    if room: await room._rodar_ate_pergunta(room.handle_equip_offhand(pid, _num(msg.get("slot_index"))))
 
                 elif t == "set_auto_equip_arrows":
-                    if room: await room.handle_set_auto_equip_arrows(
-                        pid, msg.get("enabled"), msg.get("order"))
+                    if room: await room._rodar_ate_pergunta(room.handle_set_auto_equip_arrows(
+                        pid, msg.get("enabled"), msg.get("order")))
 
                 elif t == "move_utility_belt_item":
-                    if room: await room.handle_move_utility_belt_item(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_move_utility_belt_item(pid, msg))
 
                 elif t == "move_quiver_ammo":
-                    if room: await room.handle_move_quiver_ammo(pid, msg)
+                    if room: await room._rodar_ate_pergunta(room.handle_move_quiver_ammo(pid, msg))
 
                 elif t == "unequip":
-                    if room: await room.handle_unequip(pid, msg.get("slot_key"))
+                    if room: await room._rodar_ate_pergunta(room.handle_unequip(pid, msg.get("slot_key")))
 
                 elif t == "reorder_bag":
-                    if room: await room.handle_reorder_bag(
-                        pid, _num(msg.get("from_index")), _num(msg.get("to_index"), 0))
+                    if room: await room._rodar_ate_pergunta(room.handle_reorder_bag(
+                        pid, _num(msg.get("from_index")), _num(msg.get("to_index"), 0)))
                 elif t == "item_visto":
-                    if room: await room.handle_item_visto(pid, msg.get("index"))
+                    if room: await room._rodar_ate_pergunta(room.handle_item_visto(pid, msg.get("index")))
                 elif t == "alternar_favorito":
-                    if room: await room.handle_alternar_favorito(
-                        pid, msg.get("source"), msg.get("index"), msg.get("slot_key"))
+                    if room: await room._rodar_ate_pergunta(room.handle_alternar_favorito(
+                        pid, msg.get("source"), msg.get("index"), msg.get("slot_key")))
                 elif t == "ordenar_bolsa":
-                    if room: await room.handle_ordenar_bolsa(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_ordenar_bolsa(pid))
                 elif t == "juntar_municao":
-                    if room: await room.handle_juntar_municao(pid, msg.get("origem"), msg.get("destino"))
+                    if room: await room._rodar_ate_pergunta(room.handle_juntar_municao(pid, msg.get("origem"), msg.get("destino")))
                 elif t == "juntar_laminas":
-                    if room: await room.handle_juntar_laminas(pid, msg.get("origem"), msg.get("destino"))
+                    if room: await room._rodar_ate_pergunta(room.handle_juntar_laminas(pid, msg.get("origem"), msg.get("destino")))
 
                 elif t == "take_from_chest":
-                    if room: await room.handle_take_from_chest(
+                    if room: await room._rodar_ate_pergunta(room.handle_take_from_chest(
                         pid, _key(msg.get("chest_id")), msg.get("kind"), _num(msg.get("index"), 0)
-                    )
+                    ))
                 elif t == "take_all_from_chest":
-                    if room: await room.handle_take_all_from_chest(pid, _key(msg.get("chest_id")))
+                    if room: await room._rodar_ate_pergunta(room.handle_take_all_from_chest(pid, _key(msg.get("chest_id"))))
 
                 elif t == "interagir_decor":
                     if room: await room._run_smoke_capable_command(room.handle_interagir_decor(pid, msg.get("decor_id")), "interação com reação")
 
                 elif t == "activate_decor_mechanism":
-                    if room: await room.handle_activate_decor_mechanism(pid, msg.get("decor_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_activate_decor_mechanism(pid, msg.get("decor_id")))
 
                 elif t == "take_from_decor":
-                    if room: await room.handle_take_from_decor(
-                        pid, msg.get("decor_id"), msg.get("kind"), msg.get("index", 0))
+                    if room: await room._rodar_ate_pergunta(room.handle_take_from_decor(
+                        pid, msg.get("decor_id"), msg.get("kind"), msg.get("index", 0)))
                 elif t == "take_all_from_decor":
-                    if room: await room.handle_take_all_from_decor(pid, msg.get("decor_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_take_all_from_decor(pid, msg.get("decor_id")))
 
                 elif t == "world_travel":
-                    if room: await room.handle_world_travel(pid, msg.get("destination"), msg.get("mode", "road"))
+                    if room: await room._rodar_ate_pergunta(room.handle_world_travel(pid, msg.get("destination"), msg.get("mode", "road")))
 
                 elif t == "caravan_sponsorship_response":
-                    if room: await room.handle_caravan_sponsorship_response(
-                        pid, msg.get("request_id"), msg.get("accept") is True)
+                    if room: await room._rodar_ate_pergunta(room.handle_caravan_sponsorship_response(
+                        pid, msg.get("request_id"), msg.get("accept") is True))
 
                 elif t == "world_travel_cancel":
-                    if room: await room.handle_world_travel_cancel(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_world_travel_cancel(pid))
 
                 elif t == "world_adventure_encounter_choice":
-                    if room: await room.handle_world_adventure_encounter_choice(pid, msg.get("choice"))
+                    if room: await room._rodar_ate_pergunta(room.handle_world_adventure_encounter_choice(pid, msg.get("choice")))
 
                 elif t == "world_map_points":
-                    if room: await room.handle_world_map_points(pid, msg.get("points"))
+                    if room: await room._rodar_ate_pergunta(room.handle_world_map_points(pid, msg.get("points")))
 
                 elif t == "world_adventure":
-                    if room: await room.handle_world_adventure(pid, msg.get("adventure_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_world_adventure(pid, msg.get("adventure_id")))
 
                 elif t == "scene_npc":
-                    if room: await room.handle_scene_npc(pid, msg.get("scene_id"), msg.get("npc_id"), msg.get("conversation_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_scene_npc(pid, msg.get("scene_id"), msg.get("npc_id"), msg.get("conversation_id")))
 
                 elif t == "scene_choice":
-                    if room: await room.handle_scene_choice(pid, msg.get("scene_id"), msg.get("event_id"), msg.get("option_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_scene_choice(pid, msg.get("scene_id"), msg.get("event_id"), msg.get("option_id")))
 
                 elif t == "scene_test":
-                    if room: await room.handle_scene_test(pid, msg.get("scene_id"), msg.get("event_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_scene_test(pid, msg.get("scene_id"), msg.get("event_id")))
 
                 elif t == "scene_end":
-                    if room: await room.handle_scene_end(pid, bool(msg.get("force")))
+                    if room: await room._rodar_ate_pergunta(room.handle_scene_end(pid, bool(msg.get("force"))))
 
                 elif t == "story_complete":
-                    if room: await room.handle_story_complete(pid, msg.get("key"))
+                    if room: await room._rodar_ate_pergunta(room.handle_story_complete(pid, msg.get("key")))
 
                 elif t == "scene_visit":
-                    if room: await room.handle_scene_visit(pid, msg.get("scene_id"), msg.get("event_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_scene_visit(pid, msg.get("scene_id"), msg.get("event_id")))
 
                 elif t == "set_turn_timer":
-                    if room: await room.handle_set_turn_timer(pid, msg.get("enabled"))
+                    if room: await room._rodar_ate_pergunta(room.handle_set_turn_timer(pid, msg.get("enabled")))
 
                 elif t == "set_visao_compartilhada":
-                    if room: await room.handle_set_visao_compartilhada(pid, msg.get("enabled"))
+                    if room: await room._rodar_ate_pergunta(room.handle_set_visao_compartilhada(pid, msg.get("enabled")))
 
                 elif t == "cooperative_vision_preference":
-                    if room: await room.handle_cooperative_vision_preference(pid, msg.get("enabled"))
+                    if room: await room._rodar_ate_pergunta(room.handle_cooperative_vision_preference(pid, msg.get("enabled")))
 
                 elif t == "cooperative_marker":
-                    if room: await room.handle_cooperative_marker(
+                    if room: await room._rodar_ate_pergunta(room.handle_cooperative_marker(
                         pid, msg.get("category"), msg.get("target_type"),
-                        msg.get("target_id"), msg.get("pos"), msg.get("heroi"))
+                        msg.get("target_id"), msg.get("pos"), msg.get("heroi")))
 
                 elif t == "set_atravessar_aliados":
-                    if room: await room.handle_set_atravessar_aliados(pid, msg.get("enabled") is True)
+                    if room: await room._rodar_ate_pergunta(room.handle_set_atravessar_aliados(pid, msg.get("enabled") is True))
 
                 elif t == "set_velocidade_inimigos":
-                    if room: await room.handle_set_velocidade_inimigos(pid, msg.get("nivel"), msg.get("auto_segundos", 0))
+                    if room: await room._rodar_ate_pergunta(room.handle_set_velocidade_inimigos(pid, msg.get("nivel"), msg.get("auto_segundos", 0)))
 
                 elif t == "continuar_turno_inimigo":
-                    if room: await room.handle_continuar_turno_inimigo(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_continuar_turno_inimigo(pid))
 
                 elif t == "salvar_e_sair":
-                    if room: await room.handle_salvar_e_sair(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_salvar_e_sair(pid))
 
                 elif t == "salvar_ponto":
-                    if room: await room.handle_salvar_ponto(pid, msg.get("nome"))
+                    if room: await room._rodar_ate_pergunta(room.handle_salvar_ponto(pid, msg.get("nome")))
 
                 # Atalho de teste para o Mestre/autor. Gatilhos do editor usam
                 # internamente iniciar_cena e não dependem deste protocolo.
@@ -72956,34 +73033,34 @@ async def handler(ws):
                         if not ok: await room.send_to(pid, {"type":"error", "msg":why})
 
                 elif t == "city_map_points":
-                    if room: await room.handle_city_map_points(pid, msg.get("city_id"), msg.get("points"))
+                    if room: await room._rodar_ate_pergunta(room.handle_city_map_points(pid, msg.get("city_id"), msg.get("points")))
                 elif t == "open_refugio":
-                    if room: await room.handle_open_refugio(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_open_refugio(pid))
                 elif t == "abrir_caderno":
-                    if room: await room.handle_abrir_caderno(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_abrir_caderno(pid))
                 elif t == "open_adventurer_diary":
-                    if room: await room.handle_open_adventurer_diary(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_open_adventurer_diary(pid))
                 elif t == "inspect_monster":
-                    if room: await room.handle_inspect_monster(pid, msg.get("monster_id"))
+                    if room: await room._rodar_ate_pergunta(room.handle_inspect_monster(pid, msg.get("monster_id")))
                 elif t == "open_quarto":
-                    if room: await room.handle_open_quarto(pid, msg.get("owner"))
+                    if room: await room._rodar_ate_pergunta(room.handle_open_quarto(pid, msg.get("owner")))
                 elif t == "refugio_store":
-                    if room: await room.handle_refugio_store(pid, msg.get("scope"), msg.get("source"), _num(msg.get("index")), msg.get("slot_key"))
+                    if room: await room._rodar_ate_pergunta(room.handle_refugio_store(pid, msg.get("scope"), msg.get("source"), _num(msg.get("index")), msg.get("slot_key")))
                 elif t == "refugio_take":
-                    if room: await room.handle_refugio_take(pid, msg.get("scope"), _num(msg.get("index")))
+                    if room: await room._rodar_ate_pergunta(room.handle_refugio_take(pid, msg.get("scope"), _num(msg.get("index"))))
                 elif t == "refugio_gold":
-                    if room: await room.handle_refugio_gold(pid, msg.get("scope"), msg.get("action"), _num(msg.get("amount")))
+                    if room: await room._rodar_ate_pergunta(room.handle_refugio_gold(pid, msg.get("scope"), msg.get("action"), _num(msg.get("amount"))))
                 elif t == "quarto_customize":
-                    if room: await room.handle_quarto_customize(pid, msg.get("background"), msg.get("trophies"))
+                    if room: await room._rodar_ate_pergunta(room.handle_quarto_customize(pid, msg.get("background"), msg.get("trophies")))
 
                 elif t == "enter_dungeon":
                     if room: await room.enter_dungeon(pid)
 
                 elif t == "exit_dungeon":
-                    if room: await room.handle_exit_dungeon(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_exit_dungeon(pid))
 
                 elif t == "voltar_masmorra":
-                    if room: await room.handle_voltar_masmorra(pid)
+                    if room: await room._rodar_ate_pergunta(room.handle_voltar_masmorra(pid))
 
                 elif t == "get_city_state":
                     if room and room.phase == "city":

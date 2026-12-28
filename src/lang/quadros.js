@@ -1,6 +1,14 @@
 // Textos dos quadros (popups) que o servidor manda: trap_result, curse_result,
 // sleep/stun/poison/petrify/freezing/equipment_damage... Mantido à mão.
 window.LANG_QUADROS = {
+  "quadro.usar_resistencia_absoluta": {
+    "pt": "🛡️ RESISTÊNCIA ABSOLUTA\n\nVocê vai fazer um teste de {tipo_save} (CD {cd}). Usar para ter +4 em todos os testes por 2 rodadas? (4 de fome, 4 de sede)",
+    "en": "🛡️ ABSOLUTE RESISTANCE\n\nYou are about to make a {tipo_save} saving throw (DC {cd}). Use it for +4 on every save for 2 rounds? (4 food, 4 water)"
+  },
+  "quadro.usar_espirito_indomavel": {
+    "pt": "🧘 ESPÍRITO INDOMÁVEL\n\nVocê está atordoado e perderia a vez. Usar para se livrar e agir? (2 de fome, 2 de sede)",
+    "en": "🧘 INDOMITABLE SPIRIT\n\nYou are stunned and would lose your turn. Use it to shake it off and act? (2 food, 2 water)"
+  },
   "quadro.encanto_vampirico": {"pt": "Encanto Vampírico", "en": "Vampiric Charm"},
   "quadro.comando_harpia_controle": {
     "pt": "Na sua próxima vez, quem conduz o seu herói é o Mestre (ou a IA, sem Mestre), voltando-o contra os aliados. O controle dura essa vez só.",

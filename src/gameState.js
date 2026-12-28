@@ -4021,7 +4021,7 @@ const GS = (() => {
   }
   function sorrateiroAtivo() {
     const player = (gameState?.players || []).find(p => p?.id === myPid);
-    return guildEquipOf(myPid).tecnicas.includes('sorrateiro')
+    return (guildOwnedOf(myPid).especializacoes || []).includes('sorrateiro')
       || tecnicasConcedidasPorItem(player).includes('sorrateiro');
   }
 

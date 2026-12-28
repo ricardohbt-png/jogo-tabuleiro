@@ -13,6 +13,27 @@
   const GERAIS = [
     col('folego', ['segundo_folego', 'segundo_folego_2']),
     col('alcateia', ['espirito_alcateia', 'espirito_alfa']),
+    col('percepcao', ['sorrateiro']),
+    col('arremesso', ['arremesso_rapido']),
+    col('atirador', ['disparo_duplo']),
+  ];
+
+  // Aba Técnicas: colunas por tema. O Golpe Decisivo junta três caminhos, por
+  // isso ocupa a coluna do meio entre duas sem título.
+  const TECNICAS = [
+    col('movimento', ['tecnica_pressa', 'tecnica_investida']),
+    col('defesa', ['tecnica_defesa_impecavel', 'tecnica_contra_ataque']),
+    col('aliados', ['tecnica_ataque_coordenado', 'tecnica_oportunidade']),
+    col('mente', ['tecnica_resistencia_absoluta', 'tecnica_espirito_indomavel']),
+    col('sobrevivencia', ['tecnica_instinto_sobrevivencia', 'tecnica_ultimo_esforco']),
+    { ...col('golpe_mira', ['tecnica_mira_perfeita']), semTitulo: true },
+    col('golpe_tecnica', ['brutalidade', 'tecnica_golpe_decisivo']),
+    { ...col('golpe_pressao', ['tecnica_pressao_constante']), semTitulo: true },
+  ];
+
+  // Cadeias entre as técnicas exclusivas de classe; as demais ficam avulsas.
+  const EXCLUSIVAS = [
+    col('canalizacao', ['tec_ex_canalizacao_perfeita', 'tec_ex_magia_geminada', 'tec_ex_magia_acelerada']),
   ];
 
   const CLASSES = {
@@ -125,7 +146,7 @@
     return null;
   }
 
-  const requisitos = item => [item.requer, item.requer_tambem].filter(Boolean);
+  const requisitos = item => [item.requer, item.requer_tambem].flat().filter(Boolean);
 
   function indice(catalogo) {
     const por = {};
@@ -153,7 +174,7 @@
   // classe = null monta a árvore geral.
   function montar(catalogo, classe) {
     const por = indice(catalogo);
-    const daArvore = catalogo.filter(i => i.categoria === 'especializacao' && i.secao !== 'tecnica'
+    const daArvore = catalogo.filter(i => i.categoria === 'especializacao'
       && (classe ? i.classe === classe : !i.classe) && !colecao(i));
     const ids = new Set(daArvore.map(i => i.id));
     const postos = new Set();
@@ -166,6 +187,41 @@
       if (nos.length) colunas.push({ id: c.id, base: c.base, nos });
     }
     return { colunas, fora: daArvore.filter(i => !postos.has(i.id)) };
+  }
+
+  // Técnicas sem classe: as que têm cadeia vão para as colunas, o resto é avulso.
+  function montarTecnicas(catalogo) {
+    const por = indice(catalogo);
+    const todas = catalogo.filter(i => !i.classe && i.categoria === 'tecnica');
+    const ids = new Set(todas.map(i => i.id));
+    const postos = new Set();
+    const colunas = [];
+    for (const c of TECNICAS) {
+      const nos = c.ids.filter(id => ids.has(id)).map(id => {
+        postos.add(id);
+        return { id, linha: profundidade(por, id) };
+      });
+      if (nos.length) colunas.push({ id: c.id, semTitulo: c.semTitulo, nos });
+    }
+    const fora = todas.filter(i => !postos.has(i.id))
+      .sort((a, b) => (a.recarga_rodadas || 0) - (b.recarga_rodadas || 0) || String(a.nome).localeCompare(String(b.nome)));
+    return { colunas, fora };
+  }
+
+  function montarExclusivas(catalogo, classe) {
+    const por = indice(catalogo);
+    const todas = exclusivas(catalogo, classe);
+    const ids = new Set(todas.map(i => i.id));
+    const postos = new Set();
+    const colunas = [];
+    for (const c of EXCLUSIVAS) {
+      const nos = c.ids.filter(id => ids.has(id)).map(id => {
+        postos.add(id);
+        return { id, linha: profundidade(por, id) };
+      });
+      if (nos.length) colunas.push({ id: c.id, nos });
+    }
+    return { colunas, fora: todas.filter(i => !postos.has(i.id)) };
   }
 
   // Técnicas que só esta classe compra (a árvore só tem especializações).
@@ -188,7 +244,7 @@
 
   const abre = (catalogo, id) => catalogo.filter(i => requisitos(i).includes(id));
 
-  const api = { montar, exclusivas, familias, habilidadeDaColuna: id => HABILIDADE_DA_COLUNA[id], estado, caminho, cadeia, abre, indice, requisitos, colecao, CLASSES, GERAIS };
+  const api = { montar, montarExclusivas, montarTecnicas, TECNICAS, exclusivas, familias, habilidadeDaColuna: id => HABILIDADE_DA_COLUNA[id], estado, caminho, cadeia, abre, indice, requisitos, colecao, CLASSES, GERAIS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.ArvoreHabilidades = api;
 })(typeof window !== 'undefined' ? window : this);

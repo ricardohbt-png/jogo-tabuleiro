@@ -2023,6 +2023,18 @@ Passivas da Guilda para todas as classes. `segundo_folego` (250): +`FOLEGO_GANHO
 
 Especializações do Mago para os mortos-vivos: `mago_legiao_1/2` (200/300, req Reviver III): +2 slots cada. `mago_dominio_1/2` (200/250, req Senhor da Morte): +10/+20% na chance e, no II, −10 de risco hostil (`_chance_senhor_da_morte`). `mago_pacto_1/2` (200/300, req Reviver II): −2/−3 na manutenção **total**, só de mortos-vivos, nunca abaixo de 1 por rodada. **Comandante dos Mortos** é ativado (botão do mago, ação bônus, mensagem `comandante_mortos`): aura que anda com o mago (`COMANDANTE_NIVEIS`): I (200, sem requisito) +2 acerto, raio 3, 5 rodadas, 4🍖/4💧; II (250, req I e Reviver II) +3 e +2 CA, raio 4, 6 rodadas, 6/6; III (300, req II) +4, +2 CA e +2 dano, raio 5, 7 rodadas, 8/8. Vale se o servo está no raio na hora do ataque; acaba se o mago morre ou sai; o `game_state` leva `comando_mortos` e `animados[].comando`. Nada vale para elementais. **Monstros:** nenhum nativo nasce com a habilidade; o autor marca no Editor de criaturas `comandante_dos_mortos`, `_2` ou `_3` (biblioteca `_base_ability_library`), com usos por dia e recarga (`COMANDANTE_HABILIDADES`). A aura vale para monstros mortos-vivos e servos que ele dominou; qualquer IA usa no começo do turno quando há um no raio, e o Mestre Manual ativa na barra (`_comandar_mortos_monstro`). **Caminho novo de ataque de ou contra servo: some `_comandante_bonus`/`_comandante_dano`/`_comandante_ca`.** Teste: `python -X utf8 tools/test_legiao_mago.py`.
 
+### Resistência Absoluta e Espírito Indomável são reações (2026-12-28)
+
+**Resistência Absoluta** (220, recarga 6, automática): perguntada ANTES de cada teste de resistência do herói; aceitar paga 4/4 e dá +4 em todos os testes por 2 rodadas. **Espírito Indomável** (280, recarga 8, exige a Resistência) segue manual e é oferecido quando o atordoamento/rede fosse tirar a vez (`_start_initiative_player_turn`). **Teste de resistência novo: use `_save_mostrado` ou `await _testar_save_reagindo`, nunca `_testar_save` direto.** Todo comando do `handler` roda por `_rodar_ate_pergunta`, para a conexão ler a resposta no meio dele: **comando novo, despache assim**. Teste: `tools/test_reacoes_de_resistencia.py`.
+
+### Sorrateiro, Arremesso Rápido e Atirador Ambidestro são gerais (2026-12-28)
+
+As três são passivas (`especializacao`, sem classe) na aba Gerais da Guilda. `disparo_duplo` mudou só o nome exibido para **Atirador Ambidestro** (o id e o "Disparo Duplo" das bestas repetidoras continuam). Sorrateiro deixou de ocupar espaço de técnica; saves antigos migram em `_sorrateiro_virou_passivo`.
+
+### Cadeias de técnicas e aba Técnicas em árvore (2026-12-28)
+
+Pressa → Investida; Defesa Impecável → Contra-Ataque; Ataque Coordenado → Oportunidade; Instinto → Último Esforço; Resistência → Espírito; Canalização Perfeita → Magia Geminada → Magia Acelerada (exclusivas, `EXCLUSIVAS`); Mira Perfeita + Brutalidade + Pressão Constante → Golpe Decisivo (`requer_tambem` aceita lista; leia por `requisitos_guilda`). A aba Técnicas da Guilda é desenhada em colunas por tema (`TECNICAS`/`montarTecnicas` em `src/arvoreHabilidades.js`): **técnica com requisito precisa de coluna** (`tools/test_arvore_habilidades.py` cobra).
+
 ### Metamagia só combina com Tecelagem, já ao armar (2026-12-28)
 
 Armar uma metamagia acima de `_teto_metamagia` é recusado em `_toggle_metamagia` (e no cliente, antes de acender o botão); antes o excesso ficava aceso e o `handle_magia` o descartava. Teste: `tools/test_metamagia_limite.py` e `tools/test_metamagia_limite_cliente.js`.

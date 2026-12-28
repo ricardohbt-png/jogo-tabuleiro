@@ -1121,6 +1121,7 @@ input:focus { outline: none; border-color: var(--gold); }
 .guild-view > * { flex-shrink: 0; }
 .guild-resumo { color: var(--text2); font-size: .84rem; }
 .guild-painel { display: grid; grid-template-columns: minmax(0,1fr) 280px; gap: 12px; align-items: start; }
+.guild-painel.is-tecnicas { grid-template-columns: minmax(0,1fr) 248px; }
 .guild-painel-arvore { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .guild-arvore { overflow-x: auto; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); }
 .guild-tela { position: relative; }
@@ -1140,7 +1141,7 @@ input:focus { outline: none; border-color: var(--gold); }
 .guild-no.is-raiz .guild-no-ic { height: 52px; line-height: 52px; font-size: 2rem; }
 .guild-no.is-raiz .guild-no-ic .ability-icon { width: 52px; height: 52px; border-radius: 50%; }
 .guild-no-nome { font-size: .7rem; font-weight: bold; }
-.guild-no-preco { margin-top: auto; font-size: .68rem; color: var(--text2); }
+.guild-no-preco { margin-top: auto; font-size: .62rem; color: var(--text2); white-space: nowrap; }
 .guild-no.is-comprada { background: #3a2c10; border-color: var(--gold); }
 .guild-no.is-comprada .guild-no-preco { color: var(--gold); }
 .guild-no.is-disponivel { border-color: var(--green, #2ecc71); box-shadow: 0 0 9px #2ecc7155; }
@@ -1161,7 +1162,7 @@ input:focus { outline: none; border-color: var(--gold); }
 .guild-detalhe.is-vazio { color: var(--text3); }
 .guild-detalhe-tit { display: flex; align-items: center; gap: 8px; color: var(--gold); font-size: 1rem; }
 @media (max-width: 800px) {
-  .guild-painel { grid-template-columns: minmax(0,1fr); }
+  .guild-painel, .guild-painel.is-tecnicas { grid-template-columns: minmax(0,1fr); }
   .guild-detalhe { bottom: 0; top: auto; max-height: 34vh; box-shadow: 0 -6px 18px #000a; }
   .guild-detalhe.is-vazio { position: static; box-shadow: none; }
 }

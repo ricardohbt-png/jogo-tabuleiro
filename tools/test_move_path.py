@@ -161,7 +161,7 @@ async def main():
     print("\n[5] Fiação")
     srv = ler("server.py")
     check("handler despacha move_path", 'elif t == "move_path"' in srv
-          and "await room.handle_move_path(pid, path)" in srv)
+          and "room.handle_move_path(pid, path)" in srv)
     check("handle_move não faz push_state por passo dentro do caminho",
           "await self._push_se(_push)" in srv
           and "await self.handle_move(pid, dx, dy, _push=False" in srv)

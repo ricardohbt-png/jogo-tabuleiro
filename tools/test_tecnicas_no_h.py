@@ -19,7 +19,7 @@ def sala(phase):
     r.gm_say = r.broadcast = r.broadcast_city_state = r.push_state = noop
     r.send_to = cap; r.phase = phase
     w = make_player("p1", "Victor", "warrior", 0); w["level"] = 5
-    w["guild_owned"]["tecnicas"] = ["brutalidade", "sorrateiro"]
+    w["guild_owned"]["tecnicas"] = ["brutalidade", "tecnica_pressa"]
     r.players["p1"] = w
     return r, w, errs
 
@@ -34,21 +34,21 @@ async def main():
     check("mudar de espaço não duplica", slots(w) == [None, "brutalidade"] and w["guild_equip"]["tecnica"] is None)
 
     r.monsters["m1"] = {"id": "m1", "hp": 5, "alertado": True, "pos": [1, 1]}
-    await r.handle_guild_equip("p1", "tecnica", "sorrateiro")
+    await r.handle_guild_equip("p1", "tecnica", "tecnica_pressa")
     check("com monstro alertado recusa", slots(w) == [None, "brutalidade"] and errs and "combate" in errs[-1])
     await r.handle_guild_equip("p1", "tecnica_1", None)
     check("retirar também é recusado em combate", slots(w) == [None, "brutalidade"])
 
     r.monsters["m1"]["hp"] = 0
-    await r.handle_guild_equip("p1", "tecnica", "sorrateiro")
-    check("monstro morto não conta", slots(w)[0] == "sorrateiro")
+    await r.handle_guild_equip("p1", "tecnica", "tecnica_pressa")
+    check("monstro morto não conta", slots(w)[0] == "tecnica_pressa")
 
     r.monsters["m1"] = {"id": "m1", "hp": 5, "pos": [1, 1], "room_id": None,
                         "ai_last_seen": {"pos": [2, 2], "round": r.round_num, "room_id": None}}
     r._monstro_procurando = lambda m, alvos=None: True
     errs.clear()
     await r.handle_guild_equip("p1", "tecnica", None)
-    check("com monstro procurando recusa", slots(w)[0] == "sorrateiro" and errs)
+    check("com monstro procurando recusa", slots(w)[0] == "tecnica_pressa" and errs)
 
     w["fora_masmorra"] = {"fase": "cidade"}
     await r.handle_guild_equip("p1", "tecnica", None)

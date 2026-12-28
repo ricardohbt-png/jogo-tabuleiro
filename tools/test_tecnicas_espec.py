@@ -39,9 +39,10 @@ async def main():
     for tid in ["tecnica_mira_perfeita","tecnica_espirito_indomavel","tecnica_grito_guerra","tecnica_pressa"]:
         it = S.guild_item(tid)
         check(f"existe {tid}", it is not None)
-        recarga_esperada = 0 if tid == "tecnica_mira_perfeita" else 3
+        recarga_esperada = {"tecnica_mira_perfeita": 0, "tecnica_espirito_indomavel": 8}.get(tid, 3)
+        preco_esperado = 280 if tid == "tecnica_espirito_indomavel" else 100
         check(f"{tid} recarga {recarga_esperada}", it and it["recarga_rodadas"] == recarga_esperada)
-        check(f"{tid} preco 100", it and it["preco"] == 100)
+        check(f"{tid} preco {preco_esperado}", it and it["preco"] == preco_esperado)
         check(f"{tid} classe None", it and it["classe"] is None)
     check("pressa custa 4/4", S.guild_item("tecnica_pressa")["custo_fome"] == 4
           and S.guild_item("tecnica_pressa")["custo_sede"] == 4)
@@ -232,7 +233,7 @@ async def main():
     # [12] Catálogo — Reações (2c)
     print("\n[12] Catálogo — Reações")
     for tid, rec, preco, cf in [("tecnica_ataque_coordenado",5,180,4),("tecnica_sangue_frio",8,180,2),
-                                ("tecnica_resistencia_absoluta",5,180,4),("tecnica_contra_ataque",8,280,6)]:
+                                ("tecnica_resistencia_absoluta",6,220,4),("tecnica_contra_ataque",8,280,6)]:
         it = S.guild_item(tid)
         check(f"existe {tid}", it is not None)
         check(f"{tid} recarga {rec}", it and it["recarga_rodadas"] == rec)
@@ -268,14 +269,18 @@ async def main():
     print("\n[14] Resistência Absoluta")
     r = setup(); r.current_pid = lambda: "h"; r.round_num = 1
     p = hero("warrior", "tecnica_resistencia_absoluta"); r.players["h"] = p
-    await r.handle_usar_tecnica("h", "tecnica_resistencia_absoluta")
-    check("resist: janela 2 rodadas", p["resistencia_saves_ate"] == r.round_num + 2 and p["resistencia_saves_val"] == 2)
-    check("resist: helper = 2 na janela", r._resistencia_saves_bonus(p) == 2)
+    p["connected"] = True
+    async def aceita(pid, msg, *a, **k):
+        if msg.get("type") == "sorte_reacao": await r.handle_sorte_reacao(pid, True)
+    r.send_to = aceita
+    await r._oferecer_resistencia(p, "fortitude", 12)
+    check("resist: janela 2 rodadas", p["resistencia_saves_ate"] == r.round_num + 2 and p["resistencia_saves_val"] == 4)
+    check("resist: helper = 4 na janela", r._resistencia_saves_bonus(p) == 4)
     janela_ate = p["resistencia_saves_ate"]
     _, _d, sb_yes, _t = r._testar_save(p, "fortitude", 99)
     p["resistencia_saves_ate"] = 0  # desliga a janela p/ isolar a diferença
     _, _d2, sb_no, _t2 = r._testar_save(p, "fortitude", 99)
-    check("resist: _testar_save soma +2", sb_yes - sb_no == 2)
+    check("resist: _testar_save soma +4", sb_yes - sb_no == 4)
     p["resistencia_saves_ate"] = janela_ate  # restaura p/ testar expiração natural
     r.round_num += 3
     check("resist: expira", r._resistencia_saves_bonus(p) == 0)
