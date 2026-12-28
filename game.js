@@ -24214,21 +24214,21 @@ const GRIMORIO_CLIENT = {
     circulo:'primeiro', classe:['mage'],
     tipo:'invocacao', alcance:0,
     custo:'🍖-1 💧-1',
-    descricao:'Erguer Esqueletos.'
+    descricao:'<b>Ergue:</b> 2 esqueletos: humano ou animal<br><b>Dura:</b> 1d4+2 rodadas, sem ocupar slot e sem manutenção<br><b>Tornar permanente:</b> 🍖20 💧20 e slots iguais ao ND<br><b>Um grupo temporário por vez</b>'
   },
   erguer_guerreiros_osseos: {
     id:'erguer_guerreiros_osseos', nome:'Erguer Guerreiros Ósseos', icone:'🦴',
     circulo:'segundo', classe:['mage'],
     tipo:'invocacao', alcance:0,
     custo:'🍖-1 💧-1',
-    descricao:'Erguer Guerreiros Ósseos.'
+    descricao:'<b>Ergue:</b> 2 guerreiros: besteiro ou armadurado<br><b>Dura:</b> 1d4+2 rodadas, sem ocupar slot e sem manutenção<br><b>Tornar permanente:</b> 🍖20 💧20 e slots iguais ao ND<br><b>Um grupo temporário por vez</b>'
   },
   erguer_colosso_osseo: {
     id:'erguer_colosso_osseo', nome:'Erguer Colosso Ósseo', icone:'🦴',
     circulo:'terceiro', classe:['mage'],
     tipo:'invocacao', alcance:0,
     custo:'🍖-1 💧-1',
-    descricao:'Erguer Colosso Ósseo.'
+    descricao:'<b>Ergue:</b> 1 Grande Esqueleto Animal<br><b>Dura:</b> 1d4+2 rodadas, sem ocupar slot e sem manutenção<br><b>Tornar permanente:</b> 🍖20 💧20 e slots iguais ao ND<br><b>Um grupo temporário por vez</b>'
   },
   conjurar_elemental: {
     id:'conjurar_elemental', nome:'Conjurar Elemental', icone:'🌪️',
