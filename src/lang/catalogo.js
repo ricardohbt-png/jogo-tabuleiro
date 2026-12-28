@@ -999,20 +999,20 @@ window.LANG_CATALOGO = {
     "pt": "Combinar Duas"
   },
   "cat.guilda.guerreiro_furia_3.desc": {
-    "en": "Berserker Rage grants 2 extra attacks (3 attacks total).",
-    "pt": "Fúria Berserker concede 2 ataques extras (3 ataques no total)."
+    "en": "Berserker Rage grants 2 extra attacks (3 total). Using all 3 attacks recharges in 15 rounds.",
+    "pt": "Fúria Berserker concede 2 ataques extras (3 ataques no total). Usar os 3 ataques recarrega em 15 rodadas."
   },
   "cat.guilda.guerreiro_furia_3.nome": {
-    "en": "Berserker Rage III",
-    "pt": "Fúria Berserker III"
+    "en": "Berserker Rage II",
+    "pt": "Fúria Berserker II"
   },
   "cat.guilda.guerreiro_golpe_3.desc": {
-    "en": "Devastating Strike now multiplies the damage dice by ×2 (was ×1.5).",
-    "pt": "Golpe Devastador passa a multiplicar os dados de dano por 2 (era ×1,5)."
+    "en": "Devastating Strike now multiplies the damage dice by 2 (was ×1.5) and recharges in 7 rounds.",
+    "pt": "Golpe Devastador passa a multiplicar os dados de dano por 2 (era ×1,5) e a recarregar em 7 rodadas."
   },
   "cat.guilda.guerreiro_golpe_3.nome": {
-    "en": "Devastating Strike III",
-    "pt": "Golpe Devastador III"
+    "en": "Devastating Strike II",
+    "pt": "Golpe Devastador II"
   },
   "cat.guilda.guerreiro_impeto_carrasco.desc": {
     "en": "Leftover damage from a lethal Devastating Blow (up to 15) is added to your next weapon hit, until the end of your next turn.",
@@ -1035,8 +1035,8 @@ window.LANG_CATALOGO = {
     "pt": "Mira Certeira também concede +2 de dano (além do +2 de acerto)."
   },
   "cat.guilda.guerreiro_mira_3.nome": {
-    "en": "Sure Aim III",
-    "pt": "Mira Certeira III"
+    "en": "Sure Aim II",
+    "pt": "Mira Certeira II"
   },
   "cat.guilda.guerreiro_sede_batalha.desc": {
     "en": "Each enemy you kill grants +1 damage (up to +3). Every kill restarts the 10-round timer.",
@@ -2423,8 +2423,8 @@ window.LANG_CATALOGO = {
     "pt": "Pressão Constante"
   },
   "cat.guilda.tecnica_redemoinho_morte.desc": {
-    "en": "Choose 1, 2, or 3 Spinning Attacks. Costs 4/8/14 hunger and thirst and recharges in 6/8/10 rounds. The 3-attack option requires Berserker Fury III.",
-    "pt": "Escolha 1, 2 ou 3 Ataques Giratórios. Custa 4/8/14 de fome e sede e recarrega em 6/8/10 rodadas. A opção de 3 exige Fúria Berserker III."
+    "en": "Choose 1, 2, or 3 Spinning Attacks. Costs 4/8/14 hunger and thirst and recharges in 6/8/10 rounds. The 3-attack option requires Berserker Fury II.",
+    "pt": "Escolha 1, 2 ou 3 Ataques Giratórios. Custa 4/8/14 de fome e sede e recarrega em 6/8/10 rodadas. A opção de 3 exige Fúria Berserker II."
   },
   "cat.guilda.tecnica_redemoinho_morte.nome": {
     "en": "Death Whirlwind",
@@ -2559,8 +2559,8 @@ window.LANG_CATALOGO = {
     "pt": "Fortalecer Magia"
   },
   "cat.habilidade.furia_berserker.desc": {
-    "en": "Extra attack this turn with active abilities; Berserker Fury III lets you choose 2 or 3 attacks",
-    "pt": "Ataque extra neste turno com habilidades ativas (Fúria Berserker III permite escolher 2 ou 3 ataques)"
+    "en": "Extra attack this turn with active abilities; Berserker Fury II lets you choose 2 or 3 attacks",
+    "pt": "Ataque extra neste turno com habilidades ativas (Fúria Berserker II permite escolher 2 ou 3 ataques)"
   },
   "cat.habilidade.furia_berserker.nome": {
     "en": "Berserker Fury",
@@ -2568,7 +2568,7 @@ window.LANG_CATALOGO = {
   },
   "cat.habilidade.golpe_devastador.desc": {
     "en": "Doubles each damage die this turn",
-    "pt": "Dobra cada dado de dano neste turno"
+    "pt": "Multiplica os dados de dano por 1,5 neste turno"
   },
   "cat.habilidade.golpe_devastador.nome": {
     "en": "Devastating Blow",

@@ -75,13 +75,13 @@ class FuriaMestreCombateTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.hero["skill_ataques_extras"], 0)
         self.assertTrue(self.hero["action_done"])
 
-    async def test_furia_iii_mantem_dois_extras_e_recarga_de_dez(self):
+    async def test_furia_ii_mantem_dois_extras_e_recarga_de_quinze(self):
         self.first["hp"] = self.first["max_hp"] = 500
         self.hero["guild_owned"]["especializacoes"] = [
             "guerreiro_combinar_2", "guerreiro_mestre_combate", "guerreiro_furia_3"]
         await self.attack("m1", ["furia_berserker"], furia_attacks=3)
         self.assertEqual(self.hero["skill_ataques_extras"], 2)
-        self.assertEqual(self.hero["technique_cooldowns"]["furia_berserker"], 11)
+        self.assertEqual(self.hero["technique_cooldowns"]["furia_berserker"], 16)
         await self.attack("m1")
         self.assertEqual(self.hero["skill_ataques_extras"], 1)
         self.assertFalse(self.hero["action_done"])

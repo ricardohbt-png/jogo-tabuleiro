@@ -4604,6 +4604,9 @@ def apply_guild_save(player):
 # efeito: descrito por dados; casos complexos usam {"tipo":"hook","handler":...}.
 # Rodadas de recarga das habilidades armadas do Guerreiro (Mira Certeira é livre).
 RECARGA_GUERREIRO = {"furia_berserker": 10, "golpe_devastador": 5}
+# Com a melhoria: o Golpe II sempre; a Fúria II só quando se escolhe os 3 ataques.
+RECARGA_GOLPE_II = 7
+RECARGA_FURIA_3_ATAQUES = 15
 FOLEGO_GANHO = 3            # fome e sede por inimigo eliminado (Segundo Fôlego)
 ALCATEIA_GANHO = 1           # fome e sede quando um aliado perto elimina
 ALCATEIA_RAIO = 3
@@ -4821,7 +4824,7 @@ GUILD_CATALOG = {
         "linha": None, "nivel": None, "requer": "tecnica_ataque_giratorio", "exclusiva": False,
         "preco": 350, "custo_fome": 4, "custo_sede": 4, "recarga_rodadas": 6,
         "nome": "Redemoinho da Morte", "icon": "☠️",
-        "desc": "Escolha 1, 2 ou 3 Ataques Giratórios. Custa 4/8/14 de fome e sede e recarrega em 6/8/10 rodadas. A opção de 3 exige Fúria Berserker III.",
+        "desc": "Escolha 1, 2 ou 3 Ataques Giratórios. Custa 4/8/14 de fome e sede e recarrega em 6/8/10 rodadas. A opção de 3 exige Fúria Berserker II.",
         "efeito": {"tipo": "redemoinho_morte", "ataques": [1, 2, 3]},
     },
     "tecnica_contra_ataque": {
@@ -4968,14 +4971,14 @@ GUILD_CATALOG = {
     "guerreiro_mira_3": {
         "id": "guerreiro_mira_3", "categoria": "especializacao", "classe": "warrior",
         "linha": "guerreiro_mira", "nivel": 3, "requer": "guerreiro_combinar_2", "exclusiva": False,
-        "preco": 200, "nome": "Mira Certeira III", "icon": "🎯",
+        "preco": 200, "nome": "Mira Certeira II", "icon": "🎯",
         "desc": "Mira Certeira também concede +2 de dano (além do +2 de acerto).",
     },
     "guerreiro_golpe_3": {
         "id": "guerreiro_golpe_3", "categoria": "especializacao", "classe": "warrior",
         "linha": "guerreiro_golpe", "nivel": 3, "requer": "guerreiro_combinar_2", "exclusiva": False,
-        "preco": 200, "nome": "Golpe Devastador III", "icon": "💥",
-        "desc": "Golpe Devastador passa a multiplicar os dados de dano por 2 (era ×1,5).",
+        "preco": 200, "nome": "Golpe Devastador II", "icon": "💥",
+        "desc": "Golpe Devastador passa a multiplicar os dados de dano por 2 (era ×1,5) e a recarregar em 7 rodadas.",
     },
     "guerreiro_impeto_carrasco": {
         "id": "guerreiro_impeto_carrasco", "categoria": "especializacao", "classe": "warrior",
@@ -5016,8 +5019,8 @@ GUILD_CATALOG = {
     "guerreiro_furia_3": {
         "id": "guerreiro_furia_3", "categoria": "especializacao", "classe": "warrior",
         "linha": "guerreiro_furia", "nivel": 3, "requer": "guerreiro_combinar_2", "exclusiva": False,
-        "preco": 200, "nome": "Fúria Berserker III", "icon": "🔥",
-        "desc": "Fúria Berserker concede 2 ataques extras (3 ataques no total).",
+        "preco": 200, "nome": "Fúria Berserker II", "icon": "🔥",
+        "desc": "Fúria Berserker concede 2 ataques extras (3 ataques no total). Usar os 3 ataques recarrega em 15 rodadas.",
     },
     # â”€â”€ Bardo (Fase 1e) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     "bardo_cancao_acerto": {
@@ -5603,7 +5606,7 @@ CLASSES = {
             {
                 "id":          "golpe_devastador",
                 "name":        "Golpe Devastador",
-                "description": "Dobra cada dado de dano neste turno",
+                "description": "Multiplica os dados de dano por 1,5 neste turno",
                 "fome_cost":   2,
                 "sede_cost":   4,
                 "target":      "self",
@@ -5612,7 +5615,7 @@ CLASSES = {
             {
                 "id":          "furia_berserker",
                 "name":        "Fúria Berserker",
-                "description": "Ataque extra neste turno com habilidades ativas (Fúria Berserker III permite escolher 2 ou 3 ataques)",
+                "description": "Ataque extra neste turno com habilidades ativas (Fúria Berserker II permite escolher 2 ou 3 ataques)",
                 "fome_cost":   5,
                 "sede_cost":   5,
                 "target":      "self",
@@ -15790,7 +15793,7 @@ def make_player(pid, name, cls_id, slot):
         "ultimo_esforco_turnos_restantes": 0,       # 2 â†’ 1 â†’ 0 (fecha a sub-fase)
         # Buffs de turno do warrior (flags planas) â€” limpos em handle_end_turn
         "skill_bonus_acerto": 0,
-        "skill_bonus_dano":   0,      # Mira Certeira III: +2 dano quando armada
+        "skill_bonus_dano":   0,      # Mira Certeira II: +2 dano quando armada
         "skill_dobrar_dano":  False,
         "skill_ataques_extras": 0,    # FÃºria: nÂº de ataques extras restantes neste turno (1 base / 2 c/ III)
         # CanÃ§Ã£o Heroica do bardo (toggle) â€” estado prÃ³prio; inerte para outras classes
@@ -20692,7 +20695,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         return p.get("passo_fantasma_ate", 0) >= self.round_num
 
     def _mira_dano_bonus(self, p):
-        """+2 de dano da Mira Certeira III (0 se não possuído)."""
+        """+2 de dano da Mira Certeira II (0 se não possuído)."""
         return 2 if tem_espec(p, "guerreiro_mira_3") else 0
 
     def _teto_combinacao(self, p):
@@ -31932,7 +31935,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     elif sid == "golpe_devastador":
                         p["skill_dobrar_dano"] = True
                         if sid in _recargas:
-                            p.setdefault("technique_cooldowns", {})[sid] = self.round_num + _recargas[sid]
+                            rodadas = RECARGA_GOLPE_II if tem_espec(p, "guerreiro_golpe_3") else _recargas[sid]
+                            p.setdefault("technique_cooldowns", {})[sid] = self.round_num + rodadas
                     elif sid == "furia_berserker":
                         furia_ativada_nesta_acao = True
                         p["skill_ataques_extras"] = max(1, furia_total - 1)
@@ -31940,7 +31944,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         p["furia_troca_disponivel"] = False
                         p["furia_troca_usada"] = False
                         if sid in _recargas:
-                            p.setdefault("technique_cooldowns", {})[sid] = self.round_num + _recargas[sid]
+                            rodadas = RECARGA_FURIA_3_ATAQUES if furia_total == 3 else _recargas[sid]
+                            p.setdefault("technique_cooldowns", {})[sid] = self.round_num + rodadas
                         # No simulador do Mestre a ficha local pode reenviar a
                         # seleção enquanto ainda há ataques extras pendentes.
                         # A Fúria, porém, é preparada uma única vez por turno;

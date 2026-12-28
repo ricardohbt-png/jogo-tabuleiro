@@ -109,5 +109,27 @@ class Bot(unittest.TestCase):
             self.assertIn("technique_cooldowns", f.read())
 
 
+class RecargaDasMelhorias(unittest.TestCase):
+    def recarga(self, especs, buff, ataques=2):
+        r, p, m = sala(especs)
+        p["action_done"] = False
+        with mock.patch.object(S.random, "randint", lambda a, b: 10 if b == 20 else a):
+            asyncio.run(r.handle_attack("p", m["id"], [buff], furia_attacks=ataques))
+        self.assertEqual(r.erros, [])
+        return p["technique_cooldowns"][buff] - r.round_num
+
+    def test_golpe_ii_recarrega_em_7(self):
+        self.assertEqual(self.recarga([], "golpe_devastador"), 5)
+        self.assertEqual(self.recarga(["guerreiro_golpe_3"], "golpe_devastador"), 7)
+
+    def test_furia_ii_com_3_ataques_recarrega_em_15(self):
+        self.assertEqual(self.recarga([], "furia_berserker"), 10)
+        self.assertEqual(self.recarga(["guerreiro_furia_3"], "furia_berserker", 2), 10)
+        self.assertEqual(self.recarga(["guerreiro_furia_3"], "furia_berserker", 3), 15)
+
+    def test_sem_a_melhoria_pedir_3_nao_vale(self):
+        self.assertEqual(self.recarga([], "furia_berserker", 3), 10)
+
+
 if __name__ == "__main__":
     unittest.main()

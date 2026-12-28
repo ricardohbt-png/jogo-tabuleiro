@@ -32809,7 +32809,9 @@ function renderMyPanel(state){
         desc = _esp.includes('guerreiro_furia_3')
           ? t('ui.hud.2_ataques_extras_neste_turno')
           : t('ui.hud.1_ataque_extra_neste_turno');
-      const recarga = _RECARGA_GUERREIRO[sk.id];
+      let recarga = _RECARGA_GUERREIRO[sk.id];
+      if (recarga && sk.id === 'golpe_devastador' && _esp.includes('guerreiro_golpe_3')) recarga = 7;
+      if (recarga && sk.id === 'furia_berserker' && _esp.includes('guerreiro_furia_3')) recarga = '10/15';
       if (recarga) {
         const restante = GS.tecnicaRestante(me, sk.id);
         desc += ` · ${restante
@@ -36449,7 +36451,7 @@ function _abrirPainelEscolhaFuriaBerserker(onChoose){
     <div style="color:#c8a951;font-size:13px;margin-bottom:8px;text-align:center;">🔥 ${_esc(t('ui.habilidade.furia_titulo'))}</div>
     <div style="color:#c8b89a;font-size:10px;text-align:center;margin-bottom:12px;">${_esc(t('ui.habilidade.furia_escolha'))}</div>
     <div style="display:grid;gap:6px;">
-      ${[2,3].map(n => `<button type="button" data-furia-ataques="${n}" style="padding:9px;background:rgba(200,169,81,.12);border:1px solid #c8a951;color:#c8a951;font-family:Cinzel,serif;cursor:pointer;">${_esc(t('ui.habilidade.furia_opcao', {n, fome:n === 3 ? 10 : 5, sede:n === 3 ? 10 : 5}))}</button>`).join('')}
+      ${[2,3].map(n => `<button type="button" data-furia-ataques="${n}" style="padding:9px;background:rgba(200,169,81,.12);border:1px solid #c8a951;color:#c8a951;font-family:Cinzel,serif;cursor:pointer;">${_esc(t('ui.habilidade.furia_opcao', {n, fome:n === 3 ? 10 : 5, sede:n === 3 ? 10 : 5, recarga:n === 3 ? 15 : 10}))}</button>`).join('')}
     </div>
     <button type="button" data-furia-cancel style="width:100%;margin-top:10px;padding:8px;background:transparent;border:1px solid #4a4a4a;color:#8a7a5a;font-family:Cinzel,serif;cursor:pointer;">${_esc(t('ui.geral.cancelar_caixa'))}</button>`;
   painel.querySelectorAll('[data-furia-ataques]').forEach(btn => btn.addEventListener('click', () => escolher(btn.dataset.furiaAtaques)));

@@ -8800,7 +8800,7 @@ window.EDITOR_CATALOG = {
           "id": "guerreiro_mira_3",
           "level": 3,
           "requires": "guerreiro_combinar_2",
-          "name": "Mira Certeira III",
+          "name": "Mira Certeira II",
           "icon": "🎯",
           "description": "Mira Certeira também concede +2 de dano (além do +2 de acerto)."
         }
@@ -8879,7 +8879,7 @@ window.EDITOR_CATALOG = {
       "source_class": "warrior",
       "name": "Golpe Devastador",
       "icon": "💥",
-      "descricao": "Dobra cada dado de dano neste turno",
+      "descricao": "Multiplica os dados de dano por 1,5 neste turno",
       "action_type": "acao",
       "monster_effect": "vantagem_combate",
       "guild_progressions": [
@@ -8887,9 +8887,9 @@ window.EDITOR_CATALOG = {
           "id": "guerreiro_golpe_3",
           "level": 3,
           "requires": "guerreiro_combinar_2",
-          "name": "Golpe Devastador III",
+          "name": "Golpe Devastador II",
           "icon": "💥",
-          "description": "Golpe Devastador passa a multiplicar os dados de dano por 2 (era ×1,5)."
+          "description": "Golpe Devastador passa a multiplicar os dados de dano por 2 (era ×1,5) e a recarregar em 7 rodadas."
         }
       ]
     },
@@ -9166,7 +9166,7 @@ window.EDITOR_CATALOG = {
       "source_class": "warrior",
       "name": "Fúria Berserker",
       "icon": "🔥",
-      "descricao": "Ataque extra neste turno com habilidades ativas (Fúria Berserker III permite escolher 2 ou 3 ataques)",
+      "descricao": "Ataque extra neste turno com habilidades ativas (Fúria Berserker II permite escolher 2 ou 3 ataques)",
       "action_type": "acao",
       "monster_effect": "vantagem_combate",
       "guild_progressions": [
@@ -9174,9 +9174,9 @@ window.EDITOR_CATALOG = {
           "id": "guerreiro_furia_3",
           "level": 3,
           "requires": "guerreiro_combinar_2",
-          "name": "Fúria Berserker III",
+          "name": "Fúria Berserker II",
           "icon": "🔥",
-          "description": "Fúria Berserker concede 2 ataques extras (3 ataques no total)."
+          "description": "Fúria Berserker concede 2 ataques extras (3 ataques no total). Usar os 3 ataques recarrega em 15 rodadas."
         }
       ]
     },
@@ -9778,7 +9778,7 @@ window.EDITOR_CATALOG = {
       "source_id": "tecnica_redemoinho_morte",
       "name": "Redemoinho da Morte",
       "icon": "✦",
-      "descricao": "Escolha 1, 2 ou 3 Ataques Giratórios. Custa 4/8/14 de fome e sede e recarrega em 6/8/10 rodadas. A opção de 3 exige Fúria Berserker III.",
+      "descricao": "Escolha 1, 2 ou 3 Ataques Giratórios. Custa 4/8/14 de fome e sede e recarrega em 6/8/10 rodadas. A opção de 3 exige Fúria Berserker II.",
       "action_type": "acao",
       "monster_effect": "vantagem_combate",
       "guild_category": "tecnica"
@@ -9853,7 +9853,7 @@ window.EDITOR_CATALOG = {
       "id": "guild_guerreiro_mira_3",
       "source": "guilda",
       "source_id": "guerreiro_mira_3",
-      "name": "Mira Certeira III",
+      "name": "Mira Certeira II",
       "icon": "✦",
       "descricao": "Mira Certeira também concede +2 de dano (além do +2 de acerto).",
       "action_type": "passiva",
@@ -9864,9 +9864,9 @@ window.EDITOR_CATALOG = {
       "id": "guild_guerreiro_golpe_3",
       "source": "guilda",
       "source_id": "guerreiro_golpe_3",
-      "name": "Golpe Devastador III",
+      "name": "Golpe Devastador II",
       "icon": "✦",
-      "descricao": "Golpe Devastador passa a multiplicar os dados de dano por 2 (era ×1,5).",
+      "descricao": "Golpe Devastador passa a multiplicar os dados de dano por 2 (era ×1,5) e a recarregar em 7 rodadas.",
       "action_type": "passiva",
       "monster_effect": "passiva_combate",
       "guild_category": "especializacao"
@@ -9941,9 +9941,9 @@ window.EDITOR_CATALOG = {
       "id": "guild_guerreiro_furia_3",
       "source": "guilda",
       "source_id": "guerreiro_furia_3",
-      "name": "Fúria Berserker III",
+      "name": "Fúria Berserker II",
       "icon": "✦",
-      "descricao": "Fúria Berserker concede 2 ataques extras (3 ataques no total).",
+      "descricao": "Fúria Berserker concede 2 ataques extras (3 ataques no total). Usar os 3 ataques recarrega em 15 rodadas.",
       "action_type": "passiva",
       "monster_effect": "passiva_combate",
       "guild_category": "especializacao"

@@ -65,7 +65,7 @@ const GS = (() => {
   let pendingThrow    = null;   // arremessável aguardando alvo no mapa: {id, alcance}
   let warriorSelected = [];     // warrior: ids de habilidades ARMADAS (toggle) —
                                 // custo de fome/sede cobrado só na ação (ataque)
-  let warriorFuriaAttacks = 2;  // ataques totais da Fúria (2 normal, 3 com Fúria III)
+  let warriorFuriaAttacks = 2;  // ataques totais da Fúria (2 normal, 3 com Fúria II)
   let isMyTurn        = false;
   let activeShop      = null;   // id of the shop currently open in city UI
   let activeScene     = null;   // id da cena aberta no modal (null = nenhuma)
