@@ -1150,6 +1150,30 @@ window.LANG_CATALOGO = {
     "en": "Trickster",
     "pt": "Embusteiro"
   },
+  "cat.guilda.clerigo_aura_sagrada.desc": {
+    "en": "Mass Heal also deals 1d8 holy damage to enemy undead in the area.",
+    "pt": "A Cura em Massa também causa 1d8 sagrado aos mortos-vivos inimigos na área."
+  },
+  "cat.guilda.clerigo_aura_sagrada.nome": {
+    "en": "Sacred Aura",
+    "pt": "Aura Sagrada"
+  },
+  "cat.guilda.clerigo_aura_sagrada_2.desc": {
+    "en": "Sacred Aura deals 2d8 holy damage.",
+    "pt": "A Aura Sagrada passa a causar 2d8 sagrado."
+  },
+  "cat.guilda.clerigo_aura_sagrada_2.nome": {
+    "en": "Sacred Aura II",
+    "pt": "Aura Sagrada II"
+  },
+  "cat.guilda.clerigo_comunhao_elemental.desc": {
+    "en": "Mass Heal also heals your elementals; with two summoned, each costs 1 hunger and thirst per turn.",
+    "pt": "A Cura em Massa também cura seus elementais; com dois em campo, cada um custa 1 de fome e sede por turno."
+  },
+  "cat.guilda.clerigo_comunhao_elemental.nome": {
+    "en": "Elemental Communion",
+    "pt": "Comunhão Elemental"
+  },
   "cat.guilda.guerreiro_mestre_combate.desc": {
     "en": "Lets you arm all THREE abilities in the same turn. After a Berserker Rage kill, you may redirect the remaining attacks once to an adjacent enemy within weapon range.",
     "pt": "Permite armar as TRÊS habilidades no mesmo turno. Ao matar com Fúria Berserker, pode redirecionar uma vez os ataques restantes para um inimigo adjacente no alcance da arma."

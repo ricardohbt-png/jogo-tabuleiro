@@ -15,6 +15,10 @@
 // os catálogos do cliente guardam descrição mais rica (card HTML com alcance e
 // efeito por rodada) que a frase curta do servidor. Ver aplicarCatalogo.
 window.LANG_INTERFACE = {
+  "dado.aura_sagrada": {
+    "en": "Sacred Aura",
+    "pt": "Aura Sagrada"
+  },
   "ui.ladino.modo_bonus": {
     "en": "1 trap · bonus action",
     "pt": "1 armadilha · ação bônus"
