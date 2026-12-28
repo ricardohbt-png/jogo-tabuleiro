@@ -4622,6 +4622,9 @@ COMANDANTE_NIVEIS = {          # Comandante dos Mortos (aura ativada, ação bô
     2: {"acerto": 3, "ca": 2, "dano": 0, "raio": 4, "duracao": 6, "custo": 6},
     3: {"acerto": 4, "ca": 2, "dano": 2, "raio": 5, "duracao": 7, "custo": 8},
 }
+BRAVURA_BONUS = 2              # Toque da Bravura: acerto e dano
+BRAVURA_RODADAS = 2            # rodadas além da atual
+JURAMENTO_RODADAS = 2          # Juramento de Vingança: rodadas além da atual
 TRIUNFO_POR_TURNO = 3       # pontos de recarga do Triunfo por turno
 PONTO_TRIUNFO = "triunfo"   # marca do ponto de recarga vindo de uma morte
 IMPETO_TETO = 15     # máximo de dano que o Ímpeto do Carrasco guarda
@@ -5265,6 +5268,37 @@ GUILD_CATALOG = {
         "linha": "clerigo_comunhao", "nivel": 1, "requer": "clerigo_elemental_2", "exclusiva": False,
         "preco": 300, "nome": "Comunhão Elemental", "icon": "🤝",
         "desc": "A Cura em Massa também cura seus elementais; com dois em campo, cada um custa 1 de fome e sede por turno.",
+    },
+    "paladino_juramento_vinganca": {
+        "id": "paladino_juramento_vinganca", "categoria": "especializacao", "classe": "paladin",
+        "linha": "paladino_juramento", "nivel": 1, "requer": "paladino_defensor_2", "exclusiva": False,
+        "preco": 300, "nome": "Juramento de Vingança", "icon": "🗡️",
+        "desc": "Quem fere o aliado que você protege fica jurado: seu próximo ataque nele tem vantagem e +1d8 sagrado.",
+    },
+    "paladino_aura_devocao": {
+        "id": "paladino_aura_devocao", "categoria": "especializacao", "classe": "paladin",
+        "linha": "paladino_devocao", "nivel": 1, "requer": "paladino_regen_2", "exclusiva": False,
+        "preco": 250, "nome": "Aura de Devoção", "icon": "🕊️",
+        "desc": "Com a Regeneração ativa, você e os aliados no raio dela ganham +1 na CA e nos testes de resistência.",
+    },
+    "paladino_toque_bravura": {
+        "id": "paladino_toque_bravura", "categoria": "especializacao", "classe": "paladin",
+        "linha": "paladino_bravura", "nivel": 1, "requer": "paladino_cura_maos_2", "exclusiva": False,
+        "preco": 250, "nome": "Toque da Bravura", "icon": "🔥",
+        "desc": "Quem você cura pelas Mãos ganha +2 no acerto e no dano nesta rodada e nas 2 seguintes.",
+    },
+    "paladino_luz_partilhada": {
+        "id": "paladino_luz_partilhada", "categoria": "especializacao", "classe": "paladin",
+        "linha": "paladino_partilha", "nivel": 1, "requer": "paladino_defensor_2", "exclusiva": False,
+        "requer_tambem": "paladino_luz_2",
+        "preco": 300, "nome": "Luz Compartilhada", "icon": "🌟",
+        "desc": "Com o Protetor e o Guerreiro da Luz ativos, o protegido recebe +1 em cada atributo da sua luz.",
+    },
+    "paladino_luz_partilhada_2": {
+        "id": "paladino_luz_partilhada_2", "categoria": "especializacao", "classe": "paladin",
+        "linha": "paladino_partilha", "nivel": 2, "requer": "paladino_luz_partilhada", "exclusiva": False,
+        "preco": 250, "nome": "Luz Compartilhada II", "icon": "🌟",
+        "desc": "O protegido recebe o mesmo valor que você em cada atributo do Guerreiro da Luz.",
     },
     "clerigo_elemental_2": {
         "id": "clerigo_elemental_2", "categoria": "especializacao", "classe": "cleric",
@@ -20281,8 +20315,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         preso_pen = -2 if p.get("preso") else 0
         cancao_acerto = self._cancao_bonus(p, "bonus_acerto")
         cancao_dano = self._cancao_bonus(p, "bonus_dano")
-        gl = p.get("guerreiro_luz_bonus", {}) if p.get("guerreiro_luz_ativo") else {}
-        gl_atk, gl_dano = gl.get("ataque", 0), gl.get("dano", 0)
+        gl_atk = self._gl_bonus(p, "ataque") + self._bravura(p)
+        gl_dano = self._gl_bonus(p, "dano") + self._bravura(p)
         maldicao_atk = self._maldicao_mod(p, "ataque")
         base_atk = (_hero_attack_bonus_with_weapon(p, weapon) + surv_mod + preso_pen
                     + cancao_acerto + gl_atk + self._pen(p, "ataque")
@@ -21036,6 +21070,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """No começo do turno do guerreiro: avisa quando o prazo venceu."""
         if p.get("sede_bonus") and not self._sede_bonus(p):
             self._encerrar_sede(p)
+            self._encerrar_juramentos(p)
             self._encerrar_comandante(p)
             await self.gm_say(T("narracao.sede_batalha_acabou", heroi=p.get("name", "")))
 
@@ -21326,6 +21361,67 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         return (self.players.get(alvo_id) or self.training_allies.get(alvo_id)
                 or self._refem_por_id(alvo_id))
 
+    # ── Paladino: Luz Compartilhada, Devoção, Bravura e Juramento ────────────
+    def _luz_partilhada(self, p):
+        """{atributo: valor} que o Guerreiro da Luz do protetor passa ao protegido.
+        Ativo enquanto Protetor e Guerreiro da Luz estiverem ligados, em qualquer ordem."""
+        for q in self.players.values():
+            if (q is p or not q.get("protetor_ativo") or not q.get("guerreiro_luz_ativo")
+                    or not self._ativo(q) or not tem_espec(q, "paladino_luz_partilhada")
+                    or self._protetor_target(q.get("protetor_alvo")) is not p
+                    or not self._no_raio(q, p, self._defensor_raio(q))):
+                continue
+            inteiro = tem_espec(q, "paladino_luz_partilhada_2")
+            return {k: v if inteiro else min(1, v)
+                    for k, v in (q.get("guerreiro_luz_bonus") or {}).items() if v > 0}
+        return {}
+
+    def _gl_bonus(self, p, atributo):
+        """Bônus de Guerreiro da Luz do herói: o dele mais o compartilhado."""
+        proprio = (p.get("guerreiro_luz_bonus", {}).get(atributo, 0)
+                   if p.get("guerreiro_luz_ativo") else 0)
+        return int(proprio or 0) + int(self._luz_partilhada(p).get(atributo, 0))
+
+    def _aura_devocao(self, p):
+        """+1 na CA e nos testes para quem está no raio da Regeneração do paladino."""
+        for q in self.players.values():
+            if (q.get("regeneracao_ativa") and self._ativo(q)
+                    and tem_espec(q, "paladino_aura_devocao")
+                    and (q is p or self._no_raio(q, p, self._regen_raio(q)))):
+                return 1
+        return 0
+
+    def _bravura(self, p):
+        return BRAVURA_BONUS if int(p.get("bravura_ate", 0) or 0) >= int(self.round_num or 1) else 0
+
+    def _jurar_vinganca(self, paladino, atacante_id):
+        if (tem_espec(paladino, "paladino_juramento_vinganca") and atacante_id in self.monsters):
+            paladino["juramento_alvo"] = atacante_id
+            paladino["juramento_ate"] = int(self.round_num or 1) + JURAMENTO_RODADAS
+
+    def _juramento_contra(self, p, alvo):
+        return bool(alvo and alvo.get("id") == p.get("juramento_alvo")
+                    and int(p.get("juramento_ate", 0) or 0) >= int(self.round_num or 1))
+
+    async def _juramento_golpe(self, p, alvo, dano):
+        """Acerto no inimigo jurado: +1d8 sagrado (dobrado contra mortos-vivos)."""
+        if not self._juramento_contra(p, alvo):
+            return dano
+        p.pop("juramento_alvo", None)
+        p.pop("juramento_ate", None)
+        extra = random.randint(1, 8)
+        await self.broadcast({"type": "dice_roll", "die": "d8", "value": extra,
+                              "label": T("dado.juramento"), "damage_type": DMG_HOLY})
+        if self._golpe_sagrado_dobra_contra(alvo):
+            extra *= 2
+        await self.gm_say(T("narracao.juramento_de_vinganca", heroi=p["name"],
+                            alvo=nome_criatura(alvo), dano=extra))
+        return dano + extra
+
+    def _encerrar_juramentos(self, p):
+        for chave in ("bravura_ate", "juramento_alvo", "juramento_ate"):
+            p.pop(chave, None)
+
     def _reduzir_dano_protetor(self, alvo, dano):
         """Redução pessoal de Richard enquanto mantém o Protetor ativo."""
         if (dano <= 0 or not self._eh_jogador(alvo)
@@ -21420,9 +21516,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         cancao_acerto = self._cancao_bonus(p, "bonus_acerto")
         cancao_dano   = self._cancao_bonus(p, "bonus_dano")
         # Guerreiro da Luz (Richard): +acerto/+dano enquanto o buff estiver ativo
-        gl = p.get("guerreiro_luz_bonus", {}) if p.get("guerreiro_luz_ativo") else {}
-        gl_atk  = gl.get("ataque", 0)
-        gl_dano = gl.get("dano", 0)
+        gl_atk  = self._gl_bonus(p, "ataque")
+        gl_dano = self._gl_bonus(p, "dano") + self._bravura(p)
         maldicao_atk = self._maldicao_mod(p, "ataque")
         main_attack_base = _hero_attack_bonus_with_weapon(p, p.get("weapon"))
         projetil = _projetil_de(p.get("weapon"))
@@ -21443,6 +21538,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         _parte(partes_acerto, "preso", preso_pen)
         _parte(partes_acerto, "cancao", cancao_acerto)
         _parte(partes_acerto, "guerreiro_luz", gl_atk)
+        _parte(partes_acerto, "bravura", self._bravura(p))
         _parte(partes_acerto, "condicoes", self._pen(p, "ataque"))
         _parte(partes_acerto, "magia", self._mod_magia(p, "ataque"))        # Abençoar
         _parte(partes_acerto, "mira_falcao", bonus_mira_falcao)
@@ -21506,6 +21602,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                      and not self._visao_do_oculto_revela(target, p))
                     or esc == "vantagem"
                     or self._provocacao_atk_vantagem(p, target)
+                    or self._juramento_contra(p, target)
                     or mira_ranged or investida or bool(p.get("ultimo_esforco_ativo")))
         desvantagem = esc == "desvantagem" or bool(p.get("runico_provocacao_efeito"))
         return {"surv_mod": surv_mod, "preso_pen": preso_pen,
@@ -27350,9 +27447,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         raio_base = max(1, int(p.get("spd", 5)))
         bonus_atributos = (mod(p.get("int_", 10)) + mod(p.get("dex", 10))) // 2
         bonus_item = int(p.get("vision_bonus", 0) or 0)
-        bonus_luz = 0
-        if p.get("class_id") == "paladin" and p.get("guerreiro_luz_ativo"):
-            bonus_luz = p.get("guerreiro_luz_bonus", {}).get("visao", 0)
+        bonus_luz = self._gl_bonus(p, "visao")
         bonus_botas = self._gdl_bonus_botas(p, "visao")
         raio = max(1, raio_base + bonus_atributos + bonus_item + bonus_luz
                    + bonus_botas + self._maldicao_mod(p, "visao"))
@@ -32073,6 +32168,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     golpe_types.append(DMG_HOLY)
                     detalhe_veredito = f" +☀️{veredito_dano} sagrado [Veredito Radiante]"
                     golpe_detail = f"{golpe_detail}{detalhe_veredito}".strip()
+                com_juramento = await self._juramento_golpe(p, target, dmg)
+                if com_juramento != dmg:
+                    dmg, golpe_types = com_juramento, golpe_types + [DMG_HOLY]
                 # O Ataque Furtivo (Luccas, passiva) foi resolvido acima, junto
                 # do dano da arma, para que resistências e reduções incidam
                 # sobre o golpe inteiro. `furtivo_detail` já está preenchido.
@@ -37638,6 +37736,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.broadcast({"type": "dice_roll", "die": "d6", "value": raw, "label": T("dado.imposicao_das_maos")})
         cura = max(1, raw + mod(p["str_"]))
         cura_efetiva = self._curar_hp(alvo, cura, "Imposição das Mãos")
+        if cura_efetiva > 0 and self._eh_jogador(alvo) and tem_espec(p, "paladino_toque_bravura"):
+            alvo["bravura_ate"] = int(self.round_num or 1) + BRAVURA_RODADAS
         barreira_misericordia = self._ativar_reliquario_misericordia(
             p, [alvo] if cura_efetiva > 0 else [])
         if barreira_misericordia:
@@ -37941,7 +38041,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 if p.get("guerreiro_luz_bonus", {}).get("visao", 0) > 0:
                     self._revelar_armadilhas_raio(p, self._gdl_trap_raio(p))
 
-    async def _processar_dano_protetor(self, alvo_ou_id, dano_original, is_attack=True):
+    async def _processar_dano_protetor(self, alvo_ou_id, dano_original, is_attack=True,
+                                       attacker_id=None):
         """Divide dano de um herói/prisioneiro protegido e retorna a transferência.
 
         ``is_attack`` mantém ataques em 50/50 nos níveis 1 e 2; todos os demais
@@ -37984,6 +38085,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.gm_say(T("narracao.protetor_de_se_desfaz_aliado_saiu_do_rai", richard=richard['name']))
             return dano_original, None
         dano_aliado, dano_richard = self._defensor_split(richard, dano_original, is_attack=is_attack)
+        if is_attack and dano_aliado > 0:
+            self._jurar_vinganca(richard, attacker_id)
         await self.gm_say(
             T("narracao.protetor_absorve_recebe_recebe", alvo=nome_criatura(alvo), dano_aliado=dano_aliado, richard=richard['name'], dano_richard=dano_richard))
         return dano_aliado, (richard, dano_richard)
@@ -38038,6 +38141,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self._encerrar_graca(p)
         self._encerrar_impeto(p)
         self._encerrar_sede(p)
+        self._encerrar_juramentos(p)
         self._encerrar_comandante(p)
         self._encerrar_calor(p)
         p["fora_masmorra"] = {"fase": "cidade"}
@@ -38165,6 +38269,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             self._encerrar_graca(pp)
             self._encerrar_impeto(pp)
             self._encerrar_sede(pp)
+            self._encerrar_juramentos(pp)
             self._encerrar_comandante(pp)
             self._encerrar_calor(pp)
         self.cooperative_markers.clear()
@@ -44841,7 +44946,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 return
         if not _protetor_bypass:
             dano_alvo, transferencia = await self._processar_dano_protetor(
-                alvo, dano, is_attack=is_attack)
+                alvo, dano, is_attack=is_attack, attacker_id=killer_pid)
             if transferencia:
                 richard, dano_richard = transferencia
                 await self._aplicar_dano_alvo(
@@ -50922,6 +51027,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                  + self._cancao_monstro_bonus(alvo, "resistencia")
                  + extra_mod + self._lenda_resist_bonus(alvo, fonte)
                  + self._resistencia_saves_bonus(alvo)
+                 + (self._aura_devocao(alvo) if self._eh_jogador(alvo) else 0)
                  + int(alvo.get("gear_save_bonus", 0) or 0)
                  + (int(alvo.get("gear_reflex_save_bonus", 0) or 0)
                     if tipo_save == "reflexos" else 0)
@@ -53066,7 +53172,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             dano *= 2
         if not _protetor_bypass:
             dano_alvo, transferencia = await self._processar_dano_protetor(
-                alvo, dano, is_attack=is_attack)
+                alvo, dano, is_attack=is_attack, attacker_id=killer_pid)
             if transferencia:
                 richard, dano_richard = transferencia
                 await self._dano_em_alvo(
@@ -56582,8 +56688,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         Guerreiro da Luz/corrosão de armadura/penalidade de veneno/maldição
         Marca do Caçador). Com `atacante`, o escudo vale só o que a direção do
         ataque permite (frente 100%, flanco 50%, costas 0)."""
-        gl_ca = (p.get("guerreiro_luz_bonus", {}).get("ca", 0)
-                 if p.get("guerreiro_luz_ativo") else 0)
+        gl_ca = self._gl_bonus(p, "ca") + self._aura_devocao(p)
         gl_ca += self._gdl_bonus_botas(p, "ca")
         pressao_minotauro = (int(p.get("minotauro_pressao_ca", 0) or 0)
                              if p.get("minotauro_pressao_ate", 0) >= self.round_num else 0)
@@ -60557,7 +60662,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             atk_name = atk_def.get("name", "Ataque")
             dano_sofrido = 0
             if is_player:
-                dmg_alvo, transfer = await self._processar_dano_protetor(target["id"], dmg)
+                dmg_alvo, transfer = await self._processar_dano_protetor(target["id"], dmg, attacker_id=m["id"])
                 tipos_energia = {DMG_FIRE, DMG_COLD, DMG_LIGHTNING, DMG_ACID, DMG_WATER, DMG_HOLY}
                 tipo_energia = next((t for t in atk_def.get("damage_types", []) if t in tipos_energia), None)
                 if tipo_energia:
@@ -67742,8 +67847,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     smoke_disadvantage = True
 
                 if is_player:
-                    gl_ca = (target.get("guerreiro_luz_bonus", {}).get("ca", 0)
-                             if target.get("guerreiro_luz_ativo") else 0)
+                    gl_ca = self._gl_bonus(target, "ca") + self._aura_devocao(target)
                     effective_ac = (target["ac"] + self.temp_def.get(target["id"], 0)
                                     + self._cancao_bonus(target, "bonus_ca")
                                     + gl_ca + self._mod_magia(target, "ca")   # AbenÃ§oar (+CA no aliado)
@@ -67819,7 +67923,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     crit_str = " **CRÍTICO!**" if crit else ""
                     if is_player:
                         # Protetor (Richard): divide o dano com o paladino, se ativo
-                        dmg_alvo, transfer = await self._processar_dano_protetor(target["id"], dmg)
+                        dmg_alvo, transfer = await self._processar_dano_protetor(target["id"], dmg, attacker_id=m["id"])
                         dmg_alvo = self._reduzir_dano_escudo(target, dmg_alvo, m)
                         dmg_alvo = self._reduzir_dano_barreira_arcana(
                             target, dmg_alvo, m.get("damage_types") or [DMG_PHYSICAL])
@@ -68636,6 +68740,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self._encerrar_graca(p)
         self._encerrar_impeto(p)
         self._encerrar_sede(p)
+        self._encerrar_juramentos(p)
         self._encerrar_comandante(p)
         self._encerrar_calor(p)
         p["vinculos_malditos_dor"] = []
@@ -69377,6 +69482,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             self._encerrar_graca(pp)
             self._encerrar_impeto(pp)
             self._encerrar_sede(pp)
+            self._encerrar_juramentos(pp)
             self._encerrar_comandante(pp)
             self._encerrar_calor(pp)
         self._emendando = True    # suprime os resets "por masmorra nova" (ver enter_dungeon)
@@ -70651,6 +70757,16 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 snapshot["protetor_alvo"] = protegido.get("id")
             snapshot["esplendor_celestial"] = self._esplendor_nivel(p)
             snapshot["balada_herois"] = self._balada_nivel(p)
+            partilha = self._luz_partilhada(p)
+            snapshot["luz_partilhada"] = 0 if not partilha else 2 if max(partilha.values()) > 1 else 1
+            snapshot["luz_partilhada_bonus"] = partilha
+            snapshot["aura_devocao"] = self._aura_devocao(p)
+            snapshot["bravura_rodadas"] = (
+                int(p.get("bravura_ate", 0) or 0) - int(self.round_num or 1) + 1
+                if self._bravura(p) else 0)
+            snapshot["juramento_contra"] = next(
+                (nome_criatura(m) for m in self.monsters.values()
+                 if m.get("hp", 0) > 0 and self._juramento_contra(p, m)), None)
             snapshot["sede_batalha"] = self._sede_bonus(p)
             snapshot["sede_batalha_rodadas"] = (
                 int(p.get("sede_expira", 0) or 0) - int(self.round_num or 1)
