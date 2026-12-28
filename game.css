@@ -2629,8 +2629,15 @@ body.preview-mode #map-panel { width:100%; }
 .tam-icon .tam-glyph { display: grid; place-items: center; font-size: 30px; line-height: 1; }
 .tam-icon img { width: 44px; height: 44px; object-fit: contain; }
 .tam-icon.is-off { filter: grayscale(.85) brightness(.6); cursor: default; }
+/* Em recarga: o ícone apaga e as rodadas que faltam ficam grandes por cima. */
+.tam-icon.is-cd { filter: none; }
+.tam-icon.is-cd .tam-glyph { filter: grayscale(.9) brightness(.4); }
 .tam-icon.is-ready:not(.is-active) { border-color: #83c88d99; box-shadow: inset 0 -2px 0 #83c88d66; }
 .tam-icon.is-active { border-color: #ffd34d; box-shadow: 0 0 0 1px #ffd34d, 0 0 8px #ffd34d88; }
+.tam-icon.is-cd .tam-badge {
+  inset: 0; display: grid; place-items: center; border-radius: 6px; background: transparent;
+  color: #ffd9a0; font-size: 1.5rem; text-shadow: 0 0 4px #000, 0 0 2px #000, 0 2px 3px #000;
+}
 .tam-badge {
   position: absolute; right: 2px; bottom: 1px; min-width: 15px; padding: 0 3px; border-radius: 8px;
   background: #101725e6; color: #ffb09a; font: 700 .62rem var(--font-title); font-style: normal; text-align: center;
