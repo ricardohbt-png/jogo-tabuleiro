@@ -12313,6 +12313,42 @@ window.EDITOR_CATALOG = {
       "alcance": 4
     },
     {
+      "id": "erguer_esqueletos",
+      "nome": "Erguer Esqueletos",
+      "circulo": "primeiro",
+      "classe": [
+        "mage"
+      ],
+      "icone": "🦴",
+      "tipo": "invocacao",
+      "descricao": "Ergue 2 esqueletos (humano ou animal) por 1d4+2 rodadas. Não ocupam slot; dá para torná-los permanentes.",
+      "duracao": "1d4+2"
+    },
+    {
+      "id": "erguer_guerreiros_osseos",
+      "nome": "Erguer Guerreiros Ósseos",
+      "circulo": "segundo",
+      "classe": [
+        "mage"
+      ],
+      "icone": "🦴",
+      "tipo": "invocacao",
+      "descricao": "Ergue 2 guerreiros (besteiro ou armadurado) por 1d4+2 rodadas. Não ocupam slot; dá para torná-los permanentes.",
+      "duracao": "1d4+2"
+    },
+    {
+      "id": "erguer_colosso_osseo",
+      "nome": "Erguer Colosso Ósseo",
+      "circulo": "terceiro",
+      "classe": [
+        "mage"
+      ],
+      "icone": "🦴",
+      "tipo": "invocacao",
+      "descricao": "Ergue um Grande Esqueleto Animal por 1d4+2 rodadas. Não ocupam slot; dá para torná-los permanentes.",
+      "duracao": "1d4+2"
+    },
+    {
       "id": "conjurar_elemental",
       "nome": "Conjurar Elemental",
       "circulo": "terceiro",
@@ -29384,6 +29420,23 @@ window.EDITOR_CATALOG = {
       "fixed_magic_ids": true
     },
     {
+      "id": "grimorio_erguer_esqueletos",
+      "name": "Grimório: Erguer Esqueletos",
+      "emoji": "📘",
+      "icon": "assets/itens/grimorio.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Erguer Esqueletos. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "erguer_esqueletos"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
       "id": "grimorio_silencio",
       "name": "Grimório: Silêncio",
       "emoji": "📘",
@@ -29503,6 +29556,23 @@ window.EDITOR_CATALOG = {
       "fixed_magic_ids": true
     },
     {
+      "id": "grimorio_erguer_guerreiros_osseos",
+      "name": "Grimório: Erguer Guerreiros Ósseos",
+      "emoji": "📘",
+      "icon": "assets/itens/grimorio.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Erguer Guerreiros Ósseos. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "erguer_guerreiros_osseos"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
       "id": "grimorio_velocidade",
       "name": "Grimório: Velocidade",
       "emoji": "📘",
@@ -29567,6 +29637,23 @@ window.EDITOR_CATALOG = {
       "descricao": "Contém Dominar Morto-Vivo. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
       "magic_ids": [
         "dominar_morto_vivo"
+      ],
+      "fixed_magic_ids": true
+    },
+    {
+      "id": "grimorio_erguer_colosso_osseo",
+      "name": "Grimório: Erguer Colosso Ósseo",
+      "emoji": "📘",
+      "icon": "assets/itens/grimorio.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "item_slot": "off_hand",
+      "effect": "grimoire",
+      "value": 0,
+      "descricao": "Contém Erguer Colosso Ósseo. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações.",
+      "magic_ids": [
+        "erguer_colosso_osseo"
       ],
       "fixed_magic_ids": true
     },

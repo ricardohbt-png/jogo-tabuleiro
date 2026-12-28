@@ -3756,6 +3756,8 @@ window.LANG_NARRACAO = {
   "narracao.lorde_vampiro_manto_raios": {
     "en": "⚡ {monstro} raises a lightning mantle for {rodadas} rounds.",
     "pt": "⚡ {monstro} ativa o Manto de Raios por {rodadas} rodadas."
-  }
+  },
+  "narracao.ergue_esqueletos": {"en": "🦴 {heroi} raises {esqueletos} for {rodadas} rounds.", "pt": "🦴 {heroi} ergue {esqueletos} por {rodadas} rodadas."},
+  "narracao.torna_o_esqueleto_permanente": {"en": "🦴 {heroi} binds {servo} to this world: it is now permanent.", "pt": "🦴 {heroi} prende {servo} a este mundo: agora é permanente."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_NARRACAO);

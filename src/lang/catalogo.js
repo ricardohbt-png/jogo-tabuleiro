@@ -726,6 +726,14 @@ window.LANG_CATALOGO = {
     "en": "Quick Throw",
     "pt": "Arremesso Rápido"
   },
+  "cat.guilda.bardo_balada_herois.desc": {
+    "en": "With all five Heroic Song modifiers, each ally in range recovers HP at the start of their turn and is immune to fear: 1 HP with all at +1, 2 HP with all at +2.",
+    "pt": "Com os cinco modificadores da Canção Heroica, cada aliado no raio recupera PV no começo do turno e fica imune a medo: 1 PV com todos em +1, 2 PV com todos em +2."
+  },
+  "cat.guilda.bardo_balada_herois.nome": {
+    "en": "Ballad of Heroes",
+    "pt": "Balada dos Heróis"
+  },
   "cat.guilda.bardo_cancao_acerto.desc": {
     "en": "The Heroic Song's Accuracy bonus rises from +1 to +2.",
     "pt": "O bônus de Acerto da Canção Heroica sobe de +1 para +2."
@@ -766,29 +774,13 @@ window.LANG_CATALOGO = {
     "en": "Song: Resistance +1",
     "pt": "Canção: Resistência +1"
   },
-  "cat.guilda.bardo_balada_herois.desc": {
-    "en": "With all five Heroic Song modifiers, each ally in range recovers HP at the start of their turn and is immune to fear: 1 HP with all at +1, 2 HP with all at +2.",
-    "pt": "Com os cinco modificadores da Canção Heroica, cada aliado no raio recupera PV no começo do turno e fica imune a medo: 1 PV com todos em +1, 2 PV com todos em +2."
+  "cat.guilda.bardo_cancao_suprema.desc": {
+    "en": "Maintaining the Heroic Song costs -1🍖 and -1💧 (minimum 0).",
+    "pt": "A manutenção da Canção Heroica custa -1🍖 e -1💧 (mínimo 0)."
   },
-  "cat.guilda.bardo_balada_herois.nome": {
-    "en": "Ballad of Heroes",
-    "pt": "Balada dos Heróis"
-  },
-  "cat.guilda.bardo_verso_ferino.desc": {
-    "en": "With Heroic Song active, the taunted enemy takes 1d6 sonic damage with every attack it makes.",
-    "pt": "Com a Canção Heroica ativa, o inimigo provocado sofre 1d6 de dano sônico a cada ataque que faz."
-  },
-  "cat.guilda.bardo_verso_ferino.nome": {
-    "en": "Barbed Verse",
-    "pt": "Verso Ferino"
-  },
-  "cat.guilda.bardo_desafino.desc": {
-    "en": "With Heroic Song active, the taunted enemy loses its special abilities and spells.",
-    "pt": "Com a Canção Heroica ativa, o inimigo provocado perde as habilidades especiais e as magias."
-  },
-  "cat.guilda.bardo_desafino.nome": {
-    "en": "Discord",
-    "pt": "Desafino"
+  "cat.guilda.bardo_cancao_suprema.nome": {
+    "en": "Supreme Heroic Song",
+    "pt": "Canção Heroica Suprema"
   },
   "cat.guilda.bardo_coro_escarnio.desc": {
     "en": "With Heroic Song active, Taunt reaches every enemy within 3 squares; the others roll Will. 8-round recharge.",
@@ -798,13 +790,13 @@ window.LANG_CATALOGO = {
     "en": "Mocking Chorus",
     "pt": "Coro do Escárnio"
   },
-  "cat.guilda.bardo_cancao_suprema.desc": {
-    "en": "Maintaining the Heroic Song costs -1🍖 and -1💧 (minimum 0).",
-    "pt": "A manutenção da Canção Heroica custa -1🍖 e -1💧 (mínimo 0)."
+  "cat.guilda.bardo_desafino.desc": {
+    "en": "With Heroic Song active, the taunted enemy loses its special abilities and spells.",
+    "pt": "Com a Canção Heroica ativa, o inimigo provocado perde as habilidades especiais e as magias."
   },
-  "cat.guilda.bardo_cancao_suprema.nome": {
-    "en": "Supreme Heroic Song",
-    "pt": "Canção Heroica Suprema"
+  "cat.guilda.bardo_desafino.nome": {
+    "en": "Discord",
+    "pt": "Desafino"
   },
   "cat.guilda.bardo_lendas_supremas.desc": {
     "en": "All Lore bonuses now benefit the whole party (while Henrique is alive).",
@@ -830,6 +822,14 @@ window.LANG_CATALOGO = {
     "en": "Taunt III",
     "pt": "Provocação III"
   },
+  "cat.guilda.bardo_verso_ferino.desc": {
+    "en": "With Heroic Song active, the taunted enemy takes 1d6 sonic damage with every attack it makes.",
+    "pt": "Com a Canção Heroica ativa, o inimigo provocado sofre 1d6 de dano sônico a cada ataque que faz."
+  },
+  "cat.guilda.bardo_verso_ferino.nome": {
+    "en": "Barbed Verse",
+    "pt": "Verso Ferino"
+  },
   "cat.guilda.brutalidade.desc": {
     "en": "Until the end of the turn, physical weapon attacks deal +2 damage.",
     "pt": "Até o fim do turno, ataques físicos com arma causam +2 de dano."
@@ -837,6 +837,30 @@ window.LANG_CATALOGO = {
   "cat.guilda.brutalidade.nome": {
     "en": "Brutality",
     "pt": "Brutalidade"
+  },
+  "cat.guilda.clerigo_aura_sagrada.desc": {
+    "en": "Mass Heal also deals 1d8 holy damage to enemy undead in the area.",
+    "pt": "A Cura em Massa também causa 1d8 sagrado aos mortos-vivos inimigos na área."
+  },
+  "cat.guilda.clerigo_aura_sagrada.nome": {
+    "en": "Sacred Aura",
+    "pt": "Aura Sagrada"
+  },
+  "cat.guilda.clerigo_aura_sagrada_2.desc": {
+    "en": "Sacred Aura deals 2d8 holy damage.",
+    "pt": "A Aura Sagrada passa a causar 2d8 sagrado."
+  },
+  "cat.guilda.clerigo_aura_sagrada_2.nome": {
+    "en": "Sacred Aura II",
+    "pt": "Aura Sagrada II"
+  },
+  "cat.guilda.clerigo_comunhao_elemental.desc": {
+    "en": "Mass Heal also heals your elementals; with two summoned, each costs 1 hunger and thirst per turn.",
+    "pt": "A Cura em Massa também cura seus elementais; com dois em campo, cada um custa 1 de fome e sede por turno."
+  },
+  "cat.guilda.clerigo_comunhao_elemental.nome": {
+    "en": "Elemental Communion",
+    "pt": "Comunhão Elemental"
   },
   "cat.guilda.clerigo_cura_2.desc": {
     "en": "Heal can use up to 2d8 + INT.",
@@ -926,6 +950,22 @@ window.LANG_CATALOGO = {
     "en": "Double Shot",
     "pt": "Disparo Duplo"
   },
+  "cat.guilda.espirito_alcateia.desc": {
+    "en": "When an ally within 3 squares defeats an enemy, you recover 1 hunger and 1 thirst.",
+    "pt": "Quando um aliado a até 3 casas elimina um inimigo, você recupera 1 de fome e 1 de sede."
+  },
+  "cat.guilda.espirito_alcateia.nome": {
+    "en": "Spirit of the Pack",
+    "pt": "Espírito da Alcateia"
+  },
+  "cat.guilda.espirito_alfa.desc": {
+    "en": "Recover 2 when an ally within 5 squares defeats an enemy. When you defeat one, allies within 5 squares recover 1.",
+    "pt": "Recupera 2 quando um aliado a até 5 casas elimina um inimigo. Quando você elimina, os aliados a até 5 casas recuperam 1."
+  },
+  "cat.guilda.espirito_alfa.nome": {
+    "en": "Spirit of the Alpha",
+    "pt": "Espírito do Alfa"
+  },
   "cat.guilda.guarda_maxima.desc": {
     "en": "Passive. While equipped, doubles the armor bonus and damage reduction of all shields.",
     "pt": "Passiva. Enquanto equipada, dobra o bônus de armadura e a redução de dano de todos os escudos."
@@ -933,6 +973,22 @@ window.LANG_CATALOGO = {
   "cat.guilda.guarda_maxima.nome": {
     "en": "Maximum Guard",
     "pt": "Guarda Máxima"
+  },
+  "cat.guilda.guerreiro_calor_batalha.desc": {
+    "en": "Using an ability takes 1 round off another's cooldown (Berserk or Blow), once per turn.",
+    "pt": "Usar uma habilidade desconta 1 rodada da recarga de outra (Fúria ou Golpe), uma vez por turno."
+  },
+  "cat.guilda.guerreiro_calor_batalha.nome": {
+    "en": "Heat of Battle",
+    "pt": "Calor da Batalha"
+  },
+  "cat.guilda.guerreiro_calor_batalha_2.desc": {
+    "en": "Every ability used takes off 1 round, and Guild techniques also count and can be reduced.",
+    "pt": "Cada habilidade usada desconta 1 rodada, e as técnicas da Guilda também contam e podem ser reduzidas."
+  },
+  "cat.guilda.guerreiro_calor_batalha_2.nome": {
+    "en": "Heat of Battle II",
+    "pt": "Calor da Batalha II"
   },
   "cat.guilda.guerreiro_combinar_2.desc": {
     "en": "Lets you arm TWO abilities in the same turn.",
@@ -966,6 +1022,22 @@ window.LANG_CATALOGO = {
     "en": "Executioner's Momentum",
     "pt": "Ímpeto do Carrasco"
   },
+  "cat.guilda.guerreiro_mestre_combate.desc": {
+    "en": "Lets you arm all THREE abilities in the same turn. After a Berserker Rage kill, you may redirect the remaining attacks once to an adjacent enemy within weapon range.",
+    "pt": "Permite armar as TRÊS habilidades no mesmo turno. Ao matar com Fúria Berserker, pode redirecionar uma vez os ataques restantes para um inimigo adjacente no alcance da arma."
+  },
+  "cat.guilda.guerreiro_mestre_combate.nome": {
+    "en": "Combat Master",
+    "pt": "Mestre de Combate"
+  },
+  "cat.guilda.guerreiro_mira_3.desc": {
+    "en": "Sure Aim also grants +2 damage (in addition to the +2 to hit).",
+    "pt": "Mira Certeira também concede +2 de dano (além do +2 de acerto)."
+  },
+  "cat.guilda.guerreiro_mira_3.nome": {
+    "en": "Sure Aim III",
+    "pt": "Mira Certeira III"
+  },
   "cat.guilda.guerreiro_sede_batalha.desc": {
     "en": "Each enemy you kill grants +1 damage (up to +3). Every kill restarts the 10-round timer.",
     "pt": "Cada inimigo que você mata dá +1 de dano (até +3). Cada morte renova o prazo de 10 rodadas."
@@ -982,22 +1054,6 @@ window.LANG_CATALOGO = {
     "en": "Battle Thirst II",
     "pt": "Sede de Batalha II"
   },
-  "cat.guilda.guerreiro_calor_batalha.desc": {
-    "en": "Using an ability takes 1 round off another's cooldown (Berserk or Blow), once per turn.",
-    "pt": "Usar uma habilidade desconta 1 rodada da recarga de outra (Fúria ou Golpe), uma vez por turno."
-  },
-  "cat.guilda.guerreiro_calor_batalha.nome": {
-    "en": "Heat of Battle",
-    "pt": "Calor da Batalha"
-  },
-  "cat.guilda.guerreiro_calor_batalha_2.desc": {
-    "en": "Every ability used takes off 1 round, and Guild techniques also count and can be reduced.",
-    "pt": "Cada habilidade usada desconta 1 rodada, e as técnicas da Guilda também contam e podem ser reduzidas."
-  },
-  "cat.guilda.guerreiro_calor_batalha_2.nome": {
-    "en": "Heat of Battle II",
-    "pt": "Calor da Batalha II"
-  },
   "cat.guilda.guerreiro_triunfo.desc": {
     "en": "Each enemy you defeat takes 1 round off an ability's cooldown (up to 3 per turn).",
     "pt": "Cada inimigo que você derrota desconta 1 rodada da recarga de uma habilidade (até 3 por turno)."
@@ -1005,230 +1061,6 @@ window.LANG_CATALOGO = {
   "cat.guilda.guerreiro_triunfo.nome": {
     "en": "Triumph",
     "pt": "Triunfo"
-  },
-  "cat.guilda.segundo_folego.desc": {
-    "en": "Every enemy you defeat restores 3 hunger and 3 thirst.",
-    "pt": "Cada inimigo que você elimina devolve 3 de fome e 3 de sede."
-  },
-  "cat.guilda.segundo_folego.nome": {
-    "en": "Second Wind",
-    "pt": "Segundo Fôlego"
-  },
-  "cat.guilda.espirito_alcateia.desc": {
-    "en": "When an ally within 3 squares defeats an enemy, you recover 1 hunger and 1 thirst.",
-    "pt": "Quando um aliado a até 3 casas elimina um inimigo, você recupera 1 de fome e 1 de sede."
-  },
-  "cat.guilda.espirito_alcateia.nome": {
-    "en": "Spirit of the Pack",
-    "pt": "Espírito da Alcateia"
-  },
-  "cat.guilda.segundo_folego_2.desc": {
-    "en": "Every enemy you defeat restores 5 hunger and 5 thirst.",
-    "pt": "Cada inimigo que você elimina devolve 5 de fome e 5 de sede."
-  },
-  "cat.guilda.segundo_folego_2.nome": {
-    "en": "Second Wind II",
-    "pt": "Segundo Fôlego II"
-  },
-  "cat.guilda.espirito_alfa.desc": {
-    "en": "Recover 2 when an ally within 5 squares defeats an enemy. When you defeat one, allies within 5 squares recover 1.",
-    "pt": "Recupera 2 quando um aliado a até 5 casas elimina um inimigo. Quando você elimina, os aliados a até 5 casas recuperam 1."
-  },
-  "cat.guilda.espirito_alfa.nome": {
-    "en": "Spirit of the Alpha",
-    "pt": "Espírito do Alfa"
-  },
-  "cat.guilda.ladino_presa_marcada.desc": {
-    "en": "An enemy hurt by your trap is marked for 2 rounds: your next attack that hits it is a Sneak Attack from any side.",
-    "pt": "O inimigo ferido por uma armadilha sua fica marcado por 2 rodadas: seu próximo ataque que o acertar é Furtivo, de qualquer lado."
-  },
-  "cat.guilda.ladino_presa_marcada.nome": {
-    "en": "Marked Prey",
-    "pt": "Presa Marcada"
-  },
-  "cat.guilda.ladino_armador.desc": {
-    "en": "Place traps up to 3 squares away, in line of sight.",
-    "pt": "Coloca armadilhas a até 3 casas, com linha de visão."
-  },
-  "cat.guilda.ladino_armador.nome": {
-    "en": "Nimble Trapper",
-    "pt": "Armador Ágil"
-  },
-  "cat.guilda.ladino_armador_2.desc": {
-    "en": "+2 to the save DC of your traps.",
-    "pt": "+2 na CD dos testes de resistência das suas armadilhas."
-  },
-  "cat.guilda.ladino_armador_2.nome": {
-    "en": "Nimble Trapper II",
-    "pt": "Armador Ágil II"
-  },
-  "cat.guilda.ladino_golpe_sumico.desc": {
-    "en": "When your Sneak Attack kills an enemy, you hide again (once per turn).",
-    "pt": "Quando um Ataque Furtivo seu mata um inimigo, você volta a ficar escondido (uma vez por turno)."
-  },
-  "cat.guilda.ladino_golpe_sumico.nome": {
-    "en": "Strike and Vanish",
-    "pt": "Golpe e Sumiço"
-  },
-  "cat.guilda.mago_legiao_1.desc": {
-    "en": "+2 Control Slots.",
-    "pt": "+2 Slots de Controle."
-  },
-  "cat.guilda.mago_legiao_1.nome": {
-    "en": "Dark Legion I",
-    "pt": "Legião Sombria I"
-  },
-  "cat.guilda.mago_legiao_2.desc": {
-    "en": "+2 Control Slots (+4 total).",
-    "pt": "+2 Slots de Controle (total +4)."
-  },
-  "cat.guilda.mago_legiao_2.nome": {
-    "en": "Dark Legion II",
-    "pt": "Legião Sombria II"
-  },
-  "cat.guilda.mago_dominio_1.desc": {
-    "en": "+10% success chance for Lord of Death.",
-    "pt": "+10% de chance no Senhor da Morte."
-  },
-  "cat.guilda.mago_dominio_1.nome": {
-    "en": "Death Mastery I",
-    "pt": "Domínio da Morte I"
-  },
-  "cat.guilda.mago_dominio_2.desc": {
-    "en": "Lord of Death: +20% total success chance and −10% hostile risk.",
-    "pt": "Senhor da Morte: +20% de chance no total e −10% de risco de o morto voltar hostil."
-  },
-  "cat.guilda.mago_dominio_2.nome": {
-    "en": "Death Mastery II",
-    "pt": "Domínio da Morte II"
-  },
-  "cat.guilda.mago_pacto_1.desc": {
-    "en": "Undead upkeep −2 hunger and thirst per round (minimum 1).",
-    "pt": "Manutenção dos mortos-vivos −2 de fome e sede por rodada (mínimo 1)."
-  },
-  "cat.guilda.mago_pacto_1.nome": {
-    "en": "Austere Pact I",
-    "pt": "Pacto Austero I"
-  },
-  "cat.guilda.mago_pacto_2.desc": {
-    "en": "Undead upkeep −3 hunger and thirst per round (minimum 1).",
-    "pt": "Manutenção dos mortos-vivos −3 de fome e sede por rodada (mínimo 1)."
-  },
-  "cat.guilda.mago_pacto_2.nome": {
-    "en": "Austere Pact II",
-    "pt": "Pacto Austero II"
-  },
-  "cat.guilda.mago_comandante.desc": {
-    "en": "Bonus action: 3-square aura for 5 rounds, your undead gain +2 to hit. Costs 4 hunger and thirst.",
-    "pt": "Ação bônus: aura de 3 casas por 5 rodadas em que seus mortos-vivos têm +2 no acerto. Custa 4 de fome e sede."
-  },
-  "cat.guilda.mago_comandante.nome": {
-    "en": "Commander of the Dead I",
-    "pt": "Comandante dos Mortos I"
-  },
-  "cat.guilda.mago_comandante_2.desc": {
-    "en": "4-square aura for 6 rounds: your undead gain +3 to hit and +2 AC. Costs 6 hunger and thirst. Requires Raise the Dead II.",
-    "pt": "Aura de 4 casas por 6 rodadas: +3 no acerto e +2 na CA dos seus mortos-vivos. Custa 6 de fome e sede. Requer Reviver os Mortos II."
-  },
-  "cat.guilda.mago_comandante_2.nome": {
-    "en": "Commander of the Dead II",
-    "pt": "Comandante dos Mortos II"
-  },
-  "cat.guilda.mago_comandante_3.desc": {
-    "en": "5-square aura for 7 rounds: your undead gain +4 to hit, +2 AC and +2 damage. Costs 8 hunger and thirst.",
-    "pt": "Aura de 5 casas por 7 rodadas: +4 no acerto, +2 na CA e +2 no dano dos seus mortos-vivos. Custa 8 de fome e sede."
-  },
-  "cat.guilda.mago_comandante_3.nome": {
-    "en": "Commander of the Dead III",
-    "pt": "Comandante dos Mortos III"
-  },
-  "cat.guilda.ladino_embusteiro.desc": {
-    "en": "Place 1 trap with your bonus action or 2 with your main action, paying only the coins.",
-    "pt": "Coloca 1 armadilha com a ação bônus ou 2 com a ação normal, pagando só as moedas."
-  },
-  "cat.guilda.ladino_embusteiro.nome": {
-    "en": "Trickster",
-    "pt": "Embusteiro"
-  },
-  "cat.guilda.clerigo_aura_sagrada.desc": {
-    "en": "Mass Heal also deals 1d8 holy damage to enemy undead in the area.",
-    "pt": "A Cura em Massa também causa 1d8 sagrado aos mortos-vivos inimigos na área."
-  },
-  "cat.guilda.clerigo_aura_sagrada.nome": {
-    "en": "Sacred Aura",
-    "pt": "Aura Sagrada"
-  },
-  "cat.guilda.clerigo_aura_sagrada_2.desc": {
-    "en": "Sacred Aura deals 2d8 holy damage.",
-    "pt": "A Aura Sagrada passa a causar 2d8 sagrado."
-  },
-  "cat.guilda.clerigo_aura_sagrada_2.nome": {
-    "en": "Sacred Aura II",
-    "pt": "Aura Sagrada II"
-  },
-  "cat.guilda.clerigo_comunhao_elemental.desc": {
-    "en": "Mass Heal also heals your elementals; with two summoned, each costs 1 hunger and thirst per turn.",
-    "pt": "A Cura em Massa também cura seus elementais; com dois em campo, cada um custa 1 de fome e sede por turno."
-  },
-  "cat.guilda.clerigo_comunhao_elemental.nome": {
-    "en": "Elemental Communion",
-    "pt": "Comunhão Elemental"
-  },
-  "cat.guilda.paladino_juramento_vinganca.desc": {
-    "en": "Whoever wounds the ally you protect is sworn: your next attack on it has advantage and +1d8 holy.",
-    "pt": "Quem fere o aliado que você protege fica jurado: seu próximo ataque nele tem vantagem e +1d8 sagrado."
-  },
-  "cat.guilda.paladino_juramento_vinganca.nome": {
-    "en": "Oath of Vengeance",
-    "pt": "Juramento de Vingança"
-  },
-  "cat.guilda.paladino_aura_devocao.desc": {
-    "en": "While Regeneration is active, you and allies in its radius gain +1 AC and saves.",
-    "pt": "Com a Regeneração ativa, você e os aliados no raio dela ganham +1 na CA e nos testes de resistência."
-  },
-  "cat.guilda.paladino_aura_devocao.nome": {
-    "en": "Aura of Devotion",
-    "pt": "Aura de Devoção"
-  },
-  "cat.guilda.paladino_toque_bravura.desc": {
-    "en": "Whoever you heal with Lay on Hands gains +2 to hit and damage this round and the next 2.",
-    "pt": "Quem você cura pelas Mãos ganha +2 no acerto e no dano nesta rodada e nas 2 seguintes."
-  },
-  "cat.guilda.paladino_toque_bravura.nome": {
-    "en": "Touch of Valor",
-    "pt": "Toque da Bravura"
-  },
-  "cat.guilda.paladino_luz_partilhada.desc": {
-    "en": "With Protector and Warrior of Light active, the protected ally gains +1 in each attribute of your light.",
-    "pt": "Com o Protetor e o Guerreiro da Luz ativos, o protegido recebe +1 em cada atributo da sua luz."
-  },
-  "cat.guilda.paladino_luz_partilhada.nome": {
-    "en": "Shared Light",
-    "pt": "Luz Compartilhada"
-  },
-  "cat.guilda.paladino_luz_partilhada_2.desc": {
-    "en": "The protected ally gains your full Warrior of Light values.",
-    "pt": "O protegido recebe o mesmo valor que você em cada atributo do Guerreiro da Luz."
-  },
-  "cat.guilda.paladino_luz_partilhada_2.nome": {
-    "en": "Shared Light II",
-    "pt": "Luz Compartilhada II"
-  },
-  "cat.guilda.guerreiro_mestre_combate.desc": {
-    "en": "Lets you arm all THREE abilities in the same turn. After a Berserker Rage kill, you may redirect the remaining attacks once to an adjacent enemy within weapon range.",
-    "pt": "Permite armar as TRÊS habilidades no mesmo turno. Ao matar com Fúria Berserker, pode redirecionar uma vez os ataques restantes para um inimigo adjacente no alcance da arma."
-  },
-  "cat.guilda.guerreiro_mestre_combate.nome": {
-    "en": "Combat Master",
-    "pt": "Mestre de Combate"
-  },
-  "cat.guilda.guerreiro_mira_3.desc": {
-    "en": "Sure Aim also grants +2 damage (in addition to the +2 to hit).",
-    "pt": "Mira Certeira também concede +2 de dano (além do +2 de acerto)."
-  },
-  "cat.guilda.guerreiro_mira_3.nome": {
-    "en": "Sure Aim III",
-    "pt": "Mira Certeira III"
   },
   "cat.guilda.ladino_armadilha_incendiaria.desc": {
     "en": "Permanently unlocks crafting the Incendiary Trap.",
@@ -1254,6 +1086,22 @@ window.LANG_CATALOGO = {
     "en": "Formula: Bear Trap",
     "pt": "Fórmula: Armadilha de Urso"
   },
+  "cat.guilda.ladino_armador.desc": {
+    "en": "Place traps up to 3 squares away, in line of sight.",
+    "pt": "Coloca armadilhas a até 3 casas, com linha de visão."
+  },
+  "cat.guilda.ladino_armador.nome": {
+    "en": "Nimble Trapper",
+    "pt": "Armador Ágil"
+  },
+  "cat.guilda.ladino_armador_2.desc": {
+    "en": "+2 to the save DC of your traps.",
+    "pt": "+2 na CD dos testes de resistência das suas armadilhas."
+  },
+  "cat.guilda.ladino_armador_2.nome": {
+    "en": "Nimble Trapper II",
+    "pt": "Armador Ágil II"
+  },
   "cat.guilda.ladino_bau_engolidor.desc": {
     "en": "Permanently unlocks crafting of the Devouring Chest.",
     "pt": "Desbloqueia permanentemente a fabricação de Baú Engolidor."
@@ -1262,14 +1110,6 @@ window.LANG_CATALOGO = {
     "en": "Formula: Devouring Chest",
     "pt": "Fórmula: Baú Engolidor"
   },
-  "cat.guilda.ladino_camara_gas.desc": {
-    "en": "Permanently unlocks crafting of the Gas Chamber.",
-    "pt": "Desbloqueia permanentemente a fabricação de Câmara de Gás."
-  },
-  "cat.guilda.ladino_camara_gas.nome": {
-    "en": "Formula: Gas Chamber",
-    "pt": "Fórmula: Câmara de Gás"
-  },
   "cat.guilda.ladino_beijo_vibora.desc": {
     "en": "On a Sneak Attack with a poisoned weapon, the target rolls against the poison with disadvantage (two dice, the worse counts).",
     "pt": "No Ataque Furtivo com arma envenenada, o alvo testa o veneno com desvantagem (dois dados, vale o pior)."
@@ -1277,6 +1117,14 @@ window.LANG_CATALOGO = {
   "cat.guilda.ladino_beijo_vibora.nome": {
     "en": "Viper's Kiss",
     "pt": "Beijo da Víbora"
+  },
+  "cat.guilda.ladino_camara_gas.desc": {
+    "en": "Permanently unlocks crafting of the Gas Chamber.",
+    "pt": "Desbloqueia permanentemente a fabricação de Câmara de Gás."
+  },
+  "cat.guilda.ladino_camara_gas.nome": {
+    "en": "Formula: Gas Chamber",
+    "pt": "Fórmula: Câmara de Gás"
   },
   "cat.guilda.ladino_desarme_2.desc": {
     "en": "+2 to the chance of disarming traps.",
@@ -1293,6 +1141,14 @@ window.LANG_CATALOGO = {
   "cat.guilda.ladino_desarme_3.nome": {
     "en": "Disarm III",
     "pt": "Desarme III"
+  },
+  "cat.guilda.ladino_embusteiro.desc": {
+    "en": "Place 1 trap with your bonus action or 2 with your main action, paying only the coins.",
+    "pt": "Coloca 1 armadilha com a ação bônus ou 2 com a ação normal, pagando só as moedas."
+  },
+  "cat.guilda.ladino_embusteiro.nome": {
+    "en": "Trickster",
+    "pt": "Embusteiro"
   },
   "cat.guilda.ladino_esconder_2.desc": {
     "en": "+2 to the chance of hiding in the shadows.",
@@ -1350,6 +1206,14 @@ window.LANG_CATALOGO = {
     "en": "Supreme Sneak Attack",
     "pt": "Ataque Furtivo Supremo"
   },
+  "cat.guilda.ladino_golpe_sumico.desc": {
+    "en": "When your Sneak Attack kills an enemy, you hide again (once per turn).",
+    "pt": "Quando um Ataque Furtivo seu mata um inimigo, você volta a ficar escondido (uma vez por turno)."
+  },
+  "cat.guilda.ladino_golpe_sumico.nome": {
+    "en": "Strike and Vanish",
+    "pt": "Golpe e Sumiço"
+  },
   "cat.guilda.ladino_guilhotina.desc": {
     "en": "Permanently unlocks crafting of the Guillotine.",
     "pt": "Desbloqueia permanentemente a fabricação de Guilhotina."
@@ -1397,6 +1261,14 @@ window.LANG_CATALOGO = {
   "cat.guilda.ladino_nuvem_gas.nome": {
     "en": "Formula: Gas Cloud",
     "pt": "Fórmula: Nuvem de Gás"
+  },
+  "cat.guilda.ladino_presa_marcada.desc": {
+    "en": "An enemy hurt by your trap is marked for 2 rounds: your next attack that hits it is a Sneak Attack from any side.",
+    "pt": "O inimigo ferido por uma armadilha sua fica marcado por 2 rodadas: seu próximo ataque que o acertar é Furtivo, de qualquer lado."
+  },
+  "cat.guilda.ladino_presa_marcada.nome": {
+    "en": "Marked Prey",
+    "pt": "Presa Marcada"
   },
   "cat.guilda.ladino_rede.desc": {
     "en": "Permanently unlocks crafting the Net.",
@@ -2070,6 +1942,46 @@ window.LANG_CATALOGO = {
     "en": "Enhance III",
     "pt": "Aprimorar III"
   },
+  "cat.guilda.mago_comandante.desc": {
+    "en": "Bonus action: 3-square aura for 5 rounds, your undead gain +2 to hit. Costs 4 hunger and thirst.",
+    "pt": "Ação bônus: aura de 3 casas por 5 rodadas em que seus mortos-vivos têm +2 no acerto. Custa 4 de fome e sede."
+  },
+  "cat.guilda.mago_comandante.nome": {
+    "en": "Commander of the Dead I",
+    "pt": "Comandante dos Mortos I"
+  },
+  "cat.guilda.mago_comandante_2.desc": {
+    "en": "4-square aura for 6 rounds: your undead gain +3 to hit and +2 AC. Costs 6 hunger and thirst. Requires Raise the Dead II.",
+    "pt": "Aura de 4 casas por 6 rodadas: +3 no acerto e +2 na CA dos seus mortos-vivos. Custa 6 de fome e sede. Requer Reviver os Mortos II."
+  },
+  "cat.guilda.mago_comandante_2.nome": {
+    "en": "Commander of the Dead II",
+    "pt": "Comandante dos Mortos II"
+  },
+  "cat.guilda.mago_comandante_3.desc": {
+    "en": "5-square aura for 7 rounds: your undead gain +4 to hit, +2 AC and +2 damage. Costs 8 hunger and thirst.",
+    "pt": "Aura de 5 casas por 7 rodadas: +4 no acerto, +2 na CA e +2 no dano dos seus mortos-vivos. Custa 8 de fome e sede."
+  },
+  "cat.guilda.mago_comandante_3.nome": {
+    "en": "Commander of the Dead III",
+    "pt": "Comandante dos Mortos III"
+  },
+  "cat.guilda.mago_dominio_1.desc": {
+    "en": "+10% success chance for Lord of Death.",
+    "pt": "+10% de chance no Senhor da Morte."
+  },
+  "cat.guilda.mago_dominio_1.nome": {
+    "en": "Death Mastery I",
+    "pt": "Domínio da Morte I"
+  },
+  "cat.guilda.mago_dominio_2.desc": {
+    "en": "Lord of Death: +20% total success chance and −10% hostile risk.",
+    "pt": "Senhor da Morte: +20% de chance no total e −10% de risco de o morto voltar hostil."
+  },
+  "cat.guilda.mago_dominio_2.nome": {
+    "en": "Death Mastery II",
+    "pt": "Domínio da Morte II"
+  },
   "cat.guilda.mago_estender_2.desc": {
     "en": "Extend Spell now gives +2 rounds of duration (was +1).",
     "pt": "Estender Magia dá +2 rodadas de duração (era +1)."
@@ -2101,6 +2013,38 @@ window.LANG_CATALOGO = {
   "cat.guilda.mago_fortalecer_3.nome": {
     "en": "Amplify III",
     "pt": "Fortalecer III"
+  },
+  "cat.guilda.mago_legiao_1.desc": {
+    "en": "+2 Control Slots.",
+    "pt": "+2 Slots de Controle."
+  },
+  "cat.guilda.mago_legiao_1.nome": {
+    "en": "Dark Legion I",
+    "pt": "Legião Sombria I"
+  },
+  "cat.guilda.mago_legiao_2.desc": {
+    "en": "+2 Control Slots (+4 total).",
+    "pt": "+2 Slots de Controle (total +4)."
+  },
+  "cat.guilda.mago_legiao_2.nome": {
+    "en": "Dark Legion II",
+    "pt": "Legião Sombria II"
+  },
+  "cat.guilda.mago_pacto_1.desc": {
+    "en": "Undead upkeep −2 hunger and thirst per round (minimum 1).",
+    "pt": "Manutenção dos mortos-vivos −2 de fome e sede por rodada (mínimo 1)."
+  },
+  "cat.guilda.mago_pacto_1.nome": {
+    "en": "Austere Pact I",
+    "pt": "Pacto Austero I"
+  },
+  "cat.guilda.mago_pacto_2.desc": {
+    "en": "Undead upkeep −3 hunger and thirst per round (minimum 1).",
+    "pt": "Manutenção dos mortos-vivos −3 de fome e sede por rodada (mínimo 1)."
+  },
+  "cat.guilda.mago_pacto_2.nome": {
+    "en": "Austere Pact II",
+    "pt": "Pacto Austero II"
   },
   "cat.guilda.mago_reviver_2.desc": {
     "en": "Creatures now occupy Control Slots equal to their CR (fractional included). Success chance: 100% − CR×15%.",
@@ -2158,6 +2102,14 @@ window.LANG_CATALOGO = {
     "en": "Holy Strike III",
     "pt": "Ataque Sagrado III"
   },
+  "cat.guilda.paladino_aura_devocao.desc": {
+    "en": "While Regeneration is active, you and allies in its radius gain +1 AC and saves.",
+    "pt": "Com a Regeneração ativa, você e os aliados no raio dela ganham +1 na CA e nos testes de resistência."
+  },
+  "cat.guilda.paladino_aura_devocao.nome": {
+    "en": "Aura of Devotion",
+    "pt": "Aura de Devoção"
+  },
   "cat.guilda.paladino_cura_maos_2.desc": {
     "en": "Lay on Hands heals 2d6 + STR.",
     "pt": "Imposição das Mãos cura 2d6 + FOR."
@@ -2206,6 +2158,14 @@ window.LANG_CATALOGO = {
     "en": "Solar Judgement",
     "pt": "Juízo Solar"
   },
+  "cat.guilda.paladino_juramento_vinganca.desc": {
+    "en": "Whoever wounds the ally you protect is sworn: your next attack on it has advantage and +1d8 holy.",
+    "pt": "Quem fere o aliado que você protege fica jurado: seu próximo ataque nele tem vantagem e +1d8 sagrado."
+  },
+  "cat.guilda.paladino_juramento_vinganca.nome": {
+    "en": "Oath of Vengeance",
+    "pt": "Juramento de Vingança"
+  },
   "cat.guilda.paladino_luz_2.desc": {
     "en": "Keeps 3 attributes active; with Vision, detects traps within radius 2.",
     "pt": "Mantém 3 atributos ativos; com Visão, detecta armadilhas em raio 2."
@@ -2222,6 +2182,22 @@ window.LANG_CATALOGO = {
     "en": "Warrior of Light III",
     "pt": "Guerreiro da Luz III"
   },
+  "cat.guilda.paladino_luz_partilhada.desc": {
+    "en": "With Protector and Warrior of Light active, the protected ally gains +1 in each attribute of your light.",
+    "pt": "Com o Protetor e o Guerreiro da Luz ativos, o protegido recebe +1 em cada atributo da sua luz."
+  },
+  "cat.guilda.paladino_luz_partilhada.nome": {
+    "en": "Shared Light",
+    "pt": "Luz Compartilhada"
+  },
+  "cat.guilda.paladino_luz_partilhada_2.desc": {
+    "en": "The protected ally gains your full Warrior of Light values.",
+    "pt": "O protegido recebe o mesmo valor que você em cada atributo do Guerreiro da Luz."
+  },
+  "cat.guilda.paladino_luz_partilhada_2.nome": {
+    "en": "Shared Light II",
+    "pt": "Luz Compartilhada II"
+  },
   "cat.guilda.paladino_regen_2.desc": {
     "en": "Divine Regeneration also heals adjacent allies for +1 HP.",
     "pt": "Regeneração Divina também cura +1 HP dos aliados adjacentes."
@@ -2237,6 +2213,30 @@ window.LANG_CATALOGO = {
   "cat.guilda.paladino_regen_3.nome": {
     "en": "Regeneration III",
     "pt": "Regeneração III"
+  },
+  "cat.guilda.paladino_toque_bravura.desc": {
+    "en": "Whoever you heal with Lay on Hands gains +2 to hit and damage this round and the next 2.",
+    "pt": "Quem você cura pelas Mãos ganha +2 no acerto e no dano nesta rodada e nas 2 seguintes."
+  },
+  "cat.guilda.paladino_toque_bravura.nome": {
+    "en": "Touch of Valor",
+    "pt": "Toque da Bravura"
+  },
+  "cat.guilda.segundo_folego.desc": {
+    "en": "Every enemy you defeat restores 3 hunger and 3 thirst.",
+    "pt": "Cada inimigo que você elimina devolve 3 de fome e 3 de sede."
+  },
+  "cat.guilda.segundo_folego.nome": {
+    "en": "Second Wind",
+    "pt": "Segundo Fôlego"
+  },
+  "cat.guilda.segundo_folego_2.desc": {
+    "en": "Every enemy you defeat restores 5 hunger and 5 thirst.",
+    "pt": "Cada inimigo que você elimina devolve 5 de fome e 5 de sede."
+  },
+  "cat.guilda.segundo_folego_2.nome": {
+    "en": "Second Wind II",
+    "pt": "Segundo Fôlego II"
   },
   "cat.guilda.sorrateiro.desc": {
     "en": "While equipped, reveals the vision range circle of every visible monster.",
@@ -3862,6 +3862,14 @@ window.LANG_CATALOGO = {
     "en": "Boots of the Long Stride",
     "pt": "Bota dos passos largos"
   },
+  "cat.item.botas_colosso_bestial.desc": {
+    "en": "+2 Strength and +2 Constitution while equipped.",
+    "pt": "+2 de Força e +2 de Constituição enquanto equipadas."
+  },
+  "cat.item.botas_colosso_bestial.nome": {
+    "en": "Beast Colossus Boots",
+    "pt": "Botas do Colosso Bestial"
+  },
   "cat.item.botas_contratempo.desc": {
     "en": "+1 to Reflex saves and +1 initiative while equipped.",
     "pt": "+1 nos testes de Reflexos e +1 de iniciativa enquanto equipada."
@@ -3869,30 +3877,6 @@ window.LANG_CATALOGO = {
   "cat.item.botas_contratempo.nome": {
     "en": "Offbeat Boots",
     "pt": "Botas do Contratempo"
-  },
-  "cat.item.botas_guarda_pedra.desc": {
-    "en": "+1 Armor Class while equipped.",
-    "pt": "+1 de Classe de Armadura enquanto equipada."
-  },
-  "cat.item.botas_guarda_pedra.nome": {
-    "en": "Stoneguard Boots",
-    "pt": "Botas da Guarda de Pedra"
-  },
-  "cat.item.botas_investida.desc": {
-    "en": "After moving 1 to 3 tiles in a straight line on your turn, your next successful melee attack deals +1d4 damage and pushes the target 1 tile. Misses do not consume the effect. 5-round cooldown. Usable by every hero.",
-    "pt": "Após avançar de 1 a 3 casas em linha reta no seu turno, seu próximo ataque corpo a corpo que acertar causa +1d4 de dano e empurra o alvo 1 casa. Erros não consomem o efeito. Recarga de 5 rodadas. Uso de todos os heróis."
-  },
-  "cat.item.botas_investida.nome": {
-    "en": "Charging Boots",
-    "pt": "Botas de Investida"
-  },
-  "cat.item.botas_impeto_celeste.desc": {
-    "en": "+2 movement while equipped.",
-    "pt": "+2 de movimento enquanto equipadas."
-  },
-  "cat.item.botas_impeto_celeste.nome": {
-    "en": "Celestial Impetus Boots",
-    "pt": "Botas do Ímpeto Celeste"
   },
   "cat.item.botas_danca_dos_ventos.desc": {
     "en": "+2 Dexterity and +1 movement while equipped.",
@@ -3902,45 +3886,13 @@ window.LANG_CATALOGO = {
     "en": "Winddance Boots",
     "pt": "Botas da Dança dos Ventos"
   },
-  "cat.item.botas_vento_alado.desc": {
-    "en": "+3 movement while equipped.",
-    "pt": "+3 de movimento enquanto equipadas."
+  "cat.item.botas_guarda_pedra.desc": {
+    "en": "+1 Armor Class while equipped.",
+    "pt": "+1 de Classe de Armadura enquanto equipada."
   },
-  "cat.item.botas_vento_alado.nome": {
-    "en": "Winged Wind Boots",
-    "pt": "Botas do Vento Alado"
-  },
-  "cat.item.botas_vigor_bufalo.desc": {
-    "en": "+2 Constitution and +5 to maximum hunger and thirst while equipped.",
-    "pt": "+2 de Constituição e +5 aos limites máximos de fome e sede enquanto equipadas."
-  },
-  "cat.item.botas_vigor_bufalo.nome": {
-    "en": "Buffalo Vigor Boots",
-    "pt": "Botas do Vigor do Búfalo"
-  },
-  "cat.item.botas_colosso_bestial.desc": {
-    "en": "+2 Strength and +2 Constitution while equipped.",
-    "pt": "+2 de Força e +2 de Constituição enquanto equipadas."
-  },
-  "cat.item.botas_colosso_bestial.nome": {
-    "en": "Beast Colossus Boots",
-    "pt": "Botas do Colosso Bestial"
-  },
-  "cat.item.sapatos_compasso_heroico.desc": {
-    "en": "Bard-exclusive. While Heroic Song is active, grants the Bard +1 movement and increases the song's radius by 1 tile.",
-    "pt": "Uso exclusivo do Bardo. Enquanto a Canção Heroica estiver ativa, concede +1 de movimento ao Bardo e aumenta em 1 casa o raio da canção."
-  },
-  "cat.item.sapatos_compasso_heroico.nome": {
-    "en": "Heroic Rhythm Shoes",
-    "pt": "Sapatos do Compasso Heroico"
-  },
-  "cat.item.botas_luz_vigilante.desc": {
-    "en": "+1 movement while equipped. While Warrior of Light is active, grants +1 vision without adding upkeep or using an active attribute slot.",
-    "pt": "+1 de movimento enquanto equipadas. Enquanto Guerreiro da Luz estiver ativo, concede +1 de visão, sem aumentar a manutenção nem ocupar um atributo ativo."
-  },
-  "cat.item.botas_luz_vigilante.nome": {
-    "en": "Vigilant Light Boots",
-    "pt": "Botas da Luz Vigilante"
+  "cat.item.botas_guarda_pedra.nome": {
+    "en": "Stoneguard Boots",
+    "pt": "Botas da Guarda de Pedra"
   },
   "cat.item.botas_guarda_radiante.desc": {
     "en": "+1 movement while equipped. While Warrior of Light is active, grants +1 vision and +1 AC without increasing upkeep or using active attribute slots.",
@@ -3949,6 +3901,30 @@ window.LANG_CATALOGO = {
   "cat.item.botas_guarda_radiante.nome": {
     "en": "Radiant Guard Boots",
     "pt": "Botas da Guarda Radiante"
+  },
+  "cat.item.botas_impeto_celeste.desc": {
+    "en": "+2 movement while equipped.",
+    "pt": "+2 de movimento enquanto equipadas."
+  },
+  "cat.item.botas_impeto_celeste.nome": {
+    "en": "Celestial Impetus Boots",
+    "pt": "Botas do Ímpeto Celeste"
+  },
+  "cat.item.botas_investida.desc": {
+    "en": "After moving 1 to 3 tiles in a straight line on your turn, your next successful melee attack deals +1d4 damage and pushes the target 1 tile. Misses do not consume the effect. 5-round cooldown. Usable by every hero.",
+    "pt": "Após avançar de 1 a 3 casas em linha reta no seu turno, seu próximo ataque corpo a corpo que acertar causa +1d4 de dano e empurra o alvo 1 casa. Erros não consomem o efeito. Recarga de 5 rodadas. Uso de todos os heróis."
+  },
+  "cat.item.botas_investida.nome": {
+    "en": "Charging Boots",
+    "pt": "Botas de Investida"
+  },
+  "cat.item.botas_luz_vigilante.desc": {
+    "en": "+1 movement while equipped. While Warrior of Light is active, grants +1 vision without adding upkeep or using an active attribute slot.",
+    "pt": "+1 de movimento enquanto equipadas. Enquanto Guerreiro da Luz estiver ativo, concede +1 de visão, sem aumentar a manutenção nem ocupar um atributo ativo."
+  },
+  "cat.item.botas_luz_vigilante.nome": {
+    "en": "Vigilant Light Boots",
+    "pt": "Botas da Luz Vigilante"
   },
   "cat.item.botas_mira_mortal.desc": {
     "en": "+1 movement while equipped. Once every 5 rounds, when Deadly Aim hits, it deals an additional 1d4 physical damage.",
@@ -4005,6 +3981,22 @@ window.LANG_CATALOGO = {
   "cat.item.botas_vau_seguro.nome": {
     "en": "Safe Ford Boots",
     "pt": "Botas do Vau Seguro"
+  },
+  "cat.item.botas_vento_alado.desc": {
+    "en": "+3 movement while equipped.",
+    "pt": "+3 de movimento enquanto equipadas."
+  },
+  "cat.item.botas_vento_alado.nome": {
+    "en": "Winged Wind Boots",
+    "pt": "Botas do Vento Alado"
+  },
+  "cat.item.botas_vigor_bufalo.desc": {
+    "en": "+2 Constitution and +5 to maximum hunger and thirst while equipped.",
+    "pt": "+2 de Constituição e +5 aos limites máximos de fome e sede enquanto equipadas."
+  },
+  "cat.item.botas_vigor_bufalo.nome": {
+    "en": "Buffalo Vigor Boots",
+    "pt": "Botas do Vigor do Búfalo"
   },
   "cat.item.bote_da_serpente.desc": {
     "en": "Bonus action. Increase Dexterity by 1d4+1 for 1d6+4 rounds, applying its normal modifiers to attacks, damage, AC, Reflex saves, initiative, vision radius, Dexterity checks, and Bard instrument ability DCs. Drinking another renews the duration without stacking the bonus.",
@@ -6322,6 +6314,30 @@ window.LANG_CATALOGO = {
     "en": "Grimoire: Dominate Undead",
     "pt": "Grimório: Dominar Morto-Vivo"
   },
+  "cat.item.grimorio_erguer_colosso_osseo.desc": {
+    "en": "Contains Raise Bone Colossus. Fixed spells: they cannot be swapped. Only usable by the listed class, equipped in the off hand. Each casting spends a normal slot of the circle; the book grants no slots or castings.",
+    "pt": "Contém Erguer Colosso Ósseo. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.grimorio_erguer_colosso_osseo.nome": {
+    "en": "Grimoire: Raise Bone Colossus",
+    "pt": "Grimório: Erguer Colosso Ósseo"
+  },
+  "cat.item.grimorio_erguer_esqueletos.desc": {
+    "en": "Contains Raise Skeletons. Fixed spells: they cannot be swapped. Only usable by the listed class, equipped in the off hand. Each casting spends a normal slot of the circle; the book grants no slots or castings.",
+    "pt": "Contém Erguer Esqueletos. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.grimorio_erguer_esqueletos.nome": {
+    "en": "Grimoire: Raise Skeletons",
+    "pt": "Grimório: Erguer Esqueletos"
+  },
+  "cat.item.grimorio_erguer_guerreiros_osseos.desc": {
+    "en": "Contains Raise Bone Warriors. Fixed spells: they cannot be swapped. Only usable by the listed class, equipped in the off hand. Each casting spends a normal slot of the circle; the book grants no slots or castings.",
+    "pt": "Contém Erguer Guerreiros Ósseos. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
+  },
+  "cat.item.grimorio_erguer_guerreiros_osseos.nome": {
+    "en": "Grimoire: Raise Bone Warriors",
+    "pt": "Grimório: Erguer Guerreiros Ósseos"
+  },
   "cat.item.grimorio_invisibilidade.desc": {
     "en": "Contains Invisibility. Fixed spells: they cannot be swapped. Only a Mage can use it, equipped in the shield hand. Each casting uses a normal slot of the spell's circle; the grimoire grants neither slots nor castings.",
     "pt": "Contém Invisibilidade. Magias fixas: não podem ser trocadas. Só pode ser usado pela classe indicada, equipado na mão secundária. Cada conjuração consome um espaço normal do círculo; o livro não concede espaços nem conjurações."
@@ -8230,6 +8246,22 @@ window.LANG_CATALOGO = {
     "en": "Cloak of Shadows",
     "pt": "Manto das Sombras"
   },
+  "cat.item.manto_horda_funebre.desc": {
+    "en": "Mage only. Grants +2 AC, +3 maximum HP, and +2 Control Slots for Animate Dead and Lord of Death. Once per round, reduces the total upkeep of all living undead by 1 hunger and 1 thirst. Can be corroded by the Organic Devourer.",
+    "pt": "Exclusivo do Mago. Concede +2 de CA, +3 de vida máxima e +2 Slots de Controle para Animar os Mortos e Senhor da Morte. Reduz em 1 fome e 1 sede o custo total de manutenção dos mortos-vivos por rodada, independentemente da quantidade. Pode ser corroído pelo Devorador Orgânico."
+  },
+  "cat.item.manto_horda_funebre.nome": {
+    "en": "Black Mantle of the Funeral Horde",
+    "pt": "Manto Negro da Horda Fúnebre"
+  },
+  "cat.item.manto_horda_funebre_superior.desc": {
+    "en": "Mage only. Grants +3 AC, +5 maximum HP, and +4 Control Slots for Animate Dead and Lord of Death. Once per round, reduces the total upkeep of all living undead by 1 hunger and 1 thirst. Can be corroded by the Organic Devourer.",
+    "pt": "Exclusivo do Mago. Concede +3 de CA, +5 de vida máxima e +4 Slots de Controle para Animar os Mortos e Senhor da Morte. Reduz em 1 fome e 1 sede o custo total de manutenção dos mortos-vivos por rodada, independentemente da quantidade. Pode ser corroído pelo Devorador Orgânico."
+  },
+  "cat.item.manto_horda_funebre_superior.nome": {
+    "en": "Greater Black Mantle of the Funeral Horde",
+    "pt": "Manto Negro da Horda Fúnebre Superior"
+  },
   "cat.item.manto_linho_engomado.desc": {
     "en": "Mundane cloak made of thick, starched linen, with a hood and reinforced embroidery. Grants +2 total AC. Can be corroded by the Organic Devourer.",
     "pt": "Manto mundano de linho espesso e engomado, com capuz e bordados reforçados. Concede +2 CA total. Pode ser corroído pelo Devorador Orgânico."
@@ -8269,22 +8301,6 @@ window.LANG_CATALOGO = {
   "cat.item.manto_veu_arcano.nome": {
     "en": "Cloak of the Arcane Veil",
     "pt": "Manto do Véu Arcano"
-  },
-  "cat.item.manto_horda_funebre.desc": {
-    "en": "Mage only. Grants +2 AC, +3 maximum HP, and +2 Control Slots for Animate Dead and Lord of Death. Once per round, reduces the total upkeep of all living undead by 1 hunger and 1 thirst. Can be corroded by the Organic Devourer.",
-    "pt": "Exclusivo do Mago. Concede +2 de CA, +3 de vida máxima e +2 Slots de Controle para Animar os Mortos e Senhor da Morte. Uma vez por rodada, reduz em 1 fome e 1 sede a manutenção total de todos os mortos-vivos vivos. Pode ser corroído pelo Devorador Orgânico."
-  },
-  "cat.item.manto_horda_funebre.nome": {
-    "en": "Black Mantle of the Funeral Horde",
-    "pt": "Manto Negro da Horda Fúnebre"
-  },
-  "cat.item.manto_horda_funebre_superior.desc": {
-    "en": "Mage only. Grants +3 AC, +5 maximum HP, and +4 Control Slots for Animate Dead and Lord of Death. Once per round, reduces the total upkeep of all living undead by 1 hunger and 1 thirst. Can be corroded by the Organic Devourer.",
-    "pt": "Exclusivo do Mago. Concede +3 de CA, +5 de vida máxima e +4 Slots de Controle para Animar os Mortos e Senhor da Morte. Uma vez por rodada, reduz em 1 fome e 1 sede a manutenção total de todos os mortos-vivos vivos. Pode ser corroído pelo Devorador Orgânico."
-  },
-  "cat.item.manto_horda_funebre_superior.nome": {
-    "en": "Greater Black Mantle of the Funeral Horde",
-    "pt": "Manto Negro da Horda Fúnebre Superior"
   },
   "cat.item.maravilha_aventureiro_maior.desc": {
     "en": "While equipped, increases backpack capacity by 12 slots, provides 4 utility pockets for throwables, potions, poisons, rations, water bottles or flasks, beer mugs, wine, rum, absinthe, and mead, holding up to 8 identical units each, and 2 quiver slots for up to 40 arrows or bolts each. Contents remain stored when unequipped.",
@@ -9022,6 +9038,14 @@ window.LANG_CATALOGO = {
     "en": "Liquid Wisdom",
     "pt": "Sabedoria Líquida"
   },
+  "cat.item.sapatos_compasso_heroico.desc": {
+    "en": "Bard-exclusive. While Heroic Song is active, grants the Bard +1 movement and increases the song's radius by 1 tile.",
+    "pt": "Uso exclusivo do Bardo. Enquanto a Canção Heroica estiver ativa, concede +1 de movimento ao Bardo e aumenta em 1 casa o raio da canção."
+  },
+  "cat.item.sapatos_compasso_heroico.nome": {
+    "en": "Heroic Rhythm Shoes",
+    "pt": "Sapatos do Compasso Heroico"
+  },
   "cat.item.shortsword.desc": {
     "en": "Short Sword: 1d6 slashing damage, using Strength. Natural critical on 19–20.",
     "pt": "Espada Curta: 1d6 de dano cortante, usando Força. Crítico natural com 19–20."
@@ -9322,38 +9346,6 @@ window.LANG_CATALOGO = {
     "en": "Intelligence Ascension Talisman",
     "pt": "Talismã da Ascensão: Inteligência"
   },
-  "cat.item.talisma_transcendencia_constituicao.desc": {
-    "en": "+4 Constitution and +1 AC while equipped.",
-    "pt": "+4 de Constituição e +1 de Classe de Armadura enquanto equipado."
-  },
-  "cat.item.talisma_transcendencia_constituicao.nome": {
-    "en": "Constitution Transcendence Talisman",
-    "pt": "Talismã da Transcendência: Constituição"
-  },
-  "cat.item.talisma_transcendencia_destreza.desc": {
-    "en": "+4 Dexterity and +1 AC while equipped.",
-    "pt": "+4 de Destreza e +1 de Classe de Armadura enquanto equipado."
-  },
-  "cat.item.talisma_transcendencia_destreza.nome": {
-    "en": "Dexterity Transcendence Talisman",
-    "pt": "Talismã da Transcendência: Destreza"
-  },
-  "cat.item.talisma_transcendencia_forca.desc": {
-    "en": "+4 Strength and +1 AC while equipped.",
-    "pt": "+4 de Força e +1 de Classe de Armadura enquanto equipado."
-  },
-  "cat.item.talisma_transcendencia_forca.nome": {
-    "en": "Strength Transcendence Talisman",
-    "pt": "Talismã da Transcendência: Força"
-  },
-  "cat.item.talisma_transcendencia_inteligencia.desc": {
-    "en": "+4 Intelligence and +1 AC while equipped.",
-    "pt": "+4 de Inteligência e +1 de Classe de Armadura enquanto equipado."
-  },
-  "cat.item.talisma_transcendencia_inteligencia.nome": {
-    "en": "Intelligence Transcendence Talisman",
-    "pt": "Talismã da Transcendência: Inteligência"
-  },
   "cat.item.talisma_despertar_constituicao.desc": {
     "en": "+1 Constitution and +1 AC while equipped.",
     "pt": "+1 de Constituição e +1 de Classe de Armadura enquanto equipado."
@@ -9385,6 +9377,38 @@ window.LANG_CATALOGO = {
   "cat.item.talisma_despertar_inteligencia.nome": {
     "en": "Intelligence Awakening Talisman",
     "pt": "Talismã do Despertar: Inteligência"
+  },
+  "cat.item.talisma_transcendencia_constituicao.desc": {
+    "en": "+4 Constitution and +1 AC while equipped.",
+    "pt": "+4 de Constituição e +1 de Classe de Armadura enquanto equipado."
+  },
+  "cat.item.talisma_transcendencia_constituicao.nome": {
+    "en": "Constitution Transcendence Talisman",
+    "pt": "Talismã da Transcendência: Constituição"
+  },
+  "cat.item.talisma_transcendencia_destreza.desc": {
+    "en": "+4 Dexterity and +1 AC while equipped.",
+    "pt": "+4 de Destreza e +1 de Classe de Armadura enquanto equipado."
+  },
+  "cat.item.talisma_transcendencia_destreza.nome": {
+    "en": "Dexterity Transcendence Talisman",
+    "pt": "Talismã da Transcendência: Destreza"
+  },
+  "cat.item.talisma_transcendencia_forca.desc": {
+    "en": "+4 Strength and +1 AC while equipped.",
+    "pt": "+4 de Força e +1 de Classe de Armadura enquanto equipado."
+  },
+  "cat.item.talisma_transcendencia_forca.nome": {
+    "en": "Strength Transcendence Talisman",
+    "pt": "Talismã da Transcendência: Força"
+  },
+  "cat.item.talisma_transcendencia_inteligencia.desc": {
+    "en": "+4 Intelligence and +1 AC while equipped.",
+    "pt": "+4 de Inteligência e +1 de Classe de Armadura enquanto equipado."
+  },
+  "cat.item.talisma_transcendencia_inteligencia.nome": {
+    "en": "Intelligence Transcendence Talisman",
+    "pt": "Talismã da Transcendência: Inteligência"
   },
   "cat.item.tiara_arcana_aprimorada.desc": {
     "en": "+2 Armor Class and +5 maximum Hit Points while equipped. Usable by Mage, Cleric, Rogue, Ranger and Bard.",
@@ -9825,6 +9849,30 @@ window.LANG_CATALOGO = {
   "cat.magia.dominar_morto_vivo.nome": {
     "en": "Dominate Undead",
     "pt": "Dominar Morto-Vivo"
+  },
+  "cat.magia.erguer_colosso_osseo.desc": {
+    "en": "Raises a Great Beast Skeleton for 1d4+2 rounds. They take no slot; you can make them permanent.",
+    "pt": "Ergue um Grande Esqueleto Animal por 1d4+2 rodadas. Não ocupam slot; dá para torná-los permanentes."
+  },
+  "cat.magia.erguer_colosso_osseo.nome": {
+    "en": "Raise Bone Colossus",
+    "pt": "Erguer Colosso Ósseo"
+  },
+  "cat.magia.erguer_esqueletos.desc": {
+    "en": "Raises 2 skeletons (human or animal) for 1d4+2 rounds. They take no slot; you can make them permanent.",
+    "pt": "Ergue 2 esqueletos (humano ou animal) por 1d4+2 rodadas. Não ocupam slot; dá para torná-los permanentes."
+  },
+  "cat.magia.erguer_esqueletos.nome": {
+    "en": "Raise Skeletons",
+    "pt": "Erguer Esqueletos"
+  },
+  "cat.magia.erguer_guerreiros_osseos.desc": {
+    "en": "Raises 2 warriors (crossbowman or armored) for 1d4+2 rounds. They take no slot; you can make them permanent.",
+    "pt": "Ergue 2 guerreiros (besteiro ou armadurado) por 1d4+2 rodadas. Não ocupam slot; dá para torná-los permanentes."
+  },
+  "cat.magia.erguer_guerreiros_osseos.nome": {
+    "en": "Raise Bone Warriors",
+    "pt": "Erguer Guerreiros Ósseos"
   },
   "cat.magia.invisibilidade.desc": {
     "en": "Enemies won't attack you. Attacks are made with advantage plus sneak attack. Breaks when you attack or cast a spell.",

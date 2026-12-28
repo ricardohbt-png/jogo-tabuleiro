@@ -13062,6 +13062,17 @@ window.LANG_INTERFACE = {
   "ui.status.juizo_solar": {"en":"Solar Judgement","pt":"Juízo Solar"},
   "ui.status.juizo_solar_ef": {"en":"Melee hits burst with light: {n}d8 holy damage to other enemies next to the target, once per round","pt":"Acertos corpo a corpo explodem em luz: {n}d8 sagrado nos outros inimigos encostados no alvo, uma vez por rodada"},
   "ui.status.esplendor_celestial": {"en":"Celestial Splendor","pt":"Esplendor Celestial"},
-  "ui.status.esplendor_celestial_ef": {"en":"Reveals hidden enemies within 3 squares; adjacent enemies get -{n} to hit","pt":"Revela inimigos ocultos a até 3 casas; inimigos encostados têm -{n} no acerto"}
+  "ui.status.esplendor_celestial_ef": {"en":"Reveals hidden enemies within 3 squares; adjacent enemies get -{n} to hit","pt":"Revela inimigos ocultos a até 3 casas; inimigos encostados têm -{n} no acerto"},
+  "ui.esqueleto.tipo.humano": {"en": "Human", "pt": "Humano"},
+  "ui.esqueleto.tipo.animal": {"en": "Animal", "pt": "Animal"},
+  "ui.esqueleto.tipo.besteiro": {"en": "Crossbowman", "pt": "Besteiro"},
+  "ui.esqueleto.tipo.armadurado": {"en": "Armored", "pt": "Armadurado"},
+  "ui.esqueleto.tipo.grande": {"en": "Great Beast", "pt": "Grande Animal"},
+  "ui.esqueleto.fixar": {"en": "Keep {nome} (⏳{n})", "pt": "Fixar {nome} (⏳{n})"},
+  "ui.esqueleto.fixar_desc": {"en": "Makes it permanent: takes {slots} control slot(s) and starts paying upkeep.", "pt": "Torna permanente: ocupa {slots} slot(s) de controle e passa a pagar manutenção."},
+  "ui.esqueleto.habilidades": {"en": "Skeleton abilities", "pt": "Habilidades do esqueleto"},
+  "ui.magia.erguer_esqueletos.desc": {"en": "<b>Raises:</b> 2 skeletons: human or animal<br><b>Lasts:</b> 1d4+2 rounds, no slot and no upkeep<br><b>Make permanent:</b> 🍖20 💧20 and slots equal to its CR<br><b>One temporary group at a time</b>", "pt": "<b>Ergue:</b> 2 esqueletos: humano ou animal<br><b>Dura:</b> 1d4+2 rodadas, sem ocupar slot e sem manutenção<br><b>Tornar permanente:</b> 🍖20 💧20 e slots iguais ao ND<br><b>Um grupo temporário por vez</b>"},
+  "ui.magia.erguer_guerreiros_osseos.desc": {"en": "<b>Raises:</b> 2 warriors: crossbowman or armored<br><b>Lasts:</b> 1d4+2 rounds, no slot and no upkeep<br><b>Make permanent:</b> 🍖20 💧20 and slots equal to its CR<br><b>One temporary group at a time</b>", "pt": "<b>Ergue:</b> 2 guerreiros: besteiro ou armadurado<br><b>Dura:</b> 1d4+2 rodadas, sem ocupar slot e sem manutenção<br><b>Tornar permanente:</b> 🍖20 💧20 e slots iguais ao ND<br><b>Um grupo temporário por vez</b>"},
+  "ui.magia.erguer_colosso_osseo.desc": {"en": "<b>Raises:</b> 1 Great Beast Skeleton<br><b>Lasts:</b> 1d4+2 rounds, no slot and no upkeep<br><b>Make permanent:</b> 🍖20 💧20 and slots equal to its CR<br><b>One temporary group at a time</b>", "pt": "<b>Ergue:</b> 1 Grande Esqueleto Animal<br><b>Dura:</b> 1d4+2 rodadas, sem ocupar slot e sem manutenção<br><b>Tornar permanente:</b> 🍖20 💧20 e slots iguais ao ND<br><b>Um grupo temporário por vez</b>"}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);

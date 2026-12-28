@@ -2370,6 +2370,8 @@ window.LANG_ERROS = {
   "erro.fila_so_mestre": {"en": "Only the Master can change the turn order.", "pt": "Só o Mestre pode mudar a ordem dos turnos."},
   "erro.fila_ator_invalido": {"en": "That monster is not in the fight.", "pt": "Esse monstro não está na luta."},
   "erro.fila_ja_agiu": {"en": "Only monsters that have not acted yet this round can be moved.", "pt": "Só dá para mexer em monstros que ainda não agiram nesta rodada."},
-  "erro.fila_nada_a_fazer": {"en": "There is nothing to change in the order.", "pt": "Não há o que mudar na ordem."}
+  "erro.fila_nada_a_fazer": {"en": "There is nothing to change in the order.", "pt": "Não há o que mudar na ordem."},
+  "erro.escolha_de_esqueletos_invalida": {"en": "Choose which skeletons to raise.", "pt": "Escolha quais esqueletos erguer."},
+  "erro.sem_espaco_para_erguer_esqueletos": {"en": "There is no free space around you for the skeletons.", "pt": "Não há espaço livre ao seu redor para os esqueletos."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_ERROS);
