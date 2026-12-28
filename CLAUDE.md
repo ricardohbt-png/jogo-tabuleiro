@@ -1873,6 +1873,8 @@ em outra zona sobreposta. Se a imunidade expirar ainda dentro, o aviso dispara.
 `_silencio_avisados` é efêmero. Regressões: `tools/test_silencio_aviso.py`,
 `tools/test_prisao_aviso_cliente.js` e `tools/test_xama_goblin.py`.
 
+**Área visível para qualquer lançador (2026-12-27):** herói e inimigo criam a zona por `_criar_zona_silencio`, que manda a mesma animação (`spell_animation` `silencio`); o caminho do Xamã também publica o estado na hora e, se nenhum herói o vê, o feixe nasce no centro da área. Além da animação, `zonas_especiais` desenha véu azul **com borda** (`_bordasDaArea`, 2D e 3D), que sobrevive a recarregar a página. Testes: `tools/test_silencio_visivel.py` e `tools/test_silencio_borda.js`.
+
 ### Janela de Derrubado (2026-10-18)
 
 O derrube abre `_enviar_resultado_derrubado` no momento do golpe, apenas para

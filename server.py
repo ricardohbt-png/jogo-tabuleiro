@@ -45748,29 +45748,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(caster["id"], {"type": "error",
                 "msg": T("erro.centro_fora_do_alcance_dist_maior_que", dist=dist, alcance=alcance)}); return
         dur = self._rolar_dado(magia.get("duracao", "1d4")) + dur_bonus
-        animation_id = f"silencio_{caster['id']}_{self.round_num}_{tx}_{ty}"
-        distancia_visual = max(abs(caster["pos"][0] - tx), abs(caster["pos"][1] - ty))
-        travel_ms = max(560, min(1150, 450 + distancia_visual * 145))
-        expand_ms = 760
-        await self.broadcast({
-            "type": "spell_animation", "spell_id": "silencio", "phase": "start",
-            "animation_id": animation_id, "caster_id": caster["id"],
-            "origin": list(caster["pos"]), "center": [tx, ty],
-            "side": lado, "travel_ms": travel_ms, "expand_ms": expand_ms,
-        })
-        self.zonas_especiais.append({
-            "id":      animation_id,
+        await self._criar_zona_silencio({
+            "id":      f"silencio_{caster['id']}_{self.round_num}_{tx}_{ty}",
             "tipo":    "silencio",
             "cx":      tx, "cy": ty, "lado": lado,
             "duracao": dur, "ativa": True, "caster": caster["id"],
-        })
-        await self.broadcast({
-            "type": "spell_animation", "spell_id": "silencio", "phase": "resolve",
-            "animation_id": animation_id, "caster_id": caster["id"],
-            "origin": list(caster["pos"]), "center": [tx, ty],
-            "side": lado, "travel_ms": travel_ms, "expand_ms": expand_ms,
-            "duration_rounds": dur, "success": True,
-        })
+        }, caster["pos"])
         await self.gm_say(
             T("narracao.cria_uma_area_de_silencio_x_em_por_rodad", caster=caster['name'], lado=lado, tx=tx, ty=ty, dur=dur, alcance=alcance))
 
@@ -65329,13 +65312,33 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self._explosao_municao_acertada(target, target["pos"], m.get("id"))
 
     # â”€â”€ XamÃ£ Goblin (conjurador) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    async def _criar_zona_silencio(self, zona, origem):
+        """Grava a zona e manda a animação (a mesma para herói e inimigo)."""
+        centro = [zona["cx"], zona["cy"]]
+        distancia = max(abs(origem[0] - centro[0]), abs(origem[1] - centro[1]))
+        msg = {
+            "type": "spell_animation", "spell_id": "silencio",
+            "animation_id": zona["id"], "caster_id": zona["caster"],
+            "origin": list(origem), "center": centro, "side": zona["lado"],
+            "travel_ms": max(560, min(1150, 450 + distancia * 145)), "expand_ms": 760,
+        }
+        await self.broadcast(dict(msg, phase="start"))
+        self.zonas_especiais.append(zona)
+        await self.broadcast(dict(msg, phase="resolve", success=True,
+                                  duration_rounds=zona["duracao"]))
+
     async def _xama_silencio(self, m, centro):
         dur = self._rolar_dado("1d4")
-        self.zonas_especiais.append({
+        # Conjurador que ninguém enxerga: o feixe não pode revelar onde ele está.
+        visto = any(p.get("alive") and self._heroi_enxerga_monstro(p, m)
+                    for p in self.players.values())
+        await self._criar_zona_silencio({
             "id": f"silencio_{m['id']}_{self.round_num}", "tipo": "silencio",
             "cx": centro[0], "cy": centro[1], "lado": 4,
             "duracao": dur, "ativa": True, "caster": m["id"],
-        })
+        }, m["pos"] if visto else centro)
+        # A área vai junto: sem o estado a animação se encerra antes do fim do turno.
+        await self.push_state()
         await self.gm_say(
             T("narracao.conjura_silencio_4x4_em_por_rodada_s_sem", monstro=nome_criatura(m), centro_0=centro[0], centro_1=centro[1], dur=dur))
 
