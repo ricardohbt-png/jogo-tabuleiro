@@ -44,7 +44,7 @@ function montar(bolsa) {
   const f = new Function("document", "window", "GS", "t", "toast", "_ativarModoPlacementArmadilha",
     codigo + "\nreturn abrirPainelCriarArmadilha;");
   const abrir = f(document, window, GS, k => k, () => {}, (tipo, veneno) => mira.push([tipo, veneno]));
-  return { abrir, window, mira, logs, painel: () => elementos["painel-armadilha"] || null };
+  return { GS, abrir, window, mira, logs, painel: () => elementos["painel-armadilha"] || null };
 }
 
 console.log("\n[1] Armadilha comum: um clique fecha o quadro e liga a mira");
@@ -92,6 +92,22 @@ c.window.selecionarArmadilha("lamina_escondida");
 c.window.selecionarArmadilha("lamina_escondida");
 check("a lista de venenos some e nada é posicionado",
   !!c.painel() && c.mira.length === 0 && !/selecionarVenenoPara\(/.test(c.painel().innerHTML));
+
+console.log("\n[6] Embusteiro: a ação já usada não fecha o quadro");
+const comEmbusteiro = (extra) => {
+  const c = montar();
+  Object.assign(c.GS.me, { id: "r", action_done: true }, extra);
+  c.GS.gameState.round = 3;
+  c.GS.guildOwnedOf = () => ({ especializacoes: ["ladino_embusteiro"] });
+  c.abrir();
+  return !!c.painel();
+};
+check("2ª armadilha grátis abre o quadro",
+  comEmbusteiro({ bonus_action_used: true, embusteiro_credito_round: 3, armadilhas_turno_round: 3, armadilhas_turno: 1 }));
+check("com a ação bônus livre abre depois de atacar", comEmbusteiro({ bonus_action_used: false }));
+check("sem ação bônus nem crédito não abre", !comEmbusteiro({ bonus_action_used: true }));
+check("com 2 já colocadas não abre",
+  !comEmbusteiro({ bonus_action_used: false, armadilhas_turno_round: 3, armadilhas_turno: 2 }));
 
 console.log("\n[5] Texto");
 const lang = fs.readFileSync(path.join(raiz, "src/lang/interface.js"), "utf8");
