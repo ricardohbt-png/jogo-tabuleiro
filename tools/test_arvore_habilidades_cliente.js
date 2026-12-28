@@ -15,7 +15,7 @@ const catalogo = [
   esp('paladino_esplendor', 'paladin', 'paladino_luz_3', { preco: 300 }),
   esp('paladino_novidade', 'paladin'),
   esp('segundo_folego', null), esp('segundo_folego_2', null, 'segundo_folego'),
-  esp('disparo_duplo', null, null, { secao: 'tecnica' }),
+  esp('disparo_duplo', null),
 ];
 
 console.log('\n[1] Montagem');
@@ -23,11 +23,11 @@ const m = A.montar(catalogo, 'paladin');
 const linha = id => { for (const c of m.colunas) for (const n of c.nos) if (n.id === id) return n.linha; return null; };
 check('a linha vem da cadeia de pré-requisitos', linha('paladino_luz_2') === 1 && linha('paladino_luz_3') === 2 && linha('paladino_esplendor') === 3);
 check('habilidade sem coluna cai em "fora", sem sumir', m.fora.map(i => i.id).join() === 'paladino_novidade');
-check('geral e passiva de técnica não entram na árvore da classe', linha('segundo_folego') === null && linha('disparo_duplo') === null);
+check('as gerais não entram na árvore da classe', linha('segundo_folego') === null && linha('disparo_duplo') === null);
 check('colunas sem nada no catálogo não aparecem', m.colunas.every(c => c.nos.length > 0));
 const g = A.montar(catalogo, null);
-check('a árvore geral traz as duas do fôlego, sem a passiva de técnica',
-  g.colunas.flatMap(c => c.nos.map(n => n.id)).join() === 'segundo_folego,segundo_folego_2' && g.fora.length === 0);
+check('a árvore geral traz o fôlego e as passivas, cada uma na sua coluna',
+  g.colunas.flatMap(c => c.nos.map(n => n.id)).join() === 'segundo_folego,segundo_folego_2,disparo_duplo' && g.fora.length === 0);
 
 console.log('\n[2] Estado e motivo');
 const por = A.indice(catalogo);
@@ -49,7 +49,7 @@ console.log('\n[4] Desenho na janela (funções reais do game.js)');
 const { executar, funcao } = require(path.join(__dirname, 'js_teste_util.js'));
 const fs = require('fs');
 const src = fs.readFileSync(path.join(__dirname, '..', 'game.js'), 'utf8');
-const desenhar = (sel, tem, ouro) => executar(src, ['_guildAcao', '_guildArvoreHtml', '_guildDetalheHtml'], {
+const desenhar = (sel, tem, ouro) => executar(src, ['_guildAcao', '_guildArvoreHtml', '_guildRodape', '_guildDetalheHtml'], {
   window: { ArvoreHabilidades: A },
   _GUILD_COL: 104, _GUILD_LIN: 124, _GUILD_TOPO: 46, _guildSel: sel,
   t: (k, p) => k + (p ? JSON.stringify(p) : ''), _rotulo: (id) => id, _esc: String,
@@ -103,7 +103,7 @@ const menu = (aba, sel) => {
         { id: 't_solta', categoria: 'tecnica', classe: null, nome: 'Solta', recarga_rodadas: 5 }]),
       tecnicaRestante: (p, id) => id === 't_equipada' ? 0 : 3, tecnicaPendente: () => false },
   };
-  executar(src, ['abrirMenuHabilidades', '_guildArvoreHtml', '_guildDetalheHtml', '_guildAcao'], ctx).api.abrirMenuHabilidades('p1');
+  executar(src, ['abrirMenuHabilidades', '_guildArvoreHtml', '_guildRodape', '_guildDetalheHtml', '_guildAcao'], ctx).api.abrirMenuHabilidades('p1');
   return overlay.innerHTML;
 };
 let h = menu('usar');
@@ -119,7 +119,7 @@ check('aba Árvore mostra a árvore e o detalhe, sem comprar',
   h.includes('data-guild-no="paladino_luz_3"') && h.includes('_menuHabEscolher(') && !h.includes('guild-buy') && !h.includes('GS.guildBuy'));
 
 console.log('\n[7] A habilidade inicial usa a arte dela');
-const comArte = executar(src, ['_guildArvoreHtml'], { window: { ArvoreHabilidades: A }, _GUILD_COL: 104, _GUILD_LIN: 124,
+const comArte = executar(src, ['_guildArvoreHtml', '_guildRodape'], { window: { ArvoreHabilidades: A }, _GUILD_COL: 104, _GUILD_LIN: 124,
   _GUILD_TOPO: 46, _guildSel: null, t: k => k, _rotulo: id => id, _esc: String,
   abilityIconHtml: (h, reserva) => h.id === 'guerreiro_luz' ? '<img data-arte="guerreiro_luz">' : reserva }).api
   ._guildArvoreHtml(A.montar(catalogo, 'paladin'), catalogo, { especializacoes: [] }, { skills: [] });
@@ -133,7 +133,7 @@ const ids = c => A.exclusivas(comTec, c).map(i => i.id).join();
 check('só as da classe, inclusive as de duas classes; as gerais ficam fora',
   ids('paladin') === 'guarda' && ids('mage') === 'tec_magia' && ids('cleric') === 'tec_magia' && ids('warrior') === 'tec_redemoinho' && ids('bard') === '');
 const desenho = (sel, donas) => {
-  const r = executar(src, ['_guildExclusivasHtml', '_guildDetalheHtml', '_guildAcao'], { window: { ArvoreHabilidades: A },
+  const r = executar(src, ['_guildExclusivasHtml', '_guildSoltasHtml', '_guildRodape', '_guildArvoreHtml', '_guildDetalheHtml', '_guildAcao'], { window: { ArvoreHabilidades: A },
     _guildSel: sel, t: (k, p) => k + (p ? JSON.stringify(p) : ''), _esc: String, abilityIconHtml: () => '',
     _ouroDisponivelCidade: () => 999, GS: { guildCatalogFor: () => comTec } }).api;
   const owned = { especializacoes: [], tecnicas: donas }, me = { class_id: 'warrior', level: 5 };
@@ -149,9 +149,10 @@ check('comprada aparece como possuída', e.fila.includes('is-comprada') && e.det
 check('as duas árvores (Guilda e H) trazem a fileira', (src.match(/_guildExclusivasHtml\(/g) || []).length >= 3);
 
 console.log('\n[9] Sem repetir entre abas, e Guarda Máxima com arte');
-const render = funcao(src, '_renderGuild');
-check('a aba Técnicas tira as exclusivas, que já estão na árvore',
-  /A\.exclusivas\(catalog, me\.class_id\)/.test(render) && /_secTecnicas\(tecs\.filter\(/.test(render));
+const tecnicas = A.montarTecnicas(comTec);
+const naAba = [...tecnicas.colunas.flatMap(c => c.nos.map(n => n.id)), ...tecnicas.fora.map(x => x.id)];
+check('a aba Técnicas não repete as exclusivas, que já estão na árvore',
+  A.exclusivas(comTec, me.class_id).every(x => !naAba.includes(x.id)));
 check('Guarda Máxima tem ícone próprio e o arquivo existe',
   src.includes("guarda_maxima: 'assets/habilidades/guarda_maxima.png'")
   && fs.existsSync(path.join(__dirname, '..', 'assets', 'habilidades', 'guarda_maxima.png')));

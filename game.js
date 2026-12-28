@@ -19,6 +19,9 @@ const t = (chave, params) => I18N.t(chave, params);
 const ABILITY_ICON_ASSETS = Object.freeze({
   usar_bola_cristal: 'assets/itens/bola_cristal_clarividencia.png',
   guarda_maxima: 'assets/habilidades/guarda_maxima.png',
+  sorrateiro: 'assets/habilidades/sorrateiro.png',
+  arremesso_rapido: 'assets/habilidades/arremesso_rapido.png',
+  disparo_duplo: 'assets/habilidades/atirador_ambidestro.png',
   brutalidade: 'assets/habilidades/brutalidade.png',
   tecnica_mira_perfeita: 'assets/habilidades/mira_perfeita.png',
   tecnica_espirito_indomavel: 'assets/habilidades/espirito_indomavel.png',
@@ -4369,7 +4372,7 @@ const _GUILD_COL = 104, _GUILD_LIN = 124, _GUILD_TOPO = 46;
 function _guildAcao(i, owned, me){
   const lista = i.categoria === 'tecnica' ? (owned.tecnicas || []) : (owned.especializacoes || []);
   const has   = lista.includes(i.id);
-  const falta = [i.requer, i.requer_tambem].find(r => r && !lista.includes(r));
+  const falta = window.ArvoreHabilidades.requisitos(i).find(r => !lista.includes(r));
   const gold  = _ouroDisponivelCidade(me);
   if(has) return `<span class="guild-owned">${t('ui.guilda.possuido')}</span>`;
   if((me.level || 1) < (i.nivel_min || 0))
@@ -4400,7 +4403,7 @@ function _guildItemRow(i, owned, me){
 function _guildArvoreHtml(arvore, catalog, owned, me, sel = _guildSel, escolher = '_guildEscolher'){
   const A = window.ArvoreHabilidades;
   if(!arvore.colunas.length) return '';
-  const por = A.indice(catalog), tem = owned.especializacoes || [], pos = {};
+  const por = A.indice(catalog), tem = [...(owned.especializacoes || []), ...(owned.tecnicas || [])], pos = {};
   const comBase = arvore.colunas.some(c => c.base) ? 1 : 0;
   const linhas = Math.max(...arvore.colunas.flatMap(c => c.nos.map(n => n.linha))) + comBase;
   const largura = arvore.colunas.length * _GUILD_COL + 16;
@@ -4412,7 +4415,7 @@ function _guildArvoreHtml(arvore, catalog, owned, me, sel = _guildSel, escolher 
     `<path class="guild-fio ${cls}" data-de="${de}" data-para="${para}" d="M${a.x+48} ${a.y+90} V${b.y-17} H${b.x+48} V${b.y}"/>`;
   let fios = '', nos = '';
   arvore.colunas.forEach((c, x) => {
-    nos += `<div class="guild-col-tit" style="left:${8 + x * _GUILD_COL}px">${_rotulo(c.id, 'ui.arvore.col', c.id)}</div>`;
+    if(!c.semTitulo) nos += `<div class="guild-col-tit" style="left:${8 + x * _GUILD_COL}px">${_rotulo(c.id, 'ui.arvore.col', c.id)}</div>`;
     if(!c.base) return;
     const raiz = { x: 12 + x * _GUILD_COL, y: _GUILD_TOPO };
     // A raiz é a habilidade que o herói já tem, com a arte dela.
@@ -4425,7 +4428,7 @@ function _guildArvoreHtml(arvore, catalog, owned, me, sel = _guildSel, escolher 
   for(const id in pos){
     const item = por[id], p = pos[id], estado = A.estado(item, tem, me.level);
     for(const r of A.requisitos(item)) if(pos[r]) fios += fio(pos[r], p, tem.includes(r) ? 'is-aceso' : '', r, id);
-    const rodape = estado === 'comprada' ? '✓' : `${estado === 'bloqueada' ? '🔒 ' : ''}${item.preco} 💰`;
+    const rodape = _guildRodape(item, estado);
     nos += `<button type="button" class="guild-no is-${estado}${sel === id ? ' is-sel' : ''}" data-guild-no="${id}"
               style="left:${p.x}px;top:${p.y}px" onclick="${escolher}('${id}')" aria-label="${_esc(item.nome)}">
               <span class="guild-no-ic">${abilityIconHtml(item, item.icon||'✨')}</span>
@@ -4435,20 +4438,33 @@ function _guildArvoreHtml(arvore, catalog, owned, me, sel = _guildSel, escolher 
     <svg width="${largura}" height="${altura}">${fios}</svg>${nos}</div></div>`;
 }
 
+function _guildRodape(item, estado){
+  const preco = estado === 'comprada' ? '✓' : `${estado === 'bloqueada' ? '🔒 ' : ''}${item.preco} 💰`;
+  return item.categoria === 'tecnica' && item.recarga_rodadas ? `${preco} · ⏱️${item.recarga_rodadas}` : preco;
+}
+
 function _guildExclusivasHtml(catalog, owned, me, sel = _guildSel, escolher = '_guildEscolher'){
   const A = window.ArvoreHabilidades;
-  const lista = A.exclusivas(catalog, me.class_id);
+  const arv = A.montarExclusivas(catalog, me.class_id);
+  if(!arv.colunas.length) return _guildSoltasHtml(arv.fora, t('ui.arvore.exclusivas'), owned, me, sel, escolher);
+  return `<h3 class="guild-excl-tit">${t('ui.arvore.exclusivas')}</h3>`
+    + _guildArvoreHtml(arv, catalog, owned, me, sel, escolher)
+    + _guildSoltasHtml(arv.fora, '', owned, me, sel, escolher);
+}
+
+function _guildSoltasHtml(lista, titulo, owned, me, sel = _guildSel, escolher = '_guildEscolher'){
+  const A = window.ArvoreHabilidades;
   if(!lista.length) return '';
   const tem = [...(owned.especializacoes || []), ...(owned.tecnicas || [])];
   const nos = lista.map(item => {
     const estado = A.estado(item, tem, me.level);
-    const rodape = estado === 'comprada' ? '✓' : `${estado === 'bloqueada' ? '🔒 ' : ''}${item.preco} 💰`;
+    const rodape = _guildRodape(item, estado);
     return `<button type="button" class="guild-no is-solto is-${estado}${sel === item.id ? ' is-sel' : ''}" data-guild-no="${item.id}"
       onclick="${escolher}('${item.id}')" aria-label="${_esc(item.nome)}">
       <span class="guild-no-ic">${abilityIconHtml(item, item.icon||'✨')}</span>
       <span class="guild-no-nome">${item.nome}</span><span class="guild-no-preco">${rodape}</span></button>`;
   }).join('');
-  return `<h3 class="guild-excl-tit">${t('ui.arvore.exclusivas')}</h3><div class="guild-exclusivas">${nos}</div>`;
+  return `${titulo ? `<h3 class="guild-excl-tit">${titulo}</h3>` : ''}<div class="guild-exclusivas">${nos}</div>`;
 }
 
 function _guildDetalheHtml(catalog, owned, me, sel = _guildSel, comprar = true){
@@ -4497,10 +4513,7 @@ function _renderGuild(){
   if(!me) return;
   const owned   = GS.guildOwnedOf(GS.myPid);
   const catalog = GS.guildCatalogFor(me.class_id);
-  // `secao: 'tecnica'` lista uma passiva (ex.: Disparo Duplo) entre as Técnicas, na
-  // faixa de recarga zero; a categoria dela (compra, sem equipar) não muda.
-  const specs = catalog.filter(i => i.categoria === 'especializacao' && i.secao !== 'tecnica');
-  const tecs  = catalog.filter(i => i.categoria === 'tecnica' || i.secao === 'tecnica');
+  const specs = catalog.filter(i => i.categoria === 'especializacao');
   const goldEl = $('guild-gold'); if(goldEl) goldEl.textContent = _ouroDisponivelCidade(me);
   const A = window.ArvoreHabilidades;
   const arvore = A.montar(catalog, me.class_id);
@@ -4520,27 +4533,16 @@ function _renderGuild(){
   const lista = arr => arr.length
     ? `<div class="guild-list">${arr.map(i => _guildItemRow(i, owned, me)).join('')}</div>`
     : `<div class="guild-empty">— em breve —</div>`;
-  // Técnicas agrupadas por faixa de recarga (3/5/8/10 rodadas) — quanto maior a
-  // recarga, mais forte a técnica; deixa o trade-off recarga×poder×preço visível.
-  const _faixaLabel = { 0:t('ui.guilda.recarga_zero'),
-                        3:t('ui.hud.recarga_curta_3_rodadas'), 5:t('ui.guilda.recarga_media'),
-                        8:t('ui.hud.recarga_longa_8_rodadas'), 10:t('ui.hud.recarga_muito_longa_10_rodadas') };
-  const _secTecnicas = (arr) => {
-    if(!arr.length) return `<div class="guild-empty">— em breve —</div>`;
-    const porFaixa = {};
-    arr.forEach(t => { (porFaixa[t.recarga_rodadas] = porFaixa[t.recarga_rodadas] || []).push(t); });
-    return Object.keys(porFaixa).sort((a,b)=>a-b).map(rec =>
-      `<div class="guild-faixa"><h4 class="guild-faixa-tit">${_faixaLabel[rec] || t('ui.guilda.recarga_n_rodadas', {n: rec})}</h4>`
-      + porFaixa[rec].map(i => _guildItemRow(i, owned, me)).join('')
-      + `</div>`
-    ).join('');
-  };
   const view = $('guild-view'); if(!view) return;
   const rolagem = [view.scrollTop, view.querySelector('.guild-arvore')?.scrollLeft || 0];
   const focado = document.activeElement?.dataset?.guildNo;
-  // As exclusivas da classe já aparecem na árvore dela: aqui ficam só as gerais.
-  const naArvore = new Set(A.exclusivas(catalog, me.class_id).map(i => i.id));
-  if(_guildAbaAtual === 'tecnicas') view.innerHTML = _secTecnicas(tecs.filter(i => !naArvore.has(i.id)));
+  if(_guildAbaAtual === 'tecnicas'){
+    const arv = A.montarTecnicas(catalog);
+    view.innerHTML = `<div class="guild-painel is-tecnicas"><div class="guild-painel-arvore">
+        ${_guildArvoreHtml(arv, catalog, owned, me)}
+        ${_guildSoltasHtml(arv.fora, t('ui.arvore.avulsas'), owned, me)}
+      </div>${_guildDetalheHtml(catalog, owned, me)}</div>`;
+  }
   else if(_guildAbaAtual === 'lendas' || _guildAbaAtual === 'formulas') view.innerHTML = lista(avulsas);
   else {
     const atual = _guildAbaAtual === 'gerais' ? gerais : arvore;
@@ -67907,7 +67909,7 @@ GS.on('spellAnimation', msg => {
 GS.on('iraRochaArdentePrompt', msg => _iniciarSelecaoChamasIraRocha(msg));
 GS.on('tempestadeCiclonesPrompt', msg => _iniciarSelecaoPosicoesTempestade(msg));
 GS.on('sorteReacao', msg => {
-  const aceitar = window.confirm(t('ui.tecnica.sorte_confirm', {texto: msg.texto || t('ui.tecnica.usar_sorte')}));
+  const aceitar = window.confirm(msg.pergunta || t('ui.tecnica.sorte_confirm', {texto: msg.texto || t('ui.tecnica.usar_sorte')}));
   GS.responderSorteReacao(aceitar);
 });
 GS.on('smokeReactionPrompt', msg => _showSmokeReaction(msg));
