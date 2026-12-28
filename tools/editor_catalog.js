@@ -10323,6 +10323,39 @@ window.EDITOR_CATALOG = {
       "guild_category": "especializacao"
     },
     {
+      "id": "guild_clerigo_aura_sagrada",
+      "source": "guilda",
+      "source_id": "clerigo_aura_sagrada",
+      "name": "Aura Sagrada",
+      "icon": "✦",
+      "descricao": "A Cura em Massa também causa 1d8 sagrado aos mortos-vivos inimigos na área.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_clerigo_aura_sagrada_2",
+      "source": "guilda",
+      "source_id": "clerigo_aura_sagrada_2",
+      "name": "Aura Sagrada II",
+      "icon": "✦",
+      "descricao": "A Aura Sagrada passa a causar 2d8 sagrado.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_clerigo_comunhao_elemental",
+      "source": "guilda",
+      "source_id": "clerigo_comunhao_elemental",
+      "name": "Comunhão Elemental",
+      "icon": "✦",
+      "descricao": "A Cura em Massa também cura seus elementais; com dois em campo, cada um custa 1 de fome e sede por turno.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "guild_clerigo_elemental_2",
       "source": "guilda",
       "source_id": "clerigo_elemental_2",

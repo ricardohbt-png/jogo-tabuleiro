@@ -422,6 +422,10 @@ window.LANG_MONSTROS = {
     "en": "At 0 HP: Fortitude DC 10 + half the excess damage (rounded up) → stays at 1 HP (holy/light damage bypasses this and destroys it for good)",
     "pt": "A 0 HP: Fortitude CD 10 + metade do dano excedente (arredonda para cima) → fica com 1 HP (dano sagrado/luz ignora e destrói de vez)"
   },
+  "cat.texto.a_aura_sagrada_passa_a_causar_2d_e61a37": {
+    "en": "Sacred Aura deals 2d8 holy damage.",
+    "pt": "A Aura Sagrada passa a causar 2d8 sagrado."
+  },
   "cat.texto.a_cada_4_rodadas_dobra_os_dados_54982e": {
     "en": "Every 4 rounds, doubles the dice of the next Bite; the flat modifier is not doubled.",
     "pt": "A cada 4 rodadas, dobra os dados da próxima Mordida; o modificador fixo não é dobrado."
@@ -433,6 +437,14 @@ window.LANG_MONSTROS = {
   "cat.texto.a_criatura_presa_acompanha_os_mo_7b7953": {
     "en": "The Grabbed creature follows the Tyrannosaur's movement, staying adjacent.",
     "pt": "A criatura Presa acompanha os movimentos do Tiranossauro, permanecendo adjacente."
+  },
+  "cat.texto.a_cura_em_massa_tambem_causa_1d8_086928": {
+    "en": "Mass Heal also deals 1d8 holy damage to enemy undead in the area.",
+    "pt": "A Cura em Massa também causa 1d8 sagrado aos mortos-vivos inimigos na área."
+  },
+  "cat.texto.a_cura_em_massa_tambem_cura_seus_7d9126": {
+    "en": "Mass Heal also heals your elementals; with two summoned, each costs 1 hunger and thirst per turn.",
+    "pt": "A Cura em Massa também cura seus elementais; com dois em campo, cada um custa 1 de fome e sede por turno."
   },
   "cat.texto.a_cura_que_passaria_da_vida_maxi_b6425f": {
     "en": "Healing beyond max HP becomes a shield, up to half the target's max HP, for 2 of their turns.",
@@ -1014,6 +1026,14 @@ window.LANG_MONSTROS = {
     "en": "Scorching Aura",
     "pt": "Aura Escaldante"
   },
+  "cat.texto.aura_sagrada_532df6": {
+    "en": "Sacred Aura",
+    "pt": "Aura Sagrada"
+  },
+  "cat.texto.aura_sagrada_ii_8c158e": {
+    "en": "Sacred Aura II",
+    "pt": "Aura Sagrada II"
+  },
   "cat.texto.balada_dos_herois_de10ff": {
     "en": "Ballad of Heroes",
     "pt": "Balada dos Heróis"
@@ -1293,6 +1313,10 @@ window.LANG_MONSTROS = {
   "cat.texto.comeca_na_altura_2_pode_alterar_8b82e3": {
     "en": "Starts at height 2. Can change height by spending 1 movement point per point; losing control causes a fall.",
     "pt": "Começa na altura 2. Pode alterar a altura gastando 1 ponto de movimento por ponto; perder o controle provoca queda."
+  },
+  "cat.texto.comunhao_elemental_17cf8a": {
+    "en": "Elemental Communion",
+    "pt": "Comunhão Elemental"
   },
   "cat.texto.concentracao_fragil_ao_sofrer_da_298a0e": {
     "en": "Fragile concentration: when damaged, it may lose its next spell",

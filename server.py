@@ -5248,6 +5248,24 @@ GUILD_CATALOG = {
         "preco": 300, "nome": "Embusteiro", "icon": "🕳️",
         "desc": "Coloca 1 armadilha com a ação bônus ou 2 com a ação normal, pagando só as moedas.",
     },
+    "clerigo_aura_sagrada": {
+        "id": "clerigo_aura_sagrada", "categoria": "especializacao", "classe": "cleric",
+        "linha": "clerigo_aura", "nivel": 1, "requer": "clerigo_massa_2", "exclusiva": False,
+        "preco": 300, "nome": "Aura Sagrada", "icon": "✨",
+        "desc": "A Cura em Massa também causa 1d8 sagrado aos mortos-vivos inimigos na área.",
+    },
+    "clerigo_aura_sagrada_2": {
+        "id": "clerigo_aura_sagrada_2", "categoria": "especializacao", "classe": "cleric",
+        "linha": "clerigo_aura", "nivel": 2, "requer": "clerigo_aura_sagrada", "exclusiva": False,
+        "preco": 250, "nome": "Aura Sagrada II", "icon": "✨",
+        "desc": "A Aura Sagrada passa a causar 2d8 sagrado.",
+    },
+    "clerigo_comunhao_elemental": {
+        "id": "clerigo_comunhao_elemental", "categoria": "especializacao", "classe": "cleric",
+        "linha": "clerigo_comunhao", "nivel": 1, "requer": "clerigo_elemental_2", "exclusiva": False,
+        "preco": 300, "nome": "Comunhão Elemental", "icon": "🤝",
+        "desc": "A Cura em Massa também cura seus elementais; com dois em campo, cada um custa 1 de fome e sede por turno.",
+    },
     "clerigo_elemental_2": {
         "id": "clerigo_elemental_2", "categoria": "especializacao", "classe": "cleric",
         "linha": "clerigo_elemental", "nivel": 2, "requer": None, "exclusiva": False,
@@ -37223,6 +37241,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if not self._no_raio(p, aliado, raio): continue
             if not self._tem_linha_de_visao(p["pos"], aliado["pos"]): continue
             targets_visual.append({"id": aliado["id"], "pos": list(aliado["pos"])})
+        elementais = self._elementais_na_cura(p, raio)
+        targets_visual += [{"id": a["id"], "pos": list(a["pos"])} for a in elementais]
         animation_id = f"cura_area_{pid}_{self.round_num}_{new_id()}"
         await self.broadcast({
             "type": "spell_animation", "spell_id": "cura_area", "phase": "start",
@@ -37261,6 +37281,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 if bonus_manto:
                     bonus_manto_alvos.append(f"{nome_criatura(aliado)}(+{bonus_manto})")
 
+        for a in elementais:                      # Comunhão Elemental
+            antes = a["vida_atual"]
+            a["vida_atual"] = min(a.get("vida_max", antes), antes + cura)
+            if a["vida_atual"] > antes:
+                curados.append(f"{a.get('nome', 'Elemental')}(+{a['vida_atual'] - antes})")
+
         if usar_manto and alvos_curados:
             manto["manto_misericordia_area_ready_round"] = rodada + 15
             await self.gm_say(T("narracao.manto_misericordia_area",
@@ -37278,6 +37304,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             "target_ids": [item["id"] for item in targets_visual],
             "amount": cura, "success": bool(curados),
         })
+        await self._aura_sagrada(p, raio)
 
         self._pagar_fome_sede(p, custo_fome, custo_sede)
         p["action_done"] = True
@@ -47265,10 +47292,39 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _limite_elementais(self, p):
         return 2 if tem_espec(p, "clerigo_elemental_2") else 1
 
-    def _unidades_manutencao_animados(self, vivos):
-        """Cada servo conta 1; com dois ou mais elementais, cada elemental conta 2."""
+    def _unidades_manutencao_animados(self, vivos, p=None):
+        """Cada servo conta 1; com dois ou mais elementais, cada elemental conta 2
+        (a Comunhão Elemental do clérigo devolve o custo a 1)."""
         elementais = sum(1 for a in vivos if a.get("summoned_elemental"))
-        return len(vivos) + (elementais if elementais >= 2 else 0)
+        dobra = elementais >= 2 and not (p and tem_espec(p, "clerigo_comunhao_elemental"))
+        return len(vivos) + (elementais if dobra else 0)
+
+    def _elementais_na_cura(self, p, raio):
+        """Comunhão Elemental: os meus elementais que a Cura em Massa alcança."""
+        if not tem_espec(p, "clerigo_comunhao_elemental"):
+            return []
+        return [a for a in self._elementais_do_conjurador(p)
+                if a.get("vida_atual", 0) > 0 and self._no_raio(p, a, raio)
+                and self._tem_linha_de_visao(p["pos"], a["pos"])]
+
+    async def _aura_sagrada(self, p, raio):
+        """Aura Sagrada: a Cura em Massa fere os mortos-vivos inimigos na área."""
+        dados = 2 if tem_espec(p, "clerigo_aura_sagrada_2") else 1 if tem_espec(p, "clerigo_aura_sagrada") else 0
+        if not dados:
+            return
+        alvos = [m for m in list(self.monsters.values())
+                 if m.get("hp", 0) > 0 and m.get("undead") and not m.get("dominado_por")
+                 and self._no_raio(p, m, raio) and self._tem_linha_de_visao(p["pos"], m["pos"])]
+        if not alvos:
+            return
+        rolagem = sum(random.randint(1, 8) for _ in range(dados))
+        await self.broadcast({"type": "dice_roll", "die": "d8", "value": rolagem,
+                              "label": T("dado.aura_sagrada"), "damage_type": DMG_HOLY})
+        for m in alvos:
+            antes = m["hp"]   # o funil já aplica fraquezas e resistências
+            await self._aplicar_dano_alvo(m, rolagem, DMG_HOLY, p["id"])
+            await self.gm_say(T("narracao.aura_sagrada", alvo=nome_criatura(m),
+                                dano=antes - max(0, m.get("hp", 0))))
 
     async def _executar_conjurar_elemental(self, caster, magia, data):
         """Invoca um elemental CONTROLÁVEL usando a ficha do bestiário.
@@ -55637,7 +55693,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             partes = []
             if animados_vivos:
                 # Upkeep: cada cadÃ¡ver reanimado custa -1 fome e -1 sede por turno.
-                custo = self._custo_manutencao_animados(p, self._unidades_manutencao_animados(animados_vivos))
+                custo = self._custo_manutencao_animados(p, self._unidades_manutencao_animados(animados_vivos, p))
                 p["fome"] = max(0, p.get("fome", 10) - custo)
                 p["sede"] = max(0, p.get("sede", 10) - custo)
                 for a in animados_vivos:               # orÃ§amento p/ a janela de controle

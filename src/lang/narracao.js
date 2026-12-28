@@ -4,6 +4,10 @@
 // Mantido À MÃO: depois da migração o server.py não contém mais o texto
 // em português, só a chave. A chave é o slug do texto SEM as interpolações.
 window.LANG_NARRACAO = {
+  "narracao.aura_sagrada": {
+    "en": "✨ The Sacred Aura burns {alvo}: {dano} holy damage.",
+    "pt": "✨ A Aura Sagrada queima {alvo}: {dano} de dano sagrado."
+  },
   "narracao.golpe_e_sumico": {
     "en": "🌑 {heroi} strikes and vanishes into the shadows.",
     "pt": "🌑 {heroi} golpeia e some nas sombras."
