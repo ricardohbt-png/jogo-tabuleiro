@@ -1022,6 +1022,10 @@ window.LANG_MONSTROS = {
     "en": "5-square aura for 7 rounds: undead under its command gain +4 to hit, +2 AC and +2 damage.",
     "pt": "Aura de 5 casas por 7 rodadas: os mortos-vivos sob seu comando têm +4 no acerto, +2 na CA e +2 no dano."
   },
+  "cat.texto.aura_de_devocao_b9bf51": {
+    "en": "Aura of Devotion",
+    "pt": "Aura de Devoção"
+  },
   "cat.texto.aura_escaldante_4f5bc6": {
     "en": "Scorching Aura",
     "pt": "Aura Escaldante"
@@ -1246,6 +1250,10 @@ window.LANG_MONSTROS = {
     "en": "With Heroic Song active, the taunted enemy loses its special abilities and spells.",
     "pt": "Com a Canção Heroica ativa, o inimigo provocado perde as habilidades especiais e as magias."
   },
+  "cat.texto.com_a_regeneracao_ativa_voce_e_o_c3afc5": {
+    "en": "While Regeneration is active, you and allies in its radius gain +1 AC and saves.",
+    "pt": "Com a Regeneração ativa, você e os aliados no raio dela ganham +1 na CA e nos testes de resistência."
+  },
   "cat.texto.com_guerreiro_da_luz_e_golpe_sag_692d62": {
     "en": "With Warrior of Light and Holy Strike active, a melee hit bursts with light and harms the other enemies next to the target: 1d8 with accuracy and damage at +1, 2d8 with both at +2.",
     "pt": "Com Guerreiro da Luz e Golpe Sagrado ativos, o acerto corpo a corpo explode em luz e fere os outros inimigos encostados no alvo: 1d8 com acerto e dano em +1, 2d8 com os dois em +2."
@@ -1261,6 +1269,10 @@ window.LANG_MONSTROS = {
   "cat.texto.com_o_alfa_e_outros_lobos_vivos_7422ea": {
     "en": "With the Alpha and other living, active wolves in the same room, each wolf gains +1 to attack and damage for every other wolf. Stacks with Pack Hunting.",
     "pt": "Com o Alfa e outros lobos vivos e ativos na mesma sala, cada lobo recebe +1 no ataque e no dano por cada outro lobo. Soma com Caça em Bando."
+  },
+  "cat.texto.com_o_protetor_e_o_guerreiro_da_c21372": {
+    "en": "With Protector and Warrior of Light active, the protected ally gains +1 in each attribute of your light.",
+    "pt": "Com o Protetor e o Guerreiro da Luz ativos, o protegido recebe +1 em cada atributo da sua luz."
   },
   "cat.texto.com_os_4_atributos_do_guerreiro_678b35": {
     "en": "With all 4 Warrior of Light attributes active, a light reveals hidden enemies within 3 squares and dazzles adjacent ones: -1 to hit with all at +1, -2 with all at +2.",
@@ -2298,6 +2310,10 @@ window.LANG_MONSTROS = {
     "en": "Solar Judgement",
     "pt": "Juízo Solar"
   },
+  "cat.texto.juramento_de_vinganca_5c3025": {
+    "en": "Oath of Vengeance",
+    "pt": "Juramento de Vingança"
+  },
   "cat.texto.lanca_curta_a2f425": {
     "en": "Short Spear",
     "pt": "Lança Curta"
@@ -2642,6 +2658,14 @@ window.LANG_MONSTROS = {
     "en": "Pack Leader",
     "pt": "Líder da Matilha"
   },
+  "cat.texto.luz_compartilhada_9c1bcd": {
+    "en": "Shared Light",
+    "pt": "Luz Compartilhada"
+  },
+  "cat.texto.luz_compartilhada_ii_b64c24": {
+    "en": "Shared Light II",
+    "pt": "Luz Compartilhada II"
+  },
   "cat.texto.machado_c7b94c": {
     "en": "Axe",
     "pt": "Machado"
@@ -2905,6 +2929,10 @@ window.LANG_MONSTROS = {
   "cat.texto.o_primeiro_ataque_ao_sair_das_so_00f9fd": {
     "en": "The first attack after leaving the shadows has advantage and deals +2d4 damage.",
     "pt": "O primeiro ataque ao sair das sombras tem vantagem e causa +2d4 de dano."
+  },
+  "cat.texto.o_protegido_recebe_o_mesmo_valor_30e849": {
+    "en": "The protected ally gains your full Warrior of Light values.",
+    "pt": "O protegido recebe o mesmo valor que você em cada atributo do Guerreiro da Luz."
   },
   "cat.texto.o_proximo_acerto_causa_1_25_o_da_68d93f": {
     "en": "The next hit deals 1.25× the raw damage. Cooldown: 4 rounds.",
@@ -3189,6 +3217,14 @@ window.LANG_MONSTROS = {
   "cat.texto.quem_acertar_a_criatura_com_um_a_fc36ce": {
     "en": "Anyone who hits the creature with a melee attack takes 1d8 lightning damage.",
     "pt": "Quem acertar a criatura com um ataque corpo a corpo sofre 1d8 de dano de eletricidade."
+  },
+  "cat.texto.quem_fere_o_aliado_que_voce_prot_1f776f": {
+    "en": "Whoever wounds the ally you protect is sworn: your next attack on it has advantage and +1d8 holy.",
+    "pt": "Quem fere o aliado que você protege fica jurado: seu próximo ataque nele tem vantagem e +1d8 sagrado."
+  },
+  "cat.texto.quem_voce_cura_pelas_maos_ganha_a0b097": {
+    "en": "Whoever you heal with Lay on Hands gains +2 to hit and damage this round and the next 2.",
+    "pt": "Quem você cura pelas Mãos ganha +2 no acerto e no dano nesta rodada e nas 2 seguintes."
   },
   "cat.texto.raio_congelante_1d48dc": {
     "en": "Ray of Frost",
@@ -3657,6 +3693,10 @@ window.LANG_MONSTROS = {
   "cat.texto.toque_corrosivo_6cf92d": {
     "en": "Corrosive Touch",
     "pt": "Toque Corrosivo"
+  },
+  "cat.texto.toque_da_bravura_79a8a2": {
+    "en": "Touch of Valor",
+    "pt": "Toque da Bravura"
   },
   "cat.texto.toque_putrefato_916311": {
     "en": "Rotting Touch",

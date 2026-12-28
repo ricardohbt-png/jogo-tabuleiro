@@ -15,6 +15,46 @@
 // os catálogos do cliente guardam descrição mais rica (card HTML com alcance e
 // efeito por rodada) que a frase curta do servidor. Ver aplicarCatalogo.
 window.LANG_INTERFACE = {
+  "ui.conta.bravura": {
+    "en": "valor",
+    "pt": "bravura"
+  },
+  "ui.paladino.luz_partilhada": {
+    "en": "Shared Light",
+    "pt": "Luz Compartilhada"
+  },
+  "ui.paladino.luz_partilhada_efeito": {
+    "en": "+{ataque} to hit, +{dano} damage, +{ca} AC, +{visao} sight",
+    "pt": "+{ataque} acerto, +{dano} dano, +{ca} CA, +{visao} visão"
+  },
+  "ui.paladino.devocao": {
+    "en": "Aura of Devotion",
+    "pt": "Aura de Devoção"
+  },
+  "ui.paladino.devocao_efeito": {
+    "en": "+1 AC and saving throws",
+    "pt": "+1 na CA e nos testes de resistência"
+  },
+  "ui.paladino.bravura": {
+    "en": "Touch of Valor",
+    "pt": "Toque da Bravura"
+  },
+  "ui.paladino.bravura_efeito": {
+    "en": "+2 to hit and damage",
+    "pt": "+2 no acerto e no dano"
+  },
+  "ui.paladino.juramento": {
+    "en": "Oath of Vengeance",
+    "pt": "Juramento de Vingança"
+  },
+  "ui.paladino.juramento_efeito": {
+    "en": "Advantage and +1d8 holy on {alvo}",
+    "pt": "Vantagem e +1d8 sagrado em {alvo}"
+  },
+  "dado.juramento": {
+    "en": "Oath of Vengeance",
+    "pt": "Juramento de Vingança"
+  },
   "dado.aura_sagrada": {
     "en": "Sacred Aura",
     "pt": "Aura Sagrada"

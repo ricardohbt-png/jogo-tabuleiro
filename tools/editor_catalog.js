@@ -10356,6 +10356,61 @@ window.EDITOR_CATALOG = {
       "guild_category": "especializacao"
     },
     {
+      "id": "guild_paladino_juramento_vinganca",
+      "source": "guilda",
+      "source_id": "paladino_juramento_vinganca",
+      "name": "Juramento de Vingança",
+      "icon": "✦",
+      "descricao": "Quem fere o aliado que você protege fica jurado: seu próximo ataque nele tem vantagem e +1d8 sagrado.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_paladino_aura_devocao",
+      "source": "guilda",
+      "source_id": "paladino_aura_devocao",
+      "name": "Aura de Devoção",
+      "icon": "✦",
+      "descricao": "Com a Regeneração ativa, você e os aliados no raio dela ganham +1 na CA e nos testes de resistência.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_paladino_toque_bravura",
+      "source": "guilda",
+      "source_id": "paladino_toque_bravura",
+      "name": "Toque da Bravura",
+      "icon": "✦",
+      "descricao": "Quem você cura pelas Mãos ganha +2 no acerto e no dano nesta rodada e nas 2 seguintes.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_paladino_luz_partilhada",
+      "source": "guilda",
+      "source_id": "paladino_luz_partilhada",
+      "name": "Luz Compartilhada",
+      "icon": "✦",
+      "descricao": "Com o Protetor e o Guerreiro da Luz ativos, o protegido recebe +1 em cada atributo da sua luz.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_paladino_luz_partilhada_2",
+      "source": "guilda",
+      "source_id": "paladino_luz_partilhada_2",
+      "name": "Luz Compartilhada II",
+      "icon": "✦",
+      "descricao": "O protegido recebe o mesmo valor que você em cada atributo do Guerreiro da Luz.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "guild_clerigo_elemental_2",
       "source": "guilda",
       "source_id": "clerigo_elemental_2",

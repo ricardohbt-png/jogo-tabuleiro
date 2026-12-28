@@ -1174,6 +1174,46 @@ window.LANG_CATALOGO = {
     "en": "Elemental Communion",
     "pt": "Comunhão Elemental"
   },
+  "cat.guilda.paladino_juramento_vinganca.desc": {
+    "en": "Whoever wounds the ally you protect is sworn: your next attack on it has advantage and +1d8 holy.",
+    "pt": "Quem fere o aliado que você protege fica jurado: seu próximo ataque nele tem vantagem e +1d8 sagrado."
+  },
+  "cat.guilda.paladino_juramento_vinganca.nome": {
+    "en": "Oath of Vengeance",
+    "pt": "Juramento de Vingança"
+  },
+  "cat.guilda.paladino_aura_devocao.desc": {
+    "en": "While Regeneration is active, you and allies in its radius gain +1 AC and saves.",
+    "pt": "Com a Regeneração ativa, você e os aliados no raio dela ganham +1 na CA e nos testes de resistência."
+  },
+  "cat.guilda.paladino_aura_devocao.nome": {
+    "en": "Aura of Devotion",
+    "pt": "Aura de Devoção"
+  },
+  "cat.guilda.paladino_toque_bravura.desc": {
+    "en": "Whoever you heal with Lay on Hands gains +2 to hit and damage this round and the next 2.",
+    "pt": "Quem você cura pelas Mãos ganha +2 no acerto e no dano nesta rodada e nas 2 seguintes."
+  },
+  "cat.guilda.paladino_toque_bravura.nome": {
+    "en": "Touch of Valor",
+    "pt": "Toque da Bravura"
+  },
+  "cat.guilda.paladino_luz_partilhada.desc": {
+    "en": "With Protector and Warrior of Light active, the protected ally gains +1 in each attribute of your light.",
+    "pt": "Com o Protetor e o Guerreiro da Luz ativos, o protegido recebe +1 em cada atributo da sua luz."
+  },
+  "cat.guilda.paladino_luz_partilhada.nome": {
+    "en": "Shared Light",
+    "pt": "Luz Compartilhada"
+  },
+  "cat.guilda.paladino_luz_partilhada_2.desc": {
+    "en": "The protected ally gains your full Warrior of Light values.",
+    "pt": "O protegido recebe o mesmo valor que você em cada atributo do Guerreiro da Luz."
+  },
+  "cat.guilda.paladino_luz_partilhada_2.nome": {
+    "en": "Shared Light II",
+    "pt": "Luz Compartilhada II"
+  },
   "cat.guilda.guerreiro_mestre_combate.desc": {
     "en": "Lets you arm all THREE abilities in the same turn. After a Berserker Rage kill, you may redirect the remaining attacks once to an adjacent enemy within weapon range.",
     "pt": "Permite armar as TRÊS habilidades no mesmo turno. Ao matar com Fúria Berserker, pode redirecionar uma vez os ataques restantes para um inimigo adjacente no alcance da arma."

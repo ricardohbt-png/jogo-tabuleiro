@@ -95,6 +95,11 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   clerigo_aura_sagrada: 'assets/habilidades/cura.png',
   clerigo_aura_sagrada_2: 'assets/habilidades/cura.png',
   clerigo_comunhao_elemental: 'assets/habilidades/cura.png',
+  paladino_juramento_vinganca: 'assets/habilidades/cura.png',
+  paladino_aura_devocao: 'assets/habilidades/cura.png',
+  paladino_toque_bravura: 'assets/habilidades/cura.png',
+  paladino_luz_partilhada: 'assets/habilidades/cura.png',
+  paladino_luz_partilhada_2: 'assets/habilidades/cura.png',
   guerreiro_triunfo: 'assets/habilidades/furia_berserker.png',
   guerreiro_impeto_carrasco: 'assets/habilidades/golpe_devastador.png',
   guerreiro_furia_3: 'assets/habilidades/furia_berserker.png',
@@ -9653,6 +9658,11 @@ function _sincronizarComando3D(fig, raio){
   fig.userData.comandoFx = grupo;
 }
 
+// Quanta luz sagrada envolve o peão: 1 tênue, 2 pleno.
+function _luzDoPeao(p){
+  return Math.max(Number(p.esplendor_celestial) || 0, Number(p.luz_partilhada) || 0);
+}
+
 function _desenharEsplendorPeao2D(ctx, cx, baseY, larg, now, nivel){
   const pleno = nivel >= 2;
   const pulso = 0.5 + 0.5 * Math.sin(now * 0.0032);
@@ -15090,8 +15100,9 @@ function renderMap(state){
     if(_poseQueda2D) ctx.restore();
     if(_playerVortexPreso) ctx.restore();
     if(p.comando_mortos) _desenharComando2D(ctx, cx, cy, CELL, p.comando_mortos.raio);
-    if(Number(p.esplendor_celestial) > 0 && !_invisP)
-      _desenharEsplendorPeao2D(ctx, cx, cy + CELL * 0.36, CELL * 0.8, performance.now(), Number(p.esplendor_celestial));
+    // Esplendor do paladino ou a Luz Compartilhada no protegido (brilho mais forte no II).
+    if(_luzDoPeao(p) > 0 && !_invisP)
+      _desenharEsplendorPeao2D(ctx, cx, cy + CELL * 0.36, CELL * 0.8, performance.now(), _luzDoPeao(p));
     if(!_invisP)
       _desenharGracaPeao2D(ctx, cx, cy - CELL * 0.1, CELL * 0.8, performance.now(), p.id, Number(p.graca_escudo) || 0);
     if(!_invisP && Number(p.sede_batalha) > 0)
@@ -35304,6 +35315,13 @@ function _modificadoresTemporariosStatus(p){
   // O texto de cada linha vem de `painel` (as chaves que o painel já usava) ou, sem ele, do
   // ícone, nome e efeito do tooltip.
   const conds = new Map(GS.condicoesDe(p, false, state).map(c => [c.id, c]));
+  const partilha = p.luz_partilhada_bonus || {};
+  if(Object.keys(partilha).length) addRestante('🌟 ' + t('ui.paladino.luz_partilhada'),
+    t('ui.paladino.luz_partilhada_efeito', {ataque: partilha.ataque || 0, dano: partilha.dano || 0, ca: partilha.ca || 0, visao: partilha.visao || 0}));
+  if(p.aura_devocao) addRestante('🕊️ ' + t('ui.paladino.devocao'), t('ui.paladino.devocao_efeito'));
+  if(p.bravura_rodadas) addRestante('🔥 ' + t('ui.paladino.bravura'), t('ui.paladino.bravura_efeito'), p.bravura_rodadas);
+  if(p.juramento_contra) addRestante('🗡️ ' + t('ui.paladino.juramento'),
+    t('ui.paladino.juramento_efeito', {alvo: p.juramento_contra}));
   const cmd = p.comando_mortos;
   if(cmd) addRestante('⚔️ ' + t('ui.comando.nome'),
     t('ui.comando.efeito', {acerto: cmd.acerto, ca: cmd.ca, dano: cmd.dano}), cmd.rodadas);
@@ -58117,7 +58135,7 @@ function renderMap3D(state){
     _sincronizarPeaoHeroi3D(_figInvis, isCur, (_facingPreview && _facingPreview.pid === p.id) ? _facingPreview.f : p.facing, !!pSel);
     // Metamorfoseado: a direção mora no modelo de monstro, como num monstro.
     if(formaVisual) _setMonsterMeshFacing3D(_figInvis, p.facing);
-    _sincronizarEsplendor3D(_figInvis, Number(p.esplendor_celestial) || 0);
+    _sincronizarEsplendor3D(_figInvis, _luzDoPeao(p));
     _sincronizarComando3D(_figInvis, Number(p.comando_mortos?.raio) || 0);
     _sincronizarGraca3D(_figInvis, p.id, Number(p.graca_escudo) || 0);
     _sincronizarImpeto3D(_figInvis, Number(p.impeto_dano) || 0);

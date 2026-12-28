@@ -2025,6 +2025,10 @@ Especializações do Mago para os mortos-vivos: `mago_legiao_1/2` (200/300, req 
 
 `clerigo_aura_sagrada` (300, req Massa II) e `_2` (250): a Cura em Massa causa 1d8 (2d8) sagrado aos monstros mortos-vivos no raio e à vista, sem teste (`_aura_sagrada`; o dobro contra mortos-vivos vem de `_apply_damage_types`). `clerigo_comunhao_elemental` (300, req Segundo Elemental): a Cura em Massa cura os próprios elementais e, com dois, cada um volta a custar 1 (`_unidades_manutencao_animados(vivos, p)`). Teste: `python -X utf8 tools/test_aura_sagrada.py`.
 
+### Paladino: Juramento, Devoção, Bravura e Luz Compartilhada (2026-12-27)
+
+`paladino_juramento_vinganca` (300, req Defensor II): ataque que fere o protegido jura o monstro por `JURAMENTO_RODADAS`; o próximo acerto principal nele tem vantagem e +1d8 sagrado. `paladino_aura_devocao` (250, req Regen II): +1 CA e testes no raio da Regeneração, inclusive o paladino. `paladino_toque_bravura` (250, req Cura II): Imposição que cura dá +2 acerto e dano. `paladino_luz_partilhada` (300, req Defensor II e Luz II) e `_2` (250): o protegido recebe o Guerreiro da Luz (+1 / valor inteiro) enquanto os dois poderes estão ligados, em qualquer ordem (`_luz_partilhada`, derivado). **Bônus de Guerreiro da Luz: leia por `_gl_bonus(p, atributo)`.** Teste: `python -X utf8 tools/test_paladino_luz.py`.
+
 ## Visão Geral
 
 ### Rumores (2026-12-18)
