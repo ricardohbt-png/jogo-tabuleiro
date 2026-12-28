@@ -7035,6 +7035,10 @@ window.LANG_INTERFACE = {
     "en": "❌ No poisons in the inventory",
     "pt": "❌ Sem venenos no inventário"
   },
+  "ui.armadilha.com_veneno": {
+    "en": "with poison",
+    "pt": "com veneno"
+  },
   "ui.ladino.veneno_opcional": {
     "en": "☠️ Poison optional",
     "pt": "☠️ Veneno opcional"

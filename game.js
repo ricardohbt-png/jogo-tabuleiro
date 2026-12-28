@@ -22839,6 +22839,7 @@ function abrirPainelCriarArmadilha(){
             </div>
             <div style="color:#8a7a5a; font-size:9px; line-height:1.5;">${arm.desc}</div>
             ${!desbloqueada ? `<div style="color:#ff851b; font-size:9px; margin-top:3px;">${t('ui.ladino.compre_formula')}</div>` : ''}
+            ${pode && arm.permite_veneno && venenos.length ? `<button type="button" onclick="event.stopPropagation(); escolherVenenoArmadilha('${arm.id}')" style="margin-top:6px; padding:4px 10px; cursor:pointer; font-family:'Cinzel',serif; font-size:10px; background:${sel ? 'rgba(150,0,200,0.18)' : 'transparent'}; border:1px solid #9900cc; color:#d59cff;">☠️ ${t('ui.armadilha.com_veneno')}</button>` : ''}
             ${desbloqueada && escolheVeneno ? `<div style="color:${arm.requer_veneno && !venenos.length ? '#ff4136' : '#9900cc'}; font-size:9px; margin-top:3px;">${arm.requer_veneno ? t(venenos.length>0?'ui.ladino.requer_veneno_ok':'ui.ladino.requer_veneno_falta') : t('ui.ladino.veneno_opcional')}</div>` : ''}
           </div>`;
       }).join('')}
@@ -22867,18 +22868,19 @@ function abrirPainelCriarArmadilha(){
   renderPainel();
   document.body.appendChild(painel);
 
-  // Um clique: fecha o quadro e liga a mira no mapa. Armadilha de veneno (obrigatório
-  // ou opcional) abre antes a lista de venenos, e o clique no veneno (ou em "Sem
-  // veneno") é que posiciona.
+  // Um clique: fecha o quadro e liga a mira no mapa. Só o veneno OBRIGATÓRIO abre
+  // antes a lista; o opcional posiciona direto e tem o botão "com veneno".
   function posicionar(tipoId, vid){
     document.getElementById('painel-armadilha')?.remove();
     _ativarModoPlacementArmadilha(tipoId, vid || null, escolheModo ? modoAcao : null);
   }
   window.selecionarArmadilha = function(id){
     const arm = ARMADILHAS_LUCCAS.find(a => a.id === id);
-    if(!(arm?.requer_veneno || arm?.permite_veneno)){ posicionar(id, null); return; }
-    selecionada = (selecionada === id ? null : id); veneno_id = null; renderPainel();
+    if(!arm?.requer_veneno){ posicionar(id, null); return; }
+    escolherVeneno(id);
   };
+  function escolherVeneno(id){ selecionada = (selecionada === id ? null : id); veneno_id = null; renderPainel(); }
+  window.escolherVenenoArmadilha = escolherVeneno;
   window.selecionarVenenoPara = function(vid){
     if(!selecionada) return;
     const arm = ARMADILHAS_LUCCAS.find(a => a.id === selecionada);
