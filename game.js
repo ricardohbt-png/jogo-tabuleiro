@@ -58010,7 +58010,7 @@ function renderMap3D(state){
       (p.animados||[]).map(a => [a.id, a.pos, a.vida_atual, a.tipo, a.image, a.porte, a.size, a.oriented, a.facing])]),
     state.monsters.map(m => [m.id, m.type, m.pos, m.hp, m.image, _monstroOcultadoParaJogador(m), !!m.metamorfose_ativa, m.metamorfose_forma_type, m.vscale, m.size, !!m.oriented, !!m.fill_footprint_3d, m.facing, _queimando(m), _estaParalisado(m),
     m.acido_residual > 0, (m.efeitos_veneno||[]).length > 0, !!m.petrificado, m.altura,
-    !!(m.provocado && Number(m.provocado_turnos) > 0), !!m.procurando, m.comando_mortos?.raio]),
+    !!(m.provocado && Number(m.provocado_turnos) > 0), m.comando_mortos?.raio, !!m.procurando]),
     GS.refensNoMapa(state).map(pr => [pr.id, pr.pos, pr.freed, pr.image, pr.model3d]), _prisSel,
     state.corpses || [],
     state.hero_corpses || [],
