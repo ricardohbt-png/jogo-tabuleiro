@@ -9430,6 +9430,10 @@ window.LANG_INTERFACE = {
     "en": "Free action. Multiplies the spell's damage by {mult}.",
     "pt": "Ação livre. Multiplica o dano da magia por {mult}."
   },
+  "ui.metamagia.limite_armadas": {
+    "en": "Metamagic limit reached ({n}). Disarm one first; Arcane Weaving lets you combine more.",
+    "pt": "Limite de metamagias armadas ({n}). Desarme uma antes; a Tecelagem Arcana permite combinar."
+  },
   "ui.metamagia.tecelagem_so_turno": {
     "en": "Arcane Weaving can only be prepared on the mage's turn.",
     "pt": "Tecelagem Arcana só pode ser preparada no turno do mago."

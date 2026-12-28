@@ -2023,6 +2023,10 @@ Passivas da Guilda para todas as classes. `segundo_folego` (250): +`FOLEGO_GANHO
 
 Especializações do Mago para os mortos-vivos: `mago_legiao_1/2` (200/300, req Reviver III): +2 slots cada. `mago_dominio_1/2` (200/250, req Senhor da Morte): +10/+20% na chance e, no II, −10 de risco hostil (`_chance_senhor_da_morte`). `mago_pacto_1/2` (200/300, req Reviver II): −2/−3 na manutenção **total**, só de mortos-vivos, nunca abaixo de 1 por rodada. **Comandante dos Mortos** é ativado (botão do mago, ação bônus, mensagem `comandante_mortos`): aura que anda com o mago (`COMANDANTE_NIVEIS`): I (200, sem requisito) +2 acerto, raio 3, 5 rodadas, 4🍖/4💧; II (250, req I e Reviver II) +3 e +2 CA, raio 4, 6 rodadas, 6/6; III (300, req II) +4, +2 CA e +2 dano, raio 5, 7 rodadas, 8/8. Vale se o servo está no raio na hora do ataque; acaba se o mago morre ou sai; o `game_state` leva `comando_mortos` e `animados[].comando`. Nada vale para elementais. **Monstros:** nenhum nativo nasce com a habilidade; o autor marca no Editor de criaturas `comandante_dos_mortos`, `_2` ou `_3` (biblioteca `_base_ability_library`), com usos por dia e recarga (`COMANDANTE_HABILIDADES`). A aura vale para monstros mortos-vivos e servos que ele dominou; qualquer IA usa no começo do turno quando há um no raio, e o Mestre Manual ativa na barra (`_comandar_mortos_monstro`). **Caminho novo de ataque de ou contra servo: some `_comandante_bonus`/`_comandante_dano`/`_comandante_ca`.** Teste: `python -X utf8 tools/test_legiao_mago.py`.
 
+### Metamagia só combina com Tecelagem, já ao armar (2026-12-28)
+
+Armar uma metamagia acima de `_teto_metamagia` é recusado em `_toggle_metamagia` (e no cliente, antes de acender o botão); antes o excesso ficava aceso e o `handle_magia` o descartava. Teste: `tools/test_metamagia_limite.py` e `tools/test_metamagia_limite_cliente.js`.
+
 ### Guerreiro: as melhorias são "II" (2026-12-28)
 
 Os nomes exibidos de `guerreiro_mira_3`, `guerreiro_golpe_3` e `guerreiro_furia_3` são Mira Certeira II, Golpe Devastador II e Fúria Berserker II; **os ids continuam com `_3`** (saves e requisitos). Onde este arquivo diz Mira/Golpe/Fúria "III", é essa melhoria. O Golpe inicial é ×1,5 e o texto diz isso. **Recargas:** Golpe II = 7 rodadas (base 5); Fúria II com os 3 ataques = 15 (com 2 ataques, 10). Teste: `tools/test_guerreiro_nomes_ii.py`.
@@ -2056,6 +2060,10 @@ A janela da Guilda tem abas: **Minha árvore** (especializações exclusivas da 
 ### Cartões dos heróis no mapa da cidade ficam na tela (2026-12-28)
 
 Os cartões arrastáveis da cidade (`cityHeroCardOffsets`) são limitados à parte visível do mapa (`_limitarCartaoCidade`) no arrasto, a cada desenho e quando a tela muda de tamanho; um cartão salvo fora da tela volta sozinho. Teste: `node tools/test_cartoes_cidade_na_tela.js`.
+
+### Técnicas que repetiam as metamagias do Mago (2026-12-28)
+
+`tec_ex_aprimorar_magia`, `tec_ex_estender_magia` e `tec_ex_empoderar_magia` passaram a ser só do Clérigo (o Mago já tem Aprimorar, Estender e Fortalecer). Ficha de Mago que as tinha perde a técnica e recebe o preço de volta ao carregar (`_devolver_tecnicas_repetidas`). Teste: `python -X utf8 tools/test_mago_sem_tecnicas_repetidas.py`.
 
 ## Visão Geral
 

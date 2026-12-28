@@ -46,7 +46,7 @@ async def main():
     for pid_ in ("h", "c", "w"): r.players[pid_]["gold"] = 1000
     r._errs.clear()
     await r.handle_guild_buy("h", "tec_ex_aprimorar_magia")
-    check("mago compra técnica exclusiva", "tec_ex_aprimorar_magia" in mago["guild_owned"]["tecnicas"])
+    check("mago não compra a técnica que repete a metamagia", "tec_ex_aprimorar_magia" not in mago["guild_owned"]["tecnicas"])
     r._errs.clear()
     await r.handle_guild_buy("c", "tec_ex_aprimorar_magia")
     check("clérigo compra a mesma técnica", "tec_ex_aprimorar_magia" in clerigo["guild_owned"]["tecnicas"])
@@ -56,10 +56,9 @@ async def main():
     check("guerreiro recebe erro de classe", any("classe" in e.lower() for e in r._errs))
     ids_mage = [i["id"] for i in S.guild_items_for_class("mage")]
     ids_warr = [i["id"] for i in S.guild_items_for_class("warrior")]
-    check("catálogo do mago inclui as 7 exclusivas",
-          all(f"tec_ex_{n}" in ids_mage for n in
-              ["aprimorar_magia", "estender_magia", "canalizacao_arcana", "empoderar_magia",
-               "magia_geminada", "canalizacao_perfeita", "magia_acelerada"]))
+    check("catálogo do mago tem as 4 que não repetem as metamagias",
+          {i for i in ids_mage if i.startswith("tec_ex_")} == {f"tec_ex_{n}" for n in
+              ("canalizacao_arcana", "magia_geminada", "canalizacao_perfeita", "magia_acelerada")})
     check("catálogo do guerreiro NÃO inclui nenhuma exclusiva",
           not any(i.startswith("tec_ex_") for i in ids_warr))
 
@@ -112,7 +111,8 @@ async def main():
         check(f"{tid} recarga {rec}", it and it["recarga_rodadas"] == rec)
         check(f"{tid} preco {preco}", it and it["preco"] == preco)
         check(f"{tid} custo {cf}/{cs}", it and it["custo_fome"] == cf and it["custo_sede"] == cs)
-        check(f"{tid} classe = [mage, cleric]", it and set(it["classe"]) == {"mage", "cleric"})
+        classes = {"cleric"} if tid in S.TECNICAS_REPETIDAS_DO_MAGO else {"mage", "cleric"}
+        check(f"{tid} classe {sorted(classes)}", it and set(it["classe"]) == classes)
         check(f"{tid} exclusiva=True", it and it["exclusiva"] is True)
     check("magia_geminada tem alvo qualquer_vivo",
           S.guild_item("tec_ex_magia_geminada").get("alvo") == "qualquer_vivo")

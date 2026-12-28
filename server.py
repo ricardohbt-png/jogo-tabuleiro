@@ -4889,7 +4889,7 @@ GUILD_CATALOG = {
     # â”€â”€ TÃ©cnicas Exclusivas (Fase 3) â€” Mago/ClÃ©rigo, slot tecnica_exclusiva â”€â”€
     "tec_ex_aprimorar_magia": {
         "id": "tec_ex_aprimorar_magia", "categoria": "tecnica",
-        "classe": ["mage", "cleric"], "exclusiva": True,
+        "classe": ["cleric"], "exclusiva": True,
         "linha": None, "nivel": None, "requer": None,
         "preco": 180, "custo_fome": 2, "custo_sede": 2, "recarga_rodadas": 5,
         "nome": "Aprimorar Magia", "icon": "🎯",
@@ -4899,7 +4899,7 @@ GUILD_CATALOG = {
     },
     "tec_ex_estender_magia": {
         "id": "tec_ex_estender_magia", "categoria": "tecnica",
-        "classe": ["mage", "cleric"], "exclusiva": True,
+        "classe": ["cleric"], "exclusiva": True,
         "linha": None, "nivel": None, "requer": None,
         "preco": 180, "custo_fome": 2, "custo_sede": 2, "recarga_rodadas": 5,
         "nome": "Estender Magia", "icon": "⏱️",
@@ -4918,7 +4918,7 @@ GUILD_CATALOG = {
     },
     "tec_ex_empoderar_magia": {
         "id": "tec_ex_empoderar_magia", "categoria": "tecnica",
-        "classe": ["mage", "cleric"], "exclusiva": True,
+        "classe": ["cleric"], "exclusiva": True,
         "linha": None, "nivel": None, "requer": None,
         "preco": 280, "custo_fome": 4, "custo_sede": 4, "recarga_rodadas": 8,
         "nome": "Empoderar Magia", "icon": "💥",
@@ -5488,6 +5488,29 @@ def _guild_classe_ok(item_classe, class_id):
     if isinstance(item_classe, (list, tuple, set)):
         return class_id in item_classe
     return item_classe == class_id
+
+# O Mago já nasce com Aprimorar, Estender e Fortalecer (metamagias): as técnicas
+# equivalentes são só do Clérigo. Quem as comprou quando eram dos dois recebe o ouro.
+TECNICAS_REPETIDAS_DO_MAGO = ("tec_ex_aprimorar_magia", "tec_ex_estender_magia",
+                              "tec_ex_empoderar_magia")
+
+def _devolver_tecnicas_repetidas(player):
+    """Tira do Mago as técnicas repetidas e devolve o preço. Só mexe em quem
+    ainda as tem, então chamar de novo não paga duas vezes."""
+    if player.get("class_id") != "mage":
+        return []
+    donas = (player.get("guild_owned") or {}).get("tecnicas") or []
+    saem = [t for t in TECNICAS_REPETIDAS_DO_MAGO if t in donas]
+    for tid in saem:
+        donas.remove(tid)
+        player["gold"] = int(player.get("gold", 0) or 0) + GUILD_CATALOG[tid]["preco"]
+        player.get("technique_pending", {}).pop(tid, None)
+    if saem:
+        equip = player.get("guild_equip") or {}
+        equip["tecnicas"] = [None if t in saem else t for t in equip.get("tecnicas", [None])]
+        if equip.get("tecnica") in saem:
+            equip["tecnica"] = None
+    return saem
 
 def guild_items_for_class(class_id):
     """Itens do catálogo disponíveis para uma classe (cópias para envio)."""
@@ -18570,6 +18593,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # reintroduziria o vazamento entre jogos que a Fase 1 eliminou.
         else:
             apply_guild_save(novo)   # jogo sem savegame (fluxo antigo)
+        if _devolver_tecnicas_repetidas(novo) and self.savegame is None:
+            write_guild_save(novo)   # senão a próxima partida devolveria de novo
         # Magias de teste de 4º círculo (ver MAGIAS_TESTE_AUTO): entram além
         # das 2 do lobby, inclusive numa ficha antiga que não as tenha.
         for mid_auto in MAGIAS_TESTE_AUTO.get(novo.get("class_id"), ()):
@@ -36723,6 +36748,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if p.get("class_id") != "mage":
             await self.send_to(pid, {"type": "error", "msg": T("erro.apenas_pedro_pode_usar_habilidade", habilidade=nome)}); return
         novo = not p.get(flag)
+        # Sem Tecelagem Arcana só uma fica armada: recusar aqui, e não só no lançamento.
+        if novo:
+            teto = self._teto_metamagia(p)
+            armadas = sum(1 for f in ("aprimorar_ativo", "estender_ativo", "fortalecer_ativo") if p.get(f))
+            if armadas >= teto:
+                await self.send_to(pid, {"type": "error", "msg": T("erro.limite_de_metamagias_armadas", n=teto)}); return
         p[flag] = novo
         await self.gm_say(T("narracao.arma_a_armadilha" if novo else "narracao.desarma_a_armadilha",
                             icone=icone, heroi=p["name"], nome=nome))
@@ -38950,6 +38981,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 p.clear()
                 p.update(ficha)
                 p.update(manter)
+                _devolver_tecnicas_repetidas(p)
                 # A foto pode tê-lo guardado fora do tabuleiro: ausente numa
                 # retomada anterior (casa em _pos_retomada) ou caído na sessão
                 # passada. Presente agora, ele joga.
@@ -38965,6 +38997,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # Ausente: igual a quem caiu (handle_disconnect_em_jogo), lembrando
             # a casa onde estava para voltar a ela.
             p = dict(ficha, id=ausentes[cid], connected=False)
+            _devolver_tecnicas_repetidas(p)
             if (not p.get("fora_masmorra") and p.get("alive")
                     and list(p.get("pos") or [-1, -1]) != [-1, -1]):
                 p["_pos_retomada"] = list(p["pos"])

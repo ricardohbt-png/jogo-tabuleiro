@@ -36646,7 +36646,9 @@ function _habilidadeSustentadaAtiva(player, skillId){
 // fluxo manual normal do grimório.
 function _armarMetamagiasDoMenu(mago, skillIds){
   const desejadas = new Set(skillIds);
-  for(const skillId of MODIFICADORES_METAMAGIA){
+  // Desarmes primeiro: o servidor recusa armar acima do limite da Tecelagem.
+  const ordem = [...MODIFICADORES_METAMAGIA].sort((a, b) => desejadas.has(a) - desejadas.has(b));
+  for(const skillId of ordem){
     const flag = _flagModificadorMagia(skillId);
     const novo = desejadas.has(skillId);
     if(!!mago[flag] !== novo){
@@ -36905,6 +36907,10 @@ function ativarHabilidadeDoMenu(skillId){
     // clique ou até a magia ser lançada.
     const flag = _flagModificadorMagia(skillId);
     const estavaAtivo = !!me[flag];
+    const teto = GS.magoTecelagemCap ? GS.magoTecelagemCap() : 1;
+    if(!estavaAtivo && MODIFICADORES_METAMAGIA.filter(id => _modificadorMagiaAtivo(me, id)).length >= teto){
+      toast(t('ui.metamagia.limite_armadas', {n:teto}), 'var(--gold)'); return;
+    }
     me[flag] = !me[flag];
     if(estavaAtivo) _removerEfeitoVisualLocal(skillId);
     else _registrarEfeitoVisualLocal(skillId, 'skill');

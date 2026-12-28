@@ -1645,6 +1645,10 @@ window.LANG_ERROS = {
     "en": "Not enough resources 🍖{fome} 💧{sede}.",
     "pt": "Recursos insuficientes 🍖{fome} 💧{sede}."
   },
+  "erro.limite_de_metamagias_armadas": {
+    "en": "Metamagic limit reached ({n}). Disarm one first; Arcane Weaving lets you combine more.",
+    "pt": "Limite de metamagias armadas ({n}). Desarme uma antes; a Tecelagem Arcana permite combinar."
+  },
   "erro.recursos_insuficientes_metamagia": {
     "en": "Not enough resources for metamagic 🍖-{fome} 💧-{sede}.",
     "pt": "Recursos insuficientes p/ metamagia 🍖-{fome} 💧-{sede}."
