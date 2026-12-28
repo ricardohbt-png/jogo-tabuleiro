@@ -31082,6 +31082,11 @@ function _barraLigarTip(el, titulo, corpoHTML){
   el.addEventListener('blur', _barraEsconderTip);
 }
 
+// Rodadas que faltam para a habilidade voltar: a marca do botão ou o "3r" do custo.
+function _rodadasDeRecarga(orig, custo){
+  if(Number(orig.dataset.recarga) > 0) return String(orig.dataset.recarga);
+  return orig.classList.contains('skill-cooldown') ? (custo.match(/(\d+)\s*r/) || [])[1] || null : null;
+}
 function _habilidadesEspelhadas(heroOverride = GS.me){
   const lista = document.getElementById('skills-list');
   if(!lista) return [];
@@ -31107,7 +31112,7 @@ function _habilidadesEspelhadas(heroOverride = GS.me){
     const emojiSeguro = _esc(emoji || '✦');
     const icone = (idIcone && ABILITY_ICON_ASSETS[idIcone]) ? abilityIconHtml(idIcone, emojiSeguro) : emojiSeguro;
     const custo = (orig.querySelector('.skill-cost')?.textContent || '').replace(/\s+/g, ' ').trim();
-    const rec = orig.classList.contains('skill-cooldown') ? (custo.match(/(\d+)\s*r/) || [])[1] : null;
+    const rec = _rodadasDeRecarga(orig, custo);
     out.push({orig, nome, icone, custo, alcance: Number(orig.dataset.alcance) || 0, areaRaio: Number(orig.dataset.areaRaio) || 0, desc: (orig.querySelector('.skill-desc')?.textContent || '').trim(),
       off: orig.disabled, ativa: orig.classList.contains('skill-active'), rec});
   }
@@ -32832,6 +32837,8 @@ function renderMyPanel(state){
       && (!emRecarga || selected);
     btn.className = 'skill-btn' + (selected ? ' skill-active' : '');
     btn.disabled = !podeMarcar;
+    // O custo do guerreiro não traz o "3r": o menu lê a recarga desta marca.
+    if(emRecarga) btn.dataset.recarga = emRecarga;
     btn.innerHTML = `
       <div class="skill-info">
         <div class="skill-name">${icon}${sk.name}${selected ? ` <small style="color:var(--gold);font-size:.65rem;">● ${t('ui.hud.armada')}</small>` : ''}</div>
