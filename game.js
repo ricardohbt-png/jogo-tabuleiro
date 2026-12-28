@@ -9646,14 +9646,20 @@ function _sincronizarComando3D(fig, raio){
   const T = window.THREE, lado = 2 * raio + 1;
   const grupo = new T.Group();
   grupo.userData.raio = raio;
-  const area = new T.Mesh(new T.PlaneGeometry(lado, lado).rotateX(-Math.PI / 2),
-    new T.MeshBasicMaterial({color: 0x9650dc, transparent: true, opacity: 0.08, depthWrite: false, side: T.DoubleSide}));
-  area.position.y = 0.236;
-  const m = lado / 2;
-  const borda = new T.Line(new T.BufferGeometry().setFromPoints(
-      [[-m, -m], [m, -m], [m, m], [-m, m], [-m, -m]].map(([x, z]) => new T.Vector3(x, 0.25, z))),
-    new T.LineBasicMaterial({color: 0xbe78ff, transparent: true, opacity: 0.85}));
-  grupo.add(area, borda);
+  // Acima do topo do piso (0,236): na mesma altura o chão encobre a aura.
+  const faixa = (larg, comp, x, z, y, opacidade, cor) => {
+    const m = new T.Mesh(new T.PlaneGeometry(larg, comp).rotateX(-Math.PI / 2),
+      new T.MeshBasicMaterial({color: cor, transparent: true, opacity: opacidade, depthWrite: false,
+                               side: T.DoubleSide, toneMapped: false}));
+    m.position.set(x, y, z); m.renderOrder = 70;
+    grupo.add(m);
+  };
+  const meio = lado / 2, esp = 0.09;
+  faixa(lado, lado, 0, 0, 0.245, 0.14, 0x8a3fd6);
+  for(const sinal of [-1, 1]){
+    faixa(lado, esp, 0, sinal * (meio - esp / 2), 0.252, 0.9, 0x9d4edd);
+    faixa(esp, lado, sinal * (meio - esp / 2), 0, 0.252, 0.9, 0x9d4edd);
+  }
   fig.add(grupo);
   fig.userData.comandoFx = grupo;
 }
@@ -22515,7 +22521,12 @@ function abrirPainelCriarArmadilha(){
   const me = GS.me;
   if(!me || me.class_id !== 'rogue') return;
   if(!_rogueMyTurn(me)){ toast(t('ui.hud.so_no_seu_turno'), 'var(--orange)'); return; }
-  if(me.action_done){ GS.adicionarLog(t('ui.hud.log_acao_principal_usada')); return; }
+  // Embusteiro: a 2ª armadilha e a da ação bônus não dependem da ação principal.
+  const embAgora = _embusteiroEstado(me);
+  const podeColocar = embAgora.tem
+    ? embAgora.postas < 2 && (embAgora.credito || !me.action_done || !me.bonus_action_used)
+    : !me.action_done;
+  if(!podeColocar){ GS.adicionarLog(t('ui.hud.log_acao_principal_usada')); return; }
 
   const ouro    = me.gold || 0;
   const venenos = _venenosNaBolsa(me);
@@ -57994,10 +58005,12 @@ function renderMap3D(state){
   const entitySig = JSON.stringify([
     state.players.map(p => [p.id, p.pos, p.altura, p.alive, p.color, p.class_id, p.pawn_override, !!p.metamorfose_ativa, p.metamorfose_forma_type, p.bau_engolido, p.fosso_oculto, !!p.invisivel_magico, !!p.petrificado, _estaParalisado(p), _invisibilidadeAnimAtiva(p.id), _queimando(p), Number(p.esplendor_celestial) || 0, Number(p.graca_escudo) || 0, Number(p.impeto_dano) || 0, Number(p.sede_batalha) || 0,
       p.acido_residual > 0, (p.efeitos_veneno||[]).length > 0,
+      // Brilhos de habilidade presos ao peão: sem eles aqui a cena não é redesenhada.
+      p.esplendor_celestial, p.luz_partilhada, p.comando_mortos?.raio, p.graca_escudo, p.impeto_dano, p.sede_batalha,
       (p.animados||[]).map(a => [a.id, a.pos, a.vida_atual, a.tipo, a.image, a.porte, a.size, a.oriented, a.facing])]),
     state.monsters.map(m => [m.id, m.type, m.pos, m.hp, m.image, _monstroOcultadoParaJogador(m), !!m.metamorfose_ativa, m.metamorfose_forma_type, m.vscale, m.size, !!m.oriented, !!m.fill_footprint_3d, m.facing, _queimando(m), _estaParalisado(m),
     m.acido_residual > 0, (m.efeitos_veneno||[]).length > 0, !!m.petrificado, m.altura,
-    !!(m.provocado && Number(m.provocado_turnos) > 0), !!m.procurando]),
+    !!(m.provocado && Number(m.provocado_turnos) > 0), m.comando_mortos?.raio, !!m.procurando]),
     GS.refensNoMapa(state).map(pr => [pr.id, pr.pos, pr.freed, pr.image, pr.model3d]), _prisSel,
     state.corpses || [],
     state.hero_corpses || [],

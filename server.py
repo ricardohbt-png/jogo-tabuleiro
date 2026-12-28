@@ -34812,9 +34812,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     if not requer:
                         continue
                     base = GUILD_CATALOG.get(requer)
+                    # O pré-requisito declarado vale, mesmo sendo de outra linha.
                     if (not base or base.get("categoria") != "especializacao"
-                            or (not (item.get("requer_tambem") or item.get("requer_outra_linha"))
-                                and base.get("linha") != item.get("linha"))
                             or not _guild_classe_ok(base.get("classe"), class_id)
                             or int(base.get("nivel", 0) or 0) > level):
                         return None, "Um pré-requisito da evolução da guilda não está disponível."
