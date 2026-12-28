@@ -3413,10 +3413,6 @@ window.LANG_INTERFACE = {
     "en": "None",
     "pt": "Nenhuma"
   },
-  "ui.ficha.nenhuma_exclusiva": {
-    "en": "— no exclusive —",
-    "pt": "— nenhuma exclusiva —"
-  },
   "ui.ficha.nenhuma_tecnica": {
     "en": "— no technique —",
     "pt": "— nenhuma técnica —"
@@ -3465,17 +3461,9 @@ window.LANG_INTERFACE = {
     "en": "📊 Status (S)",
     "pt": "📊 Status (S)"
   },
-  "ui.ficha.tecnica_exclusiva": {
-    "en": "✨ Exclusive Technique",
-    "pt": "✨ Técnica Exclusiva"
-  },
   "ui.ficha.tecnica_guilda": {
     "en": "⚔️ Guild Technique",
     "pt": "⚔️ Técnica da Guilda"
-  },
-  "ui.ficha.tecnica_guilda_n": {
-    "en": "Guild Technique {n}",
-    "pt": "Técnica da Guilda {n}"
   },
   "ui.ficha.ver_inventario": {
     "en": "View inventory",
@@ -3876,6 +3864,46 @@ window.LANG_INTERFACE = {
   "ui.habilidade.dica_detalhe": {
     "pt": "Passe o mouse (ou toque em ⓘ) para ler o que a habilidade faz. Borda verde: dá para usar agora.",
     "en": "Hover (or tap ⓘ) to read what a skill does. Green border: usable now."
+  },
+  "ui.habilidade.sec_espacos": {
+    "pt": "ESPAÇOS DE TÉCNICA",
+    "en": "TECHNIQUE SLOTS"
+  },
+  "ui.habilidade.espaco_vazio": {
+    "pt": "vazio",
+    "en": "empty"
+  },
+  "ui.habilidade.espaco_trancado": {
+    "pt": "nível {nivel}",
+    "en": "level {nivel}"
+  },
+  "ui.habilidade.retirar": {
+    "pt": "Retirar do espaço",
+    "en": "Remove from slot"
+  },
+  "ui.habilidade.dica_espacos": {
+    "pt": "Clique numa técnica para encaixar, ou arraste-a até um espaço. O ✕ retira.",
+    "en": "Click a technique to slot it, or drag it onto a slot. ✕ removes it."
+  },
+  "ui.habilidade.espacos_em_combate": {
+    "pt": "As técnicas só podem ser trocadas fora de combate.",
+    "en": "Techniques can only be swapped out of combat."
+  },
+  "ui.habilidade.espacos_cheios": {
+    "pt": "Espaços cheios: retire uma técnica ou arraste por cima de um espaço.",
+    "en": "All slots are full: remove a technique or drag onto a slot."
+  },
+  "ui.ficha.trocar_tecnicas_no_h": {
+    "pt": "Para trocar, abra o menu de habilidades (H).",
+    "en": "To swap, open the abilities menu (H)."
+  },
+  "ui.arvore.exclusivas": {
+    "pt": "Técnicas exclusivas",
+    "en": "Exclusive techniques"
+  },
+  "ui.arvore.ocupa_espaco": {
+    "pt": "ocupa um espaço de técnica",
+    "en": "uses a technique slot"
   },
   "ui.guilda.comprar_preco": {
     "en": "Buy 🪙{preco}",

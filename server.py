@@ -20189,12 +20189,19 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self._persistir_guilda(p)
         await self.push_state_or_city()
 
+    def _combate_na_masmorra(self):
+        """Há inimigo atrás do grupo? Mesmo critério do cliente (_autoTurnCombatActive)."""
+        if (getattr(self, "test_combat", None) or {}).get("active"):
+            return True
+        return any(m.get("hp", 0) > 0 and (m.get("alertado") or self._monstro_procurando(m))
+                   for m in self.monsters.values())
+
     async def handle_guild_equip(self, pid, slot, item_id):
         """Equipa (ou desequipa, item_id=None) uma técnica da Guilda num slot.
         'tecnica' é genérico (todas as classes); 'tecnica_exclusiva' só mago/clérigo
         e só aceita item com exclusiva=True."""
-        if not self._em_cidade(pid):
-            await self.send_to(pid, {"type": "error", "msg": T("erro.so_e_possivel_equipar_tecnicas_na_cidade")})
+        if not self._em_cidade(pid) and (self.phase != "playing" or self._combate_na_masmorra()):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.tecnicas_so_fora_de_combate")})
             return
         p = self.players.get(pid)
         if not p:
@@ -20209,6 +20216,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error", "msg": T("erro.sua_classe_nao_tem_slot_de_tecnica_exclu")})
             return
         if item_id is None:   # desequipar
+            p.get("technique_pending", {}).pop(slots[slot], None)
             slots[slot] = None
             p["guild_equip"]["tecnica"] = slots[0] if slots else None
             # Guarda Máxima altera a CA derivada do escudo já vestido; recalcule
@@ -20236,6 +20244,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if False and slot == "tecnica" and item.get("exclusiva"):
             await self.send_to(pid, {"type": "error", "msg": T("erro.tecnica_exclusiva_vai_no_slot_exclusivo")})
             return
+        # Uma técnica ocupa um espaço só; a que sai do espaço é desarmada.
+        for i, atual in enumerate(slots):
+            if atual == item_id:
+                slots[i] = None
+        if slots[slot]:
+            p.get("technique_pending", {}).pop(slots[slot], None)
         slots[slot] = item_id
         p["guild_equip"]["tecnica"] = slots[0] if slots else None
         if p.get("gear"):

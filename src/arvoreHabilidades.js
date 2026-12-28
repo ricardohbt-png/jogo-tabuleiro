@@ -168,6 +168,12 @@
     return { colunas, fora: daArvore.filter(i => !postos.has(i.id)) };
   }
 
+  // Técnicas que só esta classe compra (a árvore só tem especializações).
+  function exclusivas(catalogo, classe) {
+    return catalogo.filter(i => i.categoria === 'tecnica' && i.classe && [].concat(i.classe).includes(classe))
+      .sort((a, b) => (a.recarga_rodadas || 0) - (b.recarga_rodadas || 0) || String(a.nome).localeCompare(String(b.nome)));
+  }
+
   function estado(item, tem, nivel) {
     if (tem.includes(item.id)) return 'comprada';
     if (requisitos(item).some(r => !tem.includes(r)) || (nivel || 1) < (item.nivel_min || 0)) return 'bloqueada';
@@ -182,7 +188,7 @@
 
   const abre = (catalogo, id) => catalogo.filter(i => requisitos(i).includes(id));
 
-  const api = { montar, familias, estado, caminho, cadeia, abre, indice, requisitos, colecao, CLASSES, GERAIS };
+  const api = { montar, exclusivas, familias, habilidadeDaColuna: id => HABILIDADE_DA_COLUNA[id], estado, caminho, cadeia, abre, indice, requisitos, colecao, CLASSES, GERAIS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.ArvoreHabilidades = api;
 })(typeof window !== 'undefined' ? window : this);
