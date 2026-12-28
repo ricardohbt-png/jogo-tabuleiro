@@ -99,7 +99,11 @@ class AbasTests(unittest.TestCase):
         grimorios = [i["id"] for i in S.SHOP_MERCHANT if i.get("effect") == "grimoire"]
         primeiro_mago = [g for g in grimorios if g.startswith("grimorio_")
                          and S.GRIMORIO[g[len("grimorio_"):]].get("circulo") == "primeiro"]
-        self.assertEqual(len(primeiro_mago), 10)
+        # Um grimório por magia de 1º círculo do Mago (sem número fixo de catálogo).
+        magias = {"grimorio_" + mid for mid, m in S.GRIMORIO.items()
+                  if m.get("circulo") == "primeiro" and "mage" in m.get("classe", [])
+                  and mid in S.GRIMORIO_IMPLEMENTADAS}
+        self.assertEqual(set(primeiro_mago), magias)
         # Os de 2º/3º círculos (Arcanus) e os Breviários de 2º/3º (Templo) não são do Mercador.
         for iid in primeiro_mago + ["bola_cristal_clarividencia"]:
             self.assertEqual(self.aba_de(iid), "grimorios", iid)

@@ -14797,6 +14797,14 @@ def escolhas_magias_teste(class_id, level):
     return escolhas
 
 # Magias cuja lÃ³gica jÃ¡ estÃ¡ implementada (as demais retornam "em desenvolvimento").
+# Magias que erguem esqueletos: quantos saem e quais fichas do bestiário.
+ERGUER_ESQUELETOS = {
+    "erguer_esqueletos": (2, {"humano": "esqueleto_humano", "animal": "esqueleto_animal"}),
+    "erguer_guerreiros_osseos": (2, {"besteiro": "esqueleto_humano_customizado", "armadurado": "skeleton"}),
+    "erguer_colosso_osseo": (1, {"grande": "esqueleto_animal_customizado"}),
+}
+ERGUIDO_PRECO = 20   # fome e sede para tornar um permanente (o mesmo do Animar Mortos)
+
 GRIMORIO_IMPLEMENTADAS = {"manto_escuridao", "visao_escuro",
                           "bola_fogo", "relampago", "raio_congelante",
                           "saciar", "criar_alimentos", "clarividencia", "raio_divino",
@@ -14807,6 +14815,7 @@ GRIMORIO_IMPLEMENTADAS = {"manto_escuridao", "visao_escuro",
                           "dominar_morto_vivo", "lentidao",
                           "invisibilidade", "regeneracao_magica", "jato_ar",
                           "velocidade", "protecao_energia", "conjurar_elemental",
+                          "erguer_esqueletos", "erguer_guerreiros_osseos", "erguer_colosso_osseo",
                           "silencio", "barreira_arcana", "contramagica", "voo",
                           "olhar_petrificante", "metamorfose", "chamado_inverno",
                           "desnutricao",
@@ -15191,6 +15200,24 @@ GRIMORIO = {
         "descricao": "Morto-vivo testa Vontade (bônus = ND) ao ser lançada e a cada rodada na "
                      "fase dos servos. Passar quebra o controle (volta hostil); 3 falhas seguidas "
                      "= controle permanente. Slot único. Não conta para Animar Mortos.",
+    },
+    "erguer_esqueletos": {
+        "id": "erguer_esqueletos", "nome": "Erguer Esqueletos",
+        "circulo": "primeiro", "classe": ["mage"],
+        "icone": "🦴", "tipo": "invocacao", "duracao": "1d4+2",
+        "descricao": "Ergue 2 esqueletos (humano ou animal) por 1d4+2 rodadas. Não ocupam slot; dá para torná-los permanentes.",
+    },
+    "erguer_guerreiros_osseos": {
+        "id": "erguer_guerreiros_osseos", "nome": "Erguer Guerreiros Ósseos",
+        "circulo": "segundo", "classe": ["mage"],
+        "icone": "🦴", "tipo": "invocacao", "duracao": "1d4+2",
+        "descricao": "Ergue 2 guerreiros (besteiro ou armadurado) por 1d4+2 rodadas. Não ocupam slot; dá para torná-los permanentes.",
+    },
+    "erguer_colosso_osseo": {
+        "id": "erguer_colosso_osseo", "nome": "Erguer Colosso Ósseo",
+        "circulo": "terceiro", "classe": ["mage"],
+        "icone": "🦴", "tipo": "invocacao", "duracao": "1d4+2",
+        "descricao": "Ergue um Grande Esqueleto Animal por 1d4+2 rodadas. Não ocupam slot; dá para torná-los permanentes.",
     },
     "conjurar_elemental": {
         "id": "conjurar_elemental", "nome": "Conjurar Elemental",
@@ -20858,7 +20885,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         custo = max(0, quantidade - desconto)
         pacto = 3 if tem_espec(p, "mago_pacto_2") else 2 if tem_espec(p, "mago_pacto_1") else 0
         mortos = sum(1 for a in p.get("animados", [])
-                     if a.get("vida_atual", 0) > 0 and self._eh_morto_vivo_servo(a))
+                     if a.get("vida_atual", 0) > 0 and self._eh_morto_vivo_servo(a)
+                     and "erguido_rodadas" not in a)
         # O Pacto só alivia mortos-vivos e nunca leva a conta abaixo de 1.
         return max(min(custo, 1), custo - min(pacto, mortos))
 
@@ -26195,6 +26223,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     async def _start_initiative_player_turn(self, p):
         """Preparação comum de um turno de herói iniciado pela fila individual."""
         self._tique_graca(p)
+        await self._tique_erguidos(p)
         await self._tique_sede(p)
         if p.get("pending_spell_pick") and p.get("alive"):
             # Subiu de nível fora da vez (ou o aviso se perdeu): o painel abre agora
@@ -38271,6 +38300,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             self._encerrar_juramentos(pp)
             self._encerrar_comandante(pp)
             self._encerrar_calor(pp)
+            self._desfazer_erguidos(pp)
         self.cooperative_markers.clear()
         self._cooperative_marker_last_at.clear()
         self.cooperative_vision_preferences.clear()
@@ -42777,6 +42807,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 return
             data = dict(data or {})
             data["_prisao_chamas_preflight"] = preflight
+        # Esqueletos: escolha e casas livres conferidas antes de cobrar.
+        if magia_id in ERGUER_ESQUELETOS:
+            chave = self._erguer_preflight(p, magia_id, data)
+            if chave:
+                await self.send_to(pid, {"type": "error", "msg": T(chave)})
+                return
         # Terceiro elemental: quem sai é escolha do jogador, antes de cobrar.
         if magia_id == "conjurar_elemental":
             tipo = self._tipo_elemental_pedido(magia, data)
@@ -43520,6 +43556,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self._executar_protecao_energia(caster, magia, dur_bonus)
         elif mid == "conjurar_elemental":
             await self._executar_conjurar_elemental(caster, magia, data)
+        elif mid in ERGUER_ESQUELETOS:
+            await self._executar_erguer_esqueletos(caster, magia, data, dur_bonus)
         elif mid == "silencio":
             await self._executar_silencio(caster, magia, data, dur_bonus)
         elif mid == "chamado_inverno":
@@ -47399,6 +47437,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _unidades_manutencao_animados(self, vivos, p=None):
         """Cada servo conta 1; com dois ou mais elementais, cada elemental conta 2
         (a Comunhão Elemental do clérigo devolve o custo a 1)."""
+        vivos = [a for a in vivos if "erguido_rodadas" not in a]   # pagos pela própria magia
         elementais = sum(1 for a in vivos if a.get("summoned_elemental"))
         dobra = elementais >= 2 and not (p and tem_espec(p, "clerigo_comunhao_elemental"))
         return len(vivos) + (elementais if dobra else 0)
@@ -47429,6 +47468,109 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self._aplicar_dano_alvo(m, rolagem, DMG_HOLY, p["id"])
             await self.gm_say(T("narracao.aura_sagrada", alvo=nome_criatura(m),
                                 dano=antes - max(0, m.get("hp", 0))))
+
+    def _casas_para_erguer(self, caster, quantos):
+        """Casas livres ao redor do mago (até 2 de distância), as mais próximas primeiro."""
+        ox, oy = caster["pos"]
+        casas = sorted(((ox + dx, oy + dy) for dx in range(-2, 3) for dy in range(-2, 3) if dx or dy),
+                       key=lambda c: (max(abs(c[0] - ox), abs(c[1] - oy)), abs(c[0] - ox) + abs(c[1] - oy), c))
+        livres = []
+        for x, y in casas:
+            if self._tile_livre_para_animado(x, y, None):
+                livres.append([x, y])
+                if len(livres) == quantos:
+                    break
+        return livres
+
+    def _erguer_preflight(self, p, magia_id, data):
+        quantos, fichas = ERGUER_ESQUELETOS[magia_id]
+        escolha = (data or {}).get("esqueletos") or []
+        if len(fichas) == 1:
+            escolha = list(fichas) * quantos
+        if len(escolha) != quantos or any(e not in fichas for e in escolha):
+            return "erro.escolha_de_esqueletos_invalida"
+        if len(self._casas_para_erguer(p, quantos)) < quantos:
+            return "erro.sem_espaco_para_erguer_esqueletos"
+        return None
+
+    def _esqueletos_temporarios(self, p):
+        return [a for a in p.get("animados", []) if "erguido_rodadas" in a]
+
+    def _desfazer_erguidos(self, p):
+        for a in self._esqueletos_temporarios(p):
+            self._remover_animado(a["id"])
+
+    async def _tique_erguidos(self, p):
+        """Começo do turno do mago: a duração anda e quem chega a zero vira pó."""
+        for a in self._esqueletos_temporarios(p):
+            a["erguido_rodadas"] -= 1
+            if a["erguido_rodadas"] <= 0:
+                await self._dispensar_servo(p["id"], a)
+
+    async def _executar_erguer_esqueletos(self, caster, magia, data, dur_bonus=0):
+        quantos, fichas = ERGUER_ESQUELETOS[magia["id"]]
+        escolha = [e for e in ((data or {}).get("esqueletos") or []) if e in fichas]
+        escolha = (escolha + [next(iter(fichas))] * quantos)[:quantos]
+        # Uma conjuração temporária por vez: a nova desfaz a anterior.
+        for antigo in self._esqueletos_temporarios(caster):
+            await self._dispensar_servo(caster["id"], antigo)
+        rodadas = self._rolar_dado(magia.get("duracao", "1d4+2")) + dur_bonus
+        erguidos = []
+        for tipo, pos in zip(escolha, self._casas_para_erguer(caster, quantos)):
+            ficha = next((d for d in MONSTER_DEFS if d.get("type") == fichas[tipo]), None)
+            if not ficha:
+                continue
+            base = make_monster(ficha, {"id": "erguido", "cx": pos[0], "cy": pos[1]})
+            hp = int(base.get("hp") or 1)
+            mov = int(base.get("movement") or 6)
+            ataque = (base.get("attacks") or [{}])[0]
+            nome = base.get("name", "Esqueleto")
+            servo = {
+                **base,
+                "id": new_id(), "owner": caster["id"], "summoned_by": caster["id"],
+                "nome": f"{nome} Animado", "name": f"{nome} Animado", "nome_base": nome,
+                "icone": base.get("emoji", "💀"), "tipo": base.get("type"),
+                "esqueleto_tipo": tipo, "erguido_rodadas": rodadas,
+                "nd_esqueleto": float(base.get("cr", 1) or 1),
+                "nivel": max(1, int(base.get("cr", 1) or 1)), "slots": 0,
+                "ca": base.get("ac"), "vida_max": hp, "vida_atual": hp,
+                "dano": ataque.get("damage", "1d4"), "movimento": mov, "moves_left": mov,
+                "initiative": self.initiative_value(base),
+                "acted": False, "pos": pos, "hostil": False,
+                # Ficha completa: os mesmos caminhos do Senhor da Morte.
+                "senhor_da_morte": True, "undead": True, "subtipo": "morto_vivo",
+            }
+            caster.setdefault("animados", []).append(servo)
+            erguidos.append(servo)
+        if erguidos:
+            await self.gm_say(T("narracao.ergue_esqueletos", heroi=caster["name"],
+                                esqueletos=[nome_criatura(a) for a in erguidos], rodadas=rodadas))
+
+    async def handle_tornar_permanente(self, pid, animado_id):
+        """Paga fome e sede para um esqueleto erguido ficar, ocupando slots pelo ND."""
+        if not self._is_turn_servos(pid):
+            await self._avisar_controle_de_monstro(pid)
+            return
+        p = self.players.get(pid)
+        a = next((x for x in (p or {}).get("animados", []) if x.get("id") == animado_id), None)
+        if not p or not p.get("alive") or not a or "erguido_rodadas" not in a \
+                or a.get("vida_atual", 0) <= 0 or a.get("dominado_por_monstro"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.animado_invalido")})
+            return
+        custo = max(0.25, a.get("nd_esqueleto", 1))
+        livres = self._reviver_slots_max(p) - sum(x.get("slots", 1) for x in p["animados"])
+        if custo > livres:
+            await self.send_to(pid, {"type": "error", "msg": T(
+                "erro.slots_insuficientes_necessarios_disponiv",
+                necessarios=custo, disponiveis=livres)})
+            return
+        self._pagar_fome_sede(p, ERGUIDO_PRECO, ERGUIDO_PRECO)
+        self._verificar_estado_sobrevivencia(p)
+        a["slots"] = custo
+        a.pop("erguido_rodadas")
+        await self.gm_say(T("narracao.torna_o_esqueleto_permanente", heroi=p["name"],
+                            servo=nome_criatura(a)))
+        await self.push_state()
 
     async def _executar_conjurar_elemental(self, caster, magia, data):
         """Invoca um elemental CONTROLÁVEL usando a ficha do bestiário.
@@ -55093,7 +55235,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return "debuff"
         if mid in ("silencio", "manto_escuridao"):
             return "zona"
-        if mid == "conjurar_elemental":
+        if mid == "conjurar_elemental" or mid in ERGUER_ESQUELETOS:
             return "invocacao"
         if mid in ("abencoar", "abencoar_arma", "visao_escuro", "invisibilidade",
                    "regeneracao_magica", "velocidade", "protecao_energia",
@@ -72475,6 +72617,9 @@ async def handler(ws):
 
                 elif t == "dispensar_animado":
                     if room: await room.handle_dispensar_animado(pid, msg.get("animado_id"))
+
+                elif t == "tornar_permanente":
+                    if room: await room.handle_tornar_permanente(pid, msg.get("animado_id"))
 
                 elif t == "atacar_animado":
                     if room: await room.handle_atacar_animado(

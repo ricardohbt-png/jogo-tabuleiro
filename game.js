@@ -24209,6 +24209,27 @@ const GRIMORIO_CLIENT = {
                <b>Passar:</b> quebra o controle (volta hostil) — relançar<br>
                <b>Slot único</b> · não conta para Animar Mortos`
   },
+  erguer_esqueletos: {
+    id:'erguer_esqueletos', nome:'Erguer Esqueletos', icone:'🦴',
+    circulo:'primeiro', classe:['mage'],
+    tipo:'invocacao', alcance:0,
+    custo:'🍖-1 💧-1',
+    descricao:'<b>Ergue:</b> 2 esqueletos: humano ou animal<br><b>Dura:</b> 1d4+2 rodadas, sem ocupar slot e sem manutenção<br><b>Tornar permanente:</b> 🍖20 💧20 e slots iguais ao ND<br><b>Um grupo temporário por vez</b>'
+  },
+  erguer_guerreiros_osseos: {
+    id:'erguer_guerreiros_osseos', nome:'Erguer Guerreiros Ósseos', icone:'🦴',
+    circulo:'segundo', classe:['mage'],
+    tipo:'invocacao', alcance:0,
+    custo:'🍖-1 💧-1',
+    descricao:'<b>Ergue:</b> 2 guerreiros: besteiro ou armadurado<br><b>Dura:</b> 1d4+2 rodadas, sem ocupar slot e sem manutenção<br><b>Tornar permanente:</b> 🍖20 💧20 e slots iguais ao ND<br><b>Um grupo temporário por vez</b>'
+  },
+  erguer_colosso_osseo: {
+    id:'erguer_colosso_osseo', nome:'Erguer Colosso Ósseo', icone:'🦴',
+    circulo:'terceiro', classe:['mage'],
+    tipo:'invocacao', alcance:0,
+    custo:'🍖-1 💧-1',
+    descricao:'<b>Ergue:</b> 1 Grande Esqueleto Animal<br><b>Dura:</b> 1d4+2 rodadas, sem ocupar slot e sem manutenção<br><b>Tornar permanente:</b> 🍖20 💧20 e slots iguais ao ND<br><b>Um grupo temporário por vez</b>'
+  },
   conjurar_elemental: {
     id:'conjurar_elemental', nome:'Conjurar Elemental', icone:'🌪️',
     circulo:'terceiro', classe:['cleric'],
@@ -24973,6 +24994,7 @@ const GRIMORIO_IMPLEMENTADAS_CLIENT = new Set([
   'abencoar', 'amaldicoar', 'abencoar_arma',
   'sono', 'medo', 'comando', 'dominar_mente', 'dominar_morto_vivo', 'lentidao',
   'invisibilidade', 'regeneracao_magica', 'jato_ar', 'velocidade', 'protecao_energia',
+  'erguer_esqueletos', 'erguer_guerreiros_osseos', 'erguer_colosso_osseo',
   'conjurar_elemental', 'silencio', 'chamado_inverno', 'barreira_arcana', 'contramagica', 'voo', 'olhar_petrificante', 'metamorfose',
   'desnutricao', 'definhar', 'senhor_das_aguas', 'ira_rocha_ardente', 'teleporte', 'prisao_chamas', 'tempestade_ciclones',
   'vinculo_maldito_da_dor'
@@ -24996,6 +25018,7 @@ function castarMagia(magiaId, options = {}) {
   }
   // Conjurar Elemental: escolhe um dos seis tipos do bestiário antes de lançar.
   if (magiaId === 'conjurar_elemental') { _abrirPickerElemental(); return; }
+  if (ESQUELETOS_DAS_MAGIAS[magiaId]) { _abrirPickerEsqueletos(magiaId); return; }
   if (magiaId === 'metamorfose') { _abrirPickerMetamorfose(); return; }
   if (magiaId === 'chamado_inverno') { _abrirPickerChamadoInverno(options); return; }
   if (magiaId === 'senhor_das_aguas') { _abrirPickerSenhorDasAguas(); return; }
@@ -25207,6 +25230,7 @@ function castarPergaminho(item) {
     _enviarConjuracaoElemental({ type: 'use_scroll', item_id: item.id }, `📜 ${m.nome} (pergaminho)!`); return;
   }
   if (magiaId === 'prisao_chamas') { _abrirPickerPrisaoChamas(item.id); return; }
+  if (ESQUELETOS_DAS_MAGIAS[magiaId]) { _abrirPickerEsqueletos(magiaId, item.id); return; }
   _registrarEfeitoVisualLocal(magiaId, 'magic');
   if (magiaId === 'criar_alimentos') { _iniciarModoMagia(magiaId, 'adjacent_tile', item.id); return; }
   if (magiaId === 'manto_escuridao') {
@@ -26133,6 +26157,45 @@ window._iniciarMiraArremesso  = _iniciarMiraArremesso;
 window._encerrarMiraArremesso = _encerrarMiraArremesso;
 
 // ── Conjurar Elemental: escolha do tipo (6 elementais do bestiário) ─────────
+// Magias de esqueleto: quantos saem e de que tipos (espelho de ERGUER_ESQUELETOS).
+const ESQUELETOS_DAS_MAGIAS = {
+  erguer_esqueletos: [2, ['humano', 'animal']],
+  erguer_guerreiros_osseos: [2, ['besteiro', 'armadurado']],
+  erguer_colosso_osseo: [1, ['grande']],
+};
+function _combosEsqueletos(magiaId){
+  const [quantos, tipos] = ESQUELETOS_DAS_MAGIAS[magiaId];
+  if(quantos === 1) return tipos.map(a => [a]);
+  return tipos.flatMap((a, i) => tipos.slice(i).map(b => [a, b]));
+}
+function _abrirPickerEsqueletos(magiaId, itemId){
+  if (!_meVivoNaVez()) { toast(t('ui.hud.fora_de_turno_ou_acao_usada'), '#ff6b6b'); return; }
+  const lancar = escolha => {
+    _fecharPickerElemental();
+    send(itemId ? { type: 'use_scroll', item_id: itemId, esqueletos: escolha }
+                : { type: 'magia', magia_id: magiaId, esqueletos: escolha });
+  };
+  const combos = _combosEsqueletos(magiaId);
+  if(combos.length === 1) return lancar(combos[0]);
+  _fecharPickerElemental();
+  const box = document.createElement('div');
+  box.id = 'picker-elemental';
+  box.style.cssText = 'position:fixed;bottom:140px;left:50%;transform:translateX(-50%);display:flex;' +
+    'flex-wrap:wrap;gap:8px;justify-content:center;max-width:min(820px,94vw);background:rgba(10,8,5,0.96);' +
+    'border:1px solid #c8a951;padding:10px 14px;z-index:1001;';
+  const botao = (rotulo, acao) => {
+    const b = document.createElement('button');
+    b.textContent = rotulo;
+    b.style.cssText = 'background:rgba(255,255,255,0.05);border:1px solid #c8a95166;color:#e8d8b0;' +
+      "font-family:'Cinzel',serif;font-size:12px;padding:6px 10px;cursor:pointer;border-radius:4px;";
+    b.onclick = acao;
+    box.appendChild(b);
+  };
+  combos.forEach(c => botao('🦴 ' + c.map(id => _rotulo(id, 'ui.esqueleto.tipo', id)).join(' + '), () => lancar(c)));
+  botao('✕', _fecharPickerElemental);
+  document.body.appendChild(box);
+}
+
 function _abrirPickerElemental() {
   if (!_meVivoNaVez()) { toast(t('ui.hud.fora_de_turno_ou_acao_usada'), '#ff6b6b'); return; }
   _fecharPickerElemental();
@@ -30546,7 +30609,7 @@ function _renderAnimadoManualControls(state, me){
   const pending = window._animadoAbilityPending;
   return `
     <div style="margin-top:8px;padding:8px;border:1px solid #8f303066;background:rgba(70,0,0,.12);">
-      <div style="color:#e06b6b;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:1px;margin-bottom:6px;">${a.tipo === 'elemental' ? t('ui.animar.habilidades_do_elemental') : t('ui.animar.habilidades_do_senhor_da_morte')}</div>
+      <div style="color:#e06b6b;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:1px;margin-bottom:6px;">${a.tipo === 'elemental' ? t('ui.animar.habilidades_do_elemental') : a.esqueleto_tipo ? t('ui.esqueleto.habilidades') : t('ui.animar.habilidades_do_senhor_da_morte')}</div>
       <div style="color:#b78a8a;font-size:.62rem;margin-bottom:6px;" data-i18n="ui.animar.selecione_uma_habilidade_e_depois_clique_n">Selecione uma habilidade e depois clique no monstro-alvo.</div>
       ${abilities.map(ab => {
         const custo = (ab.action_type === 'acao_bonus') ? t('ui.animar.bonus') : (ab.action_type === 'acao_livre' ? t('ui.animar.livre') : t('ui.animar.acao'));
@@ -30853,6 +30916,16 @@ function _habilidadesEspelhadas(heroOverride = GS.me){
     const especs = (GS.guildOwnedOf?.(GS.myPid) || {}).especializacoes || [];
     if(especs.includes('mago_reviver_4'))
       out.push(extra(t('ui.animar.senhor_da_morte'), t('ui.magia.versao_alternativa_ficha_completa_nd_2_slo'), 'senhor_da_morte'));
+    // Esqueletos temporários: um botão para cada um ficar de vez.
+    for(const a of (me.animados || []).filter(x => x.erguido_rodadas && x.vida_atual > 0)){
+      out.push({
+        orig: { click: () => GS.tornarPermanente(a.id, me.id) },
+        nome: t('ui.esqueleto.fixar', {nome: a.name || a.nome, n: a.erguido_rodadas}),
+        desc: t('ui.esqueleto.fixar_desc', {slots: Math.max(0.25, a.nd_esqueleto || 1)}),
+        custo: '🍖-20 💧-20', icone: '🦴', alcance: 0, areaRaio: 0,
+        off: !GS.isMyTurn || me.alive === false, ativa: false, rec: null,
+      });
+    }
   }
   return out;
 }
@@ -31491,7 +31564,7 @@ function _renderServosFichas(state){
   });
   const rotuloEncerrar = _rotuloEncerrarServo(state);
   const chave = JSON.stringify([dono, dados.map(d => [d.id, d.nome, d.hp, d.hpMax, d.ca, d.mov, d.movMax, d.acted,
-    d.atual, d.feito, d.retrato, d.ataques, d.f.ent.altura]), I18N.lang, rotuloEncerrar,
+    d.atual, d.feito, d.retrato, d.ataques, d.f.ent.altura, d.f.ent.erguido_rodadas]), I18N.lang, rotuloEncerrar,
     (window._animadoAbilityPending || {}).abilityId || null]);
   box.hidden = false;
   _ajustarLarguraServosFichas();
@@ -31517,7 +31590,7 @@ function _renderServosFichas(state){
         : d.ataques.map(a => `<div class="servo-ficha-atk">⚔️ ${_esc(a.nome)} <b>${a.bonus >= 0 ? '+' : ''}${a.bonus}</b> · ${_esc(a.dano)}${a.vezes > 1 ? ` ×${a.vezes}` : ''}</div>`).join('');
       const acao = d.refem ? '' : `<span class="${d.acted ? 'is-usada' : ''}">${_esc(t(d.acted ? 'ui.servos.acao_usada' : 'ui.servos.acao_livre'))}</span>`;
       b.innerHTML = `<div class="servo-ficha-topo">${retrato}<div class="servo-ficha-info"><strong>${_esc(d.nome)}</strong>`
-        + `<span class="servo-ficha-vez">${_esc(t('ui.servos.na_vez'))}</span>${barra}</div></div>`
+        + `<span class="servo-ficha-vez">${_esc(t('ui.servos.na_vez'))}${d.f.ent.erguido_rodadas ? ` · ⏳${d.f.ent.erguido_rodadas}` : ''}</span>${barra}</div></div>`
         + `<div class="servo-ficha-stats"><span>🛡️ ${_esc(t('ui.servos.ca'))} <b>${d.ca ?? '—'}</b></span>`
         + `<span>👣 ${_esc(t('ui.servos.mov'))} <b>${d.mov}/${d.movMax}</b></span>${acao}</div>${ataques}`;
     }
