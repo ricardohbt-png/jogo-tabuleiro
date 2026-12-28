@@ -156,5 +156,23 @@ class TornarPermanente(unittest.TestCase):
         self.assertEqual(self.p["fome"], antes)
 
 
+
+
+class AVenda(unittest.TestCase):
+    def _loja(self, cidade, loja):
+        return {i["id"] for i in S._city_shop_items(cidade, loja)}
+
+    def test_primeiro_circulo_em_todos_os_mercadores(self):
+        cidades = [c for c in S.CITY_SHOPS if "grimorio_sono" in self._loja(c, "mercador")]
+        self.assertGreaterEqual(len(cidades), 8)
+        for cidade in cidades:
+            self.assertIn("grimorio_erguer_esqueletos", self._loja(cidade, "mercador"), cidade)
+
+    def test_segundo_e_terceiro_no_arcanus(self):
+        estoque = self._loja("porto_saledo", "arcanus")
+        self.assertIn("grimorio_erguer_guerreiros_osseos", estoque)
+        self.assertIn("grimorio_erguer_colosso_osseo", estoque)
+
+
 if __name__ == "__main__":
     unittest.main()
