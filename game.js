@@ -26,6 +26,7 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   tecnica_pressa: 'assets/habilidades/pressa.png',
   tecnica_oportunidade: 'assets/habilidades/oportunidade.png',
   tecnica_sorte: 'assets/habilidades/sorte.png',
+  tecnica_redemoinho_morte: 'assets/habilidades/redemoinho_da_morte.png',
   mira_certeira: 'assets/habilidades/mira_certeira.png',
   golpe_devastador: 'assets/habilidades/golpe_devastador.png',
   furia_berserker: 'assets/habilidades/furia_berserker.png',
