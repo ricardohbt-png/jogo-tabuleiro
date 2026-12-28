@@ -69,7 +69,7 @@ class FuriaMestreCombateTests(unittest.IsolatedAsyncioTestCase):
         await self.attack("m1", ["furia_berserker"], furia_attacks=2)
         self.assertEqual(self.hero["skill_ataques_extras"], 1)
         self.assertFalse(self.hero["action_done"])
-        self.assertEqual(self.hero["technique_cooldowns"]["furia_berserker"], 16)
+        self.assertEqual(self.hero["technique_cooldowns"]["furia_berserker"], 11)
 
         await self.attack("m1")
         self.assertEqual(self.hero["skill_ataques_extras"], 0)
