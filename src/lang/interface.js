@@ -13540,6 +13540,10 @@ window.LANG_INTERFACE = {
   "ui.magia.erguer_esqueletos.desc": {"en": "<b>Raises:</b> 2 skeletons: human or animal<br><b>Lasts:</b> 1d4+2 rounds, no slot and no upkeep<br><b>Make permanent:</b> 🍖20 💧20 and slots equal to its CR<br><b>One temporary group at a time</b>", "pt": "<b>Ergue:</b> 2 esqueletos: humano ou animal<br><b>Dura:</b> 1d4+2 rodadas, sem ocupar slot e sem manutenção<br><b>Tornar permanente:</b> 🍖20 💧20 e slots iguais ao ND<br><b>Um grupo temporário por vez</b>"},
   "ui.magia.erguer_guerreiros_osseos.desc": {"en": "<b>Raises:</b> 2 warriors: crossbowman or armored<br><b>Lasts:</b> 1d4+2 rounds, no slot and no upkeep<br><b>Make permanent:</b> 🍖20 💧20 and slots equal to its CR<br><b>One temporary group at a time</b>", "pt": "<b>Ergue:</b> 2 guerreiros: besteiro ou armadurado<br><b>Dura:</b> 1d4+2 rodadas, sem ocupar slot e sem manutenção<br><b>Tornar permanente:</b> 🍖20 💧20 e slots iguais ao ND<br><b>Um grupo temporário por vez</b>"},
   "ui.magia.erguer_colosso_osseo.desc": {"en": "<b>Raises:</b> 1 Great Beast Skeleton<br><b>Lasts:</b> 1d4+2 rounds, no slot and no upkeep<br><b>Make permanent:</b> 🍖20 💧20 and slots equal to its CR<br><b>One temporary group at a time</b>", "pt": "<b>Ergue:</b> 1 Grande Esqueleto Animal<br><b>Dura:</b> 1d4+2 rodadas, sem ocupar slot e sem manutenção<br><b>Tornar permanente:</b> 🍖20 💧20 e slots iguais ao ND<br><b>Um grupo temporário por vez</b>"},
-  "ui.banquete.qual": {"en": "Which servant to consume?", "pt": "Qual servo consumir?"}
+  "ui.banquete.qual": {"en": "Which servant to consume?", "pt": "Qual servo consumir?"},
+  "ui.missao.seguir_por": {"en": "Take {nome}", "pt": "Seguir por {nome}"},
+  "ui.missao.seguir_aviso": {"en": "The whole party goes this way. The other path is left behind.", "pt": "O grupo todo segue por aqui. O outro caminho fica para trás."},
+  "ui.missao.seguir_confirmar": {"en": "Confirm", "pt": "Confirmar"},
+  "ui.missao.leve_a_uma_saida": {"en": "Bring a hero to a marked exit:", "pt": "Leve um herói até uma saída marcada:"}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_INTERFACE);

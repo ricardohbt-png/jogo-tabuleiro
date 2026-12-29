@@ -12,7 +12,7 @@ import re
 # função nova aqui fora significa fonte nova que `fontes_de_fatos` precisa conhecer.
 FUNCOES_QUE_CONCEDEM = frozenset({
     "_aplicar_renome_fato", "_monster_dies_impl", "_relogio_tick",
-    "_scene_apply_effects", "handle_scene_npc"})
+    "_scene_apply_effects", "handle_scene_npc", "handle_seguir_saida"})
 
 _ID_RE = re.compile(r"[a-z0-9_-]{1,48}")
 _FATOS_EXIGIDOS = ("fato", "tambem_fato")
@@ -146,6 +146,10 @@ def _efeitos_da_biblioteca(obj):
             yield from _efeitos_da_biblioteca(v)
 
 
+def _saidas_marcadas(defn):
+    return [s for s in _l(_d(defn).get("route_exits")) if _texto(_d(s).get("marcador"))]
+
+
 def _fatos_da_masmorra(defn):
     """(tipo, fato) concedidos por uma masmorra."""
     defn = _d(defn)
@@ -186,6 +190,11 @@ def fontes_de_fatos(cidades_cenas, masmorras, biblioteca, nomes_cidades=None):
             nome = _texto(_d(defn).get("name")) or file
             junta(fato, {"tipo": tipo, "file": file, "texto": "", "onde": nome,
                          "abrir": {"aba": "masmorra", "file": file}})
+        for saida in _saidas_marcadas(defn):
+            nome = _texto(_d(defn).get("name")) or file
+            junta(_texto(saida["marcador"]), {
+                "tipo": "saida", "file": file, "texto": _texto(saida.get("name")) or _texto(saida.get("id")),
+                "onde": nome, "abrir": {"aba": "masmorra", "file": file}})
     for fato in _efeitos_da_biblioteca(biblioteca):
         junta(fato, {"tipo": "cena", "texto": "", "onde": "", "requisito": {},
                      "abrir": {"aba": "cenas"}})
@@ -318,9 +327,11 @@ def _rotulo(setas):
     for seta in setas:
         outros = [s for s in setas if s is not seta and s["de"] == seta["de"]]
         comuns = [e for s in outros for e in s["eventos"]]
+        saidas = [e for e in seta["eventos"] if e["tipo"] == "saida" and e not in comuns]
         conversas = [e for e in seta["eventos"] if e["tipo"] == "conversa"]
         proprias = [e for e in conversas if e not in comuns]
-        escolhida = (proprias[0] if outros and proprias else conversas[-1] if conversas else None)
+        escolhida = (saidas[0] if saidas else proprias[0] if outros and proprias
+                     else conversas[-1] if conversas else None)
         texto = escolhida["texto"] if escolhida else ""
         seta["rotulo"] = texto if len(texto) <= 40 else texto[:39].rstrip() + "…"
 
@@ -417,6 +428,7 @@ def _alcancaveis(destinos, cidades_cenas, masmorras, biblioteca):
                     completo = False
                     break
                 fatos.update(f for _tipo, f in _fatos_da_masmorra(masmorras.get(et["file"])))
+                fatos.update(_texto(s["marcador"]) for s in _saidas_marcadas(masmorras.get(et["file"])))
             if completo:
                 concluidos.add(did)
         mudou = antes != (len(fatos), len(abertos), len(concluidos))
@@ -449,6 +461,7 @@ def _conversas_da_campanha(grupo, montada, destinos, cidades_cenas, masmorras):
             fatos.update(_exigidos(v["requisito"]))
             for et in v["etapas"]:
                 fatos.update(f for _t, f in _fatos_da_masmorra(masmorras.get(et["file"])))
+                fatos.update(_texto(s["marcador"]) for s in _saidas_marcadas(masmorras.get(et["file"])))
     todas = list(_conversas(cidades_cenas))
     escolhidas = {}
     mudou = True
@@ -468,6 +481,7 @@ def _conversas_da_campanha(grupo, montada, destinos, cidades_cenas, masmorras):
 def montar_alertas(montada, grupo, destinos, cidades_cenas, masmorras, biblioteca, *,
                    itens, existe, extras=(), integridade=None):
     alertas = []
+    exigidos = set()
 
     def alerta(nivel, codigo, capitulo=None, abrir=None, **params):
         item = {"nivel": nivel, "codigo": codigo, "params": params,
@@ -485,6 +499,8 @@ def montar_alertas(montada, grupo, destinos, cidades_cenas, masmorras, bibliotec
 
     def consumidor(req, onde, capitulo, abrir):
         req = _d(req)
+        exigidos.update(_exigidos(req))
+        exigidos.update(f for f in [_texto(req.get("sem_fato"))] if f)
         for fato in _exigidos(req):
             if fato not in fontes:
                 alerta("erro", "fato_sem_origem", capitulo, abrir, fato=fato, onde=onde)
@@ -569,5 +585,23 @@ def montar_alertas(montada, grupo, destinos, cidades_cenas, masmorras, bibliotec
         seus = _exigidos(extra.get("requisito"))
         if any(f in fatos_campanha or f.startswith(prefixos) for f in seus):
             consumidor(extra.get("requisito"), extra.get("onde", ""), None, extra.get("abrir"))
+    # Marcador de saída que nada no jogo exige: escolher aquela porta não muda nada.
+    todos = [a.get("requisito") for a in destinos.values()]
+    todos += [et.get("requisito") for a in destinos.values() for et in _etapas(a)]
+    todos += [c.get("requisito") for _ci, _ce, _sl, c in _conversas(cidades_cenas)]
+    todos += [x.get("requisito") for x in extras]
+    for req in todos:
+        exigidos.update(_exigidos(req))
+        exigidos.update(f for f in [_texto(_d(req).get("sem_fato"))] if f)
+    for cap in montada["capitulos"]:
+        for v in cap["versoes"]:
+            for et in _etapas(destinos[v["destino"]]):
+                defn = masmorras.get(et["file"])
+                for saida in _saidas_marcadas(defn):
+                    fato = _texto(saida["marcador"])
+                    if fato not in exigidos:
+                        alerta("aviso", "saida_sem_destino", cap["id"], {"aba": "masmorra", "file": et["file"]},
+                               fato=fato, saida=_texto(saida.get("name")) or _texto(saida.get("id")),
+                               onde=_texto(_d(defn).get("name")) or et["file"])
     peso = {"erro": 0, "aviso": 1, "info": 2}
     return sorted(alertas, key=lambda a: peso[a["nivel"]])

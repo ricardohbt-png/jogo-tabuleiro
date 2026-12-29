@@ -783,6 +783,12 @@ def _clean_requirement(raw):
         limpo["tambem_fato"] = tambem
     return limpo
 
+def saidas_marcadas(defn_ou_lista):
+    """Saídas de rota que têm marcador próprio: sair por uma delas decide o caminho."""
+    lista = defn_ou_lista.get("route_exits") if isinstance(defn_ou_lista, dict) else defn_ou_lista
+    return [s for s in (lista if isinstance(lista, list) else [])
+            if isinstance(s, dict) and str(s.get("marcador") or "").strip()]
+
 def _save_world_adventures_upload(raw_locations, raw_adventures):
     """Valida e grava cidades e entradas de aventura criadas no editor."""
     global WORLD_ADVENTURES
@@ -804,6 +810,9 @@ def _save_world_adventures_upload(raw_locations, raw_adventures):
             if et.get("completion_mode") != "route_exits":
                 continue
             defn = dungeon_by_file.get(et.get("file")) or {}
+            if saidas_marcadas(defn):
+                return False, (f"A etapa {et.get('file')} tem saídas com marcador próprio e não pode usar "
+                               "saídas obrigatórias. Use o objetivo principal nesta etapa.")
             valid_exit_ids = {str(x.get("id")) for x in defn.get("route_exits", []) if isinstance(x, dict)}
             required = et.get("required_exit_ids", [])
             if not isinstance(required, list) or not required or any(str(x) not in valid_exit_ids for x in required):
@@ -11450,6 +11459,10 @@ def validar_dungeon(defn):
         route_exit_ids.add(eid)
         if not isinstance(name, str) or not name.strip() or len(name.strip()) > 80:
             return False, f"saída {eid} precisa de nome de até 80 caracteres."
+        for campo, limite in (("marcador", 100), ("fala", 300)):
+            valor = route_exit.get(campo)
+            if valor is not None and (not isinstance(valor, str) or len(valor) > limite):
+                return False, f"saída {eid}: {campo} deve ser um texto de até {limite} caracteres."
         if not in_grid(pos) or tile_at(pos) != FLOOR:
             return False, f"saída {eid} precisa estar em uma casa de chão dentro do grid."
         tile = tuple(pos)
@@ -39436,6 +39449,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             self._deduzir_aventura_da_foto()
         self._load_portcullis_def(defn)
         self.dungeon_def = defn
+        arquivo = defn if isinstance(defn, dict) else {}
+        self.dungeon_routes = {str(r.get("id")): deepcopy(r) for r in arquivo.get("routes", [])
+                               if isinstance(r, dict) and r.get("id")}
+        self.route_exits = [deepcopy(x) for x in arquivo.get("route_exits", []) if isinstance(x, dict)]
         self._rebuild_decor_index()
         self._rebuild_pontes_index()
         self._rebuild_materiais_index()
@@ -70261,8 +70278,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             alvos = [m for m in self.monsters.values() if m.get("authored_target")]
             return bool(alvos) and all(m["hp"] <= 0 and not _caido_regenerando(m) for m in alvos)
         if t == "reach_exit":
-            return self.exit_pos is not None and any(
-                p["pos"] == self.exit_pos for p in self.players.values() if p.get("alive"))
+            saidas = [list(s.get("pos") or []) for s in saidas_marcadas(self.route_exits)]
+            if self.exit_pos is not None:
+                saidas.append(self.exit_pos)
+            return any(p["pos"] in saidas for p in self.players.values() if p.get("alive"))
         if t == "all_heroes_at_exit":
             heroes = [p for p in self.players.values()
                       if not p.get("is_master") and p.get("alive") and not p.get("fora_masmorra")]
@@ -70547,7 +70566,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             and not self._faixa_paga)
         if self.mission_complete_pending and not getattr(self, "_route_completion_announced", False):
             self._route_completion_announced = True
-            await self.gm_say(T("narracao.objetivo_principal_cumprido_recolham_a_r"))
+            await self.gm_say(T("narracao.objetivo_cumprido_escolham_a_saida") if self._saidas_escolha()
+                              else T("narracao.objetivo_principal_cumprido_recolham_a_r"))
 
     async def _concluir_resgate_por_faixas(self, secs, etapas_ok):
         """Resgate por faixas: cada secundário é pago quando se cumpre, uma vez (o baú nasce no
@@ -70574,16 +70594,52 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if pagou:
             self._checkpoint_savegame()
 
-    async def handle_encerrar_missao(self, pid):
+    # ── Saídas com marcador próprio ───────────────────────────────────────
+    def _saidas_escolha(self):
+        """Saídas que o grupo pode escolher. Vazio quando a etapa exige saídas de rota."""
+        if self._etapa_com_saidas():
+            return []
+        return [{"id": str(s.get("id")), "name": str(s.get("name") or s.get("id")),
+                 "pos": list(s.get("pos") or [])} for s in saidas_marcadas(self.route_exits)]
+
+    async def handle_seguir_saida(self, pid, exit_id):
+        """O herói parado numa saída marcada decide o caminho: grava o marcador dela e
+        encerra a missão. Vale a primeira escolha feita para esta masmorra."""
+        heroi = self.players.get(pid)
+        marcadas = saidas_marcadas(self.route_exits)
+        saida = next((s for s in marcadas if str(s.get("id")) == str(exit_id)), None)
+        motivo = None
+        if self.phase != "playing" or not self.mission_complete_pending:
+            motivo = T("erro.saida_escolha.objetivo")
+        elif (not heroi or not heroi.get("alive") or heroi.get("is_master")
+              or heroi.get("fora_masmorra")):
+            motivo = T("erro.saida_escolha.heroi")
+        elif saida is None or not self._saidas_escolha():
+            motivo = T("erro.saida_escolha.saida")
+        elif list(heroi.get("pos") or []) != list(saida.get("pos") or []):
+            motivo = T("erro.saida_escolha.longe")
+        if motivo:
+            await self.send_to(pid, {"type": "error", "msg": motivo})
+            return
+        if not any(str(s["marcador"]).strip() in self.fatos for s in marcadas):
+            self.fatos.add(str(saida["marcador"]).strip())
+        fala = str(saida.get("fala") or "").strip()
+        if fala:
+            self.mission_complete_pending = False     # reserva: um segundo pedido é recusado
+            await self.gm_say(T("narracao.autoral", texto=fala))
+            self.mission_complete_pending = True
+        await self.handle_encerrar_missao(pid, por_saida=True)
+
+    async def handle_encerrar_missao(self, pid, por_saida=False):
         """Encerra a missão e, se o grupo voltou à cidade, mostra o resumo.
         Emenda de etapa (segue na masmorra) e fim de emboscada não mostram."""
         era_viagem = (isinstance(self.pending_world_travel, dict)
                       and self.pending_world_travel.get("phase") == "cleared")
-        await self._handle_encerrar_missao_impl(pid)
+        await self._handle_encerrar_missao_impl(pid, por_saida=por_saida)
         if self.phase == "city" and not era_viagem and self.mission_stats:
             await self.broadcast({"type": "mission_summary", **self._resumo_missao("vitoria")})
 
-    async def _handle_encerrar_missao_impl(self, pid):
+    async def _handle_encerrar_missao_impl(self, pid, por_saida=False):
         """Encerramento manual da fase apos o objetivo principal cumprido.
         Faz a transicao que antes era automatica em _check_objectives."""
         if pid not in self.players:
@@ -70597,6 +70653,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         if (self.phase != "playing" or not self.mission_complete_pending
                 or not self._objetivo_concluido or not self._route_exits_complete()):
+            return
+        if not por_saida and self._saidas_escolha():
+            await self.send_to(pid, {"type": "error", "msg": T("erro.saida_escolha.use_a_saida")})
             return
         self.mission_complete_pending = False
         if self._resgate_faixas():
@@ -72127,6 +72186,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                       and self.pending_world_travel.get("phase") == "cleared"),
             "exit_pos": self.exit_pos,
             "route_exit_progress": self._route_exit_payload(),
+            "saidas_escolha": self._saidas_escolha(),
             "prisoners": self.prisoners,
             "resgate": self._resgate_contagem() if self._resgate_faixas() else None,
             "current_turn": self._vez_payload(),
@@ -73526,6 +73586,10 @@ async def handler(ws):
                     if room: await room._rodar_ate_pergunta(room.handle_avancar_passo(pid))
                 elif t == "encerrar_missao":
                     if room: await room._rodar_ate_pergunta(room.handle_encerrar_missao(pid))
+
+                elif t == "seguir_saida":
+                    if room: await room._rodar_ate_pergunta(
+                        room.handle_seguir_saida(pid, str(msg.get("exit_id") or "")))
 
                 elif t == "attack":
                     if room: await room._run_smoke_capable_command(
@@ -77634,13 +77698,16 @@ def avisos_integridade_masmorra(defn):
             av("objetivo_sem_bau_chave", unico=True)
         elif tipo == "rescue_prisoner" and not refens:
             av("objetivo_sem_refem", unico=True)
-        elif tipo in ("reach_exit", "all_heroes_at_exit") and not saida:
+        elif (tipo in ("reach_exit", "all_heroes_at_exit") and not saida
+              and not (tipo == "reach_exit" and saidas_marcadas(defn))):
             av("objetivo_sem_saida", unico=True)
 
     # 4) Peças importantes que não dá para alcançar a partir da entrada.
     pecas = []
     if saida:
         pecas.append(("saida", saida))
+    pecas += [("saida", (s["pos"][0], s["pos"][1])) for s in saidas_marcadas(defn)
+              if isinstance(s.get("pos"), list) and len(s["pos"]) == 2]
     pecas += [("bau_chave", pos_de(c)) for c in chests if c.get("key_objective")]
     pecas += [("alvo", pos_de(m)) for m in monsters if m.get("target")]
     pecas += [("refem", pos_de(r)) for r in refens]
@@ -77671,6 +77738,13 @@ def avisos_integridade_masmorra(defn):
             perto = any((p[0] + dx, p[1] + dy) in vistos_bfs for dx in (-1, 0, 1) for dy in (-1, 0, 1))
             if not perto:
                 av("inalcancavel", p, peca=T("ui.editor.masmorra.integ.peca." + tipo))
+
+    # Saída marcada não funciona numa etapa que exige saídas de rota.
+    arquivo = f"{defn.get('id')}.json"
+    if saidas_marcadas(defn) and any(
+            _etapa_obj(et).get("completion_mode") == "route_exits" and _etapa_file(et) == arquivo
+            for a in WORLD_ADVENTURES.values() for et in a.get("dungeons") or []):
+        av("saidas_misturadas", unico=True)
 
     # 5) Peça em cima de parede ou fora do mapa.
     for tipo, objs in (("monstro", monsters), ("bau", chests), ("refem", refens), ("armadilha", traps)):

@@ -234,6 +234,44 @@ def test_alerta_de_consumidor_extra():
     assert [x["params"]["fato"] for x in codigos(al, "fato_sem_origem")] == ["mini_nada"], al
 
 
+# ── Saídas com marcador próprio ─────────────────────────────────────────────
+def _duas_saidas():
+    return {"p.json": {"name": "P", "objectives": {"primary": {"fato": "fim_p"}}, "route_exits": [
+        {"id": "n", "name": "Portão Norte", "marcador": "ramo_a"},
+        {"id": "s", "name": "Portão Sul", "marcador": "ramo_b"},
+        {"id": "x", "name": "Fosso", "marcador": "mini_ninguem"},
+        {"id": "y", "name": "Sem marca"}]}}
+
+
+def test_saida_marcada_vira_seta_com_o_nome_dela():
+    grupo, destinos, cenas, mm, bib = _mini()
+    mm.update(_duas_saidas())
+    cenas["vila"]["taverna"]["slots"][0]["conversations"][0:2] = []     # só as saídas concedem os ramos
+    m = cb.montar_campanha(grupo, destinos, cenas, mm, bib)
+    rotulos = {(s["de"], s["para"]): s["rotulo"] for s in m["setas"]}
+    assert rotulos.get(("p", "a")) == "Portão Norte" and rotulos.get(("p", "b")) == "Portão Sul", rotulos
+
+
+def test_marcador_de_saida_sem_uso_avisa():
+    al = alertas_mini(masmorras=_duas_saidas())
+    assert [(x["nivel"], x["params"]["fato"], x["params"]["saida"])
+            for x in codigos(al, "saida_sem_destino")] == [("aviso", "mini_ninguem", "Fosso")], al
+
+
+def test_marcador_usado_so_como_sem_fato_numa_fala_nao_avisa():
+    mm = _duas_saidas()
+    mm["a.json"] = {"name": "A", "objectives": {"primary": {"fato": "fim_a"}},
+                    "falas": [{"requisito": {"sem_fato": "mini_ninguem"}}]}
+    assert not codigos(alertas_mini(masmorras=mm), "saida_sem_destino")
+
+
+def test_conversa_que_so_exige_o_marcador_da_saida_e_conferida():
+    mm = _duas_saidas()
+    mm["p.json"]["route_exits"][2]["marcador"] = "porta_estranha"
+    al = alertas_mini(masmorras=mm, convs_extra=[_conv("c7", {"fato": "porta_estranha", "item_id": "nada"}, ["solto"])])
+    assert [x["params"]["item"] for x in codigos(al, "item_inexistente")] == ["nada"], al
+
+
 # ── Tarefa 4: servidor, com os dados reais ──────────────────────────────────
 def _servidor():
     import server

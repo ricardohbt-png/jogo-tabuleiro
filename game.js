@@ -7066,6 +7066,56 @@ function _refugioTourIniciarOuRetomar(execucao=null){
 // Usa um overlay próprio em vez de window.confirm(): o confirm nativo pode ser
 // silenciosamente suprimido pelo navegador ("não permitir mais diálogos"),
 // fazendo o botão parecer que "não funciona".
+// Casas com bandeira no tabuleiro: a saída da masmorra e as saídas marcadas, cada uma com seu nome.
+function _marcosDeSaida() {
+  const marcos = GS.exitPos ? [{ pos: GS.exitPos, rotulo: 'CHEGADA' }] : [];
+  for (const s of (GS.saidasEscolha || [])) if (s.pos) marcos.push({ pos: s.pos, rotulo: s.name });
+  return marcos;
+}
+
+// Fim da missão no painel de objetivos. Com saídas marcadas, é a saída que decide o caminho.
+function _htmlFimDeMissao() {
+  if (!GS.missionCompletePending) return '';
+  if (!(GS.saidasEscolha || []).length) {
+    return `<button class="btn-encerrar-missao" onclick="encerrarMissaoConfirm()">${t('ui.missao.encerrar_botao')}</button>`;
+  }
+  const saida = GS.saidaEscolhida;
+  if (!saida) {
+    const nomes = GS.saidasEscolha.map(s => s.name).join(', ');
+    return `<div class="obj-row"><span class="obj-ic">🚪</span><span class="obj-lbl">${t('ui.missao.leve_a_uma_saida')} ${_esc(nomes)}</span></div>`;
+  }
+  return `<button class="btn-encerrar-missao btn-seguir-saida" onclick="seguirSaidaConfirm()">`
+    + `🚪 ${_esc(t('ui.missao.seguir_por', { nome: saida.name }))}</button>`;
+}
+
+function seguirSaidaConfirm(){
+  const saida = GS.saidaEscolhida;
+  if (!saida || document.getElementById('encerrar-missao-overlay')) return;
+  const ov = document.createElement('div');
+  ov.id = 'encerrar-missao-overlay';
+  ov.style.cssText = 'position:fixed;inset:0;background:#000a;display:flex;'
+    + 'align-items:center;justify-content:center;z-index:500;';
+  ov.innerHTML =
+    '<div style="background:rgba(28,20,6,0.98);border:1px solid var(--gold,#ffcc44);'
+    + 'border-radius:12px;padding:22px 24px;max-width:340px;text-align:center;'
+    + 'box-shadow:0 8px 30px #000b;">'
+    + '<div style="color:var(--gold,#ffcc44);font-weight:700;font-size:1rem;margin-bottom:8px;">'
+    + _esc(t('ui.missao.seguir_por', { nome: saida.name })) + '</div>'
+    + '<div style="color:#e8dcc0;font-size:.82rem;line-height:1.4;margin-bottom:16px;">' + t('ui.missao.seguir_aviso') + '</div>'
+    + '<div style="display:flex;gap:10px;">'
+    + '<button id="em-cancel" data-gamepad-cancel style="flex:1;padding:8px;border-radius:8px;border:1px solid #6a5a3a;'
+    + 'background:rgba(40,32,16,0.9);color:#cbbe9c;font-weight:700;font-size:.78rem;cursor:pointer;">' + t('ui.geral.cancelar') + '</button>'
+    + '<button id="em-ok" style="flex:1;padding:8px;border-radius:8px;border:1px solid var(--gold,#ffcc44);'
+    + 'background:rgba(60,45,12,0.96);color:var(--gold,#ffcc44);font-weight:700;font-size:.78rem;cursor:pointer;">' + t('ui.missao.seguir_confirmar') + '</button>'
+    + '</div></div>';
+  const close = () => { if (ov.parentNode) ov.parentNode.removeChild(ov); };
+  ov.addEventListener('click', e => { if (e.target === ov) close(); });
+  document.body.appendChild(ov);
+  document.getElementById('em-cancel').onclick = close;
+  document.getElementById('em-ok').onclick = () => { close(); GS.seguirSaida(saida.id); };
+}
+window.seguirSaidaConfirm = seguirSaidaConfirm;
+
 function encerrarMissaoConfirm(){
   if (document.getElementById('encerrar-missao-overlay')) return;   // já aberto
   const ov = document.createElement('div');
@@ -7222,9 +7272,7 @@ function renderObjectivesHUD(msg){
     html += `<div class="tutorial-conclusao"><img src="${_esc(_assetURL(_CIDADE_TOUR_RETRATO))}" alt="${_esc(t('ui.tutorial.parabens.retrato_alt'))}">` +
       `<div><strong>${_esc(t('ui.tutorial.parabens.titulo'))}</strong><p>${_esc(t('ui.tutorial.parabens.texto'))}</p></div></div>`;
   }
-  if (GS.missionCompletePending) {
-    html += `<button class="btn-encerrar-missao" onclick="encerrarMissaoConfirm()">${t('ui.missao.encerrar_botao')}</button>`;
-  }
+  html += _htmlFimDeMissao();
   hud.innerHTML = html;
   const aberto = _objetivosHUDAberto;
   hud.style.display = aberto ? '' : 'none';
@@ -14893,8 +14941,8 @@ function renderMap(state){
   }
 
   // ── Exit tile (Fase 3 — masmorra autorada): bandeira de chegada 🏁
-  if(GS.exitPos){
-    const [ex,ey]=GS.exitPos;
+  for(const marco of _marcosDeSaida()){
+    const [ex,ey]=marco.pos;
     if(exploredSet.has(`${ex},${ey}`)){
       const X=ex*CELL, Y2=ey*CELL;
       // Glow azul-esverdeado (distinto do dourado da escada)
@@ -14906,7 +14954,7 @@ function renderMap(state){
       ctx.fillText('🏁',X+CELL/2,Y2+CELL/2);
       ctx.font=`bold ${Math.round(CELL*0.16)}px monospace`; ctx.textAlign='center'; ctx.textBaseline='top';
       ctx.fillStyle='rgba(80,230,190,0.92)';
-      ctx.fillText('CHEGADA',X+CELL/2,Y2+CELL-14);
+      ctx.fillText(marco.rotulo,X+CELL/2,Y2+CELL-14,CELL*1.4);
     }
   }
 
@@ -54855,13 +54903,12 @@ function init3D(state){
 
   // ── Exit marker (Fase 3 — masmorra autorada): mastro + bandeira 🏁 ────────────
   // Estático; visibilidade por fog (exploredSet) em renderMap3D, como stairGroup.
-  let exitGroup = null;
+  const exitGroups = [];
   {
-    const ex = (window.GS && GS.exitPos) || null;
-    if(ex){
-      const [exx, exy] = ex;
+    for(const marco of (window.GS ? _marcosDeSaida() : [])){
+      const [exx, exy] = marco.pos;
       const eb = topoSuperficie3D(state, exx, exy, TH);
-      exitGroup = new T.Group();
+      const exitGroup = new T.Group();
       const poleMat = new T.MeshStandardMaterial({color:0x8a8a96, roughness:0.5, metalness:0.6});
       const pole = new T.Mesh(new T.CylinderGeometry(0.025,0.025,0.95,8), poleMat);
       pole.position.set(exx, eb+0.475, exy); pole.castShadow=true; exitGroup.add(pole);
@@ -54876,7 +54923,9 @@ function init3D(state){
       const exLight = new T.PointLight(0x60e0c0,0.9,3.0);
       exLight.position.set(exx,eb+0.9,exy); exitGroup.add(exLight);
       exitGroup.visible=false;
+      exitGroup.userData.casa=`${exx},${exy}`;
       scene.add(exitGroup);
+      exitGroups.push(exitGroup);
     }
   }
 
@@ -55007,7 +55056,7 @@ function init3D(state){
     activeEffectSprites: {},
     stairGroup,                          // staircase mesh (null if no stairs)
     heroSpawnGroups,                     // markers for separated hero starts
-    exitGroup,                           // Fase 3: marcador de saída 🏁 (null se não houver)
+    exitGroups,                          // Fase 3: bandeiras das saídas (principal e marcadas)
     chestMeshes: {},                     // chest_id → THREE.Group
     groundItemMeshes: {},                // ground_item id → THREE.Group (item largado no chão)
     groundItemSeenIds: new Set((state.ground_items || []).map(item => String(item.id))),
@@ -58844,8 +58893,7 @@ function renderMap3D(state){
   for(const hs of (g3.heroSpawnGroups||[]))
     hs.group.visible = exploredSet.has(`${hs.pos[0]},${hs.pos[1]}`);
   // Fase 3: marcador de saída visível quando a casa foi explorada.
-  if(g3.exitGroup && GS.exitPos)
-    g3.exitGroup.visible = exploredSet.has(`${GS.exitPos[0]},${GS.exitPos[1]}`);
+  for(const marco of (g3.exitGroups || [])) marco.visible = exploredSet.has(marco.userData.casa);
 
   // ── Chest 3D models — persistent meshes, created/removed as chests appear/go ─
   const chests = state.chests || [];

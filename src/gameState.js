@@ -4386,6 +4386,16 @@ const GS = (() => {
   function getObjectives() { return (gameState && gameState.objectives) || null; }
   function getExitPos()    { return (gameState && gameState.exit_pos) || null; }
   function getRouteExitProgress() { return (gameState && gameState.route_exit_progress) || null; }
+  function getSaidasEscolha() { return (gameState && gameState.saidas_escolha) || []; }
+  // A saída marcada sob o herói em foco, quando ele já pode segui-la.
+  function getSaidaEscolhida() {
+    if (!gameState || !gameState.mission_complete_pending) return null;
+    const eu = (gameState.players || []).find(p => p.id === myPid);
+    if (!eu || !eu.alive || eu.fora_masmorra || !eu.pos) return null;
+    return (gameState.saidas_escolha || []).find(
+      s => s.pos && s.pos[0] === eu.pos[0] && s.pos[1] === eu.pos[1]) || null;
+  }
+  function seguirSaida(exitId) { send({ type: 'seguir_saida', exit_id: exitId }); }
   function getStartMode()  { return (gameState && gameState.start_mode) || 'entrance'; }
   function getHeroSpawns() { return (gameState && gameState.hero_spawns) || []; }
   // Reféns do mapa: vivos, ainda não salvos e com casa no tabuleiro. Quem chegou
@@ -5531,6 +5541,9 @@ const GS = (() => {
     get objectives()            { return getObjectives(); },
     get exitPos()               { return getExitPos(); },
     get routeExitProgress()     { return getRouteExitProgress(); },
+    get saidasEscolha()         { return getSaidasEscolha(); },
+    get saidaEscolhida()        { return getSaidaEscolhida(); },
+    seguirSaida,
     get startMode()             { return getStartMode(); },
     get heroSpawns()            { return getHeroSpawns(); },
     get prisoner()              { return getPrisoner(); },

@@ -2151,6 +2151,10 @@ Os cartões arrastáveis da cidade (`cityHeroCardOffsets`) são limitados à par
 
 ## Visão Geral
 
+### Saídas com marcador próprio (2026-12-29)
+
+Uma "saída de rota" pode ter `marcador` (≤100) e `fala` (≤300). Masmorra com saída marcada **encerra por escolha**: com o objetivo cumprido, o herói parado nela manda `seguir_saida {exit_id}` (`handle_seguir_saida`), que grava o marcador **daquela saída** e encerra; o "Encerrar missão" comum some e é recusado. Vale a primeira escolha (revisitar não libera o outro caminho); `reach_exit` aceita saída marcada; etapa `route_exits` não se mistura (o save do mapa-múndi recusa). Os destinos seguintes exigem o marcador em "Fato/conversa exigida". O Livro mostra a seta com o nome da saída e avisa marcador sem uso. Testes: `python -X utf8 tools/test_saidas_escolha.py`, `node tools/test_saidas_escolha_cliente.js` e `node tools/test_saidas_editor.js`.
+
 ### Livro da Campanha (editor, 2026-12-29)
 
 Aba **📖 Livro** do editor: campanha por capítulos (um por destino; destinos de mesmo nome viram versões), mapa de caminhos e alertas, **sem modificar conteúdo do jogo**. A única coisa gravada é `campanhas_mapa.json` (quais destinos formam cada campanha, seções, finais e opcionais). `campaign_book.py` é o único lugar que interpreta as condições; o servidor só o alimenta (`load_campaign_book`, leitura; `save_campaign_groups`, em `HANDLERS_ESCRITA`) e `tools/editor_book.js` só desenha (lógica pura em `editor_book_logic.js`). **Fonte nova de fato (função nova que faz `self.fatos.add`, ou campo novo de masmorra/cena que concede marcador): ensine `fontes_de_fatos` e atualize `FUNCOES_QUE_CONCEDEM`** — o teste cobra. Textos em `ui.editor.livro.*`. Testes: `python -X utf8 tools/test_livro_campanha.py` e `node tools/test_editor_livro_cliente.js`. Spec e plano em `docs/superpowers/{specs,plans}/2026-12-29-livro-da-campanha*`.
