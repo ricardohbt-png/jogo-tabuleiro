@@ -328,7 +328,7 @@ class TerrainReactions:
     def _rx_arvore_seca_em(self, tile):
         """Estrutura seca ou de madeira intacta que ocupa a casa."""
         for d in getattr(self, "decorations", []):
-            if (d.get("type") in ("arvore_seca", "choupana_palha_escura", "cabana_palha_velha",
+            if (d.get("type") in ("arvore_seca", "arvore_folhas_secas", "choupana_palha_escura", "cabana_palha_velha",
                                    "galinheiro", "cabana_rustica")
                     and not int(d.get("fire_stage", 0) or 0)
                     and list(tile) in [list(t) for t in self._decor_tiles(d)]):
@@ -1319,13 +1319,48 @@ class TerrainReactions:
                 sorted(anchors, key=lambda t: (t[1], t[0])),
                 {"caster_id": zona.get("caster")}, {}, 0)
 
-    async def _rx_fontes_decorativas_acender_inflamaveis(self):
-        """Fontes decorativas de fogo acendem inflamáveis ortogonalmente adjacentes."""
-        fontes = [tile for decor in getattr(self, "decorations", [])
-                  if decor.get("type") in {
-                      "chama_viva", "geiser_lava", "fogueira", "pira_chamas", "brasa_chao",
-                  }
-                  for tile in self._decor_tiles(decor)]
+    async def _rx_elemental_fogo_ao_mover(self, elemental):
+        """Quando um Elemental de Fogo pisa, acende o inflamável sob ele e ao lado."""
+        if not isinstance(elemental, dict) or not elemental.get("pos"):
+            return
+        tipo = elemental.get("type")
+        eh_monstro = tipo in {"elemental_fogo", "elemental_fogo_maior"}
+        eh_servo = (elemental.get("tipo") == "elemental"
+                    and elemental.get("tipo_elemental") == "fogo")
+        vivo = (elemental.get("hp", 0) > 0 if eh_monstro
+                else elemental.get("vida_atual", 0) > 0)
+        if not vivo or not (eh_monstro or eh_servo):
+            return
+        if self.monsters.get(elemental.get("id")) is elemental:
+            fontes = self._monster_tiles(elemental)
+        else:
+            fontes = [tuple(elemental["pos"][:2])]
+        await self._rx_fontes_decorativas_acender_inflamaveis(fontes_override=fontes)
+
+    async def _rx_fontes_decorativas_acender_inflamaveis(self, fontes_override=None):
+        """Fogueiras e elementais de fogo acendem inflamáveis adjacentes."""
+        if fontes_override is None:
+            fontes = [tile for decor in getattr(self, "decorations", [])
+                      if decor.get("type") in {
+                          "chama_viva", "geiser_lava", "fogueira", "pira_chamas", "brasa_chao",
+                      }
+                      for tile in self._decor_tiles(decor)]
+            fontes.extend(
+                tile
+                for monstro in getattr(self, "monsters", {}).values()
+                if monstro.get("type") in {"elemental_fogo", "elemental_fogo_maior"}
+                and monstro.get("hp", 0) > 0 and monstro.get("pos")
+                for tile in self._monster_tiles(monstro)
+            )
+            fontes.extend(
+                tuple(elemental["pos"][:2])
+                for elemental in self._all_animados()
+                if elemental.get("tipo") == "elemental"
+                and elemental.get("tipo_elemental") == "fogo"
+                and elemental.get("vida_atual", 0) > 0 and elemental.get("pos")
+            )
+        else:
+            fontes = list(fontes_override)
         if not fontes:
             return
 
@@ -1334,8 +1369,8 @@ class TerrainReactions:
             "feno": {}, "arbustos": {}, "palha": {}, "arvores": {},
             "carrocas": {}, "espantalhos": {}, "decoracoes": {}, "mesas_quimica": {},
         }
-        for x, y in fontes:
-            for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
+        for x, y in set(tuple(tile[:2]) for tile in fontes):
+            for dx, dy in ((0, 0), (0, -1), (1, 0), (0, 1), (-1, 0)):
                 tile = (int(x) + dx, int(y) + dy)
                 for chave, buscar in (
                     ("barris_piche", self._rx_barril_piche_em),

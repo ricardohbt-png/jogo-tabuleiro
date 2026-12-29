@@ -174,12 +174,8 @@ async def main():
     r = setup(); r.current_pid = lambda: "h"; r.round_num = 1
     p = hero("warrior", "tecnica_defesa_impecavel"); r.players["h"] = p
     await r.handle_usar_tecnica("h", "tecnica_defesa_impecavel")
-    check("defesa: janela setada", p["defesa_impecavel_ate"] == r.round_num + 1)
-    check("defesa: _defesa_impecavel_ativa True", r._defesa_impecavel_ativa(p) is True)
-    luccas = hero("rogue"); luccas["invisivel_sombras"] = True
-    check("defesa: imune a furtivo", r._verificar_ataque_furtivo(luccas, p) is False)
-    r.round_num += 2
-    check("defesa: expira", r._defesa_impecavel_ativa(p) is False)
+    check("defesa: ativação manual recusada", not p.get("defesa_impecavel_ate"))
+    check("defesa: sem custo antes de aceitar reação", p["fome"] == 20 and p["sede"] == 20)
 
     # [9] Tática Defensiva
     print("\n[9] Tática Defensiva")
@@ -187,13 +183,10 @@ async def main():
     r = setup(); r.current_pid = lambda: "h"; r.round_num = 1
     r._no_raio = lambda a,b,raio,*x,**k: max(abs(a["pos"][0]-b["pos"][0]), abs(a["pos"][1]-b["pos"][1])) <= raio
     p = hero("warrior", "tecnica_tatica_defensiva"); p["pos"] = [0,0]; p["hp"] = 20; p["max_hp"] = 20; r.players["h"] = p
-    ally = make_player("a","Ana","cleric",1); ally["alive"]=True; ally["pos"]=[1,1]; ally["hp"]=20; ally["max_hp"]=20; r.players["a"]=ally
+    ally = make_player("a","Ana","cleric",1); ally["alive"] = True; ally["pos"] = [1,1]; ally["hp"] = 20; ally["max_hp"] = 20; r.players["a"] = ally
     await r.handle_usar_tecnica("h", "tecnica_tatica_defensiva", "a")
-    check("tatica: alvo gravado no usuário", p["tatica_alvo"] == "a")
-    check("tatica: janela 1d4 setada", p["tatica_ate"] >= r.round_num + 1 and p["tatica_ate"] <= r.round_num + 4)
-    dano_alvo, transfer = await r._processar_dano_protetor("a", 10)
-    check("tatica: aliado recebe metade", dano_alvo == 5)
-    check("tatica: usuário recebe a outra metade", transfer is not None and transfer[0]["id"] == "h" and transfer[1] == 5)
+    check("tatica: ativação manual recusada", p.get("tatica_alvo") is None)
+    check("tatica: sem custo antes da reação", p["fome"] == 20 and p["sede"] == 20)
     r3 = setup(); r3.current_pid = lambda: "h"; r3.round_num = 1; r3._no_raio = r._no_raio
     p3 = hero("warrior","tecnica_tatica_defensiva"); p3["pos"]=[0,0]; r3.players["h"]=p3
     far = make_player("a","Ana","cleric",1); far["alive"]=True; far["pos"]=[9,9]; r3.players["a"]=far
@@ -233,7 +226,7 @@ async def main():
     # [12] Catálogo — Reações (2c)
     print("\n[12] Catálogo — Reações")
     for tid, rec, preco, cf in [("tecnica_ataque_coordenado",5,180,4),("tecnica_sangue_frio",8,180,2),
-                                ("tecnica_resistencia_absoluta",6,220,4),("tecnica_contra_ataque",8,280,6)]:
+                                ("tecnica_resistencia_absoluta",6,220,4),("tecnica_contra_ataque",0,280,4)]:
         it = S.guild_item(tid)
         check(f"existe {tid}", it is not None)
         check(f"{tid} recarga {rec}", it and it["recarga_rodadas"] == rec)
@@ -241,6 +234,7 @@ async def main():
         check(f"{tid} custo {cf}/{cf}", it and it["custo_fome"] == cf and it["custo_sede"] == cf)
         check(f"{tid} classe None", it and it["classe"] is None)
     check("coordenado exige alvo aliado", S.guild_item("tecnica_ataque_coordenado").get("alvo") == "aliado")
+    check("contra: catalogada como passiva", S.guild_item("tecnica_contra_ataque").get("automatica") is True)
 
     # [13] _ataque_basico_reativo (fundação)
     print("\n[13] _ataque_basico_reativo")
@@ -320,7 +314,8 @@ async def main():
     r = setup(); r.current_pid = lambda: "h"; r.round_num = 1
     p = hero("warrior", "tecnica_contra_ataque"); r.players["h"] = p
     await r.handle_usar_tecnica("h", "tecnica_contra_ataque")
-    check("contra: janela até próximo turno", p["contra_ataque_ate"] == r.round_num + 1)
+    check("contra: não ativa manualmente", not p.get("contra_ataque_ate"))
+    check("contra: sem custo ao apenas equipar", p["fome"] == 20 and p["sede"] == 20)
     def _w(wid, extra=None):
         pp = hero("warrior"); pp["weapon"] = {"id": wid, **(extra or {})}; return pp
     check("contra: machado (melee) elegível", r._arma_contra_ataque_ok(_w("machado_basico")) is True)

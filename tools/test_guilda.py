@@ -78,7 +78,7 @@ async def main():
     check("custo 2/2", b["custo_fome"] == 2 and b["custo_sede"] == 2)
     sorrateiro = S.guild_item("sorrateiro")
     check("sorrateiro é passiva geral", sorrateiro and sorrateiro["categoria"] == "especializacao")
-    check("sorrateiro custa zero", sorrateiro["preco"] == 0 and sorrateiro["custo_fome"] == 0 and sorrateiro["custo_sede"] == 0)
+    check("sorrateiro custa 150", sorrateiro["preco"] == 150 and sorrateiro["custo_fome"] == 0 and sorrateiro["custo_sede"] == 0)
     itens_w = S.guild_items_for_class("warrior")
     check("brutalidade aplicável a warrior", any(i["id"] == "brutalidade" for i in itens_w))
     guarda = S.guild_item("guarda_maxima")
@@ -156,12 +156,12 @@ async def main():
     try:
         r = setup("city")
         w = make_player("p1", "Victor", "warrior", 0); r.players["p1"] = w
-        w["gold"] = 200
+        w["gold"] = 350
         await r.handle_guild_buy("p1", "brutalidade")
         check("comprou brutalidade", "brutalidade" in w["guild_owned"]["tecnicas"])
-        check("debitou ouro (200-120)", w["gold"] == 80)
+        check("debitou ouro (350-120)", w["gold"] == 230)
         await r.handle_guild_buy("p1", "sorrateiro")
-        check("comprou sorrateiro sem gastar ouro", "sorrateiro" in w["guild_owned"]["especializacoes"] and w["gold"] == 80)
+        check("comprou sorrateiro por 150 moedas", "sorrateiro" in w["guild_owned"]["especializacoes"] and w["gold"] == 80)
         check("persistiu", "brutalidade" in S.load_guild_save("warrior")["tecnicas"])
         n0 = len(w["guild_owned"]["tecnicas"])
         await r.handle_guild_buy("p1", "brutalidade")

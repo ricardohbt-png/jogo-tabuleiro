@@ -204,7 +204,8 @@ window.EDITOR_CUSTOM_ITEMS = [
       "baus": true,
       "loot_monstro": false
     },
-    "descricao": "Uma relíquia pesada do Templo de Alva e Luz. Está quente ao toque."
+    "descricao": "Uma relíquia pesada do Templo de Alva e Luz. Está quente ao toque.",
+    "icon": "assets/itens/olho_de_arveluz.png"
   }
 ];
 // GERADO pelo servidor ao salvar no Editor de itens.

@@ -16,6 +16,16 @@ def check(c, m):
 
 async def nada(*a, **k): return None
 
+for item_id in (
+    "besta_repetidora_patrulha",
+    "besta_repetidora_patrulha_freixo_negro",
+    "besta_repetidora_patrulha_cedro_rubro",
+    "besta_repetidora_patrulha_cerne_tita",
+):
+    item = next(i for i in S.SHOP_WEAPONS if i["id"] == item_id)
+    check("cleric" in item.get("allowed_classes", []),
+          f"{item_id}: Clérigo permitido")
+
 def cena(estado):
     r = S.GameRoom("REP")
     r.gm_say = nada; r.push_state = nada; r.broadcast = nada

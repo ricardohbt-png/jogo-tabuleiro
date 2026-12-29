@@ -30,6 +30,10 @@ window.LANG_MONSTROS = {
     "en": "+1 to attack and +1 to saving throws against Skeleton.",
     "pt": "+1 de ataque e +1 nos saves contra Esqueleto Armadurado."
   },
+  "cat.texto.1_de_ataque_e_1_nos_saves_contra_1c5170": {
+    "en": "+1 to attack and +1 to saving throws against Greater Stone Elemental.",
+    "pt": "+1 de ataque e +1 nos saves contra Elemental Maior de Pedra."
+  },
   "cat.texto.1_de_ataque_e_1_nos_saves_contra_1c7362": {
     "en": "+1 to attack and +1 to saving throws against Lacralion Hatchling.",
     "pt": "+1 de ataque e +1 nos saves contra Lacralion Filhote."
@@ -41,6 +45,10 @@ window.LANG_MONSTROS = {
   "cat.texto.1_de_ataque_e_1_nos_saves_contra_23f1a6": {
     "en": "+1 to attack and +1 to saving throws against Vampire Lord.",
     "pt": "+1 de ataque e +1 nos saves contra Lorde Vampiro."
+  },
+  "cat.texto.1_de_ataque_e_1_nos_saves_contra_27659a": {
+    "en": "+1 to attack and +1 to saving throws against Greater Electric Elemental.",
+    "pt": "+1 de ataque e +1 nos saves contra Elemental Maior de Eletricidade."
   },
   "cat.texto.1_de_ataque_e_1_nos_saves_contra_27c988": {
     "en": "+1 to attack and +1 to saving throws against Shadow Spider.",
@@ -73,6 +81,10 @@ window.LANG_MONSTROS = {
   "cat.texto.1_de_ataque_e_1_nos_saves_contra_44e9ee": {
     "en": "+1 to attack and +1 on saves against Sheep.",
     "pt": "+1 de ataque e +1 nos saves contra Ovelha."
+  },
+  "cat.texto.1_de_ataque_e_1_nos_saves_contra_45b5b9": {
+    "en": "+1 to attack and +1 to saving throws against Greater Water Elemental.",
+    "pt": "+1 de ataque e +1 nos saves contra Elemental Maior de Água."
   },
   "cat.texto.1_de_ataque_e_1_nos_saves_contra_45c712": {
     "en": "+1 to attack and +1 to saving throws against Animal Skeleton.",
@@ -150,6 +162,10 @@ window.LANG_MONSTROS = {
     "en": "+1 to attack and +1 on saves against Cat.",
     "pt": "+1 de ataque e +1 nos saves contra Gato."
   },
+  "cat.texto.1_de_ataque_e_1_nos_saves_contra_753ad3": {
+    "en": "+1 to attack and +1 to saving throws against Greater Fire Elemental.",
+    "pt": "+1 de ataque e +1 nos saves contra Elemental Maior de Fogo."
+  },
   "cat.texto.1_de_ataque_e_1_nos_saves_contra_776f83": {
     "en": "+1 to attack and +1 to saving throws against Adult Lacralion.",
     "pt": "+1 de ataque e +1 nos saves contra Lacralion Adulto."
@@ -225,6 +241,10 @@ window.LANG_MONSTROS = {
   "cat.texto.1_de_ataque_e_1_nos_saves_contra_ab8a8e": {
     "en": "+1 to attack and +1 to saving throws against Dark Mage.",
     "pt": "+1 de ataque e +1 nos saves contra Mago das Trevas."
+  },
+  "cat.texto.1_de_ataque_e_1_nos_saves_contra_ac4cef": {
+    "en": "+1 to attack and +1 to saving throws against Greater Ice Elemental.",
+    "pt": "+1 de ataque e +1 nos saves contra Elemental Maior de Gelo."
   },
   "cat.texto.1_de_ataque_e_1_nos_saves_contra_af9736": {
     "en": "+1 to attack and +1 to saving throws against Electric Elemental.",
@@ -313,6 +333,10 @@ window.LANG_MONSTROS = {
   "cat.texto.1_de_ataque_e_1_nos_saves_contra_fc2627": {
     "en": "+1 to attack and +1 on saves against Medusa.",
     "pt": "+1 de ataque e +1 nos saves contra Medusa."
+  },
+  "cat.texto.1_de_ataque_e_1_nos_saves_contra_fce4bf": {
+    "en": "+1 to attack and +1 to saving throws against Greater Air Elemental.",
+    "pt": "+1 de ataque e +1 nos saves contra Elemental Maior de Ar."
   },
   "cat.texto.1_de_ataque_e_1_nos_saves_contra_feeabd": {
     "en": "+1 to attack and +1 to saving throws against Young Crocodile.",
@@ -682,6 +706,14 @@ window.LANG_MONSTROS = {
     "en": "On hit: the target makes a Fortitude DC 10 save or contracts 1 mild symptom",
     "pt": "Ao acertar: alvo testa Fortitude CD 10 ou contrai 1 sintoma leve"
   },
+  "cat.texto.ao_acertar_com_chama_maior_tem_2_d84fba": {
+    "en": "When Greater Flame hits, there is a 25% chance to set the target on fire for 1d4 rounds.",
+    "pt": "Ao acertar com Chama Maior, tem 25% de chance de deixar o alvo em chamas por 1d4 rodadas."
+  },
+  "cat.texto.ao_acertar_com_chama_tem_25_de_c_36cd3e": {
+    "en": "When Flame hits, there is a 25% chance to set the target on fire for 1d4 rounds.",
+    "pt": "Ao acertar com Chama, tem 25% de chance de deixar o alvo em chamas por 1d4 rodadas."
+  },
   "cat.texto.ao_acertar_empurra_o_alvo_em_1_q_c28fec": {
     "en": "On hit, pushes the target 1 square.",
     "pt": "Ao acertar, empurra o alvo em 1 quadrado."
@@ -714,6 +746,10 @@ window.LANG_MONSTROS = {
     "en": "On hit, traps a medium creature; the trapped creature takes 1d6 water per round and makes a STR DC 12 check to escape. Over Water/Deep Water, it takes +1d6 per round.",
     "pt": "Ao acertar, prende uma criatura média; presa sofre 1d6 de água por rodada e testa FOR CD 12 para escapar. Sobre Água/Água Profunda, sofre +1d6 por rodada."
   },
+  "cat.texto.ao_acertar_reduz_o_movimento_em_5d8553": {
+    "en": "On a hit, reduces movement by 1 for 2 turns, stacking up to –3.",
+    "pt": "Ao acertar, reduz o movimento em 1 por 2 turnos, acumulando até –3."
+  },
   "cat.texto.ao_acertar_reduz_o_movimento_em_6e88c6": {
     "en": "On hit, reduces movement by 1 for 2 turns; stacks up to –3 and refreshes the duration.",
     "pt": "Ao acertar, reduz o movimento em 1 por 2 turnos; acumula até –3 e renova a duração."
@@ -729,6 +765,10 @@ window.LANG_MONSTROS = {
   "cat.texto.ao_morrer_explode_em_raio_1_4d6_5f3d1f": {
     "en": "On death, explodes in radius 1: 4d6 fire; Reflex DC 13 halves it. Flames linger for 2 rounds.",
     "pt": "Ao morrer, explode em raio 1: 4d6 de fogo; Reflexos CD 13 reduz a metade. Chamas persistem por 2 rodadas."
+  },
+  "cat.texto.ao_morrer_explode_em_raio_1_ff233c": {
+    "en": "Explodes in radius 1 on death.",
+    "pt": "Ao morrer, explode em raio 1."
   },
   "cat.texto.ao_morrer_explode_em_raio_2_refl_7597ca": {
     "en": "On death, explodes in radius 2. Reflex DC 16 halves 4d6; the ground burns for 2 rounds.",
@@ -749,6 +789,14 @@ window.LANG_MONSTROS = {
   "cat.texto.ao_sofrer_dano_vontade_cd_10_ou_8438e9": {
     "en": "When damaged: Will DC 10 or lose the spell action this turn",
     "pt": "Ao sofrer dano: Vontade CD 10 ou perde a ação de magia no turno"
+  },
+  "cat.texto.apenas_sobre_agua_ou_agua_profun_886837": {
+    "en": "Only while on Water or Deep Water, creates up to 2 whirlpools on nearby existing water squares holding hostile creatures. Once per combat for an enemy; 20-round cooldown for a servant.",
+    "pt": "Apenas sobre Água ou Água Profunda, cria até 2 redemoinhos em casas de água existentes próximas que contenham criaturas hostis. Uma vez por combate para inimigo e recarga de 20 rodadas para servo."
+  },
+  "cat.texto.apenas_sobre_agua_ou_agua_profun_e62524": {
+    "en": "Only while on Water or Deep Water, creates up to 2 whirlpools on nearby existing water squares holding hostile creatures. Lasts 1d4+4 rounds. An enemy Elemental uses it once per combat; a controlled one recharges in 20 rounds.",
+    "pt": "Apenas sobre Água ou Água Profunda, cria até 2 redemoinhos em casas de água existentes próximas que contenham criaturas hostis. Dura 1d4+4 rodadas. O Elemental inimigo usa uma vez por combate; o controlado recarrega em 20 rodadas."
   },
   "cat.texto.apos_mover_3_ou_mais_quadrados_e_997b64": {
     "en": "After moving 3 or more squares in a straight line before the Club: +2 to attack and +4 to damage.",
@@ -974,6 +1022,10 @@ window.LANG_MONSTROS = {
     "en": "Until the end of the turn, physical weapon attacks deal +2 damage.",
     "pt": "Até o fim do turno, ataques físicos com arma causam +2 de dano."
   },
+  "cat.texto.ate_o_fim_do_turno_ataques_fisic_d98ca5": {
+    "en": "Until the end of the turn, physical attacks deal +2 damage. 3-round cooldown.",
+    "pt": "Até o fim do turno, ataques físicos causam +2 de dano. Recarga 3 rodadas."
+  },
   "cat.texto.ate_o_fim_do_turno_seus_ataques_67e2e6": {
     "en": "Until the end of the turn, its attacks deal +2 damage. Cooldown: 4 rounds.",
     "pt": "Até o fim do turno, seus ataques causam +2 de dano. Recarga: 4 rodadas."
@@ -985,6 +1037,10 @@ window.LANG_MONSTROS = {
   "cat.texto.ate_o_proximo_turno_quando_um_in_b125fd": {
     "en": "Until your next turn, whenever an enemy misses you (with a melee/reach weapon or hand crossbow, and it's within range), you strike back.",
     "pt": "Até o próximo turno, quando um inimigo errar você (arma corpo a corpo/alcance ou besta de mão, e ele no alcance), você o ataca de volta."
+  },
+  "cat.texto.atinge_todas_as_criaturas_em_um_93edbd": {
+    "en": "Affects all creatures within a 1-square radius. Deals 2d8 damage; Reflex save DC 13 halves it. On a failed save, the target loses movement on its next turn.",
+    "pt": "Atinge todas as criaturas em um raio de 1 quadrado. Causa 2d8 de dano; Reflexos CD 13 reduz à metade. Quem falha perde o movimento do próximo turno."
   },
   "cat.texto.atinge_todos_atras_5_1d8_3_falha_624ea1": {
     "en": "Hits everyone behind: +5, 1d8+3; failure knocks down",
@@ -1210,6 +1266,14 @@ window.LANG_MONSTROS = {
     "en": "Flame",
     "pt": "Chama"
   },
+  "cat.texto.chama_maior_370e8d": {
+    "en": "Greater Flame",
+    "pt": "Chama Maior"
+  },
+  "cat.texto.chamas_persistentes_832dbb": {
+    "en": "Lingering Flames",
+    "pt": "Chamas Persistentes"
+  },
   "cat.texto.chance_extra_de_recuperar_o_ouro_5691dc": {
     "en": "Extra chance to recover the gold from a disarmed trap.",
     "pt": "Chance extra de recuperar o ouro da armadilha desarmada."
@@ -1358,6 +1422,10 @@ window.LANG_MONSTROS = {
     "en": "Electric Conduction",
     "pt": "Condução Elétrica"
   },
+  "cat.texto.cone_de_4_casas_3d6_de_fogo_refl_e5ac41": {
+    "en": "4-square cone, 3d6 fire; Reflex DC 15 halves. 8-round cooldown.",
+    "pt": "Cone de 4 casas, 3d6 de fogo; Reflexos CD 15 reduz à metade. Recarga 8 rodadas."
+  },
   "cat.texto.congelamento_progressivo_3db7a1": {
     "en": "Progressive Freezing",
     "pt": "Congelamento Progressivo"
@@ -1369,6 +1437,14 @@ window.LANG_MONSTROS = {
   "cat.texto.conjurador_nivel_3_linha_reta_de_dd7d69": {
     "en": "Caster level 3. 6-square straight line, 3d6 per impact; Reflex halves it and the discharge ricochets back. 6-round cooldown.",
     "pt": "Conjurador nível 3. Linha reta de 6 casas, 3d6 por impacto; Reflexos reduz à metade e a descarga ricocheteia de volta. Recarga 6 rodadas."
+  },
+  "cat.texto.conjurador_nivel_5_dano_e_efeito_79794a": {
+    "en": "Level 5 caster. Grimoire damage and effects. 10-round cooldown.",
+    "pt": "Conjurador nível 5. Dano e efeitos do grimório. Recarga 10 rodadas."
+  },
+  "cat.texto.conjurador_nivel_5_linha_reta_de_5b4c21": {
+    "en": "Level 5 caster. 8-square straight line, 5d6 per hit; Reflex halves and the bolt ricochets. 10-round cooldown.",
+    "pt": "Conjurador nível 5. Linha reta de 8 casas, 5d6 por impacto; Reflexos reduz à metade e a descarga ricocheteia. Recarga 10 rodadas."
   },
   "cat.texto.constricao_ae883c": {
     "en": "Constriction",
@@ -1721,6 +1797,10 @@ window.LANG_MONSTROS = {
   "cat.texto.dobra_o_deslocamento_neste_turno_aad957": {
     "en": "Doubles movement this turn. Cooldown: 4 rounds.",
     "pt": "Dobra o deslocamento neste turno. Recarga: 4 rodadas."
+  },
+  "cat.texto.dobra_os_dados_de_dano_dos_ataqu_1f399e": {
+    "en": "Doubles the damage dice of attacks this turn. 3 uses, 2-round cooldown.",
+    "pt": "Dobra os dados de dano dos ataques neste turno. 3 usos, recarga 2 rodadas."
   },
   "cat.texto.dominar_morto_vivo_19ca89": {
     "en": "Dominate Undead",
@@ -2118,6 +2198,10 @@ window.LANG_MONSTROS = {
     "en": "Freezing Claw",
     "pt": "Garra Congelante"
   },
+  "cat.texto.garra_congelante_maior_37b8fe": {
+    "en": "Greater Freezing Claw",
+    "pt": "Garra Congelante Maior"
+  },
   "cat.texto.garra_direita_a84fc8": {
     "en": "Right claw",
     "pt": "Garra direita"
@@ -2150,9 +2234,17 @@ window.LANG_MONSTROS = {
     "en": "Water Strike",
     "pt": "Golpe de Água"
   },
+  "cat.texto.golpe_de_agua_maior_d350f9": {
+    "en": "Greater Water Strike",
+    "pt": "Golpe de Água Maior"
+  },
   "cat.texto.golpe_de_rocha_660412": {
     "en": "Rock Strike",
     "pt": "Golpe de Rocha"
+  },
+  "cat.texto.golpe_de_rocha_maior_7e1c9b": {
+    "en": "Greater Rock Strike",
+    "pt": "Golpe de Rocha Maior"
   },
   "cat.texto.golpe_de_vento_2e212b": {
     "en": "Wind Strike",
@@ -2433,6 +2525,30 @@ window.LANG_MONSTROS = {
   "cat.texto.lenda_elemental_eletrico_097c1b": {
     "en": "Lore: Electric Elemental",
     "pt": "Lenda: Elemental Elétrico"
+  },
+  "cat.texto.lenda_elemental_maior_de_agua_8f072d": {
+    "en": "Lore: Greater Water Elemental",
+    "pt": "Lenda: Elemental Maior de Água"
+  },
+  "cat.texto.lenda_elemental_maior_de_ar_b02040": {
+    "en": "Lore: Greater Air Elemental",
+    "pt": "Lenda: Elemental Maior de Ar"
+  },
+  "cat.texto.lenda_elemental_maior_de_eletric_d00108": {
+    "en": "Lore: Greater Electric Elemental",
+    "pt": "Lenda: Elemental Maior de Eletricidade"
+  },
+  "cat.texto.lenda_elemental_maior_de_fogo_d22e03": {
+    "en": "Lore: Greater Fire Elemental",
+    "pt": "Lenda: Elemental Maior de Fogo"
+  },
+  "cat.texto.lenda_elemental_maior_de_gelo_b0e2b4": {
+    "en": "Lore: Greater Ice Elemental",
+    "pt": "Lenda: Elemental Maior de Gelo"
+  },
+  "cat.texto.lenda_elemental_maior_de_pedra_243caa": {
+    "en": "Lore: Greater Stone Elemental",
+    "pt": "Lenda: Elemental Maior de Pedra"
   },
   "cat.texto.lenda_escorpiao_de_pedra_7ebb12": {
     "en": "Lore: Stone Scorpion",
@@ -3006,6 +3122,10 @@ window.LANG_MONSTROS = {
     "en": "Passive. While equipped, doubles the armor bonus and damage reduction of all shields.",
     "pt": "Passiva. Enquanto equipada, dobra o bônus de armadura e a redução de dano de todos os escudos."
   },
+  "cat.texto.passiva_quando_um_inimigo_errar_de17b4": {
+    "en": "Passive reaction. When an enemy misses an attack against you and is within your weapon's range, choose whether to make a free basic attack, once per round. Accepting costs 4 hunger and thirst. No cooldown.",
+    "pt": "Passiva. Quando um inimigo errar um ataque contra você e estiver no alcance da sua arma, você pode reagir com um ataque básico gratuito, uma vez por rodada. Ao aceitar, paga 4 de fome e sede. Não tem recarga."
+  },
   "cat.texto.passivo_com_uma_besta_de_mao_em_c8b366": {
     "en": "Passive. With a Hand Crossbow in each hand, when you attack an enemy you also fire the off-hand crossbow at the same target as a bonus action. The target must still be alive, in range and visible; each shot consumes 1 bolt, even on a miss. Once per turn.",
     "pt": "Passivo. Com uma Besta de Mão em cada mão, ao atacar um inimigo dispara também a besta secundária contra o mesmo alvo como ação bônus. O alvo precisa continuar vivo, ao alcance e visível; cada disparo consome 1 virote, mesmo se errar. Uma vez por turno."
@@ -3081,6 +3201,10 @@ window.LANG_MONSTROS = {
   "cat.texto.pode_atravessar_um_quadrado_ocup_928ec5": {
     "en": "Can pass through an occupied square, deals 1d4 lightning to the occupant and ends on a free square.",
     "pt": "Pode atravessar um quadrado ocupado, causa 1d4 de eletricidade ao ocupante e termina em uma casa livre."
+  },
+  "cat.texto.pode_atravessar_um_quadrado_ocup_960250": {
+    "en": "Can pass through an occupied square, dealing 1d4 fire to the occupant and ending on a free square. While moving, ignites flammable materials beneath and orthogonally adjacent to it, like a campfire; diagonals are not reached.",
+    "pt": "Pode atravessar um quadrado ocupado, causa 1d4 de fogo ao ocupante e termina em uma casa livre. Ao se mover, incendeia materiais inflamáveis sob ele e ortogonalmente adjacentes, como uma fogueira; não alcança diagonais."
   },
   "cat.texto.pode_combinar_2_venenos_diferent_d3f2ce": {
     "en": "Can apply 2 different poisons to the same ammunition and keep 2 different poisons queued on a melee weapon.",
@@ -3262,9 +3386,17 @@ window.LANG_MONSTROS = {
     "en": "Bolt",
     "pt": "Raio"
   },
+  "cat.texto.raio_maior_14c893": {
+    "en": "Greater Lightning",
+    "pt": "Raio Maior"
+  },
   "cat.texto.rajada_de_vento_3249b1": {
     "en": "Gust of Wind",
     "pt": "Rajada de Vento"
+  },
+  "cat.texto.rajada_de_vento_maior_b0c7df": {
+    "en": "Greater Wind Gust",
+    "pt": "Rajada de Vento Maior"
   },
   "cat.texto.rd_4_contra_armas_comuns_a0ac49": {
     "en": "DR 4 against common weapons.",
@@ -3277,6 +3409,14 @@ window.LANG_MONSTROS = {
   "cat.texto.reacao_antes_de_um_teste_de_resi_3d50ab": {
     "en": "Reaction. Before a saving throw, you may accept to gain +4 to all saves for 2 rounds.",
     "pt": "Reação. Antes de um teste de resistência, pode aceitar para receber +4 em todos os testes por 2 rodadas."
+  },
+  "cat.texto.reacao_quando_um_inimigo_declara_76c67e": {
+    "en": "Reaction. When an enemy declares an attack against you, you may accept to impose disadvantage on attacks against you and become immune to Sneak Attack until your next turn. Costs 4 hunger and thirst and starts a 5-round cooldown.",
+    "pt": "Reação. Quando um inimigo declarar um ataque contra você, pode aceitar para impor desvantagem aos ataques contra você e ficar imune a Ataque Furtivo até seu próximo turno. Custa 4 de fome e sede e recarrega por 5 rodadas."
+  },
+  "cat.texto.reacao_quando_um_inimigo_declara_e0701a": {
+    "en": "Reaction. When an enemy declares an attack against an ally within 4 squares, you may accept to take half the damage dealt to that ally for 1d4 rounds. Costs 4 hunger and thirst and starts a 5-round cooldown.",
+    "pt": "Reação. Quando um inimigo declarar um ataque contra um aliado a até 4 casas, pode aceitar para receber metade do dano que atingir esse aliado por 1d4 rodadas. Custa 4 de fome e sede e inicia a recarga de 5 rodadas."
   },
   "cat.texto.recarga_3_rodadas_recebe_2_na_pr_6cc3a7": {
     "en": "3-round cooldown. Gets +2 on the next attack roll.",
@@ -3377,6 +3517,10 @@ window.LANG_MONSTROS = {
   "cat.texto.reduz_em_2_todo_dano_recebido_ex_7ea251": {
     "en": "Reduces all damage taken by 2, except fire.",
     "pt": "Reduz em 2 todo dano recebido, exceto fogo."
+  },
+  "cat.texto.reduz_em_3_o_dano_fisico_recebid_fe3cf0": {
+    "en": "Reduces physical damage taken by 3.",
+    "pt": "Reduz em 3 o dano físico recebido."
   },
   "cat.texto.reduz_em_5_o_dano_fisico_de_arma_e57441": {
     "en": "Reduces physical damage from common weapons by 5. Silver, magic weapons and non-weapon damage ignore the reduction.",
@@ -3674,6 +3818,10 @@ window.LANG_MONSTROS = {
     "en": "Dragon Breath",
     "pt": "Sopro de Dragão"
   },
+  "cat.texto.sopro_flamejante_be8f58": {
+    "en": "Flame Breath",
+    "pt": "Sopro Flamejante"
+  },
   "cat.texto.sorrateiro_3fda3d": {
     "en": "Sneaky",
     "pt": "Sorrateiro"
@@ -3853,6 +4001,10 @@ window.LANG_MONSTROS = {
   "cat.texto.voo_12163c": {
     "en": "Flight",
     "pt": "Voo"
+  },
+  "cat.texto.vortice_das_mares_84eaa3": {
+    "en": "Tidal Vortex",
+    "pt": "Vórtice das Marés"
   },
   "cat.texto.vulnerabilidade_1_em_testes_de_v_0469a5": {
     "en": "Vulnerability: -1 on Will saves",

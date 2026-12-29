@@ -35,6 +35,8 @@ class MoedaDaSorteTests(unittest.TestCase):
     def test_item_da_loja(self):
         item = next(i for i in S.SHOP_MERCHANT if i["id"] == "moeda_da_sorte")
         self.assertEqual((item["price"], item["effect"]), (120, "luck_coin"))
+        self.assertEqual(item["icon"], "assets/itens/moeda_da_sorte.png")
+        self.assertTrue(os.path.isfile(item["icon"]))
         self.assertIn("luck_coin", S.GameRoom.BONUS_ACTION_EFFECTS)
 
     def test_ativar_consome_item_e_liga_estado(self):

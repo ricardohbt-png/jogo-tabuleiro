@@ -1699,6 +1699,10 @@ window.LANG_NARRACAO = {
     "en": "💔 **{heroi}** was defeated! The companions must carry on...",
     "pt": "💔 **{heroi}** foi derrotado! Os companheiros devem continuar..."
   },
+  "narracao.heroi_morreu_localizado": {
+    "en": "🪦 **{heroi}** fell at map coordinate **({x}, {y})**. Their grave remains there until resurrection.",
+    "pt": "🪦 **{heroi}** tombou nas coordenadas **({x}, {y})** do mapa. A lápide permanece nesse local até a ressurreição."
+  },
   "narracao.foi_derrotado_xp": {
     "en": "💀 **{monstro}** was defeated! +{share_xp} XP!",
     "pt": "💀 **{monstro}** foi derrotado! +{share_xp} XP!"
@@ -3184,9 +3188,9 @@ window.LANG_NARRACAO = {
     "en": "🌪️ **{alvo}** takes {dano} from the Whirlwind and will lose its movement.",
     "pt": "🌪️ **{alvo}** sofre {dano} do Turbilhão e perderá o movimento."
   },
-  "narracao.sofre_do_turbilhao_e_perdera_acao": {
-    "en": "🌪️ **{alvo}** takes {dano} from the Whirlwind and will lose its next action.",
-    "pt": "🌪️ **{alvo}** sofre {dano} do Turbilhão e perderá a próxima ação."
+  "narracao.resiste_ao_turbilhao": {
+    "en": "🌪️ **{alvo}** resists the Whirlwind and takes only {dano} damage.",
+    "pt": "🌪️ **{alvo}** resiste ao Turbilhão e sofre apenas {dano} de dano."
   },
   "narracao.sofre_empurrado_q": {
     "en": "🌪️ **{nome}** takes {dano} (pushed {push} square(s)).",
@@ -3391,6 +3395,10 @@ window.LANG_NARRACAO = {
   "narracao.usa_bonus_de_ataque_neste_turno": {
     "en": "{item_emoji} **{heroi}** uses **{item}**! +{val} Attack Bonus this turn!",
     "pt": "{item_emoji} **{heroi}** usa **{item}**! +{val} Bônus de Ataque neste turno!"
+  },
+  "narracao.usa_elixir_da_furia": {
+    "en": "{item_emoji} **{heroi}** uses **{item}**! Weapon attacks deal +{val} damage until the end of the next round.",
+    "pt": "{item_emoji} **{heroi}** usa **{item}**! Ataques com armas causam +{val} de dano até o fim da próxima rodada."
   },
   "narracao.usa_de_ataque": {
     "en": "⚗️ **{m_get_name_o_monstro}** uses **{item}**: +{val} attack.",
@@ -3759,6 +3767,8 @@ window.LANG_NARRACAO = {
   },
   "narracao.ergue_esqueletos": {"en": "🦴 {heroi} raises {esqueletos} for {rodadas} rounds.", "pt": "🦴 {heroi} ergue {esqueletos} por {rodadas} rodadas."},
   "narracao.torna_o_esqueleto_permanente": {"en": "🦴 {heroi} binds {servo} to this world: it is now permanent.", "pt": "🦴 {heroi} prende {servo} a este mundo: agora é permanente."},
-  "narracao.banquete_de_ossos": {"en": "🍖 {heroi} unmakes {servo}: {curados} recover {total} HP.", "pt": "🍖 {heroi} desfaz {servo}: {curados} recuperam {total} PV."}
+  "narracao.banquete_de_ossos": {"en": "🍖 {heroi} unmakes {servo}: {curados} recover {total} HP.", "pt": "🍖 {heroi} desfaz {servo}: {curados} recuperam {total} PV."},
+  "narracao.liana_negra_alvo_ja_paralisado": {"en": "{alvo} is already paralyzed and is unaffected by {nome}.", "pt": "{alvo} já está paralisado e não é afetado por {nome}."},
+  "narracao.liana_negra_paralisa": {"en": "{alvo} is paralyzed by {nome} for up to {duracao} round(s). They may try a Fortitude save at the start of each turn to escape.", "pt": "{alvo} fica paralisado por {nome} por até {duracao} rodada(s). Pode tentar um teste de Fortitude no início de cada turno para escapar."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_NARRACAO);

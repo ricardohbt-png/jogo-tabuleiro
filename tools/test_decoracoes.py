@@ -24,7 +24,7 @@ def test_catalog():
         "porteira_aberta", "porteira_fechada", "celeiro_medieval", "galinheiro", "cabana_rustica", "choupana_palha_escura", "cabana_palha_velha", "lago_patos", "fogueira", "tumba", "tumba_lapide", "mesa_cadeiras", "tocha_parede", "braseiro_parede", "vitral_templo", "monte_ossos",
         "estante", "carroca", "coluna", "barril", "arca_tesouros", "cama_casal",
         "estante_livros", "altar", "trono", "gaiola", "prisao", "grades_prisao",
-        "estante_armas", "mesa_tortura", "mesa_quimica", "arvore", "arvore_grande", "arvore_seca", "caverna", "casa",
+        "estante_armas", "mesa_tortura", "mesa_quimica", "arvore", "arvore_grande", "arvore_folhas_secas", "arvore_seca", "caverna", "casa",
         "chao", "brasao_leao", "cortina_vermelha", "cortina_branca", "lapide", "cripta",
         "fonte_de_parede", "armadura", "brasa_chao", "chama_viva", "placa",
         "bola_corrente", "grilhoes_parede", "tronco_musgo", "moita_espinhosa", "capim_alto",
@@ -35,6 +35,15 @@ def test_catalog():
         "pira_chamas", "caldeirao", "gruta_parede", "sino_ritualistico", "estatua_divindade", "gargula_pedra", "monte_feno", "geiser_lava", "fumarola", "rochas_rachadas", "rocha_grande", "ninho_abutres", "arco_pedra_deserto", "pedra_sacrificio", "esqueleto_tiranossauro")))
     check("chão é floor, pisável, 1x1", d["chao"]["special"] == "floor"
           and d["chao"]["pisavel"] and d["chao"]["size"] == [1, 1])
+    check("árvore de folhas secas usa miniatura própria e GLB com textura outonal",
+          d["arvore_folhas_secas"]["size"] == d["arvore"]["size"] == [1, 1]
+          and d["arvore_folhas_secas"]["alto"] and not d["arvore_folhas_secas"]["pisavel"]
+          and d["arvore_folhas_secas"]["image"] == "arvore_folhas_secas.png"
+          and server.DECOR_MODEL3D["arvore_folhas_secas"].endswith("arvore_folhas_secas.glb")
+          and server.DECOR_MODEL3D["arvore_folhas_secas"] != server.DECOR_MODEL3D["arvore"]
+          and os.path.isfile(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                          server.DECOR_MODEL3D["arvore_folhas_secas"]))
+          and server.DECOR_MODEL3D["arvore"].endswith("arvore.glb"))
     check("fonte é fountain", d["fonte"]["special"] == "fountain")
     check("fogueira é campfire e pisável", d["fogueira"]["special"] == "campfire" and d["fogueira"]["pisavel"])
     check("placa é informativa, 1x1 e pisável", d["placa"]["special"] == "plaque"

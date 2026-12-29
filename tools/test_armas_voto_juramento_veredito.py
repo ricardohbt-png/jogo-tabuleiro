@@ -75,7 +75,11 @@ class CatalogoTests(unittest.TestCase):
             self.assertEqual((tit.get("corrosao_resistente"), tit.get("corrosao_niveis_penalidade")), (2, 3))
             self.assertFalse(tit.get("atk_bonus") or tit.get("damage_bonus"))
             prata = shop(f"{base}_prata")
-            self.assertEqual(prata["price"], preco_base * 10)
+            arma_base_prata = "bastsword_prata" if base == JURAMENTO else "maca"
+            adicional_prata = (shop(arma_base_prata)["price"] if base == JURAMENTO
+                               else shop(arma_base_prata)["price"] * 10)
+            preco_prata = preco_base + adicional_prata
+            self.assertEqual(prata["price"], preco_prata)
             self.assertTrue(prata["silver"])
             self.assertEqual((prata["corrosion_max"], prata["corrosion_free_levels"]), (2, 1))
             self.assertTrue(prata.get(hab))

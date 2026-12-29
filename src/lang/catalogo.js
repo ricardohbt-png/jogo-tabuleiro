@@ -258,6 +258,10 @@ window.LANG_CATALOGO = {
     "en": "Tree",
     "pt": "Árvore"
   },
+  "cat.decor.arvore_folhas_secas.nome": {
+    "en": "Dry-Leaved Tree",
+    "pt": "Árvore de folhas secas"
+  },
   "cat.decor.arvore_grande.nome": {
     "en": "Large Tree",
     "pt": "Árvore grande"
@@ -1430,6 +1434,14 @@ window.LANG_CATALOGO = {
     "en": "Lore: Water Elemental",
     "pt": "Lenda: Elemental de Água"
   },
+  "cat.guilda.lenda_elemental_agua_maior.desc": {
+    "en": "+1 to attack and +1 to saving throws against Greater Water Elemental.",
+    "pt": "+1 de ataque e +1 nos saves contra Elemental Maior de Água."
+  },
+  "cat.guilda.lenda_elemental_agua_maior.nome": {
+    "en": "Lore: Greater Water Elemental",
+    "pt": "Lenda: Elemental Maior de Água"
+  },
   "cat.guilda.lenda_elemental_ar.desc": {
     "en": "+1 to attack and +1 to saving throws against Air Elemental.",
     "pt": "+1 de ataque e +1 nos saves contra Elemental de Ar."
@@ -1437,6 +1449,14 @@ window.LANG_CATALOGO = {
   "cat.guilda.lenda_elemental_ar.nome": {
     "en": "Lore: Air Elemental",
     "pt": "Lenda: Elemental de Ar"
+  },
+  "cat.guilda.lenda_elemental_ar_maior.desc": {
+    "en": "+1 to attack and +1 to saving throws against Greater Air Elemental.",
+    "pt": "+1 de ataque e +1 nos saves contra Elemental Maior de Ar."
+  },
+  "cat.guilda.lenda_elemental_ar_maior.nome": {
+    "en": "Lore: Greater Air Elemental",
+    "pt": "Lenda: Elemental Maior de Ar"
   },
   "cat.guilda.lenda_elemental_eletrico.desc": {
     "en": "+1 to attack and +1 to saving throws against Electric Elemental.",
@@ -1446,6 +1466,14 @@ window.LANG_CATALOGO = {
     "en": "Lore: Electric Elemental",
     "pt": "Lenda: Elemental Elétrico"
   },
+  "cat.guilda.lenda_elemental_eletrico_maior.desc": {
+    "en": "+1 to attack and +1 to saving throws against Greater Electric Elemental.",
+    "pt": "+1 de ataque e +1 nos saves contra Elemental Maior de Eletricidade."
+  },
+  "cat.guilda.lenda_elemental_eletrico_maior.nome": {
+    "en": "Lore: Greater Electric Elemental",
+    "pt": "Lenda: Elemental Maior de Eletricidade"
+  },
   "cat.guilda.lenda_elemental_fogo.desc": {
     "en": "+1 to attack and +1 to saving throws against Fire Elemental.",
     "pt": "+1 de ataque e +1 nos saves contra Elemental de Fogo."
@@ -1453,6 +1481,14 @@ window.LANG_CATALOGO = {
   "cat.guilda.lenda_elemental_fogo.nome": {
     "en": "Lore: Fire Elemental",
     "pt": "Lenda: Elemental de Fogo"
+  },
+  "cat.guilda.lenda_elemental_fogo_maior.desc": {
+    "en": "+1 to attack and +1 to saving throws against Greater Fire Elemental.",
+    "pt": "+1 de ataque e +1 nos saves contra Elemental Maior de Fogo."
+  },
+  "cat.guilda.lenda_elemental_fogo_maior.nome": {
+    "en": "Lore: Greater Fire Elemental",
+    "pt": "Lenda: Elemental Maior de Fogo"
   },
   "cat.guilda.lenda_elemental_gelo.desc": {
     "en": "+1 to attack and +1 to saving throws against Ice Elemental.",
@@ -1462,6 +1498,14 @@ window.LANG_CATALOGO = {
     "en": "Lore: Ice Elemental",
     "pt": "Lenda: Elemental de Gelo"
   },
+  "cat.guilda.lenda_elemental_gelo_maior.desc": {
+    "en": "+1 to attack and +1 to saving throws against Greater Ice Elemental.",
+    "pt": "+1 de ataque e +1 nos saves contra Elemental Maior de Gelo."
+  },
+  "cat.guilda.lenda_elemental_gelo_maior.nome": {
+    "en": "Lore: Greater Ice Elemental",
+    "pt": "Lenda: Elemental Maior de Gelo"
+  },
   "cat.guilda.lenda_elemental_pedra.desc": {
     "en": "+1 to attack and +1 to saving throws against Stone Elemental.",
     "pt": "+1 de ataque e +1 nos saves contra Elemental de Pedra."
@@ -1469,6 +1513,14 @@ window.LANG_CATALOGO = {
   "cat.guilda.lenda_elemental_pedra.nome": {
     "en": "Lore: Stone Elemental",
     "pt": "Lenda: Elemental de Pedra"
+  },
+  "cat.guilda.lenda_elemental_pedra_maior.desc": {
+    "en": "+1 to attack and +1 to saving throws against Greater Stone Elemental.",
+    "pt": "+1 de ataque e +1 nos saves contra Elemental Maior de Pedra."
+  },
+  "cat.guilda.lenda_elemental_pedra_maior.nome": {
+    "en": "Lore: Greater Stone Elemental",
+    "pt": "Lenda: Elemental Maior de Pedra"
   },
   "cat.guilda.lenda_escorpiao_pedra.desc": {
     "en": "+1 to attack and +1 to saving throws against Stone Scorpion.",
@@ -2327,16 +2379,16 @@ window.LANG_CATALOGO = {
     "pt": "Ataque Giratório"
   },
   "cat.guilda.tecnica_contra_ataque.desc": {
-    "en": "Until your next turn, whenever an enemy misses you (with a melee/reach weapon or hand crossbow, and it's within range), you strike back.",
-    "pt": "Até o próximo turno, quando um inimigo errar você (arma corpo a corpo/alcance ou besta de mão, e ele no alcance), você o ataca de volta."
+    "en": "Passive reaction. When an enemy misses an attack against you and is within your weapon's range, choose whether to make a free basic attack, once per round. Accepting costs 4 hunger and thirst. No cooldown.",
+    "pt": "Reação passiva. Quando um inimigo errar um ataque contra você e estiver no alcance da sua arma, escolha se quer fazer um ataque básico gratuito, uma vez por rodada. Aceitar custa 4 de fome e 4 de sede. Não tem recarga."
   },
   "cat.guilda.tecnica_contra_ataque.nome": {
     "en": "Counterattack",
     "pt": "Contra-Ataque"
   },
   "cat.guilda.tecnica_defesa_impecavel.desc": {
-    "en": "Until your next turn, attacks against you have disadvantage and you're immune to Sneak Attack.",
-    "pt": "Até o próximo turno, ataques contra você têm desvantagem e você fica imune a Ataque Furtivo."
+    "en": "Reaction. When an enemy declares an attack against you, you may accept to impose disadvantage on attacks against you and become immune to Sneak Attack until your next turn. Costs 4 hunger and thirst and starts a 5-round cooldown.",
+    "pt": "Reação. Quando um inimigo declarar um ataque contra você, pode aceitar para impor desvantagem aos ataques contra você e ficar imune a Ataque Furtivo até seu próximo turno. Custa 4 de fome e sede e inicia a recarga de 5 rodadas."
   },
   "cat.guilda.tecnica_defesa_impecavel.nome": {
     "en": "Impeccable Defense",
@@ -2455,8 +2507,8 @@ window.LANG_CATALOGO = {
     "pt": "Sorte"
   },
   "cat.guilda.tecnica_tatica_defensiva.desc": {
-    "en": "Choose an ally within 4 squares; for 1d4 rounds, half their damage is transferred to you.",
-    "pt": "Escolha um aliado em até 4 casas; por 1d4 rodadas, metade do dano dele é transferida a você."
+    "en": "Reaction. When an enemy declares an attack against an ally within 4 squares, you may accept to take half the damage dealt to that ally for 1d4 rounds. Costs 4 hunger and thirst and starts a 5-round cooldown.",
+    "pt": "Reação. Quando um inimigo declarar um ataque contra um aliado a até 4 casas, pode aceitar para receber metade do dano que atingir esse aliado por 1d4 rodadas. Custa 4 de fome e sede e inicia a recarga de 5 rodadas."
   },
   "cat.guilda.tecnica_tatica_defensiva.nome": {
     "en": "Defensive Tactics",
@@ -3001,6 +3053,14 @@ window.LANG_CATALOGO = {
   "cat.item.anel_impacto.nome": {
     "en": "Ring of Impact",
     "pt": "Anel do Impacto"
+  },
+  "cat.item.anel_invisibilidade.desc": {
+    "en": "Any hero can activate as a bonus action to become invisible for 1d6+1 rounds without spending a spell slot. Attacking or casting another spell ends the effect. Recharges every 10 rounds.",
+    "pt": "Qualquer herói pode ativar como ação bônus para ficar invisível por 1d6+1 rodadas, sem gastar espaço de magia. Atacar ou conjurar outra magia encerra o efeito. Recarga de 10 rodadas."
+  },
+  "cat.item.anel_invisibilidade.nome": {
+    "en": "Ring of Invisibility",
+    "pt": "Anel da Invisibilidade"
   },
   "cat.item.anel_negro_corvo.desc": {
     "en": "+1 Intelligence, +1 Dexterity, and +1 movement while equipped.",
@@ -3631,32 +3691,32 @@ window.LANG_CATALOGO = {
     "pt": "Besta Repetidora de Guerra de Freixo Negro"
   },
   "cat.item.besta_repetidora_patrulha.desc": {
-    "en": "Mundane Repeating Patrol Crossbow: deals 1d6 piercing damage using Dexterity, has a 6-square orthogonal straight-line range, requires two hands, and accepts all bolt types. Once every 10 rounds, as a main action, it can fire two separate attacks at the same target; requires two bolts available. Usable by Warrior, Paladin, Bard, and Rogue.",
-    "pt": "Besta Repetidora de Patrulha mundana: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo e Ladino."
+    "en": "Mundane Repeating Patrol Crossbow: deals 1d6 piercing damage using Dexterity, has a 6-square orthogonal straight-line range, requires two hands, and accepts all bolt types. Once every 10 rounds, as a main action, it can fire two separate attacks at the same target; requires two bolts available. Usable by Warrior, Paladin, Bard, Rogue, and Cleric.",
+    "pt": "Besta Repetidora de Patrulha mundana: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo, Ladino e Clérigo."
   },
   "cat.item.besta_repetidora_patrulha.nome": {
     "en": "Repeating Patrol Crossbow",
     "pt": "Besta Repetidora de Patrulha"
   },
   "cat.item.besta_repetidora_patrulha_cedro_rubro.desc": {
-    "en": "Red Cedar Patrol Repeating Crossbow: deals 1d6 piercing damage using Dexterity, has a 6-square orthogonal straight-line range, requires two hands, and accepts all bolt types. Once every 10 rounds, as a main action, it can fire two separate attacks at the same target; requires two bolts available. Usable by Warrior, Paladin, Bard, and Rogue. Nonmagical Red Cedar variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
-    "pt": "Besta Repetidora de Patrulha de Cedro Rubro: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo e Ladino. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+    "en": "Red Cedar Patrol Repeating Crossbow: deals 1d6 piercing damage using Dexterity, has a 6-square orthogonal straight-line range, requires two hands, and accepts all bolt types. Once every 10 rounds, as a main action, it can fire two separate attacks at the same target; requires two bolts available. Usable by Warrior, Paladin, Bard, Rogue, and Cleric. Nonmagical Red Cedar variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
+    "pt": "Besta Repetidora de Patrulha de Cedro Rubro: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo, Ladino e Clérigo. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
   },
   "cat.item.besta_repetidora_patrulha_cedro_rubro.nome": {
     "en": "Red Cedar Patrol Repeating Crossbow",
     "pt": "Besta Repetidora de Patrulha de Cedro Rubro"
   },
   "cat.item.besta_repetidora_patrulha_cerne_tita.desc": {
-    "en": "Titan Heartwood Patrol Repeating Crossbow: deals 1d6 piercing damage using Dexterity, has a 6-square orthogonal straight-line range, requires two hands, and accepts all bolt types. Once every 10 rounds, as a main action, it can fire two separate attacks at the same target; requires two bolts available. Usable by Warrior, Paladin, Bard, and Rogue. Mundane Titan Heartwood variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
-    "pt": "Besta Repetidora de Patrulha de Cerne de Titã: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo e Ladino. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    "en": "Titan Heartwood Patrol Repeating Crossbow: deals 1d6 piercing damage using Dexterity, has a 6-square orthogonal straight-line range, requires two hands, and accepts all bolt types. Once every 10 rounds, as a main action, it can fire two separate attacks at the same target; requires two bolts available. Usable by Warrior, Paladin, Bard, Rogue, and Cleric. Mundane Titan Heartwood variant, with no extra attack or damage bonus. Tolerates 2 corrosion levels without penalty; the next three levels apply the normal penalties and the following level destroys the weapon.",
+    "pt": "Besta Repetidora de Patrulha de Cerne de Titã: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo, Ladino e Clérigo. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.besta_repetidora_patrulha_cerne_tita.nome": {
     "en": "Titan Heartwood Patrol Repeating Crossbow",
     "pt": "Besta Repetidora de Patrulha de Cerne de Titã"
   },
   "cat.item.besta_repetidora_patrulha_freixo_negro.desc": {
-    "en": "Black Ash Patrol Repeating Crossbow: deals 1d6 piercing damage using Dexterity, has a 6-square orthogonal straight-line range, requires two hands, and accepts all bolt types. Once every 10 rounds, as a main action, it can fire two separate attacks at the same target; requires two bolts available. Usable by Warrior, Paladin, Bard, and Rogue. Nonmagical Black Ash variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
-    "pt": "Besta Repetidora de Patrulha de Freixo Negro: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo e Ladino. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+    "en": "Black Ash Patrol Repeating Crossbow: deals 1d6 piercing damage using Dexterity, has a 6-square orthogonal straight-line range, requires two hands, and accepts all bolt types. Once every 10 rounds, as a main action, it can fire two separate attacks at the same target; requires two bolts available. Usable by Warrior, Paladin, Bard, Rogue, and Cleric. Nonmagical Black Ash variant; +1 to attack, no damage bonus. The material tolerates 1 corrosion level without penalty; the next two levels apply the normal penalties and the following level destroys the weapon.",
+    "pt": "Besta Repetidora de Patrulha de Freixo Negro: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo, Ladino e Clérigo. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
   },
   "cat.item.besta_repetidora_patrulha_freixo_negro.nome": {
     "en": "Black Ash Patrol Repeating Crossbow",
@@ -3895,8 +3955,8 @@ window.LANG_CATALOGO = {
     "pt": "Botas da Dança dos Ventos"
   },
   "cat.item.botas_guarda_pedra.desc": {
-    "en": "+1 Armor Class while equipped.",
-    "pt": "+1 de Classe de Armadura enquanto equipada."
+    "en": "+1 Armor Class and +1 movement while equipped.",
+    "pt": "+1 de Classe de Armadura e +1 de movimento enquanto equipadas."
   },
   "cat.item.botas_guarda_pedra.nome": {
     "en": "Stoneguard Boots",
@@ -4449,6 +4509,38 @@ window.LANG_CATALOGO = {
   "cat.item.cerveja_ana.nome": {
     "en": "Dwarven Ale",
     "pt": "Cerveja Anã"
+  },
+  "cat.item.cetro_da_bencao.desc": {
+    "en": "Rare Cleric's scepter and blunt weapon dealing 1d4 plus Strength or Dexterity, with +1 damage. A natural 20 doubles its damage and triggers the same Fortitude check for dizziness as the Quarterstaff (DC 10+1d6). While equipped, it lets the Cleric cast Bless once every 10 rounds, using a normal first-circle spell slot and the usual hunger and thirst. If you already know Bless, you may extend it by 1 round.",
+    "pt": "Raro. Cetro do Clérigo que causa 1d4 contundente + Força ou Destreza, com +1 de dano. Um 20 natural dobra o dano e provoca o mesmo teste de tontura do Bordão (Fortitude CD 10+1d6). Enquanto equipado, permite ao Clérigo conjurar Abençoar uma vez a cada 10 rodadas, gastando um espaço normal de primeiro círculo e a fome e sede usuais. Se já conhecer Abençoar, pode prolongar o efeito em 1 rodada."
+  },
+  "cat.item.cetro_da_bencao.nome": {
+    "en": "Scepter of Blessing",
+    "pt": "Cetro da Bênção"
+  },
+  "cat.item.cetro_ordem_divina.desc": {
+    "en": "Rare Cleric scepter. While equipped, it lets you cast Command once every 10 rounds, spending a normal first-circle spell slot and the usual resources. If you already know the spell, its save DC against the chosen monster gains +1. As a melee weapon, it deals 1d4 bludgeoning damage using Strength or Dexterity.",
+    "pt": "Cetro mágico exclusivo do Clérigo. Equipado, permite conjurar Comando uma vez a cada 10 rodadas, gastando um espaço normal de magia de primeiro círculo e os recursos usuais. Se já conhecer a magia, recebe +1 na CD contra o monstro escolhido. Como arma corpo a corpo, causa 1d4 contundente usando Força ou Destreza."
+  },
+  "cat.item.cetro_ordem_divina.nome": {
+    "en": "Scepter of Divine Command",
+    "pt": "Cetro da Ordem Divina"
+  },
+  "cat.item.cetro_protecao_elemental.desc": {
+    "en": "Rare Cleric scepter. While equipped, it lets you cast Protection from Energy once every 10 rounds, spending a normal second-circle spell slot and the usual resources. If you already know the spell, it absorbs up to 12 damage per round instead of 10. As a melee weapon, it deals 1d4 bludgeoning damage using Strength or Dexterity.",
+    "pt": "Cetro mágico exclusivo do Clérigo. Equipado, permite conjurar Proteção contra Energia uma vez a cada 10 rodadas, gastando um espaço normal de magia de segundo círculo e os recursos usuais. Se já conhecer a magia, aumenta de 10 para 12 o dano absorvido por rodada. Como arma corpo a corpo, causa 1d4 contundente usando Força ou Destreza."
+  },
+  "cat.item.cetro_protecao_elemental.nome": {
+    "en": "Scepter of Elemental Protection",
+    "pt": "Cetro da Proteção Elemental"
+  },
+  "cat.item.cetro_raio_divino.desc": {
+    "en": "Rare divine scepter for Clerics. While equipped, it lets you cast Divine Lightning once every 15 rounds, spending a normal third-circle spell slot and the usual resources. If you already know the spell, it adds 1d6 holy damage to the target hit. As a melee weapon, it deals 1d4 bludgeoning damage using Strength or Dexterity.",
+    "pt": "Cetro mágico de uso exclusivo do Clérigo. Equipado, permite conjurar Raio Divino uma vez a cada 15 rodadas, gastando um espaço normal de magia de terceiro círculo e os recursos usuais. Se já conhecer a magia, acrescenta +1d6 ao dano do alvo atingido. Como arma corpo a corpo, causa 1d4 contundente usando Força ou Destreza."
+  },
+  "cat.item.cetro_raio_divino.nome": {
+    "en": "Scepter of Divine Lightning",
+    "pt": "Cetro do Raio Divino"
   },
   "cat.item.chainmail.nome": {
     "en": "Chainmail",
@@ -5062,9 +5154,13 @@ window.LANG_CATALOGO = {
     "en": "Beast Fang",
     "pt": "Dente da fera"
   },
+  "cat.item.elixir.desc": {
+    "en": "Bonus action. The magical oil grants +3 to hit with weapon attacks using Strength or Dexterity until the end of the turn.",
+    "pt": "Ação bônus. O óleo mágico concede +3 no acerto dos ataques com arma, usando Força ou Destreza, até o fim do turno."
+  },
   "cat.item.elixir.nome": {
-    "en": "Elixir of Strength",
-    "pt": "Elixir da Força"
+    "en": "Precision Oil",
+    "pt": "Óleo da Precisão"
   },
   "cat.item.elixir_cavalo_ferro.desc": {
     "en": "Bonus action. Increase Constitution by 1d4+1 for 1d6+4 rounds, adjusting Fortitude and maximum HP by level. The increased maximum may also restore current HP, unless Last Effort blocks that top-up; when the effect ends, current HP is capped at the updated maximum. Drinking another renews the duration without stacking the bonus.",
@@ -5073,6 +5169,14 @@ window.LANG_CATALOGO = {
   "cat.item.elixir_cavalo_ferro.nome": {
     "en": "Iron Horse Elixir",
     "pt": "Elixir do Cavalo de Ferro"
+  },
+  "cat.item.elixir_da_furia.desc": {
+    "en": "Bonus action. Grants +3 damage to weapon attacks until the end of the next round.",
+    "pt": "Ação bônus. Concede +3 de dano em ataques com armas até o fim da próxima rodada."
+  },
+  "cat.item.elixir_da_furia.nome": {
+    "en": "Elixir of Fury",
+    "pt": "Elixir da Fúria"
   },
   "cat.item.elixir_depurativo.desc": {
     "en": "Purges diseases from the body and protects for 1d4 rounds.",
@@ -7932,7 +8036,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.machado_duplo_aco_damasco_magica.nome": {
     "en": "Magic Damascus Steel Double Axe +1",
-    "pt": "Machado Duplo de Aço Damasco Mágica +1"
+    "pt": "Machado Duplo de Aço Damasco Mágico +1"
   },
   "cat.item.machado_duplo_cristal_actus.desc": {
     "en": "Actus Crystal Double Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Natural critical on 19–20. Actus Crystal adds near-transparent diamond-crystal edges fused with steel and widens the critical threat range by 1.",
@@ -7988,7 +8092,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.machado_duplo_liga_titanio_magica.nome": {
     "en": "Magic Titanium Alloy Double Axe +1",
-    "pt": "Machado Duplo de Liga de Titânio Mágica +1"
+    "pt": "Machado Duplo de Liga de Titânio Mágico +1"
   },
   "cat.item.machado_duplo_magica.desc": {
     "en": "Double Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack.",
@@ -7996,7 +8100,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.machado_duplo_magica.nome": {
     "en": "Magic Double Axe +1",
-    "pt": "Machado Duplo Mágica +1"
+    "pt": "Machado Duplo Mágico +1"
   },
   "cat.item.machado_duplo_magica_mais_1.desc": {
     "en": "Magical double-headed axe with +1 to attack rolls and damage. It retains the source weapon profile and properties. Price is 522 gold.",
@@ -8004,7 +8108,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.machado_duplo_magica_mais_1.nome": {
     "en": "Double-Headed Axe +1",
-    "pt": "Machado Duplo Mágica +1"
+    "pt": "Machado Duplo Mágico +1"
   },
   "cat.item.machado_duplo_magica_mais_2.desc": {
     "en": "Magical double-headed axe with +2 to attack rolls and damage. It retains the source weapon profile and properties. Price is 1522 gold.",
@@ -8012,7 +8116,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.machado_duplo_magica_mais_2.nome": {
     "en": "Double-Headed Axe +2",
-    "pt": "Machado Duplo Mágica +2"
+    "pt": "Machado Duplo Mágico +2"
   },
   "cat.item.machado_duplo_magica_mais_3.desc": {
     "en": "Magical double-headed axe with +3 to attack rolls and damage. It retains the source weapon profile and properties. Price is 3522 gold.",
@@ -8020,7 +8124,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.machado_duplo_magica_mais_3.nome": {
     "en": "Double-Headed Axe +3",
-    "pt": "Machado Duplo Mágica +3"
+    "pt": "Machado Duplo Mágico +3"
   },
   "cat.item.machado_duplo_obsidiana_ferro.desc": {
     "en": "Iron Obsidian Double-Headed Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Nonmagical Iron Obsidian variant; +1 damage. Fragile against corrosion: the first corrosive strike destroys the weapon.",
@@ -8052,7 +8156,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.machado_duplo_obsidiana_ferro_magica.nome": {
     "en": "Magic Iron Obsidian Double Axe +1",
-    "pt": "Machado Duplo de Obsidiana de Ferro Mágica +1"
+    "pt": "Machado Duplo de Obsidiana de Ferro Mágico +1"
   },
   "cat.item.machado_duplo_prata.desc": {
     "en": "Silver Double Axe: 1d10 slashing damage, using Strength. Natural 19: makes an additional attack. Silver: withstands 1 corrosion level without penalty and is destroyed at the second, and can harm enemies resistant to normal weapons.",
@@ -9458,6 +9562,54 @@ window.LANG_CATALOGO = {
     "en": "Unarmed",
     "pt": "Desarmado"
   },
+  "cat.item.varinha_chamas_errantes.desc": {
+    "en": "Very rare wand for Mages. While equipped, it lets you cast Fireball once every 10 rounds, spending a normal first-circle spell slot and the usual hunger and thirst. If you already know the spell, you may empower it to extend the lingering flames by 1 round. The spell keeps its normal range, area, damage, saves, and collision rules.",
+    "pt": "Muito rara. Enquanto equipada, permite ao Mago conjurar Bola de Fogo uma vez a cada 10 rodadas, gastando um espaço normal de magia de primeiro círculo e a fome e sede usuais. Se já conhecer a magia, pode fortalecê-la para prolongar as chamas residuais em 1 rodada. Mantém alcance, dano, área, testes e colisões normais da magia. Uso exclusivo de Mago."
+  },
+  "cat.item.varinha_chamas_errantes.nome": {
+    "en": "Wand of Wandering Flames",
+    "pt": "Varinha das Chamas Errantes"
+  },
+  "cat.item.varinha_egide_arcana.desc": {
+    "en": "Rare Mage wand. While equipped, it lets you cast Arcane Barrier once every 10 rounds, spending a normal first-circle spell slot and the usual hunger and thirst. If you already know the spell, its damage reduction increases from 5 to 7 per hit. Duration and other spell rules remain unchanged.",
+    "pt": "Rara. Enquanto equipada, permite ao Mago conjurar Barreira Arcana uma vez a cada 10 rodadas, gastando um espaço normal de magia de primeiro círculo e a fome e sede usuais. Se já conhecer a magia, ela reduz 7 de dano por golpe em vez de 5. Mantém a duração normal. Uso exclusivo de Mago."
+  },
+  "cat.item.varinha_egide_arcana.nome": {
+    "en": "Wand of the Arcane Aegis",
+    "pt": "Varinha da Égide Arcana"
+  },
+  "cat.item.varinha_pavor.desc": {
+    "en": "Rare Mage wand. While equipped, it lets the Mage cast Fear once every 10 rounds, spending a normal first-circle spell slot and the usual hunger and thirst. If the Mage already knows the spell, this casting gains +1 to its save DC. Fear keeps its normal range, area, and effects.",
+    "pt": "Rara. Enquanto equipada, permite ao Mago conjurar Medo uma vez a cada 10 rodadas, gastando um espaço normal de magia de primeiro círculo e a fome e sede usuais. Se já conhecer a magia, este lançamento recebe +1 na CD. Mantém o alcance, a área e os efeitos normais de Medo. Uso exclusivo de Mago."
+  },
+  "cat.item.varinha_pavor.nome": {
+    "en": "Wand of Dread",
+    "pt": "Varinha do Pavor"
+  },
+  "cat.item.varinha_raio_ricocheteante.desc": {
+    "en": "Very rare wand for Mages. While equipped, it lets you cast Lightning once every 12 rounds, spending a normal first-circle spell slot and the usual hunger and thirst. If you already know the spell, the first creature hit on its return after a bounce takes +1d6 electric damage before its Reflex save. The spell keeps its normal path, bounces, saves, and collision rules.",
+    "pt": "Muito rara. Enquanto equipada, permite ao Mago conjurar Relâmpago uma vez a cada 12 rodadas, gastando um espaço normal de magia de primeiro círculo e a fome e sede usuais. Se já conhecer a magia, o primeiro impacto de criatura no trecho de retorno do ricochete causa +1d6 elétrico, antes do teste de Reflexos. Mantém a trajetória, ricochetes e regras normais da magia. Uso exclusivo de Mago."
+  },
+  "cat.item.varinha_raio_ricocheteante.nome": {
+    "en": "Wand of Ricocheting Lightning",
+    "pt": "Varinha do Raio Ricocheteante"
+  },
+  "cat.item.varinha_sono_profundo.desc": {
+    "en": "Rare wand for Mages. While equipped, it lets you cast Sleep once every 10 rounds, spending a normal first-circle spell slot and the usual hunger and thirst. If you already know the spell, this casting gains +1 to its save DC. Sleep keeps its normal area, range, duration, and other rules.",
+    "pt": "Rara. Enquanto equipada, permite ao Mago conjurar Sono uma vez a cada 10 rodadas, gastando um espaço normal de magia de primeiro círculo e a fome e sede usuais. Se já conhecer a magia, este lançamento recebe +1 na CD. Mantém a área, o alcance, a duração e as demais regras normais de Sono. Uso exclusivo de Mago."
+  },
+  "cat.item.varinha_sono_profundo.nome": {
+    "en": "Wand of Deep Sleep",
+    "pt": "Varinha do Sono Profundo"
+  },
+  "cat.item.varinha_vento_cativo.desc": {
+    "en": "Rare wand for Mages. While equipped, it lets you cast Gust of Wind once every 10 rounds, spending a normal second-circle spell slot and the usual hunger and thirst. If you already know the spell, you may strengthen it to push each target 2 additional squares. Uses the spell's normal cone, damage, saves, and collision rules.",
+    "pt": "Rara. Enquanto equipada, permite ao Mago conjurar Jato de Ar uma vez a cada 10 rodadas, gastando um espaço normal de magia de segundo círculo e a fome e sede usuais. Se já conhecer a magia, pode fortalecê-la para empurrar cada alvo 2 casas adicionais. Mantém o cone, dano, testes e colisões normais da magia. Uso exclusivo de Mago."
+  },
+  "cat.item.varinha_vento_cativo.nome": {
+    "en": "Captive Wind Wand",
+    "pt": "Varinha do Vento Cativo"
+  },
   "cat.item.vela_escuridao.desc": {
     "en": "Bonus action. You stay hidden until the end of your next turn (+1 round); your next attack has advantage. For the Rogue, the next attack automatically triggers Sneak Attack.",
     "pt": "Ação bônus. Fica oculto até o fim do próximo turno (+1 rodada); o próximo ataque tem vantagem. Para o Ladino, o próximo ataque ativa automaticamente o Ataque Furtivo."
@@ -9525,6 +9677,18 @@ window.LANG_CATALOGO = {
   "cat.item.veneno_fungo_acre.nome": {
     "en": "Acrid Fungus",
     "pt": "Fungo Acre"
+  },
+  "cat.item.veneno_liana_negra.desc": {
+    "en": "Fortitude DC 14 negates. On a failed save, the target is paralyzed for up to 1d2 rounds and may attempt another Fortitude save at the start of its turn to escape.",
+    "pt": "Fortitude CD 14 anula. Se falhar, o alvo fica paralisado por até 1d2 rodadas e pode tentar novo teste de Fortitude no início do turno para escapar."
+  },
+  "cat.item.veneno_liana_negra.nome": {
+    "en": "Black Liana",
+    "pt": "Liana Negra"
+  },
+  "cat.item.veneno_medusa.desc": {
+    "en": "Fortitude DC 15. On a failure, deals 2d4 poison damage and reduces Strength and Constitution by 2 for 1d6 rounds. On a success, deals 2 poison damage. The effect does not stack, and a new failed save refreshes its duration.",
+    "pt": "Fortitude CD 15. Falha: 2d4 de dano de veneno e -2 de Força e Constituição por 1d6 rodadas. Sucesso: 2 de dano de veneno. O efeito não acumula; nova aplicação renova sua duração."
   },
   "cat.item.veneno_medusa.nome": {
     "en": "Medusa Venom",
@@ -10174,25 +10338,49 @@ window.LANG_CATALOGO = {
     "en": "Water Elemental",
     "pt": "Elemental de Água"
   },
+  "cat.monstro.elemental_agua_maior.nome": {
+    "en": "Greater Water Elemental",
+    "pt": "Elemental Maior de Água"
+  },
   "cat.monstro.elemental_ar.nome": {
     "en": "Air Elemental",
     "pt": "Elemental de Ar"
+  },
+  "cat.monstro.elemental_ar_maior.nome": {
+    "en": "Greater Air Elemental",
+    "pt": "Elemental Maior de Ar"
   },
   "cat.monstro.elemental_eletrico.nome": {
     "en": "Electric Elemental",
     "pt": "Elemental Elétrico"
   },
+  "cat.monstro.elemental_eletrico_maior.nome": {
+    "en": "Greater Electric Elemental",
+    "pt": "Elemental Maior de Eletricidade"
+  },
   "cat.monstro.elemental_fogo.nome": {
     "en": "Fire Elemental",
     "pt": "Elemental de Fogo"
+  },
+  "cat.monstro.elemental_fogo_maior.nome": {
+    "en": "Greater Fire Elemental",
+    "pt": "Elemental Maior de Fogo"
   },
   "cat.monstro.elemental_gelo.nome": {
     "en": "Ice Elemental",
     "pt": "Elemental de Gelo"
   },
+  "cat.monstro.elemental_gelo_maior.nome": {
+    "en": "Greater Ice Elemental",
+    "pt": "Elemental Maior de Gelo"
+  },
   "cat.monstro.elemental_pedra.nome": {
     "en": "Stone Elemental",
     "pt": "Elemental de Pedra"
+  },
+  "cat.monstro.elemental_pedra_maior.nome": {
+    "en": "Greater Stone Elemental",
+    "pt": "Elemental Maior de Pedra"
   },
   "cat.monstro.escorpiao_de_pedra_customizado.nome": {
     "en": "Stone Scorpion",

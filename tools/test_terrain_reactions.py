@@ -789,5 +789,79 @@ check("sem reação nenhuma não há envio extra", n_sem_reacao >= 1)
 r, envios_r = lance_de_oleo(lambda r: pinta(r, "piche", [(9, 5)]))
 check("com reação há no máximo 1 envio a mais que sem reação", len(envios_r) <= n_sem_reacao + 1)
 
+print("[15] o corpo do Elemental de Fogo acende decorações próximas")
+def cerca(i, pos):
+    return {"id": i, "type": "cerca_reta", "pos": list(pos)}
+
+r = sala()
+monstro(r, "elemental_fogo", [5, 5])
+r.decorations = [cerca("adjacente", [6, 5]), cerca("diagonal", [6, 6]), cerca("longe", [9, 5])]
+roda(r._rx_fontes_decorativas_acender_inflamaveis())
+fogo = {d["id"]: d.get("fire_stage", 0) for d in r.decorations}
+check("elemental inimigo incendeia cerca ortogonalmente adjacente", fogo["adjacente"] == 1)
+check("a regra da fogueira não alcança diagonal nem objeto distante",
+      fogo["diagonal"] == 0 and fogo["longe"] == 0)
+
+r = sala()
+monstro(r, "elemental_fogo_maior", [5, 5])
+r.decorations = [cerca("cerca_maior", [6, 5])]
+roda(r._rx_fontes_decorativas_acender_inflamaveis())
+check("Elemental Maior de Fogo também incendeia ao redor",
+      r.decorations[0].get("fire_stage") == 1)
+
+r = sala()
+elemental = monstro(r, "elemental_fogo", [5, 5])
+r.decorations = [cerca("sob_elemental", [5, 5]), cerca("ao_lado", [6, 5]),
+                 cerca("diagonal_movimento", [6, 6])]
+roda(r._rx_elemental_fogo_ao_mover(elemental))
+fogo = {d["id"]: d.get("fire_stage", 0) for d in r.decorations}
+check("o elemental incendeia ao pisar no material e o que está ao lado",
+      fogo["sob_elemental"] == 1 and fogo["ao_lado"] == 1)
+check("o elemental não incendeia na diagonal",
+      fogo["diagonal_movimento"] == 0)
+
+r = sala()
+elemental = monstro(r, "elemental_fogo_maior", [5, 5])
+r.decorations = [{"id": "palha_pisada", "type": "chao_palha", "pos": [6, 5]}]
+r._rebuild_decor_index()
+roda(r._monster_move_step(elemental, [6, 5]))
+check("Elemental Maior acende palha no próprio passo de movimento",
+      elemental["pos"] == [6, 5] and r.decorations[0].get("queimando"))
+
+r = sala()
+dono = heroi(r, "dono", "Dono", "cleric", [2, 2])
+dono["animados"] = [{"id": "servo_fogo", "tipo": "elemental", "tipo_elemental": "fogo",
+                     "vida_atual": 20, "vida_max": 20, "pos": [5, 5], "moves_left": 3}]
+r.animados_phase_pid = "dono"
+r.animados_order = ["servo_fogo"]
+r.animados_done = set()
+r.decorations = [{"id": "palha_servo", "type": "chao_palha", "pos": [6, 5]}]
+r._rebuild_decor_index()
+roda(r.handle_mover_animado("dono", "servo_fogo", 1, 0, _push=False))
+check("elemental de fogo conjurado acende palha no próprio passo de movimento",
+      dono["animados"][0]["pos"] == [6, 5] and r.decorations[0].get("queimando"))
+
+print("[16] árvore de folhas secas segue o ciclo da árvore seca")
+r = sala()
+r.decorations = [{"id": "folhas_outonais", "type": "arvore_folhas_secas", "pos": [8, 5]}]
+r._rebuild_decor_index()
+check("o motor reconhece a variante como árvore inflamável",
+      r._rx_arvore_seca_em((8, 5)) is r.decorations[0])
+roda(r._rx_arvore_seca_acender([(8, 5)], {"caster_id": None}))
+zona_arvore = next((z for z in r.zonas_especiais if z.get("tipo") == "arvore_seca_fogo"), None)
+check("acender inicia no estágio 1 e cria a zona igual à árvore seca",
+      zona_arvore is not None and r.decorations[0].get("fire_stage") == 1
+      and zona_arvore.get("arvore_id") == "folhas_outonais")
+r.round_num = zona_arvore["criado_em"] + 4
+roda(r._processar_zonas_turno_impl())
+check("avança ao estágio 2 após quatro rodadas", r.decorations[0].get("fire_stage") == 2)
+r.round_num = zona_arvore["criado_em"] + 8
+roda(r._processar_zonas_turno_impl())
+check("estágio final passa a aquecer casas adjacentes", r.decorations[0].get("fire_stage") == 3)
+r.round_num = zona_arvore["expira_em"]
+roda(r._processar_zonas_turno_impl())
+check("após a queima, a árvore é removida e deixa fuligem",
+      not r.decorations and any(m.get("tipo") == "fuligem_estrutura" for m in r.msgs))
+
 print(f"\n{PASS} ok, {FAIL} falhas")
 sys.exit(1 if FAIL else 0)

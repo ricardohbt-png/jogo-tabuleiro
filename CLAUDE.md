@@ -1,5 +1,31 @@
 # Legends for Hire — Regras de Arquitetura
 
+### Elementais Maiores ND 6
+
+`elemental_{fogo,gelo,pedra,eletrico,ar,agua}_maior` são seis fichas ND 6 adicionadas a partir dos elementais originais. Mantêm as passivas, resistências, fraquezas e imagens do elemento base. `vscale: [1.2, 1.2]` amplia as miniaturas em 20% no 2D e 3D sem mudar `size`, alcance, ocupação ou colisão. As fichas usam CD 15 fixa para salvamentos de magia (`monster_spell_dc`). Recargas do grimório seguem o círculo: Bola de Fogo, Raio Congelante e Relâmpago em 10 rodadas; Chamado do Inverno e Jato de Ar em 15; Senhor das Águas em 20. O Fogo Maior recebeu 64 PV, CA 18, ataque +9 e +2 no dano do golpe. Sua IA pode usar Bola de Fogo contra um único alvo, embora outras áreas continuem exigindo múltiplos alvos. O Sopro Flamejante causa 3d6 em cone de 4 casas, Reflexos CD 15 reduz à metade e recarrega em 8 rodadas, sem limite de usos por combate. Pedra combina Brutalidade (+2 dano até o fim do turno, recarga 3) com Golpe Devastador (dobra dados, 3 usos, recarga 2); a IA ativa ambas as ações bônus e o bônus fixo soma depois da multiplicação. O elemental de água conserva Vórtice das Marés e também ganha Senhor das Águas. Para esta magia, o elemental maior escolhe automaticamente Água Profunda e o centro é o alvo escolhido; a magia segue seu preflight e cria sua área conforme o grimório. Vórtice continua limitado a água existente. A versão maior do ar mantém deslocamento 9. Testes: `python -X utf8 tools/test_elementais_maiores.py`, `python -X utf8 tools/test_elementais.py` e `python -X utf8 tools/test_vortice_mareas.py`.
+
+### Defesa do Elemental de Gelo
+
+O Elemental de Gelo reduz somente 3 de dano físico. Não possui redução geral de 2 para os demais tipos. Frio continua anulado pela imunidade e fogo continua causando 1,5× de dano. Teste: `python -X utf8 tools/test_elementais.py`.
+
+### Movimento do Elemental de Ar
+
+O Elemental de Ar tem deslocamento 9. `movement_exception: true` preserva esse valor na normalização do bestiário; o elemental conjurado herda o mesmo deslocamento. Teste: `python -X utf8 tools/test_elementais.py`.
+
+### Ajuste moderado do Elemental de Fogo
+
+O Elemental de Fogo ND 3 tem 36 PV e CA 14. Ataques, habilidades, resistências e fraquezas permanecem iguais. O elemental conjurado herda os mesmos PV e CA da ficha. Teste: `python -X utf8 tools/test_elementais.py`.
+
+### Chamas Persistentes do Elemental de Fogo
+
+O ataque Chama tem 25% de chance, após acertar, de aplicar o estado `em_chamas` por 1d4 rodadas ao alvo que ainda estiver vivo. Usa a mecânica existente de 1 dano de fogo por rodada, duração que renova pelo maior valor, e apagamento por água ou ação. O efeito é executado no caminho comum de ataques de monstros, então vale para o elemental inimigo e para o servo conjurado, inclusive contra heróis, monstros e outros servos. Teste: `python -X utf8 tools/test_elementais.py`.
+
+O corpo de um Elemental de Fogo vivo, inimigo ou conjurado, também conta como fonte de fogo. A cada passo de movimento incendeia materiais inflamáveis sob ele e ortogonalmente adjacentes, com as mesmas reações e durações da fogueira; não alcança diagonais. Na virada de rodada, os elementais parados continuam acendendo inflamáveis ao redor. Inclui `elemental_fogo_maior`. Teste: `python -X utf8 tools/test_terrain_reactions.py`.
+
+### Vórtice das Marés do Elemental de Água (2026-12-23)
+
+O Elemental de Água tem a habilidade ativa `vortice_das_mares`. Só pode ativá-la estando sobre Água ou Água Profunda existente. A área é 6×6 em Água e 5×5 em Água Profunda, com alcance 9 e linha de visão. Para manter o painel do servo simples, a seleção é automática: marca até duas casas existentes do mesmo tipo ocupadas por alvos hostis, priorizando o grupo mais próximo. Usa os redemoinhos já implementados, inclusive Reflexos, aprisionamento e afogamento de Água Profunda; dura 1d4+4 rodadas e as camadas temporárias restauram o material anterior. O Elemental inimigo usa uma vez por combate. O servo controlado usa uma recarga de 20 rodadas guardada no dono, então dispensar e conjurar outro Elemental não a reinicia. A IA tenta a habilidade antes dos ataques quando encontra alvos elegíveis. Testes: `python -X utf8 tools/test_vortice_mareas.py`, `python -X utf8 tools/test_elementais.py`.
+
 ### Segundo Elemental do clérigo (2026-12-23)
 
 Especialização da Guilda `clerigo_elemental_2` (350 moedas, `nivel_min: 5`, conferido por `handle_guild_buy` e mostrado na loja). Permite dois elementais de **tipos diferentes**: conjurar um tipo já em campo o renova; no teto, o jogador escolhe quem sai (`dispensar_id`; `handle_magia` recusa sem cobrar, e o pergaminho sem escolha dispensa o mais antigo). Cada conjuração gasta um espaço de 3º círculo. Com dois em campo cada um custa 2 de fome e 2 de sede por turno (`_unidades_manutencao_animados`). Cliente: `GS.elementaisParaDispensar` espelha a regra de quando perguntar. Testes: `python -X utf8 tools/test_segundo_elemental.py` e `node tools/test_segundo_elemental_cliente.js`.
@@ -10,7 +36,7 @@ Cura, Imposição das Mãos, Purificação, Ressurreição, Protetor e Provocaç
 
 ### Mantos Negros da Horda Fúnebre
 
-`manto_horda_funebre` (5.000 PO) e `manto_horda_funebre_superior` (12.500 PO) são exclusivos do Mago e vendidos nos oito Mercadores e nos oito Ferreiros, nas listas `mercador` e `ferreiro_armor` de `city_shops.json`. Ambos são mantos leves suscetíveis à corrosão orgânica. O básico concede +2 CA, +3 PV máximos, +2 Slots de Controle e desconto global de 1 fome e 1 sede na manutenção dos minions por rodada. O superior concede +3 CA, +5 PV máximos e +4 Slots, com o mesmo desconto global. `_reviver_slots_max` soma `reviver_slots` equipado; `_custo_manutencao_animados` aplica `undead_upkeep_discount` uma vez à conta de todos os minions, sem custo abaixo de zero. Artes transparentes: `assets/itens/manto_horda_funebre.png` e `assets/itens/manto_horda_funebre_superior.png`. Catálogo PT/EN em `src/lang/catalogo.js`; resumo e comparação de equipamento em `src/gameState.js` e `src/lang/interface.js`. Teste: `python -X utf8 tools/test_manto_horda_funebre.py`.
+`manto_horda_funebre` (5.000 PO) e `manto_horda_funebre_superior` (12.500 PO) são exclusivos do Mago e vendidos somente nos oito Ferreiros, nas listas `ferreiro_armor` de `city_shops.json`. Ambos são mantos leves suscetíveis à corrosão orgânica. O básico concede +2 CA, +3 PV máximos, +2 Slots de Controle e desconto global de 1 fome e 1 sede na manutenção dos minions por rodada. O superior concede +3 CA, +5 PV máximos e +4 Slots, com o mesmo desconto global. `_reviver_slots_max` soma `reviver_slots` equipado; `_custo_manutencao_animados` aplica `undead_upkeep_discount` uma vez à conta de todos os minions, sem custo abaixo de zero. Artes transparentes: `assets/itens/manto_horda_funebre.png` e `assets/itens/manto_horda_funebre_superior.png`. Catálogo PT/EN em `src/lang/catalogo.js`; resumo e comparação de equipamento em `src/gameState.js` e `src/lang/interface.js`. Teste: `python -X utf8 tools/test_manto_horda_funebre.py`.
 
 ### Talismãs do Despertar: bônus de CA
 
@@ -67,7 +93,7 @@ O servidor já valida tudo pelo corpo inteiro: `_monster_attack_in_range` aceita
 
 ### Armas padrão mágicas +1 a +3
 
-`SHOP_WEAPONS` gera os bônus genéricos +1, +2 e +3 para 25 armas padrão, com acréscimos de 500, 1.500 e 3.500 moedas ao preço-base. `Espada Mágica` (+1/+2/+3) reaproveita os três itens existentes para Espada Curta; `Lança Enorme Mágica` existente é o +1 da Lança Enorme, com +2/+3 novos. As variantes mantêm perfil, habilidade, corrosão e restrições da arma-base; `WEAPONS` recebe a cópia de combate correspondente. `weapon_magic_bonus` é exportado ao editor. As armas do catálogo usam PNGs dourados em `assets/itens/magicas/armas/`, derivados das artes de origem e sem alterar os arquivos originais. Os 25 PNGs das armas-base mágicas ficam diretamente na pasta e as demais 221 artes únicas ficam em `catalogo/`; `_magic_weapon_icon` associa as variantes +1 a +3 e `_gilded_catalog_weapon_icon` associa os demais itens do ferreiro. Teste: `python -X utf8 tools/test_armas_magicas_padrao.py`.
+`SHOP_WEAPONS` gera os bônus genéricos +1, +2 e +3 para 25 armas padrão, com acréscimos de 500, 1.500 e 3.500 moedas ao preço-base. `Espada Mágica` (+1/+2/+3) reaproveita os três itens existentes para Espada Curta; `Lança Enorme Mágica` existente é o +1 da Lança Enorme, com +2/+3 novos. As variantes mantêm perfil, habilidade, corrosão e restrições da arma-base; `WEAPONS` recebe a cópia de combate correspondente. `weapon_magic_bonus` é exportado ao editor. As armas do catálogo usam PNGs dourados em `assets/itens/magicas/armas/`, derivados das artes de origem e sem alterar os arquivos originais. Os 25 PNGs das armas-base mágicas ficam diretamente na pasta e as demais 221 artes únicas ficam em `catalogo/`; `_magic_weapon_icon` associa as variantes +1 a +3 e `_gilded_catalog_weapon_icon` associa os demais itens do ferreiro. O Machado Duplo Mágico +1/+2/+3 compartilha `assets/itens/magicas/armas/machado_duplo_magica.png`, derivado do PNG-base com aura dourada e transparência RGBA. A geração de nomes usa o masculino "Mágico" para a família Machado Duplo; nomes localizados e entradas antigas do editor seguem a mesma concordância. Testes: `python -X utf8 tools/test_armas_magicas_padrao.py` e `python -X utf8 tools/test_machado_duplo_magico.py`.
 
 ### Servo do Senhor da Morte: ataques e habilidades da criatura (2026-12-17)
 
@@ -102,6 +128,8 @@ O controle **Tamanho da interface** em Acessibilidade altera a raiz tipográfica
 ### Elemental conjurado segue a ficha da criatura (2026-12-23)
 
 Um elemental por conjurador (o novo dispensa o anterior), sem duração. **O Ar conjurado sofre metade do dano físico (não é imune) e voa só até a altura 1**, onde o corpo a corpo o alcança (decisões do autor; `_ajustar_elemental_conjurado`). O que a ficha promete vale no servo: efeitos de acerto contra monstros (`_efeitos_de_acerto_em_monstro`: gelo, vento, onda/agarrão, que agora aceita servo como captor), Maré Viva e afogamento na janela pós-turno, Impacto Devastador só parado, Corpo Energético / Velocidade do Vento atravessam inimigos no caminho (sem parar em cima; espelho `atravessaInimigos` em `gameState.js`) e o voador sobe/desce (`alterar_altura {animado_id}`). Reduções e fraquezas da ficha valem uma vez só (`_ajustar_dano_elemental` só repete a imunidade). **Passiva nova de criatura que só a IA ou o alvo-herói tratam: ligue também no caminho do servo.** Teste: `python -X utf8 tools/test_elementais.py`.
+
+**Turbilhão do Elemental do Ar:** ação com recarga de 2 rodadas, atinge os alvos em raio 1, causa 2d8 físico, Reflexos CD 13 reduz à metade. Falha causa dano total e remove o movimento do próximo turno. Sucesso não remove movimento. Regra vale tanto para a IA do inimigo quanto para o servo comandado; teste de área e salvamento em `tools/test_elementais.py`.
 
 ### Dispensar minion pela ficha (2026-12-23)
 
@@ -911,19 +939,23 @@ As variantes de prata mantêm seus preços atuais. O primeiro nível de corrosã
 
 ### Bestas Repetidoras (2026-11-12)
 
-`besta_repetidora_patrulha` custa 70 moedas, causa 1d6 e alcança 6 quadrados em linha reta ortogonal; `besta_repetidora_guerra` custa 120 moedas, causa 1d8 e alcança 8. Ambas são armas mundanas de duas mãos, usam Destreza no ataque e dano, aceitam todos os virotes e podem ser usadas por Guerreiro, Paladino, Bardo e Ladino. A habilidade ativa **Disparo Duplo** usa a ação principal, exige dois virotes disponíveis e faz dois ataques separados contra o mesmo alvo; se o primeiro ataque o derrotar, o segundo não dispara. Recarga: 10 rodadas. As armas estão à venda nas cinco ferrarias e usam `assets/itens/besta_repetidora_media.png` e `assets/itens/besta_repetidora_poderosa.png`. Mensagem cliente-servidor: `repeating_crossbow_weapon`; resolução autoritativa em `handle_repeating_crossbow_weapon`.
+`besta_repetidora_patrulha` custa 70 moedas, causa 1d6 e alcança 6 quadrados em linha reta ortogonal; `besta_repetidora_guerra` custa 120 moedas, causa 1d8 e alcança 8. Ambas são armas mundanas de duas mãos, usam Destreza no ataque e dano e aceitam todos os virotes. A de Patrulha pode ser usada por Guerreiro, Paladino, Bardo, Ladino e Clérigo; a de Guerra continua restrita a Guerreiro, Paladino, Bardo e Ladino. A habilidade ativa **Disparo Duplo** usa a ação principal, exige dois virotes disponíveis e faz dois ataques separados contra o mesmo alvo; se o primeiro ataque o derrotar, o segundo não dispara. Recarga: 10 rodadas. As armas estão à venda nas cinco ferrarias e usam `assets/itens/besta_repetidora_media.png` e `assets/itens/besta_repetidora_poderosa.png`. Mensagem cliente-servidor: `repeating_crossbow_weapon`; resolução autoritativa em `handle_repeating_crossbow_weapon`.
 
 No cliente, a mira de Disparo Duplo percorre `game_state.tiles`, que contém as dimensões efetivamente enviadas pelo servidor. O botão fecha os menus e reúne os dados da arma de combate com os do equipamento antes de iniciar a seleção. A recarga só começa após o ataque validado.
 
 ### Ganchos de Corrente (2026-11-13)
 
-`gancho_corrente` custa 80 moedas: 1d6 perfurante usando Destreza, alcance de 3 casas em linha reta, sem bônus mágico, e pode ser usado por Bardo, Ladino, Paladino e Guerreiro. `gancho_escorpiao_superior` custa 180 moedas e mantém o dano e as classes, alcançando 5 casas. Ambos usam `assets/itens/get_over_here.png`. Uma vez a cada 10 rodadas, um acerto tenta puxar o alvo: Fortitude CD 13 evita; a falha puxa até 2 casas (3 na versão superior) em direção ao portador. O caminho para em obstáculos, paredes e criaturas; ocupa casas respeitando footprints e terreno. Entrar em um abismo resolve a queda normal do jogo (morte instantânea de criatura no chão); voo evita a morte. O cooldown `chain_pull_ready_round` é guardado na instância equipada, e `chain_hook_range`, `chain_pull_distance`, `chain_pull_cooldown` e `chain_pull_save_dc` são preservados ao comprar e sincronizados para o combate. Os dois itens aparecem nas cinco listas `ferreiro_weapon` e no catálogo do editor; a arte compartilhada é `get_over_here.png`.
+`gancho_corrente` custa 80 moedas: 1d6 perfurante usando Destreza, alcance de 3 casas em linha reta, sem bônus mágico, e pode ser usado por Bardo, Ladino, Paladino e Guerreiro. `gancho_escorpiao_superior` custa 180 moedas e mantém o dano e as classes, alcançando 5 casas. Ambos usam `assets/itens/get_over_here.png`. Uma vez a cada 10 rodadas, um acerto tenta puxar o alvo: Fortitude CD 13 evita; a falha puxa até 2 casas (3 na versão superior) em direção ao portador. O caminho para em obstáculos, paredes e criaturas; ocupa casas respeitando footprints e terreno. Entrar em um abismo resolve a queda normal do jogo (morte instantânea de criatura no chão); voo evita a morte. O cooldown `chain_pull_ready_round` é guardado na instância equipada, e `chain_hook_range`, `chain_pull_distance`, `chain_pull_cooldown` e `chain_pull_save_dc` são preservados ao comprar e sincronizados para o combate. O Gancho Superior de Prata custa 980 moedas: preço do item especial (180) mais a prata calculada sobre o Gancho de Corrente-base (80 × 10). Os dois itens aparecem nas cinco listas `ferreiro_weapon` e no catálogo do editor; a arte compartilhada é `get_over_here.png`.
 
-Os dois ganchos também têm variantes mundanas de Aço Damasco (+1 no acerto, +20 moedas e N=1/M=2), Obsidiana de Ferro (+1 dano, +20 moedas; o primeiro golpe corrosivo destrói), Liga de Titânio (sem bônus ofensivo, +30 moedas e N=2/M=3) e Prata (preço geral de prata, sem penalidade no primeiro nível de corrosão e destruição no segundo). Preservam alcance, puxão, recarga, CD e classes da base; todas aparecem nas cinco ferrarias e no catálogo. Cada variante usa seu PNG próprio em `assets/itens/gancho_*_<material>.png`.
+Os dois ganchos também têm variantes mundanas de Aço Damasco (+1 no acerto, +20 moedas e N=1/M=2), Obsidiana de Ferro (+1 dano, +20 moedas; o primeiro golpe corrosivo destrói), Liga de Titânio (sem bônus ofensivo, +30 moedas e N=2/M=3) e Prata (sem penalidade no primeiro nível de corrosão e destruição no segundo). Gancho de Corrente de Prata custa 800 moedas; Gancho do Escorpião Superior de Prata custa 980, somando seu preço especial de 180 ao custo de prata do Gancho de Corrente-base (80 × 10). Preservam alcance, puxão, recarga, CD e classes da base; todas aparecem nas cinco ferrarias e no catálogo. Cada variante usa seu PNG próprio em `assets/itens/gancho_*_<material>.png`.
 
 ### Rapieira do Dueto (2026-11-13)
 
-`rapieira_do_dueto` custa 140 moedas, é mundana e exclusiva do Bardo; causa 1d6 perfurante usando Destreza. Enquanto uma Lira estiver equipada na mão secundária e o Dueto Marcial ativo, o primeiro contra-ataque gratuito do Bardo em cada rodada causa +1d4 perfurante. A recarga e a cota normal do Dueto continuam iguais; Lira Rúnica pode gerar seu segundo contra-ataque, sem o d4 adicional. Variantes: Aço Damasco (160, +1 acerto), Obsidiana de Ferro (160, +1 dano), Liga de Titânio (170, N=2/M=3) e Prata (1.400, regra de prata). Todas preservam a habilidade e a restrição de classe e estão nas cinco ferrarias. Usam as artes PNG existentes da Rapieira do Duelista, em `assets/itens/rapieira_duelista*.png`. O campo `bardo_lira_counter_d4` é preservado na compra, sincronização de combate e catálogo do editor.
+`rapieira_do_dueto` custa 140 moedas, é mundana e exclusiva do Bardo; causa 1d6 perfurante usando Destreza. Enquanto uma Lira estiver equipada na mão secundária e o Dueto Marcial ativo, o primeiro contra-ataque gratuito do Bardo em cada rodada causa +1d4 perfurante. A recarga e a cota normal do Dueto continuam iguais; Lira Rúnica pode gerar seu segundo contra-ataque, sem o d4 adicional. Variantes: Aço Damasco (160, +1 acerto), Obsidiana de Ferro (160, +1 dano), Liga de Titânio (170, N=2/M=3) e Prata (260, preço especial de 140 mais 10 vezes a Espada Curta-base de 12, usada como referência por não haver rapieira simples no catálogo). Todas preservam a habilidade e a restrição de classe e estão nas cinco ferrarias. Usam as artes PNG existentes da Rapieira do Duelista, em `assets/itens/rapieira_duelista*.png`. O campo `bardo_lira_counter_d4` é preservado na compra, sincronização de combate e catálogo do editor.
+
+### Adaga do Retorno: preços de material (2026-12-02)
+
+`adaga_retorno` custa 800 moedas. A Adaga do Retorno de Prata custa 850, somando 10 vezes o preço da adaga-base (5 × 10 = 50) ao preço do item encantado. As variantes de Aço Damasco, Obsidiana de Ferro e Liga de Titânio mantêm seus valores e efeitos já cadastrados.
 
 ### Lâminas de Riposta (2026-11-13)
 
@@ -941,11 +973,11 @@ Liga de Titânio é a variante metálica das mesmas 15 armas corpo a corpo; Cern
 
 `maca_voto_guardiao` custa 1.600 moedas, é exclusiva do Clérigo e causa 1d8 contundente com Força, crítico natural ×3; não concede bônus fixo de acerto ou dano. Súplica Vital: depois de acertar, o Clérigo pode escolher a si mesmo ou um aliado vivo ferido a até 2 casas para recuperar 1d6 PV, uma vez a cada 10 rodadas; não ressuscita. A escolha é opcional e feita após o acerto. Recarga fica na arma equipada e na cópia de combate. Arte-base: `assets/itens/maca_voto_guardiao.png`.
 
-Variantes, todas com a mesma restrição de classe e habilidade: Aço Damasco (`maca_voto_guardiao_aco_damasco`, 1.620 moedas, +1 acerto, N=1/M=2 corrosão); Obsidiana de Ferro (`maca_voto_guardiao_obsidiana_ferro`, 1.620, +1 dano, o primeiro golpe corrosivo destrói); Liga de Titânio (`maca_voto_guardiao_liga_titanio`, 1.630, sem bônus ofensivo, N=2/M=3); Prata (`maca_voto_guardiao_prata`, 16.000, regra de prata: sem penalidade no primeiro nível de corrosão e quebra no segundo). As cinco estão à venda nos cinco ferreiros e cada uma tem seu PNG correspondente em `assets/itens/`.
+Variantes, todas com a mesma restrição de classe e habilidade: Aço Damasco (`maca_voto_guardiao_aco_damasco`, 1.620 moedas, +1 acerto, N=1/M=2 corrosão); Obsidiana de Ferro (`maca_voto_guardiao_obsidiana_ferro`, 1.620, +1 dano, o primeiro golpe corrosivo destrói); Liga de Titânio (`maca_voto_guardiao_liga_titanio`, 1.630, sem bônus ofensivo, N=2/M=3); Prata (`maca_voto_guardiao_prata`, 1.700, preço especial de 1.600 mais 10 vezes a maça-base de 10). As cinco estão à venda nos cinco ferreiros e cada uma tem seu PNG correspondente em `assets/itens/`.
 
 ### Espada do Juramento Inquebrantável (2026-11-13)
 
-`espada_juramento_inquebrantavel` custa 2.000 moedas, é mágica e exclusiva do Paladino. Causa 1d8 cortante + Força, com crítico natural 19–20 e multiplicador ×2, sem bônus fixo no acerto ou no dano. **Proteção do Juramento** é uma reação opcional: quando um aliado vivo a até 3 casas sofre dano positivo de um ataque, o Paladino pode reduzir aquele dano em 1d6 após as reduções do alvo e antes de perder PV. Usar inicia recarga de 10 rodadas; recusar não gasta a recarga. Variantes: Aço Damasco (`_aco_damasco`, 2.020 moedas, +1 acerto, N=1/M=2 corrosão); Obsidiana de Ferro (`_obsidiana_ferro`, 2.020, +1 dano, N=1/M=2); Liga de Titânio (`_liga_titanio`, 2.030, sem bônus ofensivo, N=2/M=3); Prata (`_prata`, 20.000, sem penalidade no primeiro nível de corrosão e destruída no segundo). A reação reutiliza a janela `sorte_reacao`; `protecao_juramento*` persiste na arma equipada e cópia de combate. Ícones RGBA: `assets/itens/espada_juramento_inquebrantavel*.png`. As cinco versões estão no catálogo/editor e nos cinco ferreiros.
+`espada_juramento_inquebrantavel` custa 2.000 moedas, é mágica e exclusiva do Paladino. Causa 1d8 cortante + Força, com crítico natural 19–20 e multiplicador ×2, sem bônus fixo no acerto ou no dano. **Proteção do Juramento** é uma reação opcional: quando um aliado vivo a até 3 casas sofre dano positivo de um ataque, o Paladino pode reduzir aquele dano em 1d6 após as reduções do alvo e antes de perder PV. Usar inicia recarga de 10 rodadas; recusar não gasta a recarga. Variantes: Aço Damasco (`_aco_damasco`, 2.020 moedas, +1 acerto, N=1/M=2 corrosão); Obsidiana de Ferro (`_obsidiana_ferro`, 2.020, +1 dano, N=1/M=2); Liga de Titânio (`_liga_titanio`, 2.030, sem bônus ofensivo, N=2/M=3); Prata (`_prata`, 2.250, sem penalidade no primeiro nível de corrosão e destruída no segundo). O preço de prata aplica o fator ×10 somente ao preço-base da espada bastarda, somando 250 moedas ao valor mágico base de 2.000. A reação reutiliza a janela `sorte_reacao`; `protecao_juramento*` persiste na arma equipada e cópia de combate. Ícones RGBA: `assets/itens/espada_juramento_inquebrantavel*.png`. As cinco versões estão no catálogo/editor e nos cinco ferreiros.
 
 ### Espadas Bastardas do Veredito Radiante (2026-11-13)
 
@@ -1067,6 +1099,14 @@ Nenhum arco é de duas mãos: Arco Curto, Arco Longo, os Compostos, o Arco Bruto
 
 `rede_corrosiva` é consumível de bolsa, vendido por 100 moedas nos cinco mercados e vinculado à imagem `assets/itens magicos/rede_corrosiva.png`. É um arremesso de alcance 4 que exige ataque por Destreza; é consumido ao usar, inclusive se errar. Ao acertar, prende o monstro. No início de cada turno preso, ele faz Fortitude CD 13: sucesso encerra o efeito antes de perder a ação ou sofrer corrosão e permite agir; falha consome o turno e causa 1 de dano ácido. Cada falha corrói uma peça equipada na ordem armadura → escudo → cabeça → arma → botas. Usa o modelo N/M padrão (N=0, M=2): o primeiro nível não penaliza, o segundo aplica −1 à CA/ataque/dano/movimento conforme a peça e o terceiro destrói a peça. Arma destruída deixa de fornecer o ataque equipado; o equipamento danificado que sobreviver pode cair como loot preservando o nível de corrosão. Sem equipamento restante, cada falha posterior reduz a CA em 1, até o piso 5.
 
+### Valor do Veneno Aprimorado do Escorpião Gigante
+
+`veneno_escorpiao_aprimorado` tem valor de 30 PO no campo `price` do item em `CHEST_ITEMS`. Continua `loot_only` e não entra no estoque dos mercadores; pode ser saqueado do Escorpião Gigante. Mantém −1 no ataque e −1 movimento por 1d6 rodadas, Fortitude CD 14 anula.
+
+`veneno_medusa` custa 100 PO, usa `assets/itens/veneno_medusa.png` e está à venda nos oito Mercadores. É um consumível `coat_poison`, aplicável por arma ou munição. Fortitude CD 15; falha causa 2d4 de dano de veneno e reduz Força e Constituição em 2 por 1d6 rodadas; sucesso causa 2 de dano. A redução não acumula e a duração renova na próxima falha.
+
+`veneno_liana_negra` custa 150 PO, usa `assets/itens/veneno_liana_negra.png` e está à venda nos oito Mercadores. É um consumível `coat_poison`, aplicável por arma ou munição. Fortitude CD 14 anula; na falha, paralisa por 1d2 rodadas no máximo. O alvo pode tentar novo teste de Fortitude no início de cada turno para escapar antes do limite; criaturas imunes à paralisia ignoram o efeito. Teste: `python -X utf8 tools/test_veneno_liana_negra.py`.
+
 ### Veneno de redução de atributo em monstros (2026-10-30)
 
 O efeito `reduzir` dos venenos (`_aplicar_veneno`) agora atinge o monstro pela mesma regra do herói: a queda real do modificador, e não mais o antigo "FOR = −1 de dano fixo / CON = PV direto" (que ainda transformava DES e INT em −1 de dano por engano). O herói continua com o score bruto reduzido e restaurado. O monstro **não** tem o score bruto alterado (`m["str_"]` etc. são lidos por Fúria, agarrar e outros): o efeito grava `attr_mon` (`str_`/`dex`/`con_`/`int_`) e tudo é derivado **ao vivo** dos efeitos ativos, sem guardar delta que dessincronize quando dois venenos expiram fora de ordem. FOR vira dano em `_pen(m, "dano")`; CON reduz Fortitude e o PV máximo (queda do modificador × ND, `max(1, round(cr))`, nunca abaixo de 1); DES reduz Reflexos, CA (`_ca_veneno_atributo`) e visão; INT reduz Vontade e visão (`_get_raio_visao_monstro` usa o atributo efetivo). A Medusa usa a mesma regra. O único estado guardado é `_veneno_hp_perdido`, recalculado por `_sincronizar_hp_veneno` a cada aplicação, expiração e cura; `_reverter_efeito_veneno` marca o efeito `revertido`. Efeitos gravados no formato antigo (`hp_perdido`, `pen_dano`) continuam revertendo. Percepção do monstro segue fixa na ficha. **Herói (mesmo recálculo):** a CON reduzida do herói (veneno, Medusa e Nuvem de Gás) marca o efeito com `calc_vivo` e `_sincronizar_con_heroi` recalcula PV máximo e Fortitude a partir dos efeitos ativos (`_veneno_hp_perdido`/`_veneno_fort_perdido`), sem o `hp_delta`/`fort_delta` por efeito que dessincronizava quando o primeiro veneno aplicado expirava antes; efeitos no formato antigo continuam revertendo. Teste: `python -X utf8 tools/test_veneno_reducao_monstro.py`.
@@ -1093,9 +1133,17 @@ Em jogo salvo Solo com mais de um herói, a cidade permite ligar/desligar `ouro_
 
 `kit_reparo_campo` custa 60 moedas, usa `assets/itens/kit_reparo.png` e é vendido em `ferreiro_ammo` nas cinco cidades. É consumível de ação principal: o inventário abre a seleção entre armas, armaduras e escudos com corrosão; o servidor valida o alvo, remove exatamente 1 nível e consome um kit. Peças destruídas continuam irrecuperáveis. O reparo de cidade segue distinto e remove todos os níveis por seu preço calculado.
 
+### Óleo da Precisão
+
+`elixir` mantém o ID interno para compatibilidade, mas aparece como Óleo da Precisão. Custa 30 moedas, usa `assets/itens/oleo_da_precisao.png` e continua consumível de ação bônus. O efeito existente `atk_bonus: 3` dá +3 no acerto dos ataques com arma que usem Força ou Destreza até o fim do turno. Nome e descrição localizados em `src/lang/catalogo.js`.
+
+`oleo_dissolvente` custa 25 moedas, usa `assets/itens/oleo_dissolvente.png` e é vendido nos Mercadores. Como ação bônus, cura o usuário ou um aliado adjacente, limpa todas as marcas, penalidades e rastreamento do Olhar Petrificante no alvo, e concede imunidade a novas petrificações por `1d4` rodadas. A fonte do olhar (Medusa ou conjurador) continua ativa para outros alvos; a imunidade barra reaplicação no curado. Teste: `python -X utf8 tools/test_editor_itens.py`.
+
+`elixir_da_furia` é um consumível independente de ação bônus, custa 90 moedas e usa `assets/itens/elixir_da_furia.png`. Ao usar, concede +3 de dano plano em ataques com armas até o fim da rodada seguinte (inclusive); não acumula, e um novo uso renova a duração. `_bonus_elixir_furia` alimenta o dano e a prévia do ataque armado; os ataques reativos diretos consultam o mesmo bônus. Está nos oito estoques de Mercador. Nome/descrição estão em `src/lang/catalogo.js`, narração em `src/lang/narracao.js` e registro do editor em `tools/editor_catalog.js`. Teste: `python -X utf8 tools/test_elixir_da_furia.py`.
+
 ### Moeda da Sorte (2026-10-25)
 
-`moeda_da_sorte` custa 120 moedas e está nos cinco mercadores. Ativá-la consome o item e usa uma ação bônus; `moeda_sorte_ativa` permanece no estado do herói até a primeira falha em um ataque ou teste de resistência. O servidor rerrola o mesmo d20, preservando vantagem/desvantagem; o segundo resultado é final. Não permite outra moeda enquanto estiver ativa.
+`moeda_da_sorte` custa 120 moedas, usa `assets/itens/moeda_da_sorte.png` e está nos cinco mercadores. Ativá-la consome o item e usa uma ação bônus; `moeda_sorte_ativa` permanece no estado do herói até a primeira falha em um ataque ou teste de resistência. O servidor rerrola o mesmo d20, preservando vantagem/desvantagem; o segundo resultado é final. Não permite outra moeda enquanto estiver ativa.
 
 ### Anel de Proteção (2026-10-25)
 
@@ -1121,6 +1169,10 @@ As versões menores `anel_vitalidade_menor` e `amuleto_sorte_menor` custam 125 m
 ### Anel do Vigia (2026-10-25)
 
 `anel_vigia` é vendido por 80 moedas nos cinco mercadores, usa `assets/itens/ring.png` e concede `vision: +2` enquanto equipado. O bônus usa `vision_bonus` e aumenta o raio de visão dos heróis; não altera percepção nem visão de monstros.
+
+### Anel da Invisibilidade
+
+`anel_invisibilidade` custa 8.000 moedas, ocupa `ring1` ou `ring2`, é utilizável por qualquer herói e usa `assets/itens/anel_invisibilidade.png`. Ativar envia `use_invisibility_ring`, consome uma ação bônus e não gasta espaço de magia. Reutiliza `_executar_invisibilidade` e a duração normal da magia (`1d6+1` rodadas); atacar ou conjurar outra magia encerra o efeito. A recarga de 10 rodadas começa na ativação e fica persistida na instância equipada como `anel_invisibilidade_ready_round`. É vendido nos oito mercadores; `ring_invisibility` e `ring_invisibility_cooldown` são exportados ao catálogo do editor.
 
 ### Boinas do Batedor e do Alerta (2026-10-26)
 
@@ -1201,6 +1253,26 @@ Seis versões vendidas em todos os ferreiros: `adaga_retorno` (ferro, 800), prat
 `cajado_olhar_astral` custa 3.000 moedas e concede +1 no acerto, +1 no dano e +1 na CD das magias enquanto equipado; `cajado_olhar_astral_mais_2` custa 5.000 e concede +2 em cada bônus. Ambos causam 1d6 contundente, têm finesse e alcance de cajado, são exclusivos de Mago e Clérigo e usam os PNGs próprios em `assets/itens magicos/`. O bônus de CD usa `bonuses` com efeito `spell_dc`, aplicado e revertido pelo fluxo comum de equipamento. As duas versões são vendidas nos ferreiros e entram no catálogo do editor.
 
 `bastao_inverno_eterno` custa 11.000 moedas e é exclusivo de Mago e Clérigo. Causa 1d6 contundente, concede +2 no acerto, +2 no dano, +2 na CD das magias e resistência à metade do dano de frio. Enquanto equipado, permite conjurar `chamado_inverno` e `raio_congelante`, cada qual uma vez a cada 10 rodadas, pelo fluxo normal de magia e gastando seu espaço e recursos normais. Quando o personagem conhece a magia, pode escolher fortalecer aquela conjuração. Raio Congelante recebe +2d8 de frio e Chamado do Inverno aumenta sua área em 2 casas. A recarga só inicia após uma conjuração válida. O acesso do bastão permite a ambos os usuários lançar essas duas magias, respeitando suas regras e mira originais. Usa `assets/itens magicos/bastao_inverno_eterno.png`, está nos oito ferreiros e seus campos especiais são exportados para o catálogo do editor.
+
+`varinha_vento_cativo` custa 3.500 moedas, ocupa `item1` ou `item2`, é exclusiva do Mago e usa `assets/itens/varinha_vento_cativo.png`. Enquanto equipada, libera `jato_ar` uma vez a cada 10 rodadas e ainda consome o espaço normal de segundo círculo, fome e sede. Se o Mago já conhece a magia, pode optar por empurrar cada alvo 2 casas adicionais, somadas ao empurrão normal tanto em sucesso quanto em falha no teste de Reflexos. Dano, cone, colisão e regras restantes são os da magia original. A recarga começa após conjuração válida. Está no estoque Arcanus de Porto Saledo, exibido em aba própria `Varinhas`. Campos `wand_spell`, `wand_cooldown` e `wand_push_bonus` entram no catálogo do editor.
+
+`varinha_chamas_errantes` custa 4.500 moedas, ocupa `item1` ou `item2`, é exclusiva do Mago e usa `assets/itens/varinha_chamas_errantes.png`. Enquanto equipada, libera `bola_fogo` uma vez a cada 10 rodadas, consumindo espaço normal de primeiro círculo, fome e sede. Se o Mago conhece a magia, pode escolher prolongar as chamas residuais em 1 rodada. Alcance, área, dano e testes seguem a Bola de Fogo normal. A recarga inicia depois de conjuração válida. Está no estoque Arcanus de Porto Saledo, na aba `Varinhas`; `wand_spell`, `wand_cooldown` e `wand_fire_duration_bonus` são exportados para o catálogo do editor.
+
+`varinha_raio_ricocheteante` custa 4.000 moedas, ocupa `item1` ou `item2`, é exclusiva do Mago e usa `assets/itens/varinha_raio_ricocheteante.png`. Enquanto equipada, libera `relampago` uma vez a cada 12 rodadas, consumindo espaço normal de primeiro círculo, fome e sede. Se o Mago conhece a magia, pode optar por acrescentar 1d6 elétrico ao primeiro impacto de criatura no trecho de retorno após um ricochete, antes do teste de Reflexos. Mantém trajetória, ricochetes, dano base e regras de colisão da magia original. A recarga começa após conjuração válida. Está no estoque Arcanus de Porto Saledo, na aba `Varinhas`; `wand_spell`, `wand_cooldown` e `wand_return_damage_bonus` são exportados para o catálogo do editor.
+
+`varinha_sono_profundo` custa 4.500 moedas, ocupa `item1` ou `item2`, é exclusiva do Mago e usa `assets/itens/varinha_sono_profundo.png`. Enquanto equipada, libera `sono` uma vez a cada 10 rodadas, consumindo espaço normal de primeiro círculo, fome e sede. Se o Mago já conhece a magia, este lançamento recebe +1 na CD dos testes de resistência. Sono mantém suas regras normais de alcance, área e duração. A recarga começa após conjuração válida. Está no estoque Arcanus de Porto Saledo, na aba `Varinhas`; `wand_spell`, `wand_cooldown` e `wand_spell_dc_bonus` são exportados para o catálogo do editor.
+
+`varinha_egide_arcana` custa 4.500 moedas, ocupa `item1` ou `item2`, é exclusiva do Mago e usa `assets/itens/varinha_egide_arcana.png`. Enquanto equipada, libera `barreira_arcana` uma vez a cada 10 rodadas, consumindo espaço normal de primeiro círculo, fome e sede. Se o Mago já conhece a magia, sua redução aumenta de 5 para 7 de dano por golpe, sem alterar a duração. A recarga começa após conjuração válida. Está no estoque Arcanus de Porto Saledo, na aba `Varinhas`; `wand_spell`, `wand_cooldown` e `wand_barrier_reduction_bonus` são exportados para o catálogo do editor.
+
+`varinha_pavor` custa 4.500 moedas, ocupa `item1` ou `item2`, é exclusiva do Mago e usa `assets/itens/varinha_pavor.png`. Enquanto equipada, libera `medo` uma vez a cada 10 rodadas, consumindo espaço normal de primeiro círculo, fome e sede. Se o Mago já conhece a magia, este lançamento recebe +1 na CD. Medo conserva alcance, área e efeitos normais. A recarga começa após conjuração válida. Está no estoque Arcanus de Porto Saledo, na aba `Varinhas`; `wand_spell`, `wand_cooldown` e `wand_spell_dc_bonus` são exportados para o catálogo do editor.
+
+`cetro_ordem_divina` custa 4.500 moedas, ocupa `gear.weapon`, é exclusivo do Clérigo e usa `assets/itens/cetro_ordem_divina.png`. Como arma corpo a corpo causa 1d4 contundente usando Força ou Destreza. Equipado, libera `comando` uma vez a cada 10 rodadas, consumindo espaço normal de primeiro círculo e recursos usuais. Se o Clérigo já conhece a magia, recebe +1 na CD contra o monstro escolhido. Está no estoque Arcanus de Porto Saledo, em aba própria `Cetros`; `cetro_spell`, `cetro_cooldown` e `cetro_cd_bonus` são exportados para o catálogo do editor.
+
+`cetro_da_bencao` custa 2.500 moedas, é arma mágica exclusiva do Clérigo, ocupa `gear.weapon`, causa 1d4 contundente + Força ou Destreza e concede +1 de dano. Crítico é apenas no 20 natural e duplica o dano. `crit_nat20_stuns` reutiliza `_resolver_critico_bordao`: Fortitude contra CD 10+1d6 ou o alvo fica tonto, perde o próximo turno e cai; mortos-vivos e construtos são imunes. Equipado, libera `abencoar` uma vez a cada 10 rodadas, ainda gastando espaço e recursos normais. Se o Clérigo já conhece a magia, pode prolongar a duração em 1 rodada. Usa `assets/itens/cetro_da_bencao.png`; está nos sete Templos em aba própria `Cetros`. Os campos de cetro e de crítico são exportados ao catálogo do editor.
+
+`cetro_raio_divino` custa 8.500 moedas, ocupa `gear.weapon`, é exclusivo do Clérigo e usa `assets/itens/cetro_raio_divino.png`. Como arma corpo a corpo causa 1d4 contundente usando Força ou Destreza. Equipado, libera `raio_divino` uma vez a cada 15 rodadas, consumindo espaço normal de terceiro círculo e recursos usuais. Se o Clérigo já conhece a magia, acrescenta 1d6 de dano sagrado ao alvo atingido antes do teste de Reflexos. Está nos sete Templos, na aba `Cetros`; `cetro_spell`, `cetro_cooldown` e `cetro_dano_bonus` entram no catálogo do editor.
+
+`cetro_protecao_elemental` custa 6.000 moedas, ocupa `gear.weapon`, é exclusivo do Clérigo e usa `assets/itens/cetro_protecao_elemental.png`. Como arma corpo a corpo causa 1d4 contundente usando Força ou Destreza. Equipado, libera `protecao_energia` uma vez a cada 10 rodadas, consumindo espaço normal de segundo círculo e recursos usuais. Se o Clérigo já conhece a magia, a absorção da magia aumenta de 10 para 12 de dano por rodada. Está nos sete Templos, na aba `Cetros`; `cetro_spell`, `cetro_cooldown` e `cetro_reducao_bonus` entram no catálogo do editor.
 
 ### Lâmina Trovejante (2026-11-11)
 
@@ -1426,7 +1498,7 @@ Cerveja Anã custa 8 moedas, usa assets/itens/barril_de_cerveja.png e é vendida
 
 ### Botas da Guarda de Pedra (2026-12-02)
 
-`botas_guarda_pedra` custa 550 moedas, ocupa `gear.boots` e concede +1 CA pelo efeito padrão `def_`. Usa `assets/itens/botas_guarda_pedra.png` e está à venda nos cinco Mercadores (`city_shops.json`), com nome e descrição PT/EN e metadados no catálogo do editor.
+`botas_guarda_pedra` custa 550 moedas, ocupa `gear.boots` e concede +1 CA pelo efeito padrão `def_` e +1 movimento em `bonuses` com `effect: "spd"`. Usa `assets/itens/botas_guarda_pedra.png` e está à venda nos cinco Mercadores (`city_shops.json`), com nome e descrição PT/EN e metadados no catálogo do editor.
 
 ### Botas do Passo Espectral (2026-12-02)
 
@@ -1562,7 +1634,7 @@ objetivo do editor o edita). **Ponte:** as conversas `elara_riacho_rumo_graciero
 `elara_corvin_rumo_graciero` (após `elara_pista_graciero`) gravam `elara_rumo_graciero`, que libera Graciero. Gerador
 `tools/gerar_elara_graciero.py` (idempotente, `--simular`, `--forcar`, assinaturas em `tools/.elara_graciero_assinaturas.json`):
 rumores e conversas por herói/bardo nos slots ativos da taverna, os destinos e os sete mapas (`tools/elara_graciero_mapas.py`),
-as fichas `escorpiao_gigante` e `leonel` e o item `olho_de_arveluz` (anel sem bônus; só no catálogo). **Fluxo:** Becos →
+as fichas `escorpiao_gigante` e `leonel` e o item `olho_de_arveluz` (anel; só no catálogo). O PNG fica em `assets/itens/olho_de_arveluz.png`. Poder oculto, sem texto exposto ao jogador: equipado em `ring1` ou `ring2`, zera todo gasto de fome/sede do portador, incluindo ações, movimento, manutenção de efeitos contínuos, manutenção de mortos-vivos, viagens e custos de retorno/ressurgimento. Drenos infligidos por efeitos hostis continuam sendo efeitos sobre o personagem, não custos pagos por ele. Ver `tools/test_olho_arveluz_custo_acoes.py`. **Fluxo:** Becos →
 Cais (relógio `elara_graciero`, limite 30, fato `elara_graciero_lento`) → Praça dos Escorpiões, viva (relógio dentro do limite:
 fala com as últimas palavras do Gilo; grava `elara_gilo_morreu`, `elara_viu_gilo_morrer` e `elara_dica_montanha`) ou morta
 (só o corpo; grava `elara_gilo_morreu`) → terreno da Casa de Leilões/interior da Mansão do Leonel, normal ou **alerta** (`elara_leonel_cauteloso`,
@@ -2029,7 +2101,7 @@ Especializações do Mago para os mortos-vivos: `mago_legiao_1/2` (200/300, req 
 
 ### Sorrateiro, Arremesso Rápido e Atirador Ambidestro são gerais (2026-12-28)
 
-As três são passivas (`especializacao`, sem classe) na aba Gerais da Guilda. `disparo_duplo` mudou só o nome exibido para **Atirador Ambidestro** (o id e o "Disparo Duplo" das bestas repetidoras continuam). Sorrateiro deixou de ocupar espaço de técnica; saves antigos migram em `_sorrateiro_virou_passivo`.
+As três são passivas (`especializacao`, sem classe) na aba Gerais da Guilda. Sorrateiro custa 150 moedas. `disparo_duplo` mudou só o nome exibido para **Atirador Ambidestro** (o id e o "Disparo Duplo" das bestas repetidoras continuam). Sorrateiro deixou de ocupar espaço de técnica; saves antigos migram em `_sorrateiro_virou_passivo`.
 
 ### Cadeias de técnicas e aba Técnicas em árvore (2026-12-28)
 
@@ -3412,18 +3484,20 @@ de salvamento. Gerenciar pontos/capítulos com o jogo fechado continua só do Me
 > preço 180, +4🍖/+4💧). **Investida Heroica** (`investida` — dobra movimento; se a
 > carga for reta ≥2 casas desde a ativação e o ataque for corpo a corpo, vantagem +2
 > dano; `_investida_tecnica_bonus` consumido em `handle_attack` — nome distinto do
-> `_investida_bonus` do Ogro), **Defesa Impecável** (`defesa_impecavel` — até o próximo
-> turno, ataques contra você com desvantagem via `_defesa_impecavel_ativa` nos 2 sites
-> de ataque de monstro; + imune a furtivo em `_verificar_ataque_furtivo` — inerte hoje,
-> nenhum monstro dá furtivo a jogador), **Pressão Constante** (`debuff_ca_alvo` —
+> `_investida_bonus` do Ogro), **Defesa Impecável** (`defesa_impecavel` — passiva reativa
+> oferecida antes de ataque contra o próprio herói pelo prompt comum; aceitar custa 4/4,
+> ativa desvantagem até o próximo turno, concede imunidade a furtivo e inicia recarga 5;
+> recusar não consome custo/recarga), **Pressão Constante** (`debuff_ca_alvo` —
 > inimigo **adjacente** −2 CA por 2 rodadas via `_pressao_ca_pen` no `eff_target_ac`),
-> **Tática Defensiva** (`tatica_defensiva` — aliado em raio 4, 1d4 rodadas, split 50/50
-> generalizando `_processar_dano_protetor`: protetor genérico além do Protetor do
-> paladino), **Passo Fantasma** (`passo_fantasma` — 1d4 rodadas: +2 movimento
+> **Tática Defensiva** (`tatica_defensiva` — passiva reativa antes de ataque de monstro
+> contra aliado a até 4 casas; ao aceitar paga 4/4, entra em recarga 5 e protege o alvo
+> do ataque por 1d4 rodadas, dividindo dano de ataques 50/50 via
+> `_processar_dano_protetor`), **Passo Fantasma** (`passo_fantasma` — 1d4 rodadas: +2 movimento
 > [compartilha `mov_bonus_*` com o Grito] + atravessa objetos em `handle_move`,
 > mantendo paredes/portas/criaturas). Cliente: técnicas com campo `alvo`
 > (`monstro_adjacente`/`aliado_raio4`) abrem `openTargetModal` no botão do 4º slot.
-> Teste: `tools/test_tecnicas_espec.py`. **Foco Absoluto** adiado (vira reação
+> Testes: `tools/test_tecnicas_espec.py`, `tools/test_defesa_impecavel_reacao.py` e
+> `tools/test_tatica_defensiva_reacao.py`. **Foco Absoluto** adiado (vira reação
 > "Resistência Absoluta" no lote de reações — resolver conflito de nome com a de 8r).
 
 > **Técnicas de Reação (Fase 2c):** 3º lote das Técnicas da Guilda — **reações**
@@ -3444,15 +3518,19 @@ de salvamento. Gerenciar pontos/capítulos com o jogo fechado continua só do Me
 > um monstro no seu turno, o par desfere um `_ataque_basico_reativo` se o alvo estiver
 > no alcance da arma dele [`_alvo_no_alcance_arma`]; disparado em `handle_attack` após
 > o custo de sobrevivência; reset no fim do turno), **Contra-Ataque**
-> (`contra_ataque`, recarga **8**, preço 280, +6🍖/+6💧 — `contra_ataque_ate =
-> round_num+1`; quando um monstro **erra** um ataque contra você, revida com
-> `_ataque_basico_reativo` a **cada** erro na janela; **só armas corpo a corpo** via
-> `_arma_contra_ataque_ok` [exclui arco/besta pesada de `RANGED_AMMO`, mas **inclui a
-> besta de mão** `hand_crossbow`] e o alvo precisa estar no alcance de ameaça da arma
-> [`_alvo_no_alcance_arma` respeita `range`/`reach:lanca`/`reach:cajado`/adjacência];
-> hookado nos **2 sites de erro de monstro** — `_execute_one_monster_attack` e o loop
-> legado). Cliente: técnica com `alvo:"aliado"` abre `openTargetModal` (par, qualquer
-> distância) no 4º slot. Teste: `tools/test_tecnicas_espec.py` (seções [12]-[17]).
+> (`contra_ataque`, passiva reativa, **sem recarga, um por rodada** — `contra_ataque_round`, preço 280,
+> custo **4🍖/4💧 somente ao aceitar**). Quando um monstro erra um ataque contra o herói que a tem equipada, abre
+> a janela comum de reação. Recusar ou deixar expirar não gasta recursos nem o uso da
+> rodada. Aceitar paga o custo, sem consumir ação do turno, e executa
+> `_ataque_basico_reativo`. Cada erro pode abrir uma nova janela até um ser aceito na rodada. Exige arma corpo a corpo/de alcance ou besta de mão, com o atacante
+> no alcance real da arma. Besta de mão exige munição válida e consome 1 virote ao
+> aceitar, usando a seleção normal de munição equipada, bolsa ou aljava; recusar mantém
+> o virote. Arcos e bestas comuns não qualificam. A janela usa o timeout
+> e a interface de reação das bombas e das Lâminas de Riposta. Hooks nos dois caminhos
+> de erro de ataque de monstro — `_execute_one_monster_attack` e o loop legado).
+> Cliente: técnica com `alvo:"aliado"` abre `openTargetModal` (par, qualquer
+> distância) no 4º slot. Testes: `tools/test_tecnicas_espec.py` e
+> `tools/test_contra_ataque_reacao.py`.
 > **Oportunidade** (adiada desta fase) virou um mini-lote próprio — ver Fase 2d abaixo;
 > deixou de ser uma reação de ordem-de-turno.
 
@@ -4322,7 +4400,8 @@ de salvamento. Gerenciar pontos/capítulos com o jogo fechado continua só do Me
 > `_apply_custom_items` no **mercador** (`SHOP_MERCHANT` — nova linha de cleanup dos
 > customs, já que nenhum outro bloco o limpava) + `_DUNGEON_ITEM_CATALOG`/
 > `LOOT_POOL_PROCEDURAL` (baús/loot). `_custom_accessory_inventory_dict` gera um dict
-> único p/ loja e bolsa/baú (como os anéis nativos). O **equip já era funcional**:
+> único p/ loja e bolsa/baú (como os anéis nativos). Acessório custom usa
+> `assets/itens/<id>.png` em `icon`, preservado no catálogo, loja e inventário. O **equip já era funcional**:
 > `_slot_category_for_item` mapeia `item_slot:"ring"`→`ring1`/`ring2` e
 > `item_slot:"boots"`→ slot dedicado `boots`; `_apply_gear_effect` aplica a lista
 > `bonuses`. **Novo efeito `atk_bonus`** (bônus fixo de acerto) adicionado a
@@ -4508,7 +4587,7 @@ de salvamento. Gerenciar pontos/capítulos com o jogo fechado continua só do Me
 > `test_paladino_espec`, `test_bardo_espec`, `test_ladino_espec`, `test_clerigo_espec`). Spec/plano
 > em `docs/superpowers/{specs,plans}/2026-07-27-fase-j-habilidades-heroi-concedidas*`.
 
-> **Antídotos e curas de status (consumíveis):** três itens que **curam um status e imunizam
+> **Antídotos e curas de status (consumíveis):** o Antídoto usa `assets/itens/antidote.png` e o Elixir Depurativo usa `assets/itens/elixir_depurativo.png`. Três itens que **curam um status e imunizam
 > temporariamente** contra ele — **Antídoto** (veneno), **Óleo Dissolvente** (petrificação) e
 > **Elixir Depurativo** (doença), todos no mercador com `imunidade_dado:"1d4"`. A lógica de cura
 > vivia **inline** dentro de `handle_purificacao`; foi extraída para `_curar_veneno_status` (reverte
@@ -6830,3 +6909,27 @@ As quatro bolsas são itens do Ladino, ocupam `item1` ou `item2` e são vendidas
 ### Botas da Luz Vigilante e Botas da Guarda Radiante
 
 As duas são exclusivas do Paladino, ocupam `gear.boots`, concedem +1 de movimento e estão nos oito Mercadores. `botas_luz_vigilante` custa 1.000 moedas e, enquanto Guerreiro da Luz estiver ativo, acrescenta +1 ao raio de visão. `botas_guarda_radiante` custa 1.800 e também acrescenta +1 de CA. Os bônus condicionais independem da distribuição da habilidade, não ocupam seus espaços de atributos nem aumentam a manutenção. Ambas usam `assets/itens/botas_guardia_radiante.png`, com bota e perneira metálica.
+# Lápides de heróis mortos
+
+Ao morrer, o servidor registra a posição da lápide em `hero_corpses` e marca
+essa casa em `explored`, para que a morte deixe uma localização rastreável.
+`game.js` mantém a lápide visível em 2D e 3D, mostra nome/cor nos marcadores
+2D e nas placas flutuantes 3D, e oferece o botão de heróis caídos no cabeçalho. A lista separa cada herói,
+mesmo quando lápides compartilham a casa, e centraliza a câmera na posição
+escolhida. Ressurreição continua removendo o registro autoritativo da lápide.
+A narração de morte informa coordenadas de mapa baseadas em 1. Testes de
+sintaxe: `node --check game.js` e `python -X utf8 -m py_compile server.py`.
+# Árvore de Folhas Secas
+
+`arvore_folhas_secas` ocupa 1×1 e compartilha bloqueio e altura com `arvore`.
+O PNG `assets/objetos/arvore_folhas_secas.png` mantém exatamente a silhueta da
+miniatura original e colore as folhas em oliva/âmbar. No 3D, usa o GLB próprio
+`assets/objetos/arvore_folhas_secas.glb`, derivado da árvore normal com a
+textura da copa recolorida para tons marrons. Para regenerá-lo, rode
+`python -X utf8 tools/create_arvore_folhas_secas_glb.py`. O motor de
+reações trata o tipo com o mesmo ciclo de `arvore_seca`: ignição por fogo e
+propagação, estágios 1/2/3, calor adjacente no estágio final e remoção com
+fuligem após 16 rodadas. A inclusão no grupo `_rx_arvore_seca_em` faz a regra
+valer também para propagação de fogo e fontes decorativas. Catálogo do editor
+gerado por `tools/export_catalog.py`. Testes: `python -X utf8
+tools/test_decoracoes.py` e `python -X utf8 tools/test_terrain_reactions.py`.

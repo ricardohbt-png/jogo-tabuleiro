@@ -1632,10 +1632,37 @@ def test_cura_status_em_aliado():
     print("\n[K5] Consumíveis em aliado adjacente")
     r, p, perto, longe = _sala_turno_cura()
     perto["petrificado"] = True; perto["petrificado_rodadas"] = 3
+    perto["petrificacao_marcas"] = 2
+    r._aplicar_marca_petrificacao(perto)
+    perto["resistencia_petrificacao_marcas"] = 1
+    perto["olhar_petrificante_ativo"] = True
+    perto["olhar_petrificante_final_restantes"] = 4
+    perto["olhar_petrificante_fontes"] = ["medusa"]
+    perto["olhar_petrificante_ultimo_teste"] = r.round_num
+    perto["olhar_petrificante_ultima_fonte"] = "medusa"
+    perto["olhar_petrificante_ultima_dc"] = 16
+    destreza_original = perto["dex"] + 6
+    longe["olhar_petrificante_ate"] = r.round_num
+    r._fontes_olhar_visiveis = lambda alvo: [longe]
     p["bag"] = [_frasco("cure_petrification")]
     asyncio.run(r.handle_use_item("p1", "cure_petrification", "p2"))
     check("aliado adjacente curado", not perto.get("petrificado"))
+    check("todas as marcas e penalidades foram limpas",
+          perto.get("petrificacao_marcas", 0) == 0
+          and perto.get("resistencia_petrificacao_marcas", 0) == 0
+          and perto.get("dex") == destreza_original
+          and not (perto.get("penalidades") or {}).get("movimento_petrificacao"))
+    check("rastreio do olhar também foi encerrado",
+          not perto.get("olhar_petrificante_ativo")
+          and perto.get("olhar_petrificante_final_restantes", 0) == 0
+          and not perto.get("olhar_petrificante_fontes")
+          and "olhar_petrificante_ultima_fonte" not in perto
+          and "olhar_petrificante_ultima_dc" not in perto)
     check("imunidade vai para o ALVO", r._imune_a_status(perto, "petrificacao") is True)
+    asyncio.run(r._processar_olhar_petrificante_inicio(perto))
+    check("olhar ainda ativo não reaplica cargas durante a imunidade",
+          perto.get("petrificacao_marcas", 0) == 0
+          and not perto.get("olhar_petrificante_ativo"))
     check("quem usou não fica imune", not r._imune_a_status(p, "petrificacao"))
     check("frasco consumido", not p["bag"])
     # Alvo distante: recusa sem consumir
@@ -1655,6 +1682,9 @@ def test_itens_nativos_e_editor_cura():
     check("antídoto tem dado de imunidade", ant and ant.get("imunidade_dado") == "1d4")
     oleo = next((i for i in S.SHOP_MERCHANT if i["id"] == "oleo_dissolvente"), None)
     check("óleo dissolvente na loja", oleo and oleo.get("effect") == "cure_petrification")
+    check("óleo dissolvente associa PNG transparente existente",
+          oleo and oleo.get("icon") == "assets/itens/oleo_dissolvente.png"
+          and os.path.isfile(oleo["icon"]))
     elix = next((i for i in S.SHOP_MERCHANT if i["id"] == "elixir_depurativo"), None)
     check("elixir depurativo na loja", elix and elix.get("effect") == "cure_disease")
     # Validação de poção custom com os 3 efeitos

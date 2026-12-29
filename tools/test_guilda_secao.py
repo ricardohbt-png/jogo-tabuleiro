@@ -16,7 +16,7 @@ def check(label, cond, extra=""):
     else:    FAIL += 1; print(f"  ❌ {label}" + (f"\n     {extra}" if extra else ""))
 
 print("\n[1] Catálogo")
-for gid, preco in (("sorrateiro", 0), ("arremesso_rapido", 250), ("disparo_duplo", 250)):
+for gid, preco in (("sorrateiro", 150), ("arremesso_rapido", 250), ("disparo_duplo", 250)):
     item = S.GUILD_CATALOG[gid]
     check(f"{gid}: passiva geral, sem espaço de técnica",
           item["categoria"] == "especializacao" and item["classe"] is None
