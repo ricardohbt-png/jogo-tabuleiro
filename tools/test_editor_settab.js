@@ -37,7 +37,7 @@ const IDS = ["dungeon-controls", "toolbar", "workspace", "campaign-controls", "c
   "bestiary-view", "monster-editor-view", "items-editor-view", "city-editor-view",
   "world-editor-view", "scenes-editor-view", "tab-masmorra", "tab-bestiario",
   "tab-editor-monstros", "tab-editor-itens", "tab-cidade", "tab-mapa-mundi",
-  "tab-campanha", "tab-cenas"];
+  "tab-campanha", "tab-cenas", "tab-livro", "livro-editor-view"];
 const ELS = {};
 IDS.forEach(id => { ELS[id] = elStub(); });
 
@@ -165,6 +165,12 @@ console.log("\n[i] setTab('masmorra') sem soRedesenhar");
 check("NÃO chamou buildToolbar", !calls.includes("buildToolbar()"));
 check("chamou render", calls.includes("render()"));
 check("chamou renderPanel", calls.includes("renderPanel()"));
+
+window.EDITOR_BOOK = { render: () => calls.push("book.render") };
+calls = [];
+setTab("livro");
+console.log("\n[j] setTab('livro')");
+check("chamou book.render", calls.includes("book.render"));
 
 console.log(`\n  ${PASS} passaram, ${FAIL} falharam`);
 process.exit(FAIL ? 1 : 0);

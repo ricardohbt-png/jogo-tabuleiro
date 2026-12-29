@@ -202,6 +202,8 @@
   }
   function loadCityShops() { return request("load_city_shops", {}).then((m) => m.config); }
   function saveCityShops(stock, scenes, cityPoints) { return request("save_city_shops", { stock: stock, scenes: scenes, city_points: cityPoints }).then((m) => m.config); }
+  function loadCampaignBook(lang) { return request("load_campaign_book", { lang: lang }).then((m) => m.config); }
+  function saveCampaignGroups(campanhas, versao, lang) { return request("save_campaign_groups", { campanhas: campanhas, versao: versao, lang: lang }).then((m) => m.config); }
   function loadWorldAdventures() { return request("load_world_adventures", {}).then((m) => m.config); }
   function saveWorldAdventures(locations, adventures) { return request("save_world_adventures", { locations: locations, adventures: adventures }).then((m) => m.config); }
   async function uploadItemArt(file, itemId) {
@@ -267,7 +269,7 @@
 
   window.STORY_UPLOAD = { upload: upload };
   window.PRISONER_UPLOAD = { upload: uploadPrisoner };
-  window.EDITOR_SAVE = { saveDungeon: saveDungeon, previewDungeon: previewDungeon, verificarIntegridade: verificarIntegridade, createTestDungeon: createTestDungeon, saveCampaign: saveCampaign, loadScenes: loadScenes, saveScenes: saveScenes, loadMonsterHostility: loadMonsterHostility, saveMonsterHostility: saveMonsterHostility, uploadSceneMedia: uploadSceneMedia, saveCustomMonster: saveCustomMonster, saveCustomItem: saveCustomItem, uploadMonsterArt: uploadMonsterArt, uploadItemArt: uploadItemArt, uploadTavernArt: uploadTavernArt, uploadCityArt: uploadCityArt, uploadRefugioArt: uploadRefugioArt, loadCityShops: loadCityShops, saveCityShops: saveCityShops, saveWorldCities: saveWorldCities, loadWorldAdventures: loadWorldAdventures, saveWorldAdventures: saveWorldAdventures };
+  window.EDITOR_SAVE = { saveDungeon: saveDungeon, previewDungeon: previewDungeon, verificarIntegridade: verificarIntegridade, createTestDungeon: createTestDungeon, saveCampaign: saveCampaign, loadScenes: loadScenes, saveScenes: saveScenes, loadMonsterHostility: loadMonsterHostility, saveMonsterHostility: saveMonsterHostility, uploadSceneMedia: uploadSceneMedia, saveCustomMonster: saveCustomMonster, saveCustomItem: saveCustomItem, uploadMonsterArt: uploadMonsterArt, uploadItemArt: uploadItemArt, uploadTavernArt: uploadTavernArt, uploadCityArt: uploadCityArt, uploadRefugioArt: uploadRefugioArt, loadCityShops: loadCityShops, saveCityShops: saveCityShops, saveWorldCities: saveWorldCities, loadWorldAdventures: loadWorldAdventures, saveWorldAdventures: saveWorldAdventures, loadCampaignBook: loadCampaignBook, saveCampaignGroups: saveCampaignGroups };
   window.EDITOR_CLIENTE = { url: clienteURL, emArquivoLocal: editorEmArquivoLocal, servidor: serverUrl };
 
   // Aviso fixo quando o editor foi aberto por duplo clique no arquivo. A prévia

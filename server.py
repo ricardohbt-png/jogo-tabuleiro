@@ -35,6 +35,7 @@ import urllib.parse
 from copy import deepcopy
 from tutorial_training import TutorialTraining, _licao_fora_da_trilha, LICAO_FORA_DA_TRILHA_PREFIXOS
 from terrain_reactions import TerrainReactions
+import campaign_book
 from heroi_bot import HeroiBot
 from monster_intent import MonsterIntent, INTENT_CAMPOS_ALVO, INTENT_CAMPOS_MONSTRO
 import aiohttp
@@ -3781,7 +3782,7 @@ HANDLERS_ESCRITA = frozenset({
     "save_city_shops", "save_world_adventures", "upload_dungeon",
     "upload_campaign", "upload_custom_monster", "save_monster_hostility", "upload_custom_item",
     "upload_item_art", "upload_monster_art", "upload_prisoner", "objeto_upload",
-    "save_model_front",
+    "save_model_front", "save_campaign_groups",
 })
 
 
@@ -72889,6 +72890,22 @@ async def handler(ws):
                     await ws.send(json.dumps(payload))
                     continue
 
+                if t in ("load_campaign_book", "save_campaign_groups"):
+                    lang_ed = _lang_valido(msg.get("lang"))
+                    payload = {"type": "upload_result", "kind": "campaign_book",
+                               "upload_id": msg.get("upload_id"), "ok": False}
+                    try:
+                        ok, erro = (_salvar_grupos_campanha(msg.get("campanhas"), msg.get("versao"))
+                                    if t == "save_campaign_groups" else (True, ""))
+                        if ok:
+                            payload.update(ok=True, config=_livro_campanha_payload())
+                        else:
+                            payload["error"] = erro
+                    except Exception as exc:
+                        payload["error"] = f"{type(exc).__name__}: {exc}"
+                    await ws.send(json.dumps(payload, default=lambda o, _l=lang_ed: _t_render(o, _l)))
+                    continue
+
                 if t == "load_world_adventures":
                     await ws.send(json.dumps({"type": "upload_result", "kind": "world_adventures",
                                                "upload_id": msg.get("upload_id"), "ok": True,
@@ -76403,6 +76420,62 @@ def _regen_custom_items_index(records):
                     "// GERADO pelo servidor ao salvar no Editor de itens.\n")
     except OSError:
         pass
+
+# ── Livro da Campanha (editor) ──────────────────────────────────────────────
+CAMPANHAS_MAPA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "campanhas_mapa.json")
+
+
+def _livro_campanha_payload():
+    """Tudo que a aba Livro desenha. Só leitura: nada do jogo é modificado."""
+    grupos, ok = campaign_book.carregar_grupos(CAMPANHAS_MAPA_FILE)
+    masmorras = {f: carregar_dungeon(f) for f in sorted(os.listdir(DUNGEONS_DIR)) if f.endswith(".json")}
+    nomes_cidades = {cid: loc.get("nome", cid) for cid, loc in WORLD_LOCATIONS.items()}
+    extras = []
+    for cid, pontos in CITY_MAP_POINTS.items():
+        for ponto in pontos.values():
+            if ponto.get("requisito"):
+                extras.append({"requisito": ponto["requisito"],
+                               "onde": f"{nomes_cidades.get(cid, cid)} · {ponto.get('name', '')}",
+                               "abrir": {"aba": "cidade", "cidade": cid}})
+    for cid, mods in CITY_PRICE_MODS.items():
+        for mod in mods:
+            extras.append({"requisito": {"fato": mod.get("fato")},
+                           "onde": nomes_cidades.get(cid, cid), "abrir": None})
+    raiz = os.path.dirname(os.path.abspath(__file__))
+
+    def existe(caminho):
+        return ".." not in caminho and os.path.isfile(os.path.join(raiz, caminho))
+
+    campanhas = []
+    for grupo in grupos:
+        montada = campaign_book.montar_campanha(
+            grupo, WORLD_ADVENTURES, CITY_SCENES, masmorras, SCENE_LIBRARY, nomes_cidades)
+        montada["alertas"] = campaign_book.montar_alertas(
+            montada, grupo, WORLD_ADVENTURES, CITY_SCENES, masmorras, SCENE_LIBRARY,
+            itens=set(_DUNGEON_ITEM_CATALOG), existe=existe, extras=extras,
+            integridade=avisos_integridade_masmorra)
+        campanhas.append(montada)
+    return {"campanhas": campanhas, "grupos": grupos, "grupos_ok": ok,
+            "versao": campaign_book.versao_grupos(CAMPANHAS_MAPA_FILE),
+            "destinos": [{"id": aid, "nome": a.get("nome", aid)} for aid, a in WORLD_ADVENTURES.items()]}
+
+
+def _salvar_grupos_campanha(raw, versao):
+    """(ok, motivo). Recusa gravar por cima de um arquivo que não dá para ler."""
+    _grupos, legivel = campaign_book.carregar_grupos(CAMPANHAS_MAPA_FILE)
+    if not legivel:
+        return False, "campanhas_mapa.json está ilegível; corrija o arquivo antes de salvar."
+    if versao != campaign_book.versao_grupos(CAMPANHAS_MAPA_FILE):
+        return False, "As campanhas mudaram desde que você abriu. Confira e salve de novo."
+    ok, res = campaign_book.validar_grupos(raw)
+    if not ok:
+        return False, res
+    try:
+        campaign_book.salvar_grupos(CAMPANHAS_MAPA_FILE, res)
+    except OSError as exc:
+        return False, f"Não foi possível salvar: {exc}"
+    return True, ""
+
 
 def _city_shops_editor_payload():
     catalog = []

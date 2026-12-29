@@ -168,9 +168,9 @@ def secao_portao():
         "save_city_shops", "save_world_adventures", "upload_dungeon",
         "upload_campaign", "upload_custom_monster", "save_monster_hostility", "upload_custom_item",
         "upload_item_art", "upload_monster_art", "upload_prisoner",
-        "objeto_upload", "save_model_front",
+        "objeto_upload", "save_model_front", "save_campaign_groups",
     ]
-    check("a lista tem os 19 handlers de escrita", len(ESCRITA) == 19,
+    check("a lista tem os 20 handlers de escrita", len(ESCRITA) == 20,
           f"tem {len(ESCRITA)}")
     faltando = [t for t in ESCRITA if not S._handler_bloqueado_no_publico(t)]
     check("todos os 19 são recusados no modo público", not faltando,

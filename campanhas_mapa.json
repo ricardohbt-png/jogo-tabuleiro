@@ -1,0 +1,65 @@
+{
+  "campanhas": [
+    {
+      "id": "o_resgate_de_elara",
+      "nome": "O Resgate de Elara",
+      "secoes": [
+        {
+          "titulo": "",
+          "destinos": [
+            "elara_parte1",
+            "elara_riacho_casa",
+            "elara_riacho_celeiro",
+            "elara_adhadal",
+            "elara_corvin",
+            "elara_graciero_beco",
+            "elara_graciero_cais",
+            "elara_graciero_praca_viva",
+            "elara_graciero_praca_morta",
+            "elara_leonel_casa",
+            "elara_leonel_casa_alerta",
+            "elara_montanha",
+            "elara_graciero_praca_pedra"
+          ]
+        }
+      ],
+      "finais": [
+        "elara_leonel_casa",
+        "elara_leonel_casa_alerta"
+      ],
+      "opcionais": [
+        "elara_montanha"
+      ]
+    },
+    {
+      "id": "sombras_sob_alva_e_luz",
+      "nome": "Sombras sob Alva e Luz",
+      "secoes": [
+        {
+          "titulo": "",
+          "destinos": [
+            "sombras_vau",
+            "sombras_minas",
+            "sombras_covil"
+          ]
+        }
+      ],
+      "finais": [],
+      "opcionais": []
+    },
+    {
+      "id": "a_mare_do_charco",
+      "nome": "A Maré do Charco",
+      "secoes": [
+        {
+          "titulo": "",
+          "destinos": [
+            "charcos_mare"
+          ]
+        }
+      ],
+      "finais": [],
+      "opcionais": []
+    }
+  ]
+}

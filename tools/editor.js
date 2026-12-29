@@ -6080,6 +6080,7 @@
     const cityEditor = tab === "cidade";
     const worldEditor = tab === "mapa_mundi";
     const scenesEditor = tab === "cenas";
+    const livroEditor = tab === "livro";
     document.getElementById("dungeon-controls").style.display = dung ? "" : "none";
     document.getElementById("toolbar").style.display = dung ? "" : "none";
     document.getElementById("workspace").style.display = dung ? "" : "none";
@@ -6091,6 +6092,7 @@
     document.getElementById("city-editor-view").style.display = cityEditor ? "" : "none";
     document.getElementById("world-editor-view").style.display = worldEditor ? "" : "none";
     document.getElementById("scenes-editor-view").style.display = scenesEditor ? "" : "none";
+    document.getElementById("livro-editor-view").style.display = livroEditor ? "" : "none";
     document.getElementById("tab-masmorra").classList.toggle("active", dung);
     document.getElementById("tab-bestiario").classList.toggle("active", bestiary);
     document.getElementById("tab-editor-monstros").classList.toggle("active", monsterEditor);
@@ -6099,6 +6101,7 @@
     document.getElementById("tab-mapa-mundi").classList.toggle("active", worldEditor);
     document.getElementById("tab-campanha").classList.toggle("active", tab === "campanha");
     document.getElementById("tab-cenas").classList.toggle("active", scenesEditor);
+    document.getElementById("tab-livro").classList.toggle("active", livroEditor);
     if (dung) { if (soRedesenhar) buildToolbar(); render(); renderPanel(); }
     else if (bestiary && window.EDITOR_BESTIARY) window.EDITOR_BESTIARY.render();
     else if (monsterEditor && window.EDITOR_MONSTER_EDITOR) {
@@ -6122,6 +6125,7 @@
     }
     else if (cityEditor && window.EDITOR_CITY) window.EDITOR_CITY.render();
     else if (worldEditor && window.EDITOR_WORLD) window.EDITOR_WORLD.render();
+    else if (livroEditor && window.EDITOR_BOOK) window.EDITOR_BOOK.render();
     else if (tab === "campanha" && window.EDITOR_CAMPAIGN) window.EDITOR_CAMPAIGN.renderCampaign();
     else if (scenesEditor && window.EDITOR_SCENES) {
       if (soRedesenhar) window.EDITOR_SCENES.render();
@@ -6138,6 +6142,7 @@
   document.getElementById("tab-mapa-mundi").onclick = () => setTab("mapa_mundi");
   document.getElementById("tab-campanha").onclick = () => setTab("campanha");
   document.getElementById("tab-cenas").onclick = () => setTab("cenas");
+  document.getElementById("tab-livro").onclick = () => setTab("livro");
 
   // Expor para verificação no console / tasks seguintes.
   window.EDITOR = { S, catalog: CAT, initGrid, render, renderPanel, buildToolbar, cellFromEvent, paintTile, placeEntity, eraseAt, deleteRoom, entityAt, doorLink, doorUnlink, validarEditor, buildJSON, loadJSON, save, updateStatus, WALL, FLOOR, DOOR, decorMeta, decorEffSize, decorTilesAt, decorTiles, bridgeTilesOf, placeBridge, rotateFacing, rotateDecorPending, doorRotationAt, rotateDoorAt, rotateDoorSelected, decorFits, placeDecor, decorBaseSize, decorEffSizeOf, decorWouldFit, tilesFor, dropValid, moveSelTo, copySelectedDecor, pasteDecorAt, duplicateDecorAdjacent, captureRegion, pasteRegion, removeRegion, moveRegion };
