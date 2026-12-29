@@ -157,5 +157,5 @@
     });
     $('#we-delete',host).onclick=()=>{config.adventures=config.adventures.filter(x=>x.id!==a.id);selected=null;render();};
   }
-  window.EDITOR_WORLD={render:render,reload:()=>{config=null;return load().then(render);}};
+  window.EDITOR_WORLD={render:render,selecionar:id=>{selected=id;},reload:()=>{config=null;return load().then(render);}};
 })();

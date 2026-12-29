@@ -608,5 +608,10 @@
     root.querySelector('#cityed-save').textContent = 'Salvar lojas desta cidade';
     root.querySelector('#cityed-save').onclick = saveAll;
   }
-  window.EDITOR_CITY = { render: render };
+  // Usado pelo Livro da Campanha: a próxima renderização já abre nesta cena.
+  function abrirCena(cidade, cena) {
+    cityId = cidade;
+    if (cena) { mode = "scenes"; selectedSceneId = cena; selectedNpcId = null; }
+  }
+  window.EDITOR_CITY = { render: render, abrirCena: abrirCena };
 })();

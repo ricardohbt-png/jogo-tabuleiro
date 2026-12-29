@@ -148,7 +148,8 @@ def secao_html():
 MODULOS = ["editor.js", "editor_monster_editor.js", "editor_items_editor.js",
            "editor_items_logic.js", "editor_city.js", "editor_world.js",
            "editor_bestiary.js", "editor_scenes.js", "editor_campaign.js",
-           "story_upload.js", "editor_preview_3d.js", "editor_story.js"]
+           "story_upload.js", "editor_preview_3d.js", "editor_story.js",
+           "editor_book_logic.js", "editor_book.js"]
 RE_CHAVE_USADA = re.compile(r"""\bt\(\s*['"`](ui\.editor\.[\w.]+)['"`]""")
 
 
@@ -175,7 +176,8 @@ RE_FN_ED = re.compile(
 # Arquivos (ou "arquivo:função") já traduzidos: o placar COBRA zero neles. Cada
 # fase acrescenta os seus ao fechar. Fase 0 não fecha módulo nenhum — a moldura
 # (editor.html) é cobrada pela seção [2b].
-FECHADAS = {"editor.js"}   # Fase 1: aba Masmorra
+FECHADAS = {"editor.js",   # Fase 1: aba Masmorra
+            "editor_book.js", "editor_book_logic.js"}   # Livro da Campanha
 
 # Um `t` local SOMBREIA o window.t global dentro do módulo (IIFE): t('chave') ali
 # vira TypeError em runtime. Renomeie o local antes de migrar o arquivo.

@@ -2151,6 +2151,10 @@ Os cartões arrastáveis da cidade (`cityHeroCardOffsets`) são limitados à par
 
 ## Visão Geral
 
+### Livro da Campanha (editor, 2026-12-29)
+
+Aba **📖 Livro** do editor: campanha por capítulos (um por destino; destinos de mesmo nome viram versões), mapa de caminhos e alertas, **sem modificar conteúdo do jogo**. A única coisa gravada é `campanhas_mapa.json` (quais destinos formam cada campanha, seções, finais e opcionais). `campaign_book.py` é o único lugar que interpreta as condições; o servidor só o alimenta (`load_campaign_book`, leitura; `save_campaign_groups`, em `HANDLERS_ESCRITA`) e `tools/editor_book.js` só desenha (lógica pura em `editor_book_logic.js`). **Fonte nova de fato (função nova que faz `self.fatos.add`, ou campo novo de masmorra/cena que concede marcador): ensine `fontes_de_fatos` e atualize `FUNCOES_QUE_CONCEDEM`** — o teste cobra. Textos em `ui.editor.livro.*`. Testes: `python -X utf8 tools/test_livro_campanha.py` e `node tools/test_editor_livro_cliente.js`. Spec e plano em `docs/superpowers/{specs,plans}/2026-12-29-livro-da-campanha*`.
+
 ### Rumores (2026-12-18)
 
 Ao chegar a uma cidade (viagem, volta de missão ou 1ª vez do jogo), `_contar_rumor` manda `rumor {texto}`: um boato por chegada, de conversa com campo `rumor` (até 200, editor de cidades), disponível, não feita, em cena ligada a um ponto; outras cidades primeiro, cada um uma vez (`rumores_ouvidos`, salvo como `caderno_pistas`). O caderno lista os ouvidos ainda não seguidos. Testes: `python -X utf8 tools/test_rumores.py` e `node tools/test_rumores_cliente.js`.
