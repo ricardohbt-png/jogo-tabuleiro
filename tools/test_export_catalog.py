@@ -26,6 +26,26 @@ def main():
           sum(1 for m in server.MONSTER_DEFS if not m.get("_personalizado")))
     check("monstro tem type/name/emoji",
           all(all(k in m for k in ("type", "name", "emoji")) for m in cat["monsters"]))
+    maiores = {m["type"]: m for m in cat["monsters"]
+               if m["type"].startswith("elemental_") and m["type"].endswith("_maior")}
+    check("exporta os seis Elementais Maiores para o editor",
+          {f"elemental_{e}_maior" for e in ("fogo", "gelo", "pedra", "eletrico", "ar", "agua")} <= set(maiores))
+    check("exporta escala visual 1.2 das miniaturas maiores",
+          all(maiores.get(f"elemental_{e}_maior", {}).get("vscale") == [1.2, 1.2]
+              for e in ("fogo", "gelo", "pedra", "eletrico", "ar", "agua")))
+    if server.listar_dungeons():
+        sample = server.carregar_dungeon(server.listar_dungeons()[0]["file"])
+        placement_ok = True
+        for typ in sorted(maiores):
+            draft = json.loads(json.dumps(sample))
+            if not draft.get("monsters"):
+                placement_ok = False
+                break
+            draft["monsters"][0]["type"] = typ
+            if not server.validar_dungeon(draft)[0]:
+                placement_ok = False
+                break
+        check("editor aceita colocar cada Elemental Maior na masmorra", placement_ok)
     check("dragon marcado como boss",
           any(m["type"] == "dragon" and m.get("boss") for m in cat["monsters"]))
     check("todo item exportado existe no servidor",

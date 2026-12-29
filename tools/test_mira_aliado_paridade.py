@@ -263,7 +263,7 @@ async def montar_protetor_e_provocacao():
 
 
 TECNICAS = {
-    "tecnica_pressao_constante": "monstro_adjacente", "tecnica_tatica_defensiva": "aliado_raio4",
+    "tecnica_pressao_constante": "monstro_adjacente",
     "tecnica_ataque_coordenado": "aliado", "tecnica_oportunidade": "aliado", "tec_ex_magia_geminada": "qualquer_vivo",
 }
 
@@ -271,7 +271,8 @@ TECNICAS = {
 async def montar_tecnicas():
     paredes = [(8, 6), (8, 7), (5, 5)]
     elev = {(5, 6): 1, (7, 5): 2, (6, 9): 1}
-    esperado = {i: v["alvo"] for i, v in S.GUILD_CATALOG.items() if v.get("alvo")}
+    # As automáticas são reações: não têm mira (o botão fica desativado no cliente).
+    esperado = {i: v["alvo"] for i, v in S.GUILD_CATALOG.items() if v.get("alvo") and not v.get("automatica")}
     check("o teste cobre todas as técnicas com alvo do catálogo", esperado == TECNICAS, f"{esperado}")
     for tid, tipo in TECNICAS.items():
         item = S.GUILD_CATALOG[tid]

@@ -1783,6 +1783,8 @@ WEAPONS = {
     "cajado_madeira":{"id": "cajado_madeira","name": "Cajado de Madeira",    "die": "1d6",  "stat": "str_", "finesse": True, "reach": "cajado", "categoria": "contundente"},
     "instrumento":   {"id": "instrumento",   "name": "Instrumento Musical",  "die": None,   "stat": "dex"},
     "bordao":        {"id": "bordao",        "name": "Bordão",               "die": "1d6",  "stat": "str_", "finesse": True, "crit_nat20_stuns": True, "categoria": "contundente"},
+    "cetro_da_bencao": {"id": "cetro_da_bencao", "name": "Cetro da Bênção", "die": "1d4", "stat": "str_", "finesse": True, "crit_nat20_stuns": True, "crit_min_nat_roll": 20, "damage_bonus": 1, "categoria": "contundente", "magical": True, "allowed_classes": ["cleric"], "icon": "assets/itens/cetro_da_bencao.png",
+                        "descricao": "Raro. Cetro do Clérigo que causa 1d4 contundente + Força ou Destreza, com +1 de dano. Um 20 natural dobra o dano e provoca o mesmo teste de tontura do Bordão (Fortitude CD 10+1d6). Enquanto equipado, permite ao Clérigo conjurar Abençoar uma vez a cada 10 rodadas, gastando um espaço normal de primeiro círculo e a fome e sede usuais. Se já conhecer Abençoar, pode prolongar o efeito em 1 rodada."},
     "lanca_curta":   {"id": "lanca_curta",   "name": "Lança Curta",          "die": "1d6",  "stat": "str_", "throw_range": 4, "categoria": "perfurante"},
     "relampago_de_mao": {"id": "relampago_de_mao", "name": "Relâmpago de Mão", "die": "1d6", "stat": "str_", "throw_range": 4, "categoria": "perfurante", "magical": True, "atk_bonus": 1, "damage_bonus": 1, "return_on_throw": True, "lightning_line": True, "lightning_line_cooldown": 10, "icon": "assets/itens magicos/relampago_de_mao.png", "allowed_classes": ["bard", "rogue", "paladin", "warrior"]},
     "choque_do_trovao": {"id": "choque_do_trovao", "name": "Choque do Trovão", "die": "1d8", "stat": "str_", "crit_nat20_multiplier": 3, "categoria": "contundente", "magical": True, "atk_bonus": 1, "damage_bonus": 1, "extra_damages": [{"die": "1d4", "type": "lightning"}], "thunder_push_on_crit": True, "thunder_pulse": True, "thunder_pulse_cooldown": 10, "icon": "assets/itens magicos/choque_do_trovao.png", "allowed_classes": ["cleric", "paladin", "warrior"]},
@@ -1845,7 +1847,7 @@ WEAPONS = {
     "arco_bruto_combatente": {"id": "arco_bruto_combatente", "name": "Arco Bruto do Combatente", "die": "1d10", "stat": "dex", "range": 10, "range_all_directions": True, "add_strength_to_damage": True, "categoria": "perfurante", "icon": "assets/itens/arco_bruto_do_combatente.png", "allowed_classes": ["paladin", "warrior"]},
     "besta":         {"id": "besta",         "name": "Besta",                "die": "1d8",  "stat": "dex",  "range": 8,  "categoria": "perfurante"},
     "besta_pesada":  {"id": "besta_pesada",  "name": "Besta Pesada",         "die": "1d10", "stat": "dex",  "range": 12, "two_handed": True, "categoria": "perfurante", "icon": "assets/itens/besta_pesada.png", "allowed_classes": ["warrior", "paladin", "cleric", "rogue"]},
-    "besta_repetidora_patrulha": {"id": "besta_repetidora_patrulha", "name": "Besta Repetidora de Patrulha", "die": "1d6", "stat": "dex", "range": 6, "two_handed": True, "categoria": "perfurante", "icon": "assets/itens/besta_repetidora_media.png", "repeating_crossbow": True, "repeating_crossbow_cooldown": 10, "allowed_classes": ["warrior", "paladin", "bard", "rogue"]},
+    "besta_repetidora_patrulha": {"id": "besta_repetidora_patrulha", "name": "Besta Repetidora de Patrulha", "die": "1d6", "stat": "dex", "range": 6, "two_handed": True, "categoria": "perfurante", "icon": "assets/itens/besta_repetidora_media.png", "repeating_crossbow": True, "repeating_crossbow_cooldown": 10, "allowed_classes": ["warrior", "paladin", "bard", "rogue", "cleric"]},
     "besta_repetidora_guerra": {"id": "besta_repetidora_guerra", "name": "Besta Repetidora de Guerra", "die": "1d8", "stat": "dex", "range": 8, "two_handed": True, "categoria": "perfurante", "icon": "assets/itens/besta_repetidora_poderosa.png", "repeating_crossbow": True, "repeating_crossbow_cooldown": 10, "allowed_classes": ["warrior", "paladin", "bard", "rogue"]},
     "gancho_corrente": {"id": "gancho_corrente", "name": "Gancho de Corrente", "die": "1d6", "stat": "dex", "range": 3, "categoria": "perfurante", "icon": "assets/itens/get_over_here.png", "chain_hook_range": 3, "chain_pull_distance": 2, "chain_pull_cooldown": 10, "chain_pull_save_dc": 13, "allowed_classes": ["bard", "rogue", "paladin", "warrior"]},
     "gancho_escorpiao_superior": {"id": "gancho_escorpiao_superior", "name": "Gancho do Escorpião Superior", "die": "1d6", "stat": "dex", "range": 5, "categoria": "perfurante", "icon": "assets/itens/get_over_here.png", "chain_hook_range": 5, "chain_pull_distance": 3, "chain_pull_cooldown": 10, "chain_pull_save_dc": 13, "allowed_classes": ["bard", "rogue", "paladin", "warrior"]},
@@ -4638,7 +4640,7 @@ GUILD_CATALOG = {
     "sorrateiro": {
         "id": "sorrateiro", "categoria": "especializacao", "classe": None,
         "linha": None, "nivel": None, "requer": None, "exclusiva": False,
-        "preco": 0, "custo_fome": 0, "custo_sede": 0, "recarga_rodadas": 0,
+        "preco": 150, "custo_fome": 0, "custo_sede": 0, "recarga_rodadas": 0,
         "nome": "Sorrateiro", "icon": "👁️",
         "desc": "Passivo. Revela o círculo de alcance da visão de cada monstro visível.",
         "efeito": {"tipo": "visao_monstro"},
@@ -4747,8 +4749,8 @@ GUILD_CATALOG = {
         "id": "tecnica_defesa_impecavel", "categoria": "tecnica", "classe": None,
         "linha": None, "nivel": None, "requer": None, "exclusiva": False,
         "preco": 180, "custo_fome": 4, "custo_sede": 4, "recarga_rodadas": 5,
-        "nome": "Defesa Impecável", "icon": "🛡️",
-        "desc": "Até o próximo turno, ataques contra você têm desvantagem e você fica imune a Ataque Furtivo.",
+        "nome": "Defesa Impecável", "icon": "🛡️", "automatica": True,
+        "desc": "Reação. Quando um inimigo declarar um ataque contra você, pode aceitar para impor desvantagem aos ataques contra você e ficar imune a Ataque Furtivo até seu próximo turno. Custa 4 de fome e sede e recarrega por 5 rodadas.",
         "efeito": {"tipo": "defesa_impecavel"},
     },
     "tecnica_pressao_constante": {
@@ -4763,8 +4765,8 @@ GUILD_CATALOG = {
         "id": "tecnica_tatica_defensiva", "categoria": "tecnica", "classe": None,
         "linha": None, "nivel": None, "requer": None, "exclusiva": False,
         "preco": 180, "custo_fome": 4, "custo_sede": 4, "recarga_rodadas": 5,
-        "nome": "Tática Defensiva", "icon": "🤝", "alvo": "aliado_raio4",
-        "desc": "Escolha um aliado em até 4 casas; por 1d4 rodadas, metade do dano dele é transferida a você.",
+        "nome": "Tática Defensiva", "icon": "🤝", "alvo": "aliado_raio4", "automatica": True,
+        "desc": "Reação. Quando um inimigo declarar um ataque contra um aliado a até 4 casas, pode aceitar para receber metade do dano que atingir esse aliado por 1d4 rodadas. Custa 4 de fome e sede e inicia a recarga de 5 rodadas.",
         "efeito": {"tipo": "tatica_defensiva", "raio": 4},
     },
     "tecnica_passo_fantasma": {
@@ -4828,9 +4830,9 @@ GUILD_CATALOG = {
     "tecnica_contra_ataque": {
         "id": "tecnica_contra_ataque", "categoria": "tecnica", "classe": None,
         "linha": None, "nivel": None, "requer": "tecnica_defesa_impecavel", "exclusiva": False,
-        "preco": 280, "custo_fome": 6, "custo_sede": 6, "recarga_rodadas": 8,
-        "nome": "Contra-Ataque", "icon": "🗡️",
-        "desc": "Até o próximo turno, quando um inimigo errar você (arma corpo a corpo/alcance ou besta de mão, e ele no alcance), você o ataca de volta.",
+        "preco": 280, "custo_fome": 4, "custo_sede": 4, "recarga_rodadas": 0,
+        "nome": "Contra-Ataque", "icon": "🗡️", "automatica": True,
+        "desc": "Passiva. Quando um inimigo errar um ataque contra você e estiver no alcance da sua arma, você pode reagir com um ataque básico gratuito, uma vez por rodada. Ao aceitar, paga 4 de fome e sede. Não tem recarga.",
         "efeito": {"tipo": "contra_ataque"},
     },
     "tecnica_oportunidade": {
@@ -7482,18 +7484,21 @@ MONSTER_DEFS = [
     {
         "type": "elemental_fogo", "name": "Elemental de Fogo", "emoji": "🔥",
         "tier": 3, "cr": 3,
-        "hp": 32, "ac": 13, "size": [1, 1], "movement": 6,
+        "hp": 36, "ac": 14, "size": [1, 1], "movement": 6,
         "str_": 14, "dex": 14, "con_": 14, "int_": 2,
         "fort": 4, "ref_": 4, "will": -4,
         "attacks": [
             {"name": "Chama", "atk_bonus": 5, "damage": "1d10+3",
              "damage_types": ["fire"], "num_attacks": 1, "on_hit": None,
-             "categoria": "fogo", "ignora_resistencia_leve_fogo": True},
+             "categoria": "fogo", "ignora_resistencia_leve_fogo": True,
+             "fire_burn_chance": 25},
         ],
         "special_abilities": [
+            {"id": "chamas_persistentes", "name": "Chamas Persistentes", "action_type": "passiva",
+             "descricao": "Ao acertar com Chama, tem 25% de chance de deixar o alvo em chamas por 1d4 rodadas."},
             {"id": "corpo_energetico", "name": "Corpo Energético", "action_type": "passiva",
              "damage": "1d4", "damage_types": ["fire"],
-             "descricao": "Pode atravessar um quadrado ocupado, causa 1d4 de fogo ao ocupante e termina em uma casa livre."},
+             "descricao": "Pode atravessar um quadrado ocupado, causa 1d4 de fogo ao ocupante e termina em uma casa livre. Ao se mover, incendeia materiais inflamáveis sob ele e ortogonalmente adjacentes, como uma fogueira; não alcança diagonais."},
             {"id": "dano_retaliacao", "name": "Dano de Retaliação", "action_type": "passiva",
              "damage": "1d6", "damage_types": ["fire"],
              "descricao": "Quem acertar a criatura com um ataque corpo a corpo sofre 1d6 de dano de fogo."},
@@ -7530,7 +7535,7 @@ MONSTER_DEFS = [
             {"id": "congelamento_progressivo", "name": "Congelamento Progressivo", "action_type": "passiva",
              "descricao": "Ao acertar, reduz o movimento em 1 por 2 turnos; acumula até –3 e renova a duração."},
             {"id": "nucleo_frio", "name": "Núcleo Frio", "action_type": "passiva",
-             "descricao": "Reduz em 2 todo dano recebido, exceto fogo."},
+             "descricao": "Reduz em 3 o dano físico recebido."},
             {"id": "raio_congelante", "name": "Raio Congelante", "action_type": "magia",
              "cooldown_turns": 6, "circulo": 1,
              "descricao": "Conjurador nível 2. Dano de 3d4 sem teste de resistência; Fortitude apenas para evitar a paralisia. Recarga 6 rodadas."},
@@ -7538,7 +7543,6 @@ MONSTER_DEFS = [
         "immunities": ["cold"],
         "resistances": [
             {"type": "physical", "reduction": 3},
-            {"type": "all_except", "exclude": ["fire"], "reduction": 2},
         ],
         "caster_level": 2,
         "monster_spells": [{"id": "raio_congelante", "limit_mode": "cooldown", "cooldown_turns": 6}],
@@ -7623,7 +7627,7 @@ MONSTER_DEFS = [
     {
         "type": "elemental_ar", "name": "Elemental de Ar", "emoji": "🌪️",
         "tier": 3, "cr": 3,
-        "hp": 32, "ac": 15, "natural_armor": 0, "size": [1, 1], "movement": 6,
+        "hp": 32, "ac": 15, "natural_armor": 0, "size": [1, 1], "movement": 9, "movement_exception": True,
         "voo": True, "altura_inicial": 2, "altura_max": 10,
         "pode_alterar_altura": True, "custo_mov_altura": 1,
         "ignora_obstaculos_voo": False,
@@ -7643,9 +7647,9 @@ MONSTER_DEFS = [
              "descricao": "Atravessa quadrados ocupados, mas deve terminar o movimento em uma casa livre."},
             {"id": "voo", "name": "Voo", "action_type": "passiva",
              "descricao": "Move-se no ar na altura 2; ataques à distância consideram a diferença vertical."},
-            {"id": "turbilhao", "name": "Turbilhão", "action_type": "acao", "cooldown_turns": 2,
-             "damage": "1d8", "radius": 1, "dc": 13, "save": "reflexos",
-             "descricao": "Área de 1 quadrado: 1d8; Reflexos CD 13. Falha perde a próxima ação; sucesso perde o movimento."},
+        {"id": "turbilhao", "name": "Turbilhão", "action_type": "acao", "cooldown_turns": 2,
+             "damage": "2d8", "radius": 1, "dc": 13, "save": "reflexos",
+             "descricao": "Atinge todas as criaturas em um raio de 1 quadrado. Causa 2d8 de dano; Reflexos CD 13 reduz à metade. Quem falha perde o movimento do próximo turno."},
         ],
         "immunities": ["physical", "paralisia", "agarramento", "poison"],
         "weaknesses": [{"type": "fire", "multiplier": 2, "descricao": "Fogo causa dano dobrado."}],
@@ -7666,6 +7670,7 @@ MONSTER_DEFS = [
             {"id": "corpo_fluido", "name": "Corpo Fluido", "action_type": "passiva", "descricao": "Sofre metade do dano de armas físicas."},
             {"id": "onda_envolvente", "name": "Onda Envolvente / Afogar", "action_type": "passiva", "damage": "1d6", "dc": 12, "escape_saves": ["fortitude"], "descricao": "Ao acertar, prende uma criatura média; presa sofre 1d6 de água por rodada e testa FOR CD 12 para escapar. Sobre Água/Água Profunda, sofre +1d6 por rodada."},
             {"id": "mare_viva", "name": "Maré Viva", "action_type": "passiva", "descricao": "No início do turno, recupera 1d6 HP se estiver sobre ou adjacente a Água/Água Profunda."},
+            {"id": "vortice_das_mares", "name": "Vórtice das Marés", "action_type": "acao", "dc": 15, "save": "reflexos", "descricao": "Apenas sobre Água ou Água Profunda, cria até 2 redemoinhos em casas de água existentes próximas que contenham criaturas hostis. Dura 1d4+4 rodadas. O Elemental inimigo usa uma vez por combate; o controlado recarrega em 20 rodadas."},
             {"id": "solidificar_frio", "name": "Solidificar", "action_type": "passiva", "descricao": "Frio em 2 rodadas consecutivas remove a resistência física por 2 rodadas."},
         ],
         "immunities": [], "resistances": [{"type": "physical", "mode": "half"}, {"type": "fire", "mode": "half"}],
@@ -8391,6 +8396,135 @@ for _monster_def in MONSTER_DEFS:
     # Pardo, preservam o valor definido na ficha.
     _monster_def.setdefault("vision_base", 0)
 
+# Elementais Maiores: versões ND 6 derivadas das fichas elementais nativas.
+# Mantêm imagens e resistências próprias do elemento, elevando os valores-base
+# sem duplicar os contratos de dano e terreno já usados pelo elemental comum.
+_ELEMENTAIS_MAIORES = {
+    "fogo": {"base_hp": 64, "ac": 18, "movement": 6, "str_": 18, "dex": 14,
+             "con_": 18, "int_": 18, "fort": 7, "ref_": 5, "will": 2,
+             "attacks": [{"name": "Chama Maior", "atk_bonus": 9, "damage": "2d8+6",
+                          "damage_types": ["fire"], "num_attacks": 1, "categoria": "fogo",
+                          "ignora_resistencia_leve_fogo": True, "fire_burn_chance": 25}],
+             "special_abilities": [
+                 {"id": "chamas_persistentes", "name": "Chamas Persistentes", "action_type": "passiva",
+                  "descricao": "Ao acertar com Chama Maior, tem 25% de chance de deixar o alvo em chamas por 1d4 rodadas."},
+                 {"id": "sopro_dragao", "name": "Sopro Flamejante", "action_type": "acao",
+                  "damage": "3d6", "damage_types": ["fire"], "range": 4, "shape": "cone",
+                  "save": "reflexos", "dc": 15, "cooldown_turns": 8,
+                  "descricao": "Cone de 4 casas, 3d6 de fogo; Reflexos CD 15 reduz à metade. Recarga 8 rodadas."},
+                 {"id": "morte_explosiva", "name": "Morte Explosiva", "action_type": "passiva",
+                  "damage": "4d6", "damage_types": ["fire"], "radius": 1, "save": "reflexos", "dc": 13,
+                  "duration": 2, "tick_damage": "1d6", "descricao": "Ao morrer, explode em raio 1."},
+             ],
+             "caster_level": 4,
+             "monster_spells": [{"id": "bola_fogo", "limit_mode": "cooldown", "cooldown_turns": 10}]},
+    "gelo": {"base_hp": 62, "ac": 18, "movement": 5, "str_": 18, "dex": 10,
+             "con_": 20, "int_": 20, "fort": 8, "ref_": 2, "will": 3,
+             "attacks": [{"name": "Garra Congelante Maior", "atk_bonus": 8, "damage": "2d8",
+                          "damage_types": ["cold"], "num_attacks": 1,
+                          "attack_attribute": "str_", "apply_attribute_damage": True,
+                          "attribute_mod_base": 4, "base_attack_bonus": 4,
+                          "on_hit_effect": "congelamento_progressivo"}],
+             "special_abilities": [
+                 {"id": "congelamento_progressivo", "name": "Congelamento Progressivo", "action_type": "passiva",
+                  "descricao": "Ao acertar, reduz o movimento em 1 por 2 turnos, acumulando até –3."},
+                 {"id": "nucleo_frio", "name": "Núcleo Frio", "action_type": "passiva",
+                  "descricao": "Reduz em 3 o dano físico recebido."},
+                 {"id": "raio_congelante", "name": "Raio Congelante", "action_type": "magia",
+                  "cooldown_turns": 10, "circulo": 1,
+                  "descricao": "Conjurador nível 5. Dano e efeitos do grimório. Recarga 10 rodadas."},
+             ],
+             "caster_level": 5,
+             "monster_spells": [
+                 {"id": "raio_congelante", "limit_mode": "cooldown", "cooldown_turns": 10},
+                 {"id": "chamado_inverno", "limit_mode": "cooldown", "cooldown_turns": 15}]},
+    "pedra": {"base_hp": 74, "ac": 18, "movement": 4, "str_": 22, "dex": 8,
+              "con_": 22, "int_": 10, "fort": 10, "ref_": 1, "will": 2,
+              "attacks": [{"name": "Golpe de Rocha Maior", "atk_bonus": 9, "damage": "2d10",
+                           "damage_types": ["physical"], "num_attacks": 1,
+                           "attack_attribute": "str_", "apply_attribute_damage": True,
+                           "attribute_mod_base": 6, "base_attack_bonus": 3}],
+              "special_abilities": [
+                  {"id": "brutalidade", "name": "Brutalidade", "action_type": "acao_bonus",
+                   "source": "guilda", "monster_effect": "brutalidade_todos_ataques",
+                   "damage_bonus": 2, "cooldown_turns": 3, "uses_per_day": None,
+                   "descricao": "Até o fim do turno, ataques físicos causam +2 de dano. Recarga 3 rodadas."},
+                  {"id": "hero_warrior_golpe_devastador", "source": "heroi",
+                   "source_id": "golpe_devastador", "name": "Golpe Devastador",
+                   "action_type": "acao_bonus",
+                   "cooldown_turns": 2, "uses_per_day": 3,
+                   "descricao": "Dobra os dados de dano dos ataques neste turno. 3 usos, recarga 2 rodadas."},
+              ],
+              "resistances": [{"type": "physical", "reduction": 6}]},
+    "eletrico": {"base_hp": 54, "ac": 17, "movement": 6, "str_": 14, "dex": 20,
+                 "con_": 16, "int_": 18, "fort": 5, "ref_": 8, "will": 2,
+                 "attacks": [{"name": "Raio Maior", "atk_bonus": 9, "damage": "2d8",
+                              "damage_types": ["lightning"], "num_attacks": 1, "range": 6,
+                              "range_shape": "orthogonal", "attack_attribute": "dex",
+                              "apply_attribute_damage": True, "attribute_mod_base": 5,
+                              "base_attack_bonus": 4}],
+                 "special_abilities": [
+                     {"id": "relampago", "name": "Relâmpago", "action_type": "magia",
+                      "cooldown_turns": 10, "circulo": 1,
+                      "descricao": "Conjurador nível 5. Linha reta de 8 casas, 5d6 por impacto; Reflexos reduz à metade e a descarga ricocheteia. Recarga 10 rodadas."},
+                 ], "caster_level": 5,
+                 "monster_spells": [{"id": "relampago", "limit_mode": "cooldown", "cooldown_turns": 10}]},
+    "ar": {"base_hp": 54, "ac": 17, "movement": 9, "movement_exception": True,
+           "str_": 14, "dex": 22, "con_": 16, "int_": 18, "fort": 5, "ref_": 9, "will": 2,
+           "voo": True, "altura_inicial": 2, "altura_max": 10, "pode_alterar_altura": True,
+           "attacks": [{"name": "Rajada de Vento Maior", "atk_bonus": 9, "damage": "2d8",
+                        "damage_types": ["physical"], "num_attacks": 1, "range": 2,
+                        "attack_attribute": "dex", "apply_attribute_damage": True,
+                        "attribute_mod_base": 6, "base_attack_bonus": 3,
+                        "on_hit_effect": "golpe_vento"}],
+           "special_abilities": [
+               {"id": "corpo_intangivel", "name": "Corpo Intangível", "action_type": "passiva",
+                "descricao": "Não sofre dano de armas físicas."},
+               {"id": "golpe_vento", "name": "Golpe de Vento", "action_type": "passiva",
+                "descricao": "Ao acertar, empurra o alvo em 1 quadrado."}],
+           "caster_level": 5,
+           "monster_spells": [{"id": "jato_ar", "limit_mode": "cooldown", "cooldown_turns": 15}]},
+    "agua": {"base_hp": 66, "ac": 17, "movement": 6, "str_": 18, "dex": 14,
+             "con_": 20, "int_": 18, "fort": 8, "ref_": 4, "will": 2,
+             "attacks": [{"name": "Golpe de Água Maior", "atk_bonus": 8, "damage": "2d8",
+                          "damage_types": ["water"], "num_attacks": 1,
+                          "attack_attribute": "str_", "apply_attribute_damage": True,
+                          "attribute_mod_base": 4, "base_attack_bonus": 4}],
+             "special_abilities": [
+                 {"id": "corpo_fluido", "name": "Corpo Fluido", "action_type": "passiva",
+                  "descricao": "Sofre metade do dano de armas físicas."},
+                 {"id": "vortice_das_mares", "name": "Vórtice das Marés", "action_type": "acao",
+                  "dc": 15, "save": "reflexos",
+                  "descricao": "Apenas sobre Água ou Água Profunda, cria até 2 redemoinhos em casas de água existentes próximas que contenham criaturas hostis. Uma vez por combate para inimigo e recarga de 20 rodadas para servo."},
+             ],
+             "caster_level": 5,
+             "monster_spells": [{"id": "senhor_das_aguas", "limit_mode": "cooldown", "cooldown_turns": 20}]},
+}
+_ELEMENTAL_DEFS_POR_TIPO = {m["type"]: m for m in MONSTER_DEFS}
+for _elemento, _maior_stats in _ELEMENTAIS_MAIORES.items():
+    _base_elemental = _ELEMENTAL_DEFS_POR_TIPO[f"elemental_{_elemento}"]
+    _maior = deepcopy(_base_elemental)
+    _habilidades_base = deepcopy(_maior.get("special_abilities", []))
+    _novas_habilidades = _maior_stats.get("special_abilities", [])
+    _maior.update(_maior_stats)
+    _habilidades_por_id = {ab.get("id"): ab for ab in _habilidades_base}
+    for _habilidade in _novas_habilidades:
+        _habilidades_por_id[_habilidade.get("id")] = _habilidade
+    _maior["special_abilities"] = list(_habilidades_por_id.values())
+    _maior["type"] = f"elemental_{_elemento}_maior"
+    _maior["name"] = f"Elemental Maior de { {'fogo':'Fogo','gelo':'Gelo','pedra':'Pedra','eletrico':'Eletricidade','ar':'Ar','agua':'Água'}[_elemento] }"
+    _maior["tier"] = 6
+    _maior["cr"] = 6
+    _maior["hp"] = _maior_stats["base_hp"]
+    _maior["natural_armor"] = max(0, _maior_stats["ac"] - 10 - mod(_maior_stats["dex"]))
+    _maior["image"] = f"elemental_{_elemento}"
+    _maior["portrait"] = f"elemental_{_elemento}_retrato"
+    _maior["vscale"] = [1.2, 1.2]
+    _maior["spawn_min"] = 0
+    _maior["spawn_max"] = 0
+    _maior["monster_spell_dc"] = 15
+    MONSTER_DEFS.append(_maior)
+
 SUBTIPOS_MONSTRO = {
     "construto": {"nome": "Construto", "imunidades": ["paralisia", "petrificacao", "encantamento", "controle_mental", "medo", "necrótico", "veneno", "gases", "doenca", "sono"], "descricao": "Imune a paralisia, petrificação, encantamento, controle mental, medo, necrótico, venenos, gases, doença e sono."},
     "morto_vivo": {"nome": "Morto-Vivo", "imunidades": ["veneno", "gases", "necrótico", "doenca", "sono", "encantamento", "medo"], "descricao": "Imune a veneno, gases, necrótico, doença, sono, encantamento e medo; sofre dano sagrado dobrado."},
@@ -8446,7 +8580,7 @@ CHEST_ITEMS = [
     {"id": "veneno_escorpiao_aprimorado", "name": "Veneno Aprimorado do Escorpião Gigante",
      "emoji": "🦂", "icon": "assets/itens/veneno_escorpiao_pedra.png",
      "item_slot": "bag", "effect": "coat_poison", "value": 0,
-     "veneno_id": "veneno_escorpiao_aprimorado", "loot_only": True, "price": 0,
+     "veneno_id": "veneno_escorpiao_aprimorado", "loot_only": True, "price": 30,
      "descricao": "-1 em ataques e -1 quadrado de movimento por 1d6 rodadas. Fortitude CD 14 anula."},
     # Refeição portátil autorada para o Campo de Treinamento; não é item de loja.
     {"id": "banquete_viagem", "name": "Banquete de Viagem", "emoji": "🍗",
@@ -8555,7 +8689,7 @@ SHOP_WEAPONS = [
     {"id": "besta",         "name": "Besta",              "emoji": "🏹",  "die": "1d8",  "stat": "dex",  "price": 18, "range": 8, "categoria": "perfurante",
      "allowed_classes": ["cleric", "rogue", "bard", "paladin", "warrior"]},
     {"id": "besta_pesada", "name": "Besta Pesada", "emoji": "🏹", "icon": "assets/itens/besta_pesada.png", "die": "1d10", "stat": "dex", "price": 100, "range": 12, "two_handed": True, "categoria": "perfurante", "allowed_classes": ["warrior", "paladin", "cleric", "rogue"], "descricao": "Besta Pesada mundana: causa 1d10 perfurante usando Destreza, tem alcance de 12 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uso exclusivo de Guerreiro, Paladino, Clérigo e Ladino."},
-    {"id": "besta_repetidora_patrulha", "name": "Besta Repetidora de Patrulha", "emoji": "🏹", "icon": "assets/itens/besta_repetidora_media.png", "die": "1d6", "stat": "dex", "price": 70, "range": 6, "two_handed": True, "repeating_crossbow": True, "repeating_crossbow_cooldown": 10, "categoria": "perfurante", "allowed_classes": ["warrior", "paladin", "bard", "rogue"], "descricao": "Besta Repetidora de Patrulha mundana: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo e Ladino."},
+    {"id": "besta_repetidora_patrulha", "name": "Besta Repetidora de Patrulha", "emoji": "🏹", "icon": "assets/itens/besta_repetidora_media.png", "die": "1d6", "stat": "dex", "price": 70, "range": 6, "two_handed": True, "repeating_crossbow": True, "repeating_crossbow_cooldown": 10, "categoria": "perfurante", "allowed_classes": ["warrior", "paladin", "bard", "rogue", "cleric"], "descricao": "Besta Repetidora de Patrulha mundana: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo, Ladino e Clérigo."},
     {"id": "besta_repetidora_guerra", "name": "Besta Repetidora de Guerra", "emoji": "🏹", "icon": "assets/itens/besta_repetidora_poderosa.png", "die": "1d8", "stat": "dex", "price": 120, "range": 8, "two_handed": True, "repeating_crossbow": True, "repeating_crossbow_cooldown": 10, "categoria": "perfurante", "allowed_classes": ["warrior", "paladin", "bard", "rogue"], "descricao": "Besta Repetidora de Guerra mundana: causa 1d8 perfurante usando Destreza, tem alcance de 8 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo e Ladino."},
     {"id": "gancho_corrente", "name": "Gancho de Corrente", "emoji": "🪝", "icon": "assets/itens/get_over_here.png", "die": "1d6", "stat": "dex", "price": 80, "range": 3, "chain_hook_range": 3, "chain_pull_distance": 2, "chain_pull_cooldown": 10, "chain_pull_save_dc": 13, "categoria": "perfurante", "allowed_classes": ["bard", "rogue", "paladin", "warrior"], "descricao": "Gancho de Corrente mundano: causa 1d6 perfurante usando Destreza, alcança 3 casas em linha reta e exige linha de visão. Uma vez a cada 10 rodadas, ao acertar, o alvo testa Fortitude CD 13; se falhar, é puxado até 2 casas em direção ao portador. Obstáculos e criaturas bloqueiam o deslocamento; um alvo puxado para um abismo sofre a queda normal. Usável por Bardo, Ladino, Paladino e Guerreiro."},
     {"id": "gancho_escorpiao_superior", "name": "Gancho do Escorpião Superior", "emoji": "🪝", "icon": "assets/itens/get_over_here.png", "die": "1d6", "stat": "dex", "price": 180, "range": 5, "chain_hook_range": 5, "chain_pull_distance": 3, "chain_pull_cooldown": 10, "chain_pull_save_dc": 13, "categoria": "perfurante", "allowed_classes": ["bard", "rogue", "paladin", "warrior"], "descricao": "Gancho do Escorpião Superior mundano: causa 1d6 perfurante usando Destreza, alcança 5 casas em linha reta e exige linha de visão. Uma vez a cada 10 rodadas, ao acertar, o alvo testa Fortitude CD 13; se falhar, é puxado até 3 casas em direção ao portador. Obstáculos e criaturas bloqueiam o deslocamento; um alvo puxado para um abismo sofre a queda normal. Usável por Bardo, Ladino, Paladino e Guerreiro."},
@@ -8682,6 +8816,20 @@ for _weapon_id, _icon in (
 ):
     _silver_weapon = next(_weapon for _weapon in SHOP_WEAPONS if _weapon["id"] == _weapon_id)
     _silver_weapon["icon"] = _icon
+    if _weapon_id == "gancho_escorpiao_superior_prata":
+        # O preço especial do gancho permanece; a prata é calculada sobre o
+        # Gancho de Corrente-base (80), não sobre o item especial (180).
+        _base_weapon = next(w for w in SHOP_WEAPONS if w["id"] == "gancho_escorpiao_superior")
+        _silver_weapon["price"] = int(_base_weapon["price"]) + int(
+            next(w["price"] for w in SHOP_WEAPONS if w["id"] == "gancho_corrente") * 10
+        )
+    elif _weapon_id == "rapieira_do_dueto_prata":
+        # Não há rapieira simples no catálogo. A Espada Curta (1d6, 12) é a
+        # referência existente para o componente de arma de uma mão.
+        _base_weapon = next(w for w in SHOP_WEAPONS if w["id"] == "rapieira_do_dueto")
+        _silver_weapon["price"] = int(_base_weapon["price"]) + int(
+            next(w["price"] for w in SHOP_WEAPONS if w["id"] == "shortsword") * 10
+        )
     if _weapon_id == "rapieira_do_dueto_prata":
         _silver_weapon["descricao"] = (
             "Rapieira do Dueto de Prata: arma mundana exclusiva do Bardo, 1d6 perfurante usando Destreza. "
@@ -9051,7 +9199,7 @@ _espada_juramento_prata.update({
     "id": "espada_juramento_inquebrantavel_prata",
     "name": "Espada do Juramento Inquebrantável de Prata",
     "icon": "assets/itens/espada_juramento_inquebrantavel_prata.png",
-    "price": 20000, "silver": True, "corrosion_max": 2,
+    "price": 2250, "silver": True, "corrosion_max": 2,
     "corrosion_free_levels": 1,
     "descricao": "Espada do Juramento Inquebrantável de Prata: arma mágica exclusiva do Paladino; causa 1d8 cortante + Força, crítico natural 19–20 ×2, sem bônus fixo no acerto ou dano. Proteção do Juramento: reação para reduzir em 1d6 o dano de um ataque contra aliado vivo a até 3 casas, uma vez a cada 10 rodadas. A prata não penaliza no primeiro nível de corrosão e a arma é destruída no segundo."
 })
@@ -9329,7 +9477,9 @@ _maca_voto_prata = deepcopy(next(item for item in SHOP_WEAPONS if item["id"] == 
 _maca_voto_prata.update({
     "id": "maca_voto_guardiao_prata", "name": "Maça do Voto Guardião de Prata",
     "icon": "assets/itens/maca_voto_guardiao_prata.png",
-    "price": int(_maca_voto_prata.get("price", 0) or 0) * 10,
+    "price": int(_maca_voto_prata.get("price", 0) or 0) + int(
+        next(item["price"] for item in SHOP_WEAPONS if item["id"] == "maca") * 10
+    ),
     "silver": True, "corrosion_max": 2, "corrosion_free_levels": 1,
     "descricao": "Maça do Voto Guardião de Prata: arma mágica exclusiva do Clérigo; 1d8 contundente + Força, crítico natural ×3, sem bônus mágico no acerto ou dano. Súplica Vital: ao acertar, uma vez a cada 10 rodadas, cura 1d6 PV do Clérigo ou de um aliado vivo a até 2 casas; não ressuscita. A prata fere criaturas resistentes a armas comuns, não penaliza no primeiro nível de corrosão e é destruída no segundo."
 })
@@ -9504,7 +9654,7 @@ _ADAGA_RETORNO_VARIANTES = [
         "descricao_material": "Ferro encantado: retorna automaticamente à mão após ser arremessada, acertando ou errando.",
     },
     {
-        "id": "adaga_retorno_prata", "name": "Adaga do Retorno de Prata", "price": 1500,
+        "id": "adaga_retorno_prata", "name": "Adaga do Retorno de Prata", "price": 850,
         "material": "metal", "silver": True, "corrosion_free_levels": 1,
         "corrosion_max": 2,
         "descricao_material": "Prata: fere criaturas resistentes a armas comuns; tolera 1 nível de corrosão sem penalidade e se parte no segundo.",
@@ -9599,7 +9749,8 @@ for _source_id in _MAGIC_WEAPON_SOURCE_IDS:
         _magic_weapon = deepcopy(_source_shop)
         _magic_weapon_id = f"{_source_id}_magica_mais_{_magic_bonus}"
         _magic_weapon["id"] = _magic_weapon_id
-        _magic_weapon["name"] = f"{_source_shop['name']} Mágica +{_magic_bonus}"
+        _magic_adjective = "Mágico" if _source_id == "machado_duplo" else "Mágica"
+        _magic_weapon["name"] = f"{_source_shop['name']} {_magic_adjective} +{_magic_bonus}"
         _magic_weapon["icon"] = _magic_weapon_icon(_source_id)
         _magic_weapon["price"] = (
             int(_source_shop.get("price", 0) or 0)
@@ -10142,12 +10293,15 @@ SHOP_MERCHANT = [
     {"id": "veneno_ardonia_negra", "name": "Ardonia Negra", "emoji": "🕷️", "price": 50,
      "item_slot": "bag", "effect": "coat_poison", "value": 0, "veneno_id": "veneno_ardonia_negra",
      "descricao": "Fortitude CD 14 anula. Se falhar: 1 dano por rodada durante 2d4 rodadas."},
-    {"id": "elixir",        "name": "Elixir da Força",  "emoji": "⚗️", "price": 12, "item_slot": "bag",   "effect": "atk_bonus", "value": 3},
-    {"id": "antidote",      "name": "Antídoto",          "emoji": "💚",  "price": 5,  "item_slot": "bag",   "effect": "cure_poison", "value": 0, "imunidade_dado": "1d4",
+    {"id": "elixir",        "name": "Óleo da Precisão", "emoji": "🧴", "icon": "assets/itens/oleo_da_precisao.png", "price": 30, "item_slot": "bag", "effect": "atk_bonus", "value": 3,
+     "descricao": "Ação bônus. O óleo mágico concede +3 no acerto dos ataques com arma, usando Força ou Destreza, até o fim do turno."},
+    {"id": "elixir_da_furia", "name": "Elixir da Fúria", "emoji": "🧪", "icon": "assets/itens/elixir_da_furia.png", "price": 90, "item_slot": "bag", "effect": "fury_damage_bonus", "value": 3,
+     "descricao": "Ação bônus. Concede +3 de dano em ataques com armas até o fim da próxima rodada."},
+    {"id": "antidote",      "name": "Antídoto",          "emoji": "💚",  "icon": "assets/itens/antidote.png", "price": 5,  "item_slot": "bag",   "effect": "cure_poison", "value": 0, "imunidade_dado": "1d4",
      "descricao": "Neutraliza venenos e protege contra novos por 1d4 rodadas."},
-    {"id": "oleo_dissolvente", "name": "Óleo Dissolvente", "emoji": "🫗", "price": 25, "item_slot": "bag", "effect": "cure_petrification", "value": 0, "imunidade_dado": "1d4",
+    {"id": "oleo_dissolvente", "name": "Óleo Dissolvente", "emoji": "🫗", "icon": "assets/itens/oleo_dissolvente.png", "price": 25, "item_slot": "bag", "effect": "cure_petrification", "value": 0, "imunidade_dado": "1d4",
      "descricao": "Dissolve a pedra: cura petrificação e protege por 1d4 rodadas."},
-    {"id": "elixir_depurativo", "name": "Elixir Depurativo", "emoji": "🧴", "price": 20, "item_slot": "bag", "effect": "cure_disease", "value": 0, "imunidade_dado": "1d4",
+    {"id": "elixir_depurativo", "name": "Elixir Depurativo", "emoji": "🧴", "icon": "assets/itens/elixir_depurativo.png", "price": 20, "item_slot": "bag", "effect": "cure_disease", "value": 0, "imunidade_dado": "1d4",
      "descricao": "Purga doenças do corpo e protege por 1d4 rodadas."},
     {"id": "vela_escuridao","name": "Vela da Escuridão", "emoji": "🕯️", "price": 50, "item_slot": "bag",   "effect": "veil_shadow","value": 2,
      "descricao": "Ação bônus. Fica oculto até o fim do próximo turno (+1 rodada); o próximo ataque tem vantagem. Para o Ladino, o próximo ataque ativa automaticamente o Ataque Furtivo."},
@@ -10161,7 +10315,7 @@ SHOP_MERCHANT = [
      "descricao": "Ação bônus. Cria uma imagem realista do herói em uma casa livre e visível a até 6 casas. Monstros automáticos que a percebam a perseguem. Dura 4 rodadas; antes das ações do herói, pode mover até 6 casas uma vez por turno. O primeiro ataque a dissipa sem ferir o herói. Só é possível manter uma ilusão ativa por vez."},
     {"id": "solucao_mecanismo", "name": "Solução do Mecanismo", "emoji": "📦", "icon": "assets/itens/solucao_mecanismo.png", "price": 250, "item_slot": "bag", "effect": "disarm_traps_area", "value": 3,
      "descricao": "Ação bônus. Antes de confirmar, mostra o raio de 3 casas ao redor do herói. Desarma sem teste todas as armadilhas ativas na área, inclusive ocultas e as embutidas em baús e objetos. Concede XP por armadilha desarmada, em dobro para as permanentes; não recupera ouro."},
-    {"id": "moeda_da_sorte", "name": "Moeda da Sorte", "emoji": "🪙", "price": 120, "item_slot": "bag", "effect": "luck_coin", "value": 1,
+    {"id": "moeda_da_sorte", "name": "Moeda da Sorte", "emoji": "🪙", "icon": "assets/itens/moeda_da_sorte.png", "price": 120, "item_slot": "bag", "effect": "luck_coin", "value": 1,
      "descricao": "Ação bônus. Consome a moeda ao ativar. A primeira falha do herói em um ataque ou teste de resistência é rolada novamente; o segundo resultado vale. Permanece ativa até disparar."},
     # â”€â”€ AnÃ©is (slots ring1 / ring2) â”€â”€
     {"id": "ring_str",      "name": "Anel da Precisão", "emoji": "💍", "icon": "assets/itens/ring_str.png", "price": 50, "item_slot": "ring", "effect": "atk", "value": 1,
@@ -10203,6 +10357,11 @@ SHOP_MERCHANT = [
      "descricao": "+1 de Classe de Armadura enquanto estiver equipado."},
     {"id": "anel_vigia",    "name": "Anel do Vigia",    "emoji": "💍", "icon": "assets/itens/ring.png", "price": 80, "item_slot": "ring", "effect": "vision", "value": 2,
      "descricao": "+2 de visão enquanto estiver equipado."},
+    {"id": "anel_invisibilidade", "name": "Anel da Invisibilidade", "emoji": "💍",
+     "icon": "assets/itens/anel_invisibilidade.png", "price": 8000,
+     "item_slot": "ring", "magical": True, "ring_invisibility": True,
+     "ring_invisibility_cooldown": 10,
+     "descricao": "Qualquer herói pode ativar como ação bônus para ficar invisível por 1d6+1 rodadas, sem gastar espaço de magia. Atacar ou conjurar outra magia encerra o efeito. Recarga de 10 rodadas."},
     {"id": "bracelete_guarda_reflexa", "name": "Bracelete da Guarda Reflexa", "emoji": "🛡️",
      "icon": "assets/itens magicos/bracelete_guarda_reflexa.png", "price": 1400,
      "item_slot": "ring", "magical": True, "bracelet_reaction_die": "1d8",
@@ -10342,8 +10501,8 @@ SHOP_MERCHANT = [
     {"id": "botas_contratempo", "name": "Botas do Contratempo", "emoji": "👢", "icon": "assets/itens/botas_contratempo.png", "price": 550, "item_type": "boots", "kind": "boots", "item_slot": "boots", "magical": True,
      "reflex_save_bonus": 1, "bonuses": [{"effect": "initiative", "value": 1}],
      "descricao": "+1 nos testes de Reflexos e +1 de iniciativa enquanto equipada."},
-    {"id": "botas_guarda_pedra", "name": "Botas da Guarda de Pedra", "emoji": "👢", "icon": "assets/itens/botas_guarda_pedra.png", "price": 550, "item_type": "boots", "kind": "boots", "item_slot": "boots", "effect": "def_", "value": 1, "magical": True,
-     "descricao": "+1 de Classe de Armadura enquanto equipada."},
+    {"id": "botas_guarda_pedra", "name": "Botas da Guarda de Pedra", "emoji": "👢", "icon": "assets/itens/botas_guarda_pedra.png", "price": 550, "item_type": "boots", "kind": "boots", "item_slot": "boots", "effect": "def_", "value": 1, "bonuses": [{"effect": "spd", "value": 1}], "magical": True,
+     "descricao": "+1 de Classe de Armadura e +1 de movimento enquanto equipadas."},
     {"id": "elmo_vontade_ferro", "name": "Elmo da Vontade de Ferro", "emoji": "🪖", "icon": "assets/itens/elmo_vontade_ferro.png", "price": 700, "item_slot": "head", "effect": "def_", "value": 1, "will_save_bonus": 2, "magical": True,
      "allowed_classes": ["warrior", "paladin", "cleric"],
      "descricao": "+1 de Classe de Armadura e +2 nos testes de Vontade enquanto equipado. Uso exclusivo de Guerreiro, Paladino e Clérigo."},
@@ -10432,6 +10591,14 @@ SHOP_MERCHANT = [
     {"id": "veneno_polvo_abissal",  "name": "Tinta do Polvo Abissal",   "emoji": "🐙", "price": 15, "item_slot": "bag", "effect": "coat_poison", "value": 0, "veneno_id": "veneno_polvo_abissal",
      "descricao": "Fortitude CD 11. Falha: cegueira por 1d4 rodadas, visão 1 quadrado, -5 percepção, -4 ataques e sem ataques à distância. Sucesso: percepção -2 por 1d4 rodadas."},
     {"id": "veneno_agonia_sufocante", "name": "Agonia Sufocante", "emoji": "💀", "price": 40, "item_slot": "bag", "effect": "coat_poison", "value": 0, "veneno_id": "veneno_agonia_sufocante"},
+    {"id": "veneno_medusa", "name": "Veneno da Medusa", "emoji": "🐍", "icon": "assets/itens/veneno_medusa.png",
+     "price": 100, "item_slot": "bag", "effect": "coat_poison", "value": 0,
+     "veneno_id": "veneno_medusa",
+     "descricao": "Fortitude CD 15. Falha: 2d4 de dano de veneno e -2 de Força e Constituição por 1d6 rodadas. Sucesso: 2 de dano de veneno. O efeito não acumula; nova aplicação renova sua duração."},
+    {"id": "veneno_liana_negra", "name": "Liana Negra", "emoji": "🌿", "icon": "assets/itens/veneno_liana_negra.png",
+     "price": 150, "item_slot": "bag", "effect": "coat_poison", "value": 0,
+     "veneno_id": "veneno_liana_negra",
+     "descricao": "Fortitude CD 14 anula. Se falhar, o alvo fica paralisado por até 1d2 rodadas; pode tentar novo teste de Fortitude ao iniciar o turno para escapar."},
     # â”€â”€ ArremessÃ¡veis de fogo (consumÃ­veis de bolsa; ver ARREMESSAVEIS) â”€â”€
     {"id": "frasco_oleo", "name": "Frasco de Óleo Incendiário", "emoji": "🔥", "price": 15, "item_slot": "bag", "effect": "throwable", "value": 0},
     {"id": "frasco_piche", "name": "Frasco de Piche", "emoji": "🛢️", "icon": "assets/itens/frasco_piche.png", "price": 12, "item_slot": "bag", "effect": "throwable", "value": 0},
@@ -10758,6 +10925,11 @@ VENENOS = {
         "operacao": "dano", "dano": "1d4", "duracao": "1d4",
         "save": "fortitude", "dificuldade": 14,
         "save_neutraliza_por_rodada": True, "anula": False,
+    },
+    "veneno_liana_negra": {
+        "nome": "Liana Negra", "icone": "🌿",
+        "operacao": "paralisar", "duracao": "1d2",
+        "save": "fortitude", "dificuldade": 14, "anula": True,
     },
     "veneno_fungo_acre": {
         "nome": "Fungo Acre", "icone": "🍄", "operacao": "dano", "dano": 1, "duracao": "1d4",
@@ -13256,6 +13428,7 @@ DECOR_MODEL3D = {
     "mesa_quimica": "assets/objetos/mesa_alquimia.glb",
     "arvore": "assets/objetos/arvore.glb",
     "arvore_grande": "assets/objetos/arvore.glb",
+    "arvore_folhas_secas": "assets/objetos/arvore_folhas_secas.glb",
     "arvore_seca": "assets/objetos/arvore_seca.glb",
     "caverna": "assets/objetos/caverna.glb",
     "casa": "assets/objetos/casa.glb",
@@ -13462,6 +13635,8 @@ DECOR_TYPES = {
     "mesa_quimica":   _decor("Mesa de química", "🧪", [1, 2], gira=True),
     "arvore":         _decor("Árvore", "🌳", [1, 1], alto=True),
     "arvore_grande":  _decor("Árvore grande", "🌲", [2, 2], alto=True),
+    "arvore_folhas_secas": _decor("Árvore de folhas secas", "🍂", [1, 1], alto=True,
+                                   image="arvore_folhas_secas.png"),
     "arvore_seca":    _decor("Árvore seca", "🪵", [1, 1], alto=True, image="arvore_seca.png"),
     "caverna":        _decor("Caverna", "🕳️", [2, 2], gira=True, alto=True,
                                loot_capaz=False, image="caverna.png"),
@@ -13804,6 +13979,36 @@ SHOP_TEMPLE = [
     {"id": "cleanse",   "name": "Purificação",    "emoji": "🕊️", "price": 8,  "effect": "cleanse"},
 ]
 
+SHOP_TEMPLE.append({
+    "id": "cetro_da_bencao", "name": "Cetro da Bênção", "emoji": "✨",
+    "icon": "assets/itens/cetro_da_bencao.png", "price": 2500,
+    "item_slot": "weapon", "die": "1d4", "stat": "str_", "finesse": True,
+    "categoria": "contundente", "damage_bonus": 1,
+    "crit_min_nat_roll": 20, "crit_nat20_stuns": True,
+    "magical": True, "allowed_classes": ["cleric"], "cetro": True,
+    "cetro_spell": "abencoar", "cetro_cooldown": 10,
+    "cetro_duracao_extra": 1,
+    "descricao": WEAPONS["cetro_da_bencao"]["descricao"]
+})
+SHOP_TEMPLE.append({
+    "id": "cetro_raio_divino", "name": "Cetro do Raio Divino", "emoji": "⚡",
+    "icon": "assets/itens/cetro_raio_divino.png", "price": 8500,
+    "item_slot": "weapon", "die": "1d4", "stat": "str_", "finesse": True,
+    "categoria": "contundente", "magical": True, "allowed_classes": ["cleric"],
+    "cetro": True, "cetro_spell": "raio_divino", "cetro_cooldown": 15,
+    "cetro_dano_bonus": "1d6",
+    "descricao": "Cetro mágico de uso exclusivo do Clérigo. Equipado, permite conjurar Raio Divino uma vez a cada 15 rodadas, gastando um espaço normal de magia de terceiro círculo e os recursos usuais. Se já conhecer a magia, acrescenta +1d6 ao dano do alvo atingido. Como arma corpo a corpo, causa 1d4 contundente usando Força ou Destreza."
+})
+SHOP_TEMPLE.append({
+    "id": "cetro_protecao_elemental", "name": "Cetro da Proteção Elemental", "emoji": "🛡️",
+    "icon": "assets/itens/cetro_protecao_elemental.png", "price": 6000,
+    "item_slot": "weapon", "die": "1d4", "stat": "str_", "finesse": True,
+    "categoria": "contundente", "magical": True, "allowed_classes": ["cleric"],
+    "cetro": True, "cetro_spell": "protecao_energia", "cetro_cooldown": 10,
+    "cetro_reducao_bonus": 2,
+    "descricao": "Cetro mágico exclusivo do Clérigo. Equipado, permite conjurar Proteção contra Energia uma vez a cada 10 rodadas, gastando um espaço normal de magia de segundo círculo e os recursos usuais. Se já conhecer a magia, aumenta de 10 para 12 o dano absorvido por rodada. Como arma corpo a corpo, causa 1d4 contundente usando Força ou Destreza."
+})
+
 SHOP_TAVERN = [
     # â”€â”€ RefeiÃ§Ãµes de balcÃ£o: consumidas na hora, NÃƒO ocupam slot, 1Ã—/visita Ã  cidade â”€â”€
     {"id": "refeicao_simples", "name": "Refeição Simples", "emoji": "🍲", "price": 4,  "effect": "meal_survival", "fome": 25, "sede": 25},
@@ -13914,6 +14119,63 @@ POCOES_TAMBEM_NO_MERCADOR = (
     "pocao_resistencia_acido", "pocao_resistencia_agua", "pocao_resistencia_sagrado",
     "pocao_barreira_arcana", "elixir_cavalo_ferro", "regeneration_potion",
 )
+SHOP_MERCHANT.append({
+    "id": "varinha_vento_cativo", "name": "Varinha do Vento Cativo",
+    "emoji": "🪄", "icon": "assets/itens/varinha_vento_cativo.png",
+    "item_slot": "item", "price": 3500, "magical": True,
+    "allowed_classes": ["mage"], "wand_spell": "jato_ar", "wand_cooldown": 10,
+    "wand_push_bonus": 2,
+    "descricao": "Rara. Enquanto equipada, permite ao Mago conjurar Jato de Ar uma vez a cada 10 rodadas, gastando um espaço normal de magia de segundo círculo e a fome e sede usuais. Se já conhecer a magia, pode fortalecê-la para empurrar cada alvo 2 casas adicionais. Mantém o cone, dano, testes e colisões normais da magia. Uso exclusivo de Mago."
+})
+SHOP_MERCHANT.append({
+    "id": "varinha_chamas_errantes", "name": "Varinha das Chamas Errantes",
+    "emoji": "🪄", "icon": "assets/itens/varinha_chamas_errantes.png",
+    "item_slot": "item", "price": 4500, "magical": True,
+    "allowed_classes": ["mage"], "wand_spell": "bola_fogo", "wand_cooldown": 10,
+    "wand_fire_duration_bonus": 1,
+    "descricao": "Muito rara. Enquanto equipada, permite ao Mago conjurar Bola de Fogo uma vez a cada 10 rodadas, gastando um espaço normal de magia de primeiro círculo e a fome e sede usuais. Se já conhecer a magia, pode fortalecê-la para prolongar as chamas residuais em 1 rodada. Mantém alcance, dano, área, testes e colisões normais da magia. Uso exclusivo de Mago."
+})
+SHOP_MERCHANT.append({
+    "id": "varinha_raio_ricocheteante", "name": "Varinha do Raio Ricocheteante",
+    "emoji": "⚡", "icon": "assets/itens/varinha_raio_ricocheteante.png",
+    "item_slot": "item", "price": 4000, "magical": True,
+    "allowed_classes": ["mage"], "wand_spell": "relampago", "wand_cooldown": 12,
+    "wand_return_damage_bonus": "1d6",
+    "descricao": "Muito rara. Enquanto equipada, permite ao Mago conjurar Relâmpago uma vez a cada 12 rodadas, gastando um espaço normal de magia de primeiro círculo e a fome e sede usuais. Se já conhecer a magia, o primeiro impacto de criatura no trecho de retorno do ricochete causa +1d6 elétrico, antes do teste de Reflexos. Mantém a trajetória, ricochetes e regras normais da magia. Uso exclusivo de Mago."
+})
+SHOP_MERCHANT.append({
+    "id": "varinha_sono_profundo", "name": "Varinha do Sono Profundo",
+    "emoji": "🌙", "icon": "assets/itens/varinha_sono_profundo.png",
+    "item_slot": "item", "price": 4500, "magical": True,
+    "allowed_classes": ["mage"], "wand_spell": "sono", "wand_cooldown": 10,
+    "wand_spell_dc_bonus": 1,
+    "descricao": "Rara. Enquanto equipada, permite ao Mago conjurar Sono uma vez a cada 10 rodadas, gastando um espaço normal de magia de primeiro círculo e a fome e sede usuais. Se já conhecer a magia, este lançamento recebe +1 na CD. Mantém a área, o alcance, a duração e as demais regras normais de Sono. Uso exclusivo de Mago."
+})
+SHOP_MERCHANT.append({
+    "id": "varinha_egide_arcana", "name": "Varinha da Égide Arcana",
+    "emoji": "🛡️", "icon": "assets/itens/varinha_egide_arcana.png",
+    "item_slot": "item", "price": 4500, "magical": True,
+    "allowed_classes": ["mage"], "wand_spell": "barreira_arcana", "wand_cooldown": 10,
+    "wand_barrier_reduction_bonus": 2,
+    "descricao": "Rara. Enquanto equipada, permite ao Mago conjurar Barreira Arcana uma vez a cada 10 rodadas, gastando um espaço normal de magia de primeiro círculo e a fome e sede usuais. Se já conhecer a magia, ela reduz 7 de dano por golpe em vez de 5. Mantém a duração normal. Uso exclusivo de Mago."
+})
+SHOP_MERCHANT.append({
+    "id": "varinha_pavor", "name": "Varinha do Pavor",
+    "emoji": "😨", "icon": "assets/itens/varinha_pavor.png",
+    "item_slot": "item", "price": 4500, "magical": True,
+    "allowed_classes": ["mage"], "wand_spell": "medo", "wand_cooldown": 10,
+    "wand_spell_dc_bonus": 1,
+    "descricao": "Rara. Enquanto equipada, permite ao Mago conjurar Medo uma vez a cada 10 rodadas, gastando um espaço normal de magia de primeiro círculo e a fome e sede usuais. Se já conhecer a magia, este lançamento recebe +1 na CD. Mantém o alcance, a área e os efeitos normais de Medo. Uso exclusivo de Mago."
+})
+SHOP_MERCHANT.append({
+    "id": "cetro_ordem_divina", "name": "Cetro da Ordem Divina", "emoji": "🗣️",
+    "icon": "assets/itens/cetro_ordem_divina.png", "price": 4500,
+    "item_slot": "weapon", "die": "1d4", "stat": "str_", "finesse": True,
+    "categoria": "contundente", "magical": True, "allowed_classes": ["cleric"],
+    "cetro": True, "cetro_spell": "comando", "cetro_cooldown": 10,
+    "cetro_cd_bonus": 1,
+    "descricao": "Cetro mágico exclusivo do Clérigo. Equipado, permite conjurar Comando uma vez a cada 10 rodadas, gastando um espaço normal de magia de primeiro círculo e os recursos usuais. Se já conhecer a magia, recebe +1 na CD contra o monstro escolhido. Como arma corpo a corpo, causa 1d4 contundente usando Força ou Destreza."
+})
 _ids_na_fonte_do_mercador = {_i["id"] for _i in SHOP_MERCHANT}
 SHOP_MERCHANT.extend(_i for _i in SHOP_TEMPLE
                      if _i["id"] in POCOES_TAMBEM_NO_MERCADOR and _i["id"] not in _ids_na_fonte_do_mercador)
@@ -13923,15 +14185,6 @@ _ids_na_fonte_do_mercador = {item["id"] for item in SHOP_MERCHANT}
 SHOP_MERCHANT.extend(item for item in SHOP_TEMPLE
                      if item.get("item_type") == "potion"
                      and item["id"] not in _ids_na_fonte_do_mercador)
-# Mantos necromânticos vendidos nos Mercadores usam as definições de armadura
-# como fonte única para CA, corrosão e bônus. O estoque por cidade continua em
-# city_shops.json.
-_MANTOS_HORDA_FUNEBRE = {"manto_horda_funebre", "manto_horda_funebre_superior"}
-_ids_na_fonte_do_mercador = {item["id"] for item in SHOP_MERCHANT}
-SHOP_MERCHANT.extend(deepcopy(item) for item in SHOP_ARMORS
-                     if item.get("id") in _MANTOS_HORDA_FUNEBRE
-                     and item["id"] not in _ids_na_fonte_do_mercador)
-
 # Estoque por cidade: a configuração guarda IDs, enquanto as definições completas
 # continuam nos catálogos. Editar uma loja, portanto, não duplica regras de itens.
 CITY_SHOPS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "city_shops.json")
@@ -14539,9 +14792,12 @@ for _arma_id in sorted(_esqueleto_armas_material):
     if not _arma_base or not _arma_base.get("die"):
         continue
     _arma_magica = deepcopy(_arma_base)
+    _machado_duplo = _arma_base_id(_arma_id) == "machado_duplo"
+    if _machado_duplo:
+        _arma_magica["icon"] = _magic_weapon_icon("machado_duplo")
     _arma_magica.update({
         "id": f"{_arma_id}_magica",
-        "name": f"{_arma_base.get('name', 'Arma')} Mágica +1",
+        "name": f"{_arma_base.get('name', 'Arma')} {'Mágico' if _machado_duplo else 'Mágica'} +1",
         "magical": True,
         "atk_bonus": int(_arma_base.get("atk_bonus", 0) or 0) + 1,
         "damage_bonus": int(_arma_base.get("damage_bonus", 0) or 0) + 1,
@@ -15834,6 +16090,7 @@ def make_player(pid, name, cls_id, slot):
         "coordenado_turno": -1,             # turn_index em que o par foi armado
         "resistencia_saves_ate": 0,         # ResistÃªncia Absoluta atÃ© esta rodada
         "resistencia_saves_val": 0,
+        "contra_ataque_round": None,        # Contra-Ataque: rodada do último uso
         "contra_ataque_ate": 0,             # Contra-Ataque atÃ© esta rodada
         "oportunidade_credito": False,       # Oportunidade: crÃ©dito de aÃ§Ã£o extra concedido, ainda nÃ£o gasto
         "oportunidade_round": 0,             # round_num em que foi concedido â€” expira se round_num avanÃ§ar
@@ -17691,11 +17948,11 @@ _CENA_CAMPOS_MAGICOS = ("bonuses", "spell_id", "hide_bonus", "extra_spell_circle
 SERVO_HABILIDADES_SEM_ALVO = frozenset({
     "golpe_brutal", "desaparecer_nas_sombras", "regeneracao_runica", "passo_fantasma_runico",
     "provocacao_runica", "sacudida_brutal", "engolir", "soltar_presa",
-    "golpe_devastador_urso_pardo", "mira_certeira", "investida_heroica",
+    "golpe_devastador_urso_pardo", "mira_certeira", "investida_heroica", "vortice_das_mares",
 })
 SERVO_HABILIDADES_PROPRIAS = SERVO_HABILIDADES_SEM_ALVO | frozenset({
     "sopro_dragao", "explosao_vapor", "nuvem_acida", "cuspir_acido", "cauda_varredora",
-    "turbilhao", "arremesso", "arremesso_colossal", "furia_berserker",
+    "turbilhao", "vortice_das_mares", "arremesso", "arremesso_colossal", "furia_berserker",
 })
 # Só miram heróis ou erguem inimigos: nas mãos do servo seriam contra o grupo.
 # Comandante dos Mortos de monstro: id da habilidade -> versão (COMANDANTE_NIVEIS).
@@ -21648,7 +21905,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _bonus_fixo_dano_arma(self, p, weapon, surv_mod, cancao_dano, gl_dano, bonus_extra):
         """Parcela FIXA do dano armado (tudo além do dado e do atributo), antes do
         piso de 1 e das resistências. Compartilhada pelo dano real e pela prévia."""
-        return (surv_mod + cancao_dano + gl_dano
+        return (surv_mod + cancao_dano + gl_dano + self._bonus_elixir_furia(p)
                 + self._mod_magia(p, "dano") + self._tecnica_bonus_dano(p)
                 + bonus_extra + weapon.get("dmg_bonus", 0)
                 + int(p.get("gear_damage_bonus", 0) or 0)
@@ -21656,6 +21913,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 + p.get("skill_bonus_dano", 0) - self._corrosao_arma_pen(p)
                 + self._pen(p, "dano")                      # veneno (era inerte)
                 + self._maldicao_mod(p, "dano_fisico"))     # Lâmina Enferrujada
+
+    def _bonus_elixir_furia(self, p):
+        """Bônus plano de dano do Elixir da Fúria até o fim da rodada indicada."""
+        try:
+            bonus = int(p.get("elixir_furia_damage_bonus", 0) or 0)
+            expires = int(p.get("elixir_furia_expires_round", 0) or 0)
+        except (TypeError, ValueError):
+            return 0
+        return bonus if bonus > 0 and self.round_num <= expires else 0
 
     def _modificadores_ataque_heroi(self, p, target, target_tile, w_range,
                                     attacker_id=None, previa=False, acerto_extra=0):
@@ -22129,6 +22395,69 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                  "item_id": "laminas_riposta", "quantity": int(stack.get("counter_blade_count", 1) or 0),
                  "connection_pid": connection}]
 
+    def _counter_attack_reaction_candidates(self, attacker, target_obj):
+        """Contra-Ataque passivo disponível após um ataque inimigo errar."""
+        if (self.phase != "playing" or self.active_scene
+                or target_obj.get("kind") != "player"
+                or attacker.get("hp", 0) <= 0):
+            return []
+        hero = target_obj.get("obj") or {}
+        equipped = (hero.get("guild_equip") or {}).get("tecnica")
+        if (not self._ativo(hero) or equipped != "tecnica_contra_ataque"
+                or hero.get("contra_ataque_round") == self.round_num
+                or not self._arma_contra_ataque_ok(hero)
+                or not self._alvo_no_alcance_arma(hero, attacker)
+                or any(hero.get(k) for k in (
+                    "petrificado", "paralisado", "dormindo", "engolido", "bau_engolido",
+                    "perde_turno", "fosso_oculto", "rodamoinho_profundo_preso"))):
+            return []
+        item = guild_item("tecnica_contra_ataque")
+        fome, sede = self._custo_fome_sede_efetivo(
+            hero, item["custo_fome"], item["custo_sede"])
+        if hero.get("fome", 0) < fome or hero.get("sede", 0) < sede:
+            return []
+        ammo_source = None
+        ammo_types = RANGED_AMMO.get((hero.get("weapon") or {}).get("id"))
+        if (hero.get("weapon") or {}).get("id") in HAND_CROSSBOW_IDS:
+            ammo_source = self._fonte_municao_ataque(hero, hero.get("weapon"), ammo_types or [])
+            if not ammo_source:
+                return []
+        connection = self._conexao_de(hero["id"])
+        if connection not in self.connections:
+            return []
+        return [{"hero_id": hero["id"], "name": hero.get("name", "Herói"),
+                 "item_id": "tecnica_contra_ataque", "quantity": 1,
+                 "connection_pid": connection, "ammo_source": ammo_source,
+                 "ammo_types": ammo_types}]
+
+    async def _prepare_counter_attack_reaction(self, attacker, target_obj):
+        candidates = self._counter_attack_reaction_candidates(attacker, target_obj)
+        if not candidates or self._smoke_reaction:
+            return False
+        pending = {"request_id": new_id(), "attacker": attacker, "target_obj": target_obj,
+                   "reaction_type": "counter_attack",
+                   "attacker_info": {"id": attacker["id"], "name": nome_criatura(attacker), "pos": list(attacker["pos"])},
+                   "target_info": {"id": target_obj["obj"]["id"], "name": target_obj["obj"]["name"],
+                                   "pos": list(target_obj["obj"]["pos"])},
+                   "candidates": candidates, "declined": set(), "event": asyncio.Event(),
+                   "result": None, "resolved": False, "reason": "cancelled",
+                   "deadline": time.monotonic() + self.SMOKE_REACTION_TIMEOUT,
+                   "expires_at": int(time.time() * 1000 + self.SMOKE_REACTION_TIMEOUT * 1000)}
+        self._smoke_reaction = pending
+        try:
+            await self._send_smoke_offer(pending, candidates[0]["connection_pid"])
+            try:
+                await asyncio.wait_for(pending["event"].wait(),
+                                       max(0, pending["deadline"] - time.monotonic()))
+            except asyncio.TimeoutError:
+                pending["reason"] = "timeout"
+        finally:
+            if self._smoke_reaction is pending:
+                await self._close_smoke_reaction(pending["reason"])
+        if pending["result"]:
+            await self._play_smoke_reaction(pending["result"])
+        return True
+
     async def _prepare_counter_blade_reaction(self, attacker, target_obj):
         candidates = self._counter_blade_reaction_candidates(attacker, target_obj)
         if not candidates or self._smoke_reaction:
@@ -22209,6 +22538,44 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     candidates.append({"hero_id": hero["id"], "name": hero["name"],
                                        "item_id": item_id, "quantity": quantity,
                                        "connection_pid": connection})
+        if target_obj.get("kind") == "player":
+            hero = target_obj.get("obj") or {}
+            connection = self._conexao_de(hero.get("id")) if hero.get("id") else None
+            if (self._ativo(hero) and connection in self.connections
+                    and tem_tecnica_equipada(hero, "tecnica_defesa_impecavel")
+                    and self.tecnica_restante(hero, "tecnica_defesa_impecavel") <= 0
+                    and not self._defesa_impecavel_ativa(hero)
+                    and not any(hero.get(k) for k in (
+                        "petrificado", "paralisado", "dormindo", "engolido", "bau_engolido",
+                        "perde_turno", "fosso_oculto", "rodamoinho_profundo_preso"))):
+                tecnica = guild_item("tecnica_defesa_impecavel")
+                fome, sede = self._custo_fome_sede_efetivo(
+                    hero, tecnica["custo_fome"], tecnica["custo_sede"])
+                if hero.get("fome", 0) >= fome and hero.get("sede", 0) >= sede:
+                    candidates.append({"hero_id": hero["id"], "name": hero["name"],
+                                       "item_id": "tecnica_defesa_impecavel", "quantity": 1,
+                                       "connection_pid": connection})
+            alvo = target_obj.get("obj") or {}
+            if self._ativo(alvo):
+                for protetor in self.players.values():
+                    connection = self._conexao_de(protetor["id"])
+                    if (protetor is alvo or not self._ativo(protetor)
+                            or connection not in self.connections
+                            or not tem_tecnica_equipada(protetor, "tecnica_tatica_defensiva")
+                            or self.tecnica_restante(protetor, "tecnica_tatica_defensiva") > 0
+                            or protetor.get("tatica_alvo")
+                            or any(protetor.get(k) for k in (
+                                "petrificado", "paralisado", "dormindo", "engolido", "bau_engolido",
+                                "perde_turno", "fosso_oculto", "rodamoinho_profundo_preso"))
+                            or not self._no_raio(protetor, alvo, 4)):
+                        continue
+                    tecnica = guild_item("tecnica_tatica_defensiva")
+                    fome, sede = self._custo_fome_sede_efetivo(
+                        protetor, tecnica["custo_fome"], tecnica["custo_sede"])
+                    if protetor.get("fome", 0) >= fome and protetor.get("sede", 0) >= sede:
+                        candidates.append({"hero_id": protetor["id"], "name": protetor["name"],
+                                           "item_id": "tecnica_tatica_defensiva", "quantity": 1,
+                                           "connection_pid": connection})
         return candidates
 
     async def _send_smoke_offer(self, pending, connection):
@@ -22218,7 +22585,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(connection, {
                 "type": "smoke_reaction_prompt", "request_id": pending["request_id"],
                 "attacker": pending["attacker_info"], "target": pending["target_info"],
-                "candidates": choices, "expires_at": pending["expires_at"]})
+                "candidates": choices, "expires_at": pending["expires_at"],
+                "reaction_type": pending.get("reaction_type", "smoke")})
 
     async def _await_smoke_reaction(self, attacker, target_obj):
         candidates = self._smoke_reaction_candidates(attacker, target_obj)
@@ -22266,15 +22634,44 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         allowed = next((c for c in pending["candidates"] if c["hero_id"] == hero_id
                         and c["item_id"] == item_id
                         and c["connection_pid"] == connection_pid), None)
-        fresh = (self._counter_blade_reaction_candidates(pending["attacker"], pending["target_obj"])
-                 if pending.get("reaction_type") == "counter_blade"
-                 else self._smoke_reaction_candidates(pending["attacker"], pending["target_obj"]))
-        if not allowed or not any(c["hero_id"] == hero_id and c["item_id"] == item_id for c in fresh):
+        if pending.get("reaction_type") == "counter_blade":
+            fresh = self._counter_blade_reaction_candidates(pending["attacker"], pending["target_obj"])
+        elif pending.get("reaction_type") == "counter_attack":
+            fresh = self._counter_attack_reaction_candidates(pending["attacker"], pending["target_obj"])
+        else:
+            fresh = self._smoke_reaction_candidates(pending["attacker"], pending["target_obj"])
+        fresh_candidate = next((c for c in fresh
+                                if c["hero_id"] == hero_id and c["item_id"] == item_id), None)
+        if not allowed or not fresh_candidate:
             return
         hero = self.players[hero_id]
-        item, source = self._smoke_reaction_item(hero, item_id)
+        is_defense = item_id == "tecnica_defesa_impecavel"
+        is_tactics = item_id == "tecnica_tatica_defensiva"
+        if is_tactics:
+            technique = guild_item("tecnica_tatica_defensiva")
+            self._pagar_fome_sede(hero, technique["custo_fome"], technique["custo_sede"])
+            hero.setdefault("technique_cooldowns", {})["tecnica_tatica_defensiva"] = (
+                self.round_num + technique["recarga_rodadas"])
+            self._calor_usou(hero, ["tecnica_tatica_defensiva"])
+            item, source = technique, None
+        elif is_defense:
+            technique = guild_item("tecnica_defesa_impecavel")
+            self._pagar_fome_sede(hero, technique["custo_fome"], technique["custo_sede"])
+            hero.setdefault("technique_cooldowns", {})["tecnica_defesa_impecavel"] = (
+                self.round_num + technique["recarga_rodadas"])
+            self._calor_usou(hero, ["tecnica_defesa_impecavel"])
+            item, source = technique, None
+        elif pending.get("reaction_type") == "counter_attack":
+            technique = guild_item("tecnica_contra_ataque")
+            self._pagar_fome_sede(hero, technique["custo_fome"], technique["custo_sede"])
+            hero["contra_ataque_round"] = self.round_num    # um por rodada, sem recarga
+            item, source = technique, None
+        else:
+            item, source = self._smoke_reaction_item(hero, item_id)
         # No await between revalidation, exact consumption and claiming the winner.
-        if not item or not self._consume_action_item(hero, item, source):
+        if not item or (not is_defense and not is_tactics
+                        and pending.get("reaction_type") != "counter_attack"
+                        and not self._consume_action_item(hero, item, source)):
             return
         if pending.get("reaction_type") == "counter_blade":
             hero["riposta_lamina_round"] = self.round_num
@@ -22283,7 +22680,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         pending["result"] = {"hero_id": hero_id, "item": item, "source_location": source,
                              "pos": list(pending["attacker_info"]["pos"]),
                              "request_id": pending["request_id"],
-                             "item_id": item_id, "attacker": pending["attacker"]}
+                              "item_id": item_id, "attacker": pending["attacker"],
+                              "target_obj": pending["target_obj"],
+                              "ammo_source": fresh_candidate.get("ammo_source"),
+                              "ammo_types": fresh_candidate.get("ammo_types")}
         pending["event"].set()
 
     async def _close_smoke_reaction(self, reason):
@@ -22302,6 +22702,33 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     async def _play_smoke_reaction(self, result):
         hero = self.players[result["hero_id"]]
         pos = result["pos"]
+        if result.get("item_id") == "tecnica_tatica_defensiva":
+            target = result.get("target_obj", {}).get("obj")
+            if target and target.get("alive"):
+                hero["tatica_alvo"] = target["id"]
+                hero["tatica_ate"] = self.round_num + roll_dice("1d4")
+                await self.push_state()
+            return {"disadvantage": False, "attack_penalty": 0}
+        if result.get("item_id") == "tecnica_defesa_impecavel":
+            hero["defesa_impecavel_ate"] = self.round_num + 1
+            await self.push_state()
+            return {"disadvantage": True, "attack_penalty": 0}
+        if result.get("item_id") == "tecnica_contra_ataque":
+            ammo_source = result.get("ammo_source")
+            if ammo_source:
+                ammo_types = result.get("ammo_types") or []
+                if len(ammo_source) == 3 and isinstance(ammo_source[0], dict):
+                    self._consume_quiver_ammo(ammo_source)
+                else:
+                    location, ammo = ammo_source
+                    ammo["ammo_count"] = max(0, int(ammo.get("ammo_count", 0)) - 1)
+                    if ammo["ammo_count"] <= 0:
+                        if location == "off_hand":
+                            hero.setdefault("gear", {})["off_hand"] = None
+                        elif location == "bag" and ammo in hero.get("bag", []):
+                            hero["bag"].remove(ammo)
+            await self._ataque_basico_reativo(hero, result["attacker"])
+            return None
         if result.get("item_id") == "laminas_riposta":
             attacker = result["attacker"]
             roll, total = None, None
@@ -24849,7 +25276,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         for pid, p in self.players.items():
             if p.get("is_master"):
                 continue
-            if p.get("fome", 0) < cost.get("fome", 0) or p.get("sede", 0) < cost.get("sede", 0):
+            if (not self._olho_arveluz_equipado(p)
+                    and (p.get("fome", 0) < cost.get("fome", 0)
+                         or p.get("sede", 0) < cost.get("sede", 0))):
                 self.pending_world_travel = None
                 if pending.get("waiting_notified"):
                     await self.send_to(pending.get("host_pid"), {"type": "caravan_sponsorship_closed"})
@@ -24877,8 +25306,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 })
                 return
         for p in passageiros:
-            p["fome"] -= cost.get("fome", 0)
-            p["sede"] -= cost.get("sede", 0)
+            if not self._olho_arveluz_equipado(p):
+                p["fome"] -= cost.get("fome", 0)
+                p["sede"] -= cost.get("sede", 0)
         for pid, amount in debitados.items():
             self.players[pid]["gold"] = int(self.players[pid].get("gold", 0) or 0) - amount
         self.pending_world_travel = None
@@ -25016,7 +25446,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         cost = WORLD_ROUTES.get(frozenset((self.world_location, destination))) or {"fome": 0, "sede": 0}
         passengers = [p for p in self.players.values() if not p.get("is_master")]
         sem_recursos = [p.get("name", "") for p in passengers
-                         if p.get("fome", 0) < cost["fome"] or p.get("sede", 0) < cost["sede"]]
+                         if not self._olho_arveluz_equipado(p)
+                         and (p.get("fome", 0) < cost["fome"] or p.get("sede", 0) < cost["sede"])]
         if sem_recursos:
             await self.send_to(pid, {"type": "error", "msg": T("erro.recursos_insuficientes_para_viajar", nomes=sem_recursos)})
             return
@@ -25039,8 +25470,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 return
         origin = self.world_location
         for p in passengers:
-            p["fome"] -= cost["fome"]
-            p["sede"] -= cost["sede"]
+            if not self._olho_arveluz_equipado(p):
+                p["fome"] -= cost["fome"]
+                p["sede"] -= cost["sede"]
             if mode == "caravan":
                 p["gold"] = int(p.get("gold", 0) or 0) - fare
         pending = {
@@ -25741,12 +26173,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 return
         fome, sede = int(adventure.get("fome", 0)), int(adventure.get("sede", 0))
         if not _travel_resume:
-            sem_recursos = [p["name"] for p in self.players.values() if p.get("fome", 0) < fome or p.get("sede", 0) < sede]
+            sem_recursos = [p["name"] for p in self.players.values()
+                            if not self._olho_arveluz_equipado(p)
+                            and (p.get("fome", 0) < fome or p.get("sede", 0) < sede)]
             if sem_recursos:
                 await self.send_to(pid, {"type": "error", "msg": T("erro.recursos_insuficientes_para_a_expedicao", nomes=sem_recursos)})
                 return
             for p in self.players.values():
-                p["fome"] -= fome; p["sede"] -= sede
+                if not self._olho_arveluz_equipado(p):
+                    p["fome"] -= fome; p["sede"] -= sede
             chance = chance_encontro(fome, sede)
             # Destino "só na cidade" (Campo de Treinamento) é dentro da cidade: não há estrada.
             if not adventure.get("so_na_cidade") and random.random() * 100 < chance:
@@ -26824,6 +27259,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         sem isto o simulador virava a rodada só no contador, e nada ticava."""
         self.round_num += 1
         for _p in self.players.values():
+            if int(_p.get("elixir_furia_expires_round", 0) or 0) < self.round_num:
+                _p.pop("elixir_furia_damage_bonus", None)
+                _p.pop("elixir_furia_expires_round", None)
+        for _p in self.players.values():
             _p.pop("_esperou_ativa", None)   # quem esperou e não voltou a agir não pula o próximo preparo
         for owner_id, marker in list(self.cooperative_markers.items()):
             if int(marker.get("expires_round", 0) or 0) < self.round_num:
@@ -27831,6 +28270,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         alvo["olhar_petrificante_final_restantes"] = 0
         alvo["olhar_petrificante_fontes"] = []
         alvo["olhar_petrificante_ultimo_teste"] = None
+        alvo.pop("olhar_petrificante_ultima_fonte", None)
+        alvo.pop("olhar_petrificante_ultima_dc", None)
         if sucesso:
             alvo["resistencia_petrificacao_marcas"] = 0
 
@@ -30903,6 +31344,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         dmg = max(1, base + self._bonus_atributo_dano_arma(atacante, w)
                   + int(w.get("damage_bonus", 0) or 0) + dueto_dano)
         if crit: dmg *= 2
+        dmg += self._bonus_elixir_furia(atacante)
         extra = ""
         if dueto_dano:
             extra = f" +🎼{dueto_dano} Dueto Marcial [1d4]"
@@ -31959,7 +32401,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # o bardo deve desativar a canÃ§Ã£o para poder atacar sem fÃ´lego.
             if p.get("class_id") == "bard" and p.get("cancao_ativa") and not p.get("cancao_atacou_apos"):
                 custo_extra_fome, custo_extra_sede = 2, 1
-                if p["fome"] < custo_extra_fome or p["sede"] < custo_extra_sede:
+                if not self._acao_pode_pagar_fome_sede(p, custo_extra_fome, custo_extra_sede):
                     await self.send_to(pid, {"type": "error",
                         "msg": T("erro.sem_folego_atacar_sob_cancao", fome=custo_extra_fome, sede=custo_extra_sede)})
                     return
@@ -32619,6 +33061,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     oraw = self._golpe_raw(p, oraw)   # Golpe tambÃ©m vale na mÃ£o secundÃ¡ria
                     odmg = max(1, (oraw + off_stat_mod - off_wear) * (2 if ocrit else 1)
                                + surv_mod + int(off.get("damage_bonus", 0) or 0)
+                               + self._bonus_elixir_furia(p)
                                + int(p.get("gear_melee_damage_bonus", 0) or 0))
                     if _weapon_nat1_wear(off) or off.get("magical") or off.get("silver"):
                         odmg = self._apply_damage_types(odmg, [DMG_PHYSICAL], tgt, off, attacker_pos=p["pos"])
@@ -36449,6 +36892,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self._aplicar_prisao_chamas_se_pisar(a)
         await self._aplicar_fogueira_se_pisar(a)
         if a.get("vida_atual", 0) > 0:
+            await self._rx_elemental_fogo_ao_mover(a)
+        if a.get("vida_atual", 0) > 0:
             await self._verificar_entrada_zona_fogo(a, nx, ny)   # fogo residual da Bola de Fogo
         await self._aplicar_piso_congelado_se_pisar(a)
         if a.get("vida_atual", 0) > 0:
@@ -36682,6 +37127,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             used = await self._runico_ativar_passo_fantasma(a)
         elif ability_id == "provocacao_runica":
             used = await self._runico_ativar_provocacao(a, None)
+
+        elif ability_id == "vortice_das_mares" and a.get("tipo_elemental") == "agua":
+            hostile = [{"kind": "monster", "obj": m} for m in self.monsters.values() if m.get("hp", 0) > 0]
+            used = await self._usar_vortice_das_mareas(a, hostile, dono=p)
 
         # Magias de autoalvo também podem ser ativadas diretamente pelo painel.
         if not used and ability.get("action_type") == "magia":
@@ -37014,7 +37463,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         red = self._cancao_custo_reducao(p)
         custo = {"fome": max(0, custo_bruto["fome"] - red),
                  "sede": max(0, custo_bruto["sede"] - red)}
-        if p["fome"] < custo["fome"] or p["sede"] < custo["sede"]:
+        if not self._acao_pode_pagar_fome_sede(p, custo["fome"], custo["sede"]):
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.recursos_insuficientes_precisa_fome_sede", fome=custo["fome"], sede=custo["sede"])}); return
 
@@ -37099,16 +37548,20 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def _custo_fome_sede_efetivo(self, p, fome, sede, contexto=None):
         """Custo apos descontos de Encore. Grande Encore zera; Encore Menor -1/-1;
         magia gratis (Mago/Clerigo, contexto='magia') zera e consome a carga."""
-        # Corpo Exausto torna toda ação mais custosa; a cobrança central cobre
-        # milagres, magias, técnicas e habilidades que usam esta via.
-        if self._tem_maldicao(p, "corpo_exausto") and (fome or sede):
-            fome += 1; sede += 1
+        # Resolve primeiro os benefícios com cargas para que o anel não altere
+        # sua disponibilidade futura ao zerar o custo próprio da ação.
         if p.get("grande_encore_ate", -1) >= self.round_num:
             return 0, 0
         if contexto == "magia" and p.get("encore_magia_gratis", 0) > 0 \
            and p.get("class_id") in ("mage", "cleric"):
             p["encore_magia_gratis"] = p.get("encore_magia_gratis", 0) - 1
             return 0, 0
+        if self._olho_arveluz_equipado(p):
+            return 0, 0
+        # Corpo Exausto torna toda ação mais custosa; a cobrança central cobre
+        # milagres, magias, técnicas e habilidades que usam esta via.
+        if self._tem_maldicao(p, "corpo_exausto") and (fome or sede):
+            fome += 1; sede += 1
         if p.get("maldicao_corpo_pesado_rodadas", 0) > 0 and (fome or sede):
             fome *= 2
             sede *= 2
@@ -37116,10 +37569,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return max(0, fome - 1), max(0, sede - 1)
         return fome, sede
 
-    def _corpo_pesado(self, p, fome, sede=None):
+    def _corpo_pesado(self, p, fome, sede=None, contexto=None):
         """Maldição do Corpo Pesado: dobra o custo de fome/sede de uma ação. Com `sede`
         devolve o par (fome, sede); sem ele devolve só a fome. Usado nas cobranças que
         descontam direto da ficha (ataque, habilidades de classe, movimento...)."""
+        if self._olho_arveluz_equipado(p):
+            return (0, 0) if sede is not None else 0
         dobra = 2 if p.get("maldicao_corpo_pesado_rodadas", 0) > 0 else 1
         if sede is None:
             return fome * dobra
@@ -37133,6 +37588,17 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         p["sede"] = max(0, p.get("sede", 0) - s)
         self._verificar_estado_sobrevivencia(p)
         return f, s
+
+    @staticmethod
+    def _olho_arveluz_equipado(p):
+        gear = (p or {}).get("gear") or {}
+        return any(isinstance(gear.get(slot), dict)
+                   and gear[slot].get("id") == "olho_de_arveluz"
+                   for slot in ("ring1", "ring2"))
+
+    def _acao_pode_pagar_fome_sede(self, p, fome, sede):
+        return (self._olho_arveluz_equipado(p)
+                or (p.get("fome", 0) >= fome and p.get("sede", 0) >= sede))
 
     def _aplicar_encore_menor(self, bardo):
         """1 rodada: aliados do bardo em raio 5 (incl. ele) gastam -1/-1;
@@ -37163,7 +37629,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         aliados podem ter se movido para dentro/fora do raio)."""
         if not p.get("cancao_ativa"): return
         custo = p.get("cancao_custo", {"fome": 0, "sede": 0})
-        _ef, _es = self._custo_fome_sede_efetivo(p, custo["fome"], custo["sede"])
+        _ef, _es = self._custo_fome_sede_efetivo(
+            p, custo["fome"], custo["sede"], contexto="manutencao")
         if p["fome"] < _ef or p["sede"] < _es:
             await self._remover_buffs_cancao(p)
             p["cancao_ativa"]     = False
@@ -37171,7 +37638,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             p["cancao_custo"]     = {"fome": 0, "sede": 0}
             await self.gm_say(T("narracao.a_cancao_heroica_de_se_cala_recursos_ins", heroi=p['name']))
             return
-        self._pagar_fome_sede(p, custo["fome"], custo["sede"])
+        self._pagar_fome_sede(p, custo["fome"], custo["sede"], contexto="manutencao")
         await self._remover_buffs_cancao(p)
         await self._aplicar_buffs_cancao(p)
         await self._licao_evento(p, "manter_cancao")
@@ -37190,11 +37657,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return
         mf = base.get("manutencao_fome", 2)
         ms = base.get("manutencao_sede", 2)
-        _ef, _es = self._custo_fome_sede_efetivo(p, mf, ms)
+        _ef, _es = self._custo_fome_sede_efetivo(p, mf, ms, contexto="manutencao")
         if p["fome"] < _ef or p["sede"] < _es:
             await self._encerrar_requiem(p, "recursos insuficientes")
             return
-        self._pagar_fome_sede(p, mf, ms)
+        self._pagar_fome_sede(p, mf, ms, contexto="manutencao")
         await self.gm_say(T("narracao.requiem_final_de_manutencao", heroi=p['name'], mf=mf, ms=ms))
 
     def _interromper_cancao(self, p, motivo):
@@ -37223,7 +37690,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error", "msg": T("erro.acao_bonus_ja_usada_neste_turno")}); return
 
         fome_cost, sede_cost = 3, 3
-        if p["fome"] < fome_cost or p["sede"] < sede_cost:
+        if not self._acao_pode_pagar_fome_sede(p, fome_cost, sede_cost):
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.recursos_insuficientes_precisa_fome_sede", fome=fome_cost, sede=sede_cost)}); return
 
@@ -37655,7 +38122,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         pelos consumíveis de cura (antídoto)."""
         efeitos = alvo.get("efeitos_veneno", [])
         cego = alvo.get("cego")
-        if not efeitos and not cego:
+        paralisia_veneno = alvo.get("paralisado_veneno_id")
+        if not efeitos and not cego and not paralisia_veneno:
             return False
         for efeito in efeitos:
             self._reverter_efeito_veneno(alvo, efeito)
@@ -37671,6 +38139,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 alvo["penalidades"]["percepcao"] = alvo["penalidades"].get("percepcao", 0) - pen_percepcao
             alvo.pop("cego_vision_radius", None)
             alvo["bloqueia_distancia"] = False
+        if paralisia_veneno:
+            alvo.pop("paralisado_veneno_id", None)
+            for key in ("paralisado", "paralisado_rodadas", "paralisado_save",
+                        "paralisado_dificuldade", "paralisado_rodada_max"):
+                alvo.pop(key, None)
         return True
 
     def _curar_petrificacao(self, alvo):
@@ -37688,6 +38161,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         alvo["olhar_petrificante_final_restantes"] = 0
         alvo["olhar_petrificante_fontes"] = []
         alvo["olhar_petrificante_ultimo_teste"] = None
+        alvo.pop("olhar_petrificante_ultima_fonte", None)
+        alvo.pop("olhar_petrificante_ultima_dc", None)
         pen = (alvo.get("penalidades") or {})
         if pen.pop("movimento_petrificacao", False):
             pen["movimento"] = pen.get("movimento", 0) + 1
@@ -37992,7 +38467,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 await self.send_to(pid, {"type": "error", "msg": T("erro.golpe_sagrado_tipo_extra_invalido")})
                 return
         fome_cost, sede_cost = {1: (3, 3), 2: (4, 3), 3: (5, 4)}[nivel]
-        if p["fome"] < fome_cost or p["sede"] < sede_cost:
+        if not self._acao_pode_pagar_fome_sede(p, fome_cost, sede_cost):
             await self.send_to(pid, {"type": "error", "msg": T("erro.recursos_insuficientes_fome_sede", fome=fome_cost, sede=sede_cost)}); return
 
         _pf, _ps = self._corpo_pesado(p, fome_cost, sede_cost)
@@ -38034,7 +38509,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error", "msg": T("erro.acao_bonus_ja_usada_neste_turno")}); return
 
         fome_cost, sede_cost = 2, 2
-        if p["fome"] < fome_cost or p["sede"] < sede_cost:
+        if not self._acao_pode_pagar_fome_sede(p, fome_cost, sede_cost):
             await self.send_to(pid, {"type": "error", "msg": T("erro.recursos_insuficientes_fome_sede", fome=fome_cost, sede=sede_cost)}); return
 
         alvo_id = data.get("target_id") if data else None
@@ -38098,7 +38573,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error", "msg": T("erro.hp_ja_esta_no_maximo")}); return
 
         fome_cost, sede_cost = 2, 1
-        if p["fome"] < fome_cost or p["sede"] < sede_cost:
+        if not self._acao_pode_pagar_fome_sede(p, fome_cost, sede_cost):
             await self.send_to(pid, {"type": "error", "msg": T("erro.recursos_insuficientes_fome_sede", fome=fome_cost, sede=sede_cost)}); return
 
         _pf, _ps = self._corpo_pesado(p, fome_cost, sede_cost)
@@ -38135,7 +38610,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         custo_sede = bonus_validos["visao"] + bonus_validos["ataque"]
         if custo_fome == 0 and custo_sede == 0:
             await self.send_to(pid, {"type": "error", "msg": T("erro.escolha_pelo_menos_um_bonus")}); return
-        if p["fome"] < custo_fome or p["sede"] < custo_sede:
+        if not self._acao_pode_pagar_fome_sede(p, custo_fome, custo_sede):
             await self.send_to(pid, {"type": "error", "msg": T("erro.recursos_insuficientes_fome_sede", fome=custo_fome, sede=custo_sede)}); return
 
         _pf, _ps = self._corpo_pesado(p, custo_fome, custo_sede)
@@ -38182,13 +38657,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if p["hp"] >= p["max_hp"]:
                 p["regeneracao_ativa"] = False
                 await self.gm_say(T("narracao.regeneracao_divina_de_se_encerra_hp_maxi", heroi=p['name']))
-            elif p["fome"] < 1 or p["sede"] < 1:
+            elif not self._olho_arveluz_equipado(p) and (p["fome"] < 1 or p["sede"] < 1):
                 p["regeneracao_ativa"] = False
                 await self.gm_say(T("narracao.regeneracao_divina_de_se_interrompe_recu", heroi=p['name']))
             else:
                 _cura_treino = self._curar_hp(p, 1, "Regeneração Divina")
                 await self._training_event(p, "regenerou", p, _cura_treino)
-                _rf, _rs = self._corpo_pesado(p, 1, 1)
+                _rf, _rs = self._corpo_pesado(p, 1, 1, contexto="manutencao")
                 p["fome"] = max(0, p["fome"] - _rf)
                 p["sede"] = max(0, p["sede"] - _rs)
                 await self.gm_say(T("narracao.regeneracao_divina_1_hp_1_1", heroi=p['name'], p_hp=p['hp'], p_max_hp=p['max_hp']))
@@ -38211,20 +38686,21 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 nivel_atual = 1
             nivel = min(max(nivel_atual, 1), self._ataque_sagrado_nivel(p))
             manut_fome, manut_sede = {1: (1, 1), 2: (2, 1), 3: (2, 2)}[nivel]
-            if p["fome"] < manut_fome or p["sede"] < manut_sede:
+            if not self._olho_arveluz_equipado(p) and (p["fome"] < manut_fome or p["sede"] < manut_sede):
                 p["golpe_sagrado_ativo"] = False
                 p["golpe_sagrado_nivel"] = 0
                 p["golpe_sagrado_tipo_extra"] = None
                 await self.gm_say(T("narracao.golpe_sagrado_de_se_desfaz_recursos_insu", heroi=p['name']))
             else:
-                p["fome"] = max(0, p["fome"] - manut_fome)
-                p["sede"] = max(0, p["sede"] - manut_sede)
+                if not self._olho_arveluz_equipado(p):
+                    p["fome"] = max(0, p["fome"] - manut_fome)
+                    p["sede"] = max(0, p["sede"] - manut_sede)
                 await self.gm_say(T("narracao.golpe_sagrado_de_sustentado", heroi=p['name'], fome_cost=manut_fome, sede_cost=manut_sede))
 
         # Protetor â€” manutenÃ§Ã£o ðŸ–-1; cai se aliado morrer/sair do raio
         if p.get("protetor_ativo"):
             alvo = self._protetor_target(p.get("protetor_alvo"))
-            if p["fome"] < 1:
+            if not self._olho_arveluz_equipado(p) and p["fome"] < 1:
                 p["protetor_ativo"] = False
                 p["protetor_alvo"] = None
                 await self.gm_say(T("narracao.protetor_de_se_interrompe_fome_insuficie", heroi=p['name']))
@@ -38233,19 +38709,20 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 p["protetor_alvo"] = None
                 await self.gm_say(T("narracao.protetor_de_se_desfaz_aliado_fora_do_rai", heroi=p['name']))
             else:
-                p["fome"] = max(0, p["fome"] - self._corpo_pesado(p, 1))
+                p["fome"] = max(0, p["fome"] - self._corpo_pesado(p, 1, contexto="manutencao"))
                 await self.gm_say(T("narracao.mantem_protetor_sobre_1", heroi=p['name'], alvo=nome_criatura(alvo)))
 
         # Guerreiro da Luz â€” manutenÃ§Ã£o conforme os bÃ´nus escolhidos
         if p.get("guerreiro_luz_ativo"):
             custo = p.get("guerreiro_luz_custo", {"fome": 0, "sede": 0})
-            if p["fome"] < custo["fome"] or p["sede"] < custo["sede"]:
+            if not self._olho_arveluz_equipado(p) and (p["fome"] < custo["fome"] or p["sede"] < custo["sede"]):
                 p["guerreiro_luz_ativo"] = False
                 p["guerreiro_luz_bonus"] = {}
                 await self.gm_say(T("narracao.guerreiro_da_luz_de_se_apaga_recursos_in", heroi=p['name']))
             else:
-                p["fome"] = max(0, p["fome"] - custo["fome"])
-                p["sede"] = max(0, p["sede"] - custo["sede"])
+                if not self._olho_arveluz_equipado(p):
+                    p["fome"] = max(0, p["fome"] - custo["fome"])
+                    p["sede"] = max(0, p["sede"] - custo["sede"])
                 await self.gm_say(T("narracao.guerreiro_da_luz_de_sustentado", heroi=p['name'], custo_fome=custo['fome'], custo_sede=custo['sede']))
                 if p.get("guerreiro_luz_bonus", {}).get("visao", 0) > 0:
                     self._revelar_armadilhas_raio(p, self._gdl_trap_raio(p))
@@ -38342,10 +38819,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     abs(p["pos"][1] - self.stairs_pos[1])) > 1):
             await self.send_to(pid, {"type": "error", "msg": T("erro.aproxime_se_da_escada_de_entrada_para_sa")}); return
         fome, sede = self._custo_viagem_saida()
-        if p.get("fome", 0) < fome or p.get("sede", 0) < sede:
+        if not self._acao_pode_pagar_fome_sede(p, fome, sede):
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.provisoes_insuficientes_ir_e_voltar", fome=fome, sede=sede)}); return
-        p["fome"] -= fome; p["sede"] -= sede
+        if not self._olho_arveluz_equipado(p):
+            p["fome"] -= fome; p["sede"] -= sede
         # Na cidade a espera ainda não conta: ela começa em handle_voltar_masmorra.
         self._encerrar_graca(p)
         self._encerrar_impeto(p)
@@ -41463,7 +41941,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         "constitution_potion": ("con_", "elixir_cavalo_ferro", "constitution_bonus", "narracao.bebe_elixir_cavalo_ferro", "narracao.elixir_cavalo_ferro_termina"),
         "intelligence_potion": ("int_", "sabedoria_liquida", "intelligence_bonus", "narracao.bebe_sabedoria_liquida", "narracao.sabedoria_liquida_termina"),
     }
-    BONUS_ACTION_EFFECTS = {"heal", "regeneration", "atk_bonus", "antidote", "coat_poison",
+    BONUS_ACTION_EFFECTS = {"heal", "regeneration", "atk_bonus", "fury_damage_bonus", "antidote", "coat_poison",
                             "veil_shadow", "reveal_traps_potion", "arcane_vigilance_potion", "illusion_lure", "disarm_traps_area", "luck_coin", "invisibility", "speed", "darkness_mantle", "elemental_resistance_potion", "arcane_barrier_potion", "strength_potion", "dexterity_potion", "cure_poison", "cure_petrification", "cure_disease",
                             "constitution_potion", "intelligence_potion", "flight_potion", "archery_potion", "ranged_range_potion", "restore_spell_slot", "meal_survival"}
 
@@ -41471,6 +41949,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """Consumo CENTRAL de fome/sede (escala 0–10). Substitui os consumos
         hardcoded espalhados pelo servidor — toda ação consome pela mesma tabela
         (CONSUMO_ACOES). NÃO aplica thresholds/colapso/morte ainda."""
+        if self._olho_arveluz_equipado(player) and tipo_acao != "receber_dano":
+            return
         custo = CONSUMO_ACOES.get(tipo_acao, {'fome': 0, 'sede': 0})
         extra = self._doenca_custo_extra(player)   # sintoma mÃ©dio: +1 fome/sede por aÃ§Ã£o
         player['fome'] = max(0, player.get('fome', SOBREVIVENCIA_MAX) - custo['fome'] - extra)
@@ -41522,7 +42002,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         O custo é por contato com o terreno, não por casa. Pontes substituem
         a superfície inferior e voo acima do chão ignora o terreno.
         """
-        if self._voo_imune_terreno(criatura) or self._ponte_em(x, y):
+        if (self._olho_arveluz_equipado(criatura)
+                or self._voo_imune_terreno(criatura) or self._ponte_em(x, y)):
             return 0, 0
         material = getattr(self, "materiais", {}).get((int(x), int(y)))
         return {
@@ -42685,6 +43166,45 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self._licao_evento(p, "usar_habilidade", alvo="usar_manto_sombras")
         await self.push_state()
 
+    async def handle_use_invisibility_ring(self, pid, data=None):
+        """Ativa o Anel da Invisibilidade como ação bônus, sem gastar slot."""
+        if not self._is_turn(pid):
+            await self._avisar_controle_de_monstro(pid)
+            return
+        p = self.players.get(pid)
+        if not p or not p.get("alive"):
+            return
+        if p.get("metamorfose_ativa") and not p.get("metamorfose_usa_equipamentos"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.a_forma_transformada_nao_pode_usar_itens")})
+            return
+        for status, chave in (("petrificado", "erro.voce_esta_petrificado_e_nao_pode_lancar"),
+                              ("paralisado", "erro.voce_esta_paralisado_e_nao_pode_lancar_m"),
+                              ("dormindo", "erro.voce_esta_dormindo_e_nao_pode_lancar_mag")):
+            if p.get(status):
+                await self.send_to(pid, {"type": "error", "msg": T(chave)})
+                return
+        gear = p.get("gear") or {}
+        ring = next((gear.get(slot) for slot in ("ring1", "ring2")
+                     if isinstance(gear.get(slot), dict)
+                     and gear[slot].get("id") == "anel_invisibilidade"), None)
+        if not ring:
+            await self.send_to(pid, {"type": "error", "msg": T("erro.item_nao_encontrado")})
+            return
+        round_atual = int(self.round_num or 1)
+        pronta_em = int(ring.get("anel_invisibilidade_ready_round", 0) or 0)
+        if pronta_em > round_atual:
+            await self.send_to(pid, {"type": "error", "msg": T(
+                "erro.tecnica_em_recarga", tecnica=nome_item(ring), rodadas=pronta_em-round_atual)})
+            return
+        if not await self._executar_acao_bonus(p):
+            return
+        ring["anel_invisibilidade_ready_round"] = round_atual + int(
+            ring.get("ring_invisibility_cooldown", 10) or 10)
+        magia = deepcopy(GRIMORIO["invisibilidade"])
+        await self._executar_invisibilidade(p, magia, 0)
+        self._verificar_estado_sobrevivencia(p)
+        await self.push_state()
+
     async def handle_use_runic_armor(self, pid, data=None):
         """Conjura uma proteção da Armadura Rúnica, com recarga compartilhada."""
         if not self._is_turn(pid):
@@ -42787,6 +43307,137 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not magia:
             await self.send_to(pid, {"type": "error", "msg": T("erro.magia_desconhecida")}); return
         bastao_inverno = bool((data or {}).get("bastao_inverno"))
+        varinha_vento = bool((data or {}).get("varinha_vento_cativo"))
+        varinha_item = next((item for item in ((p.get("gear") or {}).get("item1"),
+                                                (p.get("gear") or {}).get("item2"))
+                             if isinstance(item, dict) and item.get("id") == "varinha_vento_cativo"), None)
+        varinha_chamas = bool((data or {}).get("varinha_chamas_errantes"))
+        varinha_chamas_item = next((item for item in ((p.get("gear") or {}).get("item1"),
+                                                       (p.get("gear") or {}).get("item2"))
+                                    if isinstance(item, dict) and item.get("id") == "varinha_chamas_errantes"), None)
+        varinha_raio = bool((data or {}).get("varinha_raio_ricocheteante"))
+        varinha_raio_item = next((item for item in ((p.get("gear") or {}).get("item1"),
+                                                     (p.get("gear") or {}).get("item2"))
+                                  if isinstance(item, dict) and item.get("id") == "varinha_raio_ricocheteante"), None)
+        varinha_sono = bool((data or {}).get("varinha_sono_profundo"))
+        varinha_sono_item = next((item for item in ((p.get("gear") or {}).get("item1"),
+                                                     (p.get("gear") or {}).get("item2"))
+                                  if isinstance(item, dict) and item.get("id") == "varinha_sono_profundo"), None)
+        varinha_egide = bool((data or {}).get("varinha_egide_arcana"))
+        varinha_egide_item = next((item for item in ((p.get("gear") or {}).get("item1"),
+                                                      (p.get("gear") or {}).get("item2"))
+                                   if isinstance(item, dict) and item.get("id") == "varinha_egide_arcana"), None)
+        varinha_pavor = bool((data or {}).get("varinha_pavor"))
+        varinha_pavor_item = next((item for item in ((p.get("gear") or {}).get("item1"),
+                                                      (p.get("gear") or {}).get("item2"))
+                                   if isinstance(item, dict) and item.get("id") == "varinha_pavor"), None)
+        cetro_bencao = bool((data or {}).get("cetro_bencao"))
+        cetro_item = (p.get("gear") or {}).get("weapon") if cetro_bencao else None
+        cetro_raio_divino = bool((data or {}).get("cetro_raio_divino"))
+        cetro_raio_item = (p.get("gear") or {}).get("weapon") if cetro_raio_divino else None
+        cetro_protecao = bool((data or {}).get("cetro_protecao_elemental"))
+        cetro_protecao_item = (p.get("gear") or {}).get("weapon") if cetro_protecao else None
+        cetro_ordem_divina = bool((data or {}).get("cetro_ordem_divina"))
+        cetro_ordem_item = (p.get("gear") or {}).get("weapon") if cetro_ordem_divina else None
+        if cetro_bencao and (magia_id != "abencoar" or not isinstance(cetro_item, dict)
+                             or cetro_item.get("id") != "cetro_da_bencao"
+                             or p.get("class_id") != "cleric"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.item_nao_encontrado")}); return
+        if cetro_raio_divino and (magia_id != "raio_divino" or not isinstance(cetro_raio_item, dict)
+                                  or cetro_raio_item.get("id") != "cetro_raio_divino"
+                                  or p.get("class_id") != "cleric"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.item_nao_encontrado")}); return
+        if cetro_protecao and (magia_id != "protecao_energia" or not isinstance(cetro_protecao_item, dict)
+                               or cetro_protecao_item.get("id") != "cetro_protecao_elemental"
+                               or p.get("class_id") != "cleric"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.item_nao_encontrado")}); return
+        if cetro_ordem_divina and (magia_id != "comando" or not isinstance(cetro_ordem_item, dict)
+                                   or cetro_ordem_item.get("id") != "cetro_ordem_divina"
+                                   or p.get("class_id") != "cleric"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.item_nao_encontrado")}); return
+        cetro_ready_key = "cetro_bencao_ready_round"
+        if cetro_bencao:
+            pronto_em = int(cetro_item.get(cetro_ready_key, 0) or 0)
+            if pronto_em > int(self.round_num or 1):
+                await self.send_to(pid, {"type": "error", "msg": T(
+                    "erro.tecnica_em_recarga", tecnica=nome_item(cetro_item),
+                    rodadas=pronto_em-int(self.round_num or 1))}); return
+        cetro_raio_ready_key = "cetro_raio_divino_ready_round"
+        if cetro_raio_divino:
+            pronto_em = int(cetro_raio_item.get(cetro_raio_ready_key, 0) or 0)
+            if pronto_em > int(self.round_num or 1):
+                await self.send_to(pid, {"type": "error", "msg": T(
+                    "erro.tecnica_em_recarga", tecnica=nome_item(cetro_raio_item),
+                    rodadas=pronto_em-int(self.round_num or 1))}); return
+        cetro_protecao_ready_key = "cetro_protecao_ready_round"
+        if cetro_protecao:
+            pronto_em = int(cetro_protecao_item.get(cetro_protecao_ready_key, 0) or 0)
+            if pronto_em > int(self.round_num or 1):
+                await self.send_to(pid, {"type": "error", "msg": T(
+                    "erro.tecnica_em_recarga", tecnica=nome_item(cetro_protecao_item),
+                    rodadas=pronto_em-int(self.round_num or 1))}); return
+        cetro_ordem_ready_key = "cetro_comando_ready_round"
+        if cetro_ordem_divina:
+            pronto_em = int(cetro_ordem_item.get(cetro_ordem_ready_key, 0) or 0)
+            if pronto_em > int(self.round_num or 1):
+                await self.send_to(pid, {"type": "error", "msg": T(
+                    "erro.tecnica_em_recarga", tecnica=nome_item(cetro_ordem_item),
+                    rodadas=pronto_em-int(self.round_num or 1))}); return
+        if varinha_vento and (magia_id != "jato_ar" or not varinha_item
+                              or p.get("class_id") != "mage"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.item_nao_encontrado")}); return
+        if varinha_chamas and (magia_id != "bola_fogo" or not varinha_chamas_item
+                               or p.get("class_id") != "mage"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.item_nao_encontrado")}); return
+        if varinha_raio and (magia_id != "relampago" or not varinha_raio_item
+                             or p.get("class_id") != "mage"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.item_nao_encontrado")}); return
+        if varinha_sono and (magia_id != "sono" or not varinha_sono_item
+                             or p.get("class_id") != "mage"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.item_nao_encontrado")}); return
+        if varinha_egide and (magia_id != "barreira_arcana" or not varinha_egide_item
+                              or p.get("class_id") != "mage"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.item_nao_encontrado")}); return
+        if varinha_pavor and (magia_id != "medo" or not varinha_pavor_item
+                              or p.get("class_id") != "mage"):
+            await self.send_to(pid, {"type": "error", "msg": T("erro.item_nao_encontrado")}); return
+        varinha_ready_key = "varinha_vento_ready_round"
+        round_atual = int(self.round_num or 1)
+        if varinha_vento:
+            pronto_em = int(varinha_item.get(varinha_ready_key, 0) or 0)
+            if pronto_em > round_atual:
+                await self.send_to(pid, {"type": "error", "msg": T(
+                    "erro.tecnica_em_recarga", tecnica=nome_item(varinha_item), rodadas=pronto_em-round_atual)}); return
+        varinha_chamas_ready_key = "varinha_chamas_ready_round"
+        if varinha_chamas:
+            pronto_em = int(varinha_chamas_item.get(varinha_chamas_ready_key, 0) or 0)
+            if pronto_em > round_atual:
+                await self.send_to(pid, {"type": "error", "msg": T(
+                    "erro.tecnica_em_recarga", tecnica=nome_item(varinha_chamas_item), rodadas=pronto_em-round_atual)}); return
+        varinha_raio_ready_key = "varinha_raio_ready_round"
+        if varinha_raio:
+            pronto_em = int(varinha_raio_item.get(varinha_raio_ready_key, 0) or 0)
+            if pronto_em > round_atual:
+                await self.send_to(pid, {"type": "error", "msg": T(
+                    "erro.tecnica_em_recarga", tecnica=nome_item(varinha_raio_item), rodadas=pronto_em-round_atual)}); return
+        varinha_sono_ready_key = "varinha_sono_ready_round"
+        if varinha_sono:
+            pronto_em = int(varinha_sono_item.get(varinha_sono_ready_key, 0) or 0)
+            if pronto_em > round_atual:
+                await self.send_to(pid, {"type": "error", "msg": T(
+                    "erro.tecnica_em_recarga", tecnica=nome_item(varinha_sono_item), rodadas=pronto_em-round_atual)}); return
+        varinha_egide_ready_key = "varinha_egide_ready_round"
+        if varinha_egide:
+            pronto_em = int(varinha_egide_item.get(varinha_egide_ready_key, 0) or 0)
+            if pronto_em > round_atual:
+                await self.send_to(pid, {"type": "error", "msg": T(
+                    "erro.tecnica_em_recarga", tecnica=nome_item(varinha_egide_item), rodadas=pronto_em-round_atual)}); return
+        varinha_pavor_ready_key = "varinha_pavor_ready_round"
+        if varinha_pavor:
+            pronto_em = int(varinha_pavor_item.get(varinha_pavor_ready_key, 0) or 0)
+            if pronto_em > round_atual:
+                await self.send_to(pid, {"type": "error", "msg": T(
+                    "erro.tecnica_em_recarga", tecnica=nome_item(varinha_pavor_item), rodadas=pronto_em-round_atual)}); return
         bastao_spell = magia_id in ("chamado_inverno", "raio_congelante")
         bastao_item = (p.get("gear") or {}).get("weapon") if bastao_inverno else None
         if bastao_inverno and (not bastao_spell or not isinstance(bastao_item, dict)
@@ -42795,7 +43446,6 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error", "msg": T("erro.item_nao_encontrado")}); return
         bastao_ready_key = ("bastao_inverno_chamado_ready_round" if magia_id == "chamado_inverno"
                             else "bastao_inverno_raio_ready_round")
-        round_atual = int(self.round_num or 1)
         if bastao_inverno:
             pronto_em = int(bastao_item.get(bastao_ready_key, 0) or 0)
             if pronto_em > round_atual:
@@ -42806,7 +43456,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         magia_do_livro = magia_id in magias_livro
         magia_conhecida = (magia_id in p.get("magias_conhecidas", []) or magia_do_livro)
         if (magia_id not in p.get("magias_conhecidas", [])
-                and not magia_do_livro and not magia_teste_livre and not (bastao_inverno and bastao_spell)):
+                and not magia_do_livro and not magia_teste_livre and not (bastao_inverno and bastao_spell)
+                and not varinha_vento and not varinha_chamas and not varinha_raio
+                and not varinha_sono and not varinha_egide and not varinha_pavor
+                and not cetro_bencao and not cetro_raio_divino
+                and not cetro_protecao and not cetro_ordem_divina):
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.personagem_nao_conhece_magia", personagem=p["name"], magia=nome_de("magia", magia_id))}); return
         if magia_do_livro and p.get("class_id") not in magia.get("classe", []) and not bastao_inverno:
@@ -42814,10 +43468,46 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 "msg": T("erro.sua_classe_nao_pode_usar_item", item=nome_de("magia", magia_id))}); return
         bastao_fortalecido = bool((data or {}).get("bastao_inverno_fortalecido")
                                   and bastao_inverno and magia_conhecida)
+        varinha_fortalecida = bool((data or {}).get("varinha_vento_fortalecida")
+                                   and varinha_vento and magia_conhecida)
+        varinha_chamas_fortalecida = bool((data or {}).get("varinha_chamas_fortalecida")
+                                          and varinha_chamas and magia_conhecida)
+        varinha_raio_fortalecida = bool((data or {}).get("varinha_raio_fortalecida")
+                                        and varinha_raio and magia_conhecida)
+        varinha_sono_fortalecida = bool(varinha_sono and magia_conhecida)
+        varinha_pavor_fortalecida = bool(varinha_pavor and magia_conhecida)
+        varinha_egide_fortalecida = bool(varinha_egide and magia_conhecida)
+        if varinha_egide_fortalecida:
+            magia = deepcopy(magia)
+            magia["reducao_dano"] = int(magia.get("reducao_dano", 5) or 5) + int(
+                varinha_egide_item.get("wand_barrier_reduction_bonus", 2) or 2)
+        cetro_fortalecido = bool((data or {}).get("cetro_bencao_fortalecido")
+                                 and cetro_bencao and magia_conhecida)
+        cetro_raio_fortalecido = bool(cetro_raio_divino and magia_conhecida)
+        cetro_protecao_fortalecido = bool(cetro_protecao and magia_conhecida)
+        if cetro_protecao_fortalecido:
+            magia = deepcopy(magia)
+            magia["reducao_por_rodada"] = int(magia.get("reducao_por_rodada", 10) or 10) + int(
+                cetro_protecao_item.get("cetro_reducao_bonus", 2) or 2)
+        cetro_ordem_fortalecido = bool(cetro_ordem_divina and magia_conhecida)
         data = dict(data or {})
         data.pop("bastao_inverno_fortalecido", None)
+        data.pop("varinha_vento_fortalecida", None)
+        data.pop("varinha_chamas_fortalecida", None)
+        data.pop("varinha_raio_fortalecida", None)
+        data.pop("cetro_bencao_fortalecido", None)
         if bastao_fortalecido:
             data["_bastao_inverno_fortalecido"] = True
+        if varinha_fortalecida:
+            data["_varinha_vento_fortalecida"] = True
+        if varinha_chamas_fortalecida:
+            data["_varinha_chamas_fortalecida"] = True
+        if varinha_raio_fortalecida:
+            data["_varinha_raio_fortalecida"] = True
+        if cetro_fortalecido:
+            data["_cetro_bencao_fortalecido"] = True
+        if cetro_raio_fortalecido:
+            data["_cetro_raio_divino_fortalecido"] = True
         if magia_id not in GRIMORIO_IMPLEMENTADAS:
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.magia_ainda_em_desenvolvimento", icone=magia["icone"], magia=nome_de("magia", magia_id))}); return
@@ -42949,8 +43639,14 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             alcance_bonus += alcance_item_bonus
         tec_mult = self._tec_ex_dmg_mult(p, magia)
         dc_bonus  += tec_dc
+        if cetro_ordem_fortalecido:
+            dc_bonus += int(cetro_ordem_item.get("cetro_cd_bonus", 1) or 1)
         dur_bonus += tec_dur
         dmg_mult  *= tec_mult
+        if varinha_sono_fortalecida:
+            dc_bonus += int(varinha_sono_item.get("wand_spell_dc_bonus", 1) or 1)
+        if varinha_pavor_fortalecida:
+            dc_bonus += int(varinha_pavor_item.get("wand_spell_dc_bonus", 1) or 1)
         # Tempestade de Ciclones precisa ser validada antes de qualquer custo.
         # O efeito tem uma segunda etapa (posicionamento manual); portanto uma
         # falha de mira ou uma área sem espaço não pode consumir ação, recursos
@@ -43142,6 +43838,36 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if bastao_inverno:
                 bastao_item[bastao_ready_key] = round_atual + int(
                     bastao_item.get("bastao_inverno_cooldown", 10) or 10)
+            if varinha_vento:
+                varinha_item[varinha_ready_key] = round_atual + int(
+                    varinha_item.get("wand_cooldown", 10) or 10)
+            if varinha_chamas:
+                varinha_chamas_item[varinha_chamas_ready_key] = round_atual + int(
+                    varinha_chamas_item.get("wand_cooldown", 10) or 10)
+            if varinha_raio:
+                varinha_raio_item[varinha_raio_ready_key] = round_atual + int(
+                    varinha_raio_item.get("wand_cooldown", 12) or 12)
+            if varinha_sono:
+                varinha_sono_item[varinha_sono_ready_key] = round_atual + int(
+                    varinha_sono_item.get("wand_cooldown", 10) or 10)
+            if varinha_egide:
+                varinha_egide_item[varinha_egide_ready_key] = round_atual + int(
+                    varinha_egide_item.get("wand_cooldown", 10) or 10)
+            if varinha_pavor:
+                varinha_pavor_item[varinha_pavor_ready_key] = round_atual + int(
+                    varinha_pavor_item.get("wand_cooldown", 10) or 10)
+            if cetro_bencao:
+                cetro_item[cetro_ready_key] = round_atual + int(
+                    cetro_item.get("cetro_cooldown", 10) or 10)
+            if cetro_raio_divino:
+                cetro_raio_item[cetro_raio_ready_key] = round_atual + int(
+                    cetro_raio_item.get("cetro_cooldown", 15) or 15)
+            if cetro_protecao:
+                cetro_protecao_item[cetro_protecao_ready_key] = round_atual + int(
+                    cetro_protecao_item.get("cetro_cooldown", 10) or 10)
+            if cetro_ordem_divina:
+                cetro_ordem_item[cetro_ordem_ready_key] = round_atual + int(
+                    cetro_ordem_item.get("cetro_cooldown", 10) or 10)
         # Metamagia aplicada neste lançamento (as partes vêm de _resolver_metamagia,
         # que só lista o que era aplicável E coube no teto).
         for _parte in partes:
@@ -43626,7 +44352,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         original = alvo.get("_metamorfose_original") or {}
         custo = max(0, math.ceil(float(original.get("cr", 0) or 0)
                                  - float(forma.get("cr", 0) or 0))) if forma else 0
-        if caster.get("fome", 0) < custo or caster.get("sede", 0) < custo:
+        if not self._acao_pode_pagar_fome_sede(caster, custo, custo):
             await self.send_to(pid, {"type":"error", "msg":T("erro.fome_sede_insuficientes_permanencia", custo=custo)}); return
         alvo["metamorfose_permanencia_ultima_tentativa"] = self.round_num
         self._pagar_fome_sede(caster, custo, custo, contexto="permanência de Metamorfose")
@@ -43649,7 +44375,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             alvo = next((m for m in self.monsters.values() if m.get("metamorfose_caster_id") == caster["id"]), None)
         if not alvo or alvo.get("metamorfose_permanente"):
             return
-        if caster.get("fome", 0) < 1 or caster.get("sede", 0) < 1:
+        if not self._olho_arveluz_equipado(caster) and (caster.get("fome", 0) < 1 or caster.get("sede", 0) < 1):
             await self._reverter_metamorfose(alvo, T("narracao.motivo_meta.sem_fome_sede"))
             return
         self._pagar_fome_sede(caster, 1, 1, contexto="manutenção de Metamorfose")
@@ -43706,7 +44432,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
         # â”€â”€ Batch 1b: buffs/debuffs de combate â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         elif mid == "abencoar":
-            await self._executar_abencoar(caster, magia, dur_bonus)
+            arma_caster = (caster.get("gear") or {}).get("weapon") or {}
+            cetro_bonus_dur = (int(arma_caster.get("cetro_duracao_extra", 1) or 1)
+                               if data.get("_cetro_bencao_fortalecido") else 0)
+            await self._executar_abencoar(caster, magia, dur_bonus + cetro_bonus_dur)
         elif mid == "amaldicoar":
             await self._executar_amaldicoar(caster, magia, data, dur_bonus)
         elif mid == "abencoar_arma":
@@ -44428,6 +45157,14 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
         dano = int((((await self._rolar_dano_mostrado(nivel, 6, "✨ Dano", DMG_HOLY)) + nivel) * dmg_mult) + 0.5) \
             + int(caster.get("_cajado_arcano_dano_bonus", 0) or 0)
+        if (data or {}).get("_cetro_raio_divino_fortalecido"):
+            arma = (caster.get("gear") or {}).get("weapon")
+            bonus_dado = arma.get("cetro_dano_bonus", "1d6") if isinstance(arma, dict) else "1d6"
+            try:
+                bonus_n, bonus_faces = str(bonus_dado).lower().split("d", 1)
+                dano += await self._rolar_dano_mostrado(int(bonus_n), int(bonus_faces), "⚡ Cetro", DMG_HOLY)
+            except (TypeError, ValueError):
+                dano += await self._rolar_dano_mostrado(1, 6, "⚡ Cetro", DMG_HOLY)
         save_ok, *_ = await self._save_mostrado(alvo, "reflexos", self._dif_magia(caster, magia),
                                                 mitigacao="half_damage")
         if save_ok:
@@ -46174,7 +46911,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             return False, ("erro.escolha_piso_congelado_ou_planicie_nevad", {})
         permanente = bool(data.get("permanente"))
         custo_perm = int(magia.get("permanente_custo", 20) or 20)
-        if permanente and (caster.get("fome", 0) < custo_perm + 1 or caster.get("sede", 0) < custo_perm + 1):
+        if permanente and not self._acao_pode_pagar_fome_sede(caster, custo_perm + 1, custo_perm + 1):
             return False, ("erro.voce_precisa_de_pelo_menos_21_de_fome_e", {})
         nivel = self._nivel_conjurador(caster)
         alcance = 6 + nivel + int(alcance_bonus or 0)
@@ -48445,6 +49182,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 + int(caster.get("_cajado_arcano_dano_bonus", 0) or 0)
             save_ok, *_ = await self._save_mostrado(alvo, "reflexos", save_dif)
             push = magia.get("empurra_sucesso", 2) if save_ok else self._rolar_dado(magia.get("empurra_falha", "1d6"))
+            if data.get("_varinha_vento_fortalecida"):
+                gear = caster.get("gear") or {}
+                varinha = next((gear.get(slot) for slot in ("item1", "item2")
+                                if isinstance(gear.get(slot), dict)
+                                and gear[slot].get("id") == "varinha_vento_cativo"), None)
+                push += int((varinha or {}).get("wand_push_bonus", 2) or 2)
             col = 0
             if await self._empurrar(alvo, dx, dy, push):
                 collisions.append({
@@ -48528,6 +49271,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         bônus temporário `_mm_dc_bonus`, setado em handle_magia a partir da
         Metamagia do Mago (1f), da técnica Aprimorar Magia da Guilda (Fase 3) e
         do equipamento com bônus passivo `gear_spell_dc_bonus`."""
+        dc_fixa = caster.get("monster_spell_dc")
+        if dc_fixa is not None and not self._eh_jogador(caster):
+            return int(dc_fixa) + caster.get("_mm_dc_bonus", 0)
         circ = {"primeiro": 1, "segundo": 2, "terceiro": 3, "quarto": 4, "quinto": 5}.get(magia.get("circulo", "primeiro"), 1)
         return (8 + mod(caster.get("int_", 10)) + circ
                 + caster.get("_mm_dc_bonus", 0)
@@ -48587,6 +49333,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         dano_r1 = int((await self._rolar_dano_mostrado(nivel, 6, "🔥 Dano", DMG_FIRE)) * dmg_mult + 0.5) \
             + int(caster.get("_cajado_arcano_dano_bonus", 0) or 0)
         rodadas_max = max(1, int(magia.get("rodadas", 3)) + dur_bonus)
+        if data.get("_varinha_chamas_fortalecida"):
+            gear = caster.get("gear") or {}
+            varinha = next((gear.get(slot) for slot in ("item1", "item2")
+                            if isinstance(gear.get(slot), dict)
+                            and gear[slot].get("id") == "varinha_chamas_errantes"), None)
+            rodadas_max += int((varinha or {}).get("wand_fire_duration_bonus", 1) or 1)
         danos_por_rodada = {1: dano_r1}
         for rodada in range(2, rodadas_max + 1):
             danos_por_rodada[rodada] = danos_por_rodada[rodada - 1] // 2
@@ -48796,8 +49548,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         })
 
         logs, feriu_caster, impactos = [], False, {}
+        varinha_retorno_pendente = bool((data or {}).get("_varinha_raio_fortalecida") and ricochetes)
+        primeiro_retorno = (ricochetes[0]["visual_index"] - 1) if ricochetes else None
         self._rx_origem_atual(cd=save_dif)
-        for (x, y) in sequencia:
+        for seq_i, (x, y) in enumerate(sequencia):
             # Qualquer criatura na casa: monstro, jogador (aliado/caster) OU animado/minion.
             alvo = next((m for m in self.monsters.values() if m["hp"] > 0 and m["pos"] == [x, y]), None)
             if alvo is None:
@@ -48813,6 +49567,18 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 continue
             d = int((await self._rolar_dano_mostrado(nivel, 6, "⚡ Dano", DMG_LIGHTNING)) * dmg_mult + 0.5) \
                 + int(caster.get("_cajado_arcano_dano_bonus", 0) or 0)
+            if varinha_retorno_pendente and seq_i >= primeiro_retorno:
+                gear = caster.get("gear") or {}
+                varinha = next((gear.get(slot) for slot in ("item1", "item2")
+                                if isinstance(gear.get(slot), dict)
+                                and gear[slot].get("id") == "varinha_raio_ricocheteante"), None)
+                bonus = (varinha or {}).get("wand_return_damage_bonus", "1d6")
+                try:
+                    bonus_n, bonus_faces = str(bonus).lower().split("d", 1)
+                    d += await self._rolar_dano_mostrado(int(bonus_n), int(bonus_faces), "⚡ Retorno", DMG_LIGHTNING)
+                except (ValueError, TypeError):
+                    d += await self._rolar_dano_mostrado(1, 6, "⚡ Retorno", DMG_LIGHTNING)
+                varinha_retorno_pendente = False
             save_ok, *_ = await self._save_mostrado(alvo, "reflexos", save_dif,
                                                     mitigacao="half_damage")
             d = max(1, d // 2) if save_ok else d
@@ -48958,7 +49724,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 return True
             for key in ("paralisado", "paralisado_rodadas", "paralisado_save",
                         "paralisado_dificuldade", "paralisado_rodada_max",
-                        "_paralisado_chamado_inverno"):
+                        "_paralisado_chamado_inverno", "paralisado_veneno_id"):
                 alvo.pop(key, None)
             await self.gm_say(T("narracao.chamado_inverno_descongela",
                                 alvo=nome_criatura(alvo)))
@@ -48968,6 +49734,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         save_ok, *_ = await self._testar_save_reagindo(alvo, alvo.get("paralisado_save", "fortitude"), dif)
         if save_ok:
             alvo["paralisado"] = False; alvo["paralisado_rodadas"] = 0
+            alvo.pop("paralisado_veneno_id", None)
             if alvo.get("paralisado_save") == "forca":
                 await self.gm_say(T("narracao.escapa_da_paralisacao_com_forca", alvo=nome_criatura(alvo), dc=dif))
             else:
@@ -48976,6 +49743,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         alvo["paralisado_rodadas"] = alvo.get("paralisado_rodadas", 0) + 1
         if max_r and max_r > 0 and alvo["paralisado_rodadas"] >= max_r:
             alvo["paralisado"] = False; alvo["paralisado_rodadas"] = 0
+            alvo.pop("paralisado_veneno_id", None)
             await self.gm_say(T("narracao.a_paralisacao_de_terminou", alvo=nome_criatura(alvo)))
             return True
         if alvo.get("paralisado_save") == "forca":
@@ -49889,6 +50657,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 if self.round_num >= int(z.get("expira_em", 0) or 0):
                     z["ativa"] = False
                     await self.gm_say(T("narracao.o_terreno_criado_pelo_senhor_das_aguas_v"))
+            elif z.get("tipo") == "vortice_das_mares":
+                if self.round_num >= int(z.get("expira_em", 0) or 0):
+                    z["ativa"] = False
             elif z.get("tipo") == "ira_rocha_ardente":
                 if self.round_num >= int(z.get("expira_em", 0) or 0):
                     z["ativa"] = False
@@ -51455,6 +52226,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 T("narracao.e_envenenado_por_de_dano_por_rodada_ate", alvo_nome=nome_criatura(alvo), nome=nome, dano_txt=dano_txt, dur=dur, regra_save=regra_save))
             return
 
+        if veneno.get("operacao") == "paralisar" and self._tem_imunidade(alvo, "paralisia"):
+            self._registrar_resultado_resistencia(
+                alvo, "fortitude", veneno.get("dificuldade", 14), 0, 0, 0, True,
+                poison_effect=True, immune=True, fonte=nome)
+            await self.gm_say(T("narracao.e_imune_a_paralisia", alvo=nome_criatura(alvo)))
+            return
+
         # Fraqueza de criatura a venenos (ex: lobos/cÃ£es sofrem -2 Fort vs veneno)
         _save_pen = 0
         for _w in alvo.get("weaknesses", []):
@@ -51496,6 +52274,29 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         duracao = rolar_duracao(veneno.get("duracao", 1)) * dobro
         alvo.setdefault("efeitos_veneno", [])
         alvo.setdefault("penalidades", {})
+
+        if op == "paralisar":
+            if alvo.get("paralisado"):
+                await self.gm_say(T("narracao.liana_negra_alvo_ja_paralisado",
+                                    nome=nome_cat("item", veneno_id, nome), alvo=nome_criatura(alvo)))
+                duracao = max(1, int(alvo.get("paralisado_rodada_max", 1) or 1))
+            else:
+                duracao = rolar_duracao(veneno.get("duracao", "1d2")) * dobro
+                alvo["paralisado"] = True
+                alvo["paralisado_rodadas"] = 0
+                alvo["paralisado_save"] = "fortitude"
+                alvo["paralisado_dificuldade"] = veneno.get("dificuldade", 14)
+                alvo["paralisado_rodada_max"] = duracao
+                alvo["paralisado_veneno_id"] = veneno_id
+                await self.gm_say(T("narracao.liana_negra_paralisa",
+                                    nome=nome_cat("item", veneno_id, nome),
+                                    alvo=nome_criatura(alvo), duracao=duracao))
+            efeitos_popup = [T("quadro.paralisado_por_liana_negra", duracao=duracao)]
+            await self._enviar_resultado_veneno(
+                alvo, veneno, duracao, efeitos_popup,
+                resistencia={"texto": resistencia_texto.replace("**", ""), "passou": False})
+            await self.push_state()
+            return
 
         if op == "medusa":
             # Uma nova aplicação substitui a anterior: reverte as duas
@@ -53647,7 +54448,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not arm:
             await self.send_to(pid, {"type": "error", "msg": T("erro.nenhuma_armadilha_revelada_adjacente_par")}); return
 
-        if p.get("fome", 0) < 1 or p.get("sede", 0) < 1:
+        if not self._acao_pode_pagar_fome_sede(p, 1, 1):
             await self.send_to(pid, {"type": "error", "msg": T("erro.voce_precisa_de_1_e_1_para_desarmar_a_ar")}); return
 
         tipo = ARMADILHAS.get(arm["tipo"], arm if chest_trap else {})
@@ -53947,13 +54748,14 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """Upkeep da Detecção de Armadilhas no início do turno de Luccas."""
         if not p.get("detectar_ativo"):
             return
-        if p["sede"] < 1:
+        if not self._olho_arveluz_equipado(p) and p["sede"] < 1:
             p["detectar_ativo"] = False
             if "detect_trap" in p.get("status", []):
                 p["status"].remove("detect_trap")
             await self.gm_say(T("narracao.deteccao_de_cessa_sede_insuficiente", heroi=p['name']))
             return
-        p["sede"] = max(0, p["sede"] - 1)
+        if not self._olho_arveluz_equipado(p):
+            p["sede"] = max(0, p["sede"] - 1)
         self._revelar_armadilhas_luccas(p)
         await self._detectar_esconderijos(p)
         await self._oculos_ladino_buscar_inimigos(p)
@@ -53982,7 +54784,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if p.get("bonus_action_used"):
             await self.send_to(pid, {"type": "error", "msg": T("erro.acao_bonus_ja_usada_neste_turno")}); return
         custo_fome, custo_sede = 2, 1
-        if p["fome"] < custo_fome or p["sede"] < custo_sede:
+        if not self._acao_pode_pagar_fome_sede(p, custo_fome, custo_sede):
             await self.send_to(pid, {"type": "error",
                 "msg": T("erro.recursos_insuficientes_parenteses_fome_sede", fome=custo_fome, sede=custo_sede)}); return
 
@@ -54024,7 +54826,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """Upkeep do Esconder nas Sombras no início do turno de Luccas."""
         if not p.get("invisivel_sombras"):
             return
-        if p["fome"] < 1 or p["sede"] < 1:
+        if not self._olho_arveluz_equipado(p) and (p["fome"] < 1 or p["sede"] < 1):
             p["invisivel_sombras"] = False
             await self.gm_say(T("narracao.sai_das_sombras_sem_folego_para_se_mante", heroi=p['name']))
             return
@@ -54186,7 +54988,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if not vial:
                 await self.send_to(pid, {"type": "error", "msg": T("erro.veneno_nao_encontrado_na_bolsa")})
                 return
-            if p.get("sede", 0) < 1:
+            if not self._olho_arveluz_equipado(p) and p.get("sede", 0) < 1:
                 await self.send_to(pid, {"type": "error", "msg": T("erro.sede_insuficiente_parenteses", sede=1)})
                 return
 
@@ -54222,8 +55024,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if vial_location is not None:
                 if not self._consume_action_item(p, vial, vial_location):
                     return
-        else:
+        elif not self._olho_arveluz_equipado(p):
             p["sede"] = max(0, p.get("sede", 0) - 1)
+            await self._licao_evento(p, "usar_habilidade", alvo="veneno_rapido")
+        else:
             await self._licao_evento(p, "usar_habilidade", alvo="veneno_rapido")
         p["bag"] = new_bag
         await self.gm_say(T("narracao.municao_envenenada", heroi=p["name"], quantidade=quantity,
@@ -54263,7 +55067,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                          and _veneno_id_valido(item.get("veneno_id") or item.get("id"))), None)
             if not vial:
                 await self.send_to(pid, {"type": "error", "msg": T("erro.veneno_nao_encontrado_na_bolsa")}); return
-            if p.get("sede", 0) < 1:
+            if not self._olho_arveluz_equipado(p) and p.get("sede", 0) < 1:
                 await self.send_to(pid, {"type": "error", "msg": T("erro.sede_insuficiente_parenteses", sede=1)}); return
             if (not _veneno_id_valido(venom_id)
                     or not (selected_weapon.get("die") or selected_weapon.get("id") in RANGED_AMMO)):
@@ -54273,7 +55077,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if self.training_mode and vial.get("tutorial_loan"):
                 self.training_state.setdefault(p["class_id"], {})["loan_poison"] = venom_id
             p["bag"].remove(vial)
-            p["sede"] = max(0, p.get("sede", 0) - 1)
+            if not self._olho_arveluz_equipado(p):
+                p["sede"] = max(0, p.get("sede", 0) - 1)
             _ranged, cargas = self._aplicar_veneno_na_arma(p, venom_id, weapon_slot)
             meta = _veneno_com_melhorias(venom_id)
             await self.gm_say(T("narracao.aplica_na_arma_acao_livre", heroi=p["name"],
@@ -54352,7 +55157,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 remaining_bag.remove(vial)
         if method == "frasco" and msg.get("item_id") not in poison_ids:
             await self.send_to(pid, {"type": "error", "msg": T("erro.veneno_nao_encontrado_na_bolsa")}); return
-        if method == "veneno_rapido" and p.get("sede", 0) < len(vials):
+        if method == "veneno_rapido" and not self._olho_arveluz_equipado(p) and p.get("sede", 0) < len(vials):
             await self.send_to(pid, {"type": "error", "msg": T("erro.sede_insuficiente_parenteses", sede=len(vials))}); return
 
         ammo_plan = self._planejar_preparo_municao(p, source, ammo_index, quantity, poison_ids)
@@ -54378,7 +55183,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 # committed; the narrated helper yields to concurrent actions.
                 ok = await self._executar_acao_bonus(p, narrar=False)
                 if not ok: return
-        else:
+        elif not self._olho_arveluz_equipado(p):
             p["sede"] = max(0, p.get("sede", 0) - len(vials))
 
         for vial, vial_location in vials:
@@ -55040,6 +55845,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             self.blessed[pid] = self.blessed.get(pid, 0) + val
             p["atk_bonus"] += val
             await self.gm_say(T("narracao.usa_bonus_de_ataque_neste_turno", item_emoji=item['emoji'], heroi=p['name'], item=nome_item(item), val=val))
+        elif effect == "fury_damage_bonus":
+            p["elixir_furia_damage_bonus"] = val
+            p["elixir_furia_expires_round"] = self.round_num + 1
+            await self.gm_say(T("narracao.usa_elixir_da_furia", item_emoji=item['emoji'], heroi=p['name'], item=nome_item(item), val=val))
         elif effect in _CURA_STATUS:
             status = _CURA_STATUS[effect]
             curou = (self._curar_veneno_status(alvo_cura) if status == "veneno" else
@@ -55893,6 +56702,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         dmg = max(1, base + self._bonus_atributo_dano_arma(hero, w) + int(w.get("damage_bonus", 0) or 0))
         if crit:
             dmg *= 2
+        dmg += self._bonus_elixir_furia(hero)
         antes = alvo["hp"]
         await self._aplicar_dano_alvo(alvo, dmg, DMG_PHYSICAL, killer_pid=hero["id"], is_attack=True)
         await self.gm_say(T("narracao.comandado_ataca_aliado_acerta", heroi=hero["name"], alvo=alvo["name"],
@@ -56107,8 +56917,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if animados_vivos:
                 # Upkeep: cada cadÃ¡ver reanimado custa -1 fome e -1 sede por turno.
                 custo = self._custo_manutencao_animados(p, self._unidades_manutencao_animados(animados_vivos, p))
-                p["fome"] = max(0, p.get("fome", 10) - custo)
-                p["sede"] = max(0, p.get("sede", 10) - custo)
+                if not self._olho_arveluz_equipado(p):
+                    p["fome"] = max(0, p.get("fome", 10) - custo)
+                    p["sede"] = max(0, p.get("sede", 10) - custo)
                 for a in animados_vivos:               # orÃ§amento p/ a janela de controle
                     self._recargas_do_servo(a)
                     a["_moved_this_turn"] = False
@@ -58892,7 +59703,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     "fire_zone_id": d.get("fire_zone_id")}
                    if d.get("type") == "carroca_feno" and d.get("burn_stage") else {}),
                 **({"fire_stage": d.get("fire_stage")}
-                   if d.get("type") in ("arvore_seca", "choupana_palha_escura", "cabana_palha_velha",
+                   if d.get("type") in ("arvore_seca", "arvore_folhas_secas", "choupana_palha_escura", "cabana_palha_velha",
                                          "galinheiro", "cabana_rustica", "cestos_feira", "saco_grao",
                                          "caixa_ferramentas", "cerca_reta", "cerca_curva", "cerca_quebrada",
                                          "porteira_aberta", "porteira_fechada", "barril", "barril_cerveja",
@@ -60521,6 +61332,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         # Anima o deslize fiel de 1 casa no cliente (sÃ³ se de fato moveu).
         if m["pos"] != frm:
             await self._emit_entity_step(m["id"], frm, m["pos"], "monster")
+            await self._rx_elemental_fogo_ao_mover(m)
         if m.get("hp", 0) <= 0:
             return
         arm = self._armadilha_no_tile(m["pos"][0], m["pos"][1])
@@ -60535,6 +61347,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                   and self._tem_habilidade(m, "drenar_vida"))
             pv_antes = _hp_de(target) if mordida_vampirica else 0
             hit = await self._execute_one_monster_attack_impl(m, atk_def, target_obj)
+            burn_chance = max(0, min(100, int(atk_def.get("fire_burn_chance", 0) or 0)))
+            if hit and burn_chance and self._alvo_vivo(target_obj):
+                if random.randint(1, 100) <= burn_chance:
+                    self._aplicar_em_chamas(
+                        target_obj["obj"], self._rolar_dado("1d4"), True)
             if hit and mordida_vampirica and m.get("hp", 0) > 0:
                 cura = min(max(0, pv_antes - _hp_de(target)), m["max_hp"] - m["hp"])
                 if cura > 0:
@@ -61212,11 +62029,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         else:
             await self.gm_say(
                 T("narracao.em_d20_vs_ca_errou", monstro=nome_criatura(m), atk_def_get_name_ataque=nome_criatura(atk_def), tgt_name=nome_criatura(target), roll=roll, m_atk=m_atk, total=total, effective_ac=effective_ac))
-            if is_player and target.get("contra_ataque_ate", 0) >= self.round_num \
-               and self._arma_contra_ataque_ok(target) and self._alvo_no_alcance_arma(target, m):
-                await self._ataque_basico_reativo(target, m)
-            elif is_player and atk_def.get("range") is None:
-                await self._prepare_counter_blade_reaction(m, target_obj)
+            if is_player:
+                if not await self._prepare_counter_attack_reaction(m, target_obj):
+                    if atk_def.get("range") is None:
+                        await self._prepare_counter_blade_reaction(m, target_obj)
             m.pop("_monster_next_attack_damage_bonus", None)
             self._monster_note_attack_outcome(m, target_obj, atk_def, False, effective=False)
             return False  # errou
@@ -62390,6 +63206,16 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         usos por dia e a recarga configurados na ficha.
         """
         abilities = list(m.get("special_abilities", []))
+        if m.get("type") == "elemental_pedra_maior":
+            # As duas preparações são ações bônus independentes e acumulam:
+            # Brutalidade soma dano fixo, Golpe Devastador multiplica o golpe.
+            activated = False
+            for ability_id in ("brutalidade", "hero_warrior_golpe_devastador"):
+                ab = next((entry for entry in abilities if entry.get("id") == ability_id), None)
+                if ab and self._ativar_editor_ability(m, ab):
+                    activated = True
+            if activated:
+                return True
         # Prioriza a Canção; caso contrário as magias heroicas anteriores na
         # ficha fariam o Xamã gastar a oportunidade antes de cantá-la.
         abilities.sort(key=lambda ab: 0 if ab.get("source_id") == "cancao_heroica"
@@ -63369,24 +64195,20 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             passou, *_ = await self._testar_save_reagindo(
                 alvo, ability.get("save", "reflexos"),
                 int(ability.get("dc", 13) or 13), fonte=m)
-            bruto = roll_dice(ability.get("damage", "1d8"))
+            bruto = roll_dice(ability.get("damage", "2d8"))
             dano = self._apply_damage_types(
                 bruto // 2 if passou else bruto,
                 ability.get("damage_types", [DMG_PHYSICAL]), alvo)
             alvo["hp"] = max(0, alvo["hp"] - dano)  # sem graça: só monstro
-            if passou:
+            if not passou:
                 alvo["turbilhao_perde_movimento"] = True
-            else:
-                alvo["turbilhao_perde_acao"] = True
             await self._enviar_resultado_atordoamento(
                 alvo, T("quadro.o_turbilhao_do_elemental_de_ar_o_deixa_sem_f"),
                 T("quadro.1_turno"),
-                ([T("quadro.voce_perde_o_movimento_no_proximo_turno")] if passou
-                 else [T("quadro.voce_perde_a_proxima_acao"), T("quadro.duracao_ate_o_proximo_turno")]))
-            await self.gm_say(
-                T("narracao.sofre_do_turbilhao_e_perdera" if passou
-                  else "narracao.sofre_do_turbilhao_e_perdera_acao",
-                  alvo=nome_criatura(alvo), dano=dano))
+                ([T("quadro.voce_perde_o_movimento_no_proximo_turno")] if not passou else []))
+            await self.gm_say(T("narracao.sofre_do_turbilhao_e_perdera" if not passou
+                                else "narracao.resiste_ao_turbilhao",
+                                alvo=nome_criatura(alvo), dano=dano))
             if alvo["hp"] <= 0:
                 await self._monster_dies(alvo, m.get("id"))
         return True
@@ -66033,6 +66855,16 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         magia = GRIMORIO.get(sid)
         if not magia:
             return False
+        if sid == "senhor_das_aguas" and m.get("type") == "elemental_agua_maior":
+            # A IA e o painel do Mestre escolhem automaticamente Água Profunda
+            # para esta magia. Validar antes de debitar a recarga evita gastar
+            # o poder quando o centro estiver fora do mapa ou sem piso válido.
+            data = dict(data or {})
+            data.setdefault("terreno", "agua_profunda")
+            ok, preflight = self._senhor_das_aguas_preflight(m, magia, data)
+            if not ok:
+                return False
+            data["_senhor_das_aguas_preflight"] = preflight
         if sid == "visao_escuro" and not await self._alvo_visao_do_oculto(m, magia, data):
             return False
         if m.get("type") == "harpia" and sid == "comando" and not m.get("owner"):
@@ -66187,7 +67019,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 centro, n_alvos = self._monster_best_area_center(m, targets, magia)
                 # Magias de área devem justificar a ação; a exceção fica para
                 # Amaldiçoar do Xamã e magias de raio 0 (alvo único).
-                minimo = 1 if self._magia_de_lado_xama(m, sid) else 2
+                minimo = 1 if (self._magia_de_lado_xama(m, sid)
+                               or (m.get("type") == "elemental_fogo_maior"
+                                   and sid == "bola_fogo")) else 2
                 if magia.get("area_raio") and n_alvos < minimo:
                     continue
                 area_centers[sid] = centro
@@ -66532,10 +67366,78 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 return True
         return False
 
+    def _vortice_mareas_tiles_validos(self, elemental, targets):
+        """Escolhe até duas casas de água ocupadas, sem alterar o mapa-base."""
+        pos = elemental.get("pos")
+        if not isinstance(pos, (list, tuple)) or len(pos) < 2:
+            return [], None
+        x, y = int(pos[0]), int(pos[1])
+        material_origem = getattr(self, "materiais", {}).get((x, y))
+        if material_origem not in {"agua", "agua_profunda"}:
+            return [], None
+        ocupadas = set()
+        for alvo in targets or []:
+            obj = alvo.get("obj") if isinstance(alvo, dict) else alvo
+            if not obj or obj is elemental or obj.get("hp", obj.get("vida_atual", 0)) <= 0:
+                continue
+            apos = obj.get("pos")
+            if isinstance(apos, (list, tuple)) and len(apos) >= 2:
+                ocupadas.add((int(apos[0]), int(apos[1])))
+        alcance = 9
+        ancoras = [tile for tile in ocupadas
+                   if max(abs(tile[0]-x), abs(tile[1]-y)) <= alcance
+                   and getattr(self, "materiais", {}).get(tile) == material_origem
+                   and self._tem_linha_de_visao(pos, tile)]
+        if not ancoras:
+            return [], material_origem
+        ancoras.sort(key=lambda t: (max(abs(t[0]-x), abs(t[1]-y)), t[1], t[0]))
+        ax, ay = ancoras[0]
+        lado = 5 if material_origem == "agua_profunda" else 6
+        area = self._inverno_area_tiles(ax, ay, lado)
+        permitidas = [tile for tile in area
+                      if getattr(self, "materiais", {}).get((int(tile[0]), int(tile[1]))) == material_origem
+                      and (int(tile[0]), int(tile[1])) in ocupadas]
+        permitidas.sort(key=lambda t: (max(abs(int(t[0])-ax), abs(int(t[1])-ay)), int(t[1]), int(t[0])))
+        return [[int(t[0]), int(t[1])] for t in permitidas[:2]], material_origem
+
+    async def _usar_vortice_das_mareas(self, elemental, targets, dono=None):
+        tiles, material = self._vortice_mareas_tiles_validos(elemental, targets)
+        if not tiles:
+            return False
+        if dono is not None and self.round_num < int(dono.get("vortice_mareas_pronto_em", 0) or 0):
+            return False
+        if dono is None and elemental.get("vortice_mareas_usado_combate"):
+            return False
+        zone_id = f"vortice_mareas_{elemental.get('id')}_{self.round_num}"
+        dur = self._rolar_dado("1d4") + 4
+        redemoinho = "rodamoinho_profundo" if material == "agua_profunda" else "rodamoinho"
+        expira = self.round_num + dur
+        self._aplicar_camadas_terreno_inverno(tiles, redemoinho, zone_id,
+                                               permanente=False, expira_em=expira)
+        self.zonas_especiais.append({"id": zone_id, "tipo": "vortice_das_mares",
+            "ativa": True, "tiles": tiles, "material": material,
+            "duracao": dur, "expira_em": expira, "caster": elemental.get("id")})
+        if dono is not None:
+            dono["vortice_mareas_pronto_em"] = self.round_num + 20
+        else:
+            elemental["vortice_mareas_usado_combate"] = True
+        for alvo in self._alvos_no_inverno(tiles):
+            if redemoinho == "rodamoinho_profundo":
+                alvo.pop("_rodamoinho_profundo_ultima_pos", None)
+                await self._aplicar_rodamoinho_profundo_se_pisar(alvo)
+            else:
+                alvo.pop("_rodamoinho_ultima_pos", None)
+                await self._aplicar_rodamoinho_se_pisar(alvo)
+        await self.push_state()
+        return True
+
     async def _run_monster_ai(self, m, targets):
         """Despacha para a IA específica do monstro."""
         self._expirar_editor_ability_effect(m)
         if not targets:
+            return
+        if m.get("type") in {"elemental_agua", "elemental_agua_maior"} \
+                and await self._usar_vortice_das_mareas(m, targets):
             return
         if m.get("ai_type") == "cavalo_passivo":
             await self._ai_cavalo_passivo(m, targets)
@@ -66918,7 +67820,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 for item in alvos:
                     alvo = item["obj"]
                     passou, *_ = await self._testar_save_reagindo(alvo, "reflexos", int(turbilhao.get("dc", 13)), fonte=m)
-                    bruto = roll_dice(turbilhao.get("damage", "1d8"))
+                    bruto = roll_dice(turbilhao.get("damage", "2d8"))
                     dano = self._apply_damage_types(bruto // 2 if passou else bruto, [DMG_PHYSICAL], alvo)
                     if item.get("kind") == "animado":
                         alvo["vida_atual"] = max(0, alvo.get("vida_atual", 0) - dano)
@@ -66927,17 +67829,14 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                                       m.get("id"))
                     else:
                         alvo["hp"] = max(0, alvo.get("hp", 0) - dano)  # sem graça: só monstro
-                    if passou:
+                    if not passou:
                         alvo["turbilhao_perde_movimento"] = True
-                    else:
-                        alvo["turbilhao_perde_acao"] = True
                     await self._enviar_resultado_atordoamento(
                         alvo, T("quadro.o_turbilhao_do_elemental_de_ar_o_deixa_sem_f"), T("quadro.1_turno"),
-                        ([T("quadro.voce_perde_o_movimento_no_proximo_turno")] if passou
-                         else [T("quadro.voce_perde_a_proxima_acao"), T("quadro.duracao_ate_o_proximo_turno")]),
+                        ([T("quadro.voce_perde_o_movimento_no_proximo_turno")] if not passou else []),
                     )
-                    await self.gm_say(T("narracao.sofre_do_turbilhao_e_perdera" if passou
-                                        else "narracao.sofre_do_turbilhao_e_perdera_acao",
+                    await self.gm_say(T("narracao.sofre_do_turbilhao_e_perdera" if not passou
+                                        else "narracao.resiste_ao_turbilhao",
                                         alvo=nome_criatura(alvo), dano=dano))
                     if item.get("kind") == "animado":
                         if alvo.get("vida_atual", 0) <= 0:
@@ -68296,11 +69195,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 else:
                     await self.gm_say(
                         T("narracao.ataca_d20_vs_ca_errou_2", monstro=nome_criatura(m), tgt_name=nome_criatura(target), roll=roll, m_atk=m_atk, total=total, effective_ac=effective_ac))
-                    if is_player and target.get("contra_ataque_ate", 0) >= self.round_num \
-                       and self._arma_contra_ataque_ok(target) and self._alvo_no_alcance_arma(target, m):
-                        await self._ataque_basico_reativo(target, m)
-                    elif is_player:
-                        await self._prepare_counter_blade_reaction(m, tobj)
+                    if is_player:
+                        if not await self._prepare_counter_attack_reaction(m, tobj):
+                            await self._prepare_counter_blade_reaction(m, tobj)
                 await self._verso_ferino(m)
             else:
                 # Move em direÃ§Ã£o ao alvo â€” cardinal, sem empilhar (monstros/jogadores/animados)
@@ -69009,8 +69906,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if not force and p.get("regen_ressurge") and p.get("regen_pool", 0) > 0:
             visual_id = p.get("regen_visual_id")
             p["hp"] = 1
-            p["fome"] = max(0, p.get("fome", 0) - 3)
-            p["sede"] = max(0, p.get("sede", 0) - 3)
+            if not self._olho_arveluz_equipado(p):
+                p["fome"] = max(0, p.get("fome", 0) - 3)
+                p["sede"] = max(0, p.get("sede", 0) - 3)
             if visual_id:
                 await self.broadcast({
                     "type": "spell_animation", "spell_id": "regeneracao", "phase": "revive",
@@ -69073,12 +69971,17 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         p["vinculos_malditos_dor"] = []
         # Registro separado dos cadáveres de monstros: a lápide aparece no
         # tabuleiro, mas nunca pode ser selecionada por Animar Mortos.
+        grave_pos = list(p.get("pos", [0, 0]))
+        if len(grave_pos) >= 2:
+            self.explored.add((int(grave_pos[0]), int(grave_pos[1])))
         self.hero_corpses[p["id"]] = {
             "id": f"hero:{p['id']}",
             "hero_id": p["id"],
             "nome": p.get("name", p["id"]),
-            "pos": list(p.get("pos", [0, 0])),
+            "pos": grave_pos,
             "icone": "🪦",
+            "emoji": p.get("emoji", "🪦"),
+            "color": p.get("color", "#9877aa"),
         }
         # Depois de alive=False, de propósito: assim o próprio morto está fora do
         # laço pela guarda `not q.get("alive")` E pela guarda `q is morto`.
@@ -69098,7 +70001,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 T("quadro.um_aliado_pode_traze_lo_de_volta_com_ressurr"),
             ],
         })
-        await self.gm_say(T("narracao.foi_derrotado_os_companheiros_devem_cont", heroi=p['name']))
+        await self.gm_say(T("narracao.heroi_morreu_localizado", heroi=p['name'],
+                            x=int(grave_pos[0]) + 1, y=int(grave_pos[1]) + 1))
 
         # Bardo incapacitado: a CanÃ§Ã£o Heroica cessa e os aliados perdem os buffs.
         if p.get("cancao_ativa"):
@@ -72855,6 +73759,9 @@ async def handler(ws):
                 elif t == "use_shadow_cloak":
                     if room: await room._rodar_ate_pergunta(room.handle_use_shadow_cloak(pid, msg))
 
+                elif t == "use_invisibility_ring":
+                    if room: await room.handle_use_invisibility_ring(pid, msg)
+
                 elif t == "use_runic_armor":
                     if room: await room._rodar_ate_pergunta(room.handle_use_runic_armor(pid, msg))
 
@@ -74409,6 +75316,8 @@ def _validate_custom_monster(raw):
         "visao_escuro": bool(raw.get("visao_escuro")),
         "base_attack_bonus": _monster_int(raw.get("base_attack_bonus", 0), 0, -20, 30),
         "caster_level": _monster_int(raw.get("caster_level", 1), 1, 1, 20),
+        "monster_spell_dc": (_monster_int(raw.get("monster_spell_dc"), 15, 1, 50)
+                              if raw.get("monster_spell_dc") is not None else None),
         "str_": str_score, "dex": dex_score, "con_": con_score, "int_": int_score,
         "fort_base": fort_base, "ref_base": ref_base, "will_base": will_base,
         "fort": fort_base + con_mod, "ref_": ref_base + dex_mod, "will": will_base + int_mod,
@@ -74919,6 +75828,7 @@ def _validate_custom_accessory(raw):
         "id": iid, "name": name,
         "emoji": str(raw.get("emoji") or ("👢" if kind == "boots" else "💍"))[:8],
         "item_type": kind, "kind": kind, "item_slot": kind, "custom": True,
+        "icon": f"assets/itens/{iid}.png",
         "bonuses": bonuses,
         "granted_ability": (str(raw["granted_ability"])
                             if _granted_ability_valida(raw.get("granted_ability")) else None),
@@ -75258,6 +76168,7 @@ def _custom_accessory_inventory_dict(item):
     anéis nativos). Efeito só via bonuses (sem effect/value escalar)."""
     inv = {"id": item["id"], "name": item["name"], "emoji": item["emoji"],
            "item_slot": item["item_slot"], "kind": item["kind"], "custom": True,
+           "icon": item.get("icon") or f"assets/itens/{item['id']}.png",
            "price": item["price"], "bonuses": [dict(b) for b in item["bonuses"]],
            "granted_ability": item["granted_ability"], "maldicao_id": item.get("maldicao_id"),
            "maldicao_prende": bool(item.get("maldicao_prende"))}

@@ -73,6 +73,12 @@ class UmPorClerigo(unittest.TestCase):
 
 
 class DefesaSegueAFicha(unittest.TestCase):
+    def test_elemental_fogo_tem_ajuste_moderado_de_pv_e_ca(self):
+        ficha = next(d for d in S.MONSTER_DEFS if d["type"] == "elemental_fogo")
+        self.assertEqual((ficha["hp"], ficha["ac"]), (36, 14))
+        r, p, a, alvo = sala("fogo")
+        self.assertEqual((a["vida_max"], a["ca"]), (36, 14))
+
     def apanha(self, tipo, dano=10, categoria="contundente"):
         r, p, a, alvo = sala(tipo)
         a["altura"] = 0        # no chão: o golpe corpo a corpo alcança
@@ -90,8 +96,13 @@ class DefesaSegueAFicha(unittest.TestCase):
     def test_pedra_contundente_ignora_reducao(self):
         self.assertEqual(self.apanha("pedra"), 12)
 
-    def test_gelo_reduz_so_uma_vez(self):
-        self.assertEqual(self.apanha("gelo"), 5)     # -3 físico, -2 núcleo frio
+    def test_gelo_reduz_apenas_3_dano_fisico(self):
+        self.assertEqual(self.apanha("gelo"), 7)     # só -3 físico
+
+    def test_gelo_nao_reduz_dano_eletrico_e_mantem_fraqueza_a_fogo(self):
+        r, p, a, alvo = sala("gelo")
+        self.assertEqual(r._apply_damage_types(10, [S.DMG_LIGHTNING], a), 10)
+        self.assertEqual(r._apply_damage_types(10, [S.DMG_FIRE], a), 15)
 
     def test_ar_conjurado_sofre_metade_do_fisico(self):
         self.assertEqual(self.apanha("ar"), 5)
@@ -99,6 +110,12 @@ class DefesaSegueAFicha(unittest.TestCase):
         self.assertIn("physical", ficha["immunities"], "o monstro inimigo continua imune")
         r, p, a, alvo = sala("ar")
         self.assertIn("paralisia", a["immunities"])
+
+    def test_elemental_ar_tem_movimento_9_no_bestiario_e_conjurado(self):
+        ficha = next(d for d in S.MONSTER_DEFS if d["type"] == "elemental_ar")
+        self.assertEqual((ficha["movement"], ficha.get("movement_exception")), (9, True))
+        r, p, a, alvo = sala("ar")
+        self.assertEqual((a["movement"], a["movimento"], a["moves_left"]), (9, 9, 9))
 
     def test_ar_voa_baixo_e_o_corpo_a_corpo_alcanca(self):
         r, p, a, alvo = sala("ar")
@@ -115,6 +132,46 @@ class DefesaSegueAFicha(unittest.TestCase):
 
 
 class EfeitosDeAcertoEmMonstro(unittest.TestCase):
+    def _atacar_com_chance_de_queimar(self, valor_chance, kind="monster"):
+        r, p, a, alvo = sala("fogo")
+        a["altura"] = 0
+        if kind == "player":
+            alvo = p
+            alvo.update(pos=[4, 5], ac=1, hp=999, max_hp=999)
+        atk = a["attacks"][0]
+        original = S.random.randint
+
+        def rolar(minimo, maximo):
+            if maximo == 20: return 10  # acerta
+            if maximo == 100: return valor_chance
+            if maximo == 10: return 4    # dano do ataque
+            if maximo == 4: return 3     # duração das chamas
+            return minimo
+
+        S.random.randint = rolar
+        try:
+            run(r._execute_one_monster_attack(
+                a, atk, {"kind": kind, "obj": alvo}))
+        finally:
+            S.random.randint = original
+        return alvo
+
+    def test_elemental_fogo_tem_25_porcento_de_chance_de_atear_fogo(self):
+        ficha = next(d for d in S.MONSTER_DEFS if d["type"] == "elemental_fogo")
+        chama = next(a for a in ficha["attacks"] if a["name"] == "Chama")
+        self.assertEqual(chama.get("fire_burn_chance"), 25)
+        alvo = self._atacar_com_chance_de_queimar(25)
+        self.assertEqual(alvo.get("em_chamas_rodadas"), 3)
+        self.assertTrue(alvo.get("chamas_agua_apaga"))
+
+    def test_elemental_fogo_nao_ateia_fogo_quando_falha_a_chance(self):
+        alvo = self._atacar_com_chance_de_queimar(26)
+        self.assertEqual(alvo.get("em_chamas_rodadas", 0), 0)
+
+    def test_elemental_fogo_tambem_pode_atear_fogo_em_heroi(self):
+        alvo = self._atacar_com_chance_de_queimar(25, kind="player")
+        self.assertEqual(alvo.get("em_chamas_rodadas"), 3)
+
     def test_gelo_reduz_movimento_e_acumula(self):
         r, p, a, alvo = sala("gelo")
         mov = alvo["movement"]
@@ -216,6 +273,40 @@ class Altura(unittest.TestCase):
         a["moves_left"] = 0
         run(r.handle_alterar_altura("c", 1, animado_id=a["id"]))
         self.assertEqual(a["altura"], 1)
+
+
+class TurbilhaoAtualizado(unittest.TestCase):
+    def executar(self, save_passou):
+        r, p, a, alvo = sala("ar")
+        alvo["hp"] = alvo["max_hp"] = 999
+        segundo = S.make_monster(next(d for d in S.MONSTER_DEFS if d["type"] == "ogro_clava"), r.rooms[0])
+        segundo.update(pos=[5, 5], hp=999, max_hp=999, ac=1, room_id=0,
+                       alertado=True, size=[1, 1], porte="medio",
+                       resistances=[], weaknesses=[], immunities=[])
+        r.monsters[segundo["id"]] = segundo
+        ability = next(ab for ab in a["special_abilities"] if ab["id"] == "turbilhao")
+        self.assertEqual((ability["damage"], ability["radius"], ability["dc"]), ("2d8", 1, 13))
+        r._testar_save = lambda *args, **kwargs: (save_passou, 10, 0, 10)
+        old_roll = S.roll_dice
+        S.roll_dice = lambda expr: 8 if expr == "2d8" else old_roll(expr)
+        try:
+            run(r._usar_turbilhao_controlado(
+                a, ability, {"kind": "monster", "obj": alvo}))
+        finally:
+            S.roll_dice = old_roll
+        return alvo, segundo
+
+    def test_falha_sofre_dano_total_e_perde_movimento(self):
+        for alvo in self.executar(False):
+            self.assertEqual(alvo["hp"], 991)
+            self.assertTrue(alvo.get("turbilhao_perde_movimento"))
+            self.assertFalse(alvo.get("turbilhao_perde_acao"))
+
+    def test_sucesso_sofre_metade_e_mantem_movimento(self):
+        for alvo in self.executar(True):
+            self.assertEqual(alvo["hp"], 995)
+            self.assertFalse(alvo.get("turbilhao_perde_movimento"))
+            self.assertFalse(alvo.get("turbilhao_perde_acao"))
 
 
 if __name__ == "__main__":

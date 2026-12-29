@@ -557,6 +557,7 @@
       "veneno_dor_escarlate",
       "veneno_ardonia_negra",
       "elixir",
+      "elixir_da_furia",
       "antidote",
       "vela_escuridao",
       "ring_str",
@@ -669,7 +670,6 @@
       "grimorio_clarividencia",
       "grimorio_barreira_arcana",
       "grimorio_contramagica",
-      "grimorio_erguer_esqueletos",
       "bola_cristal_clarividencia",
       "vela_reveladora",
       "lampada_vigilia_arcana",
@@ -729,12 +729,14 @@
       "botas_mira_mortal_superior",
       "botas_luz_vigilante",
       "botas_guarda_radiante",
-      "manto_horda_funebre",
-      "manto_horda_funebre_superior",
       "talisma_transcendencia_forca",
       "talisma_transcendencia_destreza",
       "talisma_transcendencia_inteligencia",
-      "talisma_transcendencia_constituicao"
+      "talisma_transcendencia_constituicao",
+      "anel_invisibilidade",
+      "veneno_medusa",
+      "veneno_liana_negra",
+      "grimorio_erguer_esqueletos"
     ],
     "templo": [
       "cirio_maior_alva",
@@ -768,7 +770,10 @@
       "pocao_voo",
       "full_heal",
       "bless",
-      "cleanse"
+      "cleanse",
+      "cetro_da_bencao",
+      "cetro_raio_divino",
+      "cetro_protecao_elemental"
     ],
     "taverna": [
       "refeicao_simples",
@@ -1354,6 +1359,7 @@
       "veneno_dor_escarlate",
       "veneno_ardonia_negra",
       "elixir",
+      "elixir_da_furia",
       "antidote",
       "oleo_dissolvente",
       "elixir_depurativo",
@@ -1466,7 +1472,6 @@
       "grimorio_clarividencia",
       "grimorio_barreira_arcana",
       "grimorio_contramagica",
-      "grimorio_erguer_esqueletos",
       "bola_cristal_clarividencia",
       "vela_reveladora",
       "lampada_vigilia_arcana",
@@ -1526,12 +1531,14 @@
       "botas_mira_mortal_superior",
       "botas_luz_vigilante",
       "botas_guarda_radiante",
-      "manto_horda_funebre",
-      "manto_horda_funebre_superior",
       "talisma_transcendencia_forca",
       "talisma_transcendencia_destreza",
       "talisma_transcendencia_inteligencia",
-      "talisma_transcendencia_constituicao"
+      "talisma_transcendencia_constituicao",
+      "anel_invisibilidade",
+      "veneno_medusa",
+      "veneno_liana_negra",
+      "grimorio_erguer_esqueletos"
     ],
     "templo": [
       "cirio_maior_alva",
@@ -1565,7 +1572,10 @@
       "pocao_voo",
       "full_heal",
       "bless",
-      "cleanse"
+      "cleanse",
+      "cetro_da_bencao",
+      "cetro_raio_divino",
+      "cetro_protecao_elemental"
     ],
     "taverna": [
       "refeicao_simples",
@@ -2151,6 +2161,7 @@
       "veneno_dor_escarlate",
       "veneno_ardonia_negra",
       "elixir",
+      "elixir_da_furia",
       "antidote",
       "oleo_dissolvente",
       "elixir_depurativo",
@@ -2263,7 +2274,6 @@
       "grimorio_clarividencia",
       "grimorio_barreira_arcana",
       "grimorio_contramagica",
-      "grimorio_erguer_esqueletos",
       "bola_cristal_clarividencia",
       "vela_reveladora",
       "lampada_vigilia_arcana",
@@ -2323,12 +2333,14 @@
       "botas_mira_mortal_superior",
       "botas_luz_vigilante",
       "botas_guarda_radiante",
-      "manto_horda_funebre",
-      "manto_horda_funebre_superior",
       "talisma_transcendencia_forca",
       "talisma_transcendencia_destreza",
       "talisma_transcendencia_inteligencia",
-      "talisma_transcendencia_constituicao"
+      "talisma_transcendencia_constituicao",
+      "anel_invisibilidade",
+      "veneno_medusa",
+      "veneno_liana_negra",
+      "grimorio_erguer_esqueletos"
     ],
     "templo": [
       "cirio_maior_alva",
@@ -2362,7 +2374,10 @@
       "pocao_voo",
       "full_heal",
       "bless",
-      "cleanse"
+      "cleanse",
+      "cetro_da_bencao",
+      "cetro_raio_divino",
+      "cetro_protecao_elemental"
     ],
     "taverna": [
       "refeicao_simples",
@@ -2948,6 +2963,7 @@
       "veneno_dor_escarlate",
       "veneno_ardonia_negra",
       "elixir",
+      "elixir_da_furia",
       "antidote",
       "oleo_dissolvente",
       "elixir_depurativo",
@@ -3060,7 +3076,6 @@
       "grimorio_clarividencia",
       "grimorio_barreira_arcana",
       "grimorio_contramagica",
-      "grimorio_erguer_esqueletos",
       "bola_cristal_clarividencia",
       "vela_reveladora",
       "lampada_vigilia_arcana",
@@ -3120,12 +3135,14 @@
       "botas_mira_mortal_superior",
       "botas_luz_vigilante",
       "botas_guarda_radiante",
-      "manto_horda_funebre",
-      "manto_horda_funebre_superior",
       "talisma_transcendencia_forca",
       "talisma_transcendencia_destreza",
       "talisma_transcendencia_inteligencia",
-      "talisma_transcendencia_constituicao"
+      "talisma_transcendencia_constituicao",
+      "anel_invisibilidade",
+      "veneno_medusa",
+      "veneno_liana_negra",
+      "grimorio_erguer_esqueletos"
     ],
     "templo": [
       "cirio_maior_alva",
@@ -3159,7 +3176,10 @@
       "pocao_voo",
       "full_heal",
       "bless",
-      "cleanse"
+      "cleanse",
+      "cetro_da_bencao",
+      "cetro_raio_divino",
+      "cetro_protecao_elemental"
     ],
     "taverna": [
       "refeicao_simples",
@@ -3776,7 +3796,6 @@
       "grimorio_clarividencia",
       "grimorio_barreira_arcana",
       "grimorio_contramagica",
-      "grimorio_erguer_esqueletos",
       "ignus_fatus",
       "fata_morgana",
       "pocao_invisibilidade",
@@ -3791,6 +3810,7 @@
       "pocao_resistencia_sagrado",
       "pocao_barreira_arcana",
       "elixir_cavalo_ferro",
+      "elixir_da_furia",
       "regeneration_potion",
       "moeda_da_sorte",
       "anel_protecao",
@@ -3863,12 +3883,14 @@
       "botas_mira_mortal_superior",
       "botas_luz_vigilante",
       "botas_guarda_radiante",
-      "manto_horda_funebre",
-      "manto_horda_funebre_superior",
       "talisma_transcendencia_forca",
       "talisma_transcendencia_destreza",
       "talisma_transcendencia_inteligencia",
-      "talisma_transcendencia_constituicao"
+      "talisma_transcendencia_constituicao",
+      "anel_invisibilidade",
+      "veneno_medusa",
+      "veneno_liana_negra",
+      "grimorio_erguer_esqueletos"
     ]
   },
   "porto_saledo": {
@@ -4480,7 +4502,10 @@
       "pocao_voo",
       "full_heal",
       "bless",
-      "cleanse"
+      "cleanse",
+      "cetro_da_bencao",
+      "cetro_raio_divino",
+      "cetro_protecao_elemental"
     ],
     "mercador": [
       "botas_investida",
@@ -4488,6 +4513,7 @@
       "veneno_dor_escarlate",
       "veneno_ardonia_negra",
       "elixir",
+      "elixir_da_furia",
       "antidote",
       "vela_escuridao",
       "ring_str",
@@ -4600,7 +4626,6 @@
       "grimorio_clarividencia",
       "grimorio_barreira_arcana",
       "grimorio_contramagica",
-      "grimorio_erguer_esqueletos",
       "bola_cristal_clarividencia",
       "vela_reveladora",
       "lampada_vigilia_arcana",
@@ -4660,12 +4685,14 @@
       "botas_mira_mortal_superior",
       "botas_luz_vigilante",
       "botas_guarda_radiante",
-      "manto_horda_funebre",
-      "manto_horda_funebre_superior",
       "talisma_transcendencia_forca",
       "talisma_transcendencia_destreza",
       "talisma_transcendencia_inteligencia",
-      "talisma_transcendencia_constituicao"
+      "talisma_transcendencia_constituicao",
+      "anel_invisibilidade",
+      "veneno_medusa",
+      "veneno_liana_negra",
+      "grimorio_erguer_esqueletos"
     ],
     "arcanus": [
       "health_potion",
@@ -4697,6 +4724,13 @@
       "grimorio_invisibilidade",
       "grimorio_visao_escuro",
       "grimorio_jato_ar",
+      "varinha_vento_cativo",
+      "varinha_chamas_errantes",
+      "varinha_raio_ricocheteante",
+      "varinha_sono_profundo",
+      "cetro_ordem_divina",
+      "varinha_egide_arcana",
+      "varinha_pavor",
       "grimorio_erguer_guerreiros_osseos",
       "grimorio_erguer_colosso_osseo"
     ]
@@ -4708,6 +4742,7 @@
       "veneno_dor_escarlate",
       "veneno_ardonia_negra",
       "elixir",
+      "elixir_da_furia",
       "antidote",
       "vela_escuridao",
       "ring_str",
@@ -4820,7 +4855,6 @@
       "grimorio_clarividencia",
       "grimorio_barreira_arcana",
       "grimorio_contramagica",
-      "grimorio_erguer_esqueletos",
       "bola_cristal_clarividencia",
       "vela_reveladora",
       "lampada_vigilia_arcana",
@@ -4880,12 +4914,14 @@
       "botas_mira_mortal_superior",
       "botas_luz_vigilante",
       "botas_guarda_radiante",
-      "manto_horda_funebre",
-      "manto_horda_funebre_superior",
       "talisma_transcendencia_forca",
       "talisma_transcendencia_destreza",
       "talisma_transcendencia_inteligencia",
-      "talisma_transcendencia_constituicao"
+      "talisma_transcendencia_constituicao",
+      "anel_invisibilidade",
+      "veneno_medusa",
+      "veneno_liana_negra",
+      "grimorio_erguer_esqueletos"
     ],
     "templo": [
       "cirio_maior_alva",
@@ -4919,7 +4955,10 @@
       "pocao_voo",
       "full_heal",
       "bless",
-      "cleanse"
+      "cleanse",
+      "cetro_da_bencao",
+      "cetro_raio_divino",
+      "cetro_protecao_elemental"
     ],
     "ferreiro_weapon": [
       "dagger",
@@ -5505,6 +5544,7 @@
       "veneno_dor_escarlate",
       "veneno_ardonia_negra",
       "elixir",
+      "elixir_da_furia",
       "antidote",
       "vela_escuridao",
       "ring_str",
@@ -5617,7 +5657,6 @@
       "grimorio_clarividencia",
       "grimorio_barreira_arcana",
       "grimorio_contramagica",
-      "grimorio_erguer_esqueletos",
       "bola_cristal_clarividencia",
       "vela_reveladora",
       "lampada_vigilia_arcana",
@@ -5677,12 +5716,14 @@
       "botas_mira_mortal_superior",
       "botas_luz_vigilante",
       "botas_guarda_radiante",
-      "manto_horda_funebre",
-      "manto_horda_funebre_superior",
       "talisma_transcendencia_forca",
       "talisma_transcendencia_destreza",
       "talisma_transcendencia_inteligencia",
-      "talisma_transcendencia_constituicao"
+      "talisma_transcendencia_constituicao",
+      "anel_invisibilidade",
+      "veneno_medusa",
+      "veneno_liana_negra",
+      "grimorio_erguer_esqueletos"
     ],
     "templo": [
       "cirio_maior_alva",
@@ -5716,7 +5757,10 @@
       "pocao_voo",
       "full_heal",
       "bless",
-      "cleanse"
+      "cleanse",
+      "cetro_da_bencao",
+      "cetro_raio_divino",
+      "cetro_protecao_elemental"
     ],
     "ferreiro_weapon": [
       "dagger",

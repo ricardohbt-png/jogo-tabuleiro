@@ -425,6 +425,7 @@ document.body.innerHTML = `
       <span class="round-badge" id="round-badge" data-i18n="ui.hud.turno_1">Turno 1</span>
       <span class="turn-badge" id="turn-badge">—</span>
       <span class="turn-badge" id="turn-timer-badge" style="display:none">⏳ 30s</span>
+      <button id="btn-hero-graves" type="button" onclick="openHeroGraves()" data-gamepad-action="activate" aria-haspopup="dialog" aria-controls="hero-graves-dialog" title="Lápides dos heróis" style="display:none">🪦 <span id="hero-graves-count">0</span></button>
       <div id="view-3d-ctrls">
         <span id="orbit-hint" data-i18n-html="ui.hud.orbit_hint">🖱 esq: orbitar &nbsp;·&nbsp; dir: pan &nbsp;·&nbsp; scroll: zoom</span>
         <button id="btn-altura" onclick="toggleMouseAltitudeMode()" data-i18n-title="ui.hud.altura_ativar_title" title="Mantenha o botão direito pressionado e use o scroll para alterar a altura" aria-pressed="false" style="display:none">↕ Altura</button>
@@ -896,6 +897,7 @@ const DECOR_GLB_TYPES = {
   coluna: 'assets/objetos/coluna.glb',
   arvore: 'assets/objetos/arvore.glb',
   arvore_grande: 'assets/objetos/arvore.glb',
+  arvore_folhas_secas: 'assets/objetos/arvore_folhas_secas.glb',
   arvore_seca: 'assets/objetos/arvore_seca.glb',
   // Entrada de caverna: arte 2D no editor e modelo GLB no tabuleiro 3D.
   caverna: 'assets/objetos/caverna.glb',
@@ -3576,9 +3578,9 @@ function openShop(pointId, type, sceneOverride){
     : shopId==='mercador'
     ? GS.ABAS_MERCADOR
     : shopId==='arcanus'
-    ? ['grimorios','consumiveis','pergaminhos']
+    ? ['grimorios','consumiveis','pergaminhos','varinhas','cetros']
     : shopId==='templo'
-    ? ['pocoes','equipamentos','outros_itens','servicos']
+    ? ['pocoes','equipamentos','outros_itens','servicos','cetros']
     : shopId==='taverna'
     ? ['alimentos']
     : []).map(k => t('ui.loja.aba.' + k));
@@ -3893,17 +3895,20 @@ function _renderShopItems(){
     const idAba=GS.ABAS_MERCADOR[aba];
     items=(shops.mercador||[]).filter(item=>GS.abaMercadorDoItem(item)===idAba);
   } else if(GS.activeShop==='arcanus') {
-    const idAba=['grimorios','consumiveis','pergaminhos'][aba];
+    const idAba=['grimorios','consumiveis','pergaminhos','varinhas','cetros'][aba];
     items=(shops.arcanus||[]).filter(item=>GS.abaMercadorDoItem(item)===idAba);
   } else if(GS.activeShop==='templo') {
     const temploItems=shops.templo||[];
     const servicos=new Set(['full_heal','bless','cleanse']);
+    const cetro=item=>!!item.cetro;
     const equipavel=item=>!!item.item_slot && item.item_slot!=='bag';
-    const categoria=['pocoes','equipamentos','outros_itens','servicos'][aba];
+    const categoria=['pocoes','equipamentos','outros_itens','servicos','cetros'][aba];
     items=categoria==='pocoes'
       ? temploItems.filter(item=>item.item_type==='potion')
+      : categoria==='cetros'
+        ? temploItems.filter(cetro)
       : categoria==='equipamentos'
-        ? temploItems.filter(equipavel)
+        ? temploItems.filter(item=>equipavel(item)&&!cetro(item))
         : categoria==='servicos'
           ? temploItems.filter(item=>servicos.has(item.effect))
           : temploItems.filter(item=>!servicos.has(item.effect)
@@ -7989,6 +7994,77 @@ function _scrollMapToTile(pos){
   if(!wrap || !canvas || !pos) return;
   wrap.scrollLeft = canvas.offsetLeft + (pos[0] + .5) * CELL - wrap.clientWidth / 2;
   wrap.scrollTop = canvas.offsetTop + (pos[1] + .5) * CELL - wrap.clientHeight / 2;
+}
+
+function _heroGravesFromState(state=GS.gameState){
+  return (state?.hero_corpses || []).filter(c=>Array.isArray(c.pos) && c.pos.length >= 2
+    && Number.isFinite(c.pos[0]) && Number.isFinite(c.pos[1]));
+}
+
+function _syncHeroGravesUI(state=GS.gameState){
+  const graves = _heroGravesFromState(state);
+  const button = $('btn-hero-graves');
+  const count = $('hero-graves-count');
+  if(button){
+    button.style.display = graves.length ? 'inline-flex' : 'none';
+    button.setAttribute('aria-label', t('ui.lapides.titulo_com_contagem', {n: graves.length}));
+    button.title = t('ui.lapides.titulo_com_contagem', {n: graves.length});
+  }
+  if(count) count.textContent = String(graves.length);
+  const dialog = $('hero-graves-dialog');
+  if(dialog?.open) _renderHeroGravesDialog(dialog, graves);
+}
+
+function _renderHeroGravesDialog(dialog, graves=_heroGravesFromState()){
+  const list = dialog.querySelector('[data-graves-list]');
+  if(!list) return;
+  list.replaceChildren();
+  if(!graves.length){
+    const empty = document.createElement('p');
+    empty.textContent = t('ui.lapides.vazio');
+    list.append(empty);
+    return;
+  }
+  graves.forEach((grave, index)=>{
+    const row = document.createElement('div');
+    row.className = 'hero-grave-row';
+    const label = document.createElement('div');
+    label.className = 'hero-grave-label';
+    label.style.borderLeftColor = /^#[0-9a-f]{6}$/i.test(grave.color || '') ? grave.color : '#9877aa';
+    const name = document.createElement('strong');
+    name.textContent = `${grave.emoji || '🪦'} ${grave.nome || t('ui.tabuleiro.heroi_derrotado')}`;
+    const location = document.createElement('span');
+    location.textContent = t('ui.lapides.local', {x: grave.pos[0] + 1, y: grave.pos[1] + 1});
+    label.append(name, location);
+    const center = document.createElement('button');
+    center.type = 'button';
+    center.dataset.gamepadAction = 'activate';
+    center.textContent = t('ui.lapides.centralizar');
+    center.setAttribute('aria-label', t('ui.lapides.centralizar_heroi', {heroi: grave.nome || t('ui.tabuleiro.heroi_derrotado')}));
+    center.onclick = () => {
+      dialog.close();
+      if(mode3D && g3) centralizarCamera3DNoPeao(grave.pos);
+      else _scrollMapToTile(grave.pos);
+    };
+    row.append(label, center);
+    list.append(row);
+  });
+}
+
+function openHeroGraves(){
+  let dialog = $('hero-graves-dialog');
+  if(!dialog){
+    dialog = document.createElement('dialog');
+    dialog.id = 'hero-graves-dialog';
+    dialog.setAttribute('aria-labelledby', 'hero-graves-title');
+    dialog.style.cssText = 'width:min(440px,calc(100vw - 32px));max-height:80vh;padding:0;border:1px solid #80638d;border-radius:12px;background:#1c1822;color:#f4edf7;box-shadow:0 18px 60px #000b;';
+    dialog.innerHTML = `<div style="padding:18px 20px"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 id="hero-graves-title" style="margin:0;font-size:1.15rem">${t('ui.lapides.titulo')}</h2><button type="button" data-graves-close data-gamepad-action="activate" aria-label="${t('ui.lapides.fechar')}">✕</button></div><p style="color:#c8bacd;margin:8px 0 14px">${t('ui.lapides.instrucao')}</p><div data-graves-list></div></div>`;
+    dialog.querySelector('[data-graves-close]').onclick = () => dialog.close();
+    dialog.addEventListener('click', e=>{ if(e.target === dialog) dialog.close(); });
+    document.body.append(dialog);
+  }
+  _renderHeroGravesDialog(dialog);
+  if(!dialog.open) dialog.showModal();
 }
 
 // ══ SPRITE ENGINE ══════════════════════════════════════════════════════════
@@ -14398,6 +14474,7 @@ function _desenharVelaTrapMarkers2D(ctx, state, exploredSet){
 
 function renderMap(state){
   if(!state.tiles) return;
+  _syncHeroGravesUI(state);
   state = _estadoComMortosVisuais(state);
   if(!mode3D) _ensureCancaoHeroicaAura2D(state);
   if(!mode3D) _ensureEcosDolorososAura2D(state);
@@ -15168,11 +15245,17 @@ function renderMap(state){
 
   // Lápides dos heróis derrotados. O registro é separado dos cadáveres de
   // monstros, pois a Ressurreição remove esta marca antes de devolver o peão.
-  for(const c of (state.hero_corpses||[])){
-    const [cxp,cyp] = c.pos || [];
-    if(!Number.isFinite(cxp) || !Number.isFinite(cyp) || !visionSet.has(`${cxp},${cyp}`)) continue;
+  const graveGroups = new Map();
+  for(const c of _heroGravesFromState(state)){
+    const key = `${c.pos[0]},${c.pos[1]}`;
+    if(!graveGroups.has(key)) graveGroups.set(key, []);
+    graveGroups.get(key).push(c);
+  }
+  for(const graves of graveGroups.values()) graves.forEach((c, graveIndex)=>{
+    const [cxp,cyp] = c.pos;
     const img = _getObjeto2DImg('lapide.png');
-    const cx = cxp*CELL + CELL/2;
+    const spread = Math.min(CELL*.22, CELL*.75/Math.max(1,graves.length));
+    const cx = cxp*CELL + CELL/2 + (graveIndex-(graves.length-1)/2)*spread*2;
     const baseY = cyp*CELL + CELL*0.90;
     ctx.save();
     if(img && img.complete && img.naturalWidth){
@@ -15186,8 +15269,17 @@ function renderMap(state){
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(c.icone || '🪦', cx, cyp*CELL + CELL/2);
     }
+    ctx.fillStyle = /^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color : '#d7b6e8';
+    ctx.strokeStyle = '#17121c';
+    ctx.lineWidth = Math.max(2, CELL*.055);
+    ctx.font = `bold ${Math.max(9,Math.round(CELL*.16))}px sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const name = String(c.nome || t('ui.tabuleiro.heroi_derrotado'));
+    const label = name.length > 14 ? `${name.slice(0,13)}…` : name;
+    ctx.strokeText(label, cx, cyp*CELL + CELL*.13, CELL*.95);
+    ctx.fillText(label, cx, cyp*CELL + CELL*.13, CELL*.95);
     ctx.restore();
-  }
+  });
 
   // ── Reféns (Fase 3): cativo (acorrentado) vs. seguindo; barra de HP ──────
   for(const _pris of GS.refensNoMapa(state)){
@@ -24937,6 +25029,387 @@ function _usarBastaoInverno(magiaId) {
 }
 window._usarBastaoInverno = _usarBastaoInverno;
 
+function _renderAcaoVarinhaVento(heroi) {
+  const gear = heroi?.gear || {};
+  const item = [gear.item1, gear.item2].find(i => i?.id === 'varinha_vento_cativo');
+  if (!item || heroi.class_id !== 'mage' || String(heroi.id) !== String(GS.myPid)) return '';
+  const round = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 1) || 1;
+  const remaining = Math.max(0, Number(item.varinha_vento_ready_round || 0) - round);
+  const circle = GRIMORIO_CLIENT.jato_ar?.circulo || 'segundo';
+  const slotLimits = _slotsMaxParaHeroi(heroi);
+  const cooldowns = heroi.slots_cooldown || {};
+  const remainingByCircle = heroi.slots_remaining || {};
+  const waiting = Array.isArray(remainingByCircle[circle])
+    ? remainingByCircle[circle].length
+    : (cooldowns[circle] || []).filter(r => Number(r) > round).length;
+  const hasSlot = !!heroi.slots_livres_treino || (Number(slotLimits[circle]) || 0) > waiting;
+  const enabled = !remaining && hasSlot && GS.isMyTurn && !heroi.action_done && GS.gameState?.phase === 'playing';
+  const status = remaining ? t('ui.item.varinha_vento_recarga', {n:remaining})
+    : hasSlot ? t('ui.item.bastao_inverno_pronto') : t('ui.item.bastao_inverno_sem_slot');
+  return `<div style="margin:8px 0 14px;padding:9px 10px;border:1px solid #76d9d899;background:rgba(90,190,190,.10);">
+    <div style="color:#9de8e5;font-size:10px;letter-spacing:1px;margin-bottom:5px;">🪄 ${t('ui.item.varinha_vento_habilidade')}</div>
+    <div style="color:#c6d8dd;font-size:9px;line-height:1.5;margin-bottom:8px;">${t('ui.item.varinha_vento_desc')}</div>
+    <button ${enabled ? 'data-gamepad-action="activate" tabindex="0" onclick="_usarVarinhaVentoCativo()"' : 'disabled'} style="padding:8px;background:${enabled?'#183b3a':'#20282d'};color:${enabled?'#e7ffff':'#89969a'};border:1px solid ${enabled?'#8be8dc':'#485156'};border-radius:5px;cursor:${enabled?'pointer':'not-allowed'};text-align:left;font-family:'Cinzel',serif;font-size:10px;">
+      🌪️ ${_esc(GRIMORIO_CLIENT.jato_ar?.nome || '')} <small>${status}</small>
+    </button>
+  </div>`;
+}
+
+function _usarVarinhaVentoCativo() {
+  const me = GS.me;
+  const gear = me?.gear || {};
+  const item = [gear.item1, gear.item2].find(i => i?.id === 'varinha_vento_cativo');
+  if (!me || !item || me.class_id !== 'mage') return;
+  const known = (me.magias_conhecidas || []).includes('jato_ar')
+    || (me.magias_grimorio || []).includes('jato_ar');
+  const fortalecer = known && window.confirm(t('ui.item.varinha_vento_pergunta_fortalecer'));
+  castarMagia('jato_ar', {varinhaVentoCativo:true, varinhaVentoFortalecida:fortalecer});
+}
+window._usarVarinhaVentoCativo = _usarVarinhaVentoCativo;
+
+function _renderAcaoVarinhaChamas(heroi) {
+  const gear = heroi?.gear || {};
+  const item = [gear.item1, gear.item2].find(i => i?.id === 'varinha_chamas_errantes');
+  if (!item || heroi.class_id !== 'mage' || String(heroi.id) !== String(GS.myPid)) return '';
+  const round = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 1) || 1;
+  const remaining = Math.max(0, Number(item.varinha_chamas_ready_round || 0) - round);
+  const circle = GRIMORIO_CLIENT.bola_fogo?.circulo || 'primeiro';
+  const slotLimits = _slotsMaxParaHeroi(heroi);
+  const cooldowns = heroi.slots_cooldown || {};
+  const remainingByCircle = heroi.slots_remaining || {};
+  const waiting = Array.isArray(remainingByCircle[circle])
+    ? remainingByCircle[circle].length
+    : (cooldowns[circle] || []).filter(r => Number(r) > round).length;
+  const hasSlot = !!heroi.slots_livres_treino || (Number(slotLimits[circle]) || 0) > waiting;
+  const enabled = !remaining && hasSlot && GS.isMyTurn && !heroi.action_done && GS.gameState?.phase === 'playing';
+  const status = remaining ? t('ui.item.varinha_vento_recarga', {n:remaining})
+    : hasSlot ? t('ui.item.bastao_inverno_pronto') : t('ui.item.bastao_inverno_sem_slot');
+  return `<div style="margin:8px 0 14px;padding:9px 10px;border:1px solid #e6a04c99;background:rgba(215,105,35,.10);">
+    <div style="color:#ffc06b;font-size:10px;letter-spacing:1px;margin-bottom:5px;">🔥 ${t('ui.item.varinha_chamas_habilidade')}</div>
+    <div style="color:#ead4c3;font-size:9px;line-height:1.5;margin-bottom:8px;">${t('ui.item.varinha_chamas_desc')}</div>
+    <button ${enabled ? 'data-gamepad-action="activate" tabindex="0" onclick="_usarVarinhaChamasErrantes()"' : 'disabled'} style="padding:8px;background:${enabled?'#482919':'#20282d'};color:${enabled?'#fff0dc':'#89969a'};border:1px solid ${enabled?'#e6a04c':'#485156'};border-radius:5px;cursor:${enabled?'pointer':'not-allowed'};text-align:left;font-family:'Cinzel',serif;font-size:10px;">
+      🔥 ${_esc(GRIMORIO_CLIENT.bola_fogo?.nome || '')} <small>${status}</small>
+    </button>
+  </div>`;
+}
+
+function _usarVarinhaChamasErrantes() {
+  const me = GS.me;
+  const gear = me?.gear || {};
+  const item = [gear.item1, gear.item2].find(i => i?.id === 'varinha_chamas_errantes');
+  if (!me || !item || me.class_id !== 'mage') return;
+  const known = (me.magias_conhecidas || []).includes('bola_fogo')
+    || (me.magias_grimorio || []).includes('bola_fogo');
+  const fortalecer = known && window.confirm(t('ui.item.varinha_chamas_pergunta_fortalecer'));
+  castarMagia('bola_fogo', {varinhaChamasErrantes:true, varinhaChamasFortalecida:fortalecer});
+}
+window._usarVarinhaChamasErrantes = _usarVarinhaChamasErrantes;
+
+function _renderAcaoVarinhaRaio(heroi) {
+  const gear = heroi?.gear || {};
+  const item = [gear.item1, gear.item2].find(i => i?.id === 'varinha_raio_ricocheteante');
+  if (!item || heroi.class_id !== 'mage' || String(heroi.id) !== String(GS.myPid)) return '';
+  const round = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 1) || 1;
+  const remaining = Math.max(0, Number(item.varinha_raio_ready_round || 0) - round);
+  const circle = GRIMORIO_CLIENT.relampago?.circulo || 'primeiro';
+  const slotLimits = _slotsMaxParaHeroi(heroi);
+  const hasSlot = (heroi.slots_magia?.[circle] || 0) < (slotLimits[circle] || 0);
+  const enabled = !remaining && hasSlot && GS.isMyTurn && !heroi.action_done && GS.gameState?.phase === 'playing';
+  const status = remaining ? t('ui.item.varinha_vento_recarga', {n:remaining})
+    : hasSlot ? t('ui.item.bastao_inverno_pronto') : t('ui.item.bastao_inverno_sem_slot');
+  return `<div style="margin:8px 0 14px;padding:9px 10px;border:1px solid #9e82ff99;background:rgba(90,65,180,.12);">
+    <div style="color:#c6b7ff;font-size:10px;letter-spacing:1px;margin-bottom:5px;">⚡ ${t('ui.item.varinha_raio_habilidade')}</div>
+    <div style="color:#ddd5f5;font-size:9px;line-height:1.5;margin-bottom:8px;">${t('ui.item.varinha_raio_desc')}</div>
+    <button ${enabled ? 'data-gamepad-action="activate" tabindex="0" onclick="_usarVarinhaRaioRicocheteante()"' : 'disabled'} style="padding:8px;background:${enabled?'#292044':'#20282d'};color:${enabled?'#f2edff':'#89969a'};border:1px solid ${enabled?'#b8a4ff':'#485156'};border-radius:5px;cursor:${enabled?'pointer':'not-allowed'};text-align:left;font-family:'Cinzel',serif;font-size:10px;">
+      ⚡ ${_esc(GRIMORIO_CLIENT.relampago?.nome || '')} <small>${status}</small>
+    </button>
+  </div>`;
+}
+
+function _usarVarinhaRaioRicocheteante() {
+  const me = GS.me;
+  const gear = me?.gear || {};
+  const item = [gear.item1, gear.item2].find(i => i?.id === 'varinha_raio_ricocheteante');
+  if (!me || !item || me.class_id !== 'mage') return;
+  const known = (me.magias_conhecidas || []).includes('relampago')
+    || (me.magias_grimorio || []).includes('relampago');
+  const fortalecer = known && window.confirm(t('ui.item.varinha_raio_pergunta_fortalecer'));
+  castarMagia('relampago', {varinhaRaioRicocheteante:true, varinhaRaioFortalecida:fortalecer});
+}
+window._usarVarinhaRaioRicocheteante = _usarVarinhaRaioRicocheteante;
+
+function _renderAcaoVarinhaSono(heroi) {
+  const gear = heroi?.gear || {};
+  const item = [gear.item1, gear.item2].find(i => i?.id === 'varinha_sono_profundo');
+  if (!item || heroi.class_id !== 'mage' || String(heroi.id) !== String(GS.myPid)) return '';
+  const round = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 1) || 1;
+  const remaining = Math.max(0, Number(item.varinha_sono_ready_round || 0) - round);
+  const circle = GRIMORIO_CLIENT.sono?.circulo || 'primeiro';
+  const slotLimits = _slotsMaxParaHeroi(heroi);
+  const cooldowns = heroi.slots_cooldown || {};
+  const remainingByCircle = heroi.slots_remaining || {};
+  const waiting = Array.isArray(remainingByCircle[circle])
+    ? remainingByCircle[circle].length
+    : (cooldowns[circle] || []).filter(r => Number(r) > round).length;
+  const hasSlot = !!heroi.slots_livres_treino || (Number(slotLimits[circle]) || 0) > waiting;
+  const enabled = !remaining && hasSlot && GS.isMyTurn && !heroi.action_done && GS.gameState?.phase === 'playing';
+  const status = remaining ? t('ui.item.varinha_vento_recarga', {n:remaining})
+    : hasSlot ? t('ui.item.bastao_inverno_pronto') : t('ui.item.bastao_inverno_sem_slot');
+  return `<div style="margin:8px 0 14px;padding:9px 10px;border:1px solid #ae94e899;background:rgba(115,85,160,.12);">
+    <div style="color:#d5c4ff;font-size:10px;letter-spacing:1px;margin-bottom:5px;">🌙 ${t('ui.item.varinha_sono_habilidade')}</div>
+    <div style="color:#e0d8ef;font-size:9px;line-height:1.5;margin-bottom:8px;">${t('ui.item.varinha_sono_desc')}</div>
+    <button ${enabled ? 'data-gamepad-action="activate" tabindex="0" onclick="_usarVarinhaSonoProfundo()"' : 'disabled'} style="padding:8px;background:${enabled?'#302744':'#20282d'};color:${enabled?'#f7f0ff':'#89969a'};border:1px solid ${enabled?'#c8adff':'#485156'};border-radius:5px;cursor:${enabled?'pointer':'not-allowed'};text-align:left;font-family:'Cinzel',serif;font-size:10px;">
+      🌙 ${_esc(GRIMORIO_CLIENT.sono?.nome || '')} <small>${status}</small>
+    </button>
+  </div>`;
+}
+
+function _usarVarinhaSonoProfundo() {
+  const me = GS.me;
+  const gear = me?.gear || {};
+  const item = [gear.item1, gear.item2].find(i => i?.id === 'varinha_sono_profundo');
+  if (!me || !item || me.class_id !== 'mage') return;
+  castarMagia('sono', {varinhaSonoProfundo:true});
+}
+window._usarVarinhaSonoProfundo = _usarVarinhaSonoProfundo;
+
+function _renderAcaoVarinhaEgideArcana(heroi) {
+  const gear = heroi?.gear || {};
+  const item = [gear.item1, gear.item2].find(i => i?.id === 'varinha_egide_arcana');
+  if (!item || heroi.class_id !== 'mage' || String(heroi.id) !== String(GS.myPid)) return '';
+  const round = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 1) || 1;
+  const remaining = Math.max(0, Number(item.varinha_egide_ready_round || 0) - round);
+  const circle = GRIMORIO_CLIENT.barreira_arcana?.circulo || 'primeiro';
+  const slotLimits = _slotsMaxParaHeroi(heroi);
+  const cooldowns = heroi.slots_cooldown || {};
+  const remainingByCircle = heroi.slots_remaining || {};
+  const waiting = Array.isArray(remainingByCircle[circle])
+    ? remainingByCircle[circle].length
+    : (cooldowns[circle] || []).filter(r => Number(r) > round).length;
+  const hasSlot = !!heroi.slots_livres_treino || (Number(slotLimits[circle]) || 0) > waiting;
+  const enabled = !remaining && hasSlot && GS.isMyTurn && !heroi.action_done && GS.gameState?.phase === 'playing';
+  const status = remaining ? t('ui.item.varinha_vento_recarga', {n:remaining})
+    : hasSlot ? t('ui.item.bastao_inverno_pronto') : t('ui.item.bastao_inverno_sem_slot');
+  return `<div style="margin:8px 0 14px;padding:9px 10px;border:1px solid #84c9ff99;background:rgba(45,110,170,.12);">
+    <div style="color:#a9ddff;font-size:10px;letter-spacing:1px;margin-bottom:5px;">🛡️ ${t('ui.item.varinha_egide_habilidade')}</div>
+    <div style="color:#d8e7f3;font-size:9px;line-height:1.5;margin-bottom:8px;">${t('ui.item.varinha_egide_desc')}</div>
+    <button ${enabled ? 'data-gamepad-action="activate" tabindex="0" onclick="_usarVarinhaEgideArcana()"' : 'disabled'} style="padding:8px;background:${enabled?'#19334a':'#20282d'};color:${enabled?'#edf8ff':'#89969a'};border:1px solid ${enabled?'#84c9ff':'#485156'};border-radius:5px;cursor:${enabled?'pointer':'not-allowed'};text-align:left;font-family:'Cinzel',serif;font-size:10px;">
+      🛡️ ${_esc(GRIMORIO_CLIENT.barreira_arcana?.nome || '')} <small>${status}</small>
+    </button>
+  </div>`;
+}
+
+function _usarVarinhaEgideArcana() {
+  const me = GS.me;
+  const gear = me?.gear || {};
+  const item = [gear.item1, gear.item2].find(i => i?.id === 'varinha_egide_arcana');
+  if (!me || !item || me.class_id !== 'mage') return;
+  castarMagia('barreira_arcana', {varinhaEgideArcana:true});
+}
+window._usarVarinhaEgideArcana = _usarVarinhaEgideArcana;
+
+function _renderAcaoVarinhaPavor(heroi) {
+  const gear = heroi?.gear || {};
+  const item = [gear.item1, gear.item2].find(i => i?.id === 'varinha_pavor');
+  if (!item || heroi.class_id !== 'mage' || String(heroi.id) !== String(GS.myPid)) return '';
+  const round = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 1) || 1;
+  const remaining = Math.max(0, Number(item.varinha_pavor_ready_round || 0) - round);
+  const circle = GRIMORIO_CLIENT.medo?.circulo || 'primeiro';
+  const slotLimits = _slotsMaxParaHeroi(heroi);
+  const cooldowns = heroi.slots_cooldown || {};
+  const remainingByCircle = heroi.slots_remaining || {};
+  const waiting = Array.isArray(remainingByCircle[circle])
+    ? remainingByCircle[circle].length
+    : (cooldowns[circle] || []).filter(r => Number(r) > round).length;
+  const hasSlot = !!heroi.slots_livres_treino || (Number(slotLimits[circle]) || 0) > waiting;
+  const enabled = !remaining && hasSlot && GS.isMyTurn && !heroi.action_done && GS.gameState?.phase === 'playing';
+  const status = remaining ? t('ui.item.varinha_vento_recarga', {n:remaining})
+    : hasSlot ? t('ui.item.bastao_inverno_pronto') : t('ui.item.bastao_inverno_sem_slot');
+  return `<div style="margin:8px 0 14px;padding:9px 10px;border:1px solid #bb85ef99;background:rgba(95,45,130,.14);">
+    <div style="color:#deb9ff;font-size:10px;letter-spacing:1px;margin-bottom:5px;">😨 ${t('ui.item.varinha_pavor_habilidade')}</div>
+    <div style="color:#e8ddf0;font-size:9px;line-height:1.5;margin-bottom:8px;">${t('ui.item.varinha_pavor_desc')}</div>
+    <button ${enabled ? 'data-gamepad-action="activate" tabindex="0" onclick="_usarVarinhaPavor()"' : 'disabled'} style="padding:8px;background:${enabled?'#392344':'#20282d'};color:${enabled?'#fbf3ff':'#89969a'};border:1px solid ${enabled?'#d2a5f2':'#485156'};border-radius:5px;cursor:${enabled?'pointer':'not-allowed'};text-align:left;font-family:'Cinzel',serif;font-size:10px;">
+      😨 ${_esc(GRIMORIO_CLIENT.medo?.nome || '')} <small>${status}</small>
+    </button>
+  </div>`;
+}
+
+function _usarVarinhaPavor() {
+  const me = GS.me;
+  const gear = me?.gear || {};
+  const item = [gear.item1, gear.item2].find(i => i?.id === 'varinha_pavor');
+  if (!me || !item || me.class_id !== 'mage') return;
+  castarMagia('medo', {varinhaPavor:true});
+}
+window._usarVarinhaPavor = _usarVarinhaPavor;
+
+function _renderAcaoAnelInvisibilidade(heroi) {
+  const gear = heroi?.gear || {};
+  const item = [gear.ring1, gear.ring2].find(i => i?.id === 'anel_invisibilidade');
+  if (!item || String(heroi.id) !== String(GS.myPid)) return '';
+  const round = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 1) || 1;
+  const remaining = Math.max(0, Number(item.anel_invisibilidade_ready_round || 0) - round);
+  const enabled = !remaining && !heroi.bonus_action_used && GS.isMyTurn
+    && GS.gameState?.phase === 'playing';
+  const status = remaining ? t('ui.item.varinha_vento_recarga', {n:remaining})
+    : heroi.bonus_action_used ? t('ui.item.anel_invisibilidade_acao_usada')
+      : enabled ? t('ui.item.anel_invisibilidade_pronto') : t('ui.item.anel_invisibilidade_aguarde_turno');
+  return `<div style="margin:8px 0 14px;padding:9px 10px;border:1px solid #b9c9e899;background:rgba(110,135,170,.12);">
+    <div style="color:#d8e4ff;font-size:10px;letter-spacing:1px;margin-bottom:5px;">💍 ${t('ui.item.anel_invisibilidade_habilidade')}</div>
+    <div style="color:#dce4f1;font-size:9px;line-height:1.5;margin-bottom:8px;">${t('ui.item.anel_invisibilidade_desc')}</div>
+    <button ${enabled ? 'data-gamepad-action="activate" tabindex="0" onclick="_usarAnelInvisibilidade()"' : 'disabled'} style="padding:8px;background:${enabled?'#243044':'#20282d'};color:${enabled?'#f0f5ff':'#89969a'};border:1px solid ${enabled?'#b9c9e8':'#485156'};border-radius:5px;cursor:${enabled?'pointer':'not-allowed'};text-align:left;font-family:'Cinzel',serif;font-size:10px;">
+      💍 ${t('cat.item.anel_invisibilidade.nome')} <small>${status}</small>
+    </button>
+  </div>`;
+}
+
+function _usarAnelInvisibilidade() {
+  const me = GS.me;
+  const gear = me?.gear || {};
+  if (![gear.ring1, gear.ring2].some(i => i?.id === 'anel_invisibilidade')) return;
+  send({type:'use_invisibility_ring'});
+}
+window._usarAnelInvisibilidade = _usarAnelInvisibilidade;
+
+function _renderAcaoCetroBencao(heroi) {
+  const item = heroi?.gear?.weapon;
+  if (!item || item.id !== 'cetro_da_bencao' || heroi.class_id !== 'cleric'
+      || String(heroi.id) !== String(GS.myPid)) return '';
+  const round = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 1) || 1;
+  const remaining = Math.max(0, Number(item.cetro_bencao_ready_round || 0) - round);
+  const circle = GRIMORIO_CLIENT.abencoar?.circulo || 'primeiro';
+  const slotLimits = _slotsMaxParaHeroi(heroi);
+  const cooldowns = heroi.slots_cooldown || {};
+  const remainingByCircle = heroi.slots_remaining || {};
+  const waiting = Array.isArray(remainingByCircle[circle])
+    ? remainingByCircle[circle].length
+    : (cooldowns[circle] || []).filter(r => Number(r) > round).length;
+  const hasSlot = !!heroi.slots_livres_treino || (Number(slotLimits[circle]) || 0) > waiting;
+  const enabled = !remaining && hasSlot && GS.isMyTurn && !heroi.action_done && GS.gameState?.phase === 'playing';
+  const status = remaining ? t('ui.item.varinha_vento_recarga', {n:remaining})
+    : hasSlot ? t('ui.item.bastao_inverno_pronto') : t('ui.item.bastao_inverno_sem_slot');
+  return `<div style="margin:8px 0 14px;padding:9px 10px;border:1px solid #f1d27b99;background:rgba(220,180,65,.10);">
+    <div style="color:#f6d77e;font-size:10px;letter-spacing:1px;margin-bottom:5px;">✨ ${t('ui.item.cetro_bencao_habilidade')}</div>
+    <div style="color:#e7ddc3;font-size:9px;line-height:1.5;margin-bottom:8px;">${t('ui.item.cetro_bencao_desc')}</div>
+    <button ${enabled ? 'data-gamepad-action="activate" tabindex="0" onclick="_usarCetroDaBencao()"' : 'disabled'} style="padding:8px;background:${enabled?'#473817':'#20282d'};color:${enabled?'#fff4cf':'#89969a'};border:1px solid ${enabled?'#f1d27b':'#485156'};border-radius:5px;cursor:${enabled?'pointer':'not-allowed'};text-align:left;font-family:'Cinzel',serif;font-size:10px;">
+      ✨ ${_esc(GRIMORIO_CLIENT.abencoar?.nome || '')} <small>${status}</small>
+    </button>
+  </div>`;
+}
+
+function _usarCetroDaBencao() {
+  const me = GS.me;
+  const item = me?.gear?.weapon;
+  if (!me || item?.id !== 'cetro_da_bencao' || me.class_id !== 'cleric') return;
+  const known = (me.magias_conhecidas || []).includes('abencoar')
+    || (me.magias_grimorio || []).includes('abencoar');
+  const fortalecer = known && window.confirm(t('ui.item.cetro_bencao_pergunta_fortalecer'));
+  castarMagia('abencoar', {cetroBencao:true, cetroBencaoFortalecido:fortalecer});
+}
+window._usarCetroDaBencao = _usarCetroDaBencao;
+
+function _renderAcaoCetroRaioDivino(heroi) {
+  const item = heroi?.gear?.weapon;
+  if (!item || item.id !== 'cetro_raio_divino' || heroi.class_id !== 'cleric'
+      || String(heroi.id) !== String(GS.myPid)) return '';
+  const round = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 1) || 1;
+  const remaining = Math.max(0, Number(item.cetro_raio_divino_ready_round || 0) - round);
+  const circle = GRIMORIO_CLIENT.raio_divino?.circulo || 'terceiro';
+  const slotLimits = _slotsMaxParaHeroi(heroi);
+  const cooldowns = heroi.slots_cooldown || {};
+  const remainingByCircle = heroi.slots_remaining || {};
+  const waiting = Array.isArray(remainingByCircle[circle])
+    ? remainingByCircle[circle].length
+    : (cooldowns[circle] || []).filter(r => Number(r) > round).length;
+  const hasSlot = !!heroi.slots_livres_treino || (Number(slotLimits[circle]) || 0) > waiting;
+  const enabled = !remaining && hasSlot && GS.isMyTurn && !heroi.action_done && GS.gameState?.phase === 'playing';
+  const status = remaining ? t('ui.item.varinha_vento_recarga', {n:remaining})
+    : hasSlot ? t('ui.item.bastao_inverno_pronto') : t('ui.item.bastao_inverno_sem_slot');
+  return `<div style="margin:8px 0 14px;padding:9px 10px;border:1px solid #f2d77699;background:rgba(235,190,65,.10);">
+    <div style="color:#ffe17d;font-size:10px;letter-spacing:1px;margin-bottom:5px;">⚡ ${t('ui.item.cetro_raio_habilidade')}</div>
+    <div style="color:#f0e5c8;font-size:9px;line-height:1.5;margin-bottom:8px;">${t('ui.item.cetro_raio_desc')}</div>
+    <button ${enabled ? 'data-gamepad-action="activate" tabindex="0" onclick="_usarCetroRaioDivino()"' : 'disabled'} style="padding:8px;background:${enabled?'#483b17':'#20282d'};color:${enabled?'#fff6d0':'#89969a'};border:1px solid ${enabled?'#f2d776':'#485156'};border-radius:5px;cursor:${enabled?'pointer':'not-allowed'};text-align:left;font-family:'Cinzel',serif;font-size:10px;">
+      ⚡ ${_esc(GRIMORIO_CLIENT.raio_divino?.nome || '')} <small>${status}</small>
+    </button>
+  </div>`;
+}
+
+function _usarCetroRaioDivino() {
+  const me = GS.me;
+  const item = me?.gear?.weapon;
+  if (!me || item?.id !== 'cetro_raio_divino' || me.class_id !== 'cleric') return;
+  castarMagia('raio_divino', {cetroRaioDivino:true});
+}
+window._usarCetroRaioDivino = _usarCetroRaioDivino;
+
+function _renderAcaoCetroProtecaoElemental(heroi) {
+  const item = heroi?.gear?.weapon;
+  if (!item || item.id !== 'cetro_protecao_elemental' || heroi.class_id !== 'cleric'
+      || String(heroi.id) !== String(GS.myPid)) return '';
+  const round = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 1) || 1;
+  const remaining = Math.max(0, Number(item.cetro_protecao_ready_round || 0) - round);
+  const circle = GRIMORIO_CLIENT.protecao_energia?.circulo || 'segundo';
+  const slotLimits = _slotsMaxParaHeroi(heroi);
+  const cooldowns = heroi.slots_cooldown || {};
+  const remainingByCircle = heroi.slots_remaining || {};
+  const waiting = Array.isArray(remainingByCircle[circle])
+    ? remainingByCircle[circle].length
+    : (cooldowns[circle] || []).filter(r => Number(r) > round).length;
+  const hasSlot = !!heroi.slots_livres_treino || (Number(slotLimits[circle]) || 0) > waiting;
+  const enabled = !remaining && hasSlot && GS.isMyTurn && !heroi.action_done && GS.gameState?.phase === 'playing';
+  const status = remaining ? t('ui.item.varinha_vento_recarga', {n:remaining})
+    : hasSlot ? t('ui.item.bastao_inverno_pronto') : t('ui.item.bastao_inverno_sem_slot');
+  return `<div style="margin:8px 0 14px;padding:9px 10px;border:1px solid #85d8e999;background:rgba(55,145,165,.11);">
+    <div style="color:#a7efff;font-size:10px;letter-spacing:1px;margin-bottom:5px;">🛡️ ${t('ui.item.cetro_protecao_habilidade')}</div>
+    <div style="color:#d3e8ed;font-size:9px;line-height:1.5;margin-bottom:8px;">${t('ui.item.cetro_protecao_desc')}</div>
+    <button ${enabled ? 'data-gamepad-action="activate" tabindex="0" onclick="_usarCetroProtecaoElemental()"' : 'disabled'} style="padding:8px;background:${enabled?'#173842':'#20282d'};color:${enabled?'#e4fcff':'#89969a'};border:1px solid ${enabled?'#8ee6f2':'#485156'};border-radius:5px;cursor:${enabled?'pointer':'not-allowed'};text-align:left;font-family:'Cinzel',serif;font-size:10px;">
+      🛡️ ${_esc(GRIMORIO_CLIENT.protecao_energia?.nome || '')} <small>${status}</small>
+    </button>
+  </div>`;
+}
+
+function _usarCetroProtecaoElemental() {
+  const me = GS.me;
+  const item = me?.gear?.weapon;
+  if (!me || item?.id !== 'cetro_protecao_elemental' || me.class_id !== 'cleric') return;
+  castarMagia('protecao_energia', {cetroProtecaoElemental:true});
+}
+window._usarCetroProtecaoElemental = _usarCetroProtecaoElemental;
+
+function _renderAcaoCetroOrdemDivina(heroi) {
+  const item = heroi?.gear?.weapon;
+  if (!item || item.id !== 'cetro_ordem_divina' || heroi.class_id !== 'cleric'
+      || String(heroi.id) !== String(GS.myPid)) return '';
+  const round = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 1) || 1;
+  const remaining = Math.max(0, Number(item.cetro_comando_ready_round || 0) - round);
+  const circle = GRIMORIO_CLIENT.comando?.circulo || 'primeiro';
+  const slotLimits = _slotsMaxParaHeroi(heroi);
+  const cooldowns = heroi.slots_cooldown || {};
+  const remainingByCircle = heroi.slots_remaining || {};
+  const waiting = Array.isArray(remainingByCircle[circle])
+    ? remainingByCircle[circle].length
+    : (cooldowns[circle] || []).filter(r => Number(r) > round).length;
+  const hasSlot = !!heroi.slots_livres_treino || (Number(slotLimits[circle]) || 0) > waiting;
+  const enabled = !remaining && hasSlot && GS.isMyTurn && !heroi.action_done && GS.gameState?.phase === 'playing';
+  const status = remaining ? t('ui.item.varinha_vento_recarga', {n:remaining})
+    : hasSlot ? t('ui.item.bastao_inverno_pronto') : t('ui.item.bastao_inverno_sem_slot');
+  return `<div style="margin:8px 0 14px;padding:9px 10px;border:1px solid #d7a7ff99;background:rgba(130,75,165,.11);">
+    <div style="color:#e7c4ff;font-size:10px;letter-spacing:1px;margin-bottom:5px;">🗣️ ${t('ui.item.cetro_comando_habilidade')}</div>
+    <div style="color:#eadcf1;font-size:9px;line-height:1.5;margin-bottom:8px;">${t('ui.item.cetro_comando_desc')}</div>
+    <button ${enabled ? 'data-gamepad-action="activate" tabindex="0" onclick="_usarCetroOrdemDivina()"' : 'disabled'} style="padding:8px;background:${enabled?'#392344':'#20282d'};color:${enabled?'#fff0ff':'#89969a'};border:1px solid ${enabled?'#d7a7ff':'#485156'};border-radius:5px;cursor:${enabled?'pointer':'not-allowed'};text-align:left;font-family:'Cinzel',serif;font-size:10px;">
+      🗣️ ${_esc(GRIMORIO_CLIENT.comando?.nome || '')} <small>${status}</small>
+    </button>
+  </div>`;
+}
+
+function _usarCetroOrdemDivina() {
+  const me = GS.me;
+  const item = me?.gear?.weapon;
+  if (!me || item?.id !== 'cetro_ordem_divina' || me.class_id !== 'cleric') return;
+  castarMagia('comando', {cetroOrdemDivina:true});
+}
+window._usarCetroOrdemDivina = _usarCetroOrdemDivina;
+
 const _magiasEncerraveisInfo = {
   chamado_inverno: {classe:'cleric', nome:'cat.magia.chamado_inverno.nome', icone:'❄️'},
   senhor_das_aguas: {classe:'cleric', nome:'cat.magia.senhor_das_aguas.nome', icone:'🌊'},
@@ -25231,6 +25704,17 @@ function renderMagiasFichaEmJogo(heroi, cls) {
       ${_renderAcaoIraRocha(heroi)}
       ${_renderAcaoChamadoInverno(heroi)}
       ${_renderAcoesBastaoInverno(heroi)}
+      ${_renderAcaoVarinhaVento(heroi)}
+      ${_renderAcaoVarinhaChamas(heroi)}
+      ${_renderAcaoVarinhaRaio(heroi)}
+      ${_renderAcaoVarinhaSono(heroi)}
+      ${_renderAcaoVarinhaEgideArcana(heroi)}
+      ${_renderAcaoVarinhaPavor(heroi)}
+      ${_renderAcaoAnelInvisibilidade(heroi)}
+      ${_renderAcaoCetroBencao(heroi)}
+      ${_renderAcaoCetroRaioDivino(heroi)}
+      ${_renderAcaoCetroProtecaoElemental(heroi)}
+      ${_renderAcaoCetroOrdemDivina(heroi)}
       ${_renderAcaoTempestade(heroi)}
       ${_renderAcoesEncerrarMagias(heroi)}
       ${renderCirculoMagias('primeiro', t('ui.magia.circulo_caixa.primeiro'))}
@@ -25715,6 +26199,20 @@ function _iniciarModoMagia(magiaId, alvoTipo, scrollItemId, options = {}) {
                         crystalBall: !!options.crystalBall,
                         bastaoInverno: !!options.bastaoInverno,
                         bastaoInvernoFortalecido: !!options.bastaoInvernoFortalecido,
+                        varinhaVentoCativo: !!options.varinhaVentoCativo,
+                        varinhaVentoFortalecida: !!options.varinhaVentoFortalecida,
+                        varinhaChamasErrantes: !!options.varinhaChamasErrantes,
+                        varinhaChamasFortalecida: !!options.varinhaChamasFortalecida,
+                        varinhaRaioRicocheteante: !!options.varinhaRaioRicocheteante,
+                        varinhaRaioFortalecida: !!options.varinhaRaioFortalecida,
+                        varinhaSonoProfundo: !!options.varinhaSonoProfundo,
+                        varinhaEgideArcana: !!options.varinhaEgideArcana,
+                        varinhaPavor: !!options.varinhaPavor,
+                        cetroBencao: !!options.cetroBencao,
+                        cetroBencaoFortalecido: !!options.cetroBencaoFortalecido,
+                        cetroRaioDivino: !!options.cetroRaioDivino,
+                        cetroProtecaoElemental: !!options.cetroProtecaoElemental,
+                        cetroOrdemDivina: !!options.cetroOrdemDivina,
                         scrollItemId: scrollItemId || null };
   // Realce: alcance (azul) fixo no caster; área (verde) segue o cursor.
   if (alvoTipo === 'adjacent_tile') {
@@ -25883,6 +26381,28 @@ function _clickTileMagia(tx, ty) {
     fields.bastao_inverno = true;
     if (mode.bastaoInvernoFortalecido) fields.bastao_inverno_fortalecido = true;
   }
+  if (mode.varinhaVentoCativo) {
+    fields.varinha_vento_cativo = true;
+    if (mode.varinhaVentoFortalecida) fields.varinha_vento_fortalecida = true;
+  }
+  if (mode.varinhaChamasErrantes) {
+    fields.varinha_chamas_errantes = true;
+    if (mode.varinhaChamasFortalecida) fields.varinha_chamas_fortalecida = true;
+  }
+  if (mode.varinhaRaioRicocheteante) {
+    fields.varinha_raio_ricocheteante = true;
+    if (mode.varinhaRaioFortalecida) fields.varinha_raio_fortalecida = true;
+  }
+  if (mode.varinhaSonoProfundo) fields.varinha_sono_profundo = true;
+  if (mode.varinhaEgideArcana) fields.varinha_egide_arcana = true;
+  if (mode.varinhaPavor) fields.varinha_pavor = true;
+  if (mode.cetroBencao) {
+    fields.cetro_bencao = true;
+    if (mode.cetroBencaoFortalecido) fields.cetro_bencao_fortalecido = true;
+  }
+  if (mode.cetroRaioDivino) fields.cetro_raio_divino = true;
+  if (mode.cetroProtecaoElemental) fields.cetro_protecao_elemental = true;
+  if (mode.cetroOrdemDivina) fields.cetro_ordem_divina = true;
   if (mode.crystalBall) {
     GS.useCrystalBall(fields.tx, fields.ty);
     toast(t('ui.magia.lancada', {icone: '🔮', nome: t('cat.item.bola_cristal_clarividencia.nome')}), '#c8a951');
@@ -27448,7 +27968,7 @@ function _atualizarZonasMagia(state) {
                                   tiles: z.flame_tiles || z.tiles || [], tipo: z.tipo,
                                   visualId: z.animation_id || z.visual_id || z.id || null }));
   window._spellHL.arvoreSecaFogos = ((state && state.decorations) || [])
-    .filter(d => d && ['arvore_seca', 'choupana_palha_escura', 'cabana_palha_velha', 'galinheiro', 'cabana_rustica', 'cestos_feira', 'saco_grao', 'caixa_ferramentas', 'cerca_reta', 'cerca_curva', 'cerca_quebrada', 'porteira_aberta', 'porteira_fechada', 'barril', 'barril_cerveja', 'carroca', 'carrinho_entregas', 'barraca_mercador', 'espantalho'].includes(d.type) && Number(d.fire_stage) > 0)
+    .filter(d => d && ['arvore_seca', 'arvore_folhas_secas', 'choupana_palha_escura', 'cabana_palha_velha', 'galinheiro', 'cabana_rustica', 'cestos_feira', 'saco_grao', 'caixa_ferramentas', 'cerca_reta', 'cerca_curva', 'cerca_quebrada', 'porteira_aberta', 'porteira_fechada', 'barril', 'barril_cerveja', 'carroca', 'carrinho_entregas', 'barraca_mercador', 'espantalho'].includes(d.type) && Number(d.fire_stage) > 0)
     .map(d => {
       const size = Array.isArray(d.size) ? d.size : [1, 1];
       const facing = Array.isArray(d.facing) ? d.facing : null;
@@ -34111,10 +34631,23 @@ function _showSmokeReaction(msg){
   const title = document.createElement('h2');
   title.id = 'smoke-reaction-title';
   const riposte=msg.candidates.some(c=>c.item_id==='laminas_riposta');
-  title.textContent = (riposte?'🗡️ ':'⚡ ') + (riposte?t('ui.reacao_laminas.titulo'):t('ui.reacao_fumaca.titulo'));
+  const counterAttack=msg.reaction_type==='counter_attack';
+  const defense=msg.candidates.some(c=>c.item_id==='tecnica_defesa_impecavel');
+  const tactics=msg.candidates.some(c=>c.item_id==='tecnica_tatica_defensiva');
+  const defenseOnly=defense&&msg.candidates.every(c=>c.item_id==='tecnica_defesa_impecavel');
+  const tacticsOnly=tactics&&msg.candidates.every(c=>c.item_id==='tecnica_tatica_defensiva');
+  const defensiveOnly=msg.candidates.every(c=>['tecnica_defesa_impecavel','tecnica_tatica_defensiva'].includes(c.item_id));
+  title.textContent = (counterAttack||defenseOnly||tacticsOnly?'🛡️ ':riposte?'🗡️ ':'⚡ ')
+    + (defensiveOnly?(defenseOnly?t('ui.reacao_defesa_impecavel.titulo')
+      :tacticsOnly?t('ui.reacao_tatica_defensiva.titulo'):t('ui.reacao_defensiva.titulo'))
+      :counterAttack?t('ui.reacao_contra_ataque.titulo')
+      :riposte?t('ui.reacao_laminas.titulo'):t('ui.reacao_fumaca.titulo'));
   title.style.cssText = 'margin:0 0 14px;color:#e1d4ac;font-size:1.3rem;';
   const text = document.createElement('p');
-  text.textContent = riposte?t('ui.reacao_laminas.ataque',{inimigo:msg.attacker.name})
+  text.textContent = defenseOnly?t('ui.reacao_defesa_impecavel.ataque',{inimigo:msg.attacker.name,alvo:msg.target.name})
+    :tacticsOnly?t('ui.reacao_tatica_defensiva.ataque',{inimigo:msg.attacker.name,alvo:msg.target.name})
+    :counterAttack?t('ui.reacao_contra_ataque.ataque',{inimigo:msg.attacker.name})
+    :riposte?t('ui.reacao_laminas.ataque',{inimigo:msg.attacker.name})
     :t('ui.reacao_fumaca.ataque',{inimigo:msg.attacker.name,alvo:msg.target.name});
   const hint = document.createElement('p');
   const hasSmoke=msg.candidates.some(c=>(c.item_id||'bomba_fumaca')==='bomba_fumaca');
@@ -34122,8 +34655,13 @@ function _showSmokeReaction(msg){
   const effectKey=hasSmoke&&hasFlash?'ui.reacao_fumaca.efeito_ambos'
     :hasFlash?'ui.reacao_fumaca.efeito_flash':'ui.reacao_fumaca.efeito_fumaca';
   const hasGlue=msg.candidates.some(c=>c.item_id==='cola_alquimica'||c.item_id==='cola_alquimica_superior');
-  hint.textContent = riposte?t('ui.reacao_laminas.efeito')
-    :[hasSmoke||hasFlash?t(effectKey):'',hasGlue?t('ui.reacao_fumaca.efeito_cola'):''].filter(Boolean).join(' ');
+  const defenseHint=defense?t('ui.reacao_defesa_impecavel.efeito'):'';
+  const tacticsHint=tactics?t('ui.reacao_tatica_defensiva.efeito'):'';
+  hint.textContent = defenseOnly?defenseHint
+    :tacticsOnly?tacticsHint
+    :counterAttack?t('ui.reacao_contra_ataque.efeito')
+    :riposte?t('ui.reacao_laminas.efeito')
+    :[hasSmoke||hasFlash?t(effectKey):'',hasGlue?t('ui.reacao_fumaca.efeito_cola'):'',defenseHint,tacticsHint].filter(Boolean).join(' ');
   hint.style.cssText = 'color:#bcc4d2;font-size:.9rem;line-height:1.5;';
   const countdown = document.createElement('p');
   countdown.setAttribute('role','status');
@@ -34152,7 +34690,10 @@ function _showSmokeReaction(msg){
   for(const candidate of msg.candidates){
     const itemId=candidate.item_id||'bomba_fumaca';
     const itemName=t('cat.item.'+itemId+'.nome');
-    buttonFor(riposte?t('ui.reacao_laminas.usar',{heroi:candidate.name,item:itemName,n:candidate.quantity})
+    buttonFor(itemId==='tecnica_defesa_impecavel'?t('ui.reacao_defesa_impecavel.usar',{heroi:candidate.name})
+      :itemId==='tecnica_tatica_defensiva'?t('ui.reacao_tatica_defensiva.usar',{heroi:candidate.name,alvo:msg.target.name})
+      :counterAttack?t('ui.reacao_contra_ataque.usar',{heroi:candidate.name})
+      :riposte?t('ui.reacao_laminas.usar',{heroi:candidate.name,item:itemName,n:candidate.quantity})
       :t('ui.reacao_fumaca.lancar',{heroi:candidate.name,item:itemName,n:candidate.quantity}),
       candidate.hero_id,true,itemId);
   }
@@ -35694,7 +36235,11 @@ function renderFichaCidadeBody(panel, player, editable){
 function _fmtBonus(n){ n = Number(n) || 0; return `${n >= 0 ? '+' : ''}${n}`; }
 function _modAtributo(n){ return Math.floor(((Number(n) || 10) - 10) / 2); }
 function _maldiçãoCorpoPesadoAtiva(p){ return Number(p?.maldicao_corpo_pesado_rodadas || 0) > 0; }
+function _olhoArveluzEquipado(p){
+  return ['ring1', 'ring2'].some(slot => p?.gear?.[slot]?.id === 'olho_de_arveluz');
+}
 function _custoFomeSedeVisivel(p, fome = 0, sede = 0){
+  if(_olhoArveluzEquipado(p)) return {fome:0, sede:0};
   const multiplicador = _maldiçãoCorpoPesadoAtiva(p) ? 2 : 1;
   return {fome:Math.max(0, Number(fome) || 0) * multiplicador,
     sede:Math.max(0, Number(sede) || 0) * multiplicador};
@@ -36090,8 +36635,11 @@ function _menuStatusMarkup(p, opts = {}){
   // e soma em todo golpe armado (o servidor o lê em `_bonus_fixo_dano_arma`).
   const bonusDanoEquip = (Number(p.gear_damage_bonus || 0) || 0)
     + (_weaponIsRanged(weapon) ? 0 : (Number(p.gear_melee_damage_bonus || 0) || 0));
+  const rodadaAtualDano = Number(GS.gameState?.round ?? GS.gameState?.round_num ?? 0) || 0;
+  const bonusDanoElixir = Number(p.elixir_furia_expires_round || 0) >= rodadaAtualDano
+    ? (Number(p.elixir_furia_damage_bonus || 0) || 0) : 0;
   const bonusDano = sobrevivencia + (cancao.bonus_dano || 0) + (gl.dano || 0)
-    + (p.tecnica_buff_dano_arma || 0) + bonusDanoArma + bonusDanoHabilidade + bonusDanoEquip;
+    + (p.tecnica_buff_dano_arma || 0) + bonusDanoArma + bonusDanoHabilidade + bonusDanoEquip + bonusDanoElixir;
   const tempCa = Number(p.temp_ca_bonus || 0);
   const bonusCa = (cancao.bonus_ca || 0) + (gl.ca || 0) + bonusBotasGuerreiroLuz(p, 'ca') + tempCa;
   const bonusRes = sobrevivencia + (cancao.bonus_res || 0);
@@ -36116,7 +36664,7 @@ function _menuStatusMarkup(p, opts = {}){
     const nomeAtrOff = _rotulo(offAttr, 'ui.atributo.sigla', offAttr);
     const levelBonus = Number(p.level_bonus ?? 1) || 0;
     const bonusArmaOff = Number(off.atk_bonus) || 0;
-    const bonusDanoOff = (Number(off.damage_bonus) || 0) + (Number(p.gear_melee_damage_bonus) || 0);
+    const bonusDanoOff = (Number(off.damage_bonus) || 0) + (Number(p.gear_melee_damage_bonus) || 0) + bonusDanoElixir;
     const acertoOff = offMod + bonusBaseAtaque + bonusAtaque + bonusArmaOff;
     const danoOff = `${off.die} ${_fmtBonus(offMod)} → ${off.die} ${_fmtBonus(offMod + sobrevivencia + bonusDanoOff)}`;
     linhasOff = linha(t('ui.ladino.mao_secundaria'), off.name || '')
@@ -36483,6 +37031,17 @@ function abrirMenuMagias(pid){
           ${_renderAcaoSenhorDasAguas(player)}
           ${_renderAcaoIraRocha(player)}
           ${_renderAcaoChamadoInverno(player)}
+          ${_renderAcaoVarinhaVento(player)}
+          ${_renderAcaoVarinhaChamas(player)}
+          ${_renderAcaoVarinhaRaio(player)}
+          ${_renderAcaoVarinhaSono(player)}
+          ${_renderAcaoVarinhaEgideArcana(player)}
+          ${_renderAcaoVarinhaPavor(player)}
+          ${_renderAcaoAnelInvisibilidade(player)}
+          ${_renderAcaoCetroBencao(player)}
+          ${_renderAcaoCetroRaioDivino(player)}
+          ${_renderAcaoCetroProtecaoElemental(player)}
+          ${_renderAcaoCetroOrdemDivina(player)}
           ${_renderAcoesEncerrarMagias(player)}
           <section><h3>${t('ui.magia.modificadores')}</h3>
             ${modificadores.length ? `<div class="mm-list">${modificadores.map(renderMod).join('')}</div>`
@@ -36639,7 +37198,6 @@ function _habilidadeSustentadaAtiva(player, skillId){
     tecnica_defesa_impecavel: player.defesa_impecavel_ate >= rodada,
     tecnica_passo_fantasma: player.passo_fantasma_ate >= rodada,
     tecnica_resistencia_absoluta: player.resistencia_saves_ate >= rodada,
-    tecnica_contra_ataque: player.contra_ataque_ate >= rodada,
   };
   return !!ativas[skillId];
 }
@@ -42057,15 +42615,14 @@ function _coletarEfeitosAtivos(state, player, incluirLocais = true){
     'guerreiro_luz','golpe_sagrado','protetor','brutalidade','tecnica_mira_perfeita',
     'tecnica_investida','tecnica_ataque_coordenado','tecnica_sangue_frio',
     'tecnica_golpe_decisivo','tecnica_tatica_defensiva','tecnica_defesa_impecavel',
-    'tecnica_passo_fantasma','tecnica_resistencia_absoluta','tecnica_contra_ataque',
+    'tecnica_passo_fantasma','tecnica_resistencia_absoluta',
   ];
   sustentadas.forEach(id => {
     if(_habilidadeSustentadaAtiva(player, id)){
       const r = id === 'tecnica_tatica_defensiva' ? Number(player.tatica_ate || 0) - Number(state.round || 0) + 1
         : id === 'tecnica_defesa_impecavel' ? Number(player.defesa_impecavel_ate || 0) - Number(state.round || 0) + 1
         : id === 'tecnica_passo_fantasma' ? Number(player.passo_fantasma_ate || 0) - Number(state.round || 0) + 1
-        : id === 'tecnica_resistencia_absoluta' ? Number(player.resistencia_saves_ate || 0) - Number(state.round || 0) + 1
-        : id === 'tecnica_contra_ataque' ? Number(player.contra_ataque_ate || 0) - Number(state.round || 0) + 1 : null;
+        : id === 'tecnica_resistencia_absoluta' ? Number(player.resistencia_saves_ate || 0) - Number(state.round || 0) + 1 : null;
       addSkill(id, r);
     }
   });
@@ -57276,7 +57833,7 @@ function _loadDecorGLB(T, path, cb, assetType='decor'){   // assetType: rótulo 
   _enfileirarArte(liberarVaga => tentar(GLB_TENTATIVAS, liberarVaga));
 }
 
-function _buildObjetoGLB(decorId, imageName, path, wCells, hCells, facing){
+function _buildObjetoGLB(decorId, imageName, path, wCells, hCells, facing, decorType=null){
   const montar = template => {
     const slot = g3 && g3.decorMeshes[decorId];
     if (!slot || slot.userData.glbPath !== path) return;
@@ -57886,6 +58443,7 @@ function _restaurarCamera3D(view){
 
 function renderMap3D(state){
   if(!state || !state.tiles) return;
+  _syncHeroGravesUI(state);
   state = _estadoComMortosVisuais(state);
   _requiemFinalSyncFromState(state);
   _syncMouseAltitudeControl(state);
@@ -58449,7 +59007,7 @@ function renderMap3D(state){
           g3.scene.add(placeholder);
           g3.decorMeshes[d.id] = placeholder;
           mesh = placeholder;
-          _buildObjetoGLB(d.id, d.image, glbPath, wCells, hCells, d.facing);
+          _buildObjetoGLB(d.id, d.image, glbPath, wCells, hCells, d.facing, d.type);
           mesh = g3.decorMeshes[d.id];
         }
         mesh.position.set(worldX, DECOR_GLB_FLOOR_Y + dFloorY, worldZ);
@@ -58806,11 +59364,15 @@ function renderMap3D(state){
 
   // Lápides dos heróis derrotados — somem quando a Ressurreição remove o
   // registro autoritativo e o peão vivo volta a ser renderizado acima.
+  const gravesPerTile3D = new Map();
   for(const c of (state.hero_corpses||[])){
+    const graveTileKey = `${c.pos?.[0]},${c.pos?.[1]}`;
+    const graveIndex = gravesPerTile3D.get(graveTileKey) || 0;
+    gravesPerTile3D.set(graveTileKey, graveIndex + 1);
     const [hx, hy] = c.pos || [];
     if(!Number.isFinite(hx) || !Number.isFinite(hy)) continue;
-    if(!visionSet.has(`${hx},${hy}`)) continue;
-    const heroCorpFig = obterFig(`hero-corpse:${c.hero_id || c.id}`, JSON.stringify(c), () => build3DCorpse(c), hx, hy);
+    const labelOffset = (graveIndex - ((state.hero_corpses||[]).filter(other=>other.pos?.[0]===hx&&other.pos?.[1]===hy).length-1)/2) * .30;
+    const heroCorpFig = obterFig(`hero-corpse:${c.hero_id || c.id}`, JSON.stringify([c, labelOffset]), () => build3DCorpse(c, {heroLabelOffset:labelOffset}), hx, hy);
     heroCorpFig.userData.lapideDe = c.hero_id || c.id;
     heroCorpFig.visible = !(window.CombatScene && CombatScene.isDying(`p:${c.hero_id || c.id}`));
   }
@@ -61063,7 +61625,7 @@ function _makeStatusDropSprite3D(color, xOffset){
 
 // ── Cadáver 3D: marca onde um monstro derrotado pode ser reanimado ────────────
 // Mancha escura + anel roxo emissivo (ponto de reanimação) + lápide GLB.
-function build3DCorpse(c){
+function build3DCorpse(c, options={}){
   const T = g3.T, TH = 0.22;
   const grp = new T.Group();
   // Mancha escura no chão
@@ -61074,11 +61636,32 @@ function build3DCorpse(c){
   stain.rotation.x = -Math.PI/2; stain.position.set(0, TH+0.004, 0);
   stain.userData.isGroundDecal = true; grp.add(stain);
   // Anel roxo emissivo — indica ponto de reanimação
+  const heroColor = /^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color : '#b875d1';
+  const heroRingColor = c.hero_id ? heroColor : '#cc44ff';
+  const heroRingEmissive = c.hero_id ? heroColor : '#9900cc';
   const ring = new T.Mesh(
     new T.TorusGeometry(0.34, 0.02, 8, 28),
-    new T.MeshStandardMaterial({ color:0xcc44ff, emissive:0x9900cc, emissiveIntensity:1.4, roughness:0.30, metalness:0.0 })
+    new T.MeshStandardMaterial({ color:heroRingColor, emissive:heroRingEmissive, emissiveIntensity:1.4, roughness:0.30, metalness:0.0 })
   );
   ring.rotation.x = Math.PI/2; ring.position.set(0, TH+0.02, 0); ring.castShadow = false; grp.add(ring);
+  if(c.hero_id){
+    const cv = document.createElement('canvas'); cv.width = 384; cv.height = 88;
+    const labelCtx = cv.getContext('2d');
+    labelCtx.fillStyle = 'rgba(20,15,25,.92)';
+    labelCtx.beginPath(); labelCtx.roundRect(5, 5, 374, 78, 15); labelCtx.fill();
+    labelCtx.strokeStyle = heroColor; labelCtx.lineWidth = 5; labelCtx.stroke();
+    labelCtx.font = 'bold 34px sans-serif'; labelCtx.textAlign = 'center'; labelCtx.textBaseline = 'middle';
+    labelCtx.fillStyle = '#fff'; labelCtx.shadowColor = '#000'; labelCtx.shadowBlur = 4;
+    const title = `${c.emoji || '🪦'} ${String(c.nome || t('ui.tabuleiro.heroi')).slice(0, 18)}`;
+    labelCtx.fillText(title, 192, 44, 350);
+    const tex = new T.CanvasTexture(cv); tex._owned = true;
+    const marker = new T.Sprite(new T.SpriteMaterial({map:tex, transparent:true, depthWrite:false, depthTest:false}));
+    marker.scale.set(1.20, .28, 1);
+    marker.position.set(Number(options.heroLabelOffset) || 0, 1.40, 0);
+    marker.renderOrder = 96;
+    marker.userData.isHeroGraveLabel = true;
+    grp.add(marker);
+  }
   // Fallback enquanto o modelo real carrega (ou se o arquivo não estiver disponível).
   const fallbackBody = new T.Mesh(
     new T.SphereGeometry(0.20, 12, 10),

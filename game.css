@@ -1225,6 +1225,15 @@ input:focus { outline: none; border-color: var(--gold); }
                   font-family:inherit; transition:all .15s; }
 #btn-3d-toggle:hover  { border-color:var(--gold); color:var(--gold); }
 #btn-3d-toggle.active { border-color:var(--gold); color:var(--gold); background:#1a1600; }
+#btn-hero-graves { align-items:center; gap:5px; background:var(--bg3); border:1px solid #80638d; border-radius:var(--radius); color:#f0dff8; padding:5px 9px; cursor:pointer; }
+#btn-hero-graves:hover { border-color:#d8a7f2; color:#fff; }
+#hero-graves-dialog::backdrop { background:#09070bc9; backdrop-filter:blur(2px); }
+.hero-grave-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px solid #493d50; }
+.hero-grave-label { min-width:0; display:flex; flex-direction:column; gap:4px; border-left:3px solid #9877aa; padding-left:9px; }
+.hero-grave-label strong { overflow-wrap:anywhere; }
+.hero-grave-label span { color:#c8bacd; font-size:.9rem; }
+.hero-grave-row button, #hero-graves-dialog [data-graves-close] { flex:0 0 auto; border:1px solid #80638d; border-radius:7px; background:#33283b; color:#fff; padding:7px 10px; cursor:pointer; }
+.hero-grave-row button:hover, #hero-graves-dialog [data-graves-close]:hover { background:#4a3555; }
 
 /* ══ CLASS SELECT FULL-SCREEN ══ */
 #screen-class-select { position:relative; background:#000; }

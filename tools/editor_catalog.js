@@ -2116,6 +2116,10 @@ window.EDITOR_CATALOG = {
       "ai_type": "goblin_arqueiro",
       "undead": false,
       "subtipo": "raca_padrao",
+      "vscale": [
+        0.6,
+        0.6
+      ],
       "percepcao": 13
     },
     {
@@ -2224,6 +2228,10 @@ window.EDITOR_CATALOG = {
       "ai_type": "goblin_melee",
       "undead": false,
       "subtipo": "raca_padrao",
+      "vscale": [
+        0.6,
+        0.6
+      ],
       "percepcao": 13
     },
     {
@@ -2327,6 +2335,10 @@ window.EDITOR_CATALOG = {
       "ai_type": "goblin_melee",
       "undead": false,
       "subtipo": "raca_padrao",
+      "vscale": [
+        0.6,
+        0.6
+      ],
       "percepcao": 13
     },
     {
@@ -2441,6 +2453,10 @@ window.EDITOR_CATALOG = {
       "ai_type": "goblin_assassin",
       "undead": false,
       "subtipo": "raca_padrao",
+      "vscale": [
+        0.6,
+        0.6
+      ],
       "percepcao": 13
     },
     {
@@ -2547,6 +2563,10 @@ window.EDITOR_CATALOG = {
       "ai_type": "bandido",
       "undead": false,
       "subtipo": "raca_padrao",
+      "vscale": [
+        0.6,
+        0.6
+      ],
       "percepcao": 14
     },
     {
@@ -2704,6 +2724,10 @@ window.EDITOR_CATALOG = {
       "ai_type": "kobold_lanceiro",
       "undead": false,
       "subtipo": "raca_padrao",
+      "vscale": [
+        0.5,
+        0.5
+      ],
       "percepcao": 13
     },
     {
@@ -2781,6 +2805,10 @@ window.EDITOR_CATALOG = {
       "ai_type": "kobold_besteiro",
       "undead": false,
       "subtipo": "raca_padrao",
+      "vscale": [
+        0.5,
+        0.5
+      ],
       "percepcao": 13
     },
     {
@@ -2860,6 +2888,10 @@ window.EDITOR_CATALOG = {
       "ai_type": "agressivo",
       "undead": false,
       "subtipo": "raca_padrao",
+      "vscale": [
+        0.5,
+        0.5
+      ],
       "percepcao": 14
     },
     {
@@ -3465,8 +3497,8 @@ window.EDITOR_CATALOG = {
       "boss": false,
       "tier": 3,
       "cr": 3,
-      "hp": 32,
-      "ac": 13,
+      "hp": 36,
+      "ac": 14,
       "movement": 6,
       "vision_base": 0,
       "size": [
@@ -3494,10 +3526,17 @@ window.EDITOR_CATALOG = {
           "num_attacks": 1,
           "on_hit": null,
           "categoria": "fogo",
-          "ignora_resistencia_leve_fogo": true
+          "ignora_resistencia_leve_fogo": true,
+          "fire_burn_chance": 25
         }
       ],
       "special_abilities": [
+        {
+          "id": "chamas_persistentes",
+          "name": "Chamas Persistentes",
+          "action_type": "passiva",
+          "descricao": "Ao acertar com Chama, tem 25% de chance de deixar o alvo em chamas por 1d4 rodadas."
+        },
         {
           "id": "corpo_energetico",
           "name": "Corpo Energético",
@@ -3506,7 +3545,7 @@ window.EDITOR_CATALOG = {
           "damage_types": [
             "fire"
           ],
-          "descricao": "Pode atravessar um quadrado ocupado, causa 1d4 de fogo ao ocupante e termina em uma casa livre."
+          "descricao": "Pode atravessar um quadrado ocupado, causa 1d4 de fogo ao ocupante e termina em uma casa livre. Ao se mover, incendeia materiais inflamáveis sob ele e ortogonalmente adjacentes, como uma fogueira; não alcança diagonais."
         },
         {
           "id": "dano_retaliacao",
@@ -3622,7 +3661,7 @@ window.EDITOR_CATALOG = {
           "id": "nucleo_frio",
           "name": "Núcleo Frio",
           "action_type": "passiva",
-          "descricao": "Reduz em 2 todo dano recebido, exceto fogo."
+          "descricao": "Reduz em 3 o dano físico recebido."
         },
         {
           "id": "raio_congelante",
@@ -3654,13 +3693,6 @@ window.EDITOR_CATALOG = {
         {
           "type": "physical",
           "reduction": 3
-        },
-        {
-          "type": "all_except",
-          "exclude": [
-            "fire"
-          ],
-          "reduction": 2
         }
       ],
       "loot_table": {
@@ -3895,7 +3927,8 @@ window.EDITOR_CATALOG = {
       "hp": 32,
       "ac": 15,
       "natural_armor": 0,
-      "movement": 6,
+      "movement": 9,
+      "movement_exception": true,
       "vision_base": 0,
       "size": [
         1,
@@ -3959,11 +3992,11 @@ window.EDITOR_CATALOG = {
           "name": "Turbilhão",
           "action_type": "acao",
           "cooldown_turns": 2,
-          "damage": "1d8",
+          "damage": "2d8",
           "radius": 1,
           "dc": 13,
           "save": "reflexos",
-          "descricao": "Área de 1 quadrado: 1d8; Reflexos CD 13. Falha perde a próxima ação; sucesso perde o movimento."
+          "descricao": "Atinge todas as criaturas em um raio de 1 quadrado. Causa 2d8 de dano; Reflexos CD 13 reduz à metade. Quem falha perde o movimento do próximo turno."
         }
       ],
       "immunities": [
@@ -3994,7 +4027,7 @@ window.EDITOR_CATALOG = {
       "pode_alterar_altura": true,
       "custo_mov_altura": 1,
       "ignora_obstaculos_voo": false,
-      "percepcao": 13
+      "percepcao": 14
     },
     {
       "type": "elemental_agua",
@@ -4061,6 +4094,14 @@ window.EDITOR_CATALOG = {
           "name": "Maré Viva",
           "action_type": "passiva",
           "descricao": "No início do turno, recupera 1d6 HP se estiver sobre ou adjacente a Água/Água Profunda."
+        },
+        {
+          "id": "vortice_das_mares",
+          "name": "Vórtice das Marés",
+          "action_type": "acao",
+          "dc": 15,
+          "save": "reflexos",
+          "descricao": "Apenas sobre Água ou Água Profunda, cria até 2 redemoinhos em casas de água existentes próximas que contenham criaturas hostis. Dura 1d4+4 rodadas. O Elemental inimigo usa uma vez por combate; o controlado recarrega em 20 rodadas."
         },
         {
           "id": "solidificar_frio",
@@ -7275,6 +7316,751 @@ window.EDITOR_CATALOG = {
       "undead": false,
       "subtipo": "besta_magica",
       "percepcao": 13
+    },
+    {
+      "type": "elemental_fogo_maior",
+      "name": "Elemental Maior de Fogo",
+      "emoji": "🔥",
+      "boss": false,
+      "tier": 6,
+      "cr": 6,
+      "hp": 64,
+      "ac": 18,
+      "natural_armor": 6,
+      "movement": 6,
+      "vision_base": 0,
+      "size": [
+        1,
+        1
+      ],
+      "porte": "medio",
+      "image": "elemental_fogo",
+      "portrait": "elemental_fogo_retrato",
+      "base_hp": 64,
+      "caster_level": 4,
+      "monster_spell_dc": 15,
+      "str_": 18,
+      "dex": 14,
+      "con_": 18,
+      "int_": 18,
+      "fort": 7,
+      "ref_": 5,
+      "will": 2,
+      "attacks": [
+        {
+          "name": "Chama Maior",
+          "atk_bonus": 9,
+          "damage": "2d8+6",
+          "damage_types": [
+            "fire"
+          ],
+          "num_attacks": 1,
+          "categoria": "fogo",
+          "ignora_resistencia_leve_fogo": true,
+          "fire_burn_chance": 25
+        }
+      ],
+      "special_abilities": [
+        {
+          "id": "chamas_persistentes",
+          "name": "Chamas Persistentes",
+          "action_type": "passiva",
+          "descricao": "Ao acertar com Chama Maior, tem 25% de chance de deixar o alvo em chamas por 1d4 rodadas."
+        },
+        {
+          "id": "corpo_energetico",
+          "name": "Corpo Energético",
+          "action_type": "passiva",
+          "damage": "1d4",
+          "damage_types": [
+            "fire"
+          ],
+          "descricao": "Pode atravessar um quadrado ocupado, causa 1d4 de fogo ao ocupante e termina em uma casa livre. Ao se mover, incendeia materiais inflamáveis sob ele e ortogonalmente adjacentes, como uma fogueira; não alcança diagonais."
+        },
+        {
+          "id": "dano_retaliacao",
+          "name": "Dano de Retaliação",
+          "action_type": "passiva",
+          "damage": "1d6",
+          "damage_types": [
+            "fire"
+          ],
+          "descricao": "Quem acertar a criatura com um ataque corpo a corpo sofre 1d6 de dano de fogo."
+        },
+        {
+          "id": "morte_explosiva",
+          "name": "Morte Explosiva",
+          "action_type": "passiva",
+          "damage": "4d6",
+          "damage_types": [
+            "fire"
+          ],
+          "radius": 1,
+          "save": "reflexos",
+          "dc": 13,
+          "duration": 2,
+          "tick_damage": "1d6",
+          "descricao": "Ao morrer, explode em raio 1."
+        },
+        {
+          "id": "intensidade",
+          "name": "Intensidade",
+          "action_type": "passiva",
+          "descricao": "As chamas ignoram reduções leves de dano de fogo (não ignora resistência à metade)."
+        },
+        {
+          "id": "sopro_dragao",
+          "name": "Sopro Flamejante",
+          "action_type": "acao",
+          "damage": "3d6",
+          "damage_types": [
+            "fire"
+          ],
+          "range": 4,
+          "shape": "cone",
+          "save": "reflexos",
+          "dc": 15,
+          "cooldown_turns": 8,
+          "descricao": "Cone de 4 casas, 3d6 de fogo; Reflexos CD 15 reduz à metade. Recarga 8 rodadas."
+        }
+      ],
+      "monster_spells": [
+        {
+          "id": "bola_fogo",
+          "limit_mode": "cooldown",
+          "cooldown_turns": 10
+        }
+      ],
+      "immunities": [
+        "fire"
+      ],
+      "weaknesses": [
+        {
+          "type": "cold",
+          "multiplier": 1.5,
+          "descricao": "Gelo causa 1,5× de dano."
+        }
+      ],
+      "loot_table": {
+        "1-55": null,
+        "56-85": {
+          "tipo": "gold",
+          "valor": 3
+        },
+        "86-100": {
+          "tipo": "gold",
+          "valor": 6
+        }
+      },
+      "ai_type": "agressivo",
+      "undead": false,
+      "subtipo": "construto",
+      "vscale": [
+        1.2,
+        1.2
+      ],
+      "percepcao": 14
+    },
+    {
+      "type": "elemental_gelo_maior",
+      "name": "Elemental Maior de Gelo",
+      "emoji": "❄️",
+      "boss": false,
+      "tier": 6,
+      "cr": 6,
+      "hp": 62,
+      "ac": 18,
+      "natural_armor": 8,
+      "movement": 5,
+      "movement_exception": true,
+      "vision_base": 0,
+      "size": [
+        1,
+        1
+      ],
+      "porte": "medio",
+      "image": "elemental_gelo",
+      "portrait": "elemental_gelo_retrato",
+      "base_hp": 62,
+      "caster_level": 5,
+      "monster_spell_dc": 15,
+      "str_": 18,
+      "dex": 10,
+      "con_": 20,
+      "int_": 20,
+      "fort": 8,
+      "ref_": 2,
+      "will": 3,
+      "attacks": [
+        {
+          "name": "Garra Congelante Maior",
+          "atk_bonus": 8,
+          "damage": "2d8",
+          "damage_types": [
+            "cold"
+          ],
+          "num_attacks": 1,
+          "attack_attribute": "str_",
+          "apply_attribute_damage": true,
+          "attribute_mod_base": 4,
+          "base_attack_bonus": 4,
+          "on_hit_effect": "congelamento_progressivo"
+        }
+      ],
+      "special_abilities": [
+        {
+          "id": "congelamento_progressivo",
+          "name": "Congelamento Progressivo",
+          "action_type": "passiva",
+          "descricao": "Ao acertar, reduz o movimento em 1 por 2 turnos, acumulando até –3."
+        },
+        {
+          "id": "nucleo_frio",
+          "name": "Núcleo Frio",
+          "action_type": "passiva",
+          "descricao": "Reduz em 3 o dano físico recebido."
+        },
+        {
+          "id": "raio_congelante",
+          "name": "Raio Congelante",
+          "action_type": "magia",
+          "cooldown_turns": 10,
+          "circulo": 1,
+          "descricao": "Conjurador nível 5. Dano e efeitos do grimório. Recarga 10 rodadas."
+        }
+      ],
+      "monster_spells": [
+        {
+          "id": "raio_congelante",
+          "limit_mode": "cooldown",
+          "cooldown_turns": 10
+        },
+        {
+          "id": "chamado_inverno",
+          "limit_mode": "cooldown",
+          "cooldown_turns": 15
+        }
+      ],
+      "immunities": [
+        "cold"
+      ],
+      "weaknesses": [
+        {
+          "type": "fire",
+          "multiplier": 1.5,
+          "descricao": "Fogo causa 1,5× de dano."
+        }
+      ],
+      "resistances": [
+        {
+          "type": "physical",
+          "reduction": 3
+        }
+      ],
+      "loot_table": {
+        "1-100": {
+          "tipo": "gold",
+          "valor": "2d6"
+        }
+      },
+      "ai_type": "agressivo",
+      "undead": false,
+      "subtipo": "construto",
+      "vscale": [
+        1.2,
+        1.2
+      ],
+      "percepcao": 13
+    },
+    {
+      "type": "elemental_pedra_maior",
+      "name": "Elemental Maior de Pedra",
+      "emoji": "🪨",
+      "boss": false,
+      "tier": 6,
+      "cr": 6,
+      "hp": 74,
+      "ac": 18,
+      "natural_armor": 9,
+      "movement": 4,
+      "movement_exception": true,
+      "vision_base": 0,
+      "size": [
+        1,
+        1
+      ],
+      "porte": "medio",
+      "image": "elemental_pedra",
+      "portrait": "elemental_pedra_retrato",
+      "base_hp": 74,
+      "monster_spell_dc": 15,
+      "str_": 22,
+      "dex": 8,
+      "con_": 22,
+      "int_": 10,
+      "fort": 10,
+      "ref_": 1,
+      "will": 2,
+      "attacks": [
+        {
+          "name": "Golpe de Rocha Maior",
+          "atk_bonus": 9,
+          "damage": "2d10",
+          "damage_types": [
+            "physical"
+          ],
+          "num_attacks": 1,
+          "attack_attribute": "str_",
+          "apply_attribute_damage": true,
+          "attribute_mod_base": 6,
+          "base_attack_bonus": 3
+        }
+      ],
+      "special_abilities": [
+        {
+          "id": "impacto_devastador",
+          "name": "Impacto Devastador",
+          "action_type": "passiva",
+          "descricao": "Se não se mover no turno, causa +4 de dano."
+        },
+        {
+          "id": "inabalavel",
+          "name": "Inabalável",
+          "action_type": "passiva",
+          "descricao": "Não pode ser imobilizado por redes, cola ou efeitos equivalentes."
+        },
+        {
+          "id": "brutalidade",
+          "name": "Brutalidade",
+          "action_type": "acao_bonus",
+          "source": "guilda",
+          "monster_effect": "brutalidade_todos_ataques",
+          "damage_bonus": 2,
+          "cooldown_turns": 3,
+          "uses_per_day": null,
+          "descricao": "Até o fim do turno, ataques físicos causam +2 de dano. Recarga 3 rodadas."
+        },
+        {
+          "id": "hero_warrior_golpe_devastador",
+          "source": "heroi",
+          "source_id": "golpe_devastador",
+          "name": "Golpe Devastador",
+          "action_type": "acao_bonus",
+          "cooldown_turns": 2,
+          "uses_per_day": 3,
+          "descricao": "Dobra os dados de dano dos ataques neste turno. 3 usos, recarga 2 rodadas."
+        }
+      ],
+      "immunities": [],
+      "weaknesses": [
+        {
+          "type": "physical",
+          "categoria": "contundente",
+          "bonus_flat": 2,
+          "ignora_reducao": true,
+          "descricao": "Dano contundente ignora reduções e causa +2 de dano."
+        }
+      ],
+      "resistances": [
+        {
+          "type": "physical",
+          "reduction": 6
+        }
+      ],
+      "loot_table": {
+        "1-100": {
+          "tipo": "gold",
+          "valor": "2d6"
+        }
+      },
+      "ai_type": "agressivo",
+      "undead": false,
+      "subtipo": "construto",
+      "vscale": [
+        1.2,
+        1.2
+      ],
+      "percepcao": 11
+    },
+    {
+      "type": "elemental_eletrico_maior",
+      "name": "Elemental Maior de Eletricidade",
+      "emoji": "⚡",
+      "boss": false,
+      "tier": 6,
+      "cr": 6,
+      "hp": 54,
+      "ac": 17,
+      "natural_armor": 2,
+      "movement": 6,
+      "vision_base": 0,
+      "size": [
+        1,
+        1
+      ],
+      "porte": "medio",
+      "image": "elemental_eletrico",
+      "portrait": "elemental_eletrico_retrato",
+      "base_hp": 54,
+      "caster_level": 5,
+      "monster_spell_dc": 15,
+      "str_": 14,
+      "dex": 20,
+      "con_": 16,
+      "int_": 18,
+      "fort": 5,
+      "ref_": 8,
+      "will": 2,
+      "attacks": [
+        {
+          "name": "Raio Maior",
+          "atk_bonus": 9,
+          "damage": "2d8",
+          "damage_types": [
+            "lightning"
+          ],
+          "num_attacks": 1,
+          "range": 6,
+          "range_shape": "orthogonal",
+          "attack_attribute": "dex",
+          "apply_attribute_damage": true,
+          "attribute_mod_base": 5,
+          "base_attack_bonus": 4
+        }
+      ],
+      "special_abilities": [
+        {
+          "id": "corpo_energetico",
+          "name": "Corpo Energético",
+          "action_type": "passiva",
+          "damage": "1d4",
+          "damage_types": [
+            "lightning"
+          ],
+          "descricao": "Pode atravessar um quadrado ocupado, causa 1d4 de eletricidade ao ocupante e termina em uma casa livre."
+        },
+        {
+          "id": "dano_retaliacao",
+          "name": "Dano de Retaliação",
+          "action_type": "passiva",
+          "damage": "1d8",
+          "damage_types": [
+            "lightning"
+          ],
+          "descricao": "Quem acertar a criatura com um ataque corpo a corpo sofre 1d8 de dano de eletricidade."
+        },
+        {
+          "id": "sobrecarga",
+          "name": "Sobrecarga",
+          "action_type": "passiva",
+          "descricao": "Ao acertar o mesmo alvo na rodada seguinte, causa +1d4 de eletricidade."
+        },
+        {
+          "id": "salto_eletrico",
+          "name": "Condução Elétrica",
+          "action_type": "passiva",
+          "descricao": "Ignora a CA concedida por armaduras de metal."
+        },
+        {
+          "id": "relampago",
+          "name": "Relâmpago",
+          "action_type": "magia",
+          "cooldown_turns": 10,
+          "circulo": 1,
+          "descricao": "Conjurador nível 5. Linha reta de 8 casas, 5d6 por impacto; Reflexos reduz à metade e a descarga ricocheteia. Recarga 10 rodadas."
+        }
+      ],
+      "monster_spells": [
+        {
+          "id": "relampago",
+          "limit_mode": "cooldown",
+          "cooldown_turns": 10
+        }
+      ],
+      "immunities": [
+        "lightning"
+      ],
+      "weaknesses": [
+        {
+          "type": "physical",
+          "categoria": "contundente",
+          "bonus_flat": 4,
+          "descricao": "Pedra (dano contundente) causa +4 de dano."
+        },
+        {
+          "type": "cold",
+          "bonus_flat": 2,
+          "descricao": "Água (tratada como frio) causa +2 de dano."
+        }
+      ],
+      "resistances": [
+        {
+          "type": "physical",
+          "reduction": 2
+        }
+      ],
+      "loot_table": {
+        "1-100": {
+          "tipo": "gold",
+          "valor": "2d6"
+        }
+      },
+      "ai_type": "agressivo",
+      "undead": false,
+      "subtipo": "construto",
+      "vscale": [
+        1.2,
+        1.2
+      ],
+      "percepcao": 15
+    },
+    {
+      "type": "elemental_ar_maior",
+      "name": "Elemental Maior de Ar",
+      "emoji": "🌪️",
+      "boss": false,
+      "tier": 6,
+      "cr": 6,
+      "hp": 54,
+      "ac": 17,
+      "natural_armor": 1,
+      "movement": 9,
+      "movement_exception": true,
+      "vision_base": 0,
+      "size": [
+        1,
+        1
+      ],
+      "porte": "medio",
+      "image": "elemental_ar",
+      "portrait": "elemental_ar_retrato",
+      "base_hp": 54,
+      "caster_level": 5,
+      "monster_spell_dc": 15,
+      "str_": 14,
+      "dex": 22,
+      "con_": 16,
+      "int_": 18,
+      "fort": 5,
+      "ref_": 9,
+      "will": 2,
+      "attacks": [
+        {
+          "name": "Rajada de Vento Maior",
+          "atk_bonus": 9,
+          "damage": "2d8",
+          "damage_types": [
+            "physical"
+          ],
+          "num_attacks": 1,
+          "range": 2,
+          "attack_attribute": "dex",
+          "apply_attribute_damage": true,
+          "attribute_mod_base": 6,
+          "base_attack_bonus": 3,
+          "on_hit_effect": "golpe_vento"
+        }
+      ],
+      "special_abilities": [
+        {
+          "id": "corpo_intangivel",
+          "name": "Corpo Intangível",
+          "action_type": "passiva",
+          "descricao": "Não sofre dano de armas físicas."
+        },
+        {
+          "id": "golpe_vento",
+          "name": "Golpe de Vento",
+          "action_type": "passiva",
+          "descricao": "Ao acertar, empurra o alvo em 1 quadrado."
+        },
+        {
+          "id": "velocidade_vento",
+          "name": "Velocidade do Vento",
+          "action_type": "passiva",
+          "descricao": "Atravessa quadrados ocupados, mas deve terminar o movimento em uma casa livre."
+        },
+        {
+          "id": "voo",
+          "name": "Voo",
+          "action_type": "passiva",
+          "descricao": "Move-se no ar na altura 2; ataques à distância consideram a diferença vertical."
+        },
+        {
+          "id": "turbilhao",
+          "name": "Turbilhão",
+          "action_type": "acao",
+          "cooldown_turns": 2,
+          "damage": "2d8",
+          "radius": 1,
+          "dc": 13,
+          "save": "reflexos",
+          "descricao": "Atinge todas as criaturas em um raio de 1 quadrado. Causa 2d8 de dano; Reflexos CD 13 reduz à metade. Quem falha perde o movimento do próximo turno."
+        }
+      ],
+      "monster_spells": [
+        {
+          "id": "jato_ar",
+          "limit_mode": "cooldown",
+          "cooldown_turns": 15
+        }
+      ],
+      "immunities": [
+        "physical",
+        "paralisia",
+        "agarramento",
+        "poison"
+      ],
+      "weaknesses": [
+        {
+          "type": "fire",
+          "multiplier": 2,
+          "descricao": "Fogo causa dano dobrado."
+        }
+      ],
+      "loot_table": {
+        "1-100": {
+          "tipo": "gold",
+          "valor": "2d6"
+        }
+      },
+      "ai_type": "agressivo",
+      "undead": false,
+      "subtipo": "construto",
+      "voo": true,
+      "altura_inicial": 2,
+      "altura_max": 10,
+      "pode_alterar_altura": true,
+      "vscale": [
+        1.2,
+        1.2
+      ],
+      "custo_mov_altura": 1,
+      "ignora_obstaculos_voo": false,
+      "percepcao": 17
+    },
+    {
+      "type": "elemental_agua_maior",
+      "name": "Elemental Maior de Água",
+      "emoji": "🌊",
+      "boss": false,
+      "tier": 6,
+      "cr": 6,
+      "hp": 66,
+      "ac": 17,
+      "natural_armor": 5,
+      "movement": 6,
+      "vision_base": 0,
+      "size": [
+        1,
+        1
+      ],
+      "porte": "medio",
+      "image": "elemental_agua",
+      "portrait": "elemental_agua_retrato",
+      "base_hp": 66,
+      "caster_level": 5,
+      "monster_spell_dc": 15,
+      "str_": 18,
+      "dex": 14,
+      "con_": 20,
+      "int_": 18,
+      "fort": 8,
+      "ref_": 4,
+      "will": 2,
+      "attacks": [
+        {
+          "name": "Golpe de Água Maior",
+          "atk_bonus": 8,
+          "damage": "2d8",
+          "damage_types": [
+            "water"
+          ],
+          "num_attacks": 1,
+          "attack_attribute": "str_",
+          "apply_attribute_damage": true,
+          "attribute_mod_base": 4,
+          "base_attack_bonus": 4
+        }
+      ],
+      "special_abilities": [
+        {
+          "id": "corpo_fluido",
+          "name": "Corpo Fluido",
+          "action_type": "passiva",
+          "descricao": "Sofre metade do dano de armas físicas."
+        },
+        {
+          "id": "onda_envolvente",
+          "name": "Onda Envolvente / Afogar",
+          "action_type": "passiva",
+          "damage": "1d6",
+          "dc": 12,
+          "escape_saves": [
+            "fortitude"
+          ],
+          "descricao": "Ao acertar, prende uma criatura média; presa sofre 1d6 de água por rodada e testa FOR CD 12 para escapar. Sobre Água/Água Profunda, sofre +1d6 por rodada."
+        },
+        {
+          "id": "mare_viva",
+          "name": "Maré Viva",
+          "action_type": "passiva",
+          "descricao": "No início do turno, recupera 1d6 HP se estiver sobre ou adjacente a Água/Água Profunda."
+        },
+        {
+          "id": "vortice_das_mares",
+          "name": "Vórtice das Marés",
+          "action_type": "acao",
+          "dc": 15,
+          "save": "reflexos",
+          "descricao": "Apenas sobre Água ou Água Profunda, cria até 2 redemoinhos em casas de água existentes próximas que contenham criaturas hostis. Uma vez por combate para inimigo e recarga de 20 rodadas para servo."
+        },
+        {
+          "id": "solidificar_frio",
+          "name": "Solidificar",
+          "action_type": "passiva",
+          "descricao": "Frio em 2 rodadas consecutivas remove a resistência física por 2 rodadas."
+        }
+      ],
+      "monster_spells": [
+        {
+          "id": "senhor_das_aguas",
+          "limit_mode": "cooldown",
+          "cooldown_turns": 20
+        }
+      ],
+      "immunities": [],
+      "weaknesses": [
+        {
+          "type": "lightning",
+          "multiplier": 2,
+          "descricao": "Eletricidade causa dano dobrado."
+        }
+      ],
+      "resistances": [
+        {
+          "type": "physical",
+          "mode": "half"
+        },
+        {
+          "type": "fire",
+          "mode": "half"
+        }
+      ],
+      "loot_table": {
+        "1-100": {
+          "tipo": "gold",
+          "valor": "2d6"
+        }
+      },
+      "ai_type": "agressivo",
+      "undead": false,
+      "subtipo": "construto",
+      "vscale": [
+        1.2,
+        1.2
+      ],
+      "percepcao": 14
     }
   ],
   "monster_abilities": [
@@ -8030,6 +8816,13 @@ window.EDITOR_CATALOG = {
       "source": "monstro"
     },
     {
+      "id": "chamas_persistentes",
+      "name": "Chamas Persistentes",
+      "action_type": "passiva",
+      "descricao": "Ao acertar com Chama, tem 25% de chance de deixar o alvo em chamas por 1d4 rodadas.",
+      "source": "monstro"
+    },
+    {
       "id": "corpo_energetico",
       "name": "Corpo Energético",
       "action_type": "passiva",
@@ -8037,7 +8830,7 @@ window.EDITOR_CATALOG = {
       "damage_types": [
         "fire"
       ],
-      "descricao": "Pode atravessar um quadrado ocupado, causa 1d4 de fogo ao ocupante e termina em uma casa livre.",
+      "descricao": "Pode atravessar um quadrado ocupado, causa 1d4 de fogo ao ocupante e termina em uma casa livre. Ao se mover, incendeia materiais inflamáveis sob ele e ortogonalmente adjacentes, como uma fogueira; não alcança diagonais.",
       "source": "monstro"
     },
     {
@@ -8074,7 +8867,7 @@ window.EDITOR_CATALOG = {
       "id": "nucleo_frio",
       "name": "Núcleo Frio",
       "action_type": "passiva",
-      "descricao": "Reduz em 2 todo dano recebido, exceto fogo.",
+      "descricao": "Reduz em 3 o dano físico recebido.",
       "source": "monstro"
     },
     {
@@ -8156,11 +8949,11 @@ window.EDITOR_CATALOG = {
       "name": "Turbilhão",
       "action_type": "acao",
       "cooldown_turns": 2,
-      "damage": "1d8",
+      "damage": "2d8",
       "radius": 1,
       "dc": 13,
       "save": "reflexos",
-      "descricao": "Área de 1 quadrado: 1d8; Reflexos CD 13. Falha perde a próxima ação; sucesso perde o movimento.",
+      "descricao": "Atinge todas as criaturas em um raio de 1 quadrado. Causa 2d8 de dano; Reflexos CD 13 reduz à metade. Quem falha perde o movimento do próximo turno.",
       "source": "monstro"
     },
     {
@@ -8187,6 +8980,15 @@ window.EDITOR_CATALOG = {
       "name": "Maré Viva",
       "action_type": "passiva",
       "descricao": "No início do turno, recupera 1d6 HP se estiver sobre ou adjacente a Água/Água Profunda.",
+      "source": "monstro"
+    },
+    {
+      "id": "vortice_das_mares",
+      "name": "Vórtice das Marés",
+      "action_type": "acao",
+      "dc": 15,
+      "save": "reflexos",
+      "descricao": "Apenas sobre Água ou Água Profunda, cria até 2 redemoinhos em casas de água existentes próximas que contenham criaturas hostis. Dura 1d4+4 rodadas. O Elemental inimigo usa uma vez por combate; o controlado recarrega em 20 rodadas.",
       "source": "monstro"
     },
     {
@@ -8786,6 +9588,54 @@ window.EDITOR_CATALOG = {
       "source": "monstro"
     },
     {
+      "id": "sopro_dragao",
+      "name": "Sopro Flamejante",
+      "action_type": "acao",
+      "damage": "3d6",
+      "damage_types": [
+        "fire"
+      ],
+      "range": 4,
+      "shape": "cone",
+      "save": "reflexos",
+      "dc": 15,
+      "cooldown_turns": 8,
+      "descricao": "Cone de 4 casas, 3d6 de fogo; Reflexos CD 15 reduz à metade. Recarga 8 rodadas.",
+      "source": "monstro"
+    },
+    {
+      "id": "brutalidade",
+      "name": "Brutalidade",
+      "action_type": "acao_bonus",
+      "source": "guilda",
+      "monster_effect": "brutalidade_todos_ataques",
+      "damage_bonus": 2,
+      "cooldown_turns": 3,
+      "uses_per_day": null,
+      "descricao": "Até o fim do turno, ataques físicos causam +2 de dano. Recarga 3 rodadas."
+    },
+    {
+      "id": "hero_warrior_golpe_devastador",
+      "source": "heroi",
+      "source_id": "golpe_devastador",
+      "source_class": "warrior",
+      "name": "Golpe Devastador",
+      "icon": "💥",
+      "descricao": "Multiplica os dados de dano por 1,5 neste turno",
+      "action_type": "acao",
+      "monster_effect": "vantagem_combate",
+      "guild_progressions": [
+        {
+          "id": "guerreiro_golpe_3",
+          "level": 3,
+          "requires": "guerreiro_combinar_2",
+          "name": "Golpe Devastador II",
+          "icon": "💥",
+          "description": "Golpe Devastador passa a multiplicar os dados de dano por 2 (era ×1,5) e a recarregar em 7 rodadas."
+        }
+      ]
+    },
+    {
       "id": "hero_warrior_mira_certeira",
       "source": "heroi",
       "source_id": "mira_certeira",
@@ -8871,47 +9721,6 @@ window.EDITOR_CATALOG = {
       "source": "monstro",
       "uses_per_day": 1,
       "cooldown_turns": 0
-    },
-    {
-      "id": "hero_warrior_golpe_devastador",
-      "source": "heroi",
-      "source_id": "golpe_devastador",
-      "source_class": "warrior",
-      "name": "Golpe Devastador",
-      "icon": "💥",
-      "descricao": "Multiplica os dados de dano por 1,5 neste turno",
-      "action_type": "acao",
-      "monster_effect": "vantagem_combate",
-      "guild_progressions": [
-        {
-          "id": "guerreiro_golpe_3",
-          "level": 3,
-          "requires": "guerreiro_combinar_2",
-          "name": "Golpe Devastador II",
-          "icon": "💥",
-          "description": "Golpe Devastador passa a multiplicar os dados de dano por 2 (era ×1,5) e a recarregar em 7 rodadas."
-        }
-      ]
-    },
-    {
-      "id": "sopro_dragao",
-      "source": "monstro",
-      "name": "Sopro de Dragão",
-      "icon": "🐉",
-      "action_type": "acao",
-      "range": 4,
-      "damage": "3d6",
-      "damage_types": [
-        "fire"
-      ],
-      "save": "reflexos",
-      "dc": 15,
-      "shape": "cone",
-      "target_mode": "todos",
-      "success_effect": "metade",
-      "descricao": "3d6 de fogo em cone de 4 casas; todos na área. Reflexos CD 15: sucesso reduz o dano à metade.",
-      "uses_per_day": 1,
-      "cooldown_turns": 6
     },
     {
       "id": "lider_matilha",
@@ -9690,7 +10499,7 @@ window.EDITOR_CATALOG = {
       "source_id": "tecnica_defesa_impecavel",
       "name": "Defesa Impecável",
       "icon": "✦",
-      "descricao": "Até o próximo turno, ataques contra você têm desvantagem e você fica imune a Ataque Furtivo.",
+      "descricao": "Reação. Quando um inimigo declarar um ataque contra você, pode aceitar para impor desvantagem aos ataques contra você e ficar imune a Ataque Furtivo até seu próximo turno. Custa 4 de fome e sede e recarrega por 5 rodadas.",
       "action_type": "acao",
       "monster_effect": "vantagem_combate",
       "guild_category": "tecnica"
@@ -9701,7 +10510,7 @@ window.EDITOR_CATALOG = {
       "source_id": "tecnica_tatica_defensiva",
       "name": "Tática Defensiva",
       "icon": "✦",
-      "descricao": "Escolha um aliado em até 4 casas; por 1d4 rodadas, metade do dano dele é transferida a você.",
+      "descricao": "Reação. Quando um inimigo declarar um ataque contra um aliado a até 4 casas, pode aceitar para receber metade do dano que atingir esse aliado por 1d4 rodadas. Custa 4 de fome e sede e inicia a recarga de 5 rodadas.",
       "action_type": "acao",
       "monster_effect": "vantagem_combate",
       "guild_category": "tecnica"
@@ -9789,7 +10598,7 @@ window.EDITOR_CATALOG = {
       "source_id": "tecnica_contra_ataque",
       "name": "Contra-Ataque",
       "icon": "✦",
-      "descricao": "Até o próximo turno, quando um inimigo errar você (arma corpo a corpo/alcance ou besta de mão, e ele no alcance), você o ataca de volta.",
+      "descricao": "Passiva. Quando um inimigo errar um ataque contra você e estiver no alcance da sua arma, você pode reagir com um ataque básico gratuito, uma vez por rodada. Ao aceitar, paga 4 de fome e sede. Não tem recarga.",
       "action_type": "acao",
       "monster_effect": "vantagem_combate",
       "guild_category": "tecnica"
@@ -11797,6 +12606,72 @@ window.EDITOR_CATALOG = {
       "guild_category": "especializacao"
     },
     {
+      "id": "guild_lenda_elemental_fogo_maior",
+      "source": "guilda",
+      "source_id": "lenda_elemental_fogo_maior",
+      "name": "Lenda: Elemental Maior de Fogo",
+      "icon": "✦",
+      "descricao": "+1 de ataque e +1 nos saves contra Elemental Maior de Fogo.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_lenda_elemental_gelo_maior",
+      "source": "guilda",
+      "source_id": "lenda_elemental_gelo_maior",
+      "name": "Lenda: Elemental Maior de Gelo",
+      "icon": "✦",
+      "descricao": "+1 de ataque e +1 nos saves contra Elemental Maior de Gelo.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_lenda_elemental_pedra_maior",
+      "source": "guilda",
+      "source_id": "lenda_elemental_pedra_maior",
+      "name": "Lenda: Elemental Maior de Pedra",
+      "icon": "✦",
+      "descricao": "+1 de ataque e +1 nos saves contra Elemental Maior de Pedra.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_lenda_elemental_eletrico_maior",
+      "source": "guilda",
+      "source_id": "lenda_elemental_eletrico_maior",
+      "name": "Lenda: Elemental Maior de Eletricidade",
+      "icon": "✦",
+      "descricao": "+1 de ataque e +1 nos saves contra Elemental Maior de Eletricidade.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_lenda_elemental_ar_maior",
+      "source": "guilda",
+      "source_id": "lenda_elemental_ar_maior",
+      "name": "Lenda: Elemental Maior de Ar",
+      "icon": "✦",
+      "descricao": "+1 de ataque e +1 nos saves contra Elemental Maior de Ar.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_lenda_elemental_agua_maior",
+      "source": "guilda",
+      "source_id": "lenda_elemental_agua_maior",
+      "name": "Lenda: Elemental Maior de Água",
+      "icon": "✦",
+      "descricao": "+1 de ataque e +1 nos saves contra Elemental Maior de Água.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "arremesso_bruto",
       "source": "arma",
       "name": "Arremesso Bruto",
@@ -12628,6 +13503,7 @@ window.EDITOR_CATALOG = {
         "paladin",
         "warrior"
       ],
+      "crit_nat20_stuns": true,
       "categoria": "contundente",
       "descricao": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto."
     },
@@ -12934,13 +13810,14 @@ window.EDITOR_CATALOG = {
         "warrior",
         "paladin",
         "bard",
-        "rogue"
+        "rogue",
+        "cleric"
       ],
       "range": 6,
       "repeating_crossbow": true,
       "repeating_crossbow_cooldown": 10,
       "categoria": "perfurante",
-      "descricao": "Besta Repetidora de Patrulha mundana: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo e Ladino."
+      "descricao": "Besta Repetidora de Patrulha mundana: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo, Ladino e Clérigo."
     },
     {
       "id": "besta_repetidora_guerra",
@@ -13177,6 +14054,7 @@ window.EDITOR_CATALOG = {
         "warrior"
       ],
       "corrosion_max": 2,
+      "crit_nat20_stuns": true,
       "categoria": "contundente",
       "corrosion_free_levels": 1,
       "silver": true,
@@ -14065,6 +14943,7 @@ window.EDITOR_CATALOG = {
         "paladin",
         "warrior"
       ],
+      "crit_nat20_stuns": true,
       "categoria": "contundente",
       "atk_bonus": 1,
       "damage_bonus": 1,
@@ -14131,6 +15010,7 @@ window.EDITOR_CATALOG = {
         "paladin",
         "warrior"
       ],
+      "crit_nat20_stuns": true,
       "crit_min_nat_roll": 19,
       "categoria": "contundente",
       "atk_bonus": 1,
@@ -14155,6 +15035,7 @@ window.EDITOR_CATALOG = {
         "paladin",
         "warrior"
       ],
+      "crit_nat20_stuns": true,
       "categoria": "contundente",
       "atk_bonus": 1,
       "damage_bonus": 1,
@@ -14321,6 +15202,7 @@ window.EDITOR_CATALOG = {
         "paladin",
         "warrior"
       ],
+      "crit_nat20_stuns": true,
       "categoria": "contundente",
       "atk_bonus": 1,
       "damage_bonus": 1,
@@ -14344,6 +15226,7 @@ window.EDITOR_CATALOG = {
         "paladin",
         "warrior"
       ],
+      "crit_nat20_stuns": true,
       "categoria": "contundente",
       "atk_bonus": 4,
       "damage_bonus": 4,
@@ -15073,7 +15956,8 @@ window.EDITOR_CATALOG = {
         "warrior",
         "paladin",
         "bard",
-        "rogue"
+        "rogue",
+        "cleric"
       ],
       "corrosao_resistente": 1,
       "corrosao_niveis_penalidade": 2,
@@ -15083,7 +15967,7 @@ window.EDITOR_CATALOG = {
       "repeating_crossbow_cooldown": 10,
       "categoria": "perfurante",
       "atk_bonus": 1,
-      "descricao": "Besta Repetidora de Patrulha de Freixo Negro: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo e Ladino. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+      "descricao": "Besta Repetidora de Patrulha de Freixo Negro: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo, Ladino e Clérigo. Variante não mágica de Freixo Negro; +1 no acerto, sem bônus de dano. O material tolera 1 nível de corrosão sem penalidade; os dois níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
     },
     {
       "id": "besta_repetidora_guerra_freixo_negro",
@@ -15801,7 +16685,8 @@ window.EDITOR_CATALOG = {
         "warrior",
         "paladin",
         "bard",
-        "rogue"
+        "rogue",
+        "cleric"
       ],
       "corrosion_max": 1,
       "corrosao_resistente": 0,
@@ -15812,7 +16697,7 @@ window.EDITOR_CATALOG = {
       "repeating_crossbow_cooldown": 10,
       "categoria": "perfurante",
       "damage_bonus": 1,
-      "descricao": "Besta Repetidora de Patrulha de Cedro Rubro: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo e Ladino. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
+      "descricao": "Besta Repetidora de Patrulha de Cedro Rubro: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo, Ladino e Clérigo. Variante não mágica de Cedro Rubro; +1 de dano. Material frágil contra corrosão: o primeiro golpe corrosivo destrói a arma."
     },
     {
       "id": "besta_repetidora_guerra_cedro_rubro",
@@ -16469,7 +17354,8 @@ window.EDITOR_CATALOG = {
         "warrior",
         "paladin",
         "bard",
-        "rogue"
+        "rogue",
+        "cleric"
       ],
       "corrosao_resistente": 2,
       "corrosao_niveis_penalidade": 3,
@@ -16478,7 +17364,7 @@ window.EDITOR_CATALOG = {
       "repeating_crossbow": true,
       "repeating_crossbow_cooldown": 10,
       "categoria": "perfurante",
-      "descricao": "Besta Repetidora de Patrulha de Cerne de Titã: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo e Ladino. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
+      "descricao": "Besta Repetidora de Patrulha de Cerne de Titã: causa 1d6 perfurante usando Destreza, tem alcance de 6 casas em linha reta ortogonal, exige duas mãos e aceita todos os tipos de virote. Uma vez a cada 10 rodadas, como ação principal, pode disparar dois virotes contra o mesmo alvo com ataques separados; requer dois virotes disponíveis. Uso de Guerreiro, Paladino, Bardo, Ladino e Clérigo. Variante mundana de Cerne de Titã, sem bônus adicional de ataque ou dano. Tolera 2 níveis de corrosão sem penalidade; os três níveis seguintes aplicam as penalidades normais e o próximo nível destrói a arma."
     },
     {
       "id": "besta_repetidora_guerra_cerne_tita",
@@ -16984,6 +17870,7 @@ window.EDITOR_CATALOG = {
         "warrior"
       ],
       "material": "basalto_oxis",
+      "crit_nat20_stuns": true,
       "crit_min_nat_roll": 19,
       "categoria": "contundente",
       "descricao": "Bordão: 1d6 de dano contundente, usando Força ou Destreza. No 20 natural, o alvo testa Fortitude ou fica tonto. Crítico natural com 19–20. Basalto Óxis: pedra negra polida como ônix; amplia a margem de ameaça de crítico em 1 ponto."
@@ -17494,6 +18381,7 @@ window.EDITOR_CATALOG = {
         "paladin",
         "warrior"
       ],
+      "crit_nat20_stuns": true,
       "categoria": "contundente",
       "weapon_magic_bonus": 1,
       "atk_bonus": 1,
@@ -17516,6 +18404,7 @@ window.EDITOR_CATALOG = {
         "paladin",
         "warrior"
       ],
+      "crit_nat20_stuns": true,
       "categoria": "contundente",
       "weapon_magic_bonus": 2,
       "atk_bonus": 2,
@@ -17538,6 +18427,7 @@ window.EDITOR_CATALOG = {
         "paladin",
         "warrior"
       ],
+      "crit_nat20_stuns": true,
       "categoria": "contundente",
       "weapon_magic_bonus": 3,
       "atk_bonus": 3,
@@ -18318,7 +19208,7 @@ window.EDITOR_CATALOG = {
     },
     {
       "id": "machado_duplo_magica_mais_1",
-      "name": "Machado Duplo Mágica +1",
+      "name": "Machado Duplo Mágico +1",
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
@@ -18337,7 +19227,7 @@ window.EDITOR_CATALOG = {
     },
     {
       "id": "machado_duplo_magica_mais_2",
-      "name": "Machado Duplo Mágica +2",
+      "name": "Machado Duplo Mágico +2",
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
@@ -18356,7 +19246,7 @@ window.EDITOR_CATALOG = {
     },
     {
       "id": "machado_duplo_magica_mais_3",
-      "name": "Machado Duplo Mágica +3",
+      "name": "Machado Duplo Mágico +3",
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
@@ -23673,16 +24563,29 @@ window.EDITOR_CATALOG = {
     },
     {
       "id": "elixir",
-      "name": "Elixir da Força",
-      "emoji": "⚗️",
+      "name": "Óleo da Precisão",
+      "emoji": "🧴",
+      "icon": "assets/itens/oleo_da_precisao.png",
       "item_slot": "bag",
       "effect": "atk_bonus",
-      "value": 3
+      "value": 3,
+      "descricao": "Ação bônus. O óleo mágico concede +3 no acerto dos ataques com arma, usando Força ou Destreza, até o fim do turno."
+    },
+    {
+      "id": "elixir_da_furia",
+      "name": "Elixir da Fúria",
+      "emoji": "🧪",
+      "icon": "assets/itens/elixir_da_furia.png",
+      "item_slot": "bag",
+      "effect": "fury_damage_bonus",
+      "value": 3,
+      "descricao": "Ação bônus. Concede +3 de dano em ataques com armas até o fim da próxima rodada."
     },
     {
       "id": "antidote",
       "name": "Antídoto",
       "emoji": "💚",
+      "icon": "assets/itens/antidote.png",
       "item_slot": "bag",
       "effect": "cure_poison",
       "value": 0,
@@ -23692,6 +24595,7 @@ window.EDITOR_CATALOG = {
       "id": "oleo_dissolvente",
       "name": "Óleo Dissolvente",
       "emoji": "🫗",
+      "icon": "assets/itens/oleo_dissolvente.png",
       "item_slot": "bag",
       "effect": "cure_petrification",
       "value": 0,
@@ -23701,6 +24605,7 @@ window.EDITOR_CATALOG = {
       "id": "elixir_depurativo",
       "name": "Elixir Depurativo",
       "emoji": "🧴",
+      "icon": "assets/itens/elixir_depurativo.png",
       "item_slot": "bag",
       "effect": "cure_disease",
       "value": 0,
@@ -23769,6 +24674,7 @@ window.EDITOR_CATALOG = {
       "id": "moeda_da_sorte",
       "name": "Moeda da Sorte",
       "emoji": "🪙",
+      "icon": "assets/itens/moeda_da_sorte.png",
       "item_slot": "bag",
       "effect": "luck_coin",
       "value": 1,
@@ -24000,6 +24906,17 @@ window.EDITOR_CATALOG = {
       "effect": "vision",
       "value": 2,
       "descricao": "+2 de visão enquanto estiver equipado."
+    },
+    {
+      "id": "anel_invisibilidade",
+      "name": "Anel da Invisibilidade",
+      "emoji": "💍",
+      "icon": "assets/itens/anel_invisibilidade.png",
+      "magical": true,
+      "item_slot": "ring",
+      "descricao": "Qualquer herói pode ativar como ação bônus para ficar invisível por 1d6+1 rodadas, sem gastar espaço de magia. Atacar ou conjurar outra magia encerra o efeito. Recarga de 10 rodadas.",
+      "ring_invisibility": true,
+      "ring_invisibility_cooldown": 10
     },
     {
       "id": "bracelete_guarda_reflexa",
@@ -24658,7 +25575,13 @@ window.EDITOR_CATALOG = {
       "item_slot": "boots",
       "effect": "def_",
       "value": 1,
-      "descricao": "+1 de Classe de Armadura enquanto equipada."
+      "bonuses": [
+        {
+          "effect": "spd",
+          "value": 1
+        }
+      ],
+      "descricao": "+1 de Classe de Armadura e +1 de movimento enquanto equipadas."
     },
     {
       "id": "elmo_vontade_ferro",
@@ -25139,6 +26062,28 @@ window.EDITOR_CATALOG = {
       "veneno_id": "veneno_agonia_sufocante"
     },
     {
+      "id": "veneno_medusa",
+      "name": "Veneno da Medusa",
+      "emoji": "🐍",
+      "icon": "assets/itens/veneno_medusa.png",
+      "item_slot": "bag",
+      "effect": "coat_poison",
+      "value": 0,
+      "veneno_id": "veneno_medusa",
+      "descricao": "Fortitude CD 15. Falha: 2d4 de dano de veneno e -2 de Força e Constituição por 1d6 rodadas. Sucesso: 2 de dano de veneno. O efeito não acumula; nova aplicação renova sua duração."
+    },
+    {
+      "id": "veneno_liana_negra",
+      "name": "Liana Negra",
+      "emoji": "🌿",
+      "icon": "assets/itens/veneno_liana_negra.png",
+      "item_slot": "bag",
+      "effect": "coat_poison",
+      "value": 0,
+      "veneno_id": "veneno_liana_negra",
+      "descricao": "Fortitude CD 14 anula. Se falhar, o alvo fica paralisado por até 1d2 rodadas; pode tentar novo teste de Fortitude ao iniciar o turno para escapar."
+    },
+    {
       "id": "frasco_oleo",
       "name": "Frasco de Óleo Incendiário",
       "emoji": "🔥",
@@ -25578,6 +26523,116 @@ window.EDITOR_CATALOG = {
         "bard"
       ],
       "item_slot": "instrumento"
+    },
+    {
+      "id": "varinha_vento_cativo",
+      "name": "Varinha do Vento Cativo",
+      "emoji": "🪄",
+      "icon": "assets/itens/varinha_vento_cativo.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "magical": true,
+      "item_slot": "item",
+      "descricao": "Rara. Enquanto equipada, permite ao Mago conjurar Jato de Ar uma vez a cada 10 rodadas, gastando um espaço normal de magia de segundo círculo e a fome e sede usuais. Se já conhecer a magia, pode fortalecê-la para empurrar cada alvo 2 casas adicionais. Mantém o cone, dano, testes e colisões normais da magia. Uso exclusivo de Mago.",
+      "wand_spell": "jato_ar",
+      "wand_cooldown": 10,
+      "wand_push_bonus": 2
+    },
+    {
+      "id": "varinha_chamas_errantes",
+      "name": "Varinha das Chamas Errantes",
+      "emoji": "🪄",
+      "icon": "assets/itens/varinha_chamas_errantes.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "magical": true,
+      "item_slot": "item",
+      "descricao": "Muito rara. Enquanto equipada, permite ao Mago conjurar Bola de Fogo uma vez a cada 10 rodadas, gastando um espaço normal de magia de primeiro círculo e a fome e sede usuais. Se já conhecer a magia, pode fortalecê-la para prolongar as chamas residuais em 1 rodada. Mantém alcance, dano, área, testes e colisões normais da magia. Uso exclusivo de Mago.",
+      "wand_spell": "bola_fogo",
+      "wand_cooldown": 10,
+      "wand_fire_duration_bonus": 1
+    },
+    {
+      "id": "varinha_raio_ricocheteante",
+      "name": "Varinha do Raio Ricocheteante",
+      "emoji": "⚡",
+      "icon": "assets/itens/varinha_raio_ricocheteante.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "magical": true,
+      "item_slot": "item",
+      "descricao": "Muito rara. Enquanto equipada, permite ao Mago conjurar Relâmpago uma vez a cada 12 rodadas, gastando um espaço normal de magia de primeiro círculo e a fome e sede usuais. Se já conhecer a magia, o primeiro impacto de criatura no trecho de retorno do ricochete causa +1d6 elétrico, antes do teste de Reflexos. Mantém a trajetória, ricochetes e regras normais da magia. Uso exclusivo de Mago.",
+      "wand_spell": "relampago",
+      "wand_cooldown": 12,
+      "wand_return_damage_bonus": "1d6"
+    },
+    {
+      "id": "varinha_sono_profundo",
+      "name": "Varinha do Sono Profundo",
+      "emoji": "🌙",
+      "icon": "assets/itens/varinha_sono_profundo.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "magical": true,
+      "item_slot": "item",
+      "descricao": "Rara. Enquanto equipada, permite ao Mago conjurar Sono uma vez a cada 10 rodadas, gastando um espaço normal de magia de primeiro círculo e a fome e sede usuais. Se já conhecer a magia, este lançamento recebe +1 na CD. Mantém a área, o alcance, a duração e as demais regras normais de Sono. Uso exclusivo de Mago.",
+      "wand_spell": "sono",
+      "wand_cooldown": 10,
+      "wand_spell_dc_bonus": 1
+    },
+    {
+      "id": "varinha_egide_arcana",
+      "name": "Varinha da Égide Arcana",
+      "emoji": "🛡️",
+      "icon": "assets/itens/varinha_egide_arcana.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "magical": true,
+      "item_slot": "item",
+      "descricao": "Rara. Enquanto equipada, permite ao Mago conjurar Barreira Arcana uma vez a cada 10 rodadas, gastando um espaço normal de magia de primeiro círculo e a fome e sede usuais. Se já conhecer a magia, ela reduz 7 de dano por golpe em vez de 5. Mantém a duração normal. Uso exclusivo de Mago.",
+      "wand_spell": "barreira_arcana",
+      "wand_cooldown": 10,
+      "wand_barrier_reduction_bonus": 2
+    },
+    {
+      "id": "varinha_pavor",
+      "name": "Varinha do Pavor",
+      "emoji": "😨",
+      "icon": "assets/itens/varinha_pavor.png",
+      "allowed_classes": [
+        "mage"
+      ],
+      "magical": true,
+      "item_slot": "item",
+      "descricao": "Rara. Enquanto equipada, permite ao Mago conjurar Medo uma vez a cada 10 rodadas, gastando um espaço normal de magia de primeiro círculo e a fome e sede usuais. Se já conhecer a magia, este lançamento recebe +1 na CD. Mantém o alcance, a área e os efeitos normais de Medo. Uso exclusivo de Mago.",
+      "wand_spell": "medo",
+      "wand_cooldown": 10,
+      "wand_spell_dc_bonus": 1
+    },
+    {
+      "id": "cetro_ordem_divina",
+      "name": "Cetro da Ordem Divina",
+      "emoji": "🗣️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/cetro_ordem_divina.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "categoria": "contundente",
+      "magical": true,
+      "item_slot": "weapon",
+      "descricao": "Cetro mágico exclusivo do Clérigo. Equipado, permite conjurar Comando uma vez a cada 10 rodadas, gastando um espaço normal de magia de primeiro círculo e os recursos usuais. Se já conhecer a magia, recebe +1 na CD contra o monstro escolhido. Como arma corpo a corpo, causa 1d4 contundente usando Força ou Destreza.",
+      "cetro": true,
+      "cetro_spell": "comando",
+      "cetro_cooldown": 10,
+      "cetro_cd_bonus": 1
     },
     {
       "id": "regeneration_potion",
@@ -26023,6 +27078,69 @@ window.EDITOR_CATALOG = {
       "item_slot": "bag",
       "effect": "revive_ally",
       "descricao": "Consumível. Use como ação principal em um aliado morto adjacente para trazê-lo de volta com 1 PV. Ele não age neste turno."
+    },
+    {
+      "id": "cetro_da_bencao",
+      "name": "Cetro da Bênção",
+      "emoji": "✨",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/cetro_da_bencao.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "crit_nat20_stuns": true,
+      "crit_min_nat_roll": 20,
+      "categoria": "contundente",
+      "damage_bonus": 1,
+      "magical": true,
+      "item_slot": "weapon",
+      "descricao": "Raro. Cetro do Clérigo que causa 1d4 contundente + Força ou Destreza, com +1 de dano. Um 20 natural dobra o dano e provoca o mesmo teste de tontura do Bordão (Fortitude CD 10+1d6). Enquanto equipado, permite ao Clérigo conjurar Abençoar uma vez a cada 10 rodadas, gastando um espaço normal de primeiro círculo e a fome e sede usuais. Se já conhecer Abençoar, pode prolongar o efeito em 1 rodada.",
+      "cetro": true,
+      "cetro_spell": "abencoar",
+      "cetro_cooldown": 10,
+      "cetro_duracao_extra": 1
+    },
+    {
+      "id": "cetro_raio_divino",
+      "name": "Cetro do Raio Divino",
+      "emoji": "⚡",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/cetro_raio_divino.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "categoria": "contundente",
+      "magical": true,
+      "item_slot": "weapon",
+      "descricao": "Cetro mágico de uso exclusivo do Clérigo. Equipado, permite conjurar Raio Divino uma vez a cada 15 rodadas, gastando um espaço normal de magia de terceiro círculo e os recursos usuais. Se já conhecer a magia, acrescenta +1d6 ao dano do alvo atingido. Como arma corpo a corpo, causa 1d4 contundente usando Força ou Destreza.",
+      "cetro": true,
+      "cetro_spell": "raio_divino",
+      "cetro_cooldown": 15,
+      "cetro_dano_bonus": "1d6"
+    },
+    {
+      "id": "cetro_protecao_elemental",
+      "name": "Cetro da Proteção Elemental",
+      "emoji": "🛡️",
+      "die": "1d4",
+      "stat": "str_",
+      "finesse": true,
+      "icon": "assets/itens/cetro_protecao_elemental.png",
+      "allowed_classes": [
+        "cleric"
+      ],
+      "categoria": "contundente",
+      "magical": true,
+      "item_slot": "weapon",
+      "descricao": "Cetro mágico exclusivo do Clérigo. Equipado, permite conjurar Proteção contra Energia uma vez a cada 10 rodadas, gastando um espaço normal de magia de segundo círculo e os recursos usuais. Se já conhecer a magia, aumenta de 10 para 12 o dano absorvido por rodada. Como arma corpo a corpo, causa 1d4 contundente usando Força ou Destreza.",
+      "cetro": true,
+      "cetro_spell": "protecao_energia",
+      "cetro_cooldown": 10,
+      "cetro_reducao_bonus": 2
     },
     {
       "id": "longsword__vampiro_jovem_mais_1",
@@ -28045,6 +29163,7 @@ window.EDITOR_CATALOG = {
         "paladin",
         "warrior"
       ],
+      "crit_nat20_stuns": true,
       "categoria": "contundente",
       "atk_bonus": 1,
       "damage_bonus": 1,
@@ -28180,6 +29299,7 @@ window.EDITOR_CATALOG = {
         "warrior"
       ],
       "corrosion_max": 2,
+      "crit_nat20_stuns": true,
       "categoria": "contundente",
       "atk_bonus": 1,
       "damage_bonus": 1,
@@ -28786,6 +29906,7 @@ window.EDITOR_CATALOG = {
         "warrior"
       ],
       "material": "basalto_oxis",
+      "crit_nat20_stuns": true,
       "crit_min_nat_roll": 19,
       "categoria": "contundente",
       "atk_bonus": 1,
@@ -29055,10 +30176,11 @@ window.EDITOR_CATALOG = {
     },
     {
       "id": "machado_duplo_magica",
-      "name": "Machado Duplo Mágica +1",
+      "name": "Machado Duplo Mágico +1",
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/machado_duplo_magica.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -29072,11 +30194,11 @@ window.EDITOR_CATALOG = {
     },
     {
       "id": "machado_duplo_aco_damasco_magica",
-      "name": "Machado Duplo de Aço Damasco Mágica +1",
+      "name": "Machado Duplo de Aço Damasco Mágico +1",
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_aco_damasco.png",
+      "icon": "assets/itens/magicas/armas/machado_duplo_magica.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -29093,11 +30215,11 @@ window.EDITOR_CATALOG = {
     },
     {
       "id": "machado_duplo_liga_titanio_magica",
-      "name": "Machado Duplo de Liga de Titânio Mágica +1",
+      "name": "Machado Duplo de Liga de Titânio Mágico +1",
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_liga_titanio.png",
+      "icon": "assets/itens/magicas/armas/machado_duplo_magica.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -29114,11 +30236,11 @@ window.EDITOR_CATALOG = {
     },
     {
       "id": "machado_duplo_obsidiana_ferro_magica",
-      "name": "Machado Duplo de Obsidiana de Ferro Mágica +1",
+      "name": "Machado Duplo de Obsidiana de Ferro Mágico +1",
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
-      "icon": "assets/itens/machado_duplo_obsidiana_ferro.png",
+      "icon": "assets/itens/magicas/armas/machado_duplo_magica.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -29136,10 +30258,11 @@ window.EDITOR_CATALOG = {
     },
     {
       "id": "machado_duplo_prata_magica",
-      "name": "Machado Duplo de Prata Mágica +1",
+      "name": "Machado Duplo de Prata Mágico +1",
       "emoji": "🪓",
       "die": "1d10",
       "stat": "str_",
+      "icon": "assets/itens/magicas/armas/machado_duplo_magica.png",
       "allowed_classes": [
         "paladin",
         "warrior"
@@ -30096,6 +31219,7 @@ window.EDITOR_CATALOG = {
       "id": "anel_garra_negra",
       "name": "Anel da Garra Negra",
       "emoji": "💍",
+      "icon": "assets/itens/anel_garra_negra.png",
       "granted_ability": "hero_rogue_esconder_sombras",
       "kind": "ring",
       "item_slot": "ring",
@@ -30164,6 +31288,7 @@ window.EDITOR_CATALOG = {
       "id": "olho_de_arveluz",
       "name": "Olho de Arveluz",
       "emoji": "👁️",
+      "icon": "assets/itens/olho_de_arveluz.png",
       "granted_ability": null,
       "kind": "ring",
       "item_slot": "ring",
@@ -30602,6 +31727,10 @@ window.EDITOR_CATALOG = {
     {
       "id": "veneno_agonia_sufocante",
       "name": "Agonia Sufocante"
+    },
+    {
+      "id": "veneno_liana_negra",
+      "name": "Liana Negra"
     },
     {
       "id": "veneno_fungo_acre",
@@ -31789,6 +32918,21 @@ window.EDITOR_CATALOG = {
       "loot_capaz": true,
       "special": null,
       "image": null
+    },
+    {
+      "type": "arvore_folhas_secas",
+      "nome": "Árvore de folhas secas",
+      "emoji": "🍂",
+      "size": [
+        1,
+        1
+      ],
+      "gira": false,
+      "alto": true,
+      "pisavel": false,
+      "loot_capaz": true,
+      "special": null,
+      "image": "arvore_folhas_secas.png"
     },
     {
       "type": "arvore_seca",

@@ -86,7 +86,7 @@ def build_catalog():
         fields = (
             "type", "name", "emoji", "boss", "tier", "cr", "hp", "ac", "natural_armor",
             "movement", "movement_exception", "vision_base", "percepcao", "size", "oriented", "porte", "image", "portrait", "model3d", "armor_only_ac", "atk_bonus", "damage",
-            "base_attack_bonus", "base_hp", "caster_level", "spell_slots_per_combat", "str_", "dex", "con_", "int_",
+            "base_attack_bonus", "base_hp", "caster_level", "monster_spell_dc", "spell_slots_per_combat", "str_", "dex", "con_", "int_",
             "fort", "ref_", "will", "fort_base", "ref_base", "will_base", "save_bonuses", "save_penalties",
             "crit_vulnerability_min_nat_roll",
             "weapon_options", "shield_option", "random_equipment", "monster_spell_pool",
@@ -94,7 +94,7 @@ def build_catalog():
             "resistances",
             "loot_table", "loot_drops", "guaranteed_loot", "equipment", "equipment_enabled", "equipped_items", "gold", "gold_range", "xp",
             "ai_type", "undead", "subtipo", "darkvision_range",
-            "voo", "altura_inicial", "altura_max", "pode_alterar_altura",
+            "voo", "altura_inicial", "altura_max", "pode_alterar_altura", "vscale",
             "custo_mov_altura", "ignora_obstaculos_voo",
         )
         entry = {key: m[key] for key in fields if key in m}
@@ -107,7 +107,7 @@ def build_catalog():
         "icon", "allowed_classes", "off_hand_forca", "off_hand_stat", "throw_nat1_damage_levels",
         "corrosion_max", "corrosion_materials", "corrosion_immunities",
         "corrosao_resistente", "corrosao_niveis_penalidade", "corrosao_penalidade_max", "material",
-        "crit_nat20_multiplier", "crit_min_nat_roll", "extra_attack_on_crit_min_nat",
+        "crit_nat20_multiplier", "crit_nat20_stuns", "crit_min_nat_roll", "extra_attack_on_crit_min_nat",
         "range", "range_all_directions", "add_strength_to_damage", "repeating_crossbow", "repeating_crossbow_cooldown", "reach", "astral_chain_reach", "chain_hook_range", "chain_pull_distance", "chain_pull_cooldown", "chain_pull_save_dc", "throw_range", "return_on_throw", "categoria", "granted_ability", "kind", "ac_bonus", "armor_magic_bonus", "shield_magic_bonus", "weapon_magic_bonus",
         "atk_bonus", "damage_bonus", "magical", "extra_damages", "extra_damage_once_per_turn", "fire_on_hit", "fire_crit_damage",
         "ignora_reducao_dano",
@@ -139,7 +139,13 @@ def build_catalog():
         "max_trap_types", "max_traps_per_type",
         "curse_mode", "curse_id", "curse_category", "hidden_reveal_radius",
         "misericordia_reduction", "misericordia_duration", "misericordia_cooldown",
-        "reliquario_misericordia_ready_round"
+        "reliquario_misericordia_ready_round", "wand_spell", "wand_cooldown", "wand_push_bonus",
+        "wand_fire_duration_bonus", "wand_return_damage_bonus", "wand_spell_dc_bonus",
+        "wand_barrier_reduction_bonus",
+        "ring_invisibility", "ring_invisibility_cooldown",
+        "cetro", "cetro_spell", "cetro_cooldown", "cetro_duracao_extra", "cetro_dano_bonus",
+        "cetro_reducao_bonus",
+        "cetro_cd_bonus",
     )
     items = []
     for i in server._DUNGEON_ITEM_CATALOG.values():

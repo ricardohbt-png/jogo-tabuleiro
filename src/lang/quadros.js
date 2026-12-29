@@ -805,6 +805,7 @@ window.LANG_QUADROS = {
   "quadro.voce_resistiu_parcialmente_a_lentidao_mas_ai": {
     "pt": "Você resistiu parcialmente à Lentidão, mas ainda sente seus efeitos.",
     "en": "You partly resisted the Slow, but still feel its effects."
-  }
+  },
+  "quadro.paralisado_por_liana_negra": {"en": "Paralyzed for up to {duracao} round(s). Fortitude save at the start of each turn can end the effect.", "pt": "Paralisado por até {duracao} rodada(s). Um teste de Fortitude no início de cada turno pode encerrar o efeito."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_QUADROS);

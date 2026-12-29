@@ -4765,9 +4765,9 @@ const GS = (() => {
   // GameRoom._habilidade_do_servo (mudou a lista no servidor, mude aqui).
   const SERVO_SEM_ALVO = ['golpe_brutal', 'desaparecer_nas_sombras', 'regeneracao_runica',
     'passo_fantasma_runico', 'provocacao_runica', 'sacudida_brutal', 'engolir', 'soltar_presa',
-    'golpe_devastador_urso_pardo', 'mira_certeira', 'investida_heroica'];
+    'golpe_devastador_urso_pardo', 'mira_certeira', 'investida_heroica', 'vortice_das_mares'];
   const SERVO_PROPRIAS = new Set([...SERVO_SEM_ALVO, 'sopro_dragao', 'explosao_vapor', 'nuvem_acida',
-    'cuspir_acido', 'cauda_varredora', 'turbilhao', 'arremesso', 'arremesso_colossal', 'furia_berserker']);
+    'cuspir_acido', 'cauda_varredora', 'turbilhao', 'vortice_das_mares', 'arremesso', 'arremesso_colossal', 'furia_berserker']);
   const SERVO_BLOQUEADAS = new Set(['mestre_dos_mortos', 'amaldicoar_monstro']);
 
   function habilidadesDoServo(animado, grimorio, implementadas) {
@@ -5024,6 +5024,8 @@ const GS = (() => {
   // tem regra própria vai para "outros_equipamentos" se se equipa, ou "consumiveis" se não).
   function abaMercadorDoItem(item) {
     if (!item) return 'consumiveis';
+    if (item.wand_spell) return 'varinhas';
+    if (item.cetro) return 'cetros';
     if (item.tipo_item === 'instrumento') return 'instrumentos';
     if (item.effect === 'throwable') return 'arremessaveis';
     if (item.effect === 'coat_poison') return 'venenos';

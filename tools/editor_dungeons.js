@@ -16121,7 +16121,8 @@ window.EDITOR_DUNGEONS = [
               "types": []
             }
           },
-          "autonomous_hostility": true
+          "autonomous_hostility": true,
+          "hp": 12
         },
         {
           "type": "escorpiao_pedra",
@@ -16141,7 +16142,8 @@ window.EDITOR_DUNGEONS = [
               "types": []
             }
           },
-          "autonomous_hostility": true
+          "autonomous_hostility": true,
+          "hp": 8
         },
         {
           "type": "boneco_treino",

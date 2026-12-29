@@ -31,12 +31,12 @@ def main():
             falhas += not check(f"{iid} desconto de manutenção global", {b.get("effect"): b.get("value") for b in item.get("bonuses", [])}.get("undead_upkeep_discount") == 1)
             falhas += not check(f"{iid} exclusivo do Mago", item.get("allowed_classes") == ["mage"])
             falhas += not check(f"{iid} imagem presente", os.path.isfile(os.path.join(os.path.dirname(__file__), "..", item.get("icon", ""))))
-        falhas += not check(f"{iid} na fonte SHOP_MERCHANT", iid in mercador)
+        falhas += not check(f"{iid} não está na fonte SHOP_MERCHANT", iid not in mercador)
 
     for cidade, lojas in S.CITY_SHOPS.items():
-        falhas += not check(f"estoque de {cidade} contém os dois mantos", all(iid in lojas.get("mercador", []) for iid in ids))
+        falhas += not check(f"estoque de Mercador em {cidade} não contém os mantos", all(iid not in lojas.get("mercador", []) for iid in ids))
         itens_visiveis = {item["id"] for item in S._city_shop_items(cidade, "mercador")}
-        falhas += not check(f"Mercador de {cidade} resolve os dois mantos", all(iid in itens_visiveis for iid in ids))
+        falhas += not check(f"Mercador de {cidade} não exibe os mantos", all(iid not in itens_visiveis for iid in ids))
         falhas += not check(f"estoque do Ferreiro em {cidade} contém os dois mantos", all(iid in lojas.get("ferreiro_armor", []) for iid in ids))
         armaduras_visiveis = {item["id"] for item in S._city_shop_items(cidade, "ferreiro_armor")}
         falhas += not check(f"Ferreiro de {cidade} resolve os dois mantos", all(iid in armaduras_visiveis for iid in ids))
@@ -58,8 +58,8 @@ def main():
     falhas += not check("desequipar remove bônus e desconto", room._reviver_slots_max(mage) == 4 and room._custo_manutencao_animados(mage, 5) == 5)
 
     equipado = make_player("equip", "Pedro", "mage", 0)
-    room._equip_into_slot(equipado, deepcopy(mercador[ids[0]]), "armor")
-    falhas += not check("item comprado do Mercador equipa como manto", equipado["gear"]["armor"].get("id") == ids[0])
+    room._equip_into_slot(equipado, deepcopy(armaduras[ids[0]]), "armor")
+    falhas += not check("item do Ferreiro equipa como manto", equipado["gear"]["armor"].get("id") == ids[0])
     falhas += not check("equipar aplica CA, PV, slots e desconto", equipado["ac"] == 13 and equipado["max_hp"] == 10 and room._reviver_slots_max(equipado) == 6 and room._custo_manutencao_animados(equipado, 3) == 2)
 
     if falhas:

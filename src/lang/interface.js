@@ -121,6 +121,19 @@ window.LANG_INTERFACE = {
   "ui.reacao_laminas.ataque": {"pt": "{inimigo} errou um ataque corpo a corpo contra você. Quer contra-atacar?", "en": "{inimigo} missed a melee attack against you. Counterattack?"},
   "ui.reacao_laminas.efeito": {"pt": "Gasta 1 lâmina para fazer um ataque corpo a corpo usando Destreza, causando 2 de dano. Alcance: 1 quadrado; uma vez por rodada.", "en": "Spend 1 blade to make a melee attack using Dexterity for 2 damage. Range: 1 square; once per round."},
   "ui.reacao_laminas.usar": {"pt": "{heroi}: ripostar com {item} (estoque: {n})", "en": "{heroi}: counterattack with {item} ({n} available)"},
+  "ui.reacao_contra_ataque.titulo": {"pt": "Reação: Contra-Ataque", "en": "Reaction: Counterattack"},
+  "ui.reacao_contra_ataque.ataque": {"pt": "{inimigo} errou um ataque contra você. Quer contra-atacar?", "en": "{inimigo} missed an attack against you. Counterattack?"},
+  "ui.reacao_contra_ataque.efeito": {"pt": "Ao aceitar, você faz um ataque básico gratuito e paga 4 de fome e sede. Vale uma vez por rodada. Recusar não gasta recursos.", "en": "Accept to make a free basic attack and pay 4 hunger and thirst. Once per round. Declining costs nothing."},
+  "ui.reacao_contra_ataque.usar": {"pt": "{heroi}: fazer contra-ataque", "en": "{heroi}: counterattack"},
+  "ui.reacao_defesa_impecavel.titulo": {"pt": "Reação: Defesa Impecável", "en": "Reaction: Impeccable Defense"},
+  "ui.reacao_defesa_impecavel.ataque": {"pt": "{inimigo} vai atacar {alvo}. Quer ativar a Defesa Impecável?", "en": "{inimigo} is about to attack {alvo}. Activate Impeccable Defense?"},
+  "ui.reacao_defesa_impecavel.efeito": {"pt": "Ao aceitar, os ataques contra você ficam com desvantagem e você fica imune a Ataque Furtivo até seu próximo turno. Custa 4 de fome e sede e inicia a recarga de 5 rodadas.", "en": "Accept to impose disadvantage on attacks against you and become immune to Sneak Attack until your next turn. Costs 4 hunger and thirst and starts a 5-round cooldown."},
+  "ui.reacao_defesa_impecavel.usar": {"pt": "{heroi}: ativar Defesa Impecável", "en": "{heroi}: activate Impeccable Defense"},
+  "ui.reacao_defensiva.titulo": {"pt": "Reação: Proteção Defensiva", "en": "Reaction: Defensive Protection"},
+  "ui.reacao_tatica_defensiva.titulo": {"pt": "Reação: Tática Defensiva", "en": "Reaction: Defensive Tactics"},
+  "ui.reacao_tatica_defensiva.ataque": {"pt": "{inimigo} vai atacar {alvo}. Quer protegê-lo com a Tática Defensiva?", "en": "{inimigo} is about to attack {alvo}. Protect them with Defensive Tactics?"},
+  "ui.reacao_tatica_defensiva.efeito": {"pt": "Ao aceitar, você recebe metade do dano que atingir o aliado por 1d4 rodadas. Custa 4 de fome e sede e inicia a recarga de 5 rodadas.", "en": "Accept to take half the damage dealt to the ally for 1d4 rounds. Costs 4 hunger and thirst and starts a 5-round cooldown."},
+  "ui.reacao_tatica_defensiva.usar": {"pt": "{heroi}: proteger {alvo}", "en": "{heroi}: protect {alvo}"},
   "ui.inv.pilha_aria": {"pt": "{n} unidades", "en": "{n} units"},
   "ui.amaldicoar_xama.titulo": {"pt": "Amaldiçoado pelo xamã!", "en": "Cursed by the shaman!"},
   "ui.amaldicoar_xama.descricao": {"pt": "A magia de {monstro} enfraquece você temporariamente.", "en": "The magic of {monstro} temporarily weakens you."},
@@ -1495,6 +1508,81 @@ window.LANG_INTERFACE = {
   "ui.item.bastao_inverno_bonus_area": {
     "en": "Its area grows by 2 squares.",
     "pt": "A área aumenta em 2 casas."
+  },
+  "ui.item.varinha_vento_habilidade": {"en":"Captive Wind","pt":"Vento Cativo"},
+  "ui.item.varinha_vento_desc": {
+    "en":"While equipped, cast Gust of Wind once every 10 rounds using a normal second-circle spell slot. If you know the spell, it can push each target 2 additional squares.",
+    "pt":"Enquanto equipada, conjure Jato de Ar uma vez a cada 10 rodadas, usando um espaço normal de magia de segundo círculo. Se conhecer a magia, ela pode empurrar cada alvo 2 casas adicionais."
+  },
+  "ui.item.varinha_vento_pergunta_fortalecer": {
+    "en":"Strengthen Gust of Wind with the wand, pushing each target 2 additional squares?",
+    "pt":"Fortalecer o Jato de Ar com a varinha, empurrando cada alvo 2 casas adicionais?"
+  },
+  "ui.item.varinha_vento_recarga": {"en":"Recharge in {n} round(s)","pt":"Recarga em {n} rodada(s)"},
+  "ui.item.varinha_chamas_habilidade": {"en":"Wandering Flames","pt":"Chamas Errantes"},
+  "ui.item.varinha_chamas_desc": {
+    "en":"While equipped, cast Fireball once every 10 rounds using a normal first-circle spell slot. If you know the spell, it can keep its lingering flames burning 1 additional round.",
+    "pt":"Enquanto equipada, conjure Bola de Fogo uma vez a cada 10 rodadas, usando um espaço normal de magia de primeiro círculo. Se conhecer a magia, as chamas residuais podem permanecer ativas por mais 1 rodada."
+  },
+  "ui.item.varinha_chamas_pergunta_fortalecer": {
+    "en":"Strengthen Fireball with the wand, extending its lingering flames by 1 round?",
+    "pt":"Fortalecer a Bola de Fogo com a varinha e prolongar as chamas residuais em 1 rodada?"
+  },
+  "ui.item.varinha_raio_habilidade": {"en":"Ricocheting Lightning","pt":"Raio Ricocheteante"},
+  "ui.item.varinha_raio_desc": {
+    "en":"While equipped, cast Lightning once every 12 rounds using a normal first-circle spell slot. If you know the spell, the first creature hit on its return after a bounce takes +1d6 electric damage before its Reflex save.",
+    "pt":"Enquanto equipada, conjura Relâmpago uma vez a cada 12 rodadas usando um espaço normal de magia de primeiro círculo. Se você conhece a magia, a primeira criatura atingida no retorno após um ricochete sofre +1d6 de dano elétrico antes do teste de Reflexos."
+  },
+  "ui.item.varinha_raio_pergunta_fortalecer": {
+    "en":"Empower Lightning with the wand, adding 1d6 electric damage to the first creature hit on the return after a bounce?",
+    "pt":"Fortalecer Relâmpago com a varinha, causando +1d6 de dano elétrico à primeira criatura atingida no retorno após um ricochete?"
+  },
+  "ui.item.varinha_sono_habilidade": {"en":"Deep Sleep","pt":"Sono Profundo"},
+  "ui.item.varinha_sono_desc": {
+    "en":"While equipped, cast Sleep once every 10 rounds using a normal first-circle spell slot. If you know the spell, this casting gains +1 to its save DC.",
+    "pt":"Enquanto equipada, conjura Sono uma vez a cada 10 rodadas usando um espaço normal de magia de primeiro círculo. Se já conhece a magia, este lançamento recebe +1 na CD dos testes de resistência."
+  },
+  "ui.item.varinha_egide_habilidade": {"en":"Arcane Aegis","pt":"Égide Arcana"},
+  "ui.item.varinha_egide_desc": {
+    "en":"While equipped, cast Arcane Barrier once every 10 rounds using a normal first-circle spell slot. If you know the spell, it reduces 7 damage per hit instead of 5.",
+    "pt":"Enquanto equipada, conjura Barreira Arcana uma vez a cada 10 rodadas usando um espaço normal de magia de primeiro círculo. Se já conhece a magia, ela reduz 7 de dano por golpe em vez de 5."
+  },
+  "ui.item.varinha_pavor_habilidade": {"en":"Wand of Dread","pt":"Pavor"},
+  "ui.item.varinha_pavor_desc": {
+    "en":"While equipped, cast Fear once every 10 rounds using a normal first-circle spell slot. If you know the spell, this casting gains +1 to its save DC.",
+    "pt":"Enquanto equipada, conjura Medo uma vez a cada 10 rodadas usando um espaço normal de magia de primeiro círculo. Se já conhece a magia, este lançamento recebe +1 na CD dos testes de resistência."
+  },
+  "ui.item.anel_invisibilidade_habilidade": {"en":"Ring of Invisibility","pt":"Poder do Anel"},
+  "ui.item.anel_invisibilidade_desc": {
+    "en":"As a bonus action, become invisible for 1d6+1 rounds without spending a spell slot. Attacking or casting another spell ends the effect. Recharges every 10 rounds.",
+    "pt":"Como ação bônus, fica invisível por 1d6+1 rodadas sem gastar espaço de magia. Atacar ou conjurar outra magia encerra o efeito. Recarga de 10 rodadas."
+  },
+  "ui.item.anel_invisibilidade_pronto": {"en":"Ready · bonus action","pt":"Pronto · ação bônus"},
+  "ui.item.anel_invisibilidade_acao_usada": {"en":"Bonus action already used","pt":"Ação bônus já utilizada"},
+  "ui.item.anel_invisibilidade_aguarde_turno": {"en":"Available on your turn","pt":"Disponível no seu turno"},
+  "ui.item.cetro_bencao_habilidade": {"en":"Blessing of the Scepter","pt":"Bênção do Cetro"},
+  "ui.item.cetro_bencao_desc": {
+    "en":"While equipped, cast Bless once every 10 rounds using a normal first-circle slot. If you know the spell, you may extend it by 1 round.",
+    "pt":"Enquanto equipado, conjure Abençoar uma vez a cada 10 rodadas usando um espaço normal de primeiro círculo. Se conhecer a magia, pode prolongar o efeito em 1 rodada."
+  },
+  "ui.item.cetro_bencao_pergunta_fortalecer": {
+    "en":"Strengthen Bless with the scepter, extending it by 1 round?",
+    "pt":"Fortalecer Abençoar com o cetro e prolongar o efeito em 1 rodada?"
+  },
+  "ui.item.cetro_raio_habilidade": {"en":"Divine Lightning","pt":"Raio Divino"},
+  "ui.item.cetro_raio_desc": {
+    "en":"While equipped, cast Divine Lightning once every 15 rounds using a normal third-circle spell slot. If you know the spell, it deals +1d6 damage to the target hit.",
+    "pt":"Enquanto equipado, conjura Raio Divino uma vez a cada 15 rodadas usando um espaço normal de magia de terceiro círculo. Se já conhece a magia, ela causa +1d6 de dano ao alvo atingido."
+  },
+  "ui.item.cetro_protecao_habilidade": {"en":"Elemental Protection","pt":"Proteção Elemental"},
+  "ui.item.cetro_protecao_desc": {
+    "en":"While equipped, cast Protection from Energy once every 10 rounds using a normal second-circle spell slot. If you know the spell, it absorbs up to 12 damage per round instead of 10.",
+    "pt":"Enquanto equipado, conjura Proteção contra Energia uma vez a cada 10 rodadas usando um espaço normal de magia de segundo círculo. Se já conhece a magia, ela absorve até 12 de dano por rodada em vez de 10."
+  },
+  "ui.item.cetro_comando_habilidade": {"en":"Divine Command","pt":"Ordem Divina"},
+  "ui.item.cetro_comando_desc": {
+    "en":"While equipped, cast Command once every 10 rounds using a normal first-circle spell slot. If you know the spell, its save DC against the chosen monster gains +1.",
+    "pt":"Enquanto equipado, conjura Comando uma vez a cada 10 rodadas usando um espaço normal de magia de primeiro círculo. Se já conhece a magia, a CD contra o monstro escolhido recebe +1."
   },
   "ui.item.choque_trovao_pulso": {
     "en": "Thunder Pulse",
@@ -7157,6 +7245,7 @@ window.LANG_INTERFACE = {
     "en": "⚔️ Equipment",
     "pt": "⚔️ Equipamentos"
   },
+  "ui.loja.aba.cetros": {"en":"✨ Scepters","pt":"✨ Cetros"},
   "ui.loja.aba.outros_itens": {
     "en": "📦 Other Items",
     "pt": "📦 Outros itens"
@@ -11837,6 +11926,38 @@ window.LANG_INTERFACE = {
     "en": "Hero down",
     "pt": "Herói derrotado"
   },
+  "ui.lapides.titulo": {
+    "en": "Fallen heroes",
+    "pt": "Heróis caídos"
+  },
+  "ui.lapides.titulo_com_contagem": {
+    "en": "Graves of fallen heroes ({n})",
+    "pt": "Lápides dos heróis caídos ({n})"
+  },
+  "ui.lapides.instrucao": {
+    "en": "Each grave is listed separately, including heroes who fell on the same tile.",
+    "pt": "Cada lápide aparece separadamente, inclusive quando vários heróis caíram na mesma casa."
+  },
+  "ui.lapides.local": {
+    "en": "Map coordinate ({x}, {y})",
+    "pt": "Coordenadas do mapa ({x}, {y})"
+  },
+  "ui.lapides.centralizar": {
+    "en": "Center",
+    "pt": "Centralizar"
+  },
+  "ui.lapides.centralizar_heroi": {
+    "en": "Center map on {heroi}'s grave",
+    "pt": "Centralizar mapa na lápide de {heroi}"
+  },
+  "ui.lapides.fechar": {
+    "en": "Close fallen heroes list",
+    "pt": "Fechar lista de heróis caídos"
+  },
+  "ui.lapides.vazio": {
+    "en": "There are no fallen heroes in this dungeon.",
+    "pt": "Não há heróis caídos nesta masmorra."
+  },
   "ui.tabuleiro.inicio": {
     "en": "{classe} START",
     "pt": "INÍCIO {classe}"
@@ -13130,6 +13251,7 @@ window.LANG_INTERFACE = {
   "ui.loja.aba.talismas_amuletos": {"en":"🧿 Talismans & Amulets","pt":"🧿 Talismãs e amuletos"},
   "ui.loja.aba.mochila_carga": {"en":"🎒 Packs & Cargo","pt":"🎒 Mochila e carga"},
   "ui.loja.aba.grimorios": {"en":"📚 Spellbooks","pt":"📚 Livros de Magia"},
+  "ui.loja.aba.varinhas": {"en":"🪄 Wands","pt":"🪄 Varinhas"},
   "ui.loja.aba.outros_equipamentos": {"en":"⚔️ Other Equipment","pt":"⚔️ Outros equipamentos"},
   "ui.loja.so_na_taverna": {"en":"Counter meal: eaten on the spot, only at the tavern (can't be carried).","pt":"Refeição de balcão: consumida na hora, só na taverna (não vai para a bolsa)."},
   "ui.loja.aba_vazia": {"en":"Nothing in this category is for sale here.","pt":"Nada desta categoria está à venda aqui."},
