@@ -2759,6 +2759,13 @@ window.LANG_EDITOR = {
   "ui.editor.livro.org.cancelar": {"en": "Cancel", "pt": "Cancelar"},
   "ui.editor.livro.org.excluir": {"en": "Delete grouping", "pt": "Excluir agrupamento"},
   "ui.editor.livro.org.confirma_excluir": {"en": "Delete this grouping? Destinations and dungeons are not removed.", "pt": "Excluir este agrupamento? Os destinos e as masmorras não são apagados."},
-  "ui.editor.livro.org.sem_nome": {"en": "Give the campaign a name.", "pt": "Dê um nome à campanha."}
+  "ui.editor.livro.org.sem_nome": {"en": "Give the campaign a name.", "pt": "Dê um nome à campanha."},
+  "ui.editor.masmorra.rotas.nome_automatico": {"en": "Exit {n}", "pt": "Saída {n}"},
+  "ui.editor.masmorra.rotas.marcador": {"en": "marker on leaving", "pt": "marcador ao sair"},
+  "ui.editor.masmorra.rotas.fala": {"en": "line on leaving", "pt": "fala ao sair"},
+  "ui.editor.masmorra.rotas.marcador_dica": {"en": "With a marker, the hero who stands here can choose this way out, ending the mission. Require the marker in the next destination.", "pt": "Com marcador, o herói parado aqui pode escolher esta saída e encerrar a missão. Exija o marcador no destino seguinte."},
+  "ui.editor.livro.evento.saida": {"en": "Leaving {onde} through “{texto}” → {fato}", "pt": "Sair de {onde} por “{texto}” → {fato}"},
+  "ui.editor.livro.alerta.saida_sem_destino": {"en": "{onde}: the exit “{saida}” records marker {fato}, which nothing requires.", "pt": "{onde}: a saída “{saida}” grava o marcador {fato}, que nada exige."},
+  "ui.editor.masmorra.integ.saidas_misturadas": {"en": "This dungeon has exits with a marker, but a destination requires its route exits: the marker will never be recorded.", "pt": "Esta masmorra tem saídas com marcador, mas um destino exige as saídas de rota dela: o marcador nunca será gravado."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_EDITOR);

@@ -2377,6 +2377,11 @@ window.LANG_ERROS = {
   "erro.fila_nada_a_fazer": {"en": "There is nothing to change in the order.", "pt": "Não há o que mudar na ordem."},
   "erro.escolha_de_esqueletos_invalida": {"en": "Choose which skeletons to raise.", "pt": "Escolha quais esqueletos erguer."},
   "erro.sem_espaco_para_erguer_esqueletos": {"en": "There is no free space around you for the skeletons.", "pt": "Não há espaço livre ao seu redor para os esqueletos."},
-  "erro.nenhum_morto_vivo_ferido": {"en": "No other undead of yours is wounded.", "pt": "Nenhum outro morto-vivo seu está ferido."}
+  "erro.nenhum_morto_vivo_ferido": {"en": "No other undead of yours is wounded.", "pt": "Nenhum outro morto-vivo seu está ferido."},
+  "erro.saida_escolha.objetivo": {"en": "Complete the main objective before choosing a way out.", "pt": "Cumpra o objetivo principal antes de escolher a saída."},
+  "erro.saida_escolha.heroi": {"en": "Only a living hero inside the dungeon can choose the way out.", "pt": "Só um herói vivo, dentro da masmorra, pode escolher a saída."},
+  "erro.saida_escolha.saida": {"en": "That way out cannot be chosen.", "pt": "Essa saída não pode ser escolhida."},
+  "erro.saida_escolha.longe": {"en": "Stand on the exit to take it.", "pt": "Fique em cima da saída para segui-la."},
+  "erro.saida_escolha.use_a_saida": {"en": "End this mission by taking one of the marked exits.", "pt": "Encerre esta missão seguindo uma das saídas marcadas."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_ERROS);

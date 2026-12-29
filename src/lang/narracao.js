@@ -3769,6 +3769,7 @@ window.LANG_NARRACAO = {
   "narracao.torna_o_esqueleto_permanente": {"en": "🦴 {heroi} binds {servo} to this world: it is now permanent.", "pt": "🦴 {heroi} prende {servo} a este mundo: agora é permanente."},
   "narracao.banquete_de_ossos": {"en": "🍖 {heroi} unmakes {servo}: {curados} recover {total} HP.", "pt": "🍖 {heroi} desfaz {servo}: {curados} recuperam {total} PV."},
   "narracao.liana_negra_alvo_ja_paralisado": {"en": "{alvo} is already paralyzed and is unaffected by {nome}.", "pt": "{alvo} já está paralisado e não é afetado por {nome}."},
-  "narracao.liana_negra_paralisa": {"en": "{alvo} is paralyzed by {nome} for up to {duracao} round(s). They may try a Fortitude save at the start of each turn to escape.", "pt": "{alvo} fica paralisado por {nome} por até {duracao} rodada(s). Pode tentar um teste de Fortitude no início de cada turno para escapar."}
+  "narracao.liana_negra_paralisa": {"en": "{alvo} is paralyzed by {nome} for up to {duracao} round(s). They may try a Fortitude save at the start of each turn to escape.", "pt": "{alvo} fica paralisado por {nome} por até {duracao} rodada(s). Pode tentar um teste de Fortitude no início de cada turno para escapar."},
+  "narracao.objetivo_cumprido_escolham_a_saida": {"en": "✅ **Main objective complete!** Gather the rewards, then bring a hero to one of the marked exits to choose the way.", "pt": "✅ **Objetivo principal cumprido!** Recolham as recompensas e levem um herói a uma das saídas marcadas para escolher o caminho."}
 };
 Object.assign(window.LANG_STRINGS, window.LANG_NARRACAO);

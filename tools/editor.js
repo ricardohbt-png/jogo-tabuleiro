@@ -2517,8 +2517,10 @@
       }
       case "exit": S.exit = { x, y }; break;
       case "route_exit": {
-        const route = S.routes.find(r => r.id === S.routeExitRouteId);
-        if (!route || S.tiles[y]?.[x] !== FLOOR) break;
+        if (S.tiles[y]?.[x] !== FLOOR) break;
+        const semRota = !S.routes.length;
+        const route = rotaDaSaida();
+        if (semRota) buildToolbar();
         const existing = S.routeExits.find(e => e.route_id === route.id);
         const exit = existing || { id: "route_exit_" + S.nextRouteExitId++, name: route.name, route_id: route.id, pos: [x, y] };
         exit.pos = [x, y];
@@ -3770,9 +3772,15 @@
       panel.innerHTML = `<b>↗ ${t("ui.editor.masmorra.rotas.saida_titulo")}</b>
         <label>${t("ui.editor.masmorra.rotas.nome_saida")} <input id="route-exit-name" maxlength="80" value="${String(ref.name || "").replace(/[&<>\"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}"></label>
         <small>${t("ui.editor.masmorra.rotas.rota")}: ${route ? route.name : ref.route_id}</small>
+        <label>${t("ui.editor.masmorra.rotas.marcador")} <input id="route-exit-marcador" maxlength="100" value="${editorEscapeText(ref.marcador || "")}"></label>
+        <label>${t("ui.editor.masmorra.rotas.fala")} <input id="route-exit-fala" maxlength="300" value="${editorEscapeText(ref.fala || "")}"></label>
+        <small>${t("ui.editor.masmorra.rotas.marcador_dica")}</small>
         <button id="route-exit-delete" type="button">× ${t("ui.editor.masmorra.painel.remover")}</button>`;
       document.getElementById("route-exit-name").onchange = e => { ref.name = e.target.value.trim().slice(0, 80); updateStatus(); };
       document.getElementById("route-exit-delete").onclick = () => deleteSelectedEntity();
+      for (const campo of ["marcador", "fala"]) {
+        document.getElementById("route-exit-" + campo).onchange = e => { gravarCampoSaida(ref, campo, e.target.value); updateStatus(); };
+      }
     } else if (k === "monster") {
       const vs = Array.isArray(ref.vscale) ? ref.vscale : [1, 1];
       const flightMeta = monsterFlightMeta(ref);
@@ -5144,7 +5152,7 @@
       hero_spawns: S.heroSpawns.map(s => ({ class_id: s.class_id, pos: s.pos.slice(), room_id: s.room_id ?? null })),
       exit: S.exit ? { x: S.exit.x, y: S.exit.y } : null,
       routes: S.routes.map(r => ({ id: r.id, name: r.name, monster_policy: r.monster_policy === "reaparecer" ? "reaparecer" : "persistir_derrotas" })),
-      route_exits: S.routeExits.map(e => ({ id: e.id, name: e.name, pos: e.pos.slice(), route_id: e.route_id })),
+      route_exits: S.routeExits.map(serializarSaida),
       monsters: S.monsters.map(m => {
         const o = { type: m.type, pos: m.pos.slice(), room_id: m.room_id, boss: !!m.boss, target: !!m.target,
           source_id: m.source_id, ...(m.route_id ? { route_id: m.route_id } : {}) };
@@ -5359,6 +5367,7 @@
       if (!String(route.name || "").trim() || route.name.length > 80) e.push(V("rota_nome_invalido", { id: route.id }));
       if (!["reaparecer", "persistir_derrotas"].includes(route.monster_policy)) e.push(V("rota_politica_invalida", { id: route.id }));
     }
+    const isWall = (p) => !p || S.tiles[p[1]]?.[p[0]] === WALL || S.tiles[p[1]]?.[p[0]] === undefined;
     const routeExitIds = new Set(), routeExitCoords = new Set();
     for (const routeExit of S.routeExits) {
       const key = Array.isArray(routeExit.pos) ? routeExit.pos.join(",") : "";
@@ -5374,7 +5383,6 @@
       routeExitCoords.add(key);
     }
     const monsterSourceIds = new Set();
-    const isWall = (p) => !p || S.tiles[p[1]]?.[p[0]] === WALL || S.tiles[p[1]]?.[p[0]] === undefined;
     const isAbyss = (p) => Array.isArray(p) && S.materiais[`${p[0]},${p[1]}`] === "ceu_abismo"
       && !bridgeAt(p[0], p[1]);
     const validateCarta = (it, rotulo) => {
@@ -5674,6 +5682,31 @@
     return v;
   }
 
+  // ── Saídas de rota: marcador próprio e fala ao sair ───────────────────────
+  function extrasDaSaida(e) {
+    const extras = {};
+    for (const campo of ["marcador", "fala"]) if (e && e[campo]) extras[campo] = String(e[campo]);
+    return extras;
+  }
+  function serializarSaida(e) {
+    return { id: e.id, name: e.name, pos: e.pos.slice(), route_id: e.route_id, ...extrasDaSaida(e) };
+  }
+  function gravarCampoSaida(ref, campo, valor) {
+    const texto = String(valor || "").trim();
+    if (texto) ref[campo] = texto; else delete ref[campo];
+  }
+  // A rota escolhida na barra; sem nenhuma, cria a primeira para o autor não ter de fazê-lo antes.
+  function rotaDaSaida() {
+    let rota = S.routes.find(r => r.id === S.routeExitRouteId) || S.routes[0];
+    if (!rota) {
+      const id = "rota_" + S.nextRouteId++;
+      rota = { id, name: t("ui.editor.masmorra.rotas.nome_automatico", { n: S.routes.length + 1 }), monster_policy: "persistir_derrotas" };
+      S.routes.push(rota);
+    }
+    S.routeExitRouteId = rota.id;
+    return rota;
+  }
+
   function loadJSON(obj) {
     portcullisSpanPick = false; portcullisSpanDrag = null; portcullisSpanMessage = ""; portcullisSpanSource = null;
     S.meta = { schema_version: 1, id: obj.id || "masmorra", name: obj.name || t("ui.editor.masmorra.salvar.nome_padrao"),
@@ -5745,7 +5778,7 @@
       let id = typeof e.id === "string" && e.id && !usedRouteExitIds.has(e.id) ? e.id : "route_exit_" + routeExitSeq++;
       while (usedRouteExitIds.has(id)) id = "route_exit_" + routeExitSeq++;
       usedRouteExitIds.add(id);
-      return { id, name: String(e.name || (t("ui.editor.masmorra.painel.saida") + " " + (i + 1))).slice(0, 80), route_id: String(e.route_id || ""), pos: Array.isArray(e.pos) ? e.pos.slice() : [0, 0] };
+      return { id, name: String(e.name || (t("ui.editor.masmorra.painel.saida") + " " + (i + 1))).slice(0, 80), route_id: String(e.route_id || ""), pos: Array.isArray(e.pos) ? e.pos.slice() : [0, 0], ...extrasDaSaida(e) };
     });
     S.nextRouteExitId = S.routeExits.reduce((n, e) => { const m = /^route_exit_(\d+)$/.exec(e.id); return m ? Math.max(n, Number(m[1]) + 1) : n; }, routeExitSeq);
     S.routeExitRouteId = S.routes[0]?.id || "";
