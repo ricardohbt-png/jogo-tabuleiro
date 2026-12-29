@@ -18,8 +18,22 @@
     return loading;
   }
   const current = () => (config.adventures || []).find(x => x.id === selected) || null;
+  // `sujo`: há mudança aqui ainda não salva. `velho`: o Livro gravou depois da leitura.
+  let sujo = false, velho = false;
+  function vigiar(root) {
+    if (root._vigiado || !root.addEventListener) return;
+    root._vigiado = true;
+    const marcar = () => { sujo = true; };
+    root.addEventListener('input', marcar); root.addEventListener('change', marcar);
+    root.addEventListener('click', e => {
+      const b = e.target.closest && e.target.closest('button');
+      if (b && b.id !== 'worlded-save' && !b.classList.contains('worlded-marker')) marcar();
+    });
+  }
   function render() {
     const root = $('#world-editor-view'); if (!root) return;
+    vigiar(root);
+    if (velho && !sujo) { config = null; velho = false; }
     if (!config) { root.innerHTML='<p>Carregando mapa-múndi…</p>'; load().then(render); return; }
     if (!scenesLoaded && !scenesLoading && window.EDITOR_SCENES && window.EDITOR_SCENES.load) {
       scenesLoading = true;
@@ -48,14 +62,14 @@
         if(trigger && String(trigger.scene_id||'').trim()) o.scene_trigger={scene_id:String(trigger.scene_id).trim(),once:trigger.once!==false,requires:trigger.requires||{}};
         return o;
       })}));
-      try{config=await window.EDITOR_SAVE.saveWorldAdventures(config.locations,aventuras);status.textContent='✓ Mapa salvo.';render();}catch(e){status.textContent='Erro ao salvar: '+e.message;}};
+      try{config=await window.EDITOR_SAVE.saveWorldAdventures(config.locations,aventuras,config.versao);sujo=false;velho=false;status.textContent='✓ Mapa salvo.';render();}catch(e){status.textContent='Erro ao salvar: '+e.message;}};
     form(root,a);
   }
   function marker(map,item,kind) {
     const el=document.createElement('button'), x=Number(item.x)||0,y=Number(item.y)||0; el.type='button';el.className='worlded-marker '+kind+(selected===item.id?' selected':'');el.style.left=x+'%';el.style.top=y+'%';el.innerHTML='<span>✦</span><small>'+esc(item.nome)+'</small>';el.title=item.nome;
     el.onpointerdown=e=>{dragging={item:item,el:el};el.setPointerCapture&&el.setPointerCapture(e.pointerId);e.preventDefault();};el.onclick=()=>{if(kind==='adventure'){selected=item.id;render();}};map.appendChild(el);
   }
-  document.addEventListener('pointermove',e=>{if(!dragging)return;const map=$('#worlded-map');if(!map)return;const r=map.getBoundingClientRect(),x=Math.max(0,Math.min(100,(e.clientX-r.left)*100/r.width)),y=Math.max(0,Math.min(100,(e.clientY-r.top)*100/r.height));dragging.item.x=Math.round(x*100)/100;dragging.item.y=Math.round(y*100)/100;dragging.el.style.left=x+'%';dragging.el.style.top=y+'%';});document.addEventListener('pointerup',()=>dragging=null);
+  document.addEventListener('pointermove',e=>{if(!dragging)return;sujo=true;const map=$('#worlded-map');if(!map)return;const r=map.getBoundingClientRect(),x=Math.max(0,Math.min(100,(e.clientX-r.left)*100/r.width)),y=Math.max(0,Math.min(100,(e.clientY-r.top)*100/r.height));dragging.item.x=Math.round(x*100)/100;dragging.item.y=Math.round(y*100)/100;dragging.el.style.left=x+'%';dragging.el.style.top=y+'%';});document.addEventListener('pointerup',()=>dragging=null);
   function form(root,a) {
     const host=$('#worlded-form',root);if(!a){host.innerHTML='<p>As cidades já estão marcadas. Selecione “Adicionar destino” para criar uma entrada de masmorra.</p>';return;}
     a.dungeons=Array.isArray(a.dungeons)?a.dungeons:[];
@@ -157,5 +171,5 @@
     });
     $('#we-delete',host).onclick=()=>{config.adventures=config.adventures.filter(x=>x.id!==a.id);selected=null;render();};
   }
-  window.EDITOR_WORLD={render:render,selecionar:id=>{selected=id;},reload:()=>{config=null;return load().then(render);}};
+  window.EDITOR_WORLD={render:render,selecionar:id=>{selected=id;},desatualizar:()=>{velho=true;},reload:()=>{config=null;sujo=false;velho=false;return load().then(render);}};
 })();

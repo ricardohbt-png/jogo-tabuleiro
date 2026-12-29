@@ -36,6 +36,7 @@ from copy import deepcopy
 from tutorial_training import TutorialTraining, _licao_fora_da_trilha, LICAO_FORA_DA_TRILHA_PREFIXOS
 from terrain_reactions import TerrainReactions
 import campaign_book
+import campaign_edit
 from heroi_bot import HeroiBot
 from monster_intent import MonsterIntent, INTENT_CAMPOS_ALVO, INTENT_CAMPOS_MONSTRO
 import aiohttp
@@ -748,11 +749,14 @@ _load_world_adventures()
 
 def _world_adventures_editor_payload():
     """Conteúdo do editor do mapa-múndi; mantém a lista de dungeons confiável."""
+    gravado = _destinos_do_arquivo()
+    ilegivel = gravado is None and os.path.exists(WORLD_ADVENTURES_FILE)
     return {
         "locations": [dict(loc) for loc in WORLD_LOCATIONS.values()],
-        "adventures": list(WORLD_ADVENTURES.values()),
+        "adventures": list((WORLD_ADVENTURES if gravado is None else gravado).values()),
         "dungeons": listar_dungeons(),
         "map_image": "assets/city/varluzia - Copia.png",
+        "versao": "ilegivel" if ilegivel else campaign_book.versao_grupos(WORLD_ADVENTURES_FILE),
     }
 
 # Ids de classe aceitos em `heroi_no_grupo` (CLASSES ainda não existe quando o requisito é limpo no boot).
@@ -3791,7 +3795,8 @@ HANDLERS_ESCRITA = frozenset({
     "save_city_shops", "save_world_adventures", "upload_dungeon",
     "upload_campaign", "upload_custom_monster", "save_monster_hostility", "upload_custom_item",
     "upload_item_art", "upload_monster_art", "upload_prisoner", "objeto_upload",
-    "save_model_front", "save_campaign_groups",
+    "save_model_front", "save_campaign_groups", "save_campaign_content",
+    "restore_campaign_version",
 })
 
 
@@ -12980,7 +12985,7 @@ def _clean_story_field(raw):
                 slide["negar"] = True
         slides.append(slide)
     if not slides:
-        return ""
+        return {"slides": [], "audio": norm["audio"]} if _story_media_ok(norm.get("audio")) else ""
     out = {"slides": slides}
     if _story_media_ok(norm.get("audio")):
         out["audio"] = norm["audio"]
@@ -72950,13 +72955,22 @@ async def handler(ws):
                     await ws.send(json.dumps(payload))
                     continue
 
-                if t in ("load_campaign_book", "save_campaign_groups"):
+                if t in ("load_campaign_book", "save_campaign_groups", "save_campaign_content",
+                         "restore_campaign_version"):
                     lang_ed = _lang_valido(msg.get("lang"))
                     payload = {"type": "upload_result", "kind": "campaign_book",
                                "upload_id": msg.get("upload_id"), "ok": False}
                     try:
-                        ok, erro = (_salvar_grupos_campanha(msg.get("campanhas"), msg.get("versao"))
-                                    if t == "save_campaign_groups" else (True, ""))
+                        ok, erro = True, ""
+                        if t == "save_campaign_groups":
+                            ok, erro = _salvar_grupos_campanha(msg.get("campanhas"), msg.get("versao"))
+                        elif t == "save_campaign_content":
+                            ok, erro = _salvar_conteudo_campanha(msg.get("alteracoes"), msg.get("versao"))
+                        elif t == "restore_campaign_version":
+                            ok, erro = _restaurar_versao_campanha(
+                                msg.get("versao_id"), msg.get("destinos"), msg.get("versao"))
+                        if ok and t in ("save_campaign_content", "restore_campaign_version"):
+                            await _refresh_city_states_after_editor_save()
                         if ok:
                             payload.update(ok=True, config=_livro_campanha_payload())
                         else:
@@ -72966,6 +72980,13 @@ async def handler(ws):
                     await ws.send(json.dumps(payload, default=lambda o, _l=lang_ed: _t_render(o, _l)))
                     continue
 
+                if t == "load_campaign_versions":
+                    await ws.send(json.dumps({
+                        "type": "upload_result", "kind": "campaign_versions",
+                        "upload_id": msg.get("upload_id"), "ok": True,
+                        "config": {"versoes": campaign_edit.listar_versoes(VERSOES_DIR, _destinos_do_arquivo() or {})}}))
+                    continue
+
                 if t == "load_world_adventures":
                     await ws.send(json.dumps({"type": "upload_result", "kind": "world_adventures",
                                                "upload_id": msg.get("upload_id"), "ok": True,
@@ -72973,7 +72994,15 @@ async def handler(ws):
                     continue
 
                 if t == "save_world_adventures":
-                    ok, res = _save_world_adventures_upload(msg.get("locations"), msg.get("adventures"))
+                    if msg.get("versao") != campaign_book.versao_grupos(WORLD_ADVENTURES_FILE):
+                        ok, res = False, ("O mapa mudou desde que você abriu este editor. "
+                                          "Recarregue a página e refaça a mudança.")
+                    else:
+                        try:
+                            campaign_edit.guardar_versao(VERSOES_DIR, "mapa", WORLD_ADVENTURES_FILE)
+                            ok, res = _save_world_adventures_upload(msg.get("locations"), msg.get("adventures"))
+                        except OSError as exc:
+                            ok, res = False, f"Não foi possível salvar: {exc}"
                     if ok:
                         await _refresh_city_states_after_editor_save()
                     payload = {"type": "upload_result", "kind": "world_adventures",
@@ -76489,6 +76518,85 @@ def _regen_custom_items_index(records):
 CAMPANHAS_MAPA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "campanhas_mapa.json")
 
 
+VERSOES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "versoes_campanha")
+
+
+def _destinos_do_arquivo():
+    """O que está gravado agora (a memória pode estar atrás de uma edição feita
+    fora). None quando não dá para ler: nesse caso nada é gravado por cima."""
+    try:
+        with open(WORLD_ADVENTURES_FILE, "r", encoding="utf-8") as f:
+            dados = json.load(f)
+        return dados if isinstance(dados, dict) else None
+    except (OSError, ValueError):
+        return None
+
+
+_MAPA_ILEGIVEL = "world_adventures.json está ilegível; corrija o arquivo antes de salvar."
+
+
+def _historias_dos_destinos(destinos, masmorras):
+    """Histórias cruas, como estão gravadas: é o que o Livro edita."""
+    saida = {}
+    for did, destino in destinos.items():
+        etapas = []
+        for etapa in destino.get("dungeons") or []:
+            etapa = {"file": etapa} if isinstance(etapa, str) else etapa
+            defn = masmorras.get(etapa.get("file")) or {}
+            etapas.append({"file": etapa.get("file"),
+                           "nome": defn.get("name") or etapa.get("file"),
+                           "intro": etapa.get("intro", ""), "outro": etapa.get("outro", "")})
+        saida[did] = {"etapas": etapas, "outro_rota": destino.get("outro_rota", "")}
+    return saida
+
+
+def _gravar_destinos(novos, origem):
+    """Guarda a versão anterior e grava; se a gravação falhar, nada muda."""
+    global WORLD_ADVENTURES
+    anterior = WORLD_ADVENTURES
+    try:
+        campaign_edit.guardar_versao(VERSOES_DIR, origem, WORLD_ADVENTURES_FILE)
+        WORLD_ADVENTURES = novos
+        _save_world_adventures()
+    except OSError as exc:
+        WORLD_ADVENTURES = anterior
+        return False, f"Não foi possível salvar: {exc}"
+    return True, ""
+
+
+def _mapa_mudou(versao):
+    if versao != campaign_book.versao_grupos(WORLD_ADVENTURES_FILE):
+        return "O mapa mudou desde que o Livro o leu. Já reli a versão nova: confira e salve de novo."
+    return ""
+
+
+def _salvar_conteudo_campanha(alteracoes, versao):
+    motivo = _mapa_mudou(versao)
+    if motivo:
+        return False, motivo
+    atuais = _destinos_do_arquivo()
+    if atuais is None:
+        return False, _MAPA_ILEGIVEL
+    ok, res = campaign_edit.aplicar_alteracoes(atuais, alteracoes, _clean_story_field)
+    if not ok:
+        return False, res
+    return (True, "") if res == atuais else _gravar_destinos(res, "livro")
+
+
+def _restaurar_versao_campanha(versao_id, destinos, versao):
+    motivo = _mapa_mudou(versao)
+    if motivo:
+        return False, motivo
+    antigos = campaign_edit.ler_versao(VERSOES_DIR, versao_id)
+    if antigos is None or not isinstance(destinos, list):
+        return False, "Essa versão não existe mais."
+    atuais = _destinos_do_arquivo()
+    if atuais is None:
+        return False, _MAPA_ILEGIVEL
+    novos = campaign_edit.restaurar_destinos(atuais, antigos, [str(d) for d in destinos])
+    return (True, "") if novos == atuais else _gravar_destinos(novos, "restaurar")
+
+
 def _livro_campanha_payload():
     """Tudo que a aba Livro desenha. Só leitura: nada do jogo é modificado."""
     grupos, ok = campaign_book.carregar_grupos(CAMPANHAS_MAPA_FILE)
@@ -76521,6 +76629,8 @@ def _livro_campanha_payload():
         campanhas.append(montada)
     return {"campanhas": campanhas, "grupos": grupos, "grupos_ok": ok,
             "versao": campaign_book.versao_grupos(CAMPANHAS_MAPA_FILE),
+            "versao_mundo": campaign_book.versao_grupos(WORLD_ADVENTURES_FILE),
+            "historias": _historias_dos_destinos(_destinos_do_arquivo() or {}, masmorras),
             "destinos": [{"id": aid, "nome": a.get("nome", aid)} for aid, a in WORLD_ADVENTURES.items()]}
 
 
