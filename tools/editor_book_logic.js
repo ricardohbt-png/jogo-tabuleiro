@@ -104,6 +104,18 @@
     });
   });
 
+  // Soltar um arquivo da biblioteca: sobre um slide troca, entre slides cria um.
+  // Cinemática não mostra imagem, então ali o arquivo entra ao lado.
+  function aplicarMidia(h, p, substituir, midia) {
+    const slide = slidesDe(lerBloco(h, p))[p.i];
+    const video = midia.tipo === "video";
+    if (substituir && slide && !slide.cinematica) {
+      return editarSlide(h, p, video ? { video: midia.caminho } : { image: midia.caminho, video: "" });
+    }
+    const onde = substituir && slide ? Object.assign({}, p, { i: p.i + 1 }) : p;
+    return inserirSlide(h, onde, video ? { video: midia.caminho } : { image: midia.caminho });
+  }
+
   function moverEtapa(h, destino, de, para) {
     const r = copia(h), etapas = r[destino].etapas;
     if (de < 0 || de >= etapas.length || para < 0 || para >= etapas.length) return r;
@@ -151,7 +163,7 @@
   }
 
   const api = { camadas, sugerirDestinos, idDaCampanha, montarGrupo,
-    MAX_SLIDES, mesmoBloco, cheio, slidesDe, comSlides, lerBloco, moverSlide, inserirSlide, apagarSlide, duplicarSlide, editarSlide,
+    MAX_SLIDES, mesmoBloco, cheio, slidesDe, comSlides, lerBloco, moverSlide, inserirSlide, apagarSlide, duplicarSlide, editarSlide, aplicarMidia,
     moverEtapa, alteracoes, rebasear };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.EDITOR_BOOK_LOGIC = api;

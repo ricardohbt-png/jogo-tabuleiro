@@ -184,6 +184,49 @@ def test_restaurar_so_os_pedidos():
     assert antigos["d"]["nome"] == "D", "a versão lida não pode ser alterada"
 
 
+def test_listar_midia():
+    pasta = os.path.join(_TMP, "story")
+    os.makedirs(pasta, exist_ok=True)
+    for nome in ("b.png", "A cidade.webp", "cena.mp4", "musica.mp3", ".gitkeep", "solta.jpg", "velha.png"):
+        open(os.path.join(pasta, nome), "w").close()
+    jogo = '{"x": "assets/story/b.png", "y": "assets/story/a CIDADE.webp"}'
+    lista = E.listar_midia(pasta, jogo, '"assets/story/velha.png" "assets/story/b.png"')
+    assert [m["caminho"] for m in lista] == ["assets/story/A cidade.webp", "assets/story/b.png",
+        "assets/story/cena.mp4", "assets/story/solta.jpg", "assets/story/velha.png"], lista
+    por = {m["caminho"].split("/")[-1]: m for m in lista}
+    assert por["cena.mp4"]["tipo"] == "video" and por["b.png"]["tipo"] == "imagem"
+    assert por["b.png"]["usada"] and not por["b.png"]["antiga"]
+    assert por["A cidade.webp"]["usada"], "no Windows a caixa da letra não importa"
+    assert not por["solta.jpg"]["usada"] and not por["solta.jpg"]["antiga"]
+    assert not por["velha.png"]["usada"] and por["velha.png"]["antiga"]
+    assert E.listar_midia(os.path.join(_TMP, "nao_existe"), "", "") == []
+
+
+def test_servidor_lista_midia_de_verdade():
+    import server as S
+    assert "list_story_media" not in S.HANDLERS_ESCRITA
+    lista = S._midia_de_historia()
+    cenas = open(os.path.join(RAIZ, "city_scenes.json"), encoding="utf-8").read()
+    assert lista and all(m["usada"] for m in lista if m["caminho"] in cenas)
+
+
+def test_servidor_versoes_contam_e_arquivo_ilegivel_falha():
+    S = _servidor_em_pasta_temporaria()
+    alvo = S._midia_de_historia()
+    livre = next(m["caminho"] for m in alvo if not m["usada"])
+    os.makedirs(S.VERSOES_DIR, exist_ok=True)
+    with open(os.path.join(S.VERSOES_DIR, "20261229-120000__livro.json"), "w", encoding="utf-8") as f:
+        json.dump({"d": {"outro_rota": {"slides": [{"image": livre}]}}}, f)
+    assert next(m for m in S._midia_de_historia() if m["caminho"] == livre)["antiga"]
+    with open(S.WORLD_ADVENTURES_FILE, "wb") as f:
+        f.write(b"\xff\xfe lixo")
+    try:
+        S._midia_de_historia()
+    except (OSError, ValueError):
+        return
+    raise AssertionError("arquivo ilegível não pode virar 'sem uso'")
+
+
 def _servidor_em_pasta_temporaria():
     import server as S
     d = tempfile.mkdtemp(dir=_TMP)

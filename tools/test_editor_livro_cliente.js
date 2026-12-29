@@ -73,6 +73,16 @@ chamadas.length = 0;
 B.abrir({ aba: "cidade", cidade: "vila", cena: "taverna" });
 check("cena da cidade", JSON.stringify(chamadas) === '[["abrirCena","vila","taverna"],["setTab","cidade"]]');
 
+console.log("\n[4b] o envio aceita vídeo");
+{
+  const antes = global.window.STORY_UPLOAD;
+  const src = fs.readFileSync(path.join(raiz, "tools", "story_upload.js"), "utf8");
+  const listas = ["IMG", "AUD", "VID", "OK_EXT"].map(n => (src.match(new RegExp("const " + n + " = [^\\n]+")) || [""])[0]).join("\n");
+  const ok = new Function(listas + "\nreturn OK_EXT;")();
+  check("mp4 e webm na lista de envio", ok.includes(".mp4") && ok.includes(".webm"));
+  global.window.STORY_UPLOAD = antes;
+}
+
 console.log("\n[5] todo alerta do servidor tem texto nos dois idiomas");
 global.window.LANG_STRINGS = {};
 require(path.join(raiz, "src", "lang", "editor.js"));
@@ -158,6 +168,64 @@ for (const cod of new Set(codigos)) {
   editar("outra vez");
   await B.salvarRascunho();
   check("salvar no Livro avisa o Mapa do Mundo", avisou === 1);
+
+  console.log("\n[11] biblioteca");
+  const midia = [
+    { caminho: "assets/story/nova.png", tipo: "imagem", usada: false },
+    { caminho: "assets/story/cidade.png", tipo: "imagem", usada: true },
+    { caminho: "assets/story/velha.png", tipo: "imagem", usada: false, antiga: true },
+    { caminho: "assets/story/\"<x>#.mp4", tipo: "video", usada: false }];
+  B.estado.rascunho = null; B.receber(dados("v1"));
+  B.estado.bib.midia = midia; B.estado.bib.aberta = true;
+  const nomes = () => B.listaBiblioteca().map(m => m.caminho.split("/")[2]);
+  B.estado.bib.semUso = true;
+  check("sem uso: nem o jogo salvo nem o rascunho", nomes().join() === 'nova.png,velha.png,"<x>#.mp4');
+  check("o que uma versão antiga usa vem avisado", B.htmlBiblioteca().includes("ui.editor.livro.bib.antiga"));
+  const b0 = { destino: "d", bloco: "intro", etapa: 0 };
+  const primeiro = () => L.slidesDe(B.estado.rascunho.d.etapas[0].intro);
+  B.soltarMidia(b0, 0, true, midia[0]);
+  check("sobre um slide de texto: ganha a imagem e mantém o texto", primeiro()[0].image === midia[0].caminho && primeiro()[0].text === "um");
+  check("o rascunho conta como uso", !nomes().includes("nova.png"));
+  B.estado.bib.semUso = false; B.estado.bib.busca = "CID";
+  check("busca pelo nome", nomes().join() === "cidade.png");
+  B.estado.bib.busca = "";
+  check("nome com HTML não vira tag", !B.htmlBiblioteca().includes("<x>"));
+  B.soltarMidia(b0, 1, false, midia[3]);
+  check("entre slides cria um; vídeo vira video", primeiro().length === 2 && primeiro()[1].video === midia[3].caminho && !primeiro()[1].image);
+  B.soltarMidia(b0, 1, true, midia[1]);
+  check("imagem sobre um vídeo tira o vídeo", primeiro()[1].image === midia[1].caminho && !primeiro()[1].video);
+  B.mudar(h => L.editarSlide(h, Object.assign({ i: 1 }, b0), { cinematica: "gilo_morte", image: "" }));
+  B.soltarMidia(b0, 1, true, midia[0]);
+  check("sobre uma cinemática insere ao lado, sem apagá-la", primeiro().length === 3 && primeiro()[1].cinematica === "gilo_morte"
+    && primeiro()[2].image === midia[0].caminho);
+  B.mudar(h => { const r = copia(h); r.d.etapas[0].outro = { slides: Array.from({ length: 20 }, (_, i) => ({ text: "s" + i })) }; return r; });
+  B.soltarMidia({ destino: "d", bloco: "outro", etapa: 0 }, 20, false, midia[0]);
+  check("bloco cheio avisa", !!B.estado.erro);
+
+  console.log("\n[12] envio pela biblioteca");
+  let enviados = 0;
+  window.STORY_UPLOAD = { upload: f => { enviados++; return Promise.resolve(f.name); } };
+  window.EDITOR_SAVE.listStoryMedia = () => Promise.resolve({ midia });
+  global.fetch = () => Promise.resolve({ ok: true });
+  resposta = false;
+  await B.enviar({ name: "cidade.png" });
+  check("nome repetido sem confirmação não envia", enviados === 0);
+  resposta = true;
+  await B.enviar({ name: "cidade.png" });
+  check("confirmado, envia", enviados === 1);
+  global.fetch = () => Promise.reject(new Error("file://"));
+  resposta = false;
+  await B.enviar({ name: "cidade.png" });
+  check("sem conseguir conferir, pergunta antes", enviados === 1);
+  delete global.fetch;
+
+  console.log("\n[13] releitura");
+  let listou = 0;
+  window.EDITOR_SAVE.listStoryMedia = () => { listou++; return Promise.resolve({ midia }); };
+  window.EDITOR_SAVE.loadCampaignBook = () => Promise.resolve(dados("v1"));
+  B.render();
+  await new Promise(r => setTimeout(r, 10));
+  check("Atualizar e voltar à aba releem o uso", listou === 1);
 
   console.log("\n[10] onde o slide cai ao soltar");
   const p = (etapa, i) => ({ destino: "d", bloco: "intro", etapa, i });

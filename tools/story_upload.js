@@ -10,7 +10,8 @@
   const IMG = [".jpg", ".jpeg", ".png", ".webp", ".gif"];
   const PRISONER_EXT = IMG.concat([".glb"]);
   const AUD = [".mp3", ".ogg", ".wav", ".m4a"];
-  const OK_EXT = IMG.concat(AUD);
+  const VID = [".mp4", ".webm"];
+  const OK_EXT = IMG.concat(AUD, VID);
   const MAX = 25 * 1024 * 1024;   // limite por arquivo; abaixo do max_size do servidor (34MB) de propósito
 
   let ws = null;
@@ -207,6 +208,7 @@
   function loadWorldAdventures() { return request("load_world_adventures", {}).then((m) => m.config); }
   function saveWorldAdventures(locations, adventures, versao) { return request("save_world_adventures", { locations: locations, adventures: adventures, versao: versao }).then((m) => m.config); }
   function saveCampaignContent(alteracoes, versao, lang) { return request("save_campaign_content", { alteracoes: alteracoes, versao: versao, lang: lang }).then((m) => m.config); }
+  function listStoryMedia() { return request("list_story_media", {}).then((m) => m.config); }
   function loadCampaignVersions(lang) { return request("load_campaign_versions", { lang: lang }).then((m) => m.config); }
   function restoreCampaignVersion(id, destinos, versao, lang) { return request("restore_campaign_version", { versao_id: id, destinos: destinos, versao: versao, lang: lang }).then((m) => m.config); }
   async function uploadItemArt(file, itemId) {
@@ -272,7 +274,7 @@
 
   window.STORY_UPLOAD = { upload: upload };
   window.PRISONER_UPLOAD = { upload: uploadPrisoner };
-  window.EDITOR_SAVE = { saveDungeon: saveDungeon, previewDungeon: previewDungeon, verificarIntegridade: verificarIntegridade, createTestDungeon: createTestDungeon, saveCampaign: saveCampaign, loadScenes: loadScenes, saveScenes: saveScenes, loadMonsterHostility: loadMonsterHostility, saveMonsterHostility: saveMonsterHostility, uploadSceneMedia: uploadSceneMedia, saveCustomMonster: saveCustomMonster, saveCustomItem: saveCustomItem, uploadMonsterArt: uploadMonsterArt, uploadItemArt: uploadItemArt, uploadTavernArt: uploadTavernArt, uploadCityArt: uploadCityArt, uploadRefugioArt: uploadRefugioArt, loadCityShops: loadCityShops, saveCityShops: saveCityShops, saveWorldCities: saveWorldCities, loadWorldAdventures: loadWorldAdventures, saveWorldAdventures: saveWorldAdventures, loadCampaignBook: loadCampaignBook, saveCampaignGroups: saveCampaignGroups, saveCampaignContent: saveCampaignContent, loadCampaignVersions: loadCampaignVersions, restoreCampaignVersion: restoreCampaignVersion };
+  window.EDITOR_SAVE = { saveDungeon: saveDungeon, previewDungeon: previewDungeon, verificarIntegridade: verificarIntegridade, createTestDungeon: createTestDungeon, saveCampaign: saveCampaign, loadScenes: loadScenes, saveScenes: saveScenes, loadMonsterHostility: loadMonsterHostility, saveMonsterHostility: saveMonsterHostility, uploadSceneMedia: uploadSceneMedia, saveCustomMonster: saveCustomMonster, saveCustomItem: saveCustomItem, uploadMonsterArt: uploadMonsterArt, uploadItemArt: uploadItemArt, uploadTavernArt: uploadTavernArt, uploadCityArt: uploadCityArt, uploadRefugioArt: uploadRefugioArt, loadCityShops: loadCityShops, saveCityShops: saveCityShops, saveWorldCities: saveWorldCities, loadWorldAdventures: loadWorldAdventures, saveWorldAdventures: saveWorldAdventures, loadCampaignBook: loadCampaignBook, saveCampaignGroups: saveCampaignGroups, saveCampaignContent: saveCampaignContent, loadCampaignVersions: loadCampaignVersions, restoreCampaignVersion: restoreCampaignVersion, listStoryMedia: listStoryMedia };
   window.EDITOR_CLIENTE = { url: clienteURL, emArquivoLocal: editorEmArquivoLocal, servidor: serverUrl };
 
   // Aviso fixo quando o editor foi aberto por duplo clique no arquivo. A prévia
