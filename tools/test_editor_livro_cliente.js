@@ -51,7 +51,9 @@ const html = B.htmlCapitulo({ id: "c", nome: "<img onerror=x>", chega: [], liber
   destino: "c", requisito: { fato: "<b>" }, fim_rota: [], etapas: [{ file: "a.json", nome: "\"<script>", cena_entrada: null,
     intro: [{ tipo: "imagem", midia: "assets/story/a b.png", texto: "<i>", condicional: true }], outro: [] }] }] },
   { capitulos: [] }, 0);
-check("sem tag injetada", !/<img onerror|<script>|<b>|<i>/.test(html));
+const minusculo = html.toLowerCase();
+const injetadas = ["<img onerror", "<script", "<b>", "<i>"].filter(tag => minusculo.includes(tag));
+check("sem tag injetada", injetadas.length === 0);
 check("miniatura pede a versão reduzida", html.includes("../assets/story/a%20b.png?w=192"));
 
 console.log("\n[4] botões Abrir");
