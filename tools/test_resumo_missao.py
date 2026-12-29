@@ -138,13 +138,13 @@ async def main():
 
     print("\n[6] Envio na vitória (encerrar missão) e na derrota (fim de jogo)")
     r = sala()
-    async def _impl_cidade(pid): r.phase = "city"
+    async def _impl_cidade(pid, **_): r.phase = "city"
     r._handle_encerrar_missao_impl = _impl_cidade
     await r.handle_encerrar_missao("h0")
     resumos = [m for m in r._enviados if m.get("type") == "mission_summary"]
     check("voltou à cidade: manda o resumo da vitória", len(resumos) == 1 and resumos[0]["resultado"] == "vitoria")
     r = sala()
-    async def _impl_emenda(pid): r.phase = "playing"
+    async def _impl_emenda(pid, **_): r.phase = "playing"
     r._handle_encerrar_missao_impl = _impl_emenda
     await r.handle_encerrar_missao("h0")
     check("etapa emendada (segue na masmorra): sem resumo e contadores guardados",
