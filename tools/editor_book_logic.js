@@ -48,7 +48,111 @@
     };
   }
 
-  const api = { camadas, sugerirDestinos, idDaCampanha, montarGrupo };
+  // ── Rascunho das histórias ────────────────────────────────────────────────
+  // h = { destino: { etapas:[{file,nome,intro,outro}], outro_rota } }. Toda
+  // operação devolve uma cópia. Um bloco é texto puro ou {slides, audio}.
+  const copia = v => JSON.parse(JSON.stringify(v));
+
+  function slidesDe(bloco) {
+    if (typeof bloco === "string") return bloco.trim() ? [{ text: bloco }] : [];
+    return copia((bloco && bloco.slides) || []);
+  }
+
+  function comSlides(bloco, slides) {
+    const audio = bloco && typeof bloco === "object" ? bloco.audio : null;
+    if (!slides.length && !audio) return "";
+    return audio ? { slides, audio } : { slides };
+  }
+
+  const lerBloco = (h, p) => p.bloco === "rota" ? h[p.destino].outro_rota : h[p.destino].etapas[p.etapa][p.bloco];
+  function gravarBloco(h, p, slides) {
+    const novo = comSlides(lerBloco(h, p), slides);
+    if (p.bloco === "rota") h[p.destino].outro_rota = novo; else h[p.destino].etapas[p.etapa][p.bloco] = novo;
+  }
+
+  function mudarSlides(h, p, fn) {
+    const r = copia(h), slides = slidesDe(lerBloco(r, p));
+    fn(slides);
+    gravarBloco(r, p, slides);
+    return r;
+  }
+
+  const MAX_SLIDES = 20;            // o servidor recusa mais; nada pode sumir por isso
+  const cheio = (h, p) => slidesDe(lerBloco(h, p)).length >= MAX_SLIDES;
+  const mesmoBloco = (a, b) => a.destino === b.destino && a.bloco === b.bloco && (a.bloco === "rota" || a.etapa === b.etapa);
+
+  // para.i é a posição final do slide no bloco de destino.
+  function moverSlide(h, de, para) {
+    const r = copia(h), origem = slidesDe(lerBloco(r, de));
+    const [slide] = origem.splice(de.i, 1);
+    if (!slide || (!mesmoBloco(de, para) && cheio(h, para))) return copia(h);
+    gravarBloco(r, de, origem);
+    const alvo = slidesDe(lerBloco(r, para));
+    alvo.splice(Math.max(0, Math.min(para.i, alvo.length)), 0, slide);
+    gravarBloco(r, para, alvo);
+    return r;
+  }
+
+  const inserirSlide = (h, p, slide) => mudarSlides(h, p, l => { if (l.length < MAX_SLIDES) l.splice(Math.min(p.i, l.length), 0, copia(slide)); });
+  const apagarSlide = (h, p) => mudarSlides(h, p, l => l.splice(p.i, 1));
+  const duplicarSlide = (h, p) => mudarSlides(h, p, l => { if (l[p.i] && l.length < MAX_SLIDES) l.splice(p.i + 1, 0, copia(l[p.i])); });
+  const editarSlide = (h, p, campos) => mudarSlides(h, p, l => {
+    const s = l[p.i];
+    if (!s) return;
+    Object.keys(campos).forEach(k => {
+      if (campos[k] === null || campos[k] === "" || campos[k] === false) delete s[k]; else s[k] = campos[k];
+    });
+  });
+
+  function moverEtapa(h, destino, de, para) {
+    const r = copia(h), etapas = r[destino].etapas;
+    if (de < 0 || de >= etapas.length || para < 0 || para >= etapas.length) return r;
+    etapas.splice(para, 0, etapas.splice(de, 1)[0]);
+    return r;
+  }
+
+  // Forma comparável: só o que o jogo mostraria.
+  function ordenado(v) {
+    if (Array.isArray(v)) return v.map(ordenado);
+    if (!v || typeof v !== "object") return v;
+    const o = {};
+    Object.keys(v).sort().forEach(k => { if (v[k] !== "" && v[k] !== 0 && v[k] !== false && v[k] != null) o[k] = ordenado(v[k]); });
+    return o;
+  }
+  function canonBloco(bloco) {
+    const slides = slidesDe(bloco).map(s => { if (s.fit !== "contain") delete s.fit; return ordenado(s); });
+    return { slides, audio: (bloco && typeof bloco === "object" && bloco.audio) || null };
+  }
+  const canon = d => d ? JSON.stringify({
+    etapas: d.etapas.map(e => [e.file, canonBloco(e.intro), canonBloco(e.outro)]), rota: canonBloco(d.outro_rota),
+  }) : "";
+
+  function alteracoes(originais, rascunho) {
+    const out = {};
+    Object.keys(rascunho).forEach(id => {
+      if (canon(originais[id]) === canon(rascunho[id])) return;
+      out[id] = { etapas: rascunho[id].etapas.map(e => ({ file: e.file, intro: e.intro, outro: e.outro })),
+                  outro_rota: rascunho[id].outro_rota };
+    });
+    return out;
+  }
+
+  // Uma leitura nova chegou com mudanças pendentes: o que não foi mexido vem
+  // novo; o que mudou dos dois lados é conflito e a base antiga fica.
+  function rebasear(base, rascunho, novas) {
+    const meus = alteracoes(base, rascunho), conflitos = [];
+    const b = copia(novas), r = copia(novas);
+    Object.keys(meus).forEach(id => {
+      if (canon(novas[id]) === canon(rascunho[id])) return;        // já gravado (resposta que se perdeu)
+      if (canon(novas[id]) !== canon(base[id])) { conflitos.push(id); b[id] = copia(base[id]); }
+      r[id] = copia(rascunho[id]);
+    });
+    return { base: b, rascunho: r, conflitos };
+  }
+
+  const api = { camadas, sugerirDestinos, idDaCampanha, montarGrupo,
+    MAX_SLIDES, mesmoBloco, cheio, slidesDe, comSlides, lerBloco, moverSlide, inserirSlide, apagarSlide, duplicarSlide, editarSlide,
+    moverEtapa, alteracoes, rebasear };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.EDITOR_BOOK_LOGIC = api;
 })(typeof window !== "undefined" ? window : this);

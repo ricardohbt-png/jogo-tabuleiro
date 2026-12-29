@@ -46,3 +46,6 @@ assets/pawns/_tripo_tmp/
 static-public/
 backup_nevoa/
 .backups/
+
+# Versões anteriores das campanhas (cópias locais feitas pelo editor)
+versoes_campanha/

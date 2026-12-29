@@ -30,7 +30,7 @@
   // -> string (1 slide só-texto, sem áudio) | objeto | undefined (vazio)
   function storyToSaved(st) {
     const slides = (st.slides || []).filter(s => (s.text && s.text.trim()) || s.image || s.cinematica || s.video);
-    if (!slides.length) return undefined;
+    if (!slides.length) return st.audio ? { slides: [], audio: st.audio } : undefined;
     if (slides.length === 1 && slides[0].text && slides[0].text.trim()
         && !slides[0].image && !slides[0].cinematica && !slides[0].video && !st.audio && !condicaoAtiva(slides[0]))
       return slides[0].text;

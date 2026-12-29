@@ -48,9 +48,9 @@ check("id novo a partir do nome, sem repetir",
 
 console.log("\n[3] nome com HTML aparece como texto");
 const html = B.htmlCapitulo({ id: "c", nome: "<img onerror=x>", chega: [], libera: [], versoes: [{
-  destino: "c", requisito: { fato: "<b>" }, fim_rota: [], etapas: [{ file: "a.json", nome: "\"<script>", cena_entrada: null,
-    intro: [{ tipo: "imagem", midia: "assets/story/a b.png", texto: "<i>", condicional: true }], outro: [] }] }] },
-  { capitulos: [] }, 0);
+  destino: "c", requisito: { fato: "<b>" }, fim_rota: [], etapas: [] }] },
+  { capitulos: [] }, 0, { outro_rota: "", etapas: [{ file: "a.json", nome: "\"<script>", outro: "",
+    intro: { slides: [{ image: "assets/story/a b.png", text: "<i>", requisito: { item_id: "x" } }] } }] });
 const minusculo = html.toLowerCase();
 const injetadas = ["<img onerror", "<script", "<b>", "<i>"].filter(tag => minusculo.includes(tag));
 check("sem tag injetada", injetadas.length === 0);
@@ -84,5 +84,87 @@ for (const cod of new Set(codigos)) {
   check("alerta " + cod, !!(e && e.pt && e.en));
 }
 
-console.log(`\n  ${PASS} passaram, ${FAIL} falharam`);
-process.exit(FAIL ? 1 : 0);
+(async () => {
+  const copia = v => JSON.parse(JSON.stringify(v));
+  const dados = (versao, mais) => Object.assign({
+    versao_mundo: versao, versao: "g", grupos_ok: true, destinos: [],
+    grupos: [{ id: "camp", nome: "C", secoes: [{ titulo: "", destinos: ["d", "e"] }], finais: [], opcionais: [] }],
+    campanhas: [{ id: "camp", nome: "C", setas: [], alertas: [], capitulos: [
+      { id: "cap", nome: "Cap", chega: [], libera: [], versoes: [{ destino: "d", requisito: {}, etapas: [] }] }] }],
+    historias: {
+      d: { outro_rota: "", etapas: [{ file: "a.json", nome: "A", intro: "um", outro: "" }, { file: "b.json", nome: "B", intro: "", outro: "" }] },
+      e: { outro_rota: "fim", etapas: [] },
+      fora: { outro_rota: "z", etapas: [] },
+    } }, mais || {});
+  const editar = texto => B.mudar(h => L.editarSlide(h, { destino: "d", bloco: "intro", etapa: 0, i: 0 }, { text: texto }));
+  const desenho = () => B.htmlCapitulo(dados("v1").campanhas[0].capitulos[0], dados("v1").campanhas[0], 0, B.estado.rascunho.d);
+  const pendentes = () => Object.keys(L.alteracoes(B.estado.base, B.estado.rascunho));
+  window.confirm = () => resposta;
+
+  console.log("\n[6] rascunho na tela");
+  B.receber(dados("v1"));
+  check("sem mudança não há barra", B.htmlBarra() === "");
+  editar("novo texto");
+  check("o capítulo mostra o rascunho", desenho().includes("novo texto"));
+  check("a barra aparece", B.htmlBarra().includes("liv-barra"));
+  check("todo bloco tem onde soltar e adicionar", (desenho().match(/data-bloco=/g) || []).length === 5);
+  B.desfazer();
+  check("desfazer volta", pendentes().length === 0 && B.htmlBarra() === "");
+
+  console.log("\n[7] leitura nova não apaga o rascunho");
+  editar("meu");
+  B.receber(dados("v1"));
+  check("mesma leitura: rascunho fica", pendentes().join() === "d");
+  const outro = dados("v2"); outro.historias.e.outro_rota = "mudou fora";
+  B.receber(outro);
+  check("mudança em outro destino: aceita a versão nova", pendentes().join() === "d" && B.estado.versaoBase === "v2"
+    && B.estado.rascunho.e.outro_rota === "mudou fora" && !B.estado.conflitos.length);
+  const mesmoDestino = dados("v3"); mesmoDestino.historias.d.outro_rota = "outra aba";
+  B.receber(mesmoDestino);
+  check("mudança no mesmo destino: conflito, não sobrescreve", B.estado.conflitos.join() === "d" && B.estado.versaoBase === "v2");
+
+  console.log("\n[8] salvar");
+  const envios = [];
+  let falhar = true;
+  window.EDITOR_SAVE = {
+    loadCampaignBook: () => Promise.resolve(dados("v1")),
+    saveCampaignContent: (alt, versao) => { envios.push([copia(alt), versao]);
+      return falhar ? Promise.reject(new Error("recusado")) : Promise.resolve(dados("v9")); },
+    restoreCampaignVersion: (id, destinos, versao) => { envios.push([id, destinos, versao]); return Promise.resolve(dados("v10")); },
+    loadCampaignVersions: () => Promise.resolve({ versoes: [] }),
+  };
+  B.estado.rascunho = null; B.receber(dados("v1")); editar("salvar isto");
+  await B.salvarRascunho();
+  check("só o destino alterado, com a versão lida", Object.keys(envios[0][0]).join() === "d" && envios[0][1] === "v1");
+  check("recusa conserva o rascunho", pendentes().join() === "d" && !!B.estado.erro);
+  falhar = false;
+  await B.salvarRascunho();
+  check("sucesso limpa a barra", B.htmlBarra() === "" && B.estado.versaoBase === "v9");
+
+  console.log("\n[9] restaurar versão");
+  envios.length = 0; resposta = false;
+  await B.restaurar("20261229-120000__livro");
+  check("recusar não envia", envios.length === 0);
+  resposta = true;
+  await B.restaurar("20261229-120000__livro");
+  check("só os destinos da campanha", envios.length === 1 && envios[0][1].join() === "d,e" && envios[0][2] === "v9");
+
+  console.log("\n[9b] erro ao restaurar e Mapa do Mundo");
+  window.EDITOR_SAVE.restoreCampaignVersion = () => Promise.reject(new Error("sumiu"));
+  await B.restaurar("20261229-120000__livro");
+  check("o erro aparece", !!B.estado.erro);
+  let avisou = 0;
+  window.EDITOR_WORLD.desatualizar = () => { avisou++; };
+  editar("outra vez");
+  await B.salvarRascunho();
+  check("salvar no Livro avisa o Mapa do Mundo", avisou === 1);
+
+  console.log("\n[10] onde o slide cai ao soltar");
+  const p = (etapa, i) => ({ destino: "d", bloco: "intro", etapa, i });
+  check("para a frente no mesmo bloco desconta o que saiu", B.posicaoFinal(p(0, 0), p(0, 3)) === 2);
+  check("para trás fica", B.posicaoFinal(p(0, 3), p(0, 1)) === 1);
+  check("outro bloco fica", B.posicaoFinal(p(0, 0), p(1, 2)) === 2);
+
+  console.log(`\n  ${PASS} passaram, ${FAIL} falharam`);
+  process.exit(FAIL ? 1 : 0);
+})();

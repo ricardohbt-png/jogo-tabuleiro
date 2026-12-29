@@ -142,6 +142,7 @@ async def test_destino_oculto():
         check("sem o flag, bloqueado continua visível", "test_oculto" in _ids_no_mapa(r2))
         # o editor enxerga o destino oculto
         server.WORLD_ADVENTURES = {"test_oculto": _aventura_oculta(True)}
+        server._save_world_adventures()       # o editor lê o que está gravado
         pay = server._world_adventures_editor_payload()
         check("editor lista o destino oculto",
               any(a["id"] == "test_oculto" for a in pay["adventures"]))

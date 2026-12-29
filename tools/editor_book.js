@@ -1,10 +1,14 @@
 // Livro da Campanha: aba do editor que mostra a campanha por capítulos, o mapa de
-// caminhos e os alertas. Só lê o conteúdo do jogo; grava apenas o agrupamento.
+// caminhos e os alertas. Organiza slides e a ordem das masmorras num rascunho, que
+// só vai para o jogo no botão Salvar.
 // O que cada condição significa vem pronto do servidor (campaign_book.py).
 (function () {
   "use strict";
   const est = { dados: null, carregando: false, erro: "", campanha: null, visao: "livro",
-                capitulo: null, versao: 0, seta: null, zoom: 1, form: null, pedido: 0 };
+                capitulo: null, versao: 0, seta: null, zoom: 1, form: null, pedido: 0,
+                // rascunho das histórias: base é o que foi lido, rascunho é o que o autor está mudando
+                base: null, rascunho: null, versaoBase: "", pilha: [], conflitos: [], salvando: false,
+                editor: null, versoes: null, arrasto: null };
 
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g,
     c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
@@ -12,6 +16,8 @@
   const logica = () => window.EDITOR_BOOK_LOGIC;
   const idioma = () => (window.I18N && window.I18N.lang) || "pt";
   const src = (midia, largura) => "../" + encodeURI(midia) + (largura ? "?w=" + largura : "");
+  const temTela = () => typeof document !== "undefined";
+  const pendentes = () => est.rascunho ? Object.keys(logica().alteracoes(est.base, est.rascunho)) : [];
   const campanhaAtual = () => {
     const lista = (est.dados && est.dados.campanhas) || [];
     return lista.find(c => c.id === est.campanha) || lista[0] || null;
@@ -25,29 +31,119 @@
     const pedido = ++est.pedido;
     est.carregando = true; est.erro = ""; pintar();
     return window.EDITOR_SAVE.loadCampaignBook(idioma())
-      .then(d => { if (pedido === est.pedido) { est.dados = d; est.seta = null; } })
+      .then(d => { if (pedido === est.pedido) receber(d); })
       .catch(e => { if (pedido === est.pedido) est.erro = t("ui.editor.livro.erro", { erro: e.message }); })
       .then(() => { if (pedido === est.pedido) { est.carregando = false; pintar(); } });
   }
 
   function render() { carregar(); }
 
-  // ── Livro ─────────────────────────────────────────────────────────────────
-  function miniatura(s, i) {
-    const conteudo = s.tipo === "imagem"
-      ? `<img src="${esc(src(s.midia, 192))}" alt="" loading="lazy">`
-      : s.tipo === "video" ? `<span class="liv-icone">🎬</span>`
-      : s.tipo === "cinematica" ? `<span class="liv-icone">🎭</span>`
-      : `<span class="liv-so-texto">${esc(s.texto.slice(0, 48))}</span>`;
-    const selo = s.condicional ? `<span class="liv-selo" title="${esc(t("ui.editor.livro.condicional"))}">?</span>` : "";
-    return `<button type="button" class="liv-mini" data-tipo="${esc(s.tipo)}" data-midia="${esc(s.midia || "")}" data-texto="${esc(s.texto)}">`
-      + conteudo + `<span class="liv-num">${i + 1}</span>${selo}</button>`;
+  // Toda leitura do servidor passa por aqui: o que o autor ainda não salvou nunca é apagado.
+  function receber(d) {
+    est.dados = d; est.seta = null;
+    const novas = d.historias || {};
+    if (!pendentes().length) {
+      est.base = copia(novas); est.rascunho = copia(novas); est.versaoBase = d.versao_mundo;
+      est.pilha = []; est.conflitos = [];
+      return;
+    }
+    if (d.versao_mundo === est.versaoBase) return;
+    const r = logica().rebasear(est.base, est.rascunho, novas);
+    est.base = r.base; est.rascunho = r.rascunho; est.conflitos = r.conflitos; est.pilha = [];
+    if (!r.conflitos.length) est.versaoBase = d.versao_mundo;
   }
 
-  function faixa(titulo, slides) {
-    if (!slides.length) return "";
+  const copia = v => JSON.parse(JSON.stringify(v));
+
+  function mudar(fn) {
+    if (est.salvando || !est.rascunho) return;
+    const antes = est.rascunho, depois = fn(antes);
+    if (JSON.stringify(depois) === JSON.stringify(antes)) return;
+    est.erro = "";
+    est.pilha.push(antes);
+    if (est.pilha.length > 50) est.pilha.shift();
+    est.rascunho = depois;
+    pintar();
+  }
+
+  function desfazer() {
+    if (est.salvando || !est.pilha.length) return;
+    est.rascunho = est.pilha.pop(); est.editor = null;
+    pintar();
+  }
+
+  function descartar() {
+    if (est.salvando) return false;
+    if (!window.confirm(t("ui.editor.livro.descartar_confirma"))) return false;
+    est.rascunho = null;
+    receber(est.dados);
+    est.erro = ""; pintar();
+    return true;
+  }
+
+  function salvarRascunho() {
+    if (est.salvando || !pendentes().length || est.conflitos.length) return Promise.resolve();
+    est.salvando = true; est.erro = ""; pintar();
+    const alteracoes = logica().alteracoes(est.base, est.rascunho);
+    return window.EDITOR_SAVE.saveCampaignContent(alteracoes, est.versaoBase, idioma()).then(d => {
+      est.salvando = false; est.rascunho = null; receber(d); avisarMapa(); pintar();
+    }, e => {
+      est.salvando = false;
+      const msg = t("ui.editor.livro.erro", { erro: e.message });
+      // Relê (o arquivo pode ter mudado) sem perder o rascunho.
+      return window.EDITOR_SAVE.loadCampaignBook(idioma())
+        .then(receber, () => {}).then(() => { est.erro = msg; pintar(); });
+    });
+  }
+
+  // O Mapa do Mundo guarda a sua leitura; depois de gravar aqui ela fica velha.
+  function avisarMapa() {
+    if (window.EDITOR_WORLD && window.EDITOR_WORLD.desatualizar) window.EDITOR_WORLD.desatualizar();
+  }
+
+  function nomeDestino(id) {
+    const d = (est.dados.destinos || []).find(x => x.id === id);
+    return d ? d.nome : id;
+  }
+
+  function htmlBarra() {
+    const n = pendentes().length;
+    if (!n) return "";
+    const ordem = Object.keys(logica().alteracoes(est.base, est.rascunho)).some(id =>
+      (est.base[id] ? est.base[id].etapas.map(e => e.file).join() : "") !== est.rascunho[id].etapas.map(e => e.file).join());
+    return `<div class="liv-barra"><b>${esc(t("ui.editor.livro.barra.alterados", { n }))}</b>`
+      + `<button type="button" id="liv-gravar"${est.salvando || est.conflitos.length ? " disabled" : ""}>${esc(t(est.salvando ? "ui.editor.livro.barra.salvando" : "ui.editor.livro.barra.salvar"))}</button>`
+      + `<button type="button" id="liv-descartar">${esc(t("ui.editor.livro.barra.descartar"))}</button>`
+      + `<button type="button" id="liv-desfazer"${est.pilha.length ? "" : " disabled"}>${esc(t("ui.editor.livro.barra.desfazer"))}</button>`
+      + (ordem ? `<p class="liv-aviso-texto">${esc(t("ui.editor.livro.barra.ordem"))}</p>` : "")
+      + (est.conflitos.length ? `<p class="liv-erro-texto">${esc(t("ui.editor.livro.barra.conflito", { destinos: est.conflitos.map(nomeDestino).join(", ") }))}</p>` : "")
+      + `</div>`;
+  }
+
+  // ── Livro ─────────────────────────────────────────────────────────────────
+  const tipoDe = s => s.video ? "video" : s.image ? "imagem" : s.cinematica ? "cinematica" : "texto";
+
+  function miniatura(s, i) {
+    const tipo = tipoDe(s), texto = s.text || "";
+    const conteudo = tipo === "imagem"
+      ? `<img src="${esc(src(s.image, 192))}" alt="" loading="lazy" draggable="false">`
+      : tipo === "video" ? `<span class="liv-icone">🎬</span>`
+      : tipo === "cinematica" ? `<span class="liv-icone">🎭</span>`
+      : `<span class="liv-so-texto">${esc(texto.slice(0, 48))}</span>`;
+    const selo = s.requisito ? `<span class="liv-selo" title="${esc(t("ui.editor.livro.condicional"))}">?</span>` : "";
+    return `<div class="liv-slide" draggable="true" data-i="${i}">`
+      + `<button type="button" class="liv-mini" data-tipo="${tipo}" title="${esc(texto)}">`
+      + conteudo + `<span class="liv-num">${i + 1}</span>${selo}</button>`
+      + `<span class="liv-mov"><button type="button" data-mover="-1" title="${esc(t("ui.editor.livro.mover_antes"))}">◀</button>`
+      + `<button type="button" data-mover="1" title="${esc(t("ui.editor.livro.mover_depois"))}">▶</button></span></div>`;
+  }
+
+  function faixa(titulo, bloco, onde) {
+    const slides = logica().slidesDe(bloco);
+    const cheio = slides.length >= logica().MAX_SLIDES ? " disabled" : "";
     return `<div class="liv-cartao"><div class="liv-cartao-topo">${esc(titulo)} <small>${esc(t("ui.editor.livro.slides", { n: slides.length }))}</small></div>`
-      + `<div class="liv-faixa">${slides.map(miniatura).join("")}</div></div>`;
+      + `<div class="liv-faixa" data-bloco="${esc(JSON.stringify(onde))}">${slides.map(miniatura).join("")}`
+      + `<button type="button" class="liv-add" title="${esc(t("ui.editor.livro.add_slide"))}"${cheio}>＋</button></div></div>`;
   }
 
   function botaoAbrir(abrirDados) {
@@ -68,8 +164,9 @@
     return partes;
   }
 
-  function htmlCapitulo(cap, campanha, indiceVersao) {
+  function htmlCapitulo(cap, campanha, indiceVersao, historia) {
     const v = cap.versoes[indiceVersao] || cap.versoes[0];
+    const h = historia || { etapas: [], outro_rota: "" };
     const nome = id => (campanha.capitulos.find(c => c.id === id) || { nome: id }).nome;
     const marcas = (cap.final ? " 🏁" : "") + (cap.opcional ? " " + esc(t("ui.editor.livro.opcional")) : "");
     let html = `<div class="liv-titulo"><h2>${esc(cap.nome)}${marcas}</h2>`
@@ -82,13 +179,23 @@
     html += `<section class="liv-bloco"><h3>${esc(t("ui.editor.livro.como_chega"))}</h3>`
       + `<p>${cond.length ? cond.map(esc).join(" · ") : esc(t("ui.editor.livro.livre"))}</p>`
       + (cap.chega.length ? `<ul>${cap.chega.map(linhaEvento).join("")}</ul>` : "") + `</section>`;
-    v.etapas.forEach((et, i) => {
-      if (et.cena_entrada) html += `<div class="liv-cartao">🎭 ${esc(t("ui.editor.livro.cena_entrada", { cena: et.cena_entrada }))} ${botaoAbrir({ aba: "cenas" })}</div>`;
-      html += faixa(t("ui.editor.livro.abertura", { n: i + 1 }), et.intro);
-      html += `<div class="liv-cartao liv-masmorra">🗺️ ${esc(t("ui.editor.livro.masmorra", { n: i + 1, nome: et.nome }))} ${botaoAbrir({ aba: "masmorra", file: et.file })}</div>`;
-      html += faixa(t("ui.editor.livro.encerramento", { n: i + 1 }), et.outro);
+    const varias = h.etapas.length > 1;
+    h.etapas.forEach((et, i) => {
+      const cena = ((v.etapas || []).find(x => x.file === et.file) || {}).cena_entrada;
+      if (cena) html += `<div class="liv-cartao">🎭 ${esc(t("ui.editor.livro.cena_entrada", { cena }))} ${botaoAbrir({ aba: "cenas" })}</div>`;
+      const onde = bloco => ({ destino: v.destino, bloco, etapa: i });
+      html += faixa(t("ui.editor.livro.abertura", { n: i + 1 }), et.intro, onde("intro"));
+      html += (varias
+        ? `<div class="liv-cartao liv-masmorra" draggable="true" data-etapa="${i}" data-destino="${esc(v.destino)}">`
+        : `<div class="liv-cartao liv-masmorra">`)
+        + (varias ? `<span class="liv-alca">⠿</span> ` : "")
+        + `🗺️ ${esc(t("ui.editor.livro.masmorra", { n: i + 1, nome: et.nome }))} ${botaoAbrir({ aba: "masmorra", file: et.file })}`
+        + (varias ? ` <button type="button" data-etapa-mover="-1" data-etapa="${i}" data-destino="${esc(v.destino)}" title="${esc(t("ui.editor.livro.mover_antes"))}">▲</button>`
+          + `<button type="button" data-etapa-mover="1" data-etapa="${i}" data-destino="${esc(v.destino)}" title="${esc(t("ui.editor.livro.mover_depois"))}">▼</button>` : "")
+        + `</div>`;
+      html += faixa(t("ui.editor.livro.encerramento", { n: i + 1 }), et.outro, onde("outro"));
     });
-    html += faixa(t("ui.editor.livro.fim_rota"), v.fim_rota);
+    html += faixa(t("ui.editor.livro.fim_rota"), h.outro_rota, { destino: v.destino, bloco: "rota", etapa: 0 });
     html += `<section class="liv-bloco"><h3>${esc(t("ui.editor.livro.libera"))}</h3><p>`
       + (cap.libera.length
         ? cap.libera.map(id => `<button type="button" data-capitulo="${esc(id)}">${esc(nome(id))}</button>`).join(" ")
@@ -106,7 +213,8 @@
       const titulo = c.secao !== secao ? (secao = c.secao, c.secao ? `<div class="liv-secao">${esc(c.secao)}</div>` : "") : "";
       return titulo + `<button type="button" data-capitulo="${esc(c.id)}" class="${c.id === cap.id ? "active" : ""}">${i + 1}. ${esc(c.nome)}${c.final ? " 🏁" : ""}</button>`;
     }).join("");
-    return `<div class="liv-colunas"><nav class="liv-lista">${lista}</nav><article class="liv-capitulo">${htmlCapitulo(cap, campanha, est.versao)}</article></div>`;
+    return `<div class="liv-colunas"><nav class="liv-lista">${lista}</nav><article class="liv-capitulo">${htmlCapitulo(cap, campanha, est.versao,
+      est.rascunho && est.rascunho[(cap.versoes[est.versao] || cap.versoes[0]).destino])}</article></div>`;
   }
 
   // ── Mapa ──────────────────────────────────────────────────────────────────
@@ -211,12 +319,12 @@
 
   function salvar(grupos) {
     return window.EDITOR_SAVE.saveCampaignGroups(grupos, est.dados.versao, idioma()).then(d => {
-      est.dados = d; est.form = null; est.seta = null; pintar();
+      est.form = null; receber(d); pintar();
     }).catch(e => {
       const msg = t("ui.editor.livro.erro", { erro: e.message });
       if (est.form) est.form.erro = msg; else est.erro = msg;
       // Relê o arquivo (pode ter mudado) sem perder o que está preenchido.
-      return window.EDITOR_SAVE.loadCampaignBook(idioma()).then(d => { est.dados = d; pintar(); }, pintar);
+      return window.EDITOR_SAVE.loadCampaignBook(idioma()).then(d => { receber(d); pintar(); }, pintar);
     });
   }
 
@@ -287,23 +395,253 @@
     window.setTab(a.aba);
   }
 
-  function ampliar(el) {
+  // ── Onde as coisas estão ──────────────────────────────────────────────────
+  // Todos os blocos da campanha aberta, para "mover para…".
+  function blocosDaCampanha() {
+    const campanha = campanhaAtual(), lista = [];
+    campanha.capitulos.forEach(cap => cap.versoes.forEach((v, n) => {
+      const h = est.rascunho[v.destino];
+      if (!h) return;
+      const nome = cap.nome + (cap.versoes.length > 1 ? " (" + t("ui.editor.livro.versao", { n: n + 1 }) + ")" : "");
+      h.etapas.forEach((et, i) => ["intro", "outro"].forEach(bloco => lista.push({
+        destino: v.destino, bloco, etapa: i,
+        rotulo: nome + " · " + t(bloco === "intro" ? "ui.editor.livro.abertura" : "ui.editor.livro.encerramento", { n: i + 1 }),
+      })));
+      lista.push({ destino: v.destino, bloco: "rota", etapa: 0, rotulo: nome + " · " + t("ui.editor.livro.fim_rota") });
+    }));
+    return lista;
+  }
+
+  const mesmoBloco = (a, b) => logica().mesmoBloco(a, b);
+  function blocoCheio(de, para) {
+    if (mesmoBloco(de, para) || !logica().cheio(est.rascunho, para)) return false;
+    est.erro = t("ui.editor.livro.bloco_cheio", { n: logica().MAX_SLIDES });
+    pintar();
+    return true;
+  }
+
+  // `para.i` é o índice de inserção na tela (antes de qual slide); devolve a posição final.
+  const posicaoFinal = (de, para) => (mesmoBloco(de, para) && de.i < para.i ? para.i - 1 : para.i);
+
+  function soltarSlide(de, para) {
+    if (blocoCheio(de, para)) return;
+    mudar(h => logica().moverSlide(h, de, Object.assign({}, para, { i: posicaoFinal(de, para) })));
+  }
+
+  // ◀ ▶: dentro do bloco; na ponta, passa para o bloco vizinho do mesmo destino.
+  function passo(de, sentido) {
+    const total = logica().slidesDe(logica().lerBloco(est.rascunho, de)).length;
+    const novo = de.i + sentido;
+    if (novo >= 0 && novo < total) { mudar(h => logica().moverSlide(h, de, Object.assign({}, de, { i: novo }))); return; }
+    const blocos = blocosDaCampanha().filter(b => b.destino === de.destino);
+    const alvo = blocos[blocos.findIndex(b => mesmoBloco(b, de)) + sentido];
+    if (alvo && !blocoCheio(de, alvo)) mudar(h => logica().moverSlide(h, de, Object.assign({}, alvo, { i: sentido < 0 ? 999 : 0 })));
+  }
+
+  // ── Janela do slide ───────────────────────────────────────────────────────
+  const slideEm = p => logica().slidesDe(logica().lerBloco(est.rascunho, p))[p.i];
+
+  function fecharJanela() {
+    est.editor = null; est.versoes = null;
+    if (temTela()) document.querySelectorAll(".liv-ampliado").forEach(e => e.remove());
+  }
+
+  function janela(html) {
+    document.querySelectorAll(".liv-ampliado").forEach(e => e.remove());
     const ov = document.createElement("div");
     ov.className = "liv-ampliado";
-    const midia = el.dataset.midia;
-    ov.innerHTML = `<div>`
-      + (el.dataset.tipo === "video" ? `<video src="${esc(src(midia))}" controls autoplay></video>`
-        : midia ? `<img src="${esc(src(midia, 768))}" alt="">` : "")
-      + `<p>${esc(el.dataset.texto)}</p></div>`;
-    const fechar = () => { ov.remove(); document.removeEventListener("keydown", tecla); };
-    const tecla = e => { if (e.key === "Escape") fechar(); };
-    ov.onclick = e => { if (e.target === ov) fechar(); };
-    document.addEventListener("keydown", tecla);
+    ov.innerHTML = `<div class="liv-janela">${html}</div>`;
+    ov.onclick = e => { if (e.target === ov) { fecharJanela(); pintar(); } };
     document.body.appendChild(ov);
+    return ov;
+  }
+
+  function abrirSlide(p) {
+    if (est.salvando || !slideEm(p)) return;
+    est.editor = { p, guardado: false, status: "" };
+    pintarSlide();
+  }
+
+  // Edição dentro da janela: um passo de Desfazer por janela, sem redesenhar o livro a cada tecla.
+  function editarAberto(campos, redesenhar) {
+    const ed = est.editor;
+    if (!ed || est.salvando) return;
+    if (!ed.guardado) { est.pilha.push(est.rascunho); ed.guardado = true; }
+    est.rascunho = logica().editarSlide(est.rascunho, ed.p, campos);
+    if (redesenhar) pintarSlide();
+  }
+
+  const soItem = req => !req || Object.keys(req).every(k => k === "item_id" || !req[k]);
+
+  function pintarSlide() {
+    const ed = est.editor, s = ed && slideEm(ed.p);
+    if (!s) { fecharJanela(); pintar(); return; }
+    const req = s.requisito;
+    const modo = !req || !req.item_id ? "" : s.negar ? "nao" : "tem";
+    const opcao = (v, chave) => `<option value="${v}"${modo === v ? " selected" : ""}>${esc(t(chave))}</option>`;
+    const destinos = blocosDaCampanha().map((b, i) =>
+      `<option value="${i}"${mesmoBloco(b, ed.p) ? " selected" : ""}>${esc(b.rotulo)}</option>`).join("");
+    const midia = s.video ? `<video src="${esc(src(s.video))}" controls></video>`
+      : s.image ? `<img src="${esc(src(s.image, 768))}" alt="">`
+      : s.cinematica ? `<p>🎭 ${esc(t("ui.editor.livro.slide.cinematica", { id: s.cinematica }))}</p>` : "";
+    const condicao = soItem(req)
+      ? `<div class="liv-linha"><select id="liv-s-cond">${opcao("", "ui.editor.livro.slide.sempre")}${opcao("tem", "ui.editor.livro.slide.tem")}${opcao("nao", "ui.editor.livro.slide.nao")}</select>`
+        + `<input id="liv-s-item" value="${esc((req && req.item_id) || "")}" placeholder="${esc(t("ui.editor.livro.slide.item"))}"></div>`
+        + `<p id="liv-s-semitem" class="liv-aviso-texto" hidden>${esc(t("ui.editor.livro.slide.sem_item"))}</p>`
+      : `<p class="liv-dica">${esc(t("ui.editor.livro.slide.cond_outra"))}</p>`;
+    const ov = janela(
+      `<h3>${esc(t("ui.editor.livro.slide.titulo", { n: ed.p.i + 1 }))}</h3>${midia}`
+      + `<div class="liv-linha"><button type="button" id="liv-s-img">${esc(t("ui.editor.livro.slide.trocar"))}</button>`
+      + (s.image ? `<button type="button" id="liv-s-semimg">${esc(t("ui.editor.livro.slide.tirar"))}</button>`
+        + `<select id="liv-s-fit"><option value="">${esc(t("ui.editor.livro.slide.cobrir"))}</option><option value="contain"${s.fit === "contain" ? " selected" : ""}>${esc(t("ui.editor.livro.slide.inteira"))}</option></select>` : "")
+      + (ed.status ? `<span class="liv-dica">${esc(ed.status)}</span>` : "") + `</div>`
+      + `<textarea id="liv-s-texto" maxlength="2000" rows="6" placeholder="${esc(t("ui.editor.livro.slide.texto"))}">\n${esc(s.text || "")}</textarea>`
+      + condicao
+      + `<div class="liv-linha"><label>${esc(t("ui.editor.livro.slide.mover_para"))} <select id="liv-s-mover">${destinos}</select></label></div>`
+      + `<div class="liv-linha"><button type="button" id="liv-s-dup">${esc(t("ui.editor.livro.slide.duplicar"))}</button>`
+      + `<button type="button" id="liv-s-del">${esc(t("ui.editor.livro.slide.apagar"))}</button>`
+      + `<button type="button" id="liv-s-ok">${esc(t("ui.editor.livro.slide.fechar"))}</button></div>`);
+    const q = id => ov.querySelector(id);
+    q("#liv-s-texto").oninput = e => editarAberto({ text: e.target.value });
+    q("#liv-s-img").onclick = escolherImagem;
+    if (q("#liv-s-semimg")) q("#liv-s-semimg").onclick = () => editarAberto({ image: "" }, true);
+    if (q("#liv-s-fit")) q("#liv-s-fit").onchange = e => editarAberto({ fit: e.target.value });
+    const cond = q("#liv-s-cond"), item = q("#liv-s-item");
+    const aplicar = () => {
+      const id = item.value.trim();
+      editarAberto(!cond.value || !id ? { requisito: null, negar: false }
+        : { requisito: { item_id: id }, negar: cond.value === "nao" });
+      q("#liv-s-semitem").hidden = !cond.value || !!id;
+    };
+    if (cond) { cond.onchange = aplicar; item.oninput = aplicar; }
+    q("#liv-s-mover").onchange = e => {
+      const alvo = blocosDaCampanha()[Number(e.target.value)];
+      const de = ed.p;
+      fecharJanela();
+      if (!blocoCheio(de, alvo)) mudar(h => logica().moverSlide(h, de, Object.assign({}, alvo, { i: 999 })));
+      pintar();
+    };
+    q("#liv-s-dup").onclick = () => { const p = ed.p; fecharJanela(); mudar(h => logica().duplicarSlide(h, p)); pintar(); };
+    q("#liv-s-del").onclick = () => { const p = ed.p; fecharJanela(); mudar(h => logica().apagarSlide(h, p)); };
+    q("#liv-s-ok").onclick = () => { fecharJanela(); pintar(); };
+  }
+
+  // O envio grava por cima de um arquivo de mesmo nome: perguntar antes.
+  async function podeEnviar(nome) {
+    let existe = false;
+    try { existe = (await fetch("../assets/story/" + encodeURIComponent(nome), { cache: "no-store" })).ok; }
+    catch (_e) { /* sem servidor: o envio falhará por conta própria */ }
+    return !existe || window.confirm(t("ui.editor.livro.slide.substituir", { nome }));
+  }
+
+  function escolherImagem() {
+    const sessao = est.editor;
+    const inp = document.createElement("input");
+    inp.type = "file"; inp.accept = "image/*";
+    inp.onchange = async () => {
+      const f = inp.files[0];
+      if (!f || est.editor !== sessao || !(await podeEnviar(f.name))) return;
+      sessao.status = t("ui.editor.livro.slide.enviando"); pintarSlide();
+      try {
+        const nome = await window.STORY_UPLOAD.upload(f);
+        sessao.status = "";
+        if (est.editor === sessao) editarAberto({ image: "assets/story/" + nome }, true);
+      } catch (e) {
+        sessao.status = t("ui.editor.livro.erro", { erro: e.message });
+        if (est.editor === sessao) pintarSlide();
+      }
+    };
+    inp.click();
+  }
+
+  // ── Versões anteriores ────────────────────────────────────────────────────
+  const destinosDaCampanha = () => {
+    const g = (est.dados.grupos || []).find(x => x.id === (campanhaAtual() || {}).id);
+    return g ? [].concat(...g.secoes.map(s => s.destinos)) : [];
+  };
+
+  function restaurar(id) {
+    if (est.salvando) return Promise.resolve();
+    if (pendentes().length && !descartar()) return Promise.resolve();
+    if (!window.confirm(t("ui.editor.livro.versoes.confirma"))) return Promise.resolve();
+    return window.EDITOR_SAVE.restoreCampaignVersion(id, destinosDaCampanha(), est.dados.versao_mundo, idioma())
+      .then(d => { fecharJanela(); est.rascunho = null; receber(d); avisarMapa(); est.erro = ""; pintar(); },
+        e => {
+          fecharJanela();
+          const msg = t("ui.editor.livro.erro", { erro: e.message });
+          return carregar().then(() => { est.erro = msg; pintar(); });
+        });
+  }
+
+  function abrirVersoes() {
+    return window.EDITOR_SAVE.loadCampaignVersions(idioma()).then(r => {
+      est.versoes = r.versoes;
+      const daqui = destinosDaCampanha();
+      const linhas = r.versoes.map(v => {
+        const meus = v.mudados.filter(d => daqui.includes(d));
+        const resto = v.mudados.length - meus.length;
+        const quais = (meus.length ? meus.map(nomeDestino).join(", ") : t("ui.editor.livro.versoes.nada"))
+          + (resto ? " " + t("ui.editor.livro.versoes.outros", { n: resto }) : "");
+        return `<li><span><b>${esc(v.quando)}</b> · ${esc(t("ui.editor.livro.versoes.origem." + v.origem))}<br><small>${esc(quais)}</small></span>`
+          + `<button type="button" data-restaurar="${esc(v.id)}"${meus.length ? "" : " disabled"}>${esc(t("ui.editor.livro.versoes.restaurar"))}</button></li>`;
+      }).join("");
+      const ov = janela(`<h3>${esc(t("ui.editor.livro.versoes.titulo"))}</h3>`
+        + (linhas ? `<ul class="liv-lista-versoes">${linhas}</ul>` : `<p>${esc(t("ui.editor.livro.versoes.vazio"))}</p>`)
+        + `<button type="button" id="liv-v-fechar">${esc(t("ui.editor.livro.slide.fechar"))}</button>`);
+      ov.querySelectorAll("[data-restaurar]").forEach(el => el.onclick = () => restaurar(el.dataset.restaurar));
+      ov.querySelector("#liv-v-fechar").onclick = () => fecharJanela();
+    }).catch(e => { est.erro = t("ui.editor.livro.erro", { erro: e.message }); pintar(); });
+  }
+
+  // ── Arrastar ──────────────────────────────────────────────────────────────
+  const ondeEsta = el => Object.assign(JSON.parse(el.closest("[data-bloco]").dataset.bloco),
+    { i: Number(el.closest(".liv-slide").dataset.i) });
+
+  function ligarArrasto(raiz) {
+    const iniciar = (e, dados) => { est.arrasto = dados; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", "liv"); };
+    raiz.querySelectorAll(".liv-slide").forEach(el => el.ondragstart = e => iniciar(e, { tipo: "slide", de: ondeEsta(el) }));
+    // Arrasto cancelado não pode ficar armado (soltar um arquivo depois moveria o slide).
+    raiz.ondragend = () => { est.arrasto = null; };
+    raiz.querySelectorAll(".liv-faixa").forEach(faixaEl => {
+      faixaEl.ondragover = e => { if (est.arrasto && est.arrasto.tipo === "slide") e.preventDefault(); };
+      faixaEl.ondrop = e => {
+        const a = est.arrasto; est.arrasto = null;
+        if (!a || a.tipo !== "slide") return;
+        e.preventDefault();
+        const sobre = e.target.closest(".liv-slide");
+        let i = faixaEl.querySelectorAll(".liv-slide").length;
+        if (sobre) {
+          const r = sobre.getBoundingClientRect();
+          i = Number(sobre.dataset.i) + (e.clientX > r.left + r.width / 2 ? 1 : 0);
+        }
+        soltarSlide(a.de, Object.assign(JSON.parse(faixaEl.dataset.bloco), { i }));
+      };
+    });
+    raiz.querySelectorAll(".liv-masmorra[data-etapa]").forEach(el => {
+      el.ondragstart = e => iniciar(e, { tipo: "etapa", destino: el.dataset.destino, de: Number(el.dataset.etapa) });
+      el.ondragover = e => { if (est.arrasto && est.arrasto.tipo === "etapa") e.preventDefault(); };
+      el.ondrop = e => {
+        const a = est.arrasto; est.arrasto = null;
+        if (!a || a.tipo !== "etapa" || a.destino !== el.dataset.destino) return;
+        e.preventDefault();
+        mudar(h => logica().moverEtapa(h, a.destino, a.de, Number(el.dataset.etapa)));
+      };
+    });
+    // Parar um instante sobre um capítulo da lista o abre, para soltar o slide lá.
+    let espera = null;
+    raiz.querySelectorAll(".liv-lista [data-capitulo]").forEach(el => {
+      el.ondragenter = () => {
+        if (!est.arrasto || est.arrasto.tipo !== "slide") return;
+        clearTimeout(espera);
+        espera = setTimeout(() => { if (est.arrasto) { est.capitulo = el.dataset.capitulo; est.versao = 0; pintar(); } }, 600);
+      };
+      el.ondragleave = () => clearTimeout(espera);
+    });
   }
 
   // ── Desenho ───────────────────────────────────────────────────────────────
   function pintar() {
+    if (!temTela()) return;
     const raiz = $("#livro-editor-view");
     if (!raiz) return;
     const aviso = est.erro ? `<p class="liv-erro-texto">${esc(est.erro)}</p>`
@@ -330,7 +668,8 @@
         + `<button type="button" id="liv-nova">${esc(t("ui.editor.livro.criar"))}</button>`
         + `<button type="button" id="liv-organizar">${esc(t("ui.editor.livro.organizar"))}</button>`
         + `<button type="button" id="liv-atualizar">${esc(t("ui.editor.livro.atualizar"))}</button>`
-        + `<span class="liv-visoes">${visoes}</span></div>`
+        + `<button type="button" id="liv-historico">${esc(t("ui.editor.livro.versoes.botao"))}</button>`
+        + `<span class="liv-visoes">${visoes}</span></div>` + htmlBarra()
         + (est.visao === "mapa" ? htmlMapa(campanha) : est.visao === "alertas" ? htmlAlertas(campanha) : htmlLivro(campanha));
     }
     ligar(raiz);
@@ -349,8 +688,35 @@
     clique("[data-seta]", el => { est.seta = Number(el.dataset.seta); pintar(); });
     clique("[data-zoom]", el => { est.zoom = Math.max(0.4, Math.min(2, est.zoom + 0.15 * Number(el.dataset.zoom))); pintar(); });
     clique("[data-abrir]", el => abrir(JSON.parse(el.dataset.abrir)));
-    clique(".liv-mini", ampliar);
+    clique(".liv-mini", el => abrirSlide(ondeEsta(el)));
+    clique("[data-mover]", el => passo(ondeEsta(el), Number(el.dataset.mover)));
+    clique(".liv-add", el => {
+      const onde = JSON.parse(el.closest("[data-bloco]").dataset.bloco);
+      const i = logica().slidesDe(logica().lerBloco(est.rascunho, onde)).length;
+      const p = Object.assign(onde, { i });
+      mudar(h => logica().inserirSlide(h, p, { text: "" }));
+      abrirSlide(p);
+    });
+    clique("[data-etapa-mover]", el => mudar(h => logica().moverEtapa(h, el.dataset.destino,
+      Number(el.dataset.etapa), Number(el.dataset.etapa) + Number(el.dataset.etapaMover))));
+    clique("#liv-gravar", salvarRascunho);
+    clique("#liv-descartar", descartar);
+    clique("#liv-desfazer", desfazer);
+    clique("#liv-historico", abrirVersoes);
+    ligarArrasto(raiz);
   }
 
-  window.EDITOR_BOOK = { render, htmlCapitulo, abrir };
+  if (window.addEventListener) window.addEventListener("beforeunload", e => {
+    if (pendentes().length) { e.preventDefault(); e.returnValue = ""; }
+  });
+  if (temTela() && document.addEventListener) document.addEventListener("keydown", e => {
+    const raiz = $("#livro-editor-view");
+    if (!raiz || raiz.style.display === "none") return;
+    if (e.key === "Escape" && document.querySelector(".liv-ampliado")) { fecharJanela(); pintar(); return; }
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z"
+        && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { e.preventDefault(); fecharJanela(); desfazer(); }
+  });
+
+  window.EDITOR_BOOK = { render, htmlCapitulo, abrir, receber, mudar, desfazer, salvarRascunho, restaurar,
+                         htmlBarra, posicaoFinal, estado: est };
 })();
