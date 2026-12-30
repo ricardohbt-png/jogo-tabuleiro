@@ -402,6 +402,59 @@ def test_servidor_recusa_salvar_sobre_arquivo_que_mudou():
             s.CAMPANHAS_MAPA_FILE = original
 
 
+# ── Referência das cenas: de onde vem cada marcador ────────────────────────
+def test_origem_de_conversa_traz_exige_e_proibe():
+    extra = [_conv("y1", {"fato": "c_poupado", "tambem_fato": "c_gentil", "sem_fato": "c_maltratado"},
+                   ["c_ajudou"])]
+    m = montar_mini(convs_extra=extra, extra_requisito={"g": {"tambem_fato": "c_ajudou"}})
+    f = m["fatos"]["c_ajudou"][0]
+    assert f["exige"] == ["c_poupado", "c_gentil"], f
+    assert f["proibe"] == ["c_maltratado"] and f["tipo"] == "conversa" and f["onde"]
+
+
+def test_origens_fecham_a_cadeia():
+    extra = [_conv("y1", {"fato": "c_poupado"}, ["c_ajudou"]), _conv("y2", {}, ["c_poupado"])]
+    m = montar_mini(convs_extra=extra, extra_requisito={"g": {"tambem_fato": "c_ajudou"}})
+    assert "c_poupado" in m["fatos"] and m["fatos"]["c_poupado"][0]["exige"] == []
+
+
+def test_origem_de_masmorra_herda_requisito_do_destino():
+    grupo, destinos, cenas, mm, bib = _mini(extra_requisito={"g": {"tambem_fato": "fim_a"}})
+    m = cb.montar_campanha(grupo, destinos, cenas, mm, bib)
+    f = m["fatos"]["fim_a"][0]
+    assert f["exige"] == ["ramo_a"] and f["onde"] == "A", f
+
+
+def test_slide_tambem_puxa_a_origem():
+    extra = [_conv("y1", {}, ["so_na_cena"])]
+    m = montar_mini(convs_extra=extra,
+                    outro_rota={"g": {"slides": [{"text": "x", "requisito": {"sem_fato": "so_na_cena"}}]}})
+    assert "so_na_cena" in m["fatos"]
+
+
+def test_origens_em_circulo_terminam():
+    m = montar_mini(circulo=True, extra_requisito={"g": {"tambem_fato": "gira1"}})
+    assert set(m["fatos"]) >= {"gira1", "gira2"}
+
+
+def test_nomes_sao_preservados_e_limitados():
+    base = {"id": "e", "nome": "E"}
+    ok, res = cb.validar_grupos([dict(base, nomes={"c_x": "X", "!c_x": "nao X", "c_y": " ", "c_z": "z" * 90})])
+    assert ok and res[0]["nomes"] == {"c_x": "X", "!c_x": "nao X", "c_z": "z" * 60}, res
+    assert cb.validar_grupos([base])[1][0]["nomes"] == {}
+    assert not cb.validar_grupos([dict(base, nomes=["x"])])[0]
+    grupo, destinos, cenas, mm, bib = _mini()
+    assert cb.montar_campanha(dict(grupo, nomes={"rumo": "Rumo"}), destinos, cenas, mm, bib)["nomes"] == {"rumo": "Rumo"}
+
+
+def test_origem_leva_o_requisito_inteiro_e_segue_o_destino_exigido():
+    extra = [_conv("y1", {"aventura_id": "a", "heroi_no_grupo": "mage"}, ["depois_de_a"])]
+    m = montar_mini(convs_extra=extra, extra_requisito={"g": {"tambem_fato": "depois_de_a"}})
+    f = m["fatos"]["depois_de_a"][0]
+    assert f["requisito"] == {"aventura_id": "a", "heroi_no_grupo": "mage"}, f
+    assert f["antes"] == ["ramo_a"] and "ramo_a" in m["fatos"], f
+
+
 if __name__ == "__main__":
     falhas = 0
     for nome, fn in sorted(globals().items()):

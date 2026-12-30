@@ -258,11 +258,26 @@ a.tab { text-decoration:none; font:inherit; font-size:13px; }
 .liv-bloco li, .liv-detalhe li { margin:3px 0; }
 .liv-cartao { background:#1d1812; border:1px solid #4a3c28; border-radius:6px; padding:8px 10px; margin-top:8px; }
 .liv-cartao small { color:#a89773; }
-.liv-faixa { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; min-height:72px; }
-.liv-slide { display:flex; flex-direction:column; gap:2px; cursor:grab; }
-.liv-mov { display:flex; justify-content:space-between; }
+.liv-faixa { display:flex; flex-direction:column; gap:4px; margin-top:6px; min-height:40px; }
+.liv-slide { display:flex; gap:8px; align-items:center; cursor:grab; border-top:1px solid #4a3c28; padding-top:4px; }
+.liv-slide.liv-extra { margin-left:28px; }
+.liv-rotulo { flex:0 0 30px; font-weight:bold; color:#d9b061; }
+.liv-corpo { flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.liv-texto { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:12px; }
+.liv-etqs { display:flex; flex-wrap:wrap; gap:4px; }
+.liv-etq { font-size:11px; padding:1px 7px; border-radius:10px; border:1px solid #6b5a3c; background:#2a2218; color:#e8dcc0; }
+button.liv-etq { cursor:pointer; text-decoration:underline dotted; }
+.liv-sempre { border-style:dashed; color:#a89773; }
+.liv-cor0 { background:#3b2f57; border-color:#8a78c0; }
+.liv-cor1 { background:#1f4440; border-color:#4fa89c; }
+.liv-cor2 { background:#55301f; border-color:#c47a54; }
+.liv-cor3 { background:#553049; border-color:#c46f9d; }
+.liv-cor4 { background:#22395a; border-color:#5f8fd0; }
+.liv-passos li { margin:4px 0; }
+.liv-pede { display:block; color:#a89773; }
+.liv-mov { display:flex; flex-direction:column; gap:2px; }
 .liv-mov button { font-size:9px; padding:0 8px; }
-.liv-add { width:48px; height:72px; font-size:20px; border-style:dashed; }
+.liv-add { align-self:flex-start; width:96px; height:28px; font-size:18px; border-style:dashed; }
 .liv-tesouro.definido { border-color: #d4af37; color: #d4af37; }
 .liv-masmorra[draggable] { cursor:grab; }
 .liv-alca { color:#a89773; }
@@ -286,13 +301,10 @@ a.tab { text-decoration:none; font:inherit; font-size:13px; }
 .liv-arquivo .liv-icone { display:block; height:64px; line-height:64px; }
 .liv-arquivo small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:10px; color:#a89773; }
 .liv-lista-versoes li { display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px solid #4a3c28; }
-.liv-mini { position:relative; width:112px; height:72px; padding:0; overflow:hidden; }
+.liv-mini { flex:0 0 96px; width:96px; height:60px; padding:0; overflow:hidden; }
 .liv-mini img { width:100%; height:100%; object-fit:cover; display:block; }
 .liv-icone { font-size:26px; }
 .liv-so-texto { display:block; padding:4px; font-size:10px; line-height:1.25; }
-.liv-num, .liv-selo { position:absolute; bottom:2px; background:#000a; border-radius:3px; padding:0 4px; font-size:10px; color:#fff; }
-.liv-num { left:2px; }
-.liv-selo { right:2px; color:#ffd27a; }
 .liv-ampliado { position:fixed; inset:0; z-index:1200; background:#000c; display:flex; align-items:center; justify-content:center; }
 .liv-ampliado > div { max-width:min(900px,92vw); max-height:92vh; overflow:auto; }
 .liv-ampliado img, .liv-ampliado video { max-width:100%; max-height:38vh; display:block; margin:0 auto; }

@@ -45,7 +45,87 @@
       })),
       finais: marcados.filter(d => form.marcados[d].final),
       opcionais: marcados.filter(d => form.marcados[d].opcional),
+      nomes: form.nomes || {},
     };
+  }
+
+  // ── Referência das cenas ──────────────────────────────────────────────────
+  // Uma condição vira literais {tipo, valor, sim}; [] quer dizer "sempre".
+  const CAMPOS = [["fato", "fato", true], ["tambem_fato", "fato", true], ["sem_fato", "fato", false],
+                  ["heroi_no_grupo", "heroi", true], ["item_id", "item", true], ["aventura_id", "destino", true],
+                  ["renome_min", "renome", true], ["nivel_grupo_min", "nivel", true]];
+
+  function literais(requisito, negar) {
+    const lista = [];
+    CAMPOS.forEach(([campo, tipo, sim]) => {
+      if (requisito && requisito[campo]) lista.push({ tipo, valor: requisito[campo], sim });
+    });
+    if (!negar || !lista.length) return lista;
+    if (lista.length === 1) return [Object.assign({}, lista[0], { sim: !lista[0].sim })];
+    return [{ tipo: "composto", valor: lista, sim: false }];
+  }
+
+  const assinatura = l => l.tipo + ":" + JSON.stringify(l.valor);
+  const exclui = (a, b) => a.some(x => b.some(y => x.sim !== y.sim && assinatura(x) === assinatura(y)));
+  const contem = (maior, menor) => menor.every(x => maior.some(y => y.sim === x.sim && assinatura(y) === assinatura(x)));
+  const LETRAS = "abcdefghijklmnopqrst";
+
+  // Numera um bloco: sem condição ganha número; as que se excluem dividem o
+  // número (2a, 2b); o resto é extra ("+"), que não consome número.
+  function roteiro(slides, inicio) {
+    const lits = slides.map(s => literais(s.requisito, s.negar));
+    const linhas = slides.map(() => ({ rotulo: "+", extra: true }));
+    let numero = inicio;
+    for (let i = 0; i < slides.length;) {
+      if (!lits[i].length) { linhas[i] = { rotulo: String(numero++), extra: false }; i++; continue; }
+      let fim = i;
+      while (fim < slides.length && lits[fim].length) fim++;
+      // As cenas mais gerais (menos condições) formam as alternativas; quem só
+      // acrescenta condição a uma alternativa já formada é extra dela.
+      const ordem = [];
+      for (let k = i; k < fim; k++) ordem.push(k);
+      ordem.sort((a, b) => lits[a].length - lits[b].length || a - b);
+      const grupos = [];
+      ordem.forEach(k => {
+        if (grupos.some(g => g.length > 1 && g.some(m => contem(lits[k], lits[m])))) return;
+        const g = grupos.find(x => x.every(m => exclui(lits[k], lits[m])));
+        if (g) g.push(k); else grupos.push([k]);
+      });
+      const pares = grupos.filter(g => g.length > 1).map(g => g.sort((a, b) => a - b)).sort((a, b) => a[0] - b[0]);
+      pares.forEach(g => {
+        g.forEach((k, n) => { linhas[k] = { rotulo: numero + LETRAS[n], extra: false }; });
+        numero++;
+      });
+      i = fim;
+    }
+    return { linhas, proximo: numero };
+  }
+
+  // Soltou entre as linhas: entra antes da primeira cujo meio está abaixo do ponteiro.
+  const indiceDeSoltar = (meios, y) => meios.filter(meio => meio < y).length;
+
+  function nomeDoFato(fato, sim, nomes, prefixos) {
+    nomes = nomes || {};
+    const proprio = !sim && !!nomes["!" + fato];
+    if (proprio) return { nome: nomes["!" + fato], proprio: true };
+    if (nomes[fato]) return { nome: nomes[fato], proprio: false };
+    const prefixo = (prefixos || []).find(p => fato.startsWith(p)) || "";
+    return { nome: fato.slice(prefixo.length).replace(/_/g, " "), proprio: false };
+  }
+
+  const corDoFato = (fato, n) => Array.from(String(fato)).reduce((soma, c) => (soma * 31 + c.charCodeAt(0)) % 9973, 7) % (n || 5);
+
+  // Cadeia de um marcador: o que ele exige vem antes; cada um aparece uma vez.
+  function passos(fatos, fato) {
+    const vistos = new Set(), out = [];
+    (function visitar(f) {
+      if (vistos.has(f)) return;
+      vistos.add(f);
+      const fontes = (fatos && fatos[f]) || [];
+      fontes.forEach(x => (x.exige || []).concat(x.antes || []).forEach(visitar));
+      out.push({ fato: f, fontes });
+    })(fato);
+    return out;
   }
 
   // ── Rascunho das histórias ────────────────────────────────────────────────
@@ -188,7 +268,7 @@
 
   const api = { camadas, sugerirDestinos, idDaCampanha, montarGrupo,
     MAX_SLIDES, mesmoBloco, cheio, slidesDe, comSlides, lerBloco, moverSlide, inserirSlide, apagarSlide, duplicarSlide, editarSlide, aplicarMidia,
-    moverEtapa, alteracoes, rebasear, temTesouro, definirTesouro, totalTesouro };
+    literais, roteiro, indiceDeSoltar, nomeDoFato, corDoFato, passos, moverEtapa, alteracoes, rebasear, temTesouro, definirTesouro, totalTesouro };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.EDITOR_BOOK_LOGIC = api;
 })(typeof window !== "undefined" ? window : this);
