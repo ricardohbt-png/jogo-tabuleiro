@@ -398,6 +398,82 @@ for (const cod of new Set(codigos)) {
   check("imagem escolhida como vídeo vira imagem", slide().image === "assets/story/quadro.png");
   delete global.document; delete global.fetch;
 
+  console.log("\n[18] assistir com \"E se…?\"");
+  const pedidos = [], quadros = [], ouvintes = [];
+  let caixas = [], cineBotoes = {};
+  global.document = {
+    createElement: tag => {
+      const el = { querySelector: id => (botoes[id] = botoes[id] || {}), querySelectorAll: sel => sel === "[data-pergunta]" ? caixas : [],
+        remove() { el.removido = true; } };
+      Object.defineProperty(el, "innerHTML", { set(v) {
+        if (el.className === "liv-cine") { quadros.push(el); el.html = v; el.querySelector = id => id === "iframe" ? (el.quadro = el.quadro || { contentWindow: { postMessage: m => el.enviado = m } }) : (cineBotoes[id] = cineBotoes[id] || {}); return; }
+        janelaHtml = v; botoes = {};
+        caixas = [...v.matchAll(/data-pergunta="([^"]*)"( checked)?/g)].map(m => ({ dataset: { pergunta: m[1].replace(/&quot;/g, '"') }, checked: !!m[2] }));
+      } });
+      return el;
+    },
+    querySelector: () => null, querySelectorAll: () => [], body: { appendChild() {} },
+  };
+  window.addEventListener = (tipo, fn) => { if (tipo === "message") ouvintes.push(fn); };
+  window.removeEventListener = (tipo, fn) => { const i = ouvintes.indexOf(fn); if (i >= 0) ouvintes.splice(i, 1); };
+  window.EDITOR_CLIENTE = { url: q => "../index.html" + q };
+  window.EDITOR_SAVE.previewStory = (blocos, cen) => { pedidos.push([copia(blocos), copia(cen)]);
+    const morta = cen.fatos.includes("d_morta");
+    return Promise.resolve({ mantidos: [true, morta], beat: { key: "previa:" + pedidos.length, slides: [{ text: "sempre" }].concat(morta ? [{ text: "luto" }] : []) } }); };
+  const comFim = dados("v1");
+  comFim.historias.d.etapas = [{ file: "a.json", nome: "A", intro: "", outro: { slides: [{ text: "sempre" }] } }];
+  comFim.historias.d.outro_rota = { slides: [{ text: "luto", requisito: { fato: "d_morta" } }] };
+  comFim.campanhas[0].capitulos[0].versoes = [{ destino: "d", requisito: {}, etapas: [{ file: "a.json" }] }];
+  B.estado.rascunho = null; B.receber(comFim);
+  check("cada bloco tem o botão de assistir", B.htmlCapitulo(comFim.campanhas[0].capitulos[0], comFim.campanhas[0], 0, B.estado.rascunho.d).split("data-assistir=").length === 4);
+  await B.assistir({ destino: "d", bloco: "rota", etapa: 0 });
+  check("toca o encerramento da última etapa com o fim da rota", pedidos[0][0].length === 2 && pedidos[0][1].fatos.length === 0);
+  check("pergunta o que muda a cena", caixas.length === 1 && caixas[0].dataset.pergunta === 'fato:"d_morta"');
+  check("lista o que aparece e o que fica de fora", janelaHtml.includes("ui.editor.livro.ese.aparece") && janelaHtml.includes("ui.editor.livro.ese.fora"));
+  caixas[0].checked = true; await caixas[0].onchange();
+  check("marcar refaz a conta", pedidos.length === 2 && pedidos[1][1].fatos.join() === "d_morta" && caixas[0].checked);
+  botoes["#liv-ese-tocar"].onclick();
+  const cine = quadros[0];
+  check("abre o cliente do jogo em modo prévia", cine.html.includes("index.html?preview=1"));
+  ouvintes.slice().forEach(f => f({ source: {}, data: { type: "preview_ready" } }));
+  check("ignora aviso de outra moldura", !cine.enviado);
+  ouvintes.slice().forEach(f => f({ source: cine.quadro.contentWindow, data: { type: "preview_ready" } }));
+  check("manda a cena ao jogo", cine.enviado.type === "preview_story" && cine.enviado.beat.slides.length === 2 && cine.enviado.inicio === 0);
+  ouvintes.slice().forEach(f => f({ source: cine.quadro.contentWindow, data: { type: "preview_story_fim" } }));
+  check("o fim fecha o reprodutor e solta o ouvinte", cine.removido && ouvintes.length === 0);
+  botoes["#liv-ese-tocar"].onclick(); botoes["#liv-ese-tocar"].onclick();
+  check("Enter no botão não abre um segundo reprodutor", quadros.length === 2);
+  let barrou = 0;
+  const tecla = (key, mais) => B.tecla(Object.assign({ key, target: { tagName: "BUTTON" }, preventDefault() { barrou++; } }, mais));
+  tecla("z", { ctrlKey: true });
+  check("Ctrl+Z não mexe atrás do reprodutor", !!B.estado.ese && !quadros[1].removido);
+  tecla("Escape");
+  check("Esc fecha só o reprodutor e guarda as respostas", quadros[1].removido && !!B.estado.ese && B.estado.ese.marcadas.has('fato:"d_morta"') && barrou > 0);
+  const bom = window.EDITOR_SAVE.previewStory;
+  let falha;
+  window.EDITOR_SAVE.previewStory = () => new Promise((_, rej) => { falha = rej; });
+  const velho = caixas[0].onchange();
+  window.EDITOR_SAVE.previewStory = bom;
+  await caixas[0].onchange();
+  falha(new Error("velho")); await velho;
+  check("erro antigo não fecha a janela nova", !!B.estado.ese && !B.estado.erro);
+  let responde;
+  window.EDITOR_SAVE.previewStory = () => new Promise(ok => { responde = ok; });
+  const atrasado = B.assistir({ destino: "d", bloco: "rota", etapa: 0 });
+  B.abrirSlide({ destino: "d", bloco: "intro", etapa: 0, i: 0 });
+  B.abrirSlide({ destino: "d", bloco: "rota", etapa: 0, i: 0 });
+  const doSlide = janelaHtml;
+  responde({ mantidos: [true, true], beat: null }); await atrasado;
+  check("resposta atrasada não passa por cima de outra janela", janelaHtml === doSlide && !B.estado.ese);
+  window.EDITOR_SAVE.previewStory = bom;
+  const rota = dados("v1");
+  rota.historias.d.etapas = [{ file: "a.json", nome: "A", intro: "", outro: "" }];
+  rota.historias.d.outro_rota = { slides: [{ text: "fim", requisito: { aventura_id: "d" } }] };
+  B.estado.rascunho = null; B.receber(rota);
+  await B.assistir({ destino: "d", bloco: "rota", etapa: 0 });
+  check("no fim da rota a própria rota já conta como concluída", pedidos[pedidos.length - 1][1].destinos.join() === "d");
+  delete global.document;
+
   console.log(`\n  ${PASS} passaram, ${FAIL} falharam`);
   process.exit(FAIL ? 1 : 0);
 })();

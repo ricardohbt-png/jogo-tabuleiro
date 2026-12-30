@@ -73445,6 +73445,16 @@ async def handler(ws):
                     await ws.send(json.dumps(payload))
                     continue
 
+                if t == "preview_story":
+                    # Livro da Campanha: filtra uma cena pelo que "aconteceu" (nada é gravado).
+                    ok, res = _previa_historia(msg)
+                    payload = {"type": "upload_result", "kind": "story_preview",
+                               "upload_id": msg.get("upload_id"), "ok": ok, "config": res}
+                    if not ok:
+                        payload["error"] = res
+                    await ws.send(json.dumps(payload))
+                    continue
+
                 if t == "preview_dungeon":
                     ok, res, avisos = _preview_dungeon_state(msg.get("defn"))
                     payload = {"type": "preview_state", "upload_id": msg.get("upload_id"),
@@ -78408,6 +78418,54 @@ def _previa_armadilhas(msg):
     return True, {"plano": plano, "resumo": {
         "chao": len(plano["chao"]), "baus": len(plano["baus"]), "objetos": len(plano["decor"]),
         "sobra": plano["sobra"], "por_categoria": dict(por_categoria)}}
+
+
+_PREVIA_HISTORIA_N = [0]
+
+
+def _previa_historia(msg):
+    """Livro da Campanha, "E se…?": o que o grupo veria nesses blocos de história com aquele
+    passado. Usa o `_story_beat` e o `_avaliar_requisito` do jogo sobre uma sala descartável;
+    nada é gravado. `mantidos` acompanha os slides na ordem em que chegaram."""
+    def textos(v):
+        return [x for x in v if isinstance(x, str)][:100] if isinstance(v, list) else []
+
+    def inteiro(v):
+        return v if isinstance(v, int) else 0
+
+    cen = msg.get("cenario") if isinstance(msg.get("cenario"), dict) else {}
+    sala = GameRoom("PREVIA")
+    for i, classe in enumerate([c for c in textos(cen.get("herois")) if c in CLASSES][:6] or [None]):
+        heroi = make_player(f"previa{i}", "Prévia", classe or "warrior", i)
+        heroi.update(class_id=classe, level=max(1, inteiro(cen.get("nivel"))), bag=[], gear={})
+        sala.players[heroi["id"]] = heroi
+    next(iter(sala.players.values()))["bag"] = [{"id": item} for item in textos(cen.get("itens"))]
+    sala.fatos = set(textos(cen.get("fatos")))
+    sala.renome = inteiro(cen.get("renome"))
+    for destino in textos(cen.get("destinos")):
+        sala.world_adventure_progress[destino] = len((WORLD_ADVENTURES.get(destino) or {}).get("dungeons") or [])
+
+    mantidos, slides, audio = [], [], None
+    blocos = msg.get("blocos") if isinstance(msg.get("blocos"), list) else []
+    for bloco in blocos[:4]:
+        if isinstance(bloco, str):
+            bloco = {"slides": [{"text": bloco}] if bloco.strip() else []}
+        if not isinstance(bloco, dict):
+            continue
+        brutos = bloco.get("slides") if isinstance(bloco.get("slides"), list) else []
+        for bruto in brutos[:40]:
+            try:
+                beat = _story_beat("k", [_clean_story_field({"slides": [bruto]})], sala._requisito_do_slide)
+            except (TypeError, ValueError, OverflowError) as exc:
+                return False, f"slide inválido: {type(exc).__name__}"
+            mantidos.append(beat is not None)
+            if beat:
+                slides.extend(beat["slides"])
+        if audio is None and isinstance(bloco.get("audio"), str) and _story_media_ok(bloco["audio"]):
+            audio = bloco["audio"]
+    _PREVIA_HISTORIA_N[0] += 1
+    beat = {"key": f"previa:{_PREVIA_HISTORIA_N[0]}", "slides": slides, "audio": audio} if slides else None
+    return True, {"mantidos": mantidos, "beat": beat}
 
 
 def _preview_dungeon_state(defn):

@@ -196,6 +196,40 @@
     return inserirSlide(h, onde, video ? { video: midia.caminho } : { image: midia.caminho });
   }
 
+  // O que o jogo mostra naquele momento: a transição emendada junta o encerramento com a
+  // abertura seguinte, e a última etapa junta o encerramento com o fim da rota.
+  function cenaDoMomento(h, encadeadas, onde) {
+    const ets = h.etapas || [], ultima = ets.length - 1, i = onde.etapa;
+    const emenda = k => k >= 0 && k < ultima && !!(encadeadas || {})[ets[k].file];
+    if (onde.bloco === "intro") return emenda(i - 1) ? [ets[i - 1].outro, ets[i].intro] : [ets[i].intro];
+    if (onde.bloco === "outro") {
+      if (emenda(i)) return [ets[i].outro, ets[i + 1].intro];
+      return i === ultima ? [ets[i].outro, h.outro_rota] : [ets[i].outro];
+    }
+    return ultima >= 0 ? [ets[ultima].outro, h.outro_rota] : [h.outro_rota];
+  }
+
+  // Uma pergunta por coisa citada nas condições, sempre no afirmativo ("aconteceu?").
+  function perguntas(slides) {
+    const vistas = new Map();
+    const olhar = l => {
+      if (l.tipo === "composto") return l.valor.forEach(olhar);
+      const chave = assinatura(l);
+      if (!vistas.has(chave)) vistas.set(chave, { chave, tipo: l.tipo, valor: l.valor, sim: true });
+    };
+    (slides || []).forEach(s => literais(s.requisito, s.negar).forEach(olhar));
+    return [...vistas.values()];
+  }
+
+  function cenario(lista, marcadas) {
+    const c = { fatos: [], itens: [], herois: [], destinos: [], renome: 0, nivel: 0 };
+    const listas = { fato: "fatos", item: "itens", heroi: "herois", destino: "destinos" };
+    lista.filter(p => marcadas.has(p.chave)).forEach(p => {
+      if (listas[p.tipo]) c[listas[p.tipo]].push(p.valor); else c[p.tipo] = Math.max(c[p.tipo], p.valor);
+    });
+    return c;
+  }
+
   function moverEtapa(h, destino, de, para) {
     const r = copia(h), etapas = r[destino].etapas;
     if (de < 0 || de >= etapas.length || para < 0 || para >= etapas.length) return r;
@@ -268,7 +302,7 @@
 
   const api = { camadas, sugerirDestinos, idDaCampanha, montarGrupo,
     MAX_SLIDES, mesmoBloco, cheio, slidesDe, comSlides, lerBloco, moverSlide, inserirSlide, apagarSlide, duplicarSlide, editarSlide, aplicarMidia,
-    literais, roteiro, indiceDeSoltar, nomeDoFato, corDoFato, passos, moverEtapa, alteracoes, rebasear, temTesouro, definirTesouro, totalTesouro };
+    literais, roteiro, cenaDoMomento, perguntas, cenario, indiceDeSoltar, nomeDoFato, corDoFato, passos, moverEtapa, alteracoes, rebasear, temTesouro, definirTesouro, totalTesouro };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.EDITOR_BOOK_LOGIC = api;
 })(typeof window !== "undefined" ? window : this);

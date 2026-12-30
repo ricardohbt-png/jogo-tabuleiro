@@ -4528,6 +4528,12 @@ const GS = (() => {
     const beat = (msg && msg.story) || (msg && msg.campaign && msg.campaign.story) || null;
     if (beat && beat.key) _lastStory = beat;
   }
+  // Prévia do editor (Livro, "E se…?"): a cena chega pronta, já filtrada pelo servidor.
+  function injectPreviewStory(beat) {
+    if (!PREVIEW || !beat || !beat.key) return;
+    _storyShown.delete(beat.key);
+    _lastStory = beat;
+  }
   function pendingStory() {
     return (_lastStory && !_storyShown.has(_lastStory.key)) ? _lastStory : null;
   }
@@ -5814,6 +5820,7 @@ const GS = (() => {
     // ── Prévia do editor (index.html?preview=1) ──
     isPreview: PREVIEW,
     injectPreviewState,
+    injectPreviewStory,
     setLang,
     setMessageFilter,
     setTranslator,

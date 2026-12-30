@@ -2185,6 +2185,10 @@ Cada slide do Livro é uma linha de um roteiro numerado ao longo do capítulo: s
 
 A janela do slide escolhe **Quando aparece?** (sempre, só se, só se NÃO) sobre um marcador da campanha (grava `fato` ou `sem_fato`) ou um item; condição com mais de uma parte é só mostrada e conservada. A lista vem de `campanha.fatos`, que inclui todo marcador com o prefixo da campanha, mesmo sem cena que o use. O arquivo escolhido decide o campo pela extensão (`.mp4`/`.webm` → `video`). Teste: `node tools/test_editor_livro_cliente.js`.
 
+### Livro da Campanha: assistir com "E se…?" (2026-12-30)
+
+Cada bloco do Livro tem **🎬 Assistir**: `cenaDoMomento` monta o que o jogo mostraria ali, a janela pergunta o que aconteceu e a mensagem `preview_story` (`_previa_historia`) filtra com o `_story_beat`/`_avaliar_requisito` do jogo, sem gravar nada. O reprodutor é `index.html?preview=1` num iframe (`GS.injectPreviewStory`). **Condição nova de slide: entre em `perguntas`/`cenario` e em `_previa_historia`.** Testes: `tools/test_previa_historia.py`, `node tools/test_editor_livro_ese.js`.
+
 ### Rumores (2026-12-18)
 
 Ao chegar a uma cidade (viagem, volta de missão ou 1ª vez do jogo), `_contar_rumor` manda `rumor {texto}`: um boato por chegada, de conversa com campo `rumor` (até 200, editor de cidades), disponível, não feita, em cena ligada a um ponto; outras cidades primeiro, cada um uma vez (`rumores_ouvidos`, salvo como `caderno_pistas`). O caderno lista os ouvidos ainda não seguidos. Testes: `python -X utf8 tools/test_rumores.py` e `node tools/test_rumores_cliente.js`.
