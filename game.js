@@ -14979,6 +14979,7 @@ function renderMap(state){
       ctx.font=`${Math.round(CELL*0.58)}px serif`;
       ctx.fillText('🎁',X+CELL/2,Y+CELL/2);
     }
+    _desenharMarcaBau2D(ctx, chest, X, Y, CELL);
     // Item count badge
     const total=(chest.items||[]).length+(chest.gold>0?1:0);
     if(total>0){
@@ -56705,6 +56706,30 @@ function buildGlowingGrout(T, scene, state, TW, TH){
 
 // Returns a THREE.Group placed at (chest.pos[0], 0.22, chest.pos[1]).
 // Call once per chest; manage visibility externally via .visible.
+// Armadilha percebida no baú: o mesmo ⚠ dos objetos.
+function _desenharMarcaBau2D(ctx, chest, X, Y, CELL){
+  if(!chest.trap_revealed) return;
+  ctx.save();
+  ctx.font = `bold ${Math.round(CELL * 0.24)}px monospace`;
+  ctx.fillStyle = '#ff6b52';
+  ctx.fillText('⚠', X + CELL * 0.18, Y + CELL * 0.20);
+  ctx.restore();
+}
+
+function _sincronizarMarcaBau3D(mesh, chest){
+  const perigosa = !!chest.trap_revealed;
+  let badge = mesh.userData._trapBadge;
+  if(perigosa && !badge){
+    badge = _decorTrapBadge3D();
+    mesh.add(badge);
+    mesh.userData._trapBadge = badge;
+  }
+  if(badge){
+    badge.visible = !!(perigosa && mesh.visible);
+    badge.position.set(0, 1.0, 0);
+  }
+}
+
 function buildChest3D(T, chest){
   const TH = 0.22;   // floor tile top surface
   const grp = new T.Group();
@@ -58923,6 +58948,7 @@ function renderMap3D(state){
     }
     g3.chestMeshes[chest.id].position.y = topoSuperficie3D(state, chest.pos[0], chest.pos[1], 0.22);
     g3.chestMeshes[chest.id].visible = exploredSet.has(key);
+    _sincronizarMarcaBau3D(g3.chestMeshes[chest.id], chest);
   }
 
 // ── Itens no chão 3D — modelos GLB persistentes, queda animada e emoji fallback ─

@@ -476,6 +476,7 @@
     relogio: null,
     expectedParty: { heroes: 4, level: 1 },
     tesouro: null,          // receita do tesouro sorteado (null = desligado)
+    armadilhas: null,       // receita das armadilhas sorteadas (null = desligado)
     objectives: { primary: { type: "kill_all" }, secondary: [], steps: [] },
     tool: "wall", sel: null,
     trapType: ((CAT.traps.find(tr => !tr.apenas_objeto) || CAT.traps[0]) || {}).tipo || "fosso_estacas",
@@ -3546,7 +3547,17 @@
         ${_avisosDesignHTML()}
         <hr style="border-color:#3a3022;margin:10px 0">
         <label>💰 ${t("ui.editor.tesouro.titulo")}</label>
-        <div id="map-tesouro">${EDITOR_TESOURO.html("mt", S.tesouro, CAT.items)}</div>`;
+        <div id="map-tesouro">${EDITOR_TESOURO.html("mt", S.tesouro, CAT.items)}</div>
+        <hr style="border-color:#3a3022;margin:10px 0">
+        <label>🪤 ${t("ui.editor.armadilhas.titulo")}</label>
+        <div id="map-armadilhas">${EDITOR_ARMADILHAS.html("ma", S.armadilhas)}</div>`;
+      const temServidor = window.EDITOR_SAVE && window.EDITOR_SAVE.previewArmadilhas && location.protocol !== "file:";
+      EDITOR_ARMADILHAS.ligar(document.getElementById("map-armadilhas"), "ma", S.armadilhas, {
+        aoMudar: (r, redesenhar) => { S.armadilhas = r; if (redesenhar !== false) renderPanel(); },
+        sortear: temServidor ? r => window.EDITOR_SAVE.previewArmadilhas({ defn: buildJSON(), receita: r }) : null,
+        confirmar: texto => window.confirm(texto),
+        fixar: plano => { EDITOR_ARMADILHAS.fixar(S, plano); renderPanel(); render(); updateStatus(); },
+      });
       EDITOR_TESOURO.ligar(document.getElementById("map-tesouro"), "mt", S.tesouro, {
         itens: CAT.items,
         aoMudar: (r, redesenhar) => { S.tesouro = r; if (redesenhar !== false) renderPanel(); },
@@ -3895,7 +3906,10 @@
         <label>${t("ui.editor.masmorra.painel.itens")}</label>
         <div id="p-items">${ref.items.map((it, i) => lootItemRowHTML(it, i, "rm-item")).join("")}</div>
         ${lootItemSelectHTML("p-add")}
-        <button id="p-additem">+ ${t("ui.editor.masmorra.painel.item")}</button>`;
+        <button id="p-additem">+ ${t("ui.editor.masmorra.painel.item")}</button>
+        ${ref.trap ? `<div>🪤 ${nomeCat("armadilha", ref.trap.tipo, ref.trap.tipo)}
+          <button type="button" id="p-trap-rm">${t("ui.editor.armadilhas.remover_do_bau")}</button></div>` : ""}`;
+      if (ref.trap) document.getElementById("p-trap-rm").onclick = () => { delete ref.trap; renderPanel(); };
       document.getElementById("p-gold").onchange = e => { ref.gold = Math.max(0, Number(e.target.value) | 0); };
       document.getElementById("p-key").onchange = e => { ref.key_objective = e.target.checked; };
       document.getElementById("p-additem").onclick = () => { const id = document.getElementById("p-add").value; if (id) ref.items.push({ id }); renderPanel(); };
@@ -5193,7 +5207,8 @@
         }
         return o;
       }),
-      chests: S.chests.map(c => ({ pos: c.pos.slice(), gold: c.gold | 0, items: c.items.map(exportLootItem), key_objective: !!c.key_objective })),
+      chests: S.chests.map(c => ({ pos: c.pos.slice(), gold: c.gold | 0, items: c.items.map(exportLootItem), key_objective: !!c.key_objective,
+        ...(c.trap ? { trap: { ...c.trap } } : {}) })),
       traps: S.traps.map(trap => {
         const o = { id: trap.id, tipo: trap.tipo, pos: trap.pos.slice() };
         if (trap.tipo === "chao_illusorio" && trap.ponte_id) o.ponte_id = trap.ponte_id;
@@ -5298,6 +5313,7 @@
         avisos: S.relogio.avisos.filter(a => a.texto && a.texto.trim()).map(a => ({ em: a.em, texto: a.texto.trim() })) } } : {}),
       expected_party: { heroes: S.expectedParty.heroes, level: S.expectedParty.level },
       ...EDITOR_TESOURO.campo(S.tesouro),
+      ...EDITOR_ARMADILHAS.campo(S.armadilhas),
       ...(S.prisoners.length > 1 ? { prisoners: S.prisoners.map(refemSerializar) }
         : { prisoner: S.prisoners.length ? refemSerializar(S.prisoners[0]) : null }),
       materiais: { ...S.materiais },
@@ -5815,7 +5831,8 @@
       ...(m.ignora_obstaculos_voo !== undefined ? { ignora_obstaculos_voo: !!m.ignora_obstaculos_voo } : {}),
       });
     });
-    S.chests = (obj.chests || []).map(c => ({ pos: c.pos.slice(), gold: c.gold | 0, items: (c.items || []).map(exportLootItem), key_objective: !!c.key_objective }));
+    S.chests = (obj.chests || []).map(c => ({ pos: c.pos.slice(), gold: c.gold | 0, items: (c.items || []).map(exportLootItem), key_objective: !!c.key_objective,
+      ...(c.trap ? { trap: { ...c.trap } } : {}) }));
     const rawTraps = obj.traps || [];
     const usedTrapIds = new Set();
     let loadNextTrapId = rawTraps.reduce((next, trap) => {
@@ -5959,6 +5976,7 @@
       .filter(r => r && r.type)
       .map(r => ({ type: r.type, count: Math.max(1, parseInt(r.count, 10) || 1) }));
     S.tesouro = EDITOR_TESOURO.normalizar(obj.tesouro);
+    S.armadilhas = EDITOR_ARMADILHAS.normalizar(obj.armadilhas_sorteadas);
     S.expectedParty = (function (ep) {
       ep = ep || {};
       return { heroes: Math.max(1, Math.min(6, parseInt(ep.heroes, 10) || 4)),

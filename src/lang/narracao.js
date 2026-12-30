@@ -1303,6 +1303,7 @@ window.LANG_NARRACAO = {
     "en": "⚠️ **{heroi}** senses something wrong with the ground ahead!",
     "pt": "⚠️ **{heroi}** desconfia do chão logo à frente!"
   },
+  "narracao.armadilha_suspeita_bau": { "pt": "👀 {heroi} percebe algo estranho na tampa de um baú.", "en": "👀 {heroi} notices something odd about a chest lid." },
   "narracao.armadilha_suspeita_objeto": {
     "en": "⚠️ **{heroi}** distrusts **{objeto}** — it may be trapped!",
     "pt": "⚠️ **{heroi}** desconfia de **{objeto}** — pode estar armadilhado!"
