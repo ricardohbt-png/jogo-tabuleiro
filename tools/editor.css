@@ -332,3 +332,11 @@ button.liv-etq { cursor:pointer; text-decoration:underline dotted; }
 .liv-destino { flex:1 1 300px; }
 .liv-destino small { color:#8a7a5a; }
 .liv-destinos { max-height:46vh; overflow:auto; border:1px solid #4a3c28; border-radius:6px; padding:6px 10px; }
+.liv-assistir { font-size:11px; margin-left:8px; cursor:pointer; }
+.liv-ese-caixa { display:inline-flex; gap:5px; align-items:center; }
+.liv-ese-lista { list-style:none; margin:4px 0; padding:0; max-height:28vh; overflow:auto; }
+.liv-ese-lista li { margin:3px 0; }
+.liv-ese-lista li button { text-align:left; width:100%; cursor:pointer; }
+.liv-cine { position:fixed; inset:0; z-index:2000; background:#000; display:flex; flex-direction:column; }
+.liv-cine iframe { flex:1; border:0; width:100%; }
+.liv-cine button { align-self:flex-end; margin:4px 8px; cursor:pointer; }

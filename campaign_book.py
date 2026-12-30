@@ -234,6 +234,7 @@ def _versao(destino_id, destino, masmorras):
         etapas.append({"file": et["file"],
                        "nome": _texto(_d(masmorras.get(et["file"])).get("name")) or et["file"],
                        "cena_entrada": _d(et.get("scene_trigger")).get("scene_id"),
+                       "encadear": bool(et.get("encadear")),
                        "intro": _slides(et.get("intro")), "outro": _slides(et.get("outro"))})
     requisito = {k: v for k, v in _d(destino.get("requisito")).items() if v}
     return {"destino": destino_id, "requisito": requisito, "etapas": etapas,

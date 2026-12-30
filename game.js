@@ -3403,6 +3403,7 @@ function renderStory() {
         _cidadeTourTentarMostrar();
         _refugioTourRender();
         _resumoAposHistoria();
+        if(GS.isPreview){ try{ window.parent.postMessage({ type:'preview_story_fim' }, '*'); }catch(e){} }
       }
     };
     ov.querySelector('#story-mute').onclick = () => {
@@ -69146,8 +69147,22 @@ if(GS.isPreview){
   // Mesmo caminho de entrada na masmorra (GS.on('enterDungeon')): toggle3D faz
   // mais do que ligar a flag — esconde o canvas 2D e prepara os controles.
   if(window.THREE) toggle3D();
+  // Na cena do Livro, Esc fecha o reprodutor do editor em vez de abrir o menu do jogo.
+  window.addEventListener('keydown', ev => {
+    const cena = document.getElementById('story-overlay');
+    if(ev.key !== 'Escape' || !cena || cena.style.display === 'none') return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    try{ window.parent.postMessage({ type:'preview_story_fim' }, '*'); }catch(e){}
+  }, true);
   window.addEventListener('message', ev => {
     const d = ev.data;
+    if(d && d.type === 'preview_story' && d.beat && ev.source === window.parent){
+      GS.injectPreviewStory(d.beat);
+      renderStory();
+      _storyIdx = Math.max(0, Math.min(d.inicio || 0, d.beat.slides.length - 1));
+      _storyPaint();
+      return;
+    }
     if(!d || d.type !== 'preview_state' || !d.state) return;
     GS.injectPreviewState(d.state);
     // O jogo recebe um game_state a cada ação; a prévia recebe UM só. Quem
