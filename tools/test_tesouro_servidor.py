@@ -321,6 +321,44 @@ class EtapaTests(_BaseEtapa):
         self.assertEqual((saida[1]["premio"], saida[1]["tesouro_do_mapa"]), (None, None))
 
 
+class ResgateFalhoTests(_BaseEtapa):
+    """Resgate em falha total não paga o prêmio da etapa."""
+
+    def cumprir(self, primario, refens, falhou=False, alternativo=None):
+        import asyncio
+        r = self.sala_na_etapa(premio=PREMIO)
+        r.players["p0"]["pos"] = [3, 3]
+        entrar(r, masmorra(False))
+        r.objectives = {"primary": primario}
+        if alternativo:
+            r.objectives["alternativo"] = alternativo
+        r.prisoners = refens
+        r.rescue_failed = falhou
+        antes = set(r.chests)
+        asyncio.run(r._check_objectives())
+        self.assertTrue(r._objetivo_concluido)
+        return sum((r.chests[k]["items"] for k in set(r.chests) - antes), [])
+
+    def refem(self, salvo):
+        return {"id": "refem_1", "alive": salvo, "salvo": salvo, "freed": salvo, "pos": [-1, -1]}
+
+    FAIXAS = {"type": "rescue_prisoner", "meta": 1, "faixas": [{"de": 0, "ate": 2}]}
+
+    def test_faixas_sem_ninguem_salvo_nao_paga_premio(self):
+        itens = self.cumprir(self.FAIXAS, [self.refem(False), self.refem(False)])
+        self.assertEqual((itens, self.ouro), ([], []))
+
+    def test_faixas_com_um_salvo_paga_premio(self):
+        itens = self.cumprir(self.FAIXAS, [self.refem(True), self.refem(False)])
+        self.assertTrue(itens)
+        self.assertTrue(self.ouro)
+
+    def test_refem_unico_morto_e_objetivo_alternativo_nao_paga_premio(self):
+        itens = self.cumprir({"type": "rescue_prisoner"}, [], falhou=True,
+                             alternativo={"type": "kill_all"})
+        self.assertEqual((itens, self.ouro), ([], []))
+
+
 class RevisaoBTests(_BaseEtapa):
     """Achados da revisão final da parte B."""
 

@@ -24979,6 +24979,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self.tesouro_aplicado = chave
         return tesouro.aplicar(defn, plano)
 
+    def _resgate_falhou_de_todo(self):
+        """Missão de resgate sem ninguém salvo: não paga o prêmio da etapa."""
+        if self._resgate_faixas():
+            return self._resgate_contagem()["salvos"] == 0
+        prim = (self.objectives or {}).get("primary") or {}
+        return prim.get("type") == "rescue_prisoner" and bool(self.rescue_failed)
+
     async def _tesouro_pagar_premio(self, loot_acc):
         """Objetivo cumprido: o prêmio da etapa e o que não coube no mapa vão para o baú
         do fim, e o tesouro desta masmorra fica recolhido (não é sorteado de novo)."""
@@ -24991,7 +24998,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         plano = salvo.get("plano") or {}
         itens = list(salvo.get("resta", [])) if refeita else list(plano.get("sobra", []))
         ouro = 0 if refeita else int(plano.get("sobra_ouro", 0))
-        receita = None if refeita else self._tesouro_etapa().get("premio")
+        receita = (None if refeita or self._resgate_falhou_de_todo()
+                   else self._tesouro_etapa().get("premio"))
         if receita:
             premio = tesouro.sortear_premio(
                 receita, catalogo=_DUNGEON_ITEM_CATALOG, classes=self._tesouro_classes(),
