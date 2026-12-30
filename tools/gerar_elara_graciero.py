@@ -135,15 +135,20 @@ SLIDES_FINAIS = [
      {"heroi_no_grupo": "mage", "sem_fato": F_ELARA_MORTA, "image": "elara_mansao_porao_resgate.png"}),
     ("O bardo faz uma reverência elaborada diante da Elara e ouve dela, seca, que já ouviu a piada sobre ela "
      "e não achou graça.", {"heroi_no_grupo": "bard", "sem_fato": F_ELARA_MORTA, "image": "elara_bardo_fora_cartoon.png"}),
-    ("A casa de leilões fica em silêncio quando o Leonel cai. A Elara não saiu daquele salão. Vocês a levam "
-     "nos braços, e ninguém encontra o que dizer.", {"fato": F_ELARA_MORTA, "image": "elara_mansao_leonel_salao_leilao_derrota.png"}),
+    ("A casa de leilões fica em silêncio quando o Leonel cai. É tarde demais para a Elara.",
+     {"fato": F_ELARA_MORTA, "image": "elara_mansao_leonel_salao_leilao_derrota.png"}),
+    ("As celas se abrem. As moças estão salvas, todas elas, e ninguém comemora. Uma a uma, elas saem e param "
+     "diante da Elara, estendida no chão frio, sem coragem de passar. Há quem chore com o rosto nas mãos; há "
+     "quem nem isso consiga. Vocês vieram buscá-la. Vão levar todas as outras para casa, e ela não vai abrir "
+     "os olhos.", {"fato": F_ELARA_MORTA, "image": "elara_mansao_porao_luto_elara_morta.webp"}),
     ("O mago carrega a irmã sozinho durante todo o caminho e não deixa ninguém ajudar.",
      {"heroi_no_grupo": "mage", "fato": F_ELARA_MORTA,
                                       "image": "elara_mansao_mago_carrega_elara_morta.png"}),
     ("As moças de Riacho já tinham voltado para casa. Aqui, outras jovens do Templo saem da passagem secreta, uma a uma, "
-     "sem acreditar que a luz do dia é para elas.", {"fato": "elara_mocas_salvas", "image": "elara_mansao_porao_resgate.png"}),
+     "sem acreditar que a luz do dia é para elas.",
+     {"fato": "elara_mocas_salvas", "sem_fato": F_ELARA_MORTA, "image": "elara_mansao_porao_resgate.png"}),
     ("Atrás da parede, outras servas do Templo esperavam, esquecidas. Voltam com vocês para Alva e Luz, "
-     "agradecendo calada.", {"fato": F_RAMO_B, "image": "elara_mansao_porao_resgate.png"}),
+     "agradecendo calada.", {"fato": F_RAMO_B, "sem_fato": F_ELARA_MORTA, "image": "elara_mansao_porao_resgate.png"}),
     # O Olho segue a MARCA de história, não o inventário: as três formas de recuperá-lo (rota da montanha,
     # Praça da pedra e os pertences do Gilo) gravam F_OLHO, e o item pode estar no Refúgio ou com outro herói
     # na hora do final. A devolução ao Templo NÃO é slide do final: é a conversa `elara_entregar_olho` do
