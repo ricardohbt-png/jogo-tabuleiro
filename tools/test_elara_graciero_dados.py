@@ -62,13 +62,18 @@ class DadosTests(unittest.TestCase):
         self.assertEqual([e["file"] for e in a["dungeons"]], ["elara_leonel_1_alerta.json", "elara_leonel_2.json"])
         self.assertEqual((n["requisito"]["fato"], n["requisito"]["sem_fato"]), (R.F_GILO_MORREU, R.F_CAUTELOSO))
         self.assertEqual((a["requisito"]["fato"], a["requisito"]["tambem_fato"]), (R.F_GILO_MORREU, R.F_CAUTELOSO))
-        self.assertEqual(n["outro_rota"], a["outro_rota"])
+        # Os dois finais têm os mesmos textos e condições; só a imagem do mistério difere.
+        sem_imagem = lambda h: [{k: v for k, v in x.items() if k != "image"} for x in h["slides"]]
+        self.assertEqual(sem_imagem(n["outro_rota"]), sem_imagem(a["outro_rota"]))
         for x in d.values():
             self.assertTrue(x["oculto_ate_liberar"]); self.assertTrue(x["ocultar_apos_concluir"])
 
     def test_slides_tem_requisitos_validos_e_fecho_de_misterio(self):
         slides = R.outro_rota()["slides"]
-        self.assertEqual(slides[-1].get("requisito"), None)
+        # O mistério fecha para todos; depois dele só o epílogo de quem teve a ajuda do bardo.
+        self.assertIsNone(slides[-2].get("requisito"))
+        self.assertIn("sensação ruim", slides[-2]["text"])
+        self.assertEqual(slides[-1]["requisito"]["fato"], R.F_AJUDOU)
         for s in slides:
             if "requisito" in s:
                 self.assertEqual(s["requisito"], S._clean_requirement(s["requisito"]))

@@ -1390,6 +1390,7 @@
             },
             {
               "text": "O mago não fala desde o cais. A irmã dele está em algum lugar daquela casa, e ninguém precisa dizer isso em voz alta.",
+              "image": "assets/story/Imagem do ChatGPT 29 de dez. de 2026, 22_01_12.png",
               "requisito": {
                 "renome_min": 0,
                 "nivel_grupo_min": 0,
@@ -1421,7 +1422,7 @@
             },
             {
               "text": "Lá dentro o ar cheira a cera e dinheiro. Cortinas pesadas, ouro nas paredes, cadeiras arrumadas para o próximo leilão. Nada ali parece esconder uma cela.",
-              "image": "assets/story/elara_mansao_entrada_servico.png",
+              "image": "assets/story/Imagem do ChatGPT 29 de dez. de 2026, 22_19_30.png",
               "fit": "contain"
             },
             {
@@ -1606,8 +1607,20 @@
         },
         {
           "text": "Fica no ar uma sensação ruim. O Gilo era pequeno demais para tudo isso. Alguma coisa muito maior, muito irritada, continua se movendo longe daqui.",
-          "image": "assets/story/elara_graciero_observador_bola_cristal.png",
+          "image": "assets/story/Imagem do ChatGPT 29 de dez. de 2026, 23_02_25.png",
           "fit": "contain"
+        },
+        {
+          "text": "E nenhuma boa ação passa despercebida, ou fica sem consequência.",
+          "video": "assets/story/elara_graciero_bardo_bola_cristal_curta.mp4",
+          "requisito": {
+            "renome_min": 0,
+            "nivel_grupo_min": 0,
+            "item_id": "",
+            "fato": "elara_bardo_ajudou",
+            "sem_fato": "",
+            "aventura_id": ""
+          }
         }
       ]
     },
@@ -1668,6 +1681,7 @@
             },
             {
               "text": "O mago não fala desde o cais. A irmã dele está em algum lugar daquela casa, e ninguém precisa dizer isso em voz alta.",
+              "image": "assets/story/Imagem do ChatGPT 29 de dez. de 2026, 22_01_12.png",
               "requisito": {
                 "renome_min": 0,
                 "nivel_grupo_min": 0,
@@ -1720,7 +1734,7 @@
             },
             {
               "text": "Lá dentro o ar cheira a cera e dinheiro. Cortinas pesadas, ouro nas paredes, cadeiras arrumadas para o próximo leilão. Nada ali parece esconder uma cela.",
-              "image": "assets/story/elara_mansao_entrada_servico.png",
+              "image": "assets/story/Imagem do ChatGPT 29 de dez. de 2026, 22_19_30.png",
               "fit": "contain"
             },
             {
@@ -1743,7 +1757,7 @@
               }
             },
             {
-              "text": "Um sino toca duas vezes no andar de cima. A casa já sabe que vocês entraram."
+              "text": "Um sino toca duas vezes no andar de cima. A casa já sabe que vocês entraram. E não vão deixar ninguém sair vivo."
             }
           ]
         },
@@ -1910,6 +1924,18 @@
           "text": "Fica no ar uma sensação ruim. O Gilo era pequeno demais para tudo isso. Alguma coisa muito maior, muito irritada, continua se movendo longe daqui.",
           "image": "assets/story/elara_graciero_observador_bola_cristal.png",
           "fit": "contain"
+        },
+        {
+          "text": "E nenhuma boa ação passa despercebida, ou fica sem consequência.",
+          "video": "assets/story/elara_graciero_bardo_bola_cristal_curta.mp4",
+          "requisito": {
+            "renome_min": 0,
+            "nivel_grupo_min": 0,
+            "item_id": "",
+            "fato": "elara_bardo_ajudou",
+            "sem_fato": "",
+            "aventura_id": ""
+          }
         }
       ]
     },
