@@ -322,6 +322,39 @@ for (const cod of new Set(codigos)) {
   check("o mapa usa o nome do autor", B.htmlMapa(camp()).includes("morta de verdade"));
   global.t = semValores;
 
+  console.log("\n[15] vídeo na janela do slide");
+  const inputs = [];
+  let janelaHtml = "", botoes = {};
+  global.document = {
+    createElement: tag => {
+      if (tag === "input") { const i = { files: [], click() {} }; inputs.push(i); return i; }
+      botoes = {};
+      return { set innerHTML(v) { janelaHtml = v; },
+        querySelector: id => janelaHtml.includes(`id="${id.slice(1)}"`) ? (botoes[id] = botoes[id] || {}) : null };
+    },
+    querySelector: () => null, querySelectorAll: () => [], body: { appendChild() {} },
+  };
+  global.fetch = () => Promise.resolve({ ok: false });
+  window.STORY_UPLOAD = { upload: f => Promise.resolve(f.name) };
+  B.estado.rascunho = null; B.receber(dados("v1"));
+  const no = { destino: "d", bloco: "intro", etapa: 0, i: 0 };
+  const slide = () => L.slidesDe(B.estado.rascunho.d.etapas[0].intro)[0];
+  B.abrirSlide(no);
+  check("há botão de vídeo e nada para tirar", !!botoes["#liv-s-video"] && !botoes["#liv-s-semvideo"]);
+  botoes["#liv-s-video"].onclick();
+  const inp = inputs[inputs.length - 1];
+  check("o seletor só aceita mp4 e webm", inp.accept === "video/mp4,video/webm");
+  inp.files = [{ name: "bardo.mp4" }];
+  await inp.onchange();
+  check("o vídeo entra no slide e o texto fica", slide().video === "assets/story/bardo.mp4" && slide().text === "um");
+  check("a janela mostra o vídeo", janelaHtml.includes("<video") && !!botoes["#liv-s-semvideo"]);
+  botoes["#liv-s-semvideo"].onclick();
+  check("tirar o vídeo", !slide().video && !janelaHtml.includes("<video"));
+  B.mudar(h => L.editarSlide(h, no, { cinematica: "gilo_morte" }));
+  B.abrirSlide(no);
+  check("cinemática não oferece vídeo", !botoes["#liv-s-video"]);
+  delete global.document; delete global.fetch;
+
   console.log(`\n  ${PASS} passaram, ${FAIL} falharam`);
   process.exit(FAIL ? 1 : 0);
 })();
