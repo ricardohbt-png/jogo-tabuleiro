@@ -241,6 +241,87 @@ for (const cod of new Set(codigos)) {
   check("um botão de tesouro por etapa", (htmlT.match(/data-tesouro=/g) || []).length === 2);
   check("marca a etapa que já tem definição", (htmlT.match(/liv-tesouro definido/g) || []).length === 1);
 
+  console.log("\n[14] referência das cenas");
+  const comCenas = () => {
+    const d = dados("v1");
+    d.herois = { mage: "Pedro" };
+    d.grupos[0].nomes = { "elara_morta": "<b>morta</b>", "!elara_morta": "Elara viva" };
+    Object.assign(d.campanhas[0], { nomes: d.grupos[0].nomes, fatos: {
+      elara_ajudou: [{ tipo: "conversa", onde: "Graciero <x>", texto: "oi", abrir: { aba: "cidade", cidade: "g" }, exige: ["elara_poupado"], proibe: ["elara_maltratado"] }],
+      elara_poupado: [] } });
+    d.campanhas[0].capitulos[0].versoes[0].requisito = { fato: "elara_pediu" };
+    d.campanhas[0].capitulos.push({ id: "z", nome: "Z", chega: [], libera: [], versoes: [{ destino: "elara_z", requisito: {}, etapas: [] }] });
+    d.historias.d = { etapas: [{ file: "a.json", nome: "A",
+        intro: { slides: [{ text: "a" }, { text: "viu", requisito: { fato: "elara_viu" } }, { text: "nao viu", requisito: { sem_fato: "elara_viu" } }] },
+        outro: { slides: [{ text: "mago", requisito: { heroi_no_grupo: "mage" } }, { text: "viva", requisito: { sem_fato: "elara_morta" } }, { text: "fim" }] } }],
+      outro_rota: "" };
+    return d;
+  };
+  B.estado.rascunho = null; B.receber(comCenas());
+  const camp = () => B.estado.dados.campanhas[0];
+  const tela = B.htmlCapitulo(camp().capitulos[0], camp(), 0, B.estado.rascunho.d);
+  const rotulos = [...tela.matchAll(/class="liv-rotulo">([^<]*)</g)].map(m => m[1]);
+  check("numeração atravessa abertura e encerramento", rotulos.join() === "1,2a,2b,+,+,3");
+  check("o ? saiu", !tela.includes("liv-selo") && !tela.includes(">?<"));
+  check("etiquetas: nome sugerido, herói e forma negativa própria",
+    tela.includes(">viu</button>") && tela.includes("ui.editor.livro.etq.heroi") && tela.includes(">Elara viva</button>"));
+  check("o capítulo mostra o que o abre", tela.includes('data-porque="elara_pediu"'));
+  const porque = B.htmlPorque("elara_ajudou", true);
+  check("cadeia: o exigido vem antes", porque.indexOf("elara_poupado") >= 0 && porque.indexOf("elara_poupado") < porque.lastIndexOf("elara_ajudou"));
+  check("origem com botão de abrir", porque.includes("data-abrir="));
+  check("marcador sem origem avisa", porque.includes("ui.editor.livro.porque.sem_origem"));
+  check("nome e texto com HTML saem escapados", !porque.includes("<x>") && !B.htmlPorque("elara_morta", true).includes("<b>morta"));
+
+  const longa = {};
+  for (let n = 1; n <= 6; n++) longa["elara_p" + n] = [{ tipo: "conversa", onde: "o", texto: "t", exige: n > 1 ? ["elara_p" + (n - 1)] : [], proibe: ["elara_p" + n] }];
+  camp().fatos = longa;
+  const grande = B.htmlPorque("elara_p6", true);
+  const antes = grande.slice(grande.indexOf("<details"), grande.indexOf("</details>"));
+  check("cadeia longa: só os três últimos à mostra", antes.includes("elara_p3") && !antes.includes("elara_p4")
+    && grande.indexOf("elara_p4") > grande.indexOf("</details>") && grande.includes('start="4"'));
+  check("uso único não vira 'não pode ter' de si mesmo", !grande.includes("ui.editor.livro.porque.proibe"));
+  camp().fatos = { elara_p1: longa.elara_p1 };
+  check("cadeia curta não recolhe nada", !B.htmlPorque("elara_p1", true).includes("<details"));
+
+  editar("pendente");
+  const gravados = [];
+  window.EDITOR_SAVE.saveCampaignGroups = grupos => { gravados.push(copia(grupos));
+    const d = comCenas(); d.grupos = grupos; return Promise.resolve(d); };
+  await B.salvarNomes("elara_viu", "viu o Gilo", "");
+  check("grava o nome sem apagar os outros", gravados[0][0].nomes.elara_viu === "viu o Gilo" && gravados[0][0].nomes["!elara_morta"] === "Elara viva");
+  check("renomear não apaga o rascunho", pendentes().join() === "d");
+  await B.salvarNomes("elara_morta", "", "");
+  check("nome vazio apaga a entrada", !("elara_morta" in gravados[1][0].nomes) && !("!elara_morta" in gravados[1][0].nomes));
+  B.estado.rascunho = null; B.receber(comCenas());
+  B.estado.form = B.novoForm(B.estado.dados.grupos[0]);
+  B.estado.dados.grupos[0].nomes = { elara_y: "de outra aba" };     // releitura depois de um conflito
+  await B.salvarForm();
+  check("organizar leva os nomes atuais, não os de quando o formulário abriu", gravados[2][0].nomes.elara_y === "de outra aba");
+
+  B.estado.rascunho = null; B.receber(comCenas());
+  const gravaBem = window.EDITOR_SAVE.saveCampaignGroups;
+  window.EDITOR_SAVE.saveCampaignGroups = () => Promise.reject(new Error("conflito"));
+  window.EDITOR_SAVE.loadCampaignBook = () => Promise.resolve(comCenas());
+  await B.salvarNomes("elara_ajudou", "digitado", "");
+  const reaberta = B.htmlPorque("elara_ajudou", true, { positivo: "digitado", negativo: "" });
+  check("conflito: a janela volta com o que foi digitado e o erro", reaberta.includes('value="digitado"') && reaberta.includes("ui.editor.livro.erro"));
+  window.EDITOR_SAVE.saveCampaignGroups = gravaBem;
+  await B.salvarNomes("elara_ajudou", "digitado", "");
+  check("salvou: o erro antigo some", !B.estado.erro);
+
+  camp().fatos = { elara_ajudou: [{ tipo: "conversa", onde: "o", texto: "t", exige: [], proibe: [], antes: [],
+    requisito: { aventura_id: "d1", heroi_no_grupo: "mage" } }] };
+  const semValores = global.t;
+  global.t = (k, p) => k + JSON.stringify(p || {});        // para ver o que entra na frase
+  const pede = B.htmlPorque("elara_ajudou", true);
+  check("a origem mostra o que não é marcador", pede.includes("ui.editor.livro.etq.destino") && pede.includes("ui.editor.livro.etq.heroi"));
+
+  camp().setas = [{ de: "cap", para: "z", rotulo: "", bloqueios: [], eventos: [{ tipo: "conversa", onde: "o", texto: "t", fato: "elara_morta" }] }];
+  B.estado.seta = 0;
+  camp().nomes = { elara_morta: "morta de verdade" };
+  check("o mapa usa o nome do autor", B.htmlMapa(camp()).includes("morta de verdade"));
+  global.t = semValores;
+
   console.log(`\n  ${PASS} passaram, ${FAIL} falharam`);
   process.exit(FAIL ? 1 : 0);
 })();

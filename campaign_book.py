@@ -57,7 +57,15 @@ def validar_grupos(raw):
             secoes.append({"titulo": str(sec.get("titulo") or "").strip()[:80], "destinos": destinos})
         marcas = {k: [str(d) for d in (row.get(k) or []) if str(d) in vistos]
                   for k in ("finais", "opcionais")}
-        saida.append(dict({"id": cid, "nome": nome, "secoes": secoes}, **marcas))
+        brutos = {} if row.get("nomes") is None else row["nomes"]
+        if not isinstance(brutos, dict):
+            return False, f"A campanha {cid!r} tem um formato inválido."
+        nomes = {}
+        for chave, valor in brutos.items():
+            chave, valor = str(chave), str(valor or "").strip()[:60]
+            if valor and len(chave) <= 100 and len(nomes) < 200:
+                nomes[chave] = valor
+        saida.append(dict({"id": cid, "nome": nome, "secoes": secoes, "nomes": nomes}, **marcas))
     return True, saida
 
 
@@ -387,6 +395,58 @@ def _profundidades(caps, setas):
     return prof
 
 
+# ── Referência das cenas: de onde vem cada marcador ────────────────────────
+def _antes_do_destino(req, destinos):
+    """Marcadores que o destino exigido (e os que ele exige) pedem."""
+    fatos, vistos = [], set()
+    rota = _texto(_d(req).get("aventura_id"))
+    while rota in destinos and rota not in vistos:
+        vistos.add(rota)
+        anterior = _d(destinos[rota].get("requisito"))
+        fatos += [f for f in _exigidos(anterior) if f not in fatos]
+        rota = _texto(anterior.get("aventura_id"))
+    return fatos
+
+
+def _fonte_publica(fonte, req, destinos):
+    req = _d(req)
+    return {"requisito": {k: v for k, v in req.items() if v}, "antes": _antes_do_destino(req, destinos),"tipo": fonte["tipo"], "onde": fonte.get("onde", ""), "texto": fonte.get("texto", ""),
+            "abrir": fonte.get("abrir"), "exige": _exigidos(req),
+            "proibe": [f for f in [_texto(req.get("sem_fato"))] if f]}
+
+
+def origens_dos_fatos(caps, destinos, cidades_cenas, masmorras, biblioteca, nomes_cidades=None):
+    """{fato: [fonte]} de tudo que as cenas da campanha citam, direta ou indiretamente."""
+    fontes = fontes_de_fatos(cidades_cenas, masmorras, biblioteca, nomes_cidades)
+    usos = {}
+    for destino in destinos.values():
+        for et in _etapas(destino):
+            usos.setdefault(et["file"], []).append(destino)
+    requisitos = [v["requisito"] for cap in caps for v in cap["versoes"]]
+    for historia, _capitulo, _abrir in _historias({"capitulos": caps}, destinos, masmorras):
+        requisitos += [_d(s).get("requisito") for s in _l(_d(historia).get("slides"))]
+    fila = []
+    for req in requisitos:
+        fila += _exigidos(req) + [f for f in [_texto(_d(req).get("sem_fato"))] if f]
+    saida = {}
+    while fila:
+        fato = fila.pop(0)
+        if fato in saida:
+            continue
+        saida[fato] = []
+        for fonte in fontes.get(fato, []):
+            if "file" in fonte:
+                # A masmorra pede o que o destino que a usa pede; sem destino ela não é jogada.
+                brutas = [_fonte_publica(fonte, d.get("requisito"), destinos) for d in usos.get(fonte["file"], [])]
+            else:
+                brutas = [_fonte_publica(fonte, fonte.get("requisito"), destinos)]
+            for item in brutas:
+                if item not in saida[fato]:
+                    saida[fato].append(item)
+                    fila += item["exige"] + item["proibe"] + item["antes"]
+    return saida
+
+
 def montar_campanha(grupo, destinos, cidades_cenas, masmorras, biblioteca, nomes_cidades=None):
     caps = _capitulos(grupo, destinos, masmorras)
     fontes = fontes_de_fatos(cidades_cenas, masmorras, biblioteca, nomes_cidades)
@@ -397,7 +457,9 @@ def montar_campanha(grupo, destinos, cidades_cenas, masmorras, biblioteca, nomes
     for cap in caps:
         cap["libera"] = [s["para"] for s in setas if s["de"] == cap["id"]]
         del cap["_secao"]
-    return {"id": grupo["id"], "nome": grupo["nome"], "capitulos": caps, "setas": setas}
+    return {"id": grupo["id"], "nome": grupo["nome"], "capitulos": caps, "setas": setas,
+            "fatos": origens_dos_fatos(caps, destinos, cidades_cenas, masmorras, biblioteca, nomes_cidades),
+            "nomes": dict(grupo.get("nomes") or {})}
 
 
 # ── Alertas ─────────────────────────────────────────────────────────────────

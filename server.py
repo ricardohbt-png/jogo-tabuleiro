@@ -77083,6 +77083,7 @@ def _livro_campanha_payload():
             integridade=avisos_integridade_masmorra)
         campanhas.append(montada)
     return {"campanhas": campanhas, "grupos": grupos, "grupos_ok": ok,
+            "herois": {cid: str(c.get("name", cid)).split(",")[0] for cid, c in CLASSES.items()},
             "versao": campaign_book.versao_grupos(CAMPANHAS_MAPA_FILE),
             "versao_mundo": campaign_book.versao_grupos(WORLD_ADVENTURES_FILE),
             "historias": _historias_dos_destinos(_destinos_do_arquivo() or {}, masmorras),
