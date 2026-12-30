@@ -190,6 +190,8 @@ class TerrainReactions:
         """Casas de chão de uma área quadrada: `lado` explícito, ou o quadrado de
         raio Chebyshev `raio` (lado 2*raio+1, âncora simétrica)."""
         lado = int(lado) if lado else 2 * int(raio or 0) + 1
+        if not self.tiles:      # sala sem mapa montado: não há casa para reagir
+            return []
         return [(int(x), int(y)) for x, y in self._inverno_area_tiles(cx, cy, lado)]
 
     def _rx_estado(self, estado, tile):

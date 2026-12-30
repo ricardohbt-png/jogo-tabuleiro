@@ -12458,6 +12458,10 @@ window.LANG_INTERFACE = {
     "en": "grappled",
     "pt": "preso"
   },
+  "ui.conta.grito_vanguarda": {
+    "en": "Vanguard Cry",
+    "pt": "Grito de Vanguarda"
+  },
   "ui.conta.cancao": {
     "en": "Song",
     "pt": "Canção"

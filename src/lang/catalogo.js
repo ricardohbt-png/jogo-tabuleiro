@@ -1410,6 +1410,14 @@ window.LANG_CATALOGO = {
     "en": "Lore: Metal Devourer",
     "pt": "Lenda: Devorador de Metal"
   },
+  "cat.guilda.lenda_devorador_metal_maior.desc": {
+    "en": "+1 to attack and +1 to saving throws against Greater Metal Devourer.",
+    "pt": "+1 de ataque e +1 nos saves contra Devorador de Metal Maior."
+  },
+  "cat.guilda.lenda_devorador_metal_maior.nome": {
+    "en": "Lore: Greater Metal Devourer",
+    "pt": "Lenda: Devorador de Metal Maior"
+  },
   "cat.guilda.lenda_devorador_organico.desc": {
     "en": "+1 to attack and +1 to saving throws against Organic Devourer.",
     "pt": "+1 de ataque e +1 nos saves contra Devorador Orgânico."
@@ -1417,6 +1425,14 @@ window.LANG_CATALOGO = {
   "cat.guilda.lenda_devorador_organico.nome": {
     "en": "Lore: Organic Devourer",
     "pt": "Lenda: Devorador Orgânico"
+  },
+  "cat.guilda.lenda_devorador_organico_maior.desc": {
+    "en": "+1 to attack and +1 to saving throws against Greater Organic Devourer.",
+    "pt": "+1 de ataque e +1 nos saves contra Devorador Orgânico Maior."
+  },
+  "cat.guilda.lenda_devorador_organico_maior.nome": {
+    "en": "Lore: Greater Organic Devourer",
+    "pt": "Lenda: Devorador Orgânico Maior"
   },
   "cat.guilda.lenda_dragon.desc": {
     "en": "+1 to attack and +1 to saving throws against Ancient Dragon.",
@@ -2380,7 +2396,7 @@ window.LANG_CATALOGO = {
   },
   "cat.guilda.tecnica_contra_ataque.desc": {
     "en": "Passive reaction. When an enemy misses an attack against you and is within your weapon's range, choose whether to make a free basic attack, once per round. Accepting costs 4 hunger and thirst. No cooldown.",
-    "pt": "Reação passiva. Quando um inimigo errar um ataque contra você e estiver no alcance da sua arma, escolha se quer fazer um ataque básico gratuito, uma vez por rodada. Aceitar custa 4 de fome e 4 de sede. Não tem recarga."
+    "pt": "Passiva. Quando um inimigo errar um ataque contra você e estiver no alcance da sua arma, você pode reagir com um ataque básico gratuito, uma vez por rodada. Ao aceitar, paga 4 de fome e sede. Não tem recarga."
   },
   "cat.guilda.tecnica_contra_ataque.nome": {
     "en": "Counterattack",
@@ -2388,7 +2404,7 @@ window.LANG_CATALOGO = {
   },
   "cat.guilda.tecnica_defesa_impecavel.desc": {
     "en": "Reaction. When an enemy declares an attack against you, you may accept to impose disadvantage on attacks against you and become immune to Sneak Attack until your next turn. Costs 4 hunger and thirst and starts a 5-round cooldown.",
-    "pt": "Reação. Quando um inimigo declarar um ataque contra você, pode aceitar para impor desvantagem aos ataques contra você e ficar imune a Ataque Furtivo até seu próximo turno. Custa 4 de fome e sede e inicia a recarga de 5 rodadas."
+    "pt": "Reação. Quando um inimigo declarar um ataque contra você, pode aceitar para impor desvantagem aos ataques contra você e ficar imune a Ataque Furtivo até seu próximo turno. Custa 4 de fome e sede e recarrega por 5 rodadas."
   },
   "cat.guilda.tecnica_defesa_impecavel.nome": {
     "en": "Impeccable Defense",
@@ -2410,9 +2426,25 @@ window.LANG_CATALOGO = {
     "en": "Decisive Strike",
     "pt": "Golpe Decisivo"
   },
+  "cat.guilda.tecnica_grito_comandante.desc": {
+    "en": "All living allies gain +1 movement and +2 initiative through the next round, plus +2 to hit and damage on their next basic attack.",
+    "pt": "Todos os aliados vivos recebem +1 de movimento e +2 de iniciativa até a próxima rodada, além de +2 no acerto e no dano do próximo ataque básico."
+  },
+  "cat.guilda.tecnica_grito_comandante.nome": {
+    "en": "Commander Cry",
+    "pt": "Grito do Comandante"
+  },
+  "cat.guilda.tecnica_grito_furia.desc": {
+    "en": "All living allies gain +2 damage on their next basic attack that hits.",
+    "pt": "Todos os aliados vivos recebem +2 de dano no próximo ataque básico que acertar."
+  },
+  "cat.guilda.tecnica_grito_furia.nome": {
+    "en": "Fury Cry",
+    "pt": "Grito de Fúria"
+  },
   "cat.guilda.tecnica_grito_guerra.desc": {
     "en": "All living allies gain +2 movement through the following round and +1 initiative in the next round.",
-    "pt": "Todos os aliados vivos recebem +2 de movimento até o fim da rodada seguinte e +1 de iniciativa na próxima rodada."
+    "pt": "Todos os aliados vivos recebem +2 de movimento até a rodada seguinte e +1 de iniciativa na próxima rodada."
   },
   "cat.guilda.tecnica_grito_guerra.nome": {
     "en": "War Cry",
@@ -2425,22 +2457,6 @@ window.LANG_CATALOGO = {
   "cat.guilda.tecnica_grito_vanguarda.nome": {
     "en": "Vanguard Cry",
     "pt": "Grito de Vanguarda"
-  },
-  "cat.guilda.tecnica_grito_furia.desc": {
-    "en": "All living allies gain +2 damage on their next basic attack that hits.",
-    "pt": "Todos os aliados vivos recebem +2 de dano no próximo ataque básico que acertar."
-  },
-  "cat.guilda.tecnica_grito_furia.nome": {
-    "en": "Fury Cry",
-    "pt": "Grito de Fúria"
-  },
-  "cat.guilda.tecnica_grito_comandante.desc": {
-    "en": "All living allies gain +1 movement and +2 initiative through the next round, plus +2 to hit and damage on their next basic attack.",
-    "pt": "Todos os aliados vivos recebem +1 de movimento e +2 de iniciativa até a próxima rodada, além de +2 no acerto e no dano do próximo ataque básico."
-  },
-  "cat.guilda.tecnica_grito_comandante.nome": {
-    "en": "Commander Cry",
-    "pt": "Grito do Comandante"
   },
   "cat.guilda.tecnica_instinto_sobrevivencia.desc": {
     "en": "Automatic. If damage would drop your HP to 0, you're left with 1 instead of dying. It then goes on cooldown.",
@@ -2500,7 +2516,7 @@ window.LANG_CATALOGO = {
   },
   "cat.guilda.tecnica_redemoinho_morte.desc": {
     "en": "Choose 1, 2, or 3 Spinning Attacks. Costs 4/8/14 hunger and thirst and recharges in 6/8/10 rounds. The 3-attack option requires Berserker Fury II.",
-    "pt": "Escolha 1, 2 ou 3 Ataques Giratórios. Custa 4/8/14 de fome e sede e recarrega em 6/8/10 rodadas. A opção de 3 exige Fúria Berserker II."
+    "pt": "Requer Fúria Berserker II e Ataque Giratório. Escolha 1, 2 ou 3 giros; custa 4/8/14 de fome e sede e recarrega em 6/8/10 rodadas."
   },
   "cat.guilda.tecnica_redemoinho_morte.nome": {
     "en": "Death Whirlwind",
@@ -9704,7 +9720,7 @@ window.LANG_CATALOGO = {
   },
   "cat.item.veneno_liana_negra.desc": {
     "en": "Fortitude DC 14 negates. On a failed save, the target is paralyzed for up to 1d2 rounds and may attempt another Fortitude save at the start of its turn to escape.",
-    "pt": "Fortitude CD 14 anula. Se falhar, o alvo fica paralisado por até 1d2 rodadas e pode tentar novo teste de Fortitude no início do turno para escapar."
+    "pt": "Fortitude CD 14 anula. Se falhar, o alvo fica paralisado por até 1d2 rodadas; pode tentar novo teste de Fortitude ao iniciar o turno para escapar."
   },
   "cat.item.veneno_liana_negra.nome": {
     "en": "Black Liana",
