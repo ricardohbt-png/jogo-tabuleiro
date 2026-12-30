@@ -664,7 +664,10 @@
       + `<div class="liv-linha"><button type="button" id="liv-s-img">${esc(t("ui.editor.livro.slide.trocar"))}</button>`
       + (s.image ? `<button type="button" id="liv-s-semimg">${esc(t("ui.editor.livro.slide.tirar"))}</button>`
         + `<select id="liv-s-fit"><option value="">${esc(t("ui.editor.livro.slide.cobrir"))}</option><option value="contain"${s.fit === "contain" ? " selected" : ""}>${esc(t("ui.editor.livro.slide.inteira"))}</option></select>` : "")
+      + (s.cinematica ? "" : `<button type="button" id="liv-s-video">${esc(t("ui.editor.livro.slide." + (s.video ? "trocar_video" : "escolher_video")))}</button>`)
+      + (s.video ? `<button type="button" id="liv-s-semvideo">${esc(t("ui.editor.livro.slide.tirar_video"))}</button>` : "")
       + (ed.status ? `<span class="liv-dica">${esc(ed.status)}</span>` : "") + `</div>`
+      + (s.video ? `<p class="liv-dica">${esc(t("ui.editor.livro.slide.video_dica"))}</p>` : "")
       + `<textarea id="liv-s-texto" maxlength="2000" rows="6" placeholder="${esc(t("ui.editor.livro.slide.texto"))}">\n${esc(s.text || "")}</textarea>`
       + condicao
       + `<div class="liv-linha"><label>${esc(t("ui.editor.livro.slide.mover_para"))} <select id="liv-s-mover">${destinos}</select></label></div>`
@@ -673,7 +676,9 @@
       + `<button type="button" id="liv-s-ok">${esc(t("ui.editor.livro.slide.fechar"))}</button></div>`);
     const q = id => ov.querySelector(id);
     q("#liv-s-texto").oninput = e => editarAberto({ text: e.target.value });
-    q("#liv-s-img").onclick = escolherImagem;
+    q("#liv-s-img").onclick = () => escolherMidia("image", "image/*");
+    if (q("#liv-s-video")) q("#liv-s-video").onclick = () => escolherMidia("video", "video/mp4,video/webm");
+    if (q("#liv-s-semvideo")) q("#liv-s-semvideo").onclick = () => editarAberto({ video: "" }, true);
     if (q("#liv-s-semimg")) q("#liv-s-semimg").onclick = () => editarAberto({ image: "" }, true);
     if (q("#liv-s-fit")) q("#liv-s-fit").onchange = e => editarAberto({ fit: e.target.value });
     const cond = q("#liv-s-cond"), item = q("#liv-s-item");
@@ -705,10 +710,10 @@
     return !existe || window.confirm(t("ui.editor.livro.slide.substituir", { nome }));
   }
 
-  function escolherImagem() {
+  function escolherMidia(campo, aceita) {
     const sessao = est.editor;
     const inp = document.createElement("input");
-    inp.type = "file"; inp.accept = "image/*";
+    inp.type = "file"; inp.accept = aceita;
     inp.onchange = async () => {
       const f = inp.files[0];
       if (!f || est.editor !== sessao || !(await podeEnviar(f.name))) return;
@@ -716,7 +721,7 @@
       try {
         const nome = await window.STORY_UPLOAD.upload(f);
         sessao.status = "";
-        if (est.editor === sessao) editarAberto({ image: "assets/story/" + nome }, true);
+        if (est.editor === sessao) editarAberto({ [campo]: "assets/story/" + nome }, true);
       } catch (e) {
         sessao.status = t("ui.editor.livro.erro", { erro: e.message });
         if (est.editor === sessao) pintarSlide();
@@ -1006,5 +1011,5 @@
 
   window.EDITOR_BOOK = { render, htmlCapitulo, abrir, receber, mudar, desfazer, salvarRascunho, restaurar,
                          htmlBarra, posicaoFinal, listaBiblioteca, htmlBiblioteca, soltarMidia, enviar,
-                         htmlPorque, abrirPorque, salvarNomes, novoForm, salvarForm, htmlMapa, estado: est };
+                         abrirSlide, htmlPorque, abrirPorque, salvarNomes, novoForm, salvarForm, htmlMapa, estado: est };
 })();
