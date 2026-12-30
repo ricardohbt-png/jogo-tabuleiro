@@ -69,6 +69,23 @@ async def main():
     check("recarga 6", item and item["recarga_rodadas"] == 6)
     check("preço intermediário 220", item and item["preco"] == 220)
     check("custo 4/4", item and item["custo_fome"] == 4 and item["custo_sede"] == 4)
+    check("exige Brutalidade", item and S.requisitos_guilda(item) == ["brutalidade"])
+
+    print("\n[1b] Compra e pré-requisito")
+    shop = GameRoom("TEST")
+    shop.phase = "city"
+    buyer = make_player("h", "Heroi", "warrior", 0)
+    buyer["gold"] = 1000
+    shop.players["h"] = buyer
+    shop._persistir_guilda = lambda *args, **kwargs: None
+    shop.push_state_or_city = lambda *args, **kwargs: asyncio.sleep(0)
+    await shop.handle_guild_buy("h", "tecnica_ataque_giratorio")
+    check("compra sem Brutalidade bloqueada sem cobrar",
+          "tecnica_ataque_giratorio" not in buyer["guild_owned"]["tecnicas"] and buyer["gold"] == 1000)
+    buyer["guild_owned"]["tecnicas"].append("brutalidade")
+    await shop.handle_guild_buy("h", "tecnica_ataque_giratorio")
+    check("compra liberada com Brutalidade",
+          "tecnica_ataque_giratorio" in buyer["guild_owned"]["tecnicas"] and buyer["gold"] == 780)
 
     print("\n[2] Uma jogada, dano separado e área ortogonal")
     room = setup()
@@ -123,8 +140,31 @@ async def main():
     morte = S.guild_item("tecnica_redemoinho_morte")
     check("Redemoinho existe", morte is not None)
     check("Redemoinho custa 350", morte and morte["preco"] == 350)
-    check("Redemoinho exige Ataque Giratório", morte and morte["requer"] == "tecnica_ataque_giratorio")
+    check("Redemoinho exige Fúria II e Ataque Giratório",
+          morte and S.requisitos_guilda(morte) == ["guerreiro_furia_3", "tecnica_ataque_giratorio"])
     check("Redemoinho é do Guerreiro", morte and morte["classe"] == "warrior")
+
+    print("\n[3b] Compra de Redemoinho com requisitos de duas categorias")
+    shop_red = setup()
+    shop_red.phase = "city"
+    buyer_red = make_player("h", "Heroi", "warrior", 0)
+    buyer_red["gold"] = 2000
+    shop_red.players["h"] = buyer_red
+    shop_red._persistir_guilda = lambda *args, **kwargs: None
+    shop_red.push_state_or_city = lambda *args, **kwargs: asyncio.sleep(0)
+    async def tenta_redemoinho(label, especializacoes, tecnicas, esperado):
+        buyer_red["guild_owned"]["especializacoes"] = list(especializacoes)
+        buyer_red["guild_owned"]["tecnicas"] = list(tecnicas)
+        buyer_red["gold"] = 2000
+        await shop_red.handle_guild_buy("h", "tecnica_redemoinho_morte")
+        check(label, ("tecnica_redemoinho_morte" in buyer_red["guild_owned"]["tecnicas"]) is esperado
+              and buyer_red["gold"] == (1650 if esperado else 2000))
+        if esperado:
+            buyer_red["guild_owned"]["tecnicas"].remove("tecnica_redemoinho_morte")
+    await tenta_redemoinho("bloqueia sem os dois requisitos", [], [], False)
+    await tenta_redemoinho("bloqueia sem Ataque Giratório", ["guerreiro_furia_3"], [], False)
+    await tenta_redemoinho("bloqueia sem Fúria Berserker II", [], ["tecnica_ataque_giratorio"], False)
+    await tenta_redemoinho("libera com ambos, cobra uma vez", ["guerreiro_furia_3"], ["tecnica_ataque_giratorio"], True)
 
     def setup_morte(especializacao=False):
         r = setup()
@@ -167,12 +207,12 @@ async def main():
 
     room6, hero6 = setup_morte()
     await room6.handle_usar_tecnica("h", "tecnica_redemoinho_morte", ataques=3)
-    check("três giros sem Fúria III são recusados", room6._errs)
+    check("três giros sem Fúria Berserker II são recusados", room6._errs)
     check("recusa dos três giros não cobra recursos", hero6["fome"] == 50 and hero6["sede"] == 50)
 
     room7, hero7 = setup_morte(especializacao=True)
     await room7.handle_usar_tecnica("h", "tecnica_redemoinho_morte", ataques=3)
-    check("Fúria III libera três giros", room7._calls["d20"] == 3)
+    check("Fúria Berserker II libera três giros", room7._calls["d20"] == 3)
     check("três giros custam 14/14 mais a ação", hero7["fome"] == 35 and hero7["sede"] == 36)
     check("três giros entram em recarga 10", hero7["technique_cooldowns"].get("tecnica_redemoinho_morte") == 11)
 

@@ -2411,12 +2411,36 @@ window.LANG_CATALOGO = {
     "pt": "Golpe Decisivo"
   },
   "cat.guilda.tecnica_grito_guerra.desc": {
-    "en": "All allies gain +2 movement for 1 round.",
-    "pt": "Todos os aliados recebem +2 de movimento por 1 rodada."
+    "en": "All living allies gain +2 movement through the following round and +1 initiative in the next round.",
+    "pt": "Todos os aliados vivos recebem +2 de movimento até o fim da rodada seguinte e +1 de iniciativa na próxima rodada."
   },
   "cat.guilda.tecnica_grito_guerra.nome": {
     "en": "War Cry",
     "pt": "Grito de Guerra"
+  },
+  "cat.guilda.tecnica_grito_vanguarda.desc": {
+    "en": "All living allies gain +2 to hit on their next basic attack. The bonus is spent even if the attack misses.",
+    "pt": "Todos os aliados vivos recebem +2 no acerto do próximo ataque básico. O bônus é consumido mesmo se o ataque errar."
+  },
+  "cat.guilda.tecnica_grito_vanguarda.nome": {
+    "en": "Vanguard Cry",
+    "pt": "Grito de Vanguarda"
+  },
+  "cat.guilda.tecnica_grito_furia.desc": {
+    "en": "All living allies gain +2 damage on their next basic attack that hits.",
+    "pt": "Todos os aliados vivos recebem +2 de dano no próximo ataque básico que acertar."
+  },
+  "cat.guilda.tecnica_grito_furia.nome": {
+    "en": "Fury Cry",
+    "pt": "Grito de Fúria"
+  },
+  "cat.guilda.tecnica_grito_comandante.desc": {
+    "en": "All living allies gain +1 movement and +2 initiative through the next round, plus +2 to hit and damage on their next basic attack.",
+    "pt": "Todos os aliados vivos recebem +1 de movimento e +2 de iniciativa até a próxima rodada, além de +2 no acerto e no dano do próximo ataque básico."
+  },
+  "cat.guilda.tecnica_grito_comandante.nome": {
+    "en": "Commander Cry",
+    "pt": "Grito do Comandante"
   },
   "cat.guilda.tecnica_instinto_sobrevivencia.desc": {
     "en": "Automatic. If damage would drop your HP to 0, you're left with 1 instead of dying. It then goes on cooldown.",
@@ -10326,9 +10350,17 @@ window.LANG_CATALOGO = {
     "en": "Metal Devourer",
     "pt": "Devorador de Metal"
   },
+  "cat.monstro.devorador_metal_maior.nome": {
+    "en": "Greater Metal Devourer",
+    "pt": "Devorador de Metal Maior"
+  },
   "cat.monstro.devorador_organico.nome": {
     "en": "Organic Devourer",
     "pt": "Devorador Orgânico"
+  },
+  "cat.monstro.devorador_organico_maior.nome": {
+    "en": "Greater Organic Devourer",
+    "pt": "Devorador Orgânico Maior"
   },
   "cat.monstro.dragon.nome": {
     "en": "Ancient Dragon",

@@ -3717,6 +3717,10 @@ window.LANG_INTERFACE = {
     "en": "Movement",
     "pt": "Movimento"
   },
+  "ui.arvore.col.mobilidade": {
+    "en": "Mobility",
+    "pt": "Mobilidade"
+  },
   "ui.arvore.col.defesa": {
     "en": "Defense",
     "pt": "Defesa"
@@ -3724,6 +3728,10 @@ window.LANG_INTERFACE = {
   "ui.arvore.col.aliados": {
     "en": "Allies",
     "pt": "Aliados"
+  },
+  "ui.arvore.col.tatica": {
+    "en": "Tactics",
+    "pt": "Tática"
   },
   "ui.arvore.col.mente": {
     "en": "Resilience",
@@ -3736,6 +3744,22 @@ window.LANG_INTERFACE = {
   "ui.arvore.col.golpe_tecnica": {
     "en": "Strike",
     "pt": "Golpe"
+  },
+  "ui.arvore.col.giro": {
+    "en": "Whirlwind",
+    "pt": "Giro"
+  },
+  "ui.arvore.col.grito_guerra": {
+    "en": "War Cry",
+    "pt": "Grito de Guerra"
+  },
+  "ui.arvore.col.grito_vanguarda": {
+    "en": "Vanguard Cry",
+    "pt": "Grito de Vanguarda"
+  },
+  "ui.arvore.col.grito_furia": {
+    "en": "Fury Cry",
+    "pt": "Grito de Fúria"
   },
   "ui.arvore.avulsas": {
     "en": "No requirement",

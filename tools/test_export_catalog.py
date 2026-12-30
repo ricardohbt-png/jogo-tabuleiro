@@ -33,6 +33,20 @@ def main():
     check("exporta escala visual 1.2 das miniaturas maiores",
           all(maiores.get(f"elemental_{e}_maior", {}).get("vscale") == [1.2, 1.2]
               for e in ("fogo", "gelo", "pedra", "eletrico", "ar", "agua")))
+    devorador_maior = next((m for m in cat["monsters"]
+                            if m["type"] == "devorador_organico_maior"), None)
+    check("exporta Devorador Orgânico Maior com miniatura 30% maior",
+          bool(devorador_maior)
+          and devorador_maior.get("image") == "devoradorOrganico"
+          and devorador_maior.get("vscale") == [1.3, 1.3]
+          and devorador_maior.get("cr") == 4)
+    devorador_metal_maior = next((m for m in cat["monsters"]
+                                  if m["type"] == "devorador_metal_maior"), None)
+    check("exporta Devorador de Metal Maior com miniatura 30% maior",
+          bool(devorador_metal_maior)
+          and devorador_metal_maior.get("image") == "devoradordemetal"
+          and devorador_metal_maior.get("vscale") == [1.3, 1.3]
+          and devorador_metal_maior.get("cr") == 5)
     if server.listar_dungeons():
         sample = server.carregar_dungeon(server.listar_dungeons()[0]["file"])
         placement_ok = True
@@ -46,6 +60,20 @@ def main():
                 placement_ok = False
                 break
         check("editor aceita colocar cada Elemental Maior na masmorra", placement_ok)
+        devorador_draft = json.loads(json.dumps(sample))
+        devorador_placement_ok = False
+        if devorador_draft.get("monsters"):
+            devorador_draft["monsters"][0]["type"] = "devorador_organico_maior"
+            devorador_placement_ok = server.validar_dungeon(devorador_draft)[0]
+        check("editor aceita colocar o Devorador Orgânico Maior na masmorra",
+              devorador_placement_ok)
+        metal_draft = json.loads(json.dumps(sample))
+        metal_placement_ok = False
+        if metal_draft.get("monsters"):
+            metal_draft["monsters"][0]["type"] = "devorador_metal_maior"
+            metal_placement_ok = server.validar_dungeon(metal_draft)[0]
+        check("editor aceita colocar o Devorador de Metal Maior na masmorra",
+              metal_placement_ok)
     check("dragon marcado como boss",
           any(m["type"] == "dragon" and m.get("boss") for m in cat["monsters"]))
     check("todo item exportado existe no servidor",

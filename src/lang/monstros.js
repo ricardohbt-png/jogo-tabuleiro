@@ -3859,8 +3859,8 @@ window.LANG_MONSTROS = {
     "pt": "Todos os aliados atacam o alvo provocado com vantagem por 1 rodada."
   },
   "cat.texto.todos_os_aliados_recebem_2_de_mo_e0ef5e": {
-    "en": "All allies gain +2 movement for 1 round.",
-    "pt": "Todos os aliados recebem +2 de movimento por 1 rodada."
+    "en": "All living allies gain +2 movement through the following round and +1 initiative in the next round.",
+    "pt": "Todos os aliados vivos recebem +2 de movimento até o fim da rodada seguinte e +1 de iniciativa na próxima rodada."
   },
   "cat.texto.todos_os_ataques_realizados_nest_3ac199": {
     "en": "All attacks made this turn get +2 damage.",
