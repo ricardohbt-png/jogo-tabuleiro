@@ -372,13 +372,20 @@ class FinalTests(unittest.TestCase):
     def test_elara_salva(self):
         t = self.fim({"elara_elara_salva"}, "mage")
         self.assertIn("abraça a irmã", t)
-        self.assertNotIn("não saiu", t)
+        self.assertNotIn("tarde demais", t)
 
     def test_elara_morta_muda_o_final(self):
         t = self.fim({"elara_morta"}, "mage")
         self.assertNotIn("abraça a irmã", t)
         self.assertNotIn("magra e furiosa", t)
-        self.assertIn("não saiu", t)
+        self.assertIn("tarde demais", t)
+
+    def test_elara_morta_as_mocas_salvas_nao_comemoram(self):
+        for ramo in ("elara_mocas_salvas", "elara_ramo_b"):
+            t = self.fim({"elara_morta", ramo})
+            self.assertIn("ninguém comemora", t)
+            self.assertNotIn("luz do dia", t)
+            self.assertNotIn("agradecendo", t)
 
     def test_final_gravado_igual_ao_gerador(self):
         with open(os.path.join(RAIZ, "world_adventures.json"), encoding="utf-8") as f:

@@ -1501,8 +1501,21 @@
           }
         },
         {
-          "text": "A casa de leilões fica em silêncio quando o Leonel cai. A Elara não saiu daquele salão. Vocês a levam nos braços, e ninguém encontra o que dizer.",
+          "text": "A casa de leilões fica em silêncio quando o Leonel cai. É tarde demais para a Elara.",
           "image": "assets/story/elara_mansao_leonel_salao_leilao_derrota.png",
+          "fit": "contain",
+          "requisito": {
+            "renome_min": 0,
+            "nivel_grupo_min": 0,
+            "item_id": "",
+            "fato": "elara_morta",
+            "sem_fato": "",
+            "aventura_id": ""
+          }
+        },
+        {
+          "text": "As celas se abrem. As moças estão salvas, todas elas, e ninguém comemora. Uma a uma, elas saem e param diante da Elara, estendida no chão frio, sem coragem de passar. Há quem chore com o rosto nas mãos; há quem nem isso consiga. Vocês vieram buscá-la. Vão levar todas as outras para casa, e ela não vai abrir os olhos.",
+          "image": "assets/story/elara_mansao_porao_luto_elara_morta.webp",
           "fit": "contain",
           "requisito": {
             "renome_min": 0,
@@ -1536,7 +1549,7 @@
             "nivel_grupo_min": 0,
             "item_id": "",
             "fato": "elara_mocas_salvas",
-            "sem_fato": "",
+            "sem_fato": "elara_morta",
             "aventura_id": ""
           }
         },
@@ -1549,7 +1562,7 @@
             "nivel_grupo_min": 0,
             "item_id": "",
             "fato": "elara_ramo_b",
-            "sem_fato": "",
+            "sem_fato": "elara_morta",
             "aventura_id": ""
           }
         },
@@ -1816,8 +1829,21 @@
           }
         },
         {
-          "text": "A casa de leilões fica em silêncio quando o Leonel cai. A Elara não saiu daquele salão. Vocês a levam nos braços, e ninguém encontra o que dizer.",
+          "text": "A casa de leilões fica em silêncio quando o Leonel cai. É tarde demais para a Elara.",
           "image": "assets/story/elara_mansao_leonel_salao_leilao_derrota.png",
+          "fit": "contain",
+          "requisito": {
+            "renome_min": 0,
+            "nivel_grupo_min": 0,
+            "item_id": "",
+            "fato": "elara_morta",
+            "sem_fato": "",
+            "aventura_id": ""
+          }
+        },
+        {
+          "text": "As celas se abrem. As moças estão salvas, todas elas, e ninguém comemora. Uma a uma, elas saem e param diante da Elara, estendida no chão frio, sem coragem de passar. Há quem chore com o rosto nas mãos; há quem nem isso consiga. Vocês vieram buscá-la. Vão levar todas as outras para casa, e ela não vai abrir os olhos.",
+          "image": "assets/story/elara_mansao_porao_luto_elara_morta.webp",
           "fit": "contain",
           "requisito": {
             "renome_min": 0,
@@ -1851,7 +1877,7 @@
             "nivel_grupo_min": 0,
             "item_id": "",
             "fato": "elara_mocas_salvas",
-            "sem_fato": "",
+            "sem_fato": "elara_morta",
             "aventura_id": ""
           }
         },
@@ -1864,7 +1890,7 @@
             "nivel_grupo_min": 0,
             "item_id": "",
             "fato": "elara_ramo_b",
-            "sem_fato": "",
+            "sem_fato": "elara_morta",
             "aventura_id": ""
           }
         },
