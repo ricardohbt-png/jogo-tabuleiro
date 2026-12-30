@@ -122,6 +122,11 @@ def conversas():
 
 
 PASTA_HISTORIA = "assets/story/"
+# Cenas trocadas pelo autor no editor (nomes como o gerador de imagem os deu).
+IMG_MAGO_CASA = "Imagem do ChatGPT 29 de dez. de 2026, 22_01_12.png"
+IMG_SALAO = "Imagem do ChatGPT 29 de dez. de 2026, 22_19_30.png"
+IMG_OBSERVADOR = "Imagem do ChatGPT 29 de dez. de 2026, 23_02_25.png"
+VIDEO_BARDO_CRISTAL = "elara_graciero_bardo_bola_cristal_curta.mp4"
 
 SLIDES_FINAIS = [
     ("A casa de leilões fica em silêncio quando o Leonel cai. Pelo salão secreto, a Elara sai vendo a luz, "
@@ -219,7 +224,7 @@ def intro_casa(alerta):
              {"fato": F_TRAIU, "image": "elara_mansao_leonel_patio_invasao.png"})] if alerta else
            [("Ao entardecer, vocês entram no terreno pela sombra das árvores. Ninguém espera por vocês. Por enquanto.",
              {"image": jardim})])
-    return _cena(
+    cena = _cena(
         ("Todas as pistas de Graciero terminam no mesmo lugar: a casa de leilões do Leonel, uma mansão cercada de "
          "jardins que ninguém de fora atravessa.", {"image": jardim}),
         ("\"A culpa é do Leonel!\" O último grito do Gilo ainda acompanha vocês pela rua.",
@@ -229,6 +234,8 @@ def intro_casa(alerta):
         ("O mago não fala desde o cais. A irmã dele está em algum lugar daquela casa, e ninguém precisa dizer isso "
          "em voz alta.", {"heroi_no_grupo": "mage"}),
         *fim)
+    next(s for s in cena["slides"] if s["text"].startswith("O mago não fala"))["image"] = PASTA_HISTORIA + IMG_MAGO_CASA
+    return cena
 
 
 def intro_mansao(alerta):
@@ -237,15 +244,15 @@ def intro_mansao(alerta):
         ("A porta de serviço cede sem barulho. O jardim e os guardas caídos ficam para trás.",
          {"image": "elara_mansao_cozinha_entrada_fundos.png"}),
         ("Lá dentro o ar cheira a cera e dinheiro. Cortinas pesadas, ouro nas paredes, cadeiras arrumadas para o "
-         "próximo leilão. Nada ali parece esconder uma cela.", {"image": "elara_mansao_entrada_servico.png"}),
+         "próximo leilão. Nada ali parece esconder uma cela.", {"image": IMG_SALAO}),
         ("Mas, em algum ponto atrás das paredes, alguém chora baixo.",
          {"image": "elara_mansao_salao_leilao_choro.png"}),
         ("O mago para no meio do corredor. Ele conhece esse choro.",
          {"heroi_no_grupo": "mage", "image": "elara_mago_reconhece_choro_irma.png"}),
-        *(["Um sino toca duas vezes no andar de cima. A casa já sabe que vocês entraram."] if alerta else []))
+        *(["Um sino toca duas vezes no andar de cima. A casa já sabe que vocês entraram. E não vão deixar ninguém sair vivo."] if alerta else []))
 
 
-def outro_rota():
+def outro_rota(alerta=False):
     slides = []
     for texto, cond in SLIDES_FINAIS:
         slide = {"text": texto}
@@ -260,6 +267,10 @@ def outro_rota():
             if negar:
                 slide["negar"] = True
         slides.append(slide)
+    if not alerta:      # o autor trocou a última imagem só no final sem alerta
+        slides[-1]["image"] = PASTA_HISTORIA + IMG_OBSERVADOR
+    slides.append({"text": "E nenhuma boa ação passa despercebida, ou fica sem consequência.",
+                   "video": PASTA_HISTORIA + VIDEO_BARDO_CRISTAL, "requisito": _req(fato=F_AJUDOU)})
     return {"slides": slides}
 
 
@@ -269,14 +280,14 @@ def destinos():
     def perto(dx, dy):
         return round(min(100, max(0, base["x"] + dx)), 2), round(min(100, max(0, base["y"] + dy)), 2)
 
-    def destino(did, nome, dx, dy, etapas, requisito, renome, final=False, intro_etapa="", intros=None):
+    def destino(did, nome, dx, dy, etapas, requisito, renome, final=False, intro_etapa="", intros=None, alerta=False):
         x, y = perto(dx, dy)
         return {"id": did, "nome": nome, "x": x, "y": y, "fome": 1, "sede": 1,
                 "dungeons": [{"file": arq, "encadear": enc, "intro": intros[i] if intros else intro_etapa, "outro": ""}
                              for i, (arq, enc) in enumerate(etapas)],
                 "espera_retorno": {"modo": "fixa", "rodadas": 0, "dados": ""},
                 "oculto_ate_liberar": True, "so_na_cidade": True, "revisitavel": False, "ocultar_apos_concluir": True,
-                "outro_rota": outro_rota() if final else "", "requisito": requisito, "renome_recompensa": renome}
+                "outro_rota": outro_rota(alerta) if final else "", "requisito": requisito, "renome_recompensa": renome}
     return {
         "elara_graciero_beco": destino("elara_graciero_beco", "Os Becos de Graciero", -2.0, 2.0,
                                        [("elara_graciero_beco.json", False)], _req(fato=F_RUMO), 1),
@@ -301,7 +312,7 @@ def destinos():
         "elara_leonel_casa_alerta": destino("elara_leonel_casa_alerta", "A Casa de Leilões", 0.5, -2.5,
                                             [("elara_leonel_1_alerta.json", True), ("elara_leonel_2.json", False)],
                                             _req(fato=F_GILO_MORREU, tambem_fato=F_CAUTELOSO), 3, final=True,
-                                            intros=[intro_casa(True), intro_mansao(True)]),
+                                            intros=[intro_casa(True), intro_mansao(True)], alerta=True),
     }
 
 
