@@ -2743,7 +2743,7 @@ window.EDITOR_CUSTOM_MONSTERS = [
         "source_id": "tecnica_grito_guerra",
         "name": "Grito de Guerra",
         "icon": "✦",
-        "descricao": "Todos os aliados recebem +2 de movimento por 1 rodada.",
+        "descricao": "Todos os aliados vivos recebem +2 de movimento até o fim da rodada seguinte e +1 de iniciativa na próxima rodada.",
         "action_type": "acao",
         "monster_effect": "vantagem_combate",
         "guild_category": "tecnica",

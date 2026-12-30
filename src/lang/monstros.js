@@ -18,6 +18,10 @@ window.LANG_MONSTROS = {
     "en": "+1 to attack and +1 to saving throws against Goblin Dual-Wielder.",
     "pt": "+1 de ataque e +1 nos saves contra Goblin Dual."
   },
+  "cat.texto.1_de_ataque_e_1_nos_saves_contra_0a1ab7": {
+    "en": "+1 to attack and +1 to saving throws against Greater Organic Devourer.",
+    "pt": "+1 de ataque e +1 nos saves contra Devorador Orgânico Maior."
+  },
   "cat.texto.1_de_ataque_e_1_nos_saves_contra_112df7": {
     "en": "+1 to attack and +1 to saving throws against Human Skeleton.",
     "pt": "+1 de ataque e +1 nos saves contra Esqueleto Humano."
@@ -129,6 +133,10 @@ window.LANG_MONSTROS = {
   "cat.texto.1_de_ataque_e_1_nos_saves_contra_61a58c": {
     "en": "+1 to attack and +1 to saving throws against Ancient Vampire.",
     "pt": "+1 de ataque e +1 nos saves contra Vampiro Ancião."
+  },
+  "cat.texto.1_de_ataque_e_1_nos_saves_contra_6413ad": {
+    "en": "+1 to attack and +1 to saving throws against Greater Metal Devourer.",
+    "pt": "+1 de ataque e +1 nos saves contra Devorador de Metal Maior."
   },
   "cat.texto.1_de_ataque_e_1_nos_saves_contra_65fd92": {
     "en": "+1 to attack and +1 on saves against Rat.",
@@ -594,6 +602,10 @@ window.LANG_MONSTROS = {
     "en": "Acid",
     "pt": "Ácido"
   },
+  "cat.texto.acido_residual_7f3870": {
+    "en": "Residual Acid",
+    "pt": "Ácido Residual"
+  },
   "cat.texto.adaga_3be628": {
     "en": "Dagger",
     "pt": "Adaga"
@@ -638,6 +650,10 @@ window.LANG_MONSTROS = {
     "en": "A Grabbed target makes a Fortitude DC 19 save or is Swallowed; it takes 1d4 acid per turn.",
     "pt": "Alvo Preso testa Fortitude CD 19 ou é Engolido; sofre 1d4 de ácido por turno."
   },
+  "cat.texto.alvo_sem_armadura_1_dano_acido_p_823a23": {
+    "en": "Unarmored target: 1 acid damage per round for 2 rounds. Each hit adds a stack; there is no stack limit.",
+    "pt": "Alvo sem armadura: 1 dano ácido por rodada durante 2 rodadas. Cada acerto acrescenta uma pilha; não há limite de pilhas."
+  },
   "cat.texto.alvo_sem_armadura_1_dano_turno_p_3bbd3e": {
     "en": "Unarmored target: 1 damage/turn for 2 turns (stacks with each hit)",
     "pt": "Alvo sem armadura: 1 dano/turno por 2 turnos (acumula a cada acerto)"
@@ -673,6 +689,10 @@ window.LANG_MONSTROS = {
   "cat.texto.ao_acertar_a_mordida_alvo_testa_98faab": {
     "en": "When the bite hits, the target makes a Fortitude DC 10 save or contracts a mild disease",
     "pt": "Ao acertar a mordida, alvo testa Fortitude CD 10 ou contrai doença leve"
+  },
+  "cat.texto.ao_acertar_a_mordida_corrosiva_f_fecc99": {
+    "en": "When Corrosive Bite hits, Fortitude DC 16; on a failure, the target is held. Escape with Strength DC 16.",
+    "pt": "Ao acertar a Mordida Corrosiva, Fortitude CD 16; falha: fica preso. Escapa com Força CD 16."
   },
   "cat.texto.ao_acertar_a_mordida_fortitude_c_9a1569": {
     "en": "When the Bite hits, Fortitude DC 22 or be Grabbed and take 3d10+12 at the start of the Tyrant's turn.",
@@ -714,6 +734,10 @@ window.LANG_MONSTROS = {
     "en": "When Flame hits, there is a 25% chance to set the target on fire for 1d4 rounds.",
     "pt": "Ao acertar com Chama, tem 25% de chance de deixar o alvo em chamas por 1d4 rodadas."
   },
+  "cat.texto.ao_acertar_corroi_uma_peca_de_eq_fbaf70": {
+    "en": "On a hit, corrodes one piece of the target's organic equipment using the current corrosion rule.",
+    "pt": "Ao acertar, corrói uma peça de equipamento orgânico do alvo pela regra de corrosão atual."
+  },
   "cat.texto.ao_acertar_empurra_o_alvo_em_1_q_c28fec": {
     "en": "On hit, pushes the target 1 square.",
     "pt": "Ao acertar, empurra o alvo em 1 quadrado."
@@ -741,6 +765,10 @@ window.LANG_MONSTROS = {
   "cat.texto.ao_acertar_o_mesmo_alvo_na_rodad_1a6cf9": {
     "en": "Hitting the same target the following round deals +1d4 lightning.",
     "pt": "Ao acertar o mesmo alvo na rodada seguinte, causa +1d4 de eletricidade."
+  },
+  "cat.texto.ao_acertar_o_toque_corrosivo_for_429cd9": {
+    "en": "When Corrosive Touch hits, Fortitude DC 14; on a failure, the target is held. Escape with Strength DC 14.",
+    "pt": "Ao acertar o Toque Corrosivo, Fortitude CD 14; falha: fica preso. Escapa com Força CD 14."
   },
   "cat.texto.ao_acertar_prende_uma_criatura_m_2dd876": {
     "en": "On hit, traps a medium creature; the trapped creature takes 1d6 water per round and makes a STR DC 12 check to escape. Over Water/Deep Water, it takes +1d6 per round.",
@@ -1177,6 +1205,10 @@ window.LANG_MONSTROS = {
   "cat.texto.cada_inimigo_que_voce_mata_da_1_e16235": {
     "en": "Each enemy you kill grants +1 damage (up to +3). Every kill restarts the 10-round timer.",
     "pt": "Cada inimigo que você mata dá +1 de dano (até +3). Cada morte renova o prazo de 10 rodadas."
+  },
+  "cat.texto.cada_mordida_acertada_corroi_uma_13247c": {
+    "en": "Each bite that hits corrodes one equipped metal piece using the current corrosion rule.",
+    "pt": "Cada mordida acertada corrói uma peça metálica equipada pela regra atual de corrosão."
   },
   "cat.texto.cada_veneno_corpo_a_corpo_dura_6_0b0ef6": {
     "en": "Each melee poison application now lasts 6 successful hits instead of 3. One vial also coats up to 20 arrows or bolts instead of 10.",
@@ -1770,6 +1802,10 @@ window.LANG_MONSTROS = {
     "en": "Devour Metal",
     "pt": "Devorar Metal"
   },
+  "cat.texto.devorar_presa_a674aa": {
+    "en": "Devour Prey",
+    "pt": "Devorar Presa"
+  },
   "cat.texto.dilacerar_d83cb7": {
     "en": "Rend",
     "pt": "Dilacerar"
@@ -2298,9 +2334,21 @@ window.LANG_MONSTROS = {
     "en": "Overflowing Grace",
     "pt": "Graça Transbordante"
   },
+  "cat.texto.grito_de_furia_d8aac7": {
+    "en": "Fury Cry",
+    "pt": "Grito de Fúria"
+  },
   "cat.texto.grito_de_guerra_40b174": {
     "en": "War Cry",
     "pt": "Grito de Guerra"
+  },
+  "cat.texto.grito_de_vanguarda_cd4bca": {
+    "en": "Vanguard Cry",
+    "pt": "Grito de Vanguarda"
+  },
+  "cat.texto.grito_do_comandante_6e1ae0": {
+    "en": "Commander Cry",
+    "pt": "Grito do Comandante"
   },
   "cat.texto.guarda_maxima_a2f6c4": {
     "en": "Maximum Guard",
@@ -2494,9 +2542,17 @@ window.LANG_MONSTROS = {
     "en": "Lore: Metal Devourer",
     "pt": "Lenda: Devorador de Metal"
   },
+  "cat.texto.lenda_devorador_de_metal_maior_c89f88": {
+    "en": "Lore: Greater Metal Devourer",
+    "pt": "Lenda: Devorador de Metal Maior"
+  },
   "cat.texto.lenda_devorador_organico_bfdba3": {
     "en": "Lore: Organic Devourer",
     "pt": "Lenda: Devorador Orgânico"
+  },
+  "cat.texto.lenda_devorador_organico_maior_193d96": {
+    "en": "Lore: Greater Organic Devourer",
+    "pt": "Lenda: Devorador Orgânico Maior"
   },
   "cat.texto.lenda_dragao_anciao_97080a": {
     "en": "Lore: Ancient Dragon",
@@ -3058,6 +3114,10 @@ window.LANG_MONSTROS = {
     "en": "The Heroic Song's Resistance bonus rises from +1 to +2.",
     "pt": "O bônus de Resistência da Canção Heroica sobe de +1 para +2."
   },
+  "cat.texto.o_dano_acido_causado_pelo_devora_636de3": {
+    "en": "Acid damage dealt by the Devourer deals half that damage again at the turn of the following round. It adds to other damage on the target.",
+    "pt": "O dano ácido causado pelo Devorador causa metade do dano novamente na virada da rodada seguinte. Soma-se a outros danos do alvo."
+  },
   "cat.texto.o_dano_que_sobra_de_um_golpe_dev_cb7962": {
     "en": "Leftover damage from a lethal Devastating Blow (up to 15) is added to your next weapon hit, until the end of your next turn.",
     "pt": "O dano que sobra de um Golpe Devastador letal (até 15) entra no seu próximo ataque que acertar, até o fim do próximo turno."
@@ -3322,9 +3382,17 @@ window.LANG_MONSTROS = {
     "en": "When the Pincer hits, the target is Immobilized. Escape: Fortitude DC 16.",
     "pt": "Quando a Pinça acerta, o alvo fica Imobilizado. Escape: Fortitude CD 16."
   },
+  "cat.texto.quando_destroi_um_item_organico_acea8b": {
+    "en": "When it destroys an equipped organic item, it recovers 1d4 HP. If wounded, it also consumes a loose organic item as a free action when stepping on it, recovering 1d4 HP (up to its maximum); from the ground it consumes at most one item per round and leaves items intact at full HP.",
+    "pt": "Quando destrói um item orgânico equipado, recupera 1d4 PV. Se estiver ferido, também consome como ação livre um item orgânico solto ao pisar nele, recuperando 1d4 PV (limitado ao máximo); no chão, consome no máximo um item por rodada e deixa os itens intactos se estiver com PV cheio."
+  },
   "cat.texto.quando_destroi_um_item_organico_b08f9f": {
     "en": "When it destroys an organic item: recovers 1d4 HP",
     "pt": "Quando destrói um item orgânico: recupera 1d4 HP"
+  },
+  "cat.texto.quando_destroi_uma_peca_metalica_c8e886": {
+    "en": "When it destroys a metal piece, it recovers 1d6 HP.",
+    "pt": "Quando destrói uma peça metálica, recupera 1d6 PV."
   },
   "cat.texto.quando_dois_ou_mais_herois_o_ata_44b1fe": {
     "en": "When two or more heroes attack it, they all get +2 to attack against it.",
@@ -3574,6 +3642,10 @@ window.LANG_MONSTROS = {
     "en": "Removes poison, disease, curse or petrification from an adjacent ally.",
     "pt": "Remove veneno, doença, maldição ou petrificação de um aliado adjacente."
   },
+  "cat.texto.requer_furia_berserker_ii_e_ataq_e4a07b": {
+    "en": "Requires Berserker Rage II and Spinning Attack. Choose 1, 2 or 3 spins; costs 4/8/14 hunger and thirst and recharges in 6/8/10 rounds.",
+    "pt": "Requer Fúria Berserker II e Ataque Giratório. Escolha 1, 2 ou 3 giros; custa 4/8/14 de fome e sede e recarrega em 6/8/10 rodadas."
+  },
   "cat.texto.resistencia_a_cortante_1_dano_93e22e": {
     "en": "Resistance to slashing (-1 damage)",
     "pt": "Resistência a cortante (-1 dano)"
@@ -3670,6 +3742,10 @@ window.LANG_MONSTROS = {
     "en": "If it misses an attack: -2 AC until its next turn",
     "pt": "Se errar um ataque: -2 de CA até o próximo turno"
   },
+  "cat.texto.se_estiver_ferido_pode_consumir_39a02a": {
+    "en": "If wounded, it can consume a metal item from an adjacent chest on its turn or, as a free action, when stepping on a loose metal item on the ground. Recovers 1d6 HP, up to its maximum, and consumes at most one item per round. It does not consume metal at full HP.",
+    "pt": "Se estiver ferido, pode consumir um item metálico de um baú adjacente no seu turno ou, como ação livre, ao pisar num item metálico solto no chão. Recupera 1d6 PV, limitado ao máximo, e consome no máximo um item por rodada. Não consome metal estando com PV cheio."
+  },
   "cat.texto.se_houver_uma_presa_agarrada_e_a_83cfed": {
     "en": "If there is grabbed, adjacent prey, deals 1d10+4 automatic damage.",
     "pt": "Se houver uma presa agarrada e adjacente, causa 1d10+4 de dano automático."
@@ -3717,6 +3793,14 @@ window.LANG_MONSTROS = {
   "cat.texto.se_sofreu_dano_na_rodada_anterio_383747": {
     "en": "If it took damage the previous round: +1 damage, but -1 AC",
     "pt": "Se sofreu dano na rodada anterior: +1 de dano, mas -1 CA"
+  },
+  "cat.texto.se_uma_criatura_estiver_presa_po_6c7971": {
+    "en": "If a creature is held by this Devourer and adjacent, automatically deals 1d8+4 acid damage. Applies the acid, corrosion and residual damage effects of Corrosive Touch. Uses the main action.",
+    "pt": "Se uma criatura estiver presa por este Devorador e adjacente, causa automaticamente 1d8+4 de dano ácido. Aplica os efeitos de ácido, corrosão e dano residual do Toque Corrosivo. Usa a ação principal."
+  },
+  "cat.texto.se_uma_criatura_estiver_presa_po_ded48c": {
+    "en": "If a creature is held by this Devourer and adjacent, automatically deals 1d8 + Strength modifier physical damage and 1d8 acid. Half of the acid damage returns at the turn of the following round. Uses the main action.",
+    "pt": "Se uma criatura estiver presa por este Devorador e adjacente, causa automaticamente 1d8 + modificador de Força de dano físico e 1d8 de ácido. Metade do dano ácido volta na virada da rodada seguinte. Usa a ação principal."
   },
   "cat.texto.sede_de_batalha_32f632": {
     "en": "Battle Thirst",
@@ -3859,8 +3943,24 @@ window.LANG_MONSTROS = {
     "pt": "Todos os aliados atacam o alvo provocado com vantagem por 1 rodada."
   },
   "cat.texto.todos_os_aliados_recebem_2_de_mo_e0ef5e": {
-    "en": "All allies gain +2 movement for 1 round.",
-    "pt": "Todos os aliados recebem +2 de movimento por 1 rodada."
+    "en": "All living allies gain +2 movement through the following round and +1 initiative in the next round.",
+    "pt": "Todos os aliados vivos recebem +2 de movimento até o fim da rodada seguinte e +1 de iniciativa na próxima rodada."
+  },
+  "cat.texto.todos_os_aliados_vivos_recebem_1_5c9740": {
+    "en": "All living allies gain +1 movement and +2 initiative until the next round, plus +2 to attack and damage on their next basic attack.",
+    "pt": "Todos os aliados vivos recebem +1 de movimento e +2 de iniciativa até a próxima rodada, além de +2 no acerto e no dano do próximo ataque básico."
+  },
+  "cat.texto.todos_os_aliados_vivos_recebem_2_160ae1": {
+    "en": "All living allies gain +2 damage on their next basic attack that hits.",
+    "pt": "Todos os aliados vivos recebem +2 de dano no próximo ataque básico que acertar."
+  },
+  "cat.texto.todos_os_aliados_vivos_recebem_2_b8a5aa": {
+    "en": "All living allies gain +2 to attack on their next basic attack. The bonus is spent even if the attack misses.",
+    "pt": "Todos os aliados vivos recebem +2 no acerto do próximo ataque básico. O bônus é consumido mesmo se o ataque errar."
+  },
+  "cat.texto.todos_os_aliados_vivos_recebem_2_e09ad6": {
+    "en": "All living allies gain +2 movement until the end of the following round and +1 initiative in the next round.",
+    "pt": "Todos os aliados vivos recebem +2 de movimento até o fim da rodada seguinte e +1 de iniciativa na próxima rodada."
   },
   "cat.texto.todos_os_ataques_realizados_nest_3ac199": {
     "en": "All attacks made this turn get +2 damage.",

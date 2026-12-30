@@ -36,17 +36,45 @@ def hero(cls="warrior", tid=None, **kw):
 async def main():
     # [1] Catálogo
     print("\n[1] Catálogo — Recarga Curta")
-    for tid in ["tecnica_mira_perfeita","tecnica_espirito_indomavel","tecnica_grito_guerra","tecnica_pressa"]:
+    for tid in ["tecnica_mira_perfeita","tecnica_espirito_indomavel","tecnica_grito_guerra",
+                "tecnica_grito_vanguarda","tecnica_grito_furia","tecnica_grito_comandante","tecnica_pressa"]:
         it = S.guild_item(tid)
         check(f"existe {tid}", it is not None)
-        recarga_esperada = {"tecnica_mira_perfeita": 0, "tecnica_espirito_indomavel": 8}.get(tid, 3)
-        preco_esperado = 280 if tid == "tecnica_espirito_indomavel" else 100
+        recarga_esperada = {"tecnica_mira_perfeita": 0, "tecnica_espirito_indomavel": 8,
+                            "tecnica_grito_guerra": 4,
+                            "tecnica_grito_comandante": 8}.get(tid, 5 if tid.startswith("tecnica_grito_") else 3)
+        preco_esperado = (280 if tid == "tecnica_espirito_indomavel"
+                          else 200 if tid == "tecnica_grito_guerra" else
+                          300 if tid in ("tecnica_grito_vanguarda", "tecnica_grito_furia") else
+                          700 if tid == "tecnica_grito_comandante" else 100)
         check(f"{tid} recarga {recarga_esperada}", it and it["recarga_rodadas"] == recarga_esperada)
         check(f"{tid} preco {preco_esperado}", it and it["preco"] == preco_esperado)
         check(f"{tid} classe None", it and it["classe"] is None)
     check("pressa custa 4/4", S.guild_item("tecnica_pressa")["custo_fome"] == 4
           and S.guild_item("tecnica_pressa")["custo_sede"] == 4)
     check("mira custa 2/2", S.guild_item("tecnica_mira_perfeita")["custo_fome"] == 2)
+    grito = S.guild_item("tecnica_grito_guerra")
+    check("grito: custo 2/2 e +1 de iniciativa no catálogo",
+          grito["custo_fome"] == 2 and grito["custo_sede"] == 2
+          and grito["efeito"].get("bonus_iniciativa") == 1)
+    check("sangue frio: exige Mira Perfeita",
+          S.requisitos_guilda(S.guild_item("tecnica_sangue_frio")) == ["tecnica_mira_perfeita"])
+    check("golpe decisivo: inclui Sangue Frio entre os requisitos",
+          S.requisitos_guilda(S.guild_item("tecnica_golpe_decisivo")) == [
+              "tecnica_mira_perfeita", "brutalidade", "tecnica_pressao_constante", "tecnica_sangue_frio"])
+    for tid, chave in [("tecnica_grito_vanguarda", "bonus_acerto"),
+                       ("tecnica_grito_furia", "bonus_dano")]:
+        it = S.guild_item(tid)
+        check(f"{tid}: custo 3/3 e bônus +2", it["custo_fome"] == 3 and it["custo_sede"] == 3
+              and it["efeito"].get(chave) == 2)
+    comandante = S.guild_item("tecnica_grito_comandante")
+    check("comandante: exige os três gritos", S.requisitos_guilda(comandante) == [
+        "tecnica_grito_guerra", "tecnica_grito_vanguarda", "tecnica_grito_furia"])
+    check("comandante: bônus +1 movimento, +2 acerto/dano e +2 iniciativa",
+          comandante and comandante["efeito"].get("bonus_mov") == 1
+          and comandante["efeito"].get("bonus_acerto") == 2
+          and comandante["efeito"].get("bonus_dano") == 2
+          and comandante["efeito"].get("bonus_iniciativa") == 2)
 
     # [2] Pressa
     print("\n[2] Pressa")
@@ -69,7 +97,16 @@ async def main():
     await r.handle_usar_tecnica("h", "tecnica_grito_guerra")
     check("grito: usuário +2 movimento", p["moves_left"] == p["spd"] + 2)
     check("grito: aliado +2 movimento", ally["moves_left"] == ally["spd"] + 2)
+    check("grito: custo permanece 2/2", p["fome"] == 18 and p["sede"] == 18)
+    check("grito: recarga de 4 rodadas", r.tecnica_restante(p, "tecnica_grito_guerra") == 4)
     check("grito: buff transitório setado", p["mov_bonus_ate"] == r.round_num + 1)
+    check("grito: iniciativa temporária setada para a próxima rodada",
+          p.get("grito_iniciativa_ate") == r.round_num + 1
+          and p.get("grito_iniciativa_val") == 1)
+    check("grito: bônus de iniciativa aplicado ao valor calculado",
+          r.initiative_value(p) == r._initiative_attribute(p, "dex")
+          + S.mod(r._initiative_attribute(p, "int_"))
+          + int(p.get("initiative_bonus", 0) or 0) + 1)
     # O buff DEVE fluir pelo cálculo autoritativo de movimento (_moves_base),
     # que é o que roda no reset de início de turno (senão o buff é descartado).
     check("grito: _moves_base do aliado inclui +2", r._moves_base(ally) == ally["spd"] + 2)
@@ -80,6 +117,171 @@ async def main():
     r.round_num += 1   # 2 rodadas após ativar → expira
     check("grito: expira 2 rodadas após ativar", r._grito_mov_bonus(ally) == 0)
     check("grito: _moves_base volta ao spd após expirar", r._moves_base(ally) == ally["spd"])
+
+    # O bônus não altera a fila que já foi montada. Ele ordena o grupo na próxima
+    # remontagem e expira antes da seguinte.
+    print("\n[3b] Iniciativa do Grito de Guerra")
+    r = setup(); r.current_pid = lambda: "h"; r.round_num = 2
+    p = hero("warrior", "tecnica_grito_guerra", dex=10, int_=10, initiative_bonus=-1)
+    ally = make_player("a", "Ana", "cleric", 1)
+    ally.update({"alive": True, "pos": [1, 1], "dex": 10, "int_": 10, "initiative_bonus": -1})
+    r.players = {"h": p, "a": ally}; r.player_order = ["h", "a"]
+    r.monsters["m"] = {"id": "m", "hp": 10, "dex": 10, "int_": 10, "initiative_bonus": 0}
+    r._rebuild_initiative()
+    check("antes do grito, o monstro age antes dos heróis", r.initiative_order[0]["kind"] == "monster")
+    init_p_antes = r.initiative_value(p)
+    init_ally_antes = r.initiative_value(ally)
+    await r.handle_usar_tecnica("h", "tecnica_grito_guerra")
+    check("grito: ambos os heróis recebem +1 de iniciativa",
+          r.initiative_value(p) == init_p_antes + 1
+          and r.initiative_value(ally) == init_ally_antes + 1)
+    check("grito: fila atual permanece sem alteração", r.initiative_order[0]["kind"] == "monster")
+    r.round_num = 3
+    r._rebuild_initiative()
+    check("na próxima rodada, os heróis passam antes do monstro",
+          [entry["kind"] for entry in r.initiative_order[:2]] == ["player", "player"])
+    r.round_num = 4
+    r._rebuild_initiative()
+    check("na rodada seguinte, o bônus expira e o monstro volta à frente",
+          r.initiative_order[0]["kind"] == "monster")
+
+    r = setup(); r.current_pid = lambda: "h"
+    p = hero("warrior", "tecnica_grito_guerra"); r.players["h"] = p
+    amal = make_player("a", "Amaldiçoada", "cleric", 1)
+    amal.update({"alive": True, "pos": [1, 1], "moves_left": 4,
+                 "maldicoes": [{"id": "alma_quebrada", "aventuras": 0}]})
+    r.players["a"] = amal
+    await r.handle_usar_tecnica("h", "tecnica_grito_guerra")
+    check("Alma Quebrada bloqueia o movimento imediato do grito", amal["moves_left"] == 4)
+    check("Alma Quebrada bloqueia o bônus de iniciativa do grito",
+          r.initiative_value(amal) == r._initiative_attribute(amal, "dex")
+          + S.mod(r._initiative_attribute(amal, "int_"))
+          + int(amal.get("initiative_bonus", 0) or 0))
+
+    # [3c] Gritos de Vanguarda e Fúria
+    print("\n[3c] Gritos de Vanguarda e Fúria")
+    r = setup(); r.current_pid = lambda: "h"
+    p = hero("warrior", "tecnica_grito_vanguarda"); p["pos"] = [0,0]; r.players["h"] = p
+    ally = make_player("a", "Ana", "cleric", 1); ally.update({"alive":True,"pos":[1,0],"fome":20,"sede":20})
+    r.players["a"] = ally
+    dead = make_player("d", "Morta", "warrior", 2); dead.update({"alive":False,"pos":[2,0]}); r.players["d"] = dead
+    cursed = make_player("c", "Amaldiçoado", "warrior", 3)
+    cursed.update({"alive":True,"pos":[2,1],"maldicoes":[{"id":"alma_quebrada","aventuras":0}]})
+    r.players["c"] = cursed
+    f0, s0 = p["fome"], p["sede"]
+    await r.handle_usar_tecnica("h", "tecnica_grito_vanguarda")
+    check("vanguarda: caster e aliado recebem +2 no acerto pendente",
+          p.get("grito_vanguarda_pendente") == 2 and ally.get("grito_vanguarda_pendente") == 2)
+    check("vanguarda: mortos e Alma Quebrada não recebem bônus",
+          not dead.get("grito_vanguarda_pendente") and not cursed.get("grito_vanguarda_pendente"))
+    check("vanguarda: custo e recarga", (p["fome"],p["sede"]) == (f0-3,s0-3)
+          and r.tecnica_restante(p,"tecnica_grito_vanguarda") == 5)
+
+    def _mk_grito_attack(tid="tecnica_grito_vanguarda", hit=True):
+        rr = setup(); rr.current_pid = lambda: "h"; rr._is_turn = lambda pid: True
+        hh = hero("warrior", tid); hh["pos"]=[0,0]
+        hh["weapon"]={"id":"machado_basico","name":"Machado","die":"1d6","stat":"str_"}
+        hh["grito_vanguarda_pendente"] = 2 if tid in ("tecnica_grito_vanguarda", "tecnica_grito_comandante") else 0
+        hh["grito_furia_pendente"] = 2 if tid in ("tecnica_grito_furia", "tecnica_grito_comandante") else 0
+        rr.players["h"] = hh
+        mob={"id":"m1","name":"Alvo","nome":"Alvo","pos":[0,1],"hp":30,"max_hp":30,"ac":10,"ca":10}
+        rr.monsters={"m1":mob}; rr._tem_linha_de_visao=lambda *a,**k:True
+        seen={}
+        rr._rolar_ataque=lambda atk, ac, v=False, d=False, atacante=None: (seen.setdefault("atk",atk) is None, 5, 8, False, 3) # replaced below
+        def roller(atk,ac,v=False,d=False,atacante=None): seen["atk"]=atk; return (hit, 12 if hit else 2, atk+1, False, 3)
+        rr._rolar_ataque=roller
+        rr._monster_dies=lambda *a,**k: None
+        return rr,hh,mob,seen
+    rr, hh, mob, seen = _mk_grito_attack()
+    mods = rr._modificadores_ataque_heroi(hh,mob,mob["pos"],None)
+    check("vanguarda: prévia de acerto inclui +2", mods["eff_atk"] >= 2)
+    await rr.handle_attack("h","m1")
+    check("vanguarda: rolagem real usa bônus +2", seen.get("atk",0) >= 2)
+    check("vanguarda: bônus consumido no ataque válido", hh.get("grito_vanguarda_pendente",0) == 0)
+
+    rr, hh, mob, seen = _mk_grito_attack("tecnica_grito_furia", hit=True)
+    # Isola o bônus fixo comparando com a mesma rolagem e o mesmo dado.
+    import server as _server
+    _server.roll_dice = lambda expr: 3
+    hp0=mob["hp"]
+    await rr.handle_attack("h","m1")
+    dano_com_furia = hp0-mob["hp"]
+    rr_base, hh_base, mob_base, _ = _mk_grito_attack("tecnica_grito_furia", hit=True)
+    hh_base["grito_furia_pendente"] = 0
+    hp_base = mob_base["hp"]
+    await rr_base.handle_attack("h","m1")
+    check("fúria: exatamente +2 de dano e consumido ao acertar", dano_com_furia == hp_base-mob_base["hp"]+2
+          and hh.get("grito_furia_pendente",0) == 0)
+    rr, hh, mob, seen = _mk_grito_attack("tecnica_grito_furia", hit=False)
+    await rr.handle_attack("h","m1")
+    check("fúria: tentativa real que erra consome o próximo ataque", hh.get("grito_furia_pendente",0) == 0)
+    rr, hh, mob, seen = _mk_grito_attack()
+    mob["pos"] = [0,5]
+    await rr.handle_attack("h","m1")
+    check("grito: alvo fora de alcance não consome bônus", hh.get("grito_vanguarda_pendente") == 2)
+
+    # Os dois campos são independentes e, juntos, entram no mesmo ataque.
+    rr, hh, mob, seen = _mk_grito_attack()
+    hh["grito_furia_pendente"] = 2
+    hp0 = mob["hp"]
+    await rr.handle_attack("h","m1")
+    check("gritos: Vanguarda e Fúria combinam no mesmo ataque", seen.get("atk",0) >= 2
+          and hp0-mob["hp"] >= 2 and hh.get("grito_vanguarda_pendente",0) == 0
+          and hh.get("grito_furia_pendente",0) == 0)
+
+    r = setup(); r.current_pid = lambda: "h"; r.round_num = 4
+    p = hero("warrior", "tecnica_grito_comandante"); p["moves_left"] = p["spd"]
+    r.players["h"] = p
+    ally = make_player("a", "Ana", "cleric", 1)
+    ally.update({"alive":True,"pos":[1,0],"fome":20,"sede":20,"moves_left":ally["spd"]})
+    r.players["a"] = ally
+    cursed = make_player("c", "Amaldiçoado", "warrior", 3)
+    cursed.update({"alive":True,"pos":[2,1],"maldicoes":[{"id":"alma_quebrada","aventuras":0}]})
+    r.players["c"] = cursed
+    init0 = r.initiative_value(p); f0, s0 = p["fome"], p["sede"]
+    await r.handle_usar_tecnica("h", "tecnica_grito_comandante")
+    check("comandante: aplica +1 movimento imediato e temporário ao grupo",
+          p["moves_left"] == p["spd"]+1 and r._grito_mov_bonus(p) == 1
+          and r._grito_mov_bonus(ally) == 1)
+    check("comandante: aplica +2 de iniciativa ao grupo",
+          r.initiative_value(p) == init0+2 and r.initiative_value(ally) == r._initiative_attribute(ally,"dex")
+          + S.mod(r._initiative_attribute(ally,"int_")) + int(ally.get("initiative_bonus",0) or 0)+2)
+    check("comandante: prepara acerto/dano, custo 5/5 e recarga 8",
+          p["grito_vanguarda_pendente"] == 2 and p["grito_furia_pendente"] == 2
+          and p["fome"] == f0-5 and p["sede"] == s0-5
+          and r.tecnica_restante(p,"tecnica_grito_comandante") == 8)
+    check("comandante: Alma Quebrada não recebe nenhum efeito",
+          not cursed.get("grito_comandante_mov_val")
+          and not cursed.get("grito_comandante_iniciativa_val")
+          and not cursed.get("grito_vanguarda_pendente") and not cursed.get("grito_furia_pendente"))
+    # Grito de Guerra e Comandante usam campos distintos, então seus bônus se somam
+    # sem um sobrescrever a duração ou o valor do outro.
+    ally["guild_owned"]["tecnicas"].append("tecnica_grito_guerra")
+    ally["guild_equip"]["tecnica"] = "tecnica_grito_guerra"
+    r.current_pid = lambda: "a"
+    await r.handle_usar_tecnica("a", "tecnica_grito_guerra")
+    check("comandante + guerra: movimento e iniciativa independentes somam",
+          r._grito_mov_bonus(p) == 3 and r.initiative_value(p) == init0+3)
+    r.round_num += 2
+    check("comandante: movimento e iniciativa expiram após a próxima rodada",
+          r._grito_mov_bonus(p) == 0 and r.initiative_value(p) == init0)
+    rr, hh, mob, seen = _mk_grito_attack("tecnica_grito_comandante", hit=True)
+    hp0 = mob["hp"]
+    await rr.handle_attack("h", "m1")
+    check("comandante: o próximo ataque consome os bônus de acerto e dano",
+          seen.get("atk",0) >= 2 and hp0-mob["hp"] >= 2
+          and hh["grito_vanguarda_pendente"] == 0 and hh["grito_furia_pendente"] == 0)
+    rbuy = setup("city"); buyer = hero("warrior"); buyer["gold"] = 1000
+    rbuy.players["h"] = buyer; rbuy._persistir_guilda = lambda *a, **k: None
+    rbuy.push_state_or_city = lambda *a, **k: asyncio.sleep(0)
+    await rbuy.handle_guild_buy("h", "tecnica_grito_comandante")
+    check("compra: bloqueia Comandante sem os requisitos e não cobra ouro",
+          "tecnica_grito_comandante" not in buyer["guild_owned"]["tecnicas"]
+          and buyer["gold"] == 1000)
+    buyer["guild_owned"]["tecnicas"] = ["tecnica_grito_guerra", "tecnica_grito_vanguarda", "tecnica_grito_furia"]
+    await rbuy.handle_guild_buy("h", "tecnica_grito_comandante")
+    check("compra: libera Comandante quando os três gritos estão comprados",
+          "tecnica_grito_comandante" in buyer["guild_owned"]["tecnicas"] and buyer["gold"] == 300)
 
     # [4] Espírito Indomável
     print("\n[4] Espírito Indomável")
@@ -135,6 +337,22 @@ async def main():
     rr2, hh2, cap2 = _mk_attack_room(None)    # machado (corpo a corpo)
     await rr2.handle_attack("h", "m1")
     check("mira: flag NÃO consumida no corpo a corpo", hh2.get("tecnica_mira_perfeita") is True)
+    rbuy = setup("city"); buyer = hero("warrior"); buyer["gold"] = 2000
+    rbuy.players["h"] = buyer; rbuy._persistir_guilda = lambda *a, **k: None
+    rbuy.push_state_or_city = lambda *a, **k: asyncio.sleep(0)
+    buyer["guild_owned"]["tecnicas"] = ["tecnica_mira_perfeita", "brutalidade", "tecnica_pressao_constante"]
+    await rbuy.handle_guild_buy("h", "tecnica_golpe_decisivo")
+    check("compra: Golpe Decisivo bloqueado sem Sangue Frio e sem cobrança",
+          "tecnica_golpe_decisivo" not in buyer["guild_owned"]["tecnicas"] and buyer["gold"] == 2000)
+    buyer["guild_owned"]["tecnicas"].remove("tecnica_mira_perfeita")
+    await rbuy.handle_guild_buy("h", "tecnica_sangue_frio")
+    check("compra: Sangue Frio bloqueado sem Mira Perfeita",
+          "tecnica_sangue_frio" not in buyer["guild_owned"]["tecnicas"] and buyer["gold"] == 2000)
+    buyer["guild_owned"]["tecnicas"].append("tecnica_mira_perfeita")
+    await rbuy.handle_guild_buy("h", "tecnica_sangue_frio")
+    await rbuy.handle_guild_buy("h", "tecnica_golpe_decisivo")
+    check("compra: Golpe Decisivo libera com todos os requisitos",
+          "tecnica_golpe_decisivo" in buyer["guild_owned"]["tecnicas"])
 
     # [6] Catálogo — Recarga Média (2b)
     print("\n[6] Catálogo — Recarga Média")
@@ -198,6 +416,18 @@ async def main():
     import random as _rnd2; _rnd2.seed(5)
     r = setup(); r.current_pid = lambda: "h"; r.round_num = 1
     p = hero("warrior", "tecnica_passo_fantasma"); p["moves_left"] = p["spd"]; r.players["h"] = p
+    check("passo: catalogado como evolução de Pressa",
+          S.requisitos_guilda(S.guild_item("tecnica_passo_fantasma")) == ["tecnica_pressa"])
+    rbuy = setup("city"); buyer = hero("warrior"); buyer["gold"] = 1000
+    rbuy.players["h"] = buyer; rbuy._persistir_guilda = lambda *a, **k: None
+    rbuy.push_state_or_city = lambda *a, **k: asyncio.sleep(0)
+    await rbuy.handle_guild_buy("h", "tecnica_passo_fantasma")
+    check("compra: Passo Fantasma bloqueado sem Pressa e sem cobrança",
+          "tecnica_passo_fantasma" not in buyer["guild_owned"]["tecnicas"] and buyer["gold"] == 1000)
+    buyer["guild_owned"]["tecnicas"].append("tecnica_pressa")
+    await rbuy.handle_guild_buy("h", "tecnica_passo_fantasma")
+    check("compra: Passo Fantasma liberado com Pressa",
+          "tecnica_passo_fantasma" in buyer["guild_owned"]["tecnicas"] and buyer["gold"] == 820)
     await r.handle_usar_tecnica("h", "tecnica_passo_fantasma")
     check("passo: +2 movimento imediato", p["moves_left"] == p["spd"] + 2)
     check("passo: buff de mov transitório", p["mov_bonus_ate"] == r.round_num + 1 and p.get("mov_bonus_val") == 2)
@@ -344,6 +574,19 @@ async def main():
     check("oportunidade custo 6/6", it and it["custo_fome"] == 6 and it["custo_sede"] == 6)
     check("oportunidade classe None", it and it["classe"] is None)
     check("oportunidade exige alvo aliado", it and it.get("alvo") == "aliado")
+    check("oportunidade exige ataque coordenado e tatica defensiva",
+          it and S.requisitos_guilda(it) == ["tecnica_ataque_coordenado", "tecnica_tatica_defensiva"])
+    rbuy = setup("city"); buyer = hero("warrior"); buyer["gold"] = 1000
+    rbuy.players["h"] = buyer; rbuy._persistir_guilda = lambda *a, **k: None
+    rbuy.push_state_or_city = lambda *a, **k: asyncio.sleep(0)
+    buyer["guild_owned"]["tecnicas"] = ["tecnica_ataque_coordenado"]
+    await rbuy.handle_guild_buy("h", "tecnica_oportunidade")
+    check("compra: Oportunidade bloqueada sem Tática Defensiva e sem cobrança",
+          "tecnica_oportunidade" not in buyer["guild_owned"]["tecnicas"] and buyer["gold"] == 1000)
+    buyer["guild_owned"]["tecnicas"].append("tecnica_tatica_defensiva")
+    await rbuy.handle_guild_buy("h", "tecnica_oportunidade")
+    check("compra: Oportunidade liberada com os dois pré-requisitos",
+          "tecnica_oportunidade" in buyer["guild_owned"]["tecnicas"] and buyer["gold"] == 650)
     p_tmpl = hero("warrior")
     check("template: oportunidade_credito default False", p_tmpl["oportunidade_credito"] is False)
     check("template: oportunidade_round default 0", p_tmpl["oportunidade_round"] == 0)
@@ -511,9 +754,21 @@ async def main():
         check(f"{tid} preco {preco}", it and it["preco"] == preco)
         check(f"{tid} custo {cf}/{cf}", it and it["custo_fome"] == cf and it["custo_sede"] == cf)
         check(f"{tid} classe None", it and it["classe"] is None)
+    check("instinto exige Sorte",
+          S.requisitos_guilda(S.guild_item("tecnica_instinto_sobrevivencia")) == ["tecnica_sorte"])
 
     # [24] Instinto de Sobrevivência
     print("\n[24] Instinto de Sobrevivência")
+    rbuy = setup("city"); buyer = hero("warrior"); buyer["gold"] = 2000
+    rbuy.players["h"] = buyer; rbuy._persistir_guilda = lambda *a, **k: None
+    rbuy.push_state_or_city = lambda *a, **k: asyncio.sleep(0)
+    await rbuy.handle_guild_buy("h", "tecnica_instinto_sobrevivencia")
+    check("compra: Instinto bloqueado sem Sorte e sem cobrança",
+          "tecnica_instinto_sobrevivencia" not in buyer["guild_owned"]["tecnicas"] and buyer["gold"] == 2000)
+    buyer["guild_owned"]["tecnicas"].append("tecnica_sorte")
+    await rbuy.handle_guild_buy("h", "tecnica_instinto_sobrevivencia")
+    check("compra: Instinto liberado com Sorte",
+          "tecnica_instinto_sobrevivencia" in buyer["guild_owned"]["tecnicas"] and buyer["gold"] == 1650)
     r = setup(); r.current_pid = lambda: "h"; r.round_num = 5
     p = hero("warrior", "tecnica_instinto_sobrevivencia"); p["hp"] = 10; p["alive"] = True
     r.players["h"] = p

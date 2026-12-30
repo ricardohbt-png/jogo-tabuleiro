@@ -148,6 +148,66 @@ e = desenho('tec_redemoinho', ['tecnica_giro', 'tec_redemoinho']);
 check('comprada aparece como possuída', e.fila.includes('is-comprada') && e.det.includes('ui.guilda.possuido'));
 check('as duas árvores (Guilda e H) trazem a fileira', (src.match(/_guildExclusivasHtml\(/g) || []).length >= 3);
 
+console.log('\n[8b] Redemoinho no ramo de Fúria e requisito externo');
+const warriorCatalog = [
+  { id: 'guerreiro_combinar_2', classe: 'warrior', categoria: 'especializacao', requer: null,
+    preco: 150, nome: 'Combinar Duas', desc: 'Arma duas habilidades.' },
+  { id: 'guerreiro_furia_3', classe: 'warrior', categoria: 'especializacao', requer: 'guerreiro_combinar_2',
+    preco: 200, nome: 'Fúria Berserker II', desc: 'Aprimora Fúria Berserker.' },
+  { id: 'brutalidade', classe: null, categoria: 'tecnica', requer: null,
+    preco: 120, nome: 'Brutalidade', desc: '+2 dano.' },
+  { id: 'tecnica_ataque_giratorio', classe: null, categoria: 'tecnica', requer: 'brutalidade',
+    preco: 220, nome: 'Ataque Giratório', desc: 'Ataca ao redor.' },
+  { id: 'tecnica_redemoinho_morte', classe: 'warrior', categoria: 'tecnica', requer: 'guerreiro_furia_3',
+    requer_tambem: 'tecnica_ataque_giratorio', preco: 350, nome: 'Redemoinho da Morte', desc: 'Giros devastadores.' },
+];
+const warriorTree = A.montar(warriorCatalog, 'warrior');
+const warriorFuryCol = warriorTree.colunas.find(c => c.nos.some(n => n.id === 'guerreiro_furia_3'));
+const warriorLine = (id) => warriorFuryCol?.nos.find(n => n.id === id)?.linha;
+check('Redemoinho é descendente de Fúria Berserker II na árvore do Guerreiro',
+  warriorLine('guerreiro_furia_3') === 2 && warriorLine('tecnica_redemoinho_morte') === 3);
+check('Redemoinho não duplica como cartão avulso de técnica exclusiva',
+  !A.montarExclusivas(warriorCatalog, 'warrior').fora.some(i => i.id === 'tecnica_redemoinho_morte'));
+const guerreiroDesenho = owned => {
+  const api = executar(src, ['_guildAcao', '_guildArvoreHtml', '_guildRodape', '_guildDetalheHtml'], {
+    window: { ArvoreHabilidades: A }, _GUILD_COL: 104, _GUILD_LIN: 124, _GUILD_TOPO: 46,
+    _guildSel: 'tecnica_redemoinho_morte', t: (k, p) => k + (p ? JSON.stringify(p) : ''),
+    _esc: String, _rotulo: id => id, abilityIconHtml: () => '', _ouroDisponivelCidade: () => 2000,
+    GS: { guildCatalogFor: () => warriorCatalog },
+  }).api;
+  const me = { class_id: 'warrior', level: 5 };
+  return { api, html: api._guildArvoreHtml(warriorTree, warriorCatalog, owned, me), me };
+};
+let warriorOwned = { especializacoes: ['guerreiro_combinar_2', 'guerreiro_furia_3'], tecnicas: ['brutalidade'] };
+let warriorRender = guerreiroDesenho(warriorOwned);
+let warriorHtml = warriorRender.html;
+check('Ataque Giratório aparece como requisito externo bloqueado dentro do nó',
+  /guild-no-extra-req[\s\S]*Ataque Giratório/.test(warriorHtml) && /data-guild-no="tecnica_redemoinho_morte"/.test(warriorHtml));
+check('botão de compra considera Fúria II comprada em especializações',
+  warriorRender.api._guildAcao(warriorCatalog[4], warriorOwned, warriorRender.me).includes('ui.guilda.requer'));
+const warriorFuriaMissing = { especializacoes: ['guerreiro_combinar_2'], tecnicas: ['brutalidade', 'tecnica_ataque_giratorio'] };
+const warriorFuriaMissingHtml = guerreiroDesenho(warriorFuriaMissing).html;
+check('Redemoinho continua bloqueado quando falta Fúria II mesmo com Ataque Giratório',
+  /is-bloqueada[^>]*data-guild-no="tecnica_redemoinho_morte"/.test(warriorFuriaMissingHtml));
+warriorOwned.tecnicas.push('tecnica_ataque_giratorio');
+warriorRender = guerreiroDesenho(warriorOwned);
+warriorHtml = warriorRender.html;
+check('o requisito externo muda para concluído depois da compra na aba Técnicas',
+  /guild-no-extra-req is-comprado/.test(warriorHtml) && /✓ Ataque Giratório/.test(warriorHtml));
+check('Redemoinho libera compra somente com Fúria II e Ataque Giratório',
+  /is-disponivel[^>]*data-guild-no="tecnica_redemoinho_morte"/.test(warriorHtml));
+check('botão libera compra quando os dois requisitos estão em categorias diferentes',
+  warriorRender.api._guildAcao(warriorCatalog[4], warriorOwned, warriorRender.me).includes('class="guild-buy"'));
+const redemoinhoDetalhe = warriorRender.api._guildDetalheHtml(warriorCatalog,
+  { especializacoes: [], tecnicas: [] }, warriorRender.me,
+  'tecnica_redemoinho_morte');
+check('detalhe lista os dois requisitos e o caminho completo de compras',
+  redemoinhoDetalhe.includes('Fúria Berserker II') && redemoinhoDetalhe.includes('Ataque Giratório')
+  && redemoinhoDetalhe.includes('ui.arvore.caminho{"ouro":1040}'));
+const warriorFuriaFamily = A.familias(warriorCatalog, 'warrior', ['guerreiro_furia_3', 'tecnica_redemoinho_morte']);
+check('Redemoinho não aparece como melhoria equipada de Fúria Berserker no menu H',
+  warriorFuriaFamily.get('furia_berserker').map(i => i.id).join() === 'guerreiro_furia_3');
+
 console.log('\n[9] Sem repetir entre abas, e Guarda Máxima com arte');
 const tecnicas = A.montarTecnicas(comTec);
 const naAba = [...tecnicas.colunas.flatMap(c => c.nos.map(n => n.id)), ...tecnicas.fora.map(x => x.id)];

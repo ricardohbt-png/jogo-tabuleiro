@@ -22,13 +22,25 @@
   // isso ocupa a coluna do meio entre duas sem título.
   const TECNICAS = [
     col('movimento', ['tecnica_pressa', 'tecnica_investida']),
+    // Passo Fantasma e Investida são ramos irmãos de Pressa, lado a lado.
+    col('mobilidade', ['tecnica_passo_fantasma']),
     col('defesa', ['tecnica_defesa_impecavel', 'tecnica_contra_ataque']),
     col('aliados', ['tecnica_ataque_coordenado', 'tecnica_oportunidade']),
+    // Oportunidade reúne os ramos de coordenação e proteção do grupo.
+    col('tatica', ['tecnica_tatica_defensiva']),
     col('mente', ['tecnica_resistencia_absoluta', 'tecnica_espirito_indomavel']),
-    col('sobrevivencia', ['tecnica_instinto_sobrevivencia', 'tecnica_ultimo_esforco']),
-    { ...col('golpe_mira', ['tecnica_mira_perfeita']), semTitulo: true },
+    // Sorte abre o ramo de sobrevivência; Instinto segue abaixo dela.
+    col('sobrevivencia', ['tecnica_sorte', 'tecnica_instinto_sobrevivencia', 'tecnica_ultimo_esforco']),
+    { ...col('golpe_mira', ['tecnica_mira_perfeita', 'tecnica_sangue_frio']), semTitulo: true },
     col('golpe_tecnica', ['brutalidade', 'tecnica_golpe_decisivo']),
+    // Ataque Giratório é um ramo irmão de Golpe Decisivo, ambos partem de Brutalidade.
+    col('giro', ['tecnica_ataque_giratorio']),
     { ...col('golpe_pressao', ['tecnica_pressao_constante']), semTitulo: true },
+    // Coloque os gritos ao fim para preservar Mira Perfeita e os ramos de golpe
+    // na região inicial visível da grade. O Comandante continua ligado aos três.
+    col('grito_guerra', ['tecnica_grito_guerra', 'tecnica_grito_comandante']),
+    col('grito_vanguarda', ['tecnica_grito_vanguarda']),
+    col('grito_furia', ['tecnica_grito_furia']),
   ];
 
   // Cadeias entre as técnicas exclusivas de classe; as demais ficam avulsas.
@@ -41,7 +53,7 @@
       col('combate', ['guerreiro_combinar_2', 'guerreiro_mestre_combate']),
       col('mira', ['guerreiro_mira_3'], true),
       col('golpe', ['guerreiro_golpe_3', 'guerreiro_impeto_carrasco'], true),
-      col('furia', ['guerreiro_furia_3'], true),
+    col('furia', ['guerreiro_furia_3', 'tecnica_redemoinho_morte'], true),
       col('calor', ['guerreiro_calor_batalha', 'guerreiro_calor_batalha_2']),
       col('sede', ['guerreiro_sede_batalha', 'guerreiro_sede_batalha_2']),
       col('triunfo', ['guerreiro_triunfo']),
@@ -130,7 +142,7 @@
       const habilidade = HABILIDADE_DA_COLUNA[c.id];
       if (!habilidade) continue;
       for (const id of c.ids) {
-        if (!por[id] || !tem.includes(id)) continue;
+        if (!por[id] || por[id].categoria !== 'especializacao' || !tem.includes(id)) continue;
         if (!mapa.has(habilidade)) mapa.set(habilidade, []);
         mapa.get(habilidade).push(por[id]);
       }
@@ -171,15 +183,22 @@
     return d;
   }
 
-  // classe = null monta a árvore geral.
+  // classe = null monta a árvore geral. Colunas de classe também podem receber
+  // uma técnica declarada ali para continuar um ramo de especialização.
   function montar(catalogo, classe) {
     const por = indice(catalogo);
-    const daArvore = catalogo.filter(i => i.categoria === 'especializacao'
-      && (classe ? i.classe === classe : !i.classe) && !colecao(i));
+    const fontes = classe ? CLASSES[classe] || [] : GERAIS;
+    const idsDeclarados = new Set(fontes.flatMap(c => c.ids));
+    const daArvore = catalogo.filter(i => {
+      if (colecao(i)) return false;
+      if (i.categoria === 'especializacao') return classe ? i.classe === classe : !i.classe;
+      // Algumas técnicas de classe podem continuar uma especialização na mesma árvore.
+      return !!classe && i.categoria === 'tecnica' && i.classe === classe && idsDeclarados.has(i.id);
+    });
     const ids = new Set(daArvore.map(i => i.id));
     const postos = new Set();
     const colunas = [];
-    for (const c of (classe ? CLASSES[classe] || [] : GERAIS)) {
+    for (const c of fontes) {
       const nos = c.ids.filter(id => ids.has(id)).map(id => {
         postos.add(id);
         return { id, linha: profundidade(por, id) };
@@ -204,7 +223,8 @@
       if (nos.length) colunas.push({ id: c.id, semTitulo: c.semTitulo, nos });
     }
     const fora = todas.filter(i => !postos.has(i.id))
-      .sort((a, b) => (a.recarga_rodadas || 0) - (b.recarga_rodadas || 0) || String(a.nome).localeCompare(String(b.nome)));
+      .sort((a, b) => (a.recarga_rodadas || 0) - (b.recarga_rodadas || 0)
+        || String(a.nome).localeCompare(String(b.nome)));
     return { colunas, fora };
   }
 
@@ -224,9 +244,11 @@
     return { colunas, fora: todas.filter(i => !postos.has(i.id)) };
   }
 
-  // Técnicas que só esta classe compra (a árvore só tem especializações).
+  // Técnicas da classe que não foram colocadas numa ramificação principal.
   function exclusivas(catalogo, classe) {
-    return catalogo.filter(i => i.categoria === 'tecnica' && i.classe && [].concat(i.classe).includes(classe))
+    const idsNaArvorePrincipal = new Set((CLASSES[classe] || []).flatMap(c => c.ids));
+    return catalogo.filter(i => i.categoria === 'tecnica' && i.classe
+      && [].concat(i.classe).includes(classe) && !idsNaArvorePrincipal.has(i.id))
       .sort((a, b) => (a.recarga_rodadas || 0) - (b.recarga_rodadas || 0) || String(a.nome).localeCompare(String(b.nome)));
   }
 

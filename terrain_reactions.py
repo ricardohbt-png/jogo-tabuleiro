@@ -15,7 +15,8 @@ import traceback
 RX_FIRE = "fire"
 RX_COLD = "cold"
 RX_LIGHTNING = "lightning"
-RX_ELEMENTOS = (RX_FIRE, RX_COLD, RX_LIGHTNING)
+RX_EXPLOSION = "explosion"
+RX_ELEMENTOS = (RX_FIRE, RX_COLD, RX_LIGHTNING, RX_EXPLOSION)
 
 RX_PROFUNDIDADE_MAX = 2
 RX_CHOQUE_RAIO = 6
@@ -83,6 +84,12 @@ FONTES_COM_REGISTRO = {
     "_execute_one_monster_attack_impl": RX_FIRE,
     "_elemental_raio_atacar": RX_LIGHTNING,
     "_linha_eletrica": RX_LIGHTNING,
+    "_explosao_municao_acertada": RX_EXPLOSION,
+    "_juizo_solar": RX_EXPLOSION,
+    "_explosao_elemental": RX_EXPLOSION,
+    "_morte_explosiva": RX_EXPLOSION,
+    "_usar_explosao_vapor": RX_EXPLOSION,
+    "_aplicar_armadilha_area": RX_EXPLOSION,
 }
 
 # Tabela de dados: elemento × estado da casa → efeito (nome do método).
@@ -91,9 +98,16 @@ REACOES = [
     {"id": "choque_na_poca",  "elemento": RX_LIGHTNING, "estado": "agua",      "efeito": "_rx_choque",          "ativa": True},
     {"id": "incendiar_piche", "elemento": RX_FIRE,      "estado": "piche",     "efeito": "_rx_incendiar_piche", "ativa": True},
     {"id": "explodir_barril_piche", "elemento": RX_FIRE, "estado": "barril_piche", "efeito": "_rx_explodir_barril_piche", "ativa": True},
+    {"id": "explosao_detonar_barril_piche", "elemento": RX_EXPLOSION, "estado": "barril_piche_exposto", "efeito": "_rx_explodir_barril_piche_por_explosao", "ativa": True},
+    {"id": "relampago_detonar_barril_piche", "elemento": RX_LIGHTNING, "estado": "barril_piche_exposto", "efeito": "_rx_explodir_barril_piche_por_raio", "ativa": True},
     {"id": "explodir_barril_polvora", "elemento": RX_FIRE, "estado": "barril_polvora", "efeito": "_rx_explodir_barril_polvora", "ativa": True},
+    {"id": "explosao_detonar_barril_polvora", "elemento": RX_EXPLOSION, "estado": "barril_polvora_exposto", "efeito": "_rx_explodir_barril_polvora_por_explosao", "ativa": True},
+    {"id": "relampago_detonar_barril_polvora", "elemento": RX_LIGHTNING, "estado": "barril_polvora_exposto", "efeito": "_rx_explodir_barril_polvora_por_raio", "ativa": True},
     {"id": "explodir_mesa_quimica", "elemento": RX_FIRE, "estado": "mesa_quimica", "efeito": "_rx_explodir_mesa_quimica", "ativa": True},
+    {"id": "explosao_detonar_mesa_quimica", "elemento": RX_EXPLOSION, "estado": "mesa_quimica_exposta", "efeito": "_rx_explodir_mesa_quimica_por_explosao", "ativa": True},
     {"id": "explodir_barril_destilado", "elemento": RX_FIRE, "estado": "barril_destilado", "efeito": "_rx_explodir_barril_destilado", "ativa": True},
+    {"id": "explosao_detonar_barril_destilado", "elemento": RX_EXPLOSION, "estado": "barril_destilado_exposto", "efeito": "_rx_explodir_barril_destilado_por_explosao", "ativa": True},
+    {"id": "relampago_detonar_barril_destilado", "elemento": RX_LIGHTNING, "estado": "barril_destilado_exposto", "efeito": "_rx_explodir_barril_destilado_por_raio", "ativa": True},
     {"id": "congelar_agua",   "elemento": RX_COLD,      "estado": "agua",      "efeito": "_rx_congelar_agua",   "ativa": True},
     {"id": "crosta_de_lava",  "elemento": RX_COLD,      "estado": "lava",      "efeito": "_rx_crosta_lava",     "ativa": True},
     {"id": "explodir_gas",    "elemento": RX_FIRE,      "estado": "gas",        "efeito": "_rx_explodir_gas",    "ativa": True},
@@ -176,6 +190,8 @@ class TerrainReactions:
         """Casas de chão de uma área quadrada: `lado` explícito, ou o quadrado de
         raio Chebyshev `raio` (lado 2*raio+1, âncora simétrica)."""
         lado = int(lado) if lado else 2 * int(raio or 0) + 1
+        if not self.tiles:      # sala sem mapa montado: não há casa para reagir
+            return []
         return [(int(x), int(y)) for x, y in self._inverno_area_tiles(cx, cy, lado)]
 
     def _rx_estado(self, estado, tile):
@@ -189,12 +205,20 @@ class TerrainReactions:
             return mat == "piche" and not self._ponte_em(x, y)
         if estado == "barril_piche":
             return self._rx_barril_piche_em(tile, adjacente=True) is not None
+        if estado == "barril_piche_exposto":
+            return self._rx_barril_piche_em(tile) is not None
         if estado == "barril_polvora":
             return self._rx_barril_polvora_em(tile, adjacente=True) is not None
+        if estado == "barril_polvora_exposto":
+            return self._rx_barril_polvora_em(tile) is not None
         if estado == "mesa_quimica":
             return self._rx_mesa_quimica_em(tile, adjacente=True) is not None
+        if estado == "mesa_quimica_exposta":
+            return self._rx_mesa_quimica_em(tile) is not None
         if estado == "barril_destilado":
             return self._rx_barril_destilado_em(tile, adjacente=True) is not None
+        if estado == "barril_destilado_exposto":
+            return self._rx_barril_destilado_em(tile) is not None
         if estado == "lava":
             return self._is_lava_tile(x, y)
         if estado == "gelo":
@@ -519,11 +543,11 @@ class TerrainReactions:
         for z in tocadas:
             await self._training_gas_consumido(z)
 
-    async def _rx_explodir_barril_piche(self, tiles, origem, pend, prof):
+    async def _rx_explodir_barril_piche(self, tiles, origem, pend, prof, *, adjacente=True):
         """Fogo detona barris de piche próximos, causa 3d6 e deixa piche em chamas."""
         barris = {}
         for tile in tiles:
-            for d in self._rx_barris_piche_em(tile, adjacente=True):
+            for d in self._rx_barris_piche_em(tile, adjacente=adjacente):
                 barris[d["id"]] = d
         if not barris:
             return
@@ -594,11 +618,23 @@ class TerrainReactions:
             await self._rx_derreter_sob_chamas(area, origem, prof)
             await self._rx_encadear(RX_FIRE, area, {"origem": origem}, prof)
 
-    async def _rx_explodir_barril_polvora(self, tiles, origem, pend, prof):
+    async def _rx_explodir_barril_piche_por_explosao(self, tiles, origem, pend, prof):
+        """Explosão externa atinge o barril de piche diretamente."""
+        await self._rx_explodir_barril_piche(
+            tiles, origem, pend, prof, adjacente=False)
+
+    async def _rx_explodir_barril_piche_por_raio(self, tiles, origem, pend, prof):
+        """A magia Relâmpago atinge diretamente o barril de piche."""
+        if origem.get("tipo") != "magia" or origem.get("id") != "relampago":
+            return
+        await self._rx_explodir_barril_piche(
+            tiles, origem, pend, prof, adjacente=False)
+
+    async def _rx_explodir_barril_polvora(self, tiles, origem, pend, prof, *, adjacente=True):
         """Fogo detona barris de pólvora próximos: 6d6 físico, sem fogo residual."""
         barris = {}
         for tile in tiles:
-            for d in self._rx_barris_polvora_em(tile, adjacente=True):
+            for d in self._rx_barris_polvora_em(tile, adjacente=adjacente):
                 barris[d["id"]] = d
         if not barris:
             return
@@ -642,17 +678,33 @@ class TerrainReactions:
                 dano = self._apply_damage_types(dano, ["physical"], alvo)
                 if dano > 0:
                     await self._dano_em_alvo(alvo, dano, "physical", caster_id)
+            # A onda pode detonar outros barris, mas somente se cobrir a casa deles.
+            await self._rx_encadear(
+                RX_EXPLOSION, [(int(x), int(y)) for x, y in area],
+                {"origem": origem}, prof)
 
         if fuligem:
             await self._rx_anunciar(
                 "fuligem", sorted(fuligem, key=lambda t: (t[1], t[0])),
                 areas[0][0] if areas else [0, 0])
 
-    async def _rx_explodir_mesa_quimica(self, tiles, origem, pend, prof):
-        """Fogo detona mesas de química próximas: 2d8 físico em raio 2, Reflexos CD 15."""
+    async def _rx_explodir_barril_polvora_por_explosao(self, tiles, origem, pend, prof):
+        """Uma explosão externa detona barris diretamente cobertos pelo impacto."""
+        await self._rx_explodir_barril_polvora(
+            tiles, origem, pend, prof, adjacente=False)
+
+    async def _rx_explodir_barril_polvora_por_raio(self, tiles, origem, pend, prof):
+        """A magia Relâmpago atinge diretamente o barril de pólvora."""
+        if origem.get("tipo") != "magia" or origem.get("id") != "relampago":
+            return
+        await self._rx_explodir_barril_polvora(
+            tiles, origem, pend, prof, adjacente=False)
+
+    async def _rx_explodir_mesa_quimica(self, tiles, origem, pend, prof, *, adjacente=True):
+        """Fogo detona mesas próximas; explosões externas exigem cobrir a casa."""
         mesas = {}
         for tile in tiles:
-            d = self._rx_mesa_quimica_em(tile, adjacente=True)
+            d = self._rx_mesa_quimica_em(tile, adjacente=adjacente)
             if d is not None:
                 mesas[d["id"]] = d
         if not mesas:
@@ -693,17 +745,25 @@ class TerrainReactions:
                 dano = self._apply_damage_types(dano, ["physical"], alvo)
                 if dano > 0:
                     await self._dano_em_alvo(alvo, dano, "physical", origem.get("caster_id"))
+            await self._rx_encadear(
+                RX_EXPLOSION, [(int(x), int(y)) for x, y in area],
+                {"origem": origem}, prof)
 
         if fuligem:
             await self._rx_anunciar(
                 "fuligem", sorted(fuligem, key=lambda t: (t[1], t[0])),
                 origem_pos or [0, 0])
 
-    async def _rx_explodir_barril_destilado(self, tiles, origem, pend, prof):
+    async def _rx_explodir_mesa_quimica_por_explosao(self, tiles, origem, pend, prof):
+        """Explosão externa atinge a mesa de química diretamente."""
+        await self._rx_explodir_mesa_quimica(
+            tiles, origem, pend, prof, adjacente=False)
+
+    async def _rx_explodir_barril_destilado(self, tiles, origem, pend, prof, *, adjacente=True):
         """Fogo detona destilados restantes, com menos dano após retirar metade do loot."""
         barris = {}
         for tile in tiles:
-            for d in self._rx_barris_destilado_em(tile, adjacente=True):
+            for d in self._rx_barris_destilado_em(tile, adjacente=adjacente):
                 barris[d["id"]] = d
         if not barris:
             return
@@ -745,6 +805,18 @@ class TerrainReactions:
                     await self._dano_em_alvo(alvo, dano, RX_FIRE, caster_id)
             # A explosão é de fogo e pode detonar outros barris ou inflamar o terreno.
             await self._rx_encadear(RX_FIRE, area, {"origem": origem}, prof)
+
+    async def _rx_explodir_barril_destilado_por_explosao(self, tiles, origem, pend, prof):
+        """Explosão externa detona barris de destilado atingidos, preservando as faixas de loot."""
+        await self._rx_explodir_barril_destilado(
+            tiles, origem, pend, prof, adjacente=False)
+
+    async def _rx_explodir_barril_destilado_por_raio(self, tiles, origem, pend, prof):
+        """A magia Relâmpago atinge diretamente o barril de destilado."""
+        if origem.get("tipo") != "magia" or origem.get("id") != "relampago":
+            return
+        await self._rx_explodir_barril_destilado(
+            tiles, origem, pend, prof, adjacente=False)
 
     def _rx_derreter_casa(self, tile):
         """Derrete UMA casa de gelo/neve. Camada temporária sai e a casa volta ao que havia

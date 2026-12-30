@@ -26,14 +26,24 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   tecnica_mira_perfeita: 'assets/habilidades/mira_perfeita.png',
   tecnica_espirito_indomavel: 'assets/habilidades/espirito_indomavel.png',
   tecnica_grito_guerra: 'assets/habilidades/grito_de_guerra.png',
+  tecnica_grito_vanguarda: 'assets/habilidades/grito_de_vanguarda.png',
+  tecnica_grito_furia: 'assets/habilidades/grito_de_furia.png',
+  tecnica_grito_comandante: 'assets/habilidades/grito_do_comandante.png',
   tecnica_pressa: 'assets/habilidades/pressa.png',
   tecnica_oportunidade: 'assets/habilidades/oportunidade.png',
   tecnica_sorte: 'assets/habilidades/sorte.png',
   tecnica_redemoinho_morte: 'assets/habilidades/redemoinho_da_morte.png',
+  tecnica_ataque_giratorio: 'assets/habilidades/ataque_giratorio.png',
   mira_certeira: 'assets/habilidades/mira_certeira.png',
   golpe_devastador: 'assets/habilidades/golpe_devastador.png',
   furia_berserker: 'assets/habilidades/furia_berserker.png',
   animar_mortos: 'assets/habilidades/animar_mortos_vivos.png',
+  voo: 'assets/magias/voo.png',
+  chamado_inverno: 'assets/magias/chamado_inverno.png',
+  erguer_esqueletos: 'assets/habilidades/erguer_esqueletos.png',
+  erguer_guerreiros_osseos: 'assets/magias/erguer_guerreiros_osseos.png',
+  erguer_colosso_osseo: 'assets/magias/erguer_colosso_osseo.png',
+  vinculo_maldito_da_dor: 'assets/magias/vinculo_maldito_da_dor.png',
   aprimorar_magia: 'assets/habilidades/aprimorar_magia.png',
   estender_magia: 'assets/habilidades/estender_magia.png',
   ataque_furtivo: 'assets/habilidades/ataque_furtivo.jpeg',
@@ -75,39 +85,40 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   tec_ex_magia_acelerada: 'assets/habilidades/acelerar_magia.png',
   guerreiro_mira_3: 'assets/habilidades/mira_certeira.png',
   guerreiro_golpe_3: 'assets/habilidades/golpe_devastador.png',
-  guerreiro_sede_batalha: 'assets/habilidades/furia_berserker.png',
-  guerreiro_sede_batalha_2: 'assets/habilidades/furia_berserker.png',
-  guerreiro_calor_batalha: 'assets/habilidades/furia_berserker.png',
-  guerreiro_calor_batalha_2: 'assets/habilidades/furia_berserker.png',
-  segundo_folego: 'assets/habilidades/cura.png',
-  segundo_folego_2: 'assets/habilidades/cura.png',
-  espirito_alfa: 'assets/habilidades/cura.png',
-  espirito_alcateia: 'assets/habilidades/cura.png',
-  ladino_presa_marcada: 'assets/habilidades/preparar_armadilhas.png',
-  ladino_armador: 'assets/habilidades/preparar_armadilhas.png',
-  ladino_armador_2: 'assets/habilidades/preparar_armadilhas.png',
-  ladino_golpe_sumico: 'assets/habilidades/preparar_armadilhas.png',
-  mago_legiao_1: 'assets/habilidades/cura.png',
-  mago_legiao_2: 'assets/habilidades/cura.png',
+  guerreiro_sede_batalha: 'assets/habilidades/sede_batalha.png',
+  guerreiro_sede_batalha_2: 'assets/habilidades/sede_batalha.png',
+  guerreiro_calor_batalha: 'assets/habilidades/calor_da_batalha.png',
+  guerreiro_calor_batalha_2: 'assets/habilidades/calor_da_batalha.png',
+  segundo_folego: 'assets/habilidades/segundo_folego.png',
+  segundo_folego_2: 'assets/habilidades/segundo_folego.png',
+  espirito_alfa: 'assets/habilidades/espirito_alfa.png',
+  espirito_alcateia: 'assets/habilidades/espirito_alcateia.png',
+  ladino_presa_marcada: 'assets/habilidades/presa_marcada.png',
+  ladino_armador: 'assets/habilidades/armador_agil.png',
+  ladino_armador_2: 'assets/habilidades/armador_agil.png',
+  ladino_golpe_sumico: 'assets/habilidades/golpe_e_sumico.png',
+  mago_legiao_1: 'assets/habilidades/legiao_sombria.png',
+  mago_legiao_2: 'assets/habilidades/legiao_sombria.png',
   mago_dominio_1: 'assets/habilidades/cura.png',
   mago_dominio_2: 'assets/habilidades/cura.png',
-  mago_pacto_1: 'assets/habilidades/cura.png',
-  mago_pacto_2: 'assets/habilidades/cura.png',
-  mago_banquete_ossos: 'assets/habilidades/cura.png',
+  mago_pacto_1: 'assets/habilidades/pacto_austero.png',
+  mago_pacto_2: 'assets/habilidades/pacto_austero.png',
+  mago_banquete_ossos: 'assets/habilidades/banquete_ossos.png',
   mago_comandante: 'assets/habilidades/cura.png',
   mago_comandante_2: 'assets/habilidades/cura.png',
   mago_comandante_3: 'assets/habilidades/cura.png',
-  ladino_embusteiro: 'assets/habilidades/preparar_armadilhas.png',
-  clerigo_aura_sagrada: 'assets/habilidades/cura.png',
-  clerigo_aura_sagrada_2: 'assets/habilidades/cura.png',
-  clerigo_comunhao_elemental: 'assets/habilidades/cura.png',
-  paladino_juramento_vinganca: 'assets/habilidades/cura.png',
-  paladino_aura_devocao: 'assets/habilidades/cura.png',
-  paladino_toque_bravura: 'assets/habilidades/cura.png',
-  paladino_luz_partilhada: 'assets/habilidades/cura.png',
-  paladino_luz_partilhada_2: 'assets/habilidades/cura.png',
-  guerreiro_triunfo: 'assets/habilidades/furia_berserker.png',
-  guerreiro_impeto_carrasco: 'assets/habilidades/golpe_devastador.png',
+  ladino_embusteiro: 'assets/habilidades/embusteiro.png',
+  clerigo_aura_sagrada: 'assets/habilidades/aura_sagrada.png',
+  clerigo_aura_sagrada_2: 'assets/habilidades/aura_sagrada.png',
+  clerigo_elemental_2: 'assets/habilidades/segundo_elemental.png',
+  clerigo_comunhao_elemental: 'assets/habilidades/comunhao_elemental.png',
+  paladino_juramento_vinganca: 'assets/habilidades/juramento_vinganca.png',
+  paladino_aura_devocao: 'assets/habilidades/aura_devocao.png',
+  paladino_toque_bravura: 'assets/habilidades/toque_bravura.png',
+  paladino_luz_partilhada: 'assets/habilidades/luz_compartilhada.png',
+  paladino_luz_partilhada_2: 'assets/habilidades/luz_compartilhada.png',
+  guerreiro_triunfo: 'assets/habilidades/triunfo.png',
+  guerreiro_impeto_carrasco: 'assets/habilidades/impeto_carrasco.png',
   guerreiro_furia_3: 'assets/habilidades/furia_berserker.png',
   guerreiro_combinar_2: 'assets/habilidades/combinar_duas.png',
   guerreiro_mestre_combate: 'assets/habilidades/mestre_de_combate.png',
@@ -130,9 +141,11 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   mago_tecelagem_3: 'assets/habilidades/tecelagem_arcana.png',
   mago_reviver_2: 'assets/habilidades/animar_mortos_vivos.png',
   mago_reviver_3: 'assets/habilidades/animar_mortos_vivos.png',
+  mago_reviver_4: 'assets/habilidades/senhor_da_morte.png',
+  senhor_da_morte: 'assets/habilidades/senhor_da_morte.png',
   clerigo_cura_2: 'assets/habilidades/cura.png',
   clerigo_cura_3: 'assets/habilidades/cura.png',
-  clerigo_graca_transbordante: 'assets/habilidades/cura.png',
+  clerigo_graca_transbordante: 'assets/habilidades/graca_transbordante.png',
   clerigo_massa_2: 'assets/habilidades/cura_em_massa.png',
   clerigo_massa_3: 'assets/habilidades/cura_em_massa.png',
   clerigo_purif_2: 'assets/habilidades/purificar.png',
@@ -145,12 +158,12 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   paladino_ataque_sagrado_3: 'assets/habilidades/ataque_sagrado.png',
   paladino_luz_2: 'assets/habilidades/guerreiro_da_luz.png',
   paladino_luz_3: 'assets/habilidades/guerreiro_da_luz.png',
-  paladino_esplendor: 'assets/habilidades/guerreiro_da_luz.png',
-  paladino_juizo_solar: 'assets/habilidades/ataque_sagrado.png',
-  bardo_verso_ferino: 'assets/habilidades/provocacao.png',
-  bardo_desafino: 'assets/habilidades/provocacao.png',
-  bardo_coro_escarnio: 'assets/habilidades/provocacao.png',
-  bardo_balada_herois: 'assets/habilidades/cancao_heroica.png',
+  paladino_esplendor: 'assets/habilidades/esplendor_celestial.png',
+  paladino_juizo_solar: 'assets/habilidades/juizo_solar.png',
+  bardo_verso_ferino: 'assets/habilidades/verso_ferino.png',
+  bardo_desafino: 'assets/habilidades/desafino.png',
+  bardo_coro_escarnio: 'assets/habilidades/coro_do_escarnio.png',
+  bardo_balada_herois: 'assets/habilidades/balada_dos_herois.png',
   paladino_defensor_2: 'assets/habilidades/defensor.png',
   paladino_defensor_3: 'assets/habilidades/defensor.png',
   regeneracao_divina: 'assets/habilidades/regeneracao_divina.png',
@@ -160,7 +173,7 @@ const ABILITY_ICON_ASSETS = Object.freeze({
   ladino_furtivo_3: 'assets/habilidades/ataque_furtivo.jpeg',
   ladino_veneno_2: 'assets/habilidades/veneno_rapido.png',
   ladino_veneno_3: 'assets/habilidades/veneno_rapido.png',
-  ladino_beijo_vibora: 'assets/habilidades/veneno_rapido.png',
+  ladino_beijo_vibora: 'assets/habilidades/beijo_da_vibora.png',
   ladino_esconder_2: 'assets/habilidades/esconder-se.png',
   ladino_esconder_3: 'assets/habilidades/esconder-se.png',
   // Desarme é a progressão da técnica de armadilhas do ladino.
@@ -185,7 +198,12 @@ const ABILITY_NAME_TO_ID = Object.freeze({
 
 function abilityIconHtml(ability, fallback = '') {
   const id = typeof ability === 'string' ? ability : ability?.id || ABILITY_NAME_TO_ID[ability?.name || ability?.nome];
-  const src = ABILITY_ICON_ASSETS[id];
+  const retratoLenda = typeof ability === 'object' && typeof ability?.lenda_portrait === 'string'
+    ? ability.lenda_portrait : '';
+  const retratoLendaSeguro = /^[a-zA-Z0-9_-]{1,64}$/.test(retratoLenda) ? retratoLenda : '';
+  const src = retratoLendaSeguro
+    ? `assets/retratos/monstros/${retratoLendaSeguro}.png`
+    : ABILITY_ICON_ASSETS[id];
   // O id vai no markup para depuração e para o `.ability-icon` já inserido ser
   // reconhecível. Quem decide o ícone é o `data-ability-id` do ELEMENTO pai,
   // emitido pelo render — ver replaceAbilityEmoji.
@@ -4377,8 +4395,9 @@ const _GUILD_COL = 104, _GUILD_LIN = 124, _GUILD_TOPO = 46;
 
 function _guildAcao(i, owned, me){
   const lista = i.categoria === 'tecnica' ? (owned.tecnicas || []) : (owned.especializacoes || []);
+  const tem = [...(owned.especializacoes || []), ...(owned.tecnicas || [])];
   const has   = lista.includes(i.id);
-  const falta = window.ArvoreHabilidades.requisitos(i).find(r => !lista.includes(r));
+  const falta = window.ArvoreHabilidades.requisitos(i).find(r => !tem.includes(r));
   const gold  = _ouroDisponivelCidade(me);
   if(has) return `<span class="guild-owned">${t('ui.guilda.possuido')}</span>`;
   if((me.level || 1) < (i.nivel_min || 0))
@@ -4435,10 +4454,16 @@ function _guildArvoreHtml(arvore, catalog, owned, me, sel = _guildSel, escolher 
     const item = por[id], p = pos[id], estado = A.estado(item, tem, me.level);
     for(const r of A.requisitos(item)) if(pos[r]) fios += fio(pos[r], p, tem.includes(r) ? 'is-aceso' : '', r, id);
     const rodape = _guildRodape(item, estado);
-    nos += `<button type="button" class="guild-no is-${estado}${sel === id ? ' is-sel' : ''}" data-guild-no="${id}"
+    const requisitosExternos = A.requisitos(item).filter(r => !pos[r]).map(r => {
+      const requisito = por[r], feito = tem.includes(r), nome = requisito?.nome || r;
+      return `<span class="guild-no-extra-req${feito ? ' is-comprado' : ''}"
+        title="${_esc(t('ui.arvore.exige') + ' ' + nome)}">${feito ? '✓' : '🔒'} ${_esc(nome)}</span>`;
+    }).join('');
+    const classeReqExterno = requisitosExternos ? ' has-extra-req' : '';
+    nos += `<button type="button" class="guild-no is-${estado}${sel === id ? ' is-sel' : ''}${classeReqExterno}" data-guild-no="${id}"
               style="left:${p.x}px;top:${p.y}px" onclick="${escolher}('${id}')" aria-label="${_esc(item.nome)}">
               <span class="guild-no-ic">${abilityIconHtml(item, item.icon||'✨')}</span>
-              <span class="guild-no-nome">${item.nome}</span><span class="guild-no-preco">${rodape}</span></button>`;
+              <span class="guild-no-nome">${item.nome}</span>${requisitosExternos}<span class="guild-no-preco">${rodape}</span></button>`;
   }
   return `<div class="guild-arvore"><div class="guild-tela" style="width:${largura}px;height:${altura}px">
     <svg width="${largura}" height="${altura}">${fios}</svg>${nos}</div></div>`;
@@ -4540,7 +4565,8 @@ function _renderGuild(){
     ? `<div class="guild-list">${arr.map(i => _guildItemRow(i, owned, me)).join('')}</div>`
     : `<div class="guild-empty">— em breve —</div>`;
   const view = $('guild-view'); if(!view) return;
-  const rolagem = [view.scrollTop, view.querySelector('.guild-arvore')?.scrollLeft || 0];
+  const gradeAtual = view.querySelector('.guild-arvore');
+  const rolagem = [view.scrollTop, gradeAtual?.scrollLeft || 0, gradeAtual?.scrollTop || 0];
   const focado = document.activeElement?.dataset?.guildNo;
   if(_guildAbaAtual === 'tecnicas'){
     const arv = A.montarTecnicas(catalog);
@@ -4552,7 +4578,7 @@ function _renderGuild(){
   else if(_guildAbaAtual === 'lendas' || _guildAbaAtual === 'formulas') view.innerHTML = lista(avulsas);
   else {
     const atual = _guildAbaAtual === 'gerais' ? gerais : arvore;
-    const tem = owned.especializacoes || [];
+    const tem = [...(owned.especializacoes || []), ...(owned.tecnicas || [])];
     const ids = atual.colunas.flatMap(c => c.nos.map(n => n.id));
     const por = A.indice(catalog);
     const resumo = t('ui.arvore.resumo', { tem: ids.filter(i => tem.includes(i)).length,
@@ -4565,7 +4591,8 @@ function _renderGuild(){
       </div>${_guildDetalheHtml(catalog, owned, me)}</div>`;
   }
   view.scrollTop = rolagem[0];
-  const grade = view.querySelector('.guild-arvore'); if(grade) grade.scrollLeft = rolagem[1];
+  const grade = view.querySelector('.guild-arvore');
+  if(grade){ grade.scrollLeft = rolagem[1]; grade.scrollTop = rolagem[2]; }
   if(focado) view.querySelector(`[data-guild-no="${focado}"]`)?.focus({preventScroll: true});
 }
 
@@ -37944,7 +37971,8 @@ function abrirMenuHabilidades(pid){
   const abas = [['usar', t('ui.habilidade.aba_usar')], ['arvore', t('ui.habilidade.aba_arvore')]].map(([id, nome]) =>
     `<button type="button" class="guild-aba${id === mostrando ? ' is-ativa' : ''}" aria-pressed="${id === mostrando}" onclick="_menuHabTrocar('${id}')">${nome}</button>`).join('');
   const rolagem = overlay.querySelector('.mh-body')?.scrollTop || 0;
-  const rolagemArvore = overlay.querySelector('.guild-arvore')?.scrollLeft || 0;
+  const gradeArvoreAtual = overlay.querySelector('.guild-arvore');
+  const rolagemArvore = [gradeArvoreAtual?.scrollLeft || 0, gradeArvoreAtual?.scrollTop || 0];
 
   overlay.innerHTML = `
     <section class="menu-habilidades" role="dialog" aria-modal="true" aria-label="Menu de habilidades">
@@ -37960,7 +37988,8 @@ function abrirMenuHabilidades(pid){
       </div>
     </section>`;
   const novoCorpo = overlay.querySelector('.mh-body'); if(novoCorpo) novoCorpo.scrollTop = rolagem;
-  const novaArvore = overlay.querySelector('.guild-arvore'); if(novaArvore) novaArvore.scrollLeft = rolagemArvore;
+  const novaArvore = overlay.querySelector('.guild-arvore');
+  if(novaArvore){ novaArvore.scrollLeft = rolagemArvore[0]; novaArvore.scrollTop = rolagemArvore[1]; }
   _atalhosAbertos = true;
   _atalhosMenuAtual = 'habilidades';
   _renderAtalhos();

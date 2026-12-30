@@ -96,14 +96,201 @@ import terrain_reactions as TR
 
 print("[2] constantes e tabela")
 check("elementos canônicos iguais aos do servidor",
-      (TR.RX_FIRE, TR.RX_COLD, TR.RX_LIGHTNING) == (S.DMG_FIRE, S.DMG_COLD, S.DMG_LIGHTNING))
+      (TR.RX_FIRE, TR.RX_COLD, TR.RX_LIGHTNING, TR.RX_EXPLOSION)
+      == (S.DMG_FIRE, S.DMG_COLD, S.DMG_LIGHTNING, "explosion"))
 ids = [l["id"] for l in TR.REACOES]
-check("tabela tem as 16 reações ativas",
-      ids == ["choque_na_poca", "incendiar_piche", "explodir_barril_piche", "explodir_barril_polvora",
-              "explodir_mesa_quimica", "explodir_barril_destilado", "congelar_agua", "crosta_de_lava", "explodir_gas",
+check("tabela tem as 23 reações ativas",
+      ids == ["choque_na_poca", "incendiar_piche", "explodir_barril_piche",
+              "explosao_detonar_barril_piche", "relampago_detonar_barril_piche",
+              "explodir_barril_polvora", "explosao_detonar_barril_polvora", "relampago_detonar_barril_polvora",
+              "explodir_mesa_quimica", "explosao_detonar_mesa_quimica",
+              "explodir_barril_destilado", "explosao_detonar_barril_destilado", "relampago_detonar_barril_destilado",
+              "congelar_agua", "crosta_de_lava", "explodir_gas",
               "derreter_gelo", "incendiar_feno", "incendiar_arbusto_seco", "incendiar_decoracao",
               "incendiar_chao_palha", "incendiar_carroca_feno", "incendiar_espantalho"]
-      and [l["ativa"] for l in TR.REACOES] == [True] * 16)
+      and [l["ativa"] for l in TR.REACOES] == [True] * 23)
+
+print("[2b] explosões detonam barris de pólvora")
+r = sala()
+r.decorations = [{"id": "bp1", "type": "barril_polvora", "pos": [5, 5]}]
+r._rebuild_decor_index()
+async def explosao_direta():
+    async with r.evento_elemental({"tipo": "magia", "id": "explosao_magica", "caster_id": "x"}):
+        await r._rx_registrar(TR.RX_EXPLOSION, [(x, y) for x in range(4, 7) for y in range(4, 7)])
+roda(explosao_direta())
+check("explosão que cobre o barril o detona", not r.decorations
+      and sum(1 for m in r.msgs if m.get("type") == "explosion_area") == 1)
+
+r = sala()
+r.decorations = [{"id": "bp2", "type": "barril_polvora", "pos": [5, 5]}]
+r._rebuild_decor_index()
+async def explosao_ao_lado():
+    async with r.evento_elemental({"tipo": "magia", "id": "explosao_magica", "caster_id": "x"}):
+        await r._rx_registrar(TR.RX_EXPLOSION, [(4, 5)])
+roda(explosao_ao_lado())
+check("explosão fora da casa do barril não o detona", len(r.decorations) == 1)
+
+r = sala()
+r.decorations = [
+    {"id": "mesa1", "type": "mesa_quimica", "pos": [5, 5]},
+    {"id": "bp3", "type": "barril_polvora", "pos": [7, 5]},
+]
+r._rebuild_decor_index()
+async def reacao_de_outra_decoracao():
+    async with r.evento_elemental({"tipo": "fogo", "id": "chama", "caster_id": "x"}):
+        await r._rx_registrar(TR.RX_FIRE, [(5, 5)])
+roda(reacao_de_outra_decoracao())
+check("explosão de outra decoração aciona o barril dentro da área", not r.decorations
+      and sum(1 for m in r.msgs if m.get("type") == "explosion_area") == 2)
+
+r = sala()
+r.decorations = [
+    {"id": "bp4", "type": "barril_polvora", "pos": [4, 5]},
+    {"id": "bp5", "type": "barril_polvora", "pos": [8, 5]},
+]
+r._rebuild_decor_index()
+async def reacao_em_cadeia_polvora():
+    async with r.evento_elemental({"tipo": "magia", "id": "explosao_magica", "caster_id": "x"}):
+        await r._rx_registrar(TR.RX_EXPLOSION, [(4, 5)])
+roda(reacao_em_cadeia_polvora())
+check("barris de pólvora dentro da explosão detonam em cadeia", not r.decorations
+      and sum(1 for m in r.msgs if m.get("type") == "explosion_area") == 2)
+
+r = sala()
+r.decorations = [{"id": "bp6", "type": "barril_polvora", "pos": [5, 5]}]
+r._rebuild_decor_index()
+arremessador = heroi(r, "ar", "Ari", "warrior", [2, 5])
+r._consume_action_item = lambda *args, **kwargs: True
+r._registrar_acao_arremesso_item = lambda *args, **kwargs: None
+r._bonus_alcance_arremesso = lambda p: 0
+r._tem_linha_de_visao = lambda *args, **kwargs: True
+r._alvos_na_area = lambda *args, **kwargs: []
+granada = {"id": "granada", "name": "Granada Explosiva", "emoji": "💣",
+           "alcance": 4, "area_raio": 1, "dano": "2d6", "elemento": "explosao",
+           "save": {"tipo": "reflexos", "cd": 12}}
+roda(r._throw_item_area(arremessador, granada, {"id": "granada"}, 5, 5))
+check("arremesso de granada registra explosão e detona o barril", not r.decorations
+      and sum(1 for m in r.msgs if m.get("type") == "explosion_area") == 1)
+
+r = sala()
+r.decorations = [{"id": "bp7", "type": "barril_polvora", "pos": [5, 5]}]
+r._rebuild_decor_index()
+async def noop(*args, **kwargs):
+    return None
+r._avisar_armadilha = noop
+armadilha_mina = {"id": "mina1", "tipo": "mina_terrestre", "pos": [5, 5]}
+roda(r._aplicar_armadilha_area(armadilha_mina, S.ARMADILHAS["mina_terrestre"]))
+check("explosão de armadilha em área detona o barril", not r.decorations
+      and sum(1 for m in r.msgs if m.get("type") == "explosion_area") == 1)
+
+r = sala()
+r.decorations = [{"id": "bp8", "type": "barril_piche", "pos": [5, 5]}]
+r._rebuild_decor_index()
+async def explosao_direta_piche():
+    async with r.evento_elemental({"tipo": "explosao", "id": "granada", "caster_id": "x"}):
+        await r._rx_registrar(TR.RX_EXPLOSION, [(x, y) for x in range(4, 7) for y in range(4, 7)])
+roda(explosao_direta_piche())
+check("explosão externa detona o barril de piche atingido", not r.decorations
+      and sum(1 for m in r.msgs if m.get("type") == "barrel_fire_explosion") == 1
+      and any(z.get("tipo") == "chamas_piche" for z in r.zonas_especiais))
+
+def barril_destilado_teste(ident, frascos):
+    return {"id": ident, "type": "barril_destilado", "pos": [5, 5],
+            "loot": {"items": [{"id": "rum"} for _ in range(frascos)]}}
+
+r = sala()
+r.decorations = [barril_destilado_teste("bd_cheio", 10)]
+r._rebuild_decor_index()
+async def explosao_direta_destilado_cheio():
+    async with r.evento_elemental({"tipo": "explosao", "id": "granada", "caster_id": "x"}):
+        await r._rx_registrar(TR.RX_EXPLOSION, [(x, y) for x in range(4, 7) for y in range(4, 7)])
+roda(explosao_direta_destilado_cheio())
+check("explosão externa detona destilado cheio com a faixa 2d6", not r.decorations
+      and any(m.get("type") == "dice_roll" and m.get("die") == "2d6" for m in r.msgs))
+
+r = sala()
+r.decorations = [barril_destilado_teste("bd_parcial", 4)]
+r._rebuild_decor_index()
+async def explosao_direta_destilado_parcial():
+    async with r.evento_elemental({"tipo": "explosao", "id": "mesa_quimica", "caster_id": "x"}):
+        await r._rx_registrar(TR.RX_EXPLOSION, [(x, y) for x in range(4, 7) for y in range(4, 7)])
+roda(explosao_direta_destilado_parcial())
+check("destilado parcial atingido mantém a faixa atual de 1d6", not r.decorations
+      and any(m.get("type") == "dice_roll" and m.get("die") == "1d6" for m in r.msgs))
+
+r = sala()
+r.decorations = [barril_destilado_teste("bd_vazio", 0)]
+r._rebuild_decor_index()
+async def explosao_direta_destilado_vazio():
+    async with r.evento_elemental({"tipo": "explosao", "id": "granada", "caster_id": "x"}):
+        await r._rx_registrar(TR.RX_EXPLOSION, [(x, y) for x in range(4, 7) for y in range(4, 7)])
+roda(explosao_direta_destilado_vazio())
+check("destilado vazio continua inerte", len(r.decorations) == 1
+      and not any(m.get("type") == "barrel_fire_explosion" for m in r.msgs))
+
+r = sala()
+r.decorations = [
+    {"id": "bp_cadeia", "type": "barril_polvora", "pos": [4, 5]},
+    {"id": "bpiche_cadeia", "type": "barril_piche", "pos": [7, 5]},
+    barril_destilado_teste("bd_cadeia", 10),
+]
+r._rebuild_decor_index()
+async def explosao_cadeia_tres_barris():
+    async with r.evento_elemental({"tipo": "explosao", "id": "granada", "caster_id": "x"}):
+        await r._rx_registrar(TR.RX_EXPLOSION, [(4, 5)])
+roda(explosao_cadeia_tres_barris())
+check("barril de pólvora aciona piche e destilado dentro da própria onda",
+      not r.decorations
+      and sum(1 for m in r.msgs if m.get("type") == "explosion_area") == 1
+      and sum(1 for m in r.msgs if m.get("type") == "barrel_fire_explosion") == 2
+      and any(z.get("tipo") == "chamas_piche" for z in r.zonas_especiais))
+
+print("[2c] Relâmpago detona barris atingidos diretamente")
+for tipo, esperado in (("barril_polvora", "6d6"),
+                       ("barril_piche", "3d6"),
+                       ("barril_destilado", "2d6")):
+    r = sala()
+    barril = {"id": f"raio_{tipo}", "type": tipo, "pos": [5, 5]}
+    if tipo == "barril_destilado":
+        barril["loot"] = {"items": [{"id": "rum"} for _ in range(10)]}
+    r.decorations = [barril]
+    r._rebuild_decor_index()
+    async def raio_direto():
+        async with r.evento_elemental({"tipo": "magia", "id": "relampago", "caster_id": "x"}):
+            await r._rx_registrar(TR.RX_LIGHTNING, [(5, 5)], dano=10)
+    roda(raio_direto())
+    check(f"Relâmpago detona {tipo} atingido e conserva seu efeito", not r.decorations
+          and any(m.get("type") == "dice_roll" and m.get("die") == esperado for m in r.msgs))
+
+r = sala()
+r.decorations = [{"id": "raio_adjacente", "type": "barril_piche", "pos": [5, 5]}]
+r._rebuild_decor_index()
+async def raio_adjacente_barril():
+    async with r.evento_elemental({"tipo": "magia", "id": "relampago", "caster_id": "x"}):
+        await r._rx_registrar(TR.RX_LIGHTNING, [(4, 5)], dano=10)
+roda(raio_adjacente_barril())
+check("Relâmpago não detona barril que só está ao lado da linha", len(r.decorations) == 1)
+
+r = sala()
+r.decorations = [{"id": "raio_fonte_alheia", "type": "barril_piche", "pos": [5, 5]}]
+r._rebuild_decor_index()
+async def outra_fonte_eletrica():
+    async with r.evento_elemental({"tipo": "monstro", "id": "elemental_eletrico", "caster_id": None}):
+        await r._rx_registrar(TR.RX_LIGHTNING, [(5, 5)], dano=10)
+roda(outra_fonte_eletrica())
+check("a reação não estende a detonação a outras fontes elétricas", len(r.decorations) == 1)
+
+r = sala()
+r.decorations = [{"id": "mq1", "type": "mesa_quimica", "pos": [5, 5]}]
+r._rebuild_decor_index()
+async def explosao_atinge_mesa_quimica():
+    async with r.evento_elemental({"tipo": "explosao", "id": "granada", "caster_id": "x"}):
+        await r._rx_registrar(TR.RX_EXPLOSION, [(x, y) for x in range(4, 7) for y in range(4, 7)])
+roda(explosao_atinge_mesa_quimica())
+check("explosão externa detona a mesa de alquimia atingida",
+      not r.decorations
+      and sum(1 for m in r.msgs if m.get("type") == "explosion_area") == 1
+      and any(m.get("type") == "dice_roll" and m.get("die") == "2d8" for m in r.msgs))
 
 print("[3] choque na poça")
 r = sala()
@@ -416,6 +603,16 @@ alvo_na_poca = heroi(r, "b", "Bia", "warrior", [8, 5])
 roda(r._executar_magia_grimorio(mago, S.GRIMORIO["relampago"], {"dir": [1, 0]}))
 check("Relâmpago sobre a poça dispara o choque",
       any(m.get("tipo") == "choque" for m in r.msgs))
+
+r = sala()
+r.decorations = [{"id": "bp_relampago_real", "type": "barril_polvora", "pos": [5, 5]}]
+r._rebuild_decor_index()
+mago = heroi(r, "m", "Pedro", "mage", [3, 5])
+mago["known_spells"] = ["relampago"]
+roda(r._executar_magia_grimorio(mago, S.GRIMORIO["relampago"], {"dir": [1, 0]}))
+check("Relâmpago real detona barril de pólvora atravessado pelo raio",
+      not r.decorations
+      and any(m.get("type") == "dice_roll" and m.get("die") == "6d6" for m in r.msgs))
 
 r = sala()
 pinta(r, "agua", [(x, 5) for x in range(4, 9)])

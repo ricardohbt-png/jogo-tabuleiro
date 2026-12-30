@@ -1731,7 +1731,7 @@ window.EDITOR_CATALOG = {
           "id": "absorver_materia",
           "name": "Absorver Matéria",
           "action_type": "passiva",
-          "descricao": "Quando destrói um item orgânico: recupera 1d4 HP"
+          "descricao": "Quando destrói um item orgânico equipado, recupera 1d4 PV. Se estiver ferido, também consome como ação livre um item orgânico solto ao pisar nele, recuperando 1d4 PV (limitado ao máximo); no chão, consome no máximo um item por rodada e deixa os itens intactos se estiver com PV cheio."
         }
       ],
       "immunities": [
@@ -1765,6 +1765,129 @@ window.EDITOR_CATALOG = {
       "ai_type": "devorador_organico",
       "undead": false,
       "subtipo": "raca_padrao",
+      "percepcao": 12
+    },
+    {
+      "type": "devorador_organico_maior",
+      "name": "Devorador Orgânico Maior",
+      "emoji": "🟢",
+      "boss": false,
+      "tier": 4,
+      "cr": 4,
+      "hp": 54,
+      "ac": 15,
+      "movement": 6,
+      "vision_base": 0,
+      "size": [
+        1,
+        1
+      ],
+      "porte": "medio",
+      "image": "devoradorOrganico",
+      "portrait": "devorador_organico",
+      "str_": 16,
+      "dex": 12,
+      "con_": 16,
+      "int_": 2,
+      "fort": 6,
+      "ref_": 3,
+      "will": 1,
+      "attacks": [
+        {
+          "name": "Toque Corrosivo",
+          "atk_bonus": 6,
+          "damage": "1d8+4",
+          "damage_types": [
+            "acid"
+          ],
+          "num_attacks": 1,
+          "on_hit": null,
+          "categoria": "corrosivo"
+        }
+      ],
+      "special_abilities": [
+        {
+          "id": "agarrar",
+          "name": "Agarrar",
+          "action_type": "passiva",
+          "dc": 14,
+          "save": "fortitude",
+          "escape_saves": [
+            "forca"
+          ],
+          "descricao": "Ao acertar o Toque Corrosivo, Fortitude CD 14; falha: fica preso. Escapa com Força CD 14."
+        },
+        {
+          "id": "devorar_presa",
+          "name": "Devorar Presa",
+          "action_type": "acao",
+          "damage": "1d8+4",
+          "damage_types": [
+            "acid"
+          ],
+          "max_targets": 1,
+          "descricao": "Se uma criatura estiver presa por este Devorador e adjacente, causa automaticamente 1d8+4 de dano ácido. Aplica os efeitos de ácido, corrosão e dano residual do Toque Corrosivo. Usa a ação principal."
+        },
+        {
+          "id": "toque_putrefato",
+          "name": "Toque Putrefato",
+          "action_type": "passiva",
+          "descricao": "Ao acertar, corrói uma peça de equipamento orgânico do alvo pela regra de corrosão atual."
+        },
+        {
+          "id": "corrosao_viva",
+          "name": "Corrosão Viva",
+          "action_type": "passiva",
+          "descricao": "Alvo sem armadura: 1 dano ácido por rodada durante 2 rodadas. Cada acerto acrescenta uma pilha; não há limite de pilhas."
+        },
+        {
+          "id": "acido_residual",
+          "name": "Ácido Residual",
+          "action_type": "passiva",
+          "descricao": "O dano ácido causado pelo Devorador causa metade do dano novamente na virada da rodada seguinte. Soma-se a outros danos do alvo."
+        },
+        {
+          "id": "absorver_materia",
+          "name": "Absorver Matéria",
+          "action_type": "passiva",
+          "descricao": "Quando destrói um item orgânico equipado, recupera 1d4 PV. Se estiver ferido, também consome como ação livre um item orgânico solto ao pisar nele, recuperando 1d4 PV (limitado ao máximo); no chão, consome no máximo um item por rodada e deixa os itens intactos se estiver com PV cheio."
+        }
+      ],
+      "immunities": [
+        "cegueira",
+        "escuridao"
+      ],
+      "weaknesses": [
+        {
+          "type": "fire",
+          "multiplier": 2,
+          "descricao": "Combustão rápida (dano de fogo dobrado)"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "physical",
+          "reduction": 2
+        }
+      ],
+      "loot_table": {
+        "1-40": null,
+        "41-80": {
+          "tipo": "gold",
+          "valor": "1d2"
+        },
+        "81-100": {
+          "tipo": "gold",
+          "valor": "1d6"
+        }
+      },
+      "ai_type": "devorador_organico_maior",
+      "undead": false,
+      "subtipo": "raca_padrao",
+      "vscale": [
+        1.3,
+        1.3
+      ],
       "percepcao": 12
     },
     {
@@ -3166,6 +3289,135 @@ window.EDITOR_CATALOG = {
       "ai_type": "devorador_metal",
       "undead": false,
       "subtipo": "raca_padrao",
+      "percepcao": 12
+    },
+    {
+      "type": "devorador_metal_maior",
+      "name": "Devorador de Metal Maior",
+      "emoji": "🔩",
+      "boss": false,
+      "tier": 5,
+      "cr": 5,
+      "hp": 82,
+      "ac": 17,
+      "movement": 6,
+      "vision_base": 0,
+      "size": [
+        1,
+        1
+      ],
+      "porte": "medio",
+      "image": "devoradordemetal",
+      "portrait": "devorador_metal",
+      "str_": 20,
+      "dex": 12,
+      "con_": 18,
+      "int_": 3,
+      "fort": 8,
+      "ref_": 4,
+      "will": 2,
+      "attacks": [
+        {
+          "name": "Mordida Corrosiva",
+          "atk_bonus": 8,
+          "damage": "1d8",
+          "damage_types": [
+            "physical"
+          ],
+          "num_attacks": 1,
+          "on_hit": null,
+          "damage_attribute": "str_",
+          "apply_attribute_damage": true,
+          "extra_damages": [
+            {
+              "die": "1d8",
+              "type": "acid",
+              "acid_residual_half": true
+            }
+          ],
+          "categoria": "perfurante"
+        }
+      ],
+      "special_abilities": [
+        {
+          "id": "agarrar",
+          "name": "Agarrar",
+          "action_type": "passiva",
+          "dc": 16,
+          "save": "fortitude",
+          "escape_saves": [
+            "forca"
+          ],
+          "descricao": "Ao acertar a Mordida Corrosiva, Fortitude CD 16; falha: fica preso. Escapa com Força CD 16."
+        },
+        {
+          "id": "devorar_presa_metal",
+          "name": "Devorar Presa",
+          "action_type": "acao",
+          "damage": "1d8",
+          "damage_types": [
+            "physical"
+          ],
+          "damage_attribute": "str_",
+          "apply_attribute_damage": true,
+          "extra_damages": [
+            {
+              "die": "1d8",
+              "type": "acid",
+              "acid_residual_half": true
+            }
+          ],
+          "descricao": "Se uma criatura estiver presa por este Devorador e adjacente, causa automaticamente 1d8 + modificador de Força de dano físico e 1d8 de ácido. Metade do dano ácido volta na virada da rodada seguinte. Usa a ação principal."
+        },
+        {
+          "id": "mordida_corrosiva",
+          "name": "Mordida Corrosiva",
+          "action_type": "passiva",
+          "descricao": "Cada mordida acertada corrói uma peça metálica equipada pela regra atual de corrosão."
+        },
+        {
+          "id": "devorar_metal",
+          "name": "Devorar Metal",
+          "action_type": "passiva",
+          "descricao": "Quando destrói uma peça metálica, recupera 1d6 PV."
+        },
+        {
+          "id": "alimentacao_metalica",
+          "name": "Alimentação Metálica",
+          "action_type": "passiva",
+          "descricao": "Se estiver ferido, pode consumir um item metálico de um baú adjacente no seu turno ou, como ação livre, ao pisar num item metálico solto no chão. Recupera 1d6 PV, limitado ao máximo, e consome no máximo um item por rodada. Não consome metal estando com PV cheio."
+        }
+      ],
+      "immunities": [
+        "cegueira",
+        "escuridao"
+      ],
+      "weaknesses": [
+        {
+          "type": "lightning",
+          "bonus_flat": 2,
+          "descricao": "Corpo condutor: +2 de dano de eletricidade"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "physical",
+          "reduction": 3
+        }
+      ],
+      "loot_table": {
+        "1-100": {
+          "tipo": "gold",
+          "valor": "2d6"
+        }
+      },
+      "ai_type": "devorador_metal_maior",
+      "undead": false,
+      "subtipo": "raca_padrao",
+      "vscale": [
+        1.3,
+        1.3
+      ],
       "percepcao": 12
     },
     {
@@ -8478,7 +8730,26 @@ window.EDITOR_CATALOG = {
       "id": "absorver_materia",
       "name": "Absorver Matéria",
       "action_type": "passiva",
-      "descricao": "Quando destrói um item orgânico: recupera 1d4 HP",
+      "descricao": "Quando destrói um item orgânico equipado, recupera 1d4 PV. Se estiver ferido, também consome como ação livre um item orgânico solto ao pisar nele, recuperando 1d4 PV (limitado ao máximo); no chão, consome no máximo um item por rodada e deixa os itens intactos se estiver com PV cheio.",
+      "source": "monstro"
+    },
+    {
+      "id": "devorar_presa",
+      "name": "Devorar Presa",
+      "action_type": "acao",
+      "damage": "1d8+4",
+      "damage_types": [
+        "acid"
+      ],
+      "max_targets": 1,
+      "descricao": "Se uma criatura estiver presa por este Devorador e adjacente, causa automaticamente 1d8+4 de dano ácido. Aplica os efeitos de ácido, corrosão e dano residual do Toque Corrosivo. Usa a ação principal.",
+      "source": "monstro"
+    },
+    {
+      "id": "acido_residual",
+      "name": "Ácido Residual",
+      "action_type": "passiva",
+      "descricao": "O dano ácido causado pelo Devorador causa metade do dano novamente na virada da rodada seguinte. Soma-se a outros danos do alvo.",
       "source": "monstro"
     },
     {
@@ -8750,6 +9021,26 @@ window.EDITOR_CATALOG = {
       "name": "Alimentação Metálica",
       "action_type": "passiva",
       "descricao": "Gasta a ação para consumir item metálico no chão e recuperar 1d6 HP",
+      "source": "monstro"
+    },
+    {
+      "id": "devorar_presa_metal",
+      "name": "Devorar Presa",
+      "action_type": "acao",
+      "damage": "1d8",
+      "damage_types": [
+        "physical"
+      ],
+      "damage_attribute": "str_",
+      "apply_attribute_damage": true,
+      "extra_damages": [
+        {
+          "die": "1d8",
+          "type": "acid",
+          "acid_residual_half": true
+        }
+      ],
+      "descricao": "Se uma criatura estiver presa por este Devorador e adjacente, causa automaticamente 1d8 + modificador de Força de dano físico e 1d8 de ácido. Metade do dano ácido volta na virada da rodada seguinte. Usa a ação principal.",
       "source": "monstro"
     },
     {
@@ -9839,7 +10130,7 @@ window.EDITOR_CATALOG = {
       "source_id": "tecnica_grito_guerra",
       "name": "Grito de Guerra",
       "icon": "✦",
-      "descricao": "Todos os aliados recebem +2 de movimento por 1 rodada.",
+      "descricao": "Todos os aliados vivos recebem +2 de movimento até o fim da rodada seguinte e +1 de iniciativa na próxima rodada.",
       "action_type": "acao",
       "monster_effect": "vantagem_combate",
       "guild_category": "tecnica",
@@ -10483,6 +10774,39 @@ window.EDITOR_CATALOG = {
       "guild_category": "tecnica"
     },
     {
+      "id": "guild_tecnica_grito_vanguarda",
+      "source": "guilda",
+      "source_id": "tecnica_grito_vanguarda",
+      "name": "Grito de Vanguarda",
+      "icon": "✦",
+      "descricao": "Todos os aliados vivos recebem +2 no acerto do próximo ataque básico. O bônus é consumido mesmo se o ataque errar.",
+      "action_type": "acao",
+      "monster_effect": "vantagem_combate",
+      "guild_category": "tecnica"
+    },
+    {
+      "id": "guild_tecnica_grito_furia",
+      "source": "guilda",
+      "source_id": "tecnica_grito_furia",
+      "name": "Grito de Fúria",
+      "icon": "✦",
+      "descricao": "Todos os aliados vivos recebem +2 de dano no próximo ataque básico que acertar.",
+      "action_type": "acao",
+      "monster_effect": "vantagem_combate",
+      "guild_category": "tecnica"
+    },
+    {
+      "id": "guild_tecnica_grito_comandante",
+      "source": "guilda",
+      "source_id": "tecnica_grito_comandante",
+      "name": "Grito do Comandante",
+      "icon": "✦",
+      "descricao": "Todos os aliados vivos recebem +1 de movimento e +2 de iniciativa até a próxima rodada, além de +2 no acerto e no dano do próximo ataque básico.",
+      "action_type": "acao",
+      "monster_effect": "vantagem_combate",
+      "guild_category": "tecnica"
+    },
+    {
       "id": "guild_tecnica_pressa",
       "source": "guilda",
       "source_id": "tecnica_pressa",
@@ -10587,7 +10911,7 @@ window.EDITOR_CATALOG = {
       "source_id": "tecnica_redemoinho_morte",
       "name": "Redemoinho da Morte",
       "icon": "✦",
-      "descricao": "Escolha 1, 2 ou 3 Ataques Giratórios. Custa 4/8/14 de fome e sede e recarrega em 6/8/10 rodadas. A opção de 3 exige Fúria Berserker II.",
+      "descricao": "Requer Fúria Berserker II e Ataque Giratório. Escolha 1, 2 ou 3 giros; custa 4/8/14 de fome e sede e recarrega em 6/8/10 rodadas.",
       "action_type": "acao",
       "monster_effect": "vantagem_combate",
       "guild_category": "tecnica"
@@ -12034,6 +12358,17 @@ window.EDITOR_CATALOG = {
       "guild_category": "especializacao"
     },
     {
+      "id": "guild_lenda_devorador_organico_maior",
+      "source": "guilda",
+      "source_id": "lenda_devorador_organico_maior",
+      "name": "Lenda: Devorador Orgânico Maior",
+      "icon": "✦",
+      "descricao": "+1 de ataque e +1 nos saves contra Devorador Orgânico Maior.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
       "id": "guild_lenda_urso_negro",
       "source": "guilda",
       "source_id": "lenda_urso_negro",
@@ -12216,6 +12551,17 @@ window.EDITOR_CATALOG = {
       "name": "Lenda: Devorador de Metal",
       "icon": "✦",
       "descricao": "+1 de ataque e +1 nos saves contra Devorador de Metal.",
+      "action_type": "passiva",
+      "monster_effect": "passiva_combate",
+      "guild_category": "especializacao"
+    },
+    {
+      "id": "guild_lenda_devorador_metal_maior",
+      "source": "guilda",
+      "source_id": "lenda_devorador_metal_maior",
+      "name": "Lenda: Devorador de Metal Maior",
+      "icon": "✦",
+      "descricao": "+1 de ataque e +1 nos saves contra Devorador de Metal Maior.",
       "action_type": "passiva",
       "monster_effect": "passiva_combate",
       "guild_category": "especializacao"

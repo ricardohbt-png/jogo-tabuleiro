@@ -1123,7 +1123,12 @@ input:focus { outline: none; border-color: var(--gold); }
 .guild-painel { display: grid; grid-template-columns: minmax(0,1fr) 280px; gap: 12px; align-items: start; }
 .guild-painel.is-tecnicas { grid-template-columns: minmax(0,1fr) 248px; }
 .guild-painel-arvore { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.guild-arvore { overflow-x: auto; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); }
+.guild-arvore { max-height: min(50vh, 390px); overflow-x: auto; overflow-y: auto; scrollbar-width: thin;
+               scrollbar-color: var(--gold) var(--bg2); background: var(--bg3);
+               border: 1px solid var(--border); border-radius: var(--radius); }
+.guild-arvore::-webkit-scrollbar { width: 10px; height: 10px; }
+.guild-arvore::-webkit-scrollbar-track { background: var(--bg2); border-radius: 5px; }
+.guild-arvore::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 5px; }
 .guild-tela { position: relative; }
 .guild-tela svg { position: absolute; left: 0; top: 0; pointer-events: none; }
 .guild-fio { fill: none; stroke: var(--border2); stroke-width: 2; }
@@ -1141,6 +1146,10 @@ input:focus { outline: none; border-color: var(--gold); }
 .guild-no.is-raiz .guild-no-ic { height: 52px; line-height: 52px; font-size: 2rem; }
 .guild-no.is-raiz .guild-no-ic .ability-icon { width: 52px; height: 52px; border-radius: 50%; }
 .guild-no-nome { font-size: .7rem; font-weight: bold; }
+.guild-no.has-extra-req { height: 108px; }
+.guild-no-extra-req { display: block; max-width: 100%; color: var(--text3); font-size: .55rem;
+                     font-weight: 600; line-height: 1.05; overflow-wrap: anywhere; }
+.guild-no-extra-req.is-comprado { color: var(--gold); }
 .guild-no-preco { margin-top: auto; font-size: .62rem; color: var(--text2); white-space: nowrap; }
 .guild-no.is-comprada { background: #3a2c10; border-color: var(--gold); }
 .guild-no.is-comprada .guild-no-preco { color: var(--gold); }

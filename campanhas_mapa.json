@@ -60,6 +60,23 @@
       ],
       "finais": [],
       "opcionais": []
+    },
+    {
+      "id": "o_calabouco_da_morte",
+      "nome": "O Calabouço da Morte",
+      "secoes": [
+        {
+          "titulo": "",
+          "destinos": [
+            "destino_10",
+            "elara_graciero_cais"
+          ]
+        }
+      ],
+      "finais": [
+        "destino_10"
+      ],
+      "opcionais": []
     }
   ]
 }

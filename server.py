@@ -35,7 +35,7 @@ import unicodedata
 import urllib.parse
 from copy import deepcopy
 from tutorial_training import TutorialTraining, _licao_fora_da_trilha, LICAO_FORA_DA_TRILHA_PREFIXOS
-from terrain_reactions import TerrainReactions
+from terrain_reactions import TerrainReactions, RX_EXPLOSION
 import campaign_book
 import campaign_edit
 import secrets
@@ -4763,10 +4763,36 @@ GUILD_CATALOG = {
     "tecnica_grito_guerra": {
         "id": "tecnica_grito_guerra", "categoria": "tecnica", "classe": None,
         "linha": None, "nivel": None, "requer": None, "exclusiva": False,
-        "preco": 100, "custo_fome": 2, "custo_sede": 2, "recarga_rodadas": 3,
+        "preco": 200, "custo_fome": 2, "custo_sede": 2, "recarga_rodadas": 4,
         "nome": "Grito de Guerra", "icon": "📣",
-        "desc": "Todos os aliados recebem +2 de movimento por 1 rodada.",
-        "efeito": {"tipo": "buff_aliados_mov", "bonus_mov": 2},
+        "desc": "Todos os aliados vivos recebem +2 de movimento até a rodada seguinte e +1 de iniciativa na próxima rodada.",
+        "efeito": {"tipo": "buff_aliados_mov", "bonus_mov": 2, "bonus_iniciativa": 1},
+    },
+    "tecnica_grito_vanguarda": {
+        "id": "tecnica_grito_vanguarda", "categoria": "tecnica", "classe": None,
+        "linha": None, "nivel": None, "requer": None, "exclusiva": False,
+        "preco": 300, "custo_fome": 3, "custo_sede": 3, "recarga_rodadas": 5,
+        "nome": "Grito de Vanguarda", "icon": "⚔️",
+        "desc": "Todos os aliados vivos recebem +2 no acerto do próximo ataque básico. O bônus é consumido mesmo se o ataque errar.",
+        "efeito": {"tipo": "buff_aliados_proximo_ataque", "bonus_acerto": 2},
+    },
+    "tecnica_grito_furia": {
+        "id": "tecnica_grito_furia", "categoria": "tecnica", "classe": None,
+        "linha": None, "nivel": None, "requer": None, "exclusiva": False,
+        "preco": 300, "custo_fome": 3, "custo_sede": 3, "recarga_rodadas": 5,
+        "nome": "Grito de Fúria", "icon": "🔥",
+        "desc": "Todos os aliados vivos recebem +2 de dano no próximo ataque básico que acertar.",
+        "efeito": {"tipo": "buff_aliados_proximo_ataque", "bonus_dano": 2},
+    },
+    "tecnica_grito_comandante": {
+        "id": "tecnica_grito_comandante", "categoria": "tecnica", "classe": None,
+        "linha": None, "nivel": None, "requer": "tecnica_grito_guerra",
+        "requer_tambem": ["tecnica_grito_vanguarda", "tecnica_grito_furia"], "exclusiva": False,
+        "preco": 700, "custo_fome": 5, "custo_sede": 5, "recarga_rodadas": 8,
+        "nome": "Grito do Comandante", "icon": "📯",
+        "desc": "Todos os aliados vivos recebem +1 de movimento e +2 de iniciativa até a próxima rodada, além de +2 no acerto e no dano do próximo ataque básico.",
+        "efeito": {"tipo": "buff_aliados_comandante", "bonus_mov": 1,
+                   "bonus_iniciativa": 2, "bonus_acerto": 2, "bonus_dano": 2},
     },
     "tecnica_pressa": {
         "id": "tecnica_pressa", "categoria": "tecnica", "classe": None,
@@ -4811,7 +4837,7 @@ GUILD_CATALOG = {
     },
     "tecnica_passo_fantasma": {
         "id": "tecnica_passo_fantasma", "categoria": "tecnica", "classe": None,
-        "linha": None, "nivel": None, "requer": None, "exclusiva": False,
+        "linha": None, "nivel": None, "requer": "tecnica_pressa", "exclusiva": False,
         "preco": 180, "custo_fome": 4, "custo_sede": 4, "recarga_rodadas": 5,
         "nome": "Passo Fantasma", "icon": "👻",
         "desc": "Por 1d4 rodadas: +2 de movimento e você atravessa casas ocupadas por objetos (não paredes nem criaturas).",
@@ -4828,7 +4854,7 @@ GUILD_CATALOG = {
     },
     "tecnica_sangue_frio": {
         "id": "tecnica_sangue_frio", "categoria": "tecnica", "classe": None,
-        "linha": None, "nivel": None, "requer": None, "exclusiva": False,
+        "linha": None, "nivel": None, "requer": "tecnica_mira_perfeita", "exclusiva": False,
         "preco": 180, "custo_fome": 2, "custo_sede": 2, "recarga_rodadas": 8,
         "nome": "Sangue Frio", "icon": "🧊", "automatica": True,
         "desc": "Passiva. Ao errar um ataque com arma, rola o dado de novo automaticamente. Depois entra em recarga.",
@@ -4844,7 +4870,7 @@ GUILD_CATALOG = {
     },
     "tecnica_ataque_giratorio": {
         "id": "tecnica_ataque_giratorio", "categoria": "tecnica", "classe": None,
-        "linha": None, "nivel": None, "requer": None, "exclusiva": False,
+        "linha": None, "nivel": None, "requer": "brutalidade", "exclusiva": False,
         # Faixa intermediária entre as técnicas de 5 e 8 rodadas.
         "preco": 220, "custo_fome": 4, "custo_sede": 4, "recarga_rodadas": 6,
         "nome": "Ataque Giratório", "icon": "🌀",
@@ -4861,10 +4887,11 @@ GUILD_CATALOG = {
     },
     "tecnica_redemoinho_morte": {
         "id": "tecnica_redemoinho_morte", "categoria": "tecnica", "classe": "warrior",
-        "linha": None, "nivel": None, "requer": "tecnica_ataque_giratorio", "exclusiva": False,
+        "linha": None, "nivel": None, "requer": "guerreiro_furia_3",
+        "requer_tambem": "tecnica_ataque_giratorio", "exclusiva": False,
         "preco": 350, "custo_fome": 4, "custo_sede": 4, "recarga_rodadas": 6,
         "nome": "Redemoinho da Morte", "icon": "☠️",
-        "desc": "Escolha 1, 2 ou 3 Ataques Giratórios. Custa 4/8/14 de fome e sede e recarrega em 6/8/10 rodadas. A opção de 3 exige Fúria Berserker II.",
+        "desc": "Requer Fúria Berserker II e Ataque Giratório. Escolha 1, 2 ou 3 giros; custa 4/8/14 de fome e sede e recarrega em 6/8/10 rodadas.",
         "efeito": {"tipo": "redemoinho_morte", "ataques": [1, 2, 3]},
     },
     "tecnica_contra_ataque": {
@@ -4877,7 +4904,8 @@ GUILD_CATALOG = {
     },
     "tecnica_oportunidade": {
         "id": "tecnica_oportunidade", "categoria": "tecnica", "classe": None,
-        "linha": None, "nivel": None, "requer": "tecnica_ataque_coordenado", "exclusiva": False,
+        "linha": None, "nivel": None, "requer": "tecnica_ataque_coordenado",
+        "requer_tambem": "tecnica_tatica_defensiva", "exclusiva": False,
         "preco": 350, "custo_fome": 6, "custo_sede": 6, "recarga_rodadas": 10,
         "nome": "Oportunidade", "icon": "⏳", "alvo": "aliado",
         "desc": "Escolha um aliado (não pode ser você); no PRÓPRIO turno dele, ganha uma "
@@ -4888,7 +4916,7 @@ GUILD_CATALOG = {
     # â”€â”€ TÃ©cnicas de Recarga Longa (Fase 2e) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     "tecnica_instinto_sobrevivencia": {
         "id": "tecnica_instinto_sobrevivencia", "categoria": "tecnica", "classe": None,
-        "linha": None, "nivel": None, "requer": None, "exclusiva": False,
+        "linha": None, "nivel": None, "requer": "tecnica_sorte", "exclusiva": False,
         "preco": 350, "custo_fome": 6, "custo_sede": 6, "recarga_rodadas": 10,
         "nome": "Instinto de Sobrevivência", "icon": "🍀", "automatica": True,
         "desc": "Automática. Se um dano zeraria seu HP, você fica com 1 em vez de "
@@ -4909,7 +4937,7 @@ GUILD_CATALOG = {
     "tecnica_golpe_decisivo": {
         "id": "tecnica_golpe_decisivo", "categoria": "tecnica", "classe": None,
         "linha": None, "nivel": None, "requer": "tecnica_mira_perfeita",
-        "requer_tambem": ["brutalidade", "tecnica_pressao_constante"], "exclusiva": False,
+        "requer_tambem": ["brutalidade", "tecnica_pressao_constante", "tecnica_sangue_frio"], "exclusiva": False,
         "preco": 350, "custo_fome": 6, "custo_sede": 6, "recarga_rodadas": 10,
         "nome": "Golpe Decisivo", "icon": "💥",
         "desc": "Arma o próximo ataque básico (corpo a corpo ou à distância): se "
@@ -6696,7 +6724,7 @@ MONSTER_DEFS = [
             {"id": "corrosao_viva",    "name": "Corrosão Viva",    "action_type": "passiva",
              "descricao": "Alvo sem armadura: 1 dano/turno por 2 turnos (acumula a cada acerto)"},
             {"id": "absorver_materia", "name": "Absorver Matéria", "action_type": "passiva",
-             "descricao": "Quando destrói um item orgânico: recupera 1d4 HP"},
+             "descricao": "Quando destrói um item orgânico equipado, recupera 1d4 PV. Se estiver ferido, também consome como ação livre um item orgânico solto ao pisar nele, recuperando 1d4 PV (limitado ao máximo); no chão, consome no máximo um item por rodada e deixa os itens intactos se estiver com PV cheio."},
         ],
         "immunities": ["cegueira", "escuridao"],
         "resistances": [{"type": "physical", "reduction": 2}],
@@ -6714,6 +6742,45 @@ MONSTER_DEFS = [
         "porte": "medio",
         "image": "devoradorOrganico",
         "portrait": "devorador_organico",
+        "undead": False, "boss": False,
+    },
+    {
+        "type": "devorador_organico_maior", "name": "Devorador Orgânico Maior", "emoji": "🟢",
+        "tier": 4, "cr": 4,
+        "hp": 54, "ac": 15, "size": [1, 1], "movement": 5,
+        "vscale": [1.3, 1.3],
+        "str_": 16, "dex": 12, "con_": 16, "int_": 2,
+        "fort": 6, "ref_": 3, "will": 1,
+        "attacks": [
+            {"name": "Toque Corrosivo", "atk_bonus": 6, "damage": "1d8+4",
+             "damage_types": ["acid"], "num_attacks": 1, "on_hit": None,
+             "categoria": "corrosivo"},
+        ],
+        "special_abilities": [
+            {"id": "agarrar", "name": "Agarrar", "action_type": "passiva",
+             "dc": 14, "save": "fortitude", "escape_saves": ["forca"],
+             "descricao": "Ao acertar o Toque Corrosivo, Fortitude CD 14; falha: fica preso. Escapa com Força CD 14."},
+            {"id": "devorar_presa", "name": "Devorar Presa", "action_type": "acao",
+             "damage": "1d8+4", "damage_types": ["acid"], "max_targets": 1,
+             "descricao": "Se uma criatura estiver presa por este Devorador e adjacente, causa automaticamente 1d8+4 de dano ácido. Aplica os efeitos de ácido, corrosão e dano residual do Toque Corrosivo. Usa a ação principal."},
+            {"id": "toque_putrefato", "name": "Toque Putrefato", "action_type": "passiva",
+             "descricao": "Ao acertar, corrói uma peça de equipamento orgânico do alvo pela regra de corrosão atual."},
+            {"id": "corrosao_viva", "name": "Corrosão Viva", "action_type": "passiva",
+             "descricao": "Alvo sem armadura: 1 dano ácido por rodada durante 2 rodadas. Cada acerto acrescenta uma pilha; não há limite de pilhas."},
+            {"id": "acido_residual", "name": "Ácido Residual", "action_type": "passiva",
+             "descricao": "O dano ácido causado pelo Devorador causa metade do dano novamente na virada da rodada seguinte. Soma-se a outros danos do alvo."},
+            {"id": "absorver_materia", "name": "Absorver Matéria", "action_type": "passiva",
+             "descricao": "Quando destrói um item orgânico equipado, recupera 1d4 PV. Se estiver ferido, também consome como ação livre um item orgânico solto ao pisar nele, recuperando 1d4 PV (limitado ao máximo); no chão, consome no máximo um item por rodada e deixa os itens intactos se estiver com PV cheio."},
+        ],
+        "immunities": ["cegueira", "escuridao"],
+        "resistances": [{"type": "physical", "reduction": 2}],
+        "weaknesses": [{"type": "fire", "multiplier": 2,
+                        "descricao": "Combustão rápida (dano de fogo dobrado)"}],
+        "loot_table": {"1-40": None, "41-80": {"tipo": "gold", "valor": "1d2"},
+                       "81-100": {"tipo": "gold", "valor": "1d6"}},
+        "spawn_min": 1, "spawn_max": 1,
+        "ai_type": "devorador_organico_maior", "porte": "medio",
+        "image": "devoradorOrganico", "portrait": "devorador_organico",
         "undead": False, "boss": False,
     },
     # â”€â”€ Urso Negro (ND 1) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -7354,6 +7421,46 @@ MONSTER_DEFS = [
         "porte": "medio",
         "image": "devoradordemetal",
         "portrait": "devorador_metal",
+        "undead": False, "boss": False,
+    },
+    {
+        "type": "devorador_metal_maior", "name": "Devorador de Metal Maior", "emoji": "🔩",
+        "tier": 5, "cr": 5,
+        "hp": 82, "ac": 17, "size": [1, 1], "movement": 6,
+        "vscale": [1.3, 1.3],
+        "str_": 20, "dex": 12, "con_": 18, "int_": 3,
+        "fort": 8, "ref_": 4, "will": 2,
+        "attacks": [
+            {"name": "Mordida Corrosiva", "atk_bonus": 8, "damage": "1d8",
+             "damage_types": ["physical"], "num_attacks": 1, "on_hit": None,
+             "damage_attribute": "str_", "apply_attribute_damage": True,
+             "extra_damages": [{"die": "1d8", "type": "acid", "acid_residual_half": True}],
+             "categoria": "perfurante"},
+        ],
+        "special_abilities": [
+            {"id": "agarrar", "name": "Agarrar", "action_type": "passiva",
+             "dc": 16, "save": "fortitude", "escape_saves": ["forca"],
+             "descricao": "Ao acertar a Mordida Corrosiva, Fortitude CD 16; falha: fica preso. Escapa com Força CD 16."},
+            {"id": "devorar_presa_metal", "name": "Devorar Presa", "action_type": "acao",
+             "damage": "1d8", "damage_types": ["physical"],
+             "damage_attribute": "str_", "apply_attribute_damage": True,
+             "extra_damages": [{"die": "1d8", "type": "acid", "acid_residual_half": True}],
+             "descricao": "Se uma criatura estiver presa por este Devorador e adjacente, causa automaticamente 1d8 + modificador de Força de dano físico e 1d8 de ácido. Metade do dano ácido volta na virada da rodada seguinte. Usa a ação principal."},
+            {"id": "mordida_corrosiva", "name": "Mordida Corrosiva", "action_type": "passiva",
+             "descricao": "Cada mordida acertada corrói uma peça metálica equipada pela regra atual de corrosão."},
+            {"id": "devorar_metal", "name": "Devorar Metal", "action_type": "passiva",
+             "descricao": "Quando destrói uma peça metálica, recupera 1d6 PV."},
+            {"id": "alimentacao_metalica", "name": "Alimentação Metálica", "action_type": "passiva",
+             "descricao": "Se estiver ferido, pode consumir um item metálico de um baú adjacente no seu turno ou, como ação livre, ao pisar num item metálico solto no chão. Recupera 1d6 PV, limitado ao máximo, e consome no máximo um item por rodada. Não consome metal estando com PV cheio."},
+        ],
+        "immunities": ["cegueira", "escuridao"],
+        "resistances": [{"type": "physical", "reduction": 3}],
+        "weaknesses": [{"type": "lightning", "bonus_flat": 2,
+                        "descricao": "Corpo condutor: +2 de dano de eletricidade"}],
+        "loot_table": {"1-100": {"tipo": "gold", "valor": "2d6"}},
+        "spawn_min": 1, "spawn_max": 1,
+        "ai_type": "devorador_metal_maior", "porte": "medio",
+        "image": "devoradordemetal", "portrait": "devorador_metal",
         "undead": False, "boss": False,
     },
     # â”€â”€ Bugbear â€” Bicho-PapÃ£o das Sombras (ND 2): caÃ§ador furtivo das trevas â”€â”€â”€â”€â”€
@@ -13405,6 +13512,14 @@ def _gerar_catalogo_lendas():
     entradas = {}
     for mdef in MONSTER_DEFS:
         gid = f"lenda_{mdef['type']}"
+        retrato = mdef.get("portrait")
+        if not retrato:
+            retrato_tipo = str(mdef.get("type") or "")
+            caminho_retrato = os.path.join(
+                BASE_DIR, "assets", "retratos", "monstros", f"{retrato_tipo}.png"
+            )
+            if retrato_tipo and os.path.isfile(caminho_retrato):
+                retrato = retrato_tipo
         entradas[gid] = {
             "id": gid, "categoria": "especializacao", "classe": "bard",
             "linha": "bardo_lendas", "nivel": None, "requer": None, "exclusiva": False,
@@ -13412,6 +13527,7 @@ def _gerar_catalogo_lendas():
             "nome": f"Lenda: {mdef['name']}", "icon": mdef.get("emoji", "📖"),
             "desc": f"+1 de ataque e +1 nos saves contra {mdef['name']}.",
             "lenda_tipo": mdef["type"],
+            "lenda_portrait": retrato,
         }
     return entradas
 
@@ -16168,6 +16284,14 @@ def make_player(pid, name, cls_id, slot):
         "oportunidade_round": 0,             # round_num em que foi concedido â€” expira se round_num avanÃ§ar
         "imune_silencio_ate": 0,            # EspÃ­rito IndomÃ¡vel: imunidade a SilÃªncio atÃ© esta rodada
         "mov_bonus_ate": 0,                 # Grito de Guerra: +2 movimento no reset atÃ© esta rodada
+        "grito_iniciativa_ate": 0,
+        "grito_iniciativa_val": 0,
+        "grito_vanguarda_pendente": 0,
+        "grito_furia_pendente": 0,
+        "grito_comandante_mov_ate": 0,
+        "grito_comandante_mov_val": 0,
+        "grito_comandante_iniciativa_ate": 0,
+        "grito_comandante_iniciativa_val": 0,
         "tecnica_golpe_decisivo_armado": False,   # Golpe Decisivo: prÃ³ximo ataque bÃ¡sico
         "ultimo_ataque_perdido": None,             # Sorte: {target_id, eff_atk, eff_target_ac, vantagem, desvantagem, surv_mod, cancao_dano, gl_dano}
         "ultimo_esforco_ativo": False,              # True durante a sub-fase do Ãšltimo EsforÃ§o
@@ -20559,7 +20683,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error", "msg": T("erro.voce_ja_possui_isto")})
             return
         # PrÃ©-requisito
-        req = next((r for r in requisitos_guilda(item) if r not in owned), None)
+        guild_owned = p.get("guild_owned", {})
+        owned_all = set(guild_owned.get("especializacoes") or [])
+        owned_all.update(guild_owned.get("tecnicas") or [])
+        req = next((r for r in requisitos_guilda(item) if r not in owned_all), None)
         if req:
             nome_req = (guild_item(req) or {}).get("nome", req)
             await self.send_to(pid, {"type": "error", "msg": T("erro.requer_antes", requisito=nome_req)})
@@ -21790,6 +21917,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                               "label": T("dado.juizo_solar"), "damage_type": DMG_HOLY})
         area = sorted({(cx + dx, cy + dy) for cx, cy in centro
                        for dx in (-1, 0, 1) for dy in (-1, 0, 1)}, key=lambda t: (t[1], t[0]))
+        await self._rx_registrar(RX_EXPLOSION, area,
+                                 origem={"tipo": "juizo_solar", "caster_id": p.get("id")})
         animacao = {"type": "spell_animation", "spell_id": "solar_flare", "caster_id": p["id"],
                     "animation_id": f"juizo_{p['id']}_{self.round_num}_{new_id()}",
                     "origin": list(alvo["pos"]), "tiles": [list(t) for t in area]}
@@ -22027,8 +22156,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if valor:
                 lista.append({"id": chave, "valor": valor})
         partes_acerto = []
+        grito_vanguarda = (int(p.get("grito_vanguarda_pendente", 0) or 0)
+                           if not self._tem_maldicao(p, "alma_quebrada") else 0)
         _parte(partes_acerto, "base", main_attack_base)
         _parte(partes_acerto, "habilidade", p.get("skill_bonus_acerto", 0))
+        _parte(partes_acerto, "grito_vanguarda", grito_vanguarda)
         _parte(partes_acerto, "extra", acerto_extra)                       # Mira Certeira, munição mágica
         _parte(partes_acerto, "fome_sede", surv_mod)
         _parte(partes_acerto, "preso", preso_pen)
@@ -23457,11 +23589,48 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             p["moves_left"] = p.get("moves_left", 0) + p.get("spd", 0)
         elif ef.get("tipo") == "buff_aliados_mov":
             b = ef.get("bonus_mov", 2)
+            bonus_iniciativa = int(ef.get("bonus_iniciativa", 0) or 0)
             for q in self.players.values():
-                if not q.get("alive"): continue
+                if not q.get("alive") or self._tem_maldicao(q, "alma_quebrada"):
+                    continue
                 q["moves_left"] = q.get("moves_left", 0) + b
                 q["mov_bonus_ate"] = self.round_num + 1
                 q["mov_bonus_val"] = b
+                q["grito_iniciativa_ate"] = self.round_num + 1
+                q["grito_iniciativa_val"] = bonus_iniciativa
+        elif ef.get("tipo") == "buff_aliados_proximo_ataque":
+            bonus_acerto = int(ef.get("bonus_acerto", 0) or 0)
+            bonus_dano = int(ef.get("bonus_dano", 0) or 0)
+            for q in self.players.values():
+                if not q.get("alive") or self._tem_maldicao(q, "alma_quebrada"):
+                    continue
+                if bonus_acerto:
+                    q["grito_vanguarda_pendente"] = max(
+                        int(q.get("grito_vanguarda_pendente", 0) or 0), bonus_acerto)
+                if bonus_dano:
+                    q["grito_furia_pendente"] = max(
+                        int(q.get("grito_furia_pendente", 0) or 0), bonus_dano)
+        elif ef.get("tipo") == "buff_aliados_comandante":
+            bonus_mov = int(ef.get("bonus_mov", 1) or 0)
+            bonus_iniciativa = int(ef.get("bonus_iniciativa", 2) or 0)
+            bonus_acerto = int(ef.get("bonus_acerto", 2) or 0)
+            bonus_dano = int(ef.get("bonus_dano", 2) or 0)
+            for q in self.players.values():
+                if not q.get("alive") or self._tem_maldicao(q, "alma_quebrada"):
+                    continue
+                q["moves_left"] = q.get("moves_left", 0) + bonus_mov
+                q["grito_comandante_mov_ate"] = self.round_num + 1
+                q["grito_comandante_mov_val"] = bonus_mov
+                q["grito_comandante_iniciativa_ate"] = self.round_num + 1
+                q["grito_comandante_iniciativa_val"] = bonus_iniciativa
+                # Vanguarda/Fúria e Comandante compartilham o mesmo tipo de
+                # bônus. Mantém o valor mais alto sem acumular gritos idênticos.
+                if bonus_acerto:
+                    q["grito_vanguarda_pendente"] = max(
+                        int(q.get("grito_vanguarda_pendente", 0) or 0), bonus_acerto)
+                if bonus_dano:
+                    q["grito_furia_pendente"] = max(
+                        int(q.get("grito_furia_pendente", 0) or 0), bonus_dano)
         elif ef.get("tipo") == "remove_status":
             self._aplicar_espirito_indomavel(p)
         elif ef.get("tipo") == "mira_perfeita":
@@ -26968,7 +27137,29 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     def initiative_value(self, entity):
         return (self._initiative_attribute(entity, "dex")
                 + mod(self._initiative_attribute(entity, "int_"))
-                + int(entity.get("initiative_bonus", 0) or 0))
+                + int(entity.get("initiative_bonus", 0) or 0)
+                + self._grito_iniciativa_bonus(entity)
+                + self._grito_comandante_iniciativa_bonus(entity))
+
+    def _grito_iniciativa_bonus(self, entity):
+        """+N temporário do Grito de Guerra na próxima montagem da iniciativa.
+
+        Alma Quebrada suprime os bônus concedidos pelos aliados, inclusive este.
+        """
+        if (entity.get("id") in self.players
+                and self._tem_maldicao(entity, "alma_quebrada")):
+            return 0
+        if int(entity.get("grito_iniciativa_ate", 0) or 0) < self.round_num:
+            return 0
+        return int(entity.get("grito_iniciativa_val", 0) or 0)
+
+    def _grito_comandante_iniciativa_bonus(self, entity):
+        if (entity.get("id") in self.players
+                and self._tem_maldicao(entity, "alma_quebrada")):
+            return 0
+        if int(entity.get("grito_comandante_iniciativa_ate", 0) or 0) < self.round_num:
+            return 0
+        return int(entity.get("grito_comandante_iniciativa_val", 0) or 0)
 
     def _rebuild_initiative(self):
         """Monta a fila da rodada. Empate total alterna herói/monstro por rodada."""
@@ -32808,11 +32999,14 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # aqui muda os dois. As narrações e consumos continuam neste handler.
             gilo_flash_effect = await self._gilo_flash_reaction(target, p)
             _ammo_attack_bonus = int((_ammo_source[1] if _ammo_source else {}).get("atk_bonus", 0) or 0)
+            _grito_furia_bonus = (int(p.get("grito_furia_pendente", 0) or 0)
+                                  if not self._tem_maldicao(p, "alma_quebrada") else 0)
             _mods = self._modificadores_ataque_heroi(
                 p, target, target_tile, w_range, attacker_id=pid,
                 acerto_extra=_ammo_attack_bonus)
             surv_mod = _mods["surv_mod"]; preso_pen = _mods["preso_pen"]
-            cancao_dano = _mods["cancao_dano"]; gl_dano = _mods["gl_dano"]
+            cancao_dano = _mods["cancao_dano"]
+            gl_dano = _mods["gl_dano"] + _grito_furia_bonus
             main_attack_base = _mods["main_attack_base"]
             eff_atk = _mods["eff_atk"]; eff_target_ac = _mods["eff_target_ac"]
             if p.pop("lorde_vinculo_penalidade_ataque", False):
@@ -32873,6 +33067,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 holy_type=p.get("golpe_sagrado_tipo_extra") or "holy")
             hit, roll, total, crit, _desc = self._rolar_ataque(
                 eff_atk, eff_target_ac, vantagem, desvantagem, atacante=p)
+            # Consome cada grito uma só vez, depois da primeira rolagem real e
+            # com alvo/alcançe já validados. Sangue Frio e Sorte repetem esta
+            # mesma tentativa com os valores locais congelados acima.
+            if p.get("grito_vanguarda_pendente") or p.get("grito_furia_pendente"):
+                p["grito_vanguarda_pendente"] = 0
+                p["grito_furia_pendente"] = 0
             if p.pop("_moeda_sorte_rolada", False):
                 await self.gm_say(T("narracao.moeda_sorte_rolou_ataque", heroi=p["name"]))
             if await self._sangue_frio(p, hit, roll):
@@ -34536,8 +34736,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                                           visual_id=f"fumaca_{p['id']}_{self.round_num}_{cx}_{cy}")
 
         # Reações elementais: a explosão atinge as casas da área mesmo sem criatura.
-        _rx_elem = _NORM_ELEMENTO.get(str(defn.get("elemento") or "").lower())
-        if _rx_elem in (DMG_FIRE, DMG_COLD, DMG_LIGHTNING):
+        _elemento_rx_bruto = str(defn.get("elemento") or "").strip().lower()
+        _rx_elem = (RX_EXPLOSION if _elemento_rx_bruto in {"explosao", "explosion"}
+                    else _NORM_ELEMENTO.get(_elemento_rx_bruto, _elemento_rx_bruto))
+        if _rx_elem in (DMG_FIRE, DMG_COLD, DMG_LIGHTNING, RX_EXPLOSION):
             self._rx_origem_atual(cd=(defn.get("save") or {}).get("cd"))
             await self._rx_registrar(_rx_elem, self._rx_tiles_area(cx, cy, raio=raio), dano=_rx_dano)
 
@@ -36474,7 +36676,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             m["_vampiro_extra_manual_bonus_pending"] = True
         if m.get("type") in {"lobo_cinzento", "lobo_cinzento_customizado"}:
             await self._lobo_derrubar(m, {"kind": alvo_kind, "obj": alvo}, hit)
-        if (hit and m.get("type") == "devorador_metal" and idx == 0
+        if (hit and m.get("type") in {"devorador_metal", "devorador_metal_maior"} and idx == 0
                 and alvo_kind == "player" and alvo.get("hp", 1) > 0):
             await self._aplicar_mordida_corrosiva(m, alvo)
         await self._furia_bestial_mestre(m, alvo, idx, hit)
@@ -45930,6 +46132,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
     async def _explosao_municao_acertada(self, alvo_principal, centro, killer_pid):
         """Aplica 1d6 físico às outras criaturas no raio 1, com Reflexos CD 12."""
+        await self._rx_registrar(
+            RX_EXPLOSION, self._rx_tiles_area(int(centro[0]), int(centro[1]), raio=1),
+            origem={"tipo": "municao_explosiva", "caster_id": killer_pid})
         bruto = roll_dice("1d6")
         await self.broadcast({"type": "dice_roll", "die": "d6", "value": bruto,
                               "label": T("dado.dano"), "damage_type": DMG_PHYSICAL,
@@ -48980,6 +49185,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             for x in range(cx - raio, cx + raio + 1)
             if 0 <= x < self.map_w and 0 <= y < self.map_h
         ]
+        await self._rx_registrar(
+            RX_EXPLOSION, [tuple(t) for t in tiles_area],
+            origem={"tipo": "elemental_explosivo", "caster_id": killer_pid or elem.get("owner")})
         await self.broadcast({
             "type": "explosion_area",
             "cx": cx, "cy": cy, "tiles": tiles_area, "duracao_ms": 2200
@@ -51615,7 +51823,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         nesta rodada. Alma Quebrada anula — é bônus concedido por aliado."""
         if self._tem_maldicao(p, "alma_quebrada"):
             return 0
-        return p.get("mov_bonus_val", 0) if p.get("mov_bonus_ate", 0) >= self.round_num else 0
+        bonus_guerra = (int(p.get("mov_bonus_val", 0) or 0)
+                        if int(p.get("mov_bonus_ate", 0) or 0) >= self.round_num else 0)
+        bonus_comandante = (int(p.get("grito_comandante_mov_val", 0) or 0)
+                            if int(p.get("grito_comandante_mov_ate", 0) or 0) >= self.round_num else 0)
+        return bonus_guerra + bonus_comandante
 
     def _moves_base(self, p):
         """Movimento do turno = spd + bônus de canção + Grito de Guerra + penalidade de veneno/doença (mov)
@@ -54191,6 +54403,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """Armadilhas de área (mina/gás): cada alvo no raio testa o próprio save."""
         cx, cy = arm["pos"]
         r = tipo.get("area", 1)
+        efeitos_area = _trap_effects(arm, tipo)
+        if any(str(ef.get("elemento") or "").strip().lower() in {"explosao", "explosion"}
+               and ef.get("area", True) for ef in efeitos_area):
+            await self._rx_registrar(
+                RX_EXPLOSION, self._rx_tiles_area(cx, cy, raio=r),
+                origem={"tipo": "armadilha", "id": arm.get("tipo"), "caster_id": arm.get("criador")})
         alvos = [p for p in self.players.values()
                  if p["alive"] and not self._fosso_protegido(p)
                  and not self._voo_imune_terreno(p)
@@ -58502,6 +58720,22 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         await self.gm_say(
             T("narracao.corrosao_viva_em_agora_de_dano_por_turno", heroi=p['name'], n=n))
 
+    async def _aplicar_efeitos_devorador_maior(self, m, alvo, dano_acido):
+        """Riders do ataque do Devorador Orgânico Maior, também usados pelo agarrão."""
+        if m.get("type") != "devorador_organico_maior" or not self._eh_jogador(alvo):
+            return
+        self._marcar_acido_residual(alvo, dano_acido)
+        if alvo.get("hp", 0) > 0:
+            await self._aplicar_toque_putrefato(m, alvo)
+            await self._aplicar_corrosao_viva(m, alvo)
+
+    def _marcar_acido_residual(self, alvo, dano_acido):
+        """Marca metade do ácido para o tique da virada, mantendo o maior valor."""
+        residual = max(0, int(dano_acido or 0) // 2)
+        if residual > 0:
+            alvo["acido_residual"] = max(
+                int(alvo.get("acido_residual", 0) or 0), residual)
+
     async def _processar_corrosao_viva_turno(self, p):
         """Tica a Corrosão Viva no início do turno do jogador."""
         pilhas = p.get("corrosao_viva")
@@ -61753,6 +61987,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         arm = self._armadilha_no_tile(m["pos"][0], m["pos"][1])
         if arm:
             await self._disparar_armadilha(m, arm)
+        if m.get("hp", 0) > 0:
+            if m.get("type") == "devorador_metal_maior":
+                await self._devorador_pegar_metal_do_chao(m)
+            elif m.get("type") in {"devorador_organico", "devorador_organico_maior"}:
+                await self._devorador_pegar_organico_do_chao(m)
         await self._kobold_pickup_lance(m)
 
     async def _execute_one_monster_attack(self, m, atk_def, target_obj, attack_index=None):
@@ -62140,6 +62379,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             # redução física do escudo ou da ficha reduza fogo/raio.
             weapon_extra = atk_def.get("extra_damages") or []
             weapon_extra_components = []
+            acid_residual_roll = 0
             extra_ready = not atk_def.get("extra_damage_once_per_turn") or (
                 m.get("_lorde_vampiro_extra_round") != self.round_num)
             if weapon_extra and extra_ready:
@@ -62148,7 +62388,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         continue
                     extra_type = extra.get("type", DMG_PHYSICAL)
                     raw_extra = roll_dice(str(extra.get("die", "0")))
-                    weapon_extra_components.append((raw_extra, extra_type))
+                    weapon_extra_components.append((
+                        raw_extra, extra_type,
+                        bool(extra.get("acid_residual_half") and extra_type == DMG_ACID)))
                     await self.broadcast({
                         "type": "dice_roll", "die": _tipo_dado(str(extra.get("die", "1d4"))),
                         "value": raw_extra, "label": T("dado.dano"),
@@ -62159,7 +62401,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if crit and atk_def.get("fire_crit_damage"):
                 crit_expr = str(atk_def["fire_crit_damage"])
                 raw_fire_crit = roll_dice(crit_expr)
-                weapon_extra_components.append((raw_fire_crit, DMG_FIRE))
+                weapon_extra_components.append((raw_fire_crit, DMG_FIRE, False))
                 await self.broadcast({
                     "type": "dice_roll", "die": _tipo_dado(crit_expr),
                     "value": raw_fire_crit, "label": T("dado.dano"),
@@ -62218,11 +62460,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     target, dmg_alvo, atk_def.get("damage_types", [DMG_PHYSICAL]),
                     critical=crit, impact_pos=target.get("pos"))
                 target["hp"] = max(0, target["hp"] - dmg_alvo)
-                for extra_raw, extra_type in weapon_extra_components:
+                for extra_raw, extra_type, acid_residual_half in weapon_extra_components:
                     if target.get("hp", 0) <= 0:
                         break
                     await self._aplicar_dano_alvo(
                         target, extra_raw, extra_type, m.get("id"), is_attack=True)
+                    if acid_residual_half:
+                        acid_residual_roll += extra_raw
                 dano_sofrido = dmg_alvo
                 await self._retaliacao_cota_ourico(target, m, atk_def)
                 await self.gm_say(
@@ -62310,7 +62554,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     critical=crit, impact_pos=target.get("pos"),
                     fire_damage_amount=fire_component_resolved)
                 target["hp"] = max(0, target["hp"] - dmg)  # sem graça: só monstro
-                for extra_raw, extra_type in weapon_extra_components:
+                for extra_raw, extra_type, acid_residual_half in weapon_extra_components:
                     if target.get("hp", 0) <= 0:
                         break
                     extra_dmg = self._apply_damage_types(extra_raw, [extra_type], target)
@@ -62320,6 +62564,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         target, extra_dmg, extra_type, m.get("id"), is_attack=True)
                     self._registrar_dano_combate(target, extra_dmg, [extra_type])
                     target["hp"] = max(0, target["hp"] - extra_dmg)  # sem graça: só monstro
+                    if acid_residual_half:
+                        acid_residual_roll += extra_dmg
                 await self._registrar_dano_desbloqueio_metamorfose(m, target, dmg)
                 dano_sofrido = dmg
                 await self.gm_say(
@@ -62393,6 +62639,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if (target_obj["kind"] in ("player", "monster")
                     and target.get("hp", 0) > 0):
                 await self._agarrao_no_acerto(m, target, atk_def)
+                if (m.get("type") == "devorador_metal_maior"
+                        and acid_residual_roll > 0):
+                    self._marcar_acido_residual(target, acid_residual_roll)
+                if (m.get("type") == "devorador_organico_maior"
+                        and target_obj["kind"] == "player"
+                        and target.get("hp", 0) > 0):
+                    await self._aplicar_efeitos_devorador_maior(m, target, dano_sofrido)
                 if target_obj["kind"] == "player" and target.get("hp", 0) > 0:
                     await self._cauda_derrubadora_no_acerto(m, target, atk_def)
                 venom_charcos = self._habilidade_charcos_no_ataque(m, atk_def, "veneno_charcos")
@@ -63803,6 +64056,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                    and self._alvo_vivo(item)]
         if not victims or not self._ativar_habilidade_nativa(m, ability):
             return False
+        await self._rx_registrar(
+            RX_EXPLOSION, tiles,
+            origem={"tipo": "explosao_vapor", "caster_id": m.get("id")})
+        await self._rx_registrar(
+            DMG_FIRE, tiles, origem={"tipo": "explosao_vapor", "caster_id": m.get("id")})
         cd = int(ability.get("dc", 16) or 16)
         expressao = str(ability.get("damage", "4d6"))
         await self.gm_say(T("narracao.usa_explosao_de_vapor_em_cone_de_quadrad", monstro=nome_criatura(m), ability_get_range_3=ability.get('range', 3)))
@@ -65220,6 +65478,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         # resolvida no idioma de quem lê (etapa 4b-ii).
         "atq_mandibula": ("1d8+3", "narracao.esmaga_nas_mandibulas"),
         "esmagar":       ("1d6",   "narracao.aperta_seus_aneis_em"),
+        "devorar_presa": ("1d8+4", "narracao.mantem_presa_e_causa_de_dano_automatico"),
+        "devorar_presa_metal": ("1d8", "narracao.mantem_presa_e_causa_de_dano_automatico"),
     }
 
     def _habilidade_agarrao(self, m):
@@ -65435,14 +65695,41 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         """Dano automático (sem teste de acerto) em quem já está agarrado."""
         dado, narracao = self._ESMAGAR_PRESO[ab_id]
         ab  = self._habilidade_monstro(m, ab_id) or {}
-        dmg = roll_dice(ab.get("damage") or dado)
-        dmg = self._apply_damage_types(dmg, ["physical"], preso)
-        if self._eh_jogador(preso) or self._eh_refem(preso):
-            await self._aplicar_dano_alvo(preso, dmg, DMG_PHYSICAL,
-                                          m.get("id"))
+        dano_tipos = ab.get("damage_types") or [DMG_PHYSICAL]
+        dano_tipo = dano_tipos[0]
+        bruto = roll_dice(ab.get("damage") or dado)
+        if ab.get("apply_attribute_damage"):
+            bruto += mod(m.get(ab.get("damage_attribute") or "str_", 10))
+        dmg = self._apply_damage_types(bruto, dano_tipos, preso)
+        await self._dano_em_alvo(preso, dmg, dano_tipo, m.get("id"), is_attack=True)
+        acid_residual = 0
+        total_dmg = dmg
+        for extra in ab.get("extra_damages", []) or []:
+            if preso.get("hp", preso.get("vida_atual", 0)) <= 0:
+                break
+            if not isinstance(extra, dict):
+                continue
+            extra_type = extra.get("type", DMG_PHYSICAL)
+            raw_extra = roll_dice(str(extra.get("die", "0")))
+            extra_dmg = self._apply_damage_types(raw_extra, [extra_type], preso)
+            await self._dano_em_alvo(
+                preso, extra_dmg, extra_type, m.get("id"), is_attack=True)
+            total_dmg += extra_dmg
+            if extra.get("acid_residual_half") and extra_type == DMG_ACID:
+                acid_residual += extra_dmg
+        if ab_id == "devorar_presa_metal" and m.get("type") == "devorador_metal_maior":
+            self._marcar_acido_residual(preso, acid_residual)
+            if self._eh_jogador(preso) and preso.get("hp", 0) > 0:
+                await self._aplicar_mordida_corrosiva(m, preso)
+        if (ab_id == "devorar_presa" and m.get("type") == "devorador_organico_maior"
+                and self._eh_jogador(preso) and preso.get("hp", 0) > 0):
+            await self._aplicar_efeitos_devorador_maior(m, preso, dmg)
+        if ab_id in {"devorar_presa", "devorar_presa_metal"}:
+            await self.gm_say(T(narracao, nome_criatura_m=nome_criatura(m),
+                                nome_criatura_presa=nome_criatura(preso), dano=total_dmg,
+                                expressao=ab.get("damage") or dado))
         else:
-            preso["hp"] = max(0, preso["hp"] - dmg)  # sem graça: só monstro
-        await self.gm_say(T(narracao, m=nome_criatura(m), a=nome_criatura(preso), d=dmg))
+            await self.gm_say(T(narracao, m=nome_criatura(m), a=nome_criatura(preso), d=dmg))
         if preso["hp"] <= 0:
             await self._soltar_agarrado(preso)
             if not (self._eh_jogador(preso) or self._eh_refem(preso)):
@@ -65942,6 +66229,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     async def _ai_devorador_organico(self, m, targets):
         """Prioriza alvos com armadura leve (couro), depois sem armadura. Aplica
         Toque Putrefato e Corrosão Viva no acerto. Evita zonas de fogo."""
+        if m.get("type") == "devorador_organico_maior":
+            presa = self._preso_adjacente(m)
+            if presa:
+                await self._esmagar_preso(m, "devorar_presa", presa)
+                return
         players_alvo = [t for t in targets if t["kind"] == "player"]
         forcado = (m.get("provocado") and m.get("provocado_turnos", 0) > 0) or bool(self._requiem_forca_bardo(m))
         if forcado or not players_alvo:
@@ -65977,6 +66269,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                         self._apply_snow_entry_penalty(m, antes, m["pos"])
                         await self._aplicar_piso_congelado_se_pisar(m)
                     await self._aplicar_fogueira_se_pisar(m, aplicar_espinhos=moveu)
+                    if moveu and m.get("hp", 0) > 0:
+                        await self._devorador_pegar_organico_do_chao(m)
                     await self.gm_say(T("narracao.recua_das_chamas", monstro=nome_criatura(m)))
                     break
                 if self._is_adjacent_to_monster(target["pos"], m):
@@ -65989,14 +66283,87 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         hit = await self._execute_one_monster_attack(m, atk, target_obj)
 
         # Efeitos no acerto contra jogador.
-        if hit and target_obj["kind"] == "player" and target.get("hp", 1) > 0:
+        if (hit and m.get("type") == "devorador_organico"
+                and target_obj["kind"] == "player" and target.get("hp", 1) > 0):
             await self._aplicar_toque_putrefato(m, target)
             await self._aplicar_corrosao_viva(m, target)
 
     # â”€â”€ IA Devorador de Metal â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     def _item_metalico(self, it):
-        return bool(it) and (it.get("id") in CORROSAO_ARMA_METAL
-                             or it.get("id") in CORROSAO_ARMADURA_METAL)
+        if not it:
+            return False
+        if (it.get("id") in CORROSAO_ARMA_METAL
+                or it.get("id") in CORROSAO_ARMADURA_METAL
+                or str(it.get("material", "")).strip().lower() == "metal"):
+            return True
+        corrosive_materials = it.get("corrosion_materials") or it.get("corrosion_material") or []
+        if isinstance(corrosive_materials, str):
+            corrosive_materials = [corrosive_materials]
+        return any(str(material).strip().lower() == "metal"
+                   for material in corrosive_materials)
+
+    async def _devorador_pegar_metal_do_chao(self, m):
+        """O Devorador Maior consome um item metálico ao pisar nele, uma vez por rodada."""
+        if (m.get("type") != "devorador_metal_maior"
+                or m.get("hp", 0) <= 0
+                or m.get("hp", 0) >= m.get("max_hp", m.get("hp", 0))
+                or m.get("_devorador_metal_alimentou_round") == self.round_num):
+            return False
+        pos = list(m.get("pos", []))
+        if len(pos) < 2:
+            return False
+        achado = next(((gid, gi) for gid, gi in self.ground_items.items()
+                       if gi.get("pos") == pos
+                       and self._item_metalico(gi.get("item") or {})), None)
+        if not achado:
+            return False
+        ground_id, ground_item = achado
+        # Registra o limite antes de narrar/curar para evitar consumo duplicado
+        # se outra rotina consultar a posição na mesma rodada.
+        m["_devorador_metal_alimentou_round"] = self.round_num
+        self.ground_items.pop(ground_id, None)
+        await self.gm_say(T("narracao.devora_do_chao", monstro=nome_criatura(m),
+                            it_get_name_metal=nome_item(ground_item.get("item") or {})))
+        await self._devorador_cura(m, "1d6")
+        return True
+
+    def _item_organico(self, it):
+        if not it:
+            return False
+        if (it.get("id") in CORROSAO_ARMADURA_ORGANICA
+                or it.get("id") in CORROSAO_ARMA_MADEIRA):
+            return True
+        material = str(it.get("material", "")).strip().lower()
+        if material in {"organic", "wood", "wooden", "madeira", "couro", "leather", "tecido", "cloth"}:
+            return True
+        corrosive_materials = it.get("corrosion_materials") or it.get("corrosion_material") or []
+        if isinstance(corrosive_materials, str):
+            corrosive_materials = [corrosive_materials]
+        return any(str(value).strip().lower() in {"organic", "wood", "madeira"}
+                   for value in corrosive_materials)
+
+    async def _devorador_pegar_organico_do_chao(self, m):
+        """O Devorador Orgânico Maior consome um item orgânico ao pisar nele."""
+        if (m.get("type") not in {"devorador_organico", "devorador_organico_maior"}
+                or m.get("hp", 0) <= 0
+                or m.get("hp", 0) >= m.get("max_hp", m.get("hp", 0))
+                or m.get("_devorador_organico_alimentou_round") == self.round_num):
+            return False
+        pos = list(m.get("pos", []))
+        if len(pos) < 2:
+            return False
+        achado = next(((gid, gi) for gid, gi in self.ground_items.items()
+                       if gi.get("pos") == pos
+                       and self._item_organico(gi.get("item") or {})), None)
+        if not achado:
+            return False
+        ground_id, ground_item = achado
+        m["_devorador_organico_alimentou_round"] = self.round_num
+        self.ground_items.pop(ground_id, None)
+        await self.gm_say(T("narracao.devora_do_chao", monstro=nome_criatura(m),
+                            it_get_name_metal=nome_item(ground_item.get("item") or {})))
+        await self._devorador_cura(m, "1d4")
+        return True
 
     def _chest_metal_adjacente(self, m):
         """Baú adjacente (ou sob o monstro) com algum item metálico → (chest, item)."""
@@ -66013,6 +66380,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
     async def _ai_devorador_metal(self, m, targets):
         """Corrói metal: prioriza alvos com armadura metálica > arma metálica;
         consome metal do chão para se curar (Alimentação Metálica)."""
+        if m.get("type") == "devorador_metal_maior":
+            presa = self._preso_adjacente(m)
+            if presa:
+                await self._esmagar_preso(m, "devorar_presa_metal", presa)
+                return
         # AlimentaÃ§Ã£o MetÃ¡lica: ferido + baÃº metÃ¡lico ao alcance â†’ consome e cura 1d6.
         if m["hp"] < m.get("max_hp", m["hp"]):
             ch, it = self._chest_metal_adjacente(m)
@@ -66054,7 +66426,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         hit = await self._execute_one_monster_attack(m, m["attacks"][0], target_obj)
         # Infecção é resolvida pelo executor comum, permitindo também criaturas
         # personalizadas com esta habilidade.
-        if hit and target_obj["kind"] == "player" and target.get("hp", 1) > 0:
+        if (hit and m.get("type") in {"devorador_metal", "devorador_metal_maior"}
+                and target_obj["kind"] == "player" and target.get("hp", 1) > 0):
             await self._aplicar_mordida_corrosiva(m, target)
 
     # â”€â”€ IA Orc Guerreiro â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -67975,9 +68348,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self._ai_cobra_constritora(m, targets)
         elif ai == "cobra_venenosa":
             await self._ai_cobra_venenosa(m, targets)
-        elif ai == "devorador_organico":
+        elif ai in {"devorador_organico", "devorador_organico_maior"}:
             await self._ai_devorador_organico(m, targets)
-        elif ai == "devorador_metal":
+        elif ai in {"devorador_metal", "devorador_metal_maior"}:
             await self._ai_devorador_metal(m, targets)
         elif ai == "orc_guerreiro":
             await self._ai_orc_guerreiro(m, targets)
@@ -69706,6 +70079,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                       for y in range(cy - raio, cy + raio + 1)
                       for x in range(cx - raio, cx + raio + 1)
                       if 0 <= x < self.map_w and 0 <= y < self.map_h]
+        await self._rx_registrar(
+            RX_EXPLOSION, [tuple(t) for t in tiles_area],
+            origem={"tipo": "morte_explosiva", "caster_id": m.get("id")})
         await self.broadcast({"type": "explosion_area", "cx": cx, "cy": cy,
                               "tiles": tiles_area, "duracao_ms": 1000})
         await self.broadcast({"type": "dice_roll", "die": "d" + expressao.split("d", 1)[-1].split("+", 1)[0],

@@ -197041,6 +197041,386 @@ window.EDITOR_DUNGEONS = [
     }
   },
   {
+    "file": "o_fosso.json",
+    "id": "o_fosso",
+    "name": "O Fosso",
+    "defn": {
+      "schema_version": 1,
+      "id": "o_fosso",
+      "name": "O Fosso",
+      "ambiente": "masmorra",
+      "saida_permitida": true,
+      "marcador_entrada": "poste",
+      "start_mode": "entrance",
+      "grid": {
+        "w": 12,
+        "h": 12
+      },
+      "tiles": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "rooms": [
+        {
+          "id": 1,
+          "x": 3,
+          "y": 1,
+          "w": 5,
+          "h": 3,
+          "role": "entrance",
+          "locked": false,
+          "doors": []
+        }
+      ],
+      "door_conditions": {},
+      "entrance": {
+        "x": 5,
+        "y": 1
+      },
+      "hero_spawns": [],
+      "exit": null,
+      "routes": [],
+      "route_exits": [],
+      "monsters": [
+        {
+          "type": "elemental_agua",
+          "pos": [
+            5,
+            8
+          ],
+          "room_id": null,
+          "boss": false,
+          "target": false,
+          "source_id": "mob_0",
+          "vscale": [
+            1,
+            1.9
+          ]
+        }
+      ],
+      "chests": [],
+      "traps": [],
+      "decorations": [],
+      "secret_passages": [],
+      "falas": [],
+      "master_reinforcements": [],
+      "expected_party": {
+        "heroes": 4,
+        "level": 1
+      },
+      "prisoner": null,
+      "materiais": {
+        "4,5": "agua_profunda",
+        "5,5": "agua_profunda",
+        "5,6": "agua_profunda",
+        "4,6": "agua_profunda",
+        "4,7": "agua_profunda",
+        "3,7": "agua_profunda",
+        "2,7": "agua_profunda",
+        "2,8": "agua_profunda",
+        "3,8": "agua_profunda",
+        "3,9": "agua_profunda",
+        "4,9": "agua_profunda",
+        "4,8": "agua_profunda",
+        "6,8": "agua_profunda",
+        "6,7": "agua_profunda",
+        "5,7": "agua_profunda",
+        "7,7": "agua_profunda",
+        "7,8": "agua_profunda",
+        "7,9": "agua_profunda",
+        "6,9": "agua_profunda",
+        "5,9": "agua_profunda",
+        "2,9": "agua_profunda",
+        "3,6": "parede_terra",
+        "2,6": "parede_terra",
+        "1,6": "parede_terra",
+        "1,7": "parede_terra",
+        "1,8": "parede_terra",
+        "1,9": "parede_terra",
+        "1,10": "parede_terra",
+        "2,10": "agua_profunda",
+        "3,10": "agua_profunda",
+        "4,10": "agua_profunda",
+        "5,10": "agua_profunda",
+        "6,10": "agua_profunda",
+        "7,10": "agua_profunda",
+        "8,10": "agua_profunda",
+        "8,9": "agua_profunda",
+        "8,8": "agua_profunda",
+        "8,7": "agua_profunda",
+        "8,6": "parede_terra",
+        "7,6": "agua_profunda",
+        "6,6": "agua_profunda",
+        "9,6": "parede_terra",
+        "9,7": "agua_profunda",
+        "9,8": "agua_profunda",
+        "9,9": "agua_profunda",
+        "9,10": "agua_profunda",
+        "9,11": "parede_terra",
+        "8,11": "parede_terra",
+        "7,11": "parede_terra",
+        "6,11": "parede_terra",
+        "5,11": "parede_terra",
+        "4,11": "parede_terra",
+        "3,11": "parede_terra",
+        "2,11": "parede_terra",
+        "1,11": "parede_terra",
+        "0,11": "parede_terra",
+        "0,10": "parede_terra",
+        "0,9": "parede_terra",
+        "0,8": "parede_terra",
+        "0,7": "parede_terra",
+        "0,6": "parede_terra",
+        "5,8": "agua_profunda",
+        "0,0": "parede_terra",
+        "0,1": "parede_terra",
+        "1,0": "parede_terra",
+        "2,0": "parede_terra",
+        "3,0": "parede_terra",
+        "4,0": "parede_terra",
+        "5,0": "parede_terra",
+        "6,0": "parede_terra",
+        "7,0": "parede_terra",
+        "8,0": "parede_terra",
+        "9,0": "parede_terra",
+        "10,0": "parede_terra",
+        "11,0": "parede_terra",
+        "11,1": "parede_terra",
+        "11,2": "parede_terra",
+        "11,3": "parede_terra",
+        "11,4": "parede_terra",
+        "11,5": "parede_terra",
+        "11,6": "parede_terra",
+        "11,7": "parede_terra",
+        "11,8": "parede_terra",
+        "11,9": "parede_terra",
+        "11,10": "parede_terra",
+        "11,11": "parede_terra",
+        "10,11": "parede_terra",
+        "0,5": "parede_terra",
+        "0,4": "parede_terra",
+        "0,3": "parede_terra",
+        "0,2": "parede_terra",
+        "1,5": "parede_terra",
+        "1,4": "parede_terra",
+        "1,3": "parede_terra",
+        "1,2": "parede_terra",
+        "1,1": "parede_terra",
+        "2,1": "parede_terra",
+        "2,2": "parede_terra",
+        "2,3": "parede_terra",
+        "2,4": "parede_terra",
+        "3,4": "parede_terra",
+        "3,5": "parede_terra",
+        "2,5": "parede_terra",
+        "9,1": "parede_terra",
+        "10,1": "parede_terra",
+        "10,2": "parede_terra",
+        "10,3": "parede_terra",
+        "10,6": "parede_terra",
+        "10,7": "parede_terra",
+        "10,8": "parede_terra",
+        "10,9": "parede_terra",
+        "10,10": "parede_terra",
+        "9,5": "parede_terra",
+        "9,4": "parede_terra",
+        "10,4": "parede_terra",
+        "10,5": "parede_terra",
+        "9,3": "parede_terra",
+        "9,2": "parede_terra",
+        "8,4": "parede_terra",
+        "8,5": "parede_terra",
+        "7,5": "agua_profunda",
+        "7,4": "agua_profunda",
+        "4,4": "agua_profunda",
+        "5,4": "agua_profunda",
+        "6,4": "agua_profunda",
+        "6,5": "agua_profunda"
+      },
+      "pontes": [],
+      "elevacoes": {},
+      "alturas_parede": {},
+      "transicao_altura": "rampa",
+      "objectives": {
+        "primary": {
+          "type": "kill_all",
+          "xp": 0,
+          "reward": {
+            "gold": 0,
+            "items": []
+          }
+        },
+        "secondary": []
+      }
+    }
+  },
+  {
     "file": "passagens_secreta.json",
     "id": "gustavo",
     "name": "gustavo",
@@ -199538,7 +199918,7 @@ window.EDITOR_DUNGEONS = [
       "start_mode": "entrance",
       "grid": {
         "w": 44,
-        "h": 40
+        "h": 41
       },
       "tiles": [
         [
@@ -199563,6 +199943,52 @@ window.EDITOR_DUNGEONS = [
           0,
           0,
           0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           1,
           1,
           1,
@@ -199936,236 +200362,6 @@ window.EDITOR_DUNGEONS = [
           1,
           1,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          2,
-          2,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          2,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          2,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          2,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          2,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          2,
           1,
           1,
           1,
@@ -200233,15 +200429,199 @@ window.EDITOR_DUNGEONS = [
         ],
         [
           0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
           0,
           0,
           0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
           1,
           1,
           1,
           0,
           0,
           0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
           0,
           0,
           0,
@@ -200328,55 +200708,10 @@ window.EDITOR_DUNGEONS = [
           0,
           0,
           0,
-          0,
           1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          2,
-          2,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
           1,
           1,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          1,
           0,
           0,
           0,
@@ -200389,24 +200724,23 @@ window.EDITOR_DUNGEONS = [
           1,
           1,
           1,
+          1,
+          1,
+          1,
+          1,
+          1,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          2,
-          2,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
           0,
           0,
           0,
@@ -200429,25 +200763,25 @@ window.EDITOR_DUNGEONS = [
           0,
           0,
           0,
-          1,
-          1,
-          1,
-          1,
-          1,
+          0,
+          0,
+          0,
           2,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -200480,20 +200814,20 @@ window.EDITOR_DUNGEONS = [
           1,
           1,
           1,
-          2,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -200512,9 +200846,9 @@ window.EDITOR_DUNGEONS = [
           0,
           0,
           0,
-          2,
-          2,
-          2,
+          1,
+          1,
+          1,
           0,
           0,
           0,
@@ -200556,6 +200890,98 @@ window.EDITOR_DUNGEONS = [
         [
           0,
           0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
           1,
           1,
           1,
@@ -200574,8 +201000,8 @@ window.EDITOR_DUNGEONS = [
           1,
           2,
           1,
-          0,
-          0,
+          1,
+          1,
           1,
           1,
           1,
@@ -200711,7 +201137,7 @@ window.EDITOR_DUNGEONS = [
           2,
           2,
           0,
-          0,
+          1,
           1,
           1,
           1,
@@ -201386,7 +201812,7 @@ window.EDITOR_DUNGEONS = [
         {
           "id": 0,
           "x": 1,
-          "y": 35,
+          "y": 36,
           "w": 5,
           "h": 4,
           "role": "entrance",
@@ -201396,17 +201822,17 @@ window.EDITOR_DUNGEONS = [
         {
           "id": 1,
           "x": 2,
-          "y": 26,
+          "y": 27,
           "w": 2,
           "h": 9,
           "role": "monster",
-          "locked": false,
+          "locked": true,
           "doors": []
         },
         {
           "id": 2,
           "x": 2,
-          "y": 22,
+          "y": 23,
           "w": 7,
           "h": 4,
           "role": "monster",
@@ -201414,94 +201840,94 @@ window.EDITOR_DUNGEONS = [
           "doors": [
             [
               9,
-              23
-            ],
-            [
-              9,
               24
             ],
             [
+              9,
+              25
+            ],
+            [
               4,
-              21
+              22
             ],
             [
               5,
-              21
+              22
             ],
             [
               6,
-              21
+              22
             ]
           ]
         },
         {
           "id": 3,
           "x": 4,
-          "y": 15,
+          "y": 16,
           "w": 3,
           "h": 7,
           "role": "monster",
-          "locked": false,
+          "locked": true,
           "doors": [
             [
               4,
-              21
+              22
             ],
             [
               5,
-              21
+              22
             ],
             [
               6,
-              21
+              22
             ]
           ]
         },
         {
           "id": 4,
           "x": 9,
-          "y": 23,
+          "y": 24,
           "w": 9,
           "h": 2,
           "role": "monster",
-          "locked": false,
+          "locked": true,
           "doors": [
-            [
-              9,
-              23
-            ],
             [
               9,
               24
             ],
             [
-              15,
+              9,
               25
+            ],
+            [
+              15,
+              26
             ],
             [
               16,
-              25
+              26
             ],
             [
               17,
-              25
+              26
             ]
           ]
         },
         {
           "id": 5,
           "x": 1,
-          "y": 8,
+          "y": 9,
           "w": 9,
           "h": 7,
           "role": "monster",
-          "locked": false,
+          "locked": true,
           "doors": []
         },
         {
           "id": 6,
           "x": 4,
-          "y": 5,
+          "y": 6,
           "w": 3,
           "h": 3,
           "role": "monster",
@@ -201511,148 +201937,128 @@ window.EDITOR_DUNGEONS = [
         {
           "id": 7,
           "x": 4,
-          "y": 1,
+          "y": 2,
           "w": 14,
           "h": 4,
           "role": "monster",
-          "locked": false,
+          "locked": true,
           "doors": []
         },
         {
           "id": 8,
           "x": 14,
-          "y": 7,
+          "y": 8,
           "w": 11,
           "h": 10,
           "role": "monster",
-          "locked": false,
+          "locked": true,
           "doors": [
             [
-              25,
+              13,
               11
             ],
             [
-              25,
+              13,
               12
             ],
             [
-              25,
-              13
-            ],
-            [
-              13,
-              10
-            ],
-            [
-              13,
-              11
-            ],
-            [
               16,
-              17
+              18
             ],
             [
               17,
-              17
+              18
             ]
           ]
         },
         {
           "id": 9,
           "x": 9,
-          "y": 10,
+          "y": 11,
           "w": 5,
           "h": 2,
           "role": "monster",
-          "locked": false,
+          "locked": true,
           "doors": [
             [
               13,
-              10
+              11
             ],
             [
               13,
-              11
+              12
             ]
           ]
         },
         {
           "id": 10,
           "x": 31,
-          "y": 1,
+          "y": 2,
           "w": 8,
           "h": 7,
           "role": "monster",
-          "locked": false,
+          "locked": true,
           "doors": [
-            [
-              30,
-              2
-            ],
             [
               30,
               3
             ],
             [
-              32,
-              8
-            ],
-            [
-              33,
-              8
+              30,
+              4
             ]
           ]
         },
         {
           "id": 11,
           "x": 21,
-          "y": 0,
+          "y": 1,
           "w": 9,
           "h": 6,
           "role": "monster",
-          "locked": false,
+          "locked": true,
           "doors": [
             [
               20,
-              2
+              3
             ],
             [
               20,
-              3
-            ],
-            [
-              30,
-              2
+              4
             ],
             [
               30,
               3
+            ],
+            [
+              30,
+              4
             ]
           ]
         },
         {
           "id": 12,
           "x": 18,
-          "y": 2,
+          "y": 3,
           "w": 3,
           "h": 2,
           "role": "monster",
-          "locked": false,
+          "locked": true,
           "doors": [
             [
               20,
-              2
+              3
             ],
             [
               20,
-              3
+              4
             ]
           ]
         },
         {
           "id": 13,
           "x": 30,
-          "y": 2,
+          "y": 3,
           "w": 2,
           "h": 2,
           "role": "monster",
@@ -201660,124 +202066,91 @@ window.EDITOR_DUNGEONS = [
           "doors": [
             [
               30,
-              2
+              3
             ],
             [
               30,
-              3
+              4
             ]
           ]
         },
         {
           "id": 14,
           "x": 26,
-          "y": 8,
+          "y": 9,
           "w": 11,
           "h": 9,
           "role": "monster",
-          "locked": false,
-          "doors": [
-            [
-              32,
-              8
-            ],
-            [
-              33,
-              8
-            ],
-            [
-              25,
-              11
-            ],
-            [
-              25,
-              12
-            ],
-            [
-              25,
-              13
-            ]
-          ]
+          "locked": true,
+          "doors": []
         },
         {
           "id": 15,
           "x": 15,
-          "y": 25,
+          "y": 26,
           "w": 3,
           "h": 7,
           "role": "monster",
-          "locked": false,
+          "locked": true,
           "doors": [
             [
               15,
-              25
+              26
             ],
             [
               16,
-              25
+              26
             ],
             [
               17,
-              25
+              26
             ],
             [
               15,
-              31
+              32
             ],
             [
               16,
-              31
+              32
             ],
             [
               17,
-              31
+              32
             ]
           ]
         },
         {
           "id": 16,
           "x": 9,
-          "y": 32,
+          "y": 33,
           "w": 12,
           "h": 7,
           "role": "monster",
-          "locked": false,
+          "locked": true,
           "doors": [
             [
               15,
-              31
+              32
             ],
             [
               16,
-              31
+              32
             ],
             [
               17,
-              31
+              32
             ]
           ]
         },
         {
           "id": 17,
           "x": 19,
-          "y": 19,
+          "y": 20,
           "w": 13,
           "h": 8,
           "role": "monster",
-          "locked": false,
+          "locked": true,
           "doors": [
-            [
-              27,
-              18
-            ],
-            [
-              28,
-              18
-            ],
-            [
-              18,
-              19
-            ],
             [
               18,
               20
@@ -201789,48 +202162,48 @@ window.EDITOR_DUNGEONS = [
             [
               18,
               22
+            ],
+            [
+              18,
+              23
             ]
           ]
         },
         {
           "id": 18,
           "x": 26,
-          "y": 29,
+          "y": 30,
           "w": 12,
           "h": 9,
           "role": "monster",
-          "locked": false,
+          "locked": true,
           "doors": [
             [
               29,
-              28
+              29
             ],
             [
               30,
-              28
+              29
             ]
           ]
         },
         {
           "id": 19,
           "x": 13,
-          "y": 17,
+          "y": 18,
           "w": 6,
           "h": 6,
           "role": "monster",
-          "locked": false,
+          "locked": true,
           "doors": [
             [
               16,
-              17
+              18
             ],
             [
               17,
-              17
-            ],
-            [
-              18,
-              19
+              18
             ],
             [
               18,
@@ -201843,6 +202216,10 @@ window.EDITOR_DUNGEONS = [
             [
               18,
               22
+            ],
+            [
+              18,
+              23
             ]
           ]
         }
@@ -201850,70 +202227,44 @@ window.EDITOR_DUNGEONS = [
       "door_conditions": {},
       "entrance": {
         "x": 2,
-        "y": 37
+        "y": 38
       },
       "hero_spawns": [],
       "exit": {
         "x": 3,
-        "y": 37
+        "y": 38
       },
+      "routes": [],
+      "route_exits": [],
       "monsters": [
         {
           "type": "dark_mage",
           "pos": [
             29,
-            11
+            10
           ],
           "room_id": 14,
           "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_0"
         },
         {
           "type": "goblin",
           "pos": [
-            29,
-            11
+            16,
+            37
           ],
           "room_id": 14,
           "boss": false,
-          "target": false
-        },
-        {
-          "type": "estrangulador",
-          "pos": [
-            14,
-            19
-          ],
-          "room_id": 19,
-          "boss": false,
-          "target": false
-        },
-        {
-          "type": "medusa",
-          "pos": [
-            16,
-            2
-          ],
-          "room_id": 0,
-          "boss": false,
-          "target": false
-        },
-        {
-          "type": "soldado",
-          "pos": [
-            29,
-            31
-          ],
-          "room_id": 18,
-          "boss": false,
-          "target": false
+          "target": false,
+          "source_id": "mob_1"
         }
       ],
       "chests": [
         {
           "pos": [
             32,
-            37
+            38
           ],
           "gold": 0,
           "items": [
@@ -201925,8 +202276,8 @@ window.EDITOR_DUNGEONS = [
         },
         {
           "pos": [
-            1,
-            38
+            5,
+            36
           ],
           "gold": 5000,
           "items": [
@@ -201938,116 +202289,11 @@ window.EDITOR_DUNGEONS = [
             }
           ],
           "key_objective": false
-        },
-        {
-          "pos": [
-            5,
-            35
-          ],
-          "gold": 0,
-          "items": [],
-          "key_objective": false
-        },
-        {
-          "pos": [
-            2,
-            30
-          ],
-          "gold": 0,
-          "items": [],
-          "key_objective": false
-        },
-        {
-          "pos": [
-            2,
-            32
-          ],
-          "gold": 0,
-          "items": [],
-          "key_objective": false
-        },
-        {
-          "pos": [
-            2,
-            32
-          ],
-          "gold": 0,
-          "items": [],
-          "key_objective": false
-        },
-        {
-          "pos": [
-            12,
-            34
-          ],
-          "gold": 0,
-          "items": [],
-          "key_objective": false
-        },
-        {
-          "pos": [
-            12,
-            35
-          ],
-          "gold": 0,
-          "items": [],
-          "key_objective": false
-        },
-        {
-          "pos": [
-            10,
-            36
-          ],
-          "gold": 0,
-          "items": [],
-          "key_objective": true
-        },
-        {
-          "pos": [
-            14,
-            37
-          ],
-          "gold": 0,
-          "items": [],
-          "key_objective": false
-        },
-        {
-          "pos": [
-            14,
-            35
-          ],
-          "gold": 0,
-          "items": [],
-          "key_objective": false
-        },
-        {
-          "pos": [
-            17,
-            36
-          ],
-          "gold": 0,
-          "items": [],
-          "key_objective": false
-        },
-        {
-          "pos": [
-            15,
-            35
-          ],
-          "gold": 0,
-          "items": [],
-          "key_objective": false
         }
       ],
       "traps": [
         {
-          "tipo": "armadilha_incendiaria",
-          "pos": [
-            10,
-            10
-          ]
-        },
-        {
+          "id": "trap_0",
           "tipo": "armadilha_incendiaria",
           "pos": [
             10,
@@ -202055,117 +202301,125 @@ window.EDITOR_DUNGEONS = [
           ]
         },
         {
+          "id": "trap_1",
+          "tipo": "armadilha_incendiaria",
+          "pos": [
+            10,
+            12
+          ]
+        },
+        {
+          "id": "trap_2",
           "tipo": "buraco",
           "pos": [
             3,
-            24
+            25
           ],
           "image": "fossocomestacascima.png"
         },
         {
+          "id": "trap_3",
           "tipo": "rede",
           "pos": [
-            29,
-            12
+            28,
+            14
           ]
         },
         {
+          "id": "trap_4",
           "tipo": "fosso_estacas",
           "pos": [
             18,
-            12
+            13
           ]
         },
         {
+          "id": "trap_5",
           "tipo": "nuvem_gas",
           "pos": [
-            35,
+            33,
             4
           ]
         },
         {
+          "id": "trap_6",
           "tipo": "mina_terrestre",
           "pos": [
             24,
-            3
+            4
           ]
         },
         {
+          "id": "trap_7",
           "tipo": "mina_terrestre",
           "pos": [
-            9,
-            3
+            14,
+            4
           ],
           "image": "armadilhamina.png"
         },
         {
+          "id": "trap_8",
           "tipo": "fosso_estacas",
           "pos": [
             8,
-            3
+            4
           ],
           "image": "armadilhafococomespeinhos.png"
         },
         {
-          "tipo": "lamina_escondida",
+          "id": "trap_9",
+          "tipo": "armadilha_maldicao",
           "pos": [
-            14,
-            3
-          ]
+            3,
+            36
+          ],
+          "dificuldade": 20,
+          "curse_mode": "especifica",
+          "curse_id": "maos_tremulas"
         },
         {
+          "id": "trap_10",
           "tipo": "armadilha_urso",
           "pos": [
             7,
-            24
+            25
           ],
           "image": "armadilhaurso.png"
         },
         {
+          "id": "trap_11",
           "tipo": "armadilha_urso",
           "pos": [
             3,
-            31
+            32
           ],
           "image": "armadilhaursoporcima.png"
         },
         {
+          "id": "trap_12",
           "tipo": "buraco",
           "pos": [
             6,
-            11
+            12
           ]
         },
         {
+          "id": "trap_13",
           "tipo": "buraco",
           "pos": [
             3,
-            30
+            29
           ],
           "image": "fossocomestacascima.png"
         },
         {
+          "id": "trap_14",
           "tipo": "buraco",
           "pos": [
             3,
-            30
+            31
           ]
-        },
-        {
-          "tipo": "fosso_estacas",
-          "pos": [
-            26,
-            29
-          ]
-        },
-        {
-          "tipo": "fosso_envenenado",
-          "pos": [
-            27,
-            29
-          ],
-          "dificuldade": 20,
-          "veneno_id": "ensaio_sobre_a_cegueira"
         }
       ],
       "decorations": [
@@ -202173,8 +202427,8 @@ window.EDITOR_DUNGEONS = [
           "id": "decor_0",
           "type": "fogueira",
           "pos": [
-            2,
-            28
+            29,
+            35
           ],
           "facing": [
             0,
@@ -202184,8 +202438,8 @@ window.EDITOR_DUNGEONS = [
           "key_objective": false,
           "image": "fogueiracircular.png",
           "vscale": [
-            0.8,
-            1.7
+            0.6,
+            1.4
           ]
         },
         {
@@ -202193,7 +202447,7 @@ window.EDITOR_DUNGEONS = [
           "type": "tumba",
           "pos": [
             6,
-            10
+            11
           ],
           "facing": [
             0,
@@ -202215,7 +202469,7 @@ window.EDITOR_DUNGEONS = [
           "type": "tumba",
           "pos": [
             1,
-            10
+            11
           ],
           "facing": [
             1,
@@ -202224,9 +202478,9 @@ window.EDITOR_DUNGEONS = [
           "loot": null,
           "key_objective": false,
           "image": "mesaalquimia.png",
-          "size": [
-            1,
-            1
+          "vscale": [
+            1.9,
+            1.6
           ]
         },
         {
@@ -202234,7 +202488,7 @@ window.EDITOR_DUNGEONS = [
           "type": "mesa_cadeiras",
           "pos": [
             5,
-            2
+            3
           ],
           "facing": [
             1,
@@ -202249,49 +202503,11 @@ window.EDITOR_DUNGEONS = [
           ]
         },
         {
-          "id": "decor_4",
-          "type": "trono",
-          "pos": [
-            11,
-            1
-          ],
-          "facing": [
-            0,
-            1
-          ],
-          "loot": null,
-          "key_objective": false,
-          "image": "trono.png",
-          "vscale": [
-            1,
-            1.8
-          ]
-        },
-        {
-          "id": "decor_5",
-          "type": "cama_casal",
-          "pos": [
-            26,
-            1
-          ],
-          "facing": [
-            0,
-            1
-          ],
-          "loot": null,
-          "key_objective": false,
-          "image": "cama_de_casal.png",
-          "vscale": [
-            0.8,
-            0.8
-          ]
-        },
-        {
           "id": "decor_6",
           "type": "arvore_grande",
           "pos": [
-            17,
-            10
+            31,
+            33
           ],
           "facing": [
             0,
@@ -202314,7 +202530,7 @@ window.EDITOR_DUNGEONS = [
           "type": "estante_armas",
           "pos": [
             14,
-            14
+            15
           ],
           "facing": [
             0,
@@ -202325,36 +202541,6 @@ window.EDITOR_DUNGEONS = [
         },
         {
           "id": "decor_8",
-          "type": "barril",
-          "pos": [
-            24,
-            7
-          ],
-          "facing": [
-            0,
-            1
-          ],
-          "loot": null,
-          "key_objective": false,
-          "image": "barril.png"
-        },
-        {
-          "id": "decor_9",
-          "type": "barril",
-          "pos": [
-            23,
-            7
-          ],
-          "facing": [
-            0,
-            1
-          ],
-          "loot": null,
-          "key_objective": false,
-          "image": "barril.png"
-        },
-        {
-          "id": "decor_10",
           "type": "barril",
           "pos": [
             24,
@@ -202369,11 +202555,41 @@ window.EDITOR_DUNGEONS = [
           "image": "barril.png"
         },
         {
+          "id": "decor_9",
+          "type": "barril",
+          "pos": [
+            23,
+            8
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril.png"
+        },
+        {
+          "id": "decor_10",
+          "type": "barril",
+          "pos": [
+            24,
+            9
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril.png"
+        },
+        {
           "id": "decor_11",
           "type": "coluna",
           "pos": [
-            34,
-            12
+            35,
+            13
           ],
           "facing": [
             0,
@@ -202386,8 +202602,8 @@ window.EDITOR_DUNGEONS = [
           "id": "decor_12",
           "type": "coluna",
           "pos": [
-            31,
-            12
+            30,
+            13
           ],
           "facing": [
             0,
@@ -202405,8 +202621,8 @@ window.EDITOR_DUNGEONS = [
           "id": "decor_13",
           "type": "coluna",
           "pos": [
-            31,
-            14
+            30,
+            16
           ],
           "facing": [
             0,
@@ -202419,8 +202635,8 @@ window.EDITOR_DUNGEONS = [
           "id": "decor_14",
           "type": "coluna",
           "pos": [
-            34,
-            14
+            35,
+            16
           ],
           "facing": [
             0,
@@ -202434,7 +202650,7 @@ window.EDITOR_DUNGEONS = [
           "type": "arca_tesouros",
           "pos": [
             24,
-            16
+            17
           ],
           "facing": [
             0,
@@ -202452,7 +202668,7 @@ window.EDITOR_DUNGEONS = [
           "type": "arca_tesouros",
           "pos": [
             23,
-            16
+            17
           ],
           "facing": [
             0,
@@ -202469,8 +202685,8 @@ window.EDITOR_DUNGEONS = [
           "id": "decor_17",
           "type": "altar",
           "pos": [
-            36,
-            5
+            32,
+            14
           ],
           "facing": [
             0,
@@ -202485,7 +202701,7 @@ window.EDITOR_DUNGEONS = [
           "type": "gaiola",
           "pos": [
             27,
-            11
+            12
           ],
           "facing": [
             0,
@@ -202500,11 +202716,30 @@ window.EDITOR_DUNGEONS = [
           ]
         },
         {
-          "id": "decor_23",
-          "type": "arvore",
+          "id": "decor_19",
+          "type": "grades_prisao",
           "pos": [
-            2,
-            13
+            37,
+            8
+          ],
+          "facing": [
+            1,
+            0
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "grade.png",
+          "vscale": [
+            1.6,
+            1.3
+          ]
+        },
+        {
+          "id": "decor_21",
+          "type": "grades_prisao",
+          "pos": [
+            35,
+            11
           ],
           "facing": [
             0,
@@ -202512,18 +202747,37 @@ window.EDITOR_DUNGEONS = [
           ],
           "loot": null,
           "key_objective": false,
-          "image": "arvore_cutout.png",
+          "image": "grade.png",
           "vscale": [
-            1.5,
-            2
+            1.6,
+            1.3
+          ]
+        },
+        {
+          "id": "decor_22",
+          "type": "grades_prisao",
+          "pos": [
+            36,
+            11
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "grade.png",
+          "vscale": [
+            1.6,
+            1.3
           ]
         },
         {
           "id": "decor_24",
           "type": "arvore",
           "pos": [
-            5,
-            19
+            37,
+            30
           ],
           "facing": [
             0,
@@ -202541,8 +202795,8 @@ window.EDITOR_DUNGEONS = [
           "id": "decor_25",
           "type": "fonte",
           "pos": [
-            15,
-            20
+            25,
+            23
           ],
           "facing": [
             0,
@@ -202561,12 +202815,12 @@ window.EDITOR_DUNGEONS = [
           "id": "decor_26",
           "type": "fonte_de_parede",
           "pos": [
-            24,
-            21
+            26,
+            33
           ],
           "facing": [
-            0,
-            -1
+            1,
+            0
           ],
           "loot": null,
           "key_objective": false,
@@ -202582,41 +202836,7 @@ window.EDITOR_DUNGEONS = [
           ]
         },
         {
-          "id": "decor_27",
-          "type": "chao",
-          "pos": [
-            2,
-            22
-          ],
-          "facing": [
-            0,
-            1
-          ],
-          "loot": null,
-          "key_objective": false,
-          "image": "chaograma1.png",
-          "size": [
-            7,
-            4
-          ]
-        },
-        {
           "id": "decor_28",
-          "type": "cortina_vermelha",
-          "pos": [
-            6,
-            36
-          ],
-          "facing": [
-            -1,
-            0
-          ],
-          "loot": null,
-          "key_objective": false,
-          "image": "cortina_vermelha.png"
-        },
-        {
-          "id": "decor_29",
           "type": "cortina_vermelha",
           "pos": [
             6,
@@ -202631,11 +202851,26 @@ window.EDITOR_DUNGEONS = [
           "image": "cortina_vermelha.png"
         },
         {
+          "id": "decor_29",
+          "type": "cortina_vermelha",
+          "pos": [
+            6,
+            38
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "cortina_vermelha.png"
+        },
+        {
           "id": "decor_30",
           "type": "cortina_vermelha",
           "pos": [
             0,
-            35
+            36
           ],
           "facing": [
             1,
@@ -202654,7 +202889,7 @@ window.EDITOR_DUNGEONS = [
           "type": "brasao_leao",
           "pos": [
             4,
-            34
+            35
           ],
           "facing": [
             0,
@@ -202669,7 +202904,7 @@ window.EDITOR_DUNGEONS = [
           "type": "arca_tesouros",
           "pos": [
             5,
-            38
+            39
           ],
           "facing": [
             0,
@@ -202683,10 +202918,235 @@ window.EDITOR_DUNGEONS = [
         },
         {
           "id": "decor_33",
-          "type": "prisao",
+          "type": "cestos_feira",
           "pos": [
-            34,
+            24,
+            10
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "cestos_feira.png"
+        },
+        {
+          "id": "decor_34",
+          "type": "cestos_feira",
+          "pos": [
+            24,
+            11
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "cestos_feira.png"
+        },
+        {
+          "id": "decor_35",
+          "type": "cestos_feira",
+          "pos": [
+            24,
+            16
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "cestos_feira.png"
+        },
+        {
+          "id": "decor_36",
+          "type": "cestos_feira",
+          "pos": [
+            22,
+            17
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "cestos_feira.png"
+        },
+        {
+          "id": "decor_37",
+          "type": "saco_grao",
+          "pos": [
+            14,
+            8
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "saco_grao.png"
+        },
+        {
+          "id": "decor_38",
+          "type": "saco_grao",
+          "pos": [
+            15,
+            8
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "saco_grao.png"
+        },
+        {
+          "id": "decor_39",
+          "type": "saco_grao",
+          "pos": [
+            15,
             9
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "saco_grao.png"
+        },
+        {
+          "id": "decor_40",
+          "type": "saco_grao",
+          "pos": [
+            14,
+            9
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "saco_grao.png"
+        },
+        {
+          "id": "decor_41",
+          "type": "ancinho",
+          "pos": [
+            15,
+            11
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "ancinho.png"
+        },
+        {
+          "id": "decor_43",
+          "type": "carroca",
+          "pos": [
+            21,
+            11
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "carroca.png"
+        },
+        {
+          "id": "decor_44",
+          "type": "barril_piche",
+          "pos": [
+            22,
+            8
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_piche.png"
+        },
+        {
+          "id": "decor_45",
+          "type": "barril_piche",
+          "pos": [
+            19,
+            39
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_piche.png"
+        },
+        {
+          "id": "decor_46",
+          "type": "barril_piche",
+          "pos": [
+            20,
+            38
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_piche.png"
+        },
+        {
+          "id": "decor_47",
+          "type": "barril_piche",
+          "pos": [
+            20,
+            39
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_piche.png"
+        },
+        {
+          "id": "decor_48",
+          "type": "barril_piche",
+          "pos": [
+            19,
+            38
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_piche.png"
+        },
+        {
+          "id": "decor_49",
+          "type": "mesa_quimica",
+          "pos": [
+            16,
+            39
           ],
           "facing": [
             0,
@@ -202695,12 +203155,838 @@ window.EDITOR_DUNGEONS = [
           "loot": null,
           "key_objective": false,
           "size": [
-            3,
-            3
+            2,
+            1
+          ]
+        },
+        {
+          "id": "decor_50",
+          "type": "barril_polvora",
+          "pos": [
+            9,
+            39
           ],
-          "vscale": [
-            1,
-            1.1
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_polvora.png"
+        },
+        {
+          "id": "decor_51",
+          "type": "barril_polvora",
+          "pos": [
+            9,
+            38
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_polvora.png"
+        },
+        {
+          "id": "decor_52",
+          "type": "barril_polvora",
+          "pos": [
+            10,
+            39
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_polvora.png"
+        },
+        {
+          "id": "decor_53",
+          "type": "barril_polvora",
+          "pos": [
+            11,
+            39
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_polvora.png"
+        },
+        {
+          "id": "decor_54",
+          "type": "barril_polvora",
+          "pos": [
+            10,
+            38
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_polvora.png"
+        },
+        {
+          "id": "decor_55",
+          "type": "barril_polvora",
+          "pos": [
+            15,
+            39
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_polvora.png"
+        },
+        {
+          "id": "decor_56",
+          "type": "barril_polvora",
+          "pos": [
+            10,
+            35
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_polvora.png"
+        },
+        {
+          "id": "decor_57",
+          "type": "barril_polvora",
+          "pos": [
+            10,
+            33
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_polvora.png"
+        },
+        {
+          "id": "decor_58",
+          "type": "barril_polvora",
+          "pos": [
+            20,
+            33
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_polvora.png"
+        },
+        {
+          "id": "decor_59",
+          "type": "barril_polvora",
+          "pos": [
+            19,
+            33
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_polvora.png"
+        },
+        {
+          "id": "decor_60",
+          "type": "barril_polvora",
+          "pos": [
+            20,
+            34
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_polvora.png"
+        },
+        {
+          "id": "decor_61",
+          "type": "barril_polvora",
+          "pos": [
+            13,
+            39
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_polvora.png"
+        },
+        {
+          "id": "decor_62",
+          "type": "barril_polvora",
+          "pos": [
+            9,
+            37
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril_polvora.png"
+        },
+        {
+          "id": "decor_63",
+          "type": "barril_destilado",
+          "pos": [
+            20,
+            36
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril.png"
+        },
+        {
+          "id": "decor_64",
+          "type": "barril_destilado",
+          "pos": [
+            20,
+            37
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril.png"
+        },
+        {
+          "id": "decor_65",
+          "type": "barril_destilado",
+          "pos": [
+            14,
+            39
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril.png"
+        },
+        {
+          "id": "decor_66",
+          "type": "barril_destilado",
+          "pos": [
+            9,
+            34
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril.png"
+        },
+        {
+          "id": "decor_67",
+          "type": "barril_destilado",
+          "pos": [
+            9,
+            35
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "barril.png"
+        },
+        {
+          "id": "decor_68",
+          "type": "monte_feno",
+          "pos": [
+            9,
+            36
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false
+        },
+        {
+          "id": "decor_69",
+          "type": "monte_feno",
+          "pos": [
+            18,
+            39
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false
+        },
+        {
+          "id": "decor_70",
+          "type": "monte_feno",
+          "pos": [
+            12,
+            39
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false
+        },
+        {
+          "id": "decor_71",
+          "type": "monte_feno",
+          "pos": [
+            20,
+            35
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false
+        },
+        {
+          "id": "decor_72",
+          "type": "monte_feno",
+          "pos": [
+            18,
+            33
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false
+        },
+        {
+          "id": "decor_73",
+          "type": "monte_feno",
+          "pos": [
+            11,
+            33
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false
+        },
+        {
+          "id": "decor_74",
+          "type": "monte_feno",
+          "pos": [
+            9,
+            33
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false
+        },
+        {
+          "id": "decor_75",
+          "type": "monte_feno",
+          "pos": [
+            12,
+            33
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false
+        },
+        {
+          "id": "decor_76",
+          "type": "monte_feno",
+          "pos": [
+            19,
+            35
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false
+        },
+        {
+          "id": "decor_77",
+          "type": "monte_feno",
+          "pos": [
+            19,
+            36
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false
+        },
+        {
+          "id": "decor_78",
+          "type": "monte_feno",
+          "pos": [
+            12,
+            34
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false
+        },
+        {
+          "id": "decor_79",
+          "type": "monte_feno",
+          "pos": [
+            13,
+            34
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false
+        },
+        {
+          "id": "decor_80",
+          "type": "monte_feno",
+          "pos": [
+            13,
+            33
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false
+        },
+        {
+          "id": "decor_81",
+          "type": "caldeirao",
+          "pos": [
+            36,
+            9
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false
+        },
+        {
+          "id": "decor_82",
+          "type": "chao_palha",
+          "pos": [
+            22,
+            9
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_83",
+          "type": "chao_palha",
+          "pos": [
+            23,
+            9
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_84",
+          "type": "chao_palha",
+          "pos": [
+            23,
+            10
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_85",
+          "type": "chao_palha",
+          "pos": [
+            22,
+            10
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_86",
+          "type": "chao_palha",
+          "pos": [
+            14,
+            10
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_87",
+          "type": "chao_palha",
+          "pos": [
+            15,
+            10
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_88",
+          "type": "chao_palha",
+          "pos": [
+            16,
+            8
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_89",
+          "type": "chao_palha",
+          "pos": [
+            17,
+            8
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_90",
+          "type": "chao_palha",
+          "pos": [
+            18,
+            8
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_91",
+          "type": "chao_palha",
+          "pos": [
+            19,
+            8
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_92",
+          "type": "chao_palha",
+          "pos": [
+            20,
+            8
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_93",
+          "type": "chao_palha",
+          "pos": [
+            20,
+            9
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_94",
+          "type": "chao_palha",
+          "pos": [
+            19,
+            9
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_95",
+          "type": "chao_palha",
+          "pos": [
+            18,
+            9
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_96",
+          "type": "chao_palha",
+          "pos": [
+            18,
+            10
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_97",
+          "type": "chao_palha",
+          "pos": [
+            19,
+            10
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_98",
+          "type": "chao_palha",
+          "pos": [
+            21,
+            8
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_99",
+          "type": "chao_palha",
+          "pos": [
+            21,
+            9
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_100",
+          "type": "chao_palha",
+          "pos": [
+            36,
+            10
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_101",
+          "type": "chao_palha",
+          "pos": [
+            35,
+            10
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_102",
+          "type": "chao_palha",
+          "pos": [
+            35,
+            9
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_103",
+          "type": "chao_palha",
+          "pos": [
+            36,
+            8
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_104",
+          "type": "chao_palha",
+          "pos": [
+            35,
+            8
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chao_palha.png"
+        },
+        {
+          "id": "decor_105",
+          "type": "chao",
+          "pos": [
+            32,
+            11
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "loot": null,
+          "key_objective": false,
+          "image": "chaotapete1.png",
+          "size": [
+            2,
+            3
           ]
         }
       ],
@@ -202708,194 +203994,822 @@ window.EDITOR_DUNGEONS = [
       "falas": [],
       "master_reinforcements": [],
       "expected_party": {
-        "heroes": 1,
-        "level": 2
+        "heroes": 4,
+        "level": 1
       },
       "prisoner": {
         "pos": [
           27,
-          37
+          38
         ],
         "room_id": 18,
         "image": "elara.png",
         "model3d": "elara.glb"
       },
       "materiais": {
-        "2,22": "grama",
-        "2,23": "grama",
-        "2,24": "grama",
-        "2,25": "grama",
-        "3,25": "grama",
-        "4,25": "grama",
-        "5,25": "grama",
-        "6,25": "grama",
-        "7,25": "grama",
-        "8,25": "grama",
-        "8,24": "grama",
+        "4,1": "enegrecida",
+        "5,1": "enegrecida",
+        "6,1": "enegrecida",
+        "7,1": "enegrecida",
+        "8,1": "enegrecida",
+        "9,1": "enegrecida",
+        "10,1": "enegrecida",
+        "11,1": "enegrecida",
+        "12,1": "enegrecida",
+        "13,1": "enegrecida",
+        "14,1": "enegrecida",
+        "15,1": "enegrecida",
+        "16,1": "enegrecida",
+        "17,1": "enegrecida",
+        "18,1": "enegrecida",
+        "19,1": "enegrecida",
+        "20,1": "enegrecida",
+        "30,1": "enegrecida",
+        "31,1": "enegrecida",
+        "32,1": "enegrecida",
+        "33,1": "enegrecida",
+        "34,1": "enegrecida",
+        "35,1": "enegrecida",
+        "36,1": "enegrecida",
+        "37,1": "enegrecida",
+        "38,1": "enegrecida",
+        "39,1": "enegrecida",
+        "40,1": "enegrecida",
+        "41,1": "enegrecida",
+        "42,1": "enegrecida",
+        "43,1": "enegrecida",
+        "18,2": "enegrecida",
+        "19,2": "enegrecida",
+        "20,2": "enegrecida",
+        "30,2": "enegrecida",
+        "39,2": "enegrecida",
+        "40,2": "enegrecida",
+        "41,2": "enegrecida",
+        "42,2": "enegrecida",
+        "43,2": "enegrecida",
+        "39,3": "enegrecida",
+        "40,3": "enegrecida",
+        "41,3": "enegrecida",
+        "42,3": "enegrecida",
+        "43,3": "enegrecida",
+        "39,4": "enegrecida",
+        "40,4": "enegrecida",
+        "41,4": "enegrecida",
+        "42,4": "enegrecida",
+        "43,4": "enegrecida",
+        "18,5": "enegrecida",
+        "19,5": "enegrecida",
+        "20,5": "enegrecida",
+        "30,5": "enegrecida",
+        "39,5": "enegrecida",
+        "40,5": "enegrecida",
+        "41,5": "enegrecida",
+        "42,5": "enegrecida",
+        "43,5": "enegrecida",
+        "7,6": "enegrecida",
+        "8,6": "enegrecida",
+        "9,6": "enegrecida",
+        "10,6": "enegrecida",
+        "11,6": "enegrecida",
+        "12,6": "enegrecida",
+        "13,6": "enegrecida",
+        "14,6": "enegrecida",
+        "15,6": "enegrecida",
+        "16,6": "enegrecida",
+        "17,6": "enegrecida",
+        "18,6": "enegrecida",
+        "19,6": "enegrecida",
+        "20,6": "enegrecida",
+        "30,6": "enegrecida",
+        "39,6": "enegrecida",
+        "40,6": "enegrecida",
+        "41,6": "enegrecida",
+        "42,6": "enegrecida",
+        "43,6": "enegrecida",
+        "7,7": "enegrecida",
+        "8,7": "enegrecida",
+        "9,7": "enegrecida",
+        "10,7": "enegrecida",
+        "11,7": "enegrecida",
+        "12,7": "enegrecida",
+        "13,7": "enegrecida",
+        "14,7": "enegrecida",
+        "15,7": "enegrecida",
+        "16,7": "enegrecida",
+        "17,7": "enegrecida",
+        "18,7": "enegrecida",
+        "19,7": "enegrecida",
+        "20,7": "enegrecida",
+        "21,7": "enegrecida",
+        "22,7": "enegrecida",
+        "23,7": "enegrecida",
+        "24,7": "enegrecida",
+        "25,7": "enegrecida",
+        "26,7": "enegrecida",
+        "27,7": "enegrecida",
+        "28,7": "enegrecida",
+        "29,7": "enegrecida",
+        "30,7": "enegrecida",
+        "39,7": "enegrecida",
+        "40,7": "enegrecida",
+        "41,7": "enegrecida",
+        "42,7": "enegrecida",
+        "43,7": "enegrecida",
+        "7,8": "enegrecida",
+        "8,8": "enegrecida",
+        "9,8": "enegrecida",
+        "10,8": "enegrecida",
+        "11,8": "enegrecida",
+        "12,8": "enegrecida",
+        "13,8": "enegrecida",
+        "25,8": "enegrecida",
+        "26,8": "enegrecida",
+        "27,8": "enegrecida",
+        "28,8": "enegrecida",
+        "29,8": "enegrecida",
+        "30,8": "enegrecida",
+        "39,8": "enegrecida",
+        "40,8": "enegrecida",
+        "41,8": "enegrecida",
+        "42,8": "enegrecida",
+        "43,8": "enegrecida",
+        "0,9": "enegrecida",
+        "10,9": "enegrecida",
+        "11,9": "enegrecida",
+        "12,9": "enegrecida",
+        "13,9": "enegrecida",
+        "25,9": "enegrecida",
+        "37,9": "enegrecida",
+        "38,9": "enegrecida",
+        "39,9": "enegrecida",
+        "40,9": "enegrecida",
+        "41,9": "enegrecida",
+        "42,9": "enegrecida",
+        "43,9": "enegrecida",
+        "0,10": "enegrecida",
+        "10,10": "enegrecida",
+        "11,10": "enegrecida",
+        "12,10": "enegrecida",
+        "13,10": "enegrecida",
+        "25,10": "enegrecida",
+        "37,10": "enegrecida",
+        "38,10": "enegrecida",
+        "39,10": "enegrecida",
+        "40,10": "enegrecida",
+        "41,10": "enegrecida",
+        "42,10": "enegrecida",
+        "43,10": "enegrecida",
+        "25,11": "enegrecida",
+        "37,11": "enegrecida",
+        "38,11": "enegrecida",
+        "39,11": "enegrecida",
+        "40,11": "enegrecida",
+        "41,11": "enegrecida",
+        "42,11": "enegrecida",
+        "43,11": "enegrecida",
+        "0,12": "enegrecida",
+        "37,12": "enegrecida",
+        "38,12": "enegrecida",
+        "39,12": "enegrecida",
+        "40,12": "enegrecida",
+        "41,12": "enegrecida",
+        "42,12": "enegrecida",
+        "43,12": "enegrecida",
+        "0,13": "enegrecida",
+        "10,13": "enegrecida",
+        "11,13": "enegrecida",
+        "12,13": "enegrecida",
+        "13,13": "enegrecida",
+        "37,13": "enegrecida",
+        "38,13": "enegrecida",
+        "39,13": "enegrecida",
+        "40,13": "enegrecida",
+        "41,13": "enegrecida",
+        "42,13": "enegrecida",
+        "43,13": "enegrecida",
+        "0,14": "enegrecida",
+        "10,14": "enegrecida",
+        "11,14": "enegrecida",
+        "12,14": "enegrecida",
+        "13,14": "enegrecida",
+        "37,14": "enegrecida",
+        "38,14": "enegrecida",
+        "39,14": "enegrecida",
+        "40,14": "enegrecida",
+        "41,14": "enegrecida",
+        "42,14": "enegrecida",
+        "43,14": "enegrecida",
+        "0,15": "enegrecida",
+        "10,15": "enegrecida",
+        "11,15": "enegrecida",
+        "12,15": "enegrecida",
+        "13,15": "enegrecida",
+        "25,15": "enegrecida",
+        "37,15": "enegrecida",
+        "38,15": "enegrecida",
+        "39,15": "enegrecida",
+        "40,15": "enegrecida",
+        "41,15": "enegrecida",
+        "42,15": "enegrecida",
+        "43,15": "enegrecida",
+        "0,16": "enegrecida",
+        "1,16": "enegrecida",
+        "2,16": "enegrecida",
+        "3,16": "enegrecida",
+        "7,16": "enegrecida",
+        "8,16": "enegrecida",
+        "9,16": "enegrecida",
+        "10,16": "enegrecida",
+        "11,16": "enegrecida",
+        "12,16": "enegrecida",
+        "13,16": "enegrecida",
+        "25,16": "enegrecida",
+        "37,16": "enegrecida",
+        "38,16": "enegrecida",
+        "39,16": "enegrecida",
+        "40,16": "enegrecida",
+        "41,16": "enegrecida",
+        "42,16": "enegrecida",
+        "43,16": "enegrecida",
+        "0,17": "enegrecida",
+        "1,17": "enegrecida",
+        "2,17": "enegrecida",
+        "3,17": "enegrecida",
+        "7,17": "enegrecida",
+        "8,17": "enegrecida",
+        "9,17": "enegrecida",
+        "10,17": "enegrecida",
+        "11,17": "enegrecida",
+        "12,17": "enegrecida",
+        "13,17": "enegrecida",
+        "25,17": "enegrecida",
+        "37,17": "enegrecida",
+        "38,17": "enegrecida",
+        "39,17": "enegrecida",
+        "40,17": "enegrecida",
+        "41,17": "enegrecida",
+        "42,17": "enegrecida",
+        "43,17": "enegrecida",
+        "0,18": "enegrecida",
+        "1,18": "enegrecida",
+        "2,18": "enegrecida",
+        "3,18": "enegrecida",
+        "7,18": "enegrecida",
+        "8,18": "enegrecida",
+        "9,18": "enegrecida",
+        "10,18": "enegrecida",
+        "11,18": "enegrecida",
+        "12,18": "enegrecida",
+        "13,18": "enegrecida",
+        "14,18": "enegrecida",
+        "15,18": "enegrecida",
+        "19,18": "enegrecida",
+        "20,18": "enegrecida",
+        "21,18": "enegrecida",
+        "22,18": "enegrecida",
+        "23,18": "enegrecida",
+        "24,18": "enegrecida",
+        "25,18": "enegrecida",
+        "26,18": "enegrecida",
+        "29,18": "enegrecida",
+        "30,18": "enegrecida",
+        "31,18": "enegrecida",
+        "32,18": "enegrecida",
+        "33,18": "enegrecida",
+        "34,18": "enegrecida",
+        "35,18": "enegrecida",
+        "36,18": "enegrecida",
+        "37,18": "enegrecida",
+        "38,18": "enegrecida",
+        "39,18": "enegrecida",
+        "40,18": "enegrecida",
+        "41,18": "enegrecida",
+        "42,18": "enegrecida",
+        "43,18": "enegrecida",
+        "0,19": "enegrecida",
+        "1,19": "enegrecida",
+        "2,19": "enegrecida",
+        "3,19": "enegrecida",
+        "7,19": "enegrecida",
+        "8,19": "enegrecida",
+        "9,19": "enegrecida",
+        "10,19": "enegrecida",
+        "11,19": "enegrecida",
+        "12,19": "enegrecida",
+        "19,19": "enegrecida",
+        "20,19": "enegrecida",
+        "21,19": "enegrecida",
+        "22,19": "enegrecida",
+        "23,19": "enegrecida",
+        "24,19": "enegrecida",
+        "25,19": "enegrecida",
+        "26,19": "enegrecida",
+        "29,19": "enegrecida",
+        "30,19": "enegrecida",
+        "31,19": "enegrecida",
+        "32,19": "enegrecida",
+        "33,19": "enegrecida",
+        "34,19": "enegrecida",
+        "35,19": "enegrecida",
+        "36,19": "enegrecida",
+        "37,19": "enegrecida",
+        "38,19": "enegrecida",
+        "39,19": "enegrecida",
+        "40,19": "enegrecida",
+        "41,19": "enegrecida",
+        "42,19": "enegrecida",
+        "43,19": "enegrecida",
+        "0,20": "enegrecida",
+        "1,20": "enegrecida",
+        "2,20": "enegrecida",
+        "3,20": "enegrecida",
+        "7,20": "enegrecida",
+        "8,20": "enegrecida",
+        "9,20": "enegrecida",
+        "10,20": "enegrecida",
+        "11,20": "enegrecida",
+        "12,20": "enegrecida",
+        "32,20": "enegrecida",
+        "33,20": "enegrecida",
+        "34,20": "enegrecida",
+        "35,20": "enegrecida",
+        "36,20": "enegrecida",
+        "37,20": "enegrecida",
+        "38,20": "enegrecida",
+        "39,20": "enegrecida",
+        "40,20": "enegrecida",
+        "41,20": "enegrecida",
+        "42,20": "enegrecida",
+        "43,20": "enegrecida",
+        "0,21": "enegrecida",
+        "1,21": "enegrecida",
+        "2,21": "enegrecida",
+        "3,21": "enegrecida",
+        "7,21": "enegrecida",
+        "8,21": "enegrecida",
+        "9,21": "enegrecida",
+        "10,21": "enegrecida",
+        "11,21": "enegrecida",
+        "12,21": "enegrecida",
+        "32,21": "enegrecida",
+        "33,21": "enegrecida",
+        "34,21": "enegrecida",
+        "35,21": "enegrecida",
+        "36,21": "enegrecida",
+        "37,21": "enegrecida",
+        "38,21": "enegrecida",
+        "39,21": "enegrecida",
+        "40,21": "enegrecida",
+        "41,21": "enegrecida",
+        "42,21": "enegrecida",
+        "43,21": "enegrecida",
+        "0,22": "enegrecida",
+        "1,22": "enegrecida",
+        "2,22": "enegrecida",
+        "3,22": "enegrecida",
+        "7,22": "enegrecida",
+        "8,22": "enegrecida",
+        "9,22": "enegrecida",
+        "10,22": "enegrecida",
+        "11,22": "enegrecida",
+        "12,22": "enegrecida",
+        "32,22": "enegrecida",
+        "33,22": "enegrecida",
+        "34,22": "enegrecida",
+        "35,22": "enegrecida",
+        "36,22": "enegrecida",
+        "37,22": "enegrecida",
+        "38,22": "enegrecida",
+        "39,22": "enegrecida",
+        "40,22": "enegrecida",
+        "41,22": "enegrecida",
+        "42,22": "enegrecida",
+        "43,22": "enegrecida",
+        "0,23": "enegrecida",
+        "1,23": "enegrecida",
+        "9,23": "enegrecida",
+        "10,23": "enegrecida",
+        "11,23": "enegrecida",
+        "12,23": "enegrecida",
+        "32,23": "enegrecida",
+        "33,23": "enegrecida",
+        "34,23": "enegrecida",
+        "35,23": "enegrecida",
+        "36,23": "enegrecida",
+        "37,23": "enegrecida",
+        "38,23": "enegrecida",
+        "39,23": "enegrecida",
+        "40,23": "enegrecida",
+        "41,23": "enegrecida",
+        "42,23": "enegrecida",
+        "43,23": "enegrecida",
+        "0,24": "enegrecida",
+        "1,24": "enegrecida",
         "9,24": "grama",
-        "9,23": "grama",
-        "8,23": "grama",
-        "8,22": "grama",
-        "7,22": "grama",
-        "6,22": "grama",
-        "5,22": "grama",
-        "4,22": "grama",
-        "3,22": "grama",
-        "3,23": "grama",
-        "3,24": "grama",
-        "4,24": "grama",
-        "5,24": "grama",
-        "6,24": "grama",
-        "7,24": "grama",
-        "7,23": "grama",
-        "6,23": "grama",
-        "5,23": "grama",
-        "4,23": "grama",
-        "4,20": "pedra_negra",
-        "5,20": "pedra_negra",
-        "6,20": "pedra_negra",
-        "6,19": "pedra_negra",
-        "5,19": "pedra_negra",
-        "4,19": "pedra_negra",
-        "4,18": "desmoronada",
-        "4,17": "desmoronada",
-        "4,16": "pedra_negra",
-        "4,15": "pedra_negra",
-        "5,15": "pedra_negra",
-        "6,15": "pedra_negra",
-        "6,16": "pedra_negra",
-        "6,17": "pedra_negra",
-        "6,18": "pedra_negra",
-        "5,18": "pedra_negra",
-        "5,17": "pedra_negra",
-        "5,16": "pedra_negra",
-        "2,26": "terra",
-        "3,26": "terra",
-        "3,27": "terra",
-        "2,27": "terra",
-        "2,28": "terra",
-        "2,29": "terra",
-        "2,30": "terra",
-        "3,29": "terra",
-        "3,28": "terra",
-        "3,30": "terra",
-        "3,31": "terra",
-        "2,31": "terra",
-        "2,32": "terra",
-        "2,33": "terra",
-        "2,34": "terra",
-        "3,34": "terra",
-        "3,33": "terra",
-        "3,32": "terra",
-        "19,25": "desmoronada",
-        "18,25": "desmoronada",
-        "18,24": "desmoronada",
-        "18,23": "desmoronada",
-        "18,26": "desmoronada",
-        "18,27": "desmoronada",
-        "18,28": "desmoronada",
-        "18,29": "desmoronada",
-        "18,30": "desmoronada",
-        "18,31": "desmoronada",
-        "19,31": "desmoronada",
-        "20,31": "desmoronada",
-        "20,30": "desmoronada",
-        "20,29": "desmoronada",
-        "20,28": "desmoronada",
-        "20,27": "desmoronada",
-        "21,27": "desmoronada",
-        "22,27": "desmoronada",
-        "22,28": "desmoronada",
-        "22,29": "desmoronada",
-        "22,30": "desmoronada",
-        "22,31": "desmoronada",
-        "22,32": "desmoronada",
-        "22,33": "desmoronada",
-        "22,34": "desmoronada",
-        "22,35": "desmoronada",
-        "22,36": "desmoronada",
-        "22,37": "desmoronada",
-        "22,38": "desmoronada",
-        "22,39": "desmoronada",
-        "21,39": "desmoronada",
-        "20,39": "desmoronada",
-        "19,39": "desmoronada",
-        "18,39": "desmoronada",
-        "17,39": "desmoronada",
-        "16,39": "desmoronada",
-        "15,39": "desmoronada",
-        "14,39": "desmoronada",
-        "13,39": "desmoronada",
-        "12,39": "desmoronada",
-        "11,39": "desmoronada",
-        "10,39": "desmoronada",
-        "9,39": "desmoronada",
-        "8,39": "desmoronada",
-        "8,38": "desmoronada",
-        "8,37": "desmoronada",
-        "8,36": "desmoronada",
-        "8,35": "desmoronada",
-        "8,34": "desmoronada",
-        "8,33": "desmoronada",
-        "8,32": "desmoronada",
-        "8,31": "desmoronada",
-        "8,30": "desmoronada",
-        "8,29": "desmoronada",
-        "8,28": "desmoronada",
-        "8,27": "desmoronada",
-        "8,26": "desmoronada",
-        "7,26": "desmoronada",
-        "6,26": "pedra_caverna",
-        "6,27": "pedra_caverna",
-        "6,28": "pedra_caverna",
-        "6,29": "pedra_caverna",
-        "6,30": "pedra_caverna",
-        "6,31": "pedra_caverna",
-        "6,32": "pedra_caverna",
-        "6,33": "pedra_caverna",
-        "6,34": "pedra_caverna",
-        "6,35": "pedra_caverna",
-        "6,36": "pedra_caverna",
-        "6,37": "pedra_caverna",
-        "6,38": "pedra_caverna",
-        "6,39": "pedra_caverna",
-        "5,39": "pedra_caverna",
-        "4,39": "pedra_caverna",
-        "3,39": "pedra_caverna",
-        "2,39": "pedra_caverna",
-        "1,39": "pedra_caverna",
-        "0,39": "pedra_caverna",
-        "0,38": "pedra_caverna",
-        "0,37": "pedra_caverna",
-        "0,36": "pedra_caverna",
-        "0,35": "pedra_caverna",
-        "0,34": "pedra_caverna",
-        "0,33": "pedra_caverna",
-        "0,32": "pedra_caverna",
-        "0,31": "pedra_caverna",
-        "0,30": "pedra_caverna",
-        "0,29": "pedra_caverna",
-        "0,28": "pedra_caverna",
-        "0,27": "pedra_caverna",
-        "0,26": "pedra_caverna",
-        "0,25": "desmoronada",
-        "0,24": "desmoronada",
-        "0,23": "desmoronada",
-        "0,22": "desmoronada",
-        "0,21": "desmoronada",
-        "0,20": "desmoronada",
-        "0,19": "desmoronada",
-        "0,18": "desmoronada",
-        "0,17": "desmoronada",
-        "0,16": "desmoronada",
-        "0,15": "desmoronada",
-        "0,14": "desmoronada",
-        "0,13": "desmoronada",
-        "0,12": "desmoronada",
-        "0,11": "desmoronada",
-        "0,10": "desmoronada",
-        "0,9": "desmoronada",
-        "0,8": "desmoronada",
+        "18,24": "enegrecida",
+        "32,24": "enegrecida",
+        "33,24": "enegrecida",
+        "34,24": "enegrecida",
+        "35,24": "enegrecida",
+        "36,24": "enegrecida",
+        "37,24": "enegrecida",
+        "38,24": "enegrecida",
+        "39,24": "enegrecida",
+        "40,24": "enegrecida",
+        "41,24": "enegrecida",
+        "42,24": "enegrecida",
+        "43,24": "enegrecida",
+        "0,25": "enegrecida",
+        "1,25": "enegrecida",
+        "9,25": "grama",
+        "18,25": "enegrecida",
+        "32,25": "enegrecida",
+        "33,25": "enegrecida",
+        "34,25": "enegrecida",
+        "35,25": "enegrecida",
+        "36,25": "enegrecida",
+        "37,25": "enegrecida",
+        "38,25": "enegrecida",
+        "39,25": "enegrecida",
+        "40,25": "enegrecida",
+        "41,25": "enegrecida",
+        "42,25": "enegrecida",
+        "43,25": "enegrecida",
+        "0,26": "enegrecida",
+        "9,26": "enegrecida",
+        "10,26": "enegrecida",
+        "11,26": "enegrecida",
+        "12,26": "enegrecida",
+        "13,26": "enegrecida",
+        "14,26": "enegrecida",
+        "18,26": "enegrecida",
+        "32,26": "enegrecida",
+        "33,26": "enegrecida",
+        "34,26": "enegrecida",
+        "35,26": "enegrecida",
+        "36,26": "enegrecida",
+        "37,26": "enegrecida",
+        "38,26": "enegrecida",
+        "39,26": "enegrecida",
+        "40,26": "enegrecida",
+        "41,26": "enegrecida",
+        "42,26": "enegrecida",
+        "43,26": "enegrecida",
+        "0,27": "enegrecida",
+        "1,27": "enegrecida",
+        "4,27": "enegrecida",
+        "5,27": "enegrecida",
+        "6,27": "enegrecida",
+        "7,27": "enegrecida",
+        "8,27": "enegrecida",
+        "9,27": "enegrecida",
+        "10,27": "enegrecida",
+        "11,27": "enegrecida",
+        "12,27": "enegrecida",
+        "13,27": "enegrecida",
+        "14,27": "enegrecida",
+        "18,27": "enegrecida",
+        "32,27": "enegrecida",
+        "33,27": "enegrecida",
+        "34,27": "enegrecida",
+        "35,27": "enegrecida",
+        "36,27": "enegrecida",
+        "37,27": "enegrecida",
+        "38,27": "enegrecida",
+        "39,27": "enegrecida",
+        "40,27": "enegrecida",
+        "41,27": "enegrecida",
+        "42,27": "enegrecida",
+        "43,27": "enegrecida",
+        "0,28": "enegrecida",
+        "1,28": "enegrecida",
+        "4,28": "enegrecida",
+        "5,28": "enegrecida",
+        "6,28": "enegrecida",
+        "7,28": "enegrecida",
+        "8,28": "enegrecida",
+        "9,28": "enegrecida",
+        "10,28": "enegrecida",
+        "11,28": "enegrecida",
+        "12,28": "enegrecida",
+        "13,28": "enegrecida",
+        "14,28": "enegrecida",
+        "18,28": "enegrecida",
+        "19,28": "enegrecida",
+        "20,28": "enegrecida",
+        "21,28": "enegrecida",
+        "22,28": "enegrecida",
+        "23,28": "enegrecida",
+        "24,28": "enegrecida",
+        "25,28": "enegrecida",
+        "26,28": "enegrecida",
+        "27,28": "enegrecida",
+        "28,28": "enegrecida",
+        "31,28": "enegrecida",
+        "32,28": "enegrecida",
+        "33,28": "enegrecida",
+        "34,28": "enegrecida",
+        "35,28": "enegrecida",
+        "36,28": "enegrecida",
+        "37,28": "enegrecida",
+        "38,28": "enegrecida",
+        "39,28": "enegrecida",
+        "40,28": "enegrecida",
+        "41,28": "enegrecida",
+        "42,28": "enegrecida",
+        "43,28": "enegrecida",
+        "0,29": "enegrecida",
+        "1,29": "enegrecida",
+        "4,29": "enegrecida",
+        "5,29": "enegrecida",
+        "6,29": "enegrecida",
+        "7,29": "enegrecida",
+        "8,29": "enegrecida",
+        "9,29": "enegrecida",
+        "10,29": "enegrecida",
+        "11,29": "enegrecida",
+        "12,29": "enegrecida",
+        "13,29": "enegrecida",
+        "14,29": "enegrecida",
+        "18,29": "enegrecida",
+        "19,29": "enegrecida",
+        "20,29": "enegrecida",
+        "21,29": "enegrecida",
+        "22,29": "enegrecida",
+        "23,29": "enegrecida",
+        "24,29": "enegrecida",
+        "25,29": "enegrecida",
+        "26,29": "enegrecida",
+        "27,29": "enegrecida",
+        "28,29": "enegrecida",
+        "31,29": "enegrecida",
+        "32,29": "enegrecida",
+        "33,29": "enegrecida",
+        "34,29": "enegrecida",
+        "35,29": "enegrecida",
+        "36,29": "enegrecida",
+        "37,29": "enegrecida",
+        "38,29": "enegrecida",
+        "39,29": "enegrecida",
+        "40,29": "enegrecida",
+        "41,29": "enegrecida",
+        "42,29": "enegrecida",
+        "43,29": "enegrecida",
+        "0,30": "enegrecida",
+        "1,30": "enegrecida",
+        "4,30": "enegrecida",
+        "5,30": "enegrecida",
+        "6,30": "enegrecida",
+        "7,30": "enegrecida",
+        "8,30": "enegrecida",
+        "9,30": "enegrecida",
+        "10,30": "enegrecida",
+        "11,30": "enegrecida",
+        "12,30": "enegrecida",
+        "13,30": "enegrecida",
+        "14,30": "enegrecida",
+        "18,30": "enegrecida",
+        "19,30": "enegrecida",
+        "20,30": "enegrecida",
+        "21,30": "enegrecida",
+        "22,30": "enegrecida",
+        "23,30": "enegrecida",
+        "24,30": "enegrecida",
+        "25,30": "enegrecida",
+        "38,30": "enegrecida",
+        "39,30": "enegrecida",
+        "40,30": "enegrecida",
+        "41,30": "enegrecida",
+        "42,30": "enegrecida",
+        "43,30": "enegrecida",
+        "0,31": "enegrecida",
+        "1,31": "enegrecida",
+        "4,31": "enegrecida",
+        "5,31": "enegrecida",
+        "6,31": "enegrecida",
+        "7,31": "enegrecida",
+        "8,31": "enegrecida",
+        "9,31": "enegrecida",
+        "10,31": "enegrecida",
+        "11,31": "enegrecida",
+        "12,31": "enegrecida",
+        "13,31": "enegrecida",
+        "14,31": "enegrecida",
+        "18,31": "enegrecida",
+        "19,31": "enegrecida",
+        "20,31": "enegrecida",
+        "21,31": "enegrecida",
+        "22,31": "enegrecida",
+        "23,31": "enegrecida",
+        "24,31": "enegrecida",
+        "25,31": "enegrecida",
+        "38,31": "enegrecida",
+        "39,31": "enegrecida",
+        "40,31": "enegrecida",
+        "41,31": "enegrecida",
+        "42,31": "enegrecida",
+        "43,31": "enegrecida",
+        "0,32": "enegrecida",
+        "1,32": "enegrecida",
+        "4,32": "enegrecida",
+        "5,32": "enegrecida",
+        "6,32": "enegrecida",
+        "7,32": "enegrecida",
+        "8,32": "enegrecida",
+        "9,32": "enegrecida",
+        "10,32": "enegrecida",
+        "11,32": "enegrecida",
+        "12,32": "enegrecida",
+        "13,32": "enegrecida",
+        "14,32": "enegrecida",
+        "18,32": "enegrecida",
+        "19,32": "enegrecida",
+        "20,32": "enegrecida",
+        "21,32": "enegrecida",
+        "22,32": "enegrecida",
+        "23,32": "enegrecida",
+        "24,32": "enegrecida",
+        "25,32": "enegrecida",
+        "38,32": "enegrecida",
+        "39,32": "enegrecida",
+        "40,32": "enegrecida",
+        "41,32": "enegrecida",
+        "42,32": "enegrecida",
+        "43,32": "enegrecida",
+        "0,33": "enegrecida",
+        "1,33": "enegrecida",
+        "4,33": "enegrecida",
+        "5,33": "enegrecida",
+        "6,33": "enegrecida",
+        "7,33": "enegrecida",
+        "8,33": "enegrecida",
+        "21,33": "enegrecida",
+        "22,33": "enegrecida",
+        "23,33": "enegrecida",
+        "24,33": "enegrecida",
+        "25,33": "enegrecida",
+        "38,33": "enegrecida",
+        "39,33": "enegrecida",
+        "40,33": "enegrecida",
+        "41,33": "enegrecida",
+        "42,33": "enegrecida",
+        "43,33": "enegrecida",
+        "0,34": "enegrecida",
+        "1,34": "enegrecida",
+        "4,34": "enegrecida",
+        "5,34": "enegrecida",
+        "6,34": "enegrecida",
+        "7,34": "enegrecida",
+        "8,34": "enegrecida",
+        "21,34": "enegrecida",
+        "22,34": "enegrecida",
+        "23,34": "enegrecida",
+        "24,34": "enegrecida",
+        "25,34": "enegrecida",
+        "38,34": "enegrecida",
+        "39,34": "enegrecida",
+        "40,34": "enegrecida",
+        "41,34": "enegrecida",
+        "42,34": "enegrecida",
+        "43,34": "enegrecida",
+        "0,35": "enegrecida",
+        "1,35": "enegrecida",
+        "4,35": "enegrecida",
+        "5,35": "enegrecida",
+        "6,35": "enegrecida",
+        "7,35": "enegrecida",
+        "8,35": "enegrecida",
+        "21,35": "enegrecida",
+        "22,35": "enegrecida",
+        "23,35": "enegrecida",
+        "24,35": "enegrecida",
+        "25,35": "enegrecida",
+        "38,35": "enegrecida",
+        "39,35": "enegrecida",
+        "40,35": "enegrecida",
+        "41,35": "enegrecida",
+        "42,35": "enegrecida",
+        "43,35": "enegrecida",
+        "0,36": "enegrecida",
+        "6,36": "enegrecida",
+        "7,36": "enegrecida",
+        "8,36": "enegrecida",
+        "21,36": "enegrecida",
+        "22,36": "enegrecida",
+        "23,36": "enegrecida",
+        "24,36": "enegrecida",
+        "25,36": "enegrecida",
+        "38,36": "enegrecida",
+        "39,36": "enegrecida",
+        "40,36": "enegrecida",
+        "41,36": "enegrecida",
+        "42,36": "enegrecida",
+        "43,36": "enegrecida",
+        "0,37": "enegrecida",
+        "6,37": "enegrecida",
+        "7,37": "enegrecida",
+        "8,37": "enegrecida",
+        "21,37": "enegrecida",
+        "22,37": "enegrecida",
+        "23,37": "enegrecida",
+        "24,37": "enegrecida",
+        "25,37": "enegrecida",
+        "38,37": "enegrecida",
+        "39,37": "enegrecida",
+        "40,37": "enegrecida",
+        "41,37": "enegrecida",
+        "42,37": "enegrecida",
+        "43,37": "enegrecida",
+        "0,38": "enegrecida",
+        "6,38": "enegrecida",
+        "7,38": "enegrecida",
+        "8,38": "enegrecida",
+        "21,38": "enegrecida",
+        "22,38": "enegrecida",
+        "23,38": "enegrecida",
+        "24,38": "enegrecida",
+        "25,38": "enegrecida",
+        "38,38": "enegrecida",
+        "39,38": "enegrecida",
+        "40,38": "enegrecida",
+        "41,38": "enegrecida",
+        "42,38": "enegrecida",
+        "43,38": "enegrecida",
+        "0,39": "enegrecida",
+        "6,39": "enegrecida",
+        "7,39": "enegrecida",
+        "8,39": "enegrecida",
+        "21,39": "enegrecida",
+        "22,39": "enegrecida",
+        "23,39": "enegrecida",
+        "24,39": "enegrecida",
+        "25,39": "enegrecida",
+        "26,39": "enegrecida",
+        "27,39": "enegrecida",
+        "28,39": "enegrecida",
+        "29,39": "enegrecida",
+        "30,39": "enegrecida",
+        "31,39": "enegrecida",
+        "32,39": "enegrecida",
+        "33,39": "enegrecida",
+        "34,39": "enegrecida",
+        "35,39": "enegrecida",
+        "36,39": "enegrecida",
+        "37,39": "enegrecida",
+        "38,39": "enegrecida",
+        "39,39": "enegrecida",
+        "40,39": "enegrecida",
+        "41,39": "enegrecida",
+        "42,39": "enegrecida",
+        "43,39": "enegrecida",
+        "0,40": "enegrecida",
+        "1,40": "enegrecida",
+        "2,40": "enegrecida",
+        "3,40": "enegrecida",
+        "4,40": "enegrecida",
+        "5,40": "enegrecida",
+        "6,40": "enegrecida",
+        "7,40": "enegrecida",
+        "8,40": "enegrecida",
+        "9,40": "enegrecida",
+        "10,40": "enegrecida",
+        "11,40": "enegrecida",
+        "12,40": "enegrecida",
+        "13,40": "enegrecida",
+        "14,40": "enegrecida",
+        "15,40": "enegrecida",
+        "16,40": "enegrecida",
+        "17,40": "enegrecida",
+        "18,40": "enegrecida",
+        "19,40": "enegrecida",
+        "20,40": "enegrecida",
+        "21,40": "enegrecida",
+        "22,40": "enegrecida",
+        "23,40": "enegrecida",
+        "24,40": "enegrecida",
+        "25,40": "enegrecida",
+        "26,40": "enegrecida",
+        "27,40": "enegrecida",
+        "28,40": "enegrecida",
+        "29,40": "enegrecida",
+        "30,40": "enegrecida",
+        "31,40": "enegrecida",
+        "32,40": "enegrecida",
+        "33,40": "enegrecida",
+        "34,40": "enegrecida",
+        "35,40": "enegrecida",
+        "36,40": "enegrecida",
+        "37,40": "enegrecida",
+        "38,40": "enegrecida",
+        "39,40": "enegrecida",
+        "40,40": "enegrecida",
+        "41,40": "enegrecida",
+        "42,40": "enegrecida",
+        "43,40": "enegrecida",
+        "1,1": "enegrecida",
+        "1,0": "enegrecida",
+        "2,0": "enegrecida",
+        "3,0": "enegrecida",
         "4,0": "enegrecida",
         "5,0": "enegrecida",
         "6,0": "enegrecida",
@@ -202911,722 +204825,186 @@ window.EDITOR_DUNGEONS = [
         "16,0": "enegrecida",
         "17,0": "enegrecida",
         "18,0": "enegrecida",
-        "18,1": "enegrecida",
-        "19,1": "enegrecida",
-        "20,1": "enegrecida",
-        "20,0": "enegrecida",
         "19,0": "enegrecida",
-        "1,15": "desmoronada",
-        "2,15": "desmoronada",
-        "2,16": "desmoronada",
-        "2,17": "desmoronada",
-        "2,18": "desmoronada",
-        "2,19": "desmoronada",
-        "2,20": "desmoronada",
-        "2,21": "desmoronada",
-        "3,21": "desmoronada",
-        "3,20": "desmoronada",
-        "3,19": "desmoronada",
-        "3,18": "desmoronada",
-        "3,17": "desmoronada",
-        "3,16": "desmoronada",
-        "3,15": "desmoronada",
-        "1,16": "desmoronada",
-        "1,17": "desmoronada",
-        "1,18": "desmoronada",
-        "1,19": "desmoronada",
-        "1,20": "desmoronada",
-        "1,21": "desmoronada",
-        "1,22": "desmoronada",
-        "1,23": "desmoronada",
-        "1,24": "desmoronada",
-        "1,25": "desmoronada",
-        "1,26": "pedra_caverna",
-        "1,27": "pedra_caverna",
-        "1,28": "pedra_caverna",
-        "1,29": "pedra_caverna",
-        "1,30": "pedra_caverna",
-        "1,31": "pedra_caverna",
-        "1,32": "pedra_caverna",
-        "1,33": "pedra_caverna",
-        "1,34": "pedra_caverna",
-        "5,34": "pedra_caverna",
-        "4,34": "pedra_caverna",
-        "4,33": "pedra_caverna",
-        "4,32": "pedra_caverna",
-        "4,31": "pedra_caverna",
-        "4,30": "pedra_caverna",
-        "4,29": "pedra_caverna",
-        "4,28": "pedra_caverna",
-        "4,27": "pedra_caverna",
-        "4,26": "pedra_caverna",
-        "5,33": "pedra_caverna",
-        "5,32": "pedra_caverna",
-        "5,31": "pedra_caverna",
-        "5,30": "pedra_caverna",
-        "5,29": "pedra_caverna",
-        "5,28": "pedra_caverna",
-        "5,27": "pedra_caverna",
-        "5,26": "pedra_caverna",
-        "9,26": "desmoronada",
-        "9,25": "desmoronada",
-        "10,25": "desmoronada",
-        "11,25": "desmoronada",
-        "11,26": "desmoronada",
-        "11,27": "desmoronada",
-        "11,28": "desmoronada",
-        "11,29": "desmoronada",
-        "11,30": "desmoronada",
-        "11,31": "desmoronada",
-        "10,31": "desmoronada",
-        "12,31": "desmoronada",
-        "13,31": "desmoronada",
-        "13,30": "desmoronada",
-        "13,29": "desmoronada",
-        "13,28": "desmoronada",
-        "13,27": "desmoronada",
-        "13,26": "desmoronada",
-        "13,25": "desmoronada",
-        "14,25": "desmoronada",
-        "14,26": "desmoronada",
-        "14,27": "desmoronada",
-        "14,28": "desmoronada",
-        "14,29": "desmoronada",
-        "14,30": "desmoronada",
-        "14,31": "desmoronada",
-        "10,30": "desmoronada",
-        "12,30": "desmoronada",
-        "10,29": "desmoronada",
-        "12,29": "desmoronada",
-        "10,28": "desmoronada",
-        "12,28": "desmoronada",
-        "10,27": "desmoronada",
-        "12,27": "desmoronada",
-        "12,26": "desmoronada",
-        "12,25": "desmoronada",
-        "10,26": "desmoronada",
-        "7,27": "desmoronada",
-        "9,27": "desmoronada",
-        "7,28": "desmoronada",
-        "9,28": "desmoronada",
-        "7,29": "desmoronada",
-        "9,29": "desmoronada",
-        "7,30": "desmoronada",
-        "9,30": "desmoronada",
-        "7,31": "desmoronada",
-        "9,31": "desmoronada",
-        "7,32": "desmoronada",
-        "7,33": "desmoronada",
-        "7,34": "desmoronada",
-        "7,35": "desmoronada",
-        "7,36": "desmoronada",
-        "7,37": "desmoronada",
-        "7,38": "desmoronada",
-        "7,39": "desmoronada",
-        "23,39": "desmoronada",
-        "24,39": "desmoronada",
-        "24,38": "desmoronada",
-        "24,37": "desmoronada",
-        "24,36": "desmoronada",
-        "24,35": "desmoronada",
-        "24,34": "desmoronada",
-        "24,33": "desmoronada",
-        "24,32": "desmoronada",
-        "24,31": "desmoronada",
-        "24,30": "desmoronada",
-        "24,29": "desmoronada",
-        "24,28": "desmoronada",
-        "24,27": "desmoronada",
-        "25,27": "desmoronada",
-        "26,27": "desmoronada",
-        "26,28": "desmoronada",
-        "27,28": "desmoronada",
-        "28,28": "desmoronada",
-        "28,27": "desmoronada",
-        "27,27": "desmoronada",
-        "25,28": "desmoronada",
-        "25,29": "desmoronada",
-        "25,30": "desmoronada",
-        "25,31": "desmoronada",
-        "25,32": "desmoronada",
-        "25,33": "desmoronada",
-        "25,34": "desmoronada",
-        "25,35": "desmoronada",
-        "25,36": "desmoronada",
-        "25,37": "desmoronada",
-        "25,38": "desmoronada",
-        "26,38": "desmoronada",
-        "26,39": "desmoronada",
-        "27,39": "desmoronada",
-        "28,39": "desmoronada",
-        "28,38": "desmoronada",
-        "29,38": "desmoronada",
-        "30,38": "desmoronada",
-        "30,39": "desmoronada",
-        "31,39": "desmoronada",
-        "32,39": "desmoronada",
-        "32,38": "desmoronada",
-        "33,38": "desmoronada",
-        "34,38": "desmoronada",
-        "34,39": "desmoronada",
-        "35,39": "desmoronada",
-        "36,39": "desmoronada",
-        "36,38": "desmoronada",
-        "37,38": "desmoronada",
-        "38,38": "desmoronada",
-        "38,37": "desmoronada",
-        "38,36": "desmoronada",
-        "38,35": "desmoronada",
-        "38,34": "desmoronada",
-        "38,33": "desmoronada",
-        "38,32": "desmoronada",
-        "38,31": "desmoronada",
-        "38,30": "desmoronada",
-        "38,29": "desmoronada",
-        "38,28": "desmoronada",
-        "38,27": "desmoronada",
-        "38,26": "desmoronada",
-        "38,25": "desmoronada",
-        "38,24": "desmoronada",
-        "38,23": "desmoronada",
-        "38,22": "desmoronada",
-        "38,21": "desmoronada",
-        "38,20": "desmoronada",
-        "38,19": "desmoronada",
-        "38,18": "desmoronada",
-        "38,17": "desmoronada",
-        "38,16": "desmoronada",
-        "38,15": "desmoronada",
-        "38,14": "desmoronada",
-        "38,13": "desmoronada",
-        "38,12": "desmoronada",
-        "38,11": "desmoronada",
-        "38,10": "desmoronada",
-        "38,9": "desmoronada",
-        "38,8": "desmoronada",
-        "37,8": "desmoronada",
-        "36,8": "desmoronada",
-        "35,8": "desmoronada",
-        "34,8": "desmoronada",
-        "39,8": "desmoronada",
-        "39,7": "desmoronada",
-        "39,6": "desmoronada",
-        "39,5": "desmoronada",
-        "39,4": "desmoronada",
-        "39,3": "desmoronada",
-        "39,2": "desmoronada",
-        "39,1": "desmoronada",
-        "39,0": "desmoronada",
-        "38,0": "desmoronada",
-        "37,0": "desmoronada",
-        "36,0": "desmoronada",
-        "35,0": "desmoronada",
-        "34,0": "desmoronada",
-        "33,0": "desmoronada",
-        "32,0": "desmoronada",
-        "31,0": "desmoronada",
+        "20,0": "enegrecida",
+        "21,0": "enegrecida",
+        "22,0": "enegrecida",
+        "23,0": "enegrecida",
+        "24,0": "enegrecida",
+        "25,0": "enegrecida",
+        "26,0": "enegrecida",
+        "27,0": "enegrecida",
+        "28,0": "enegrecida",
+        "29,0": "enegrecida",
         "30,0": "enegrecida",
-        "30,1": "enegrecida",
-        "40,0": "desmoronada",
-        "41,0": "desmoronada",
-        "41,1": "desmoronada",
-        "41,2": "desmoronada",
-        "41,3": "desmoronada",
-        "41,4": "desmoronada",
-        "41,5": "desmoronada",
-        "41,6": "desmoronada",
-        "41,7": "desmoronada",
-        "41,8": "desmoronada",
-        "41,9": "desmoronada",
-        "41,10": "desmoronada",
-        "41,11": "desmoronada",
-        "41,12": "desmoronada",
-        "41,13": "desmoronada",
-        "41,14": "desmoronada",
-        "41,15": "desmoronada",
-        "41,16": "desmoronada",
-        "41,17": "desmoronada",
-        "41,18": "desmoronada",
-        "41,19": "desmoronada",
-        "41,20": "desmoronada",
-        "41,21": "desmoronada",
-        "41,22": "desmoronada",
-        "41,23": "desmoronada",
-        "41,24": "desmoronada",
-        "41,25": "desmoronada",
-        "41,26": "desmoronada",
-        "41,27": "desmoronada",
-        "41,28": "desmoronada",
-        "41,29": "desmoronada",
-        "41,30": "desmoronada",
-        "41,31": "desmoronada",
-        "41,32": "desmoronada",
-        "41,33": "desmoronada",
-        "41,34": "desmoronada",
-        "41,35": "desmoronada",
-        "41,36": "desmoronada",
-        "41,37": "desmoronada",
-        "41,38": "desmoronada",
-        "41,39": "desmoronada",
-        "40,39": "desmoronada",
-        "39,39": "desmoronada",
-        "42,39": "desmoronada",
-        "43,39": "desmoronada",
-        "43,38": "desmoronada",
-        "43,37": "desmoronada",
-        "43,36": "desmoronada",
-        "43,35": "desmoronada",
-        "43,34": "desmoronada",
-        "43,33": "desmoronada",
-        "43,32": "desmoronada",
-        "43,31": "desmoronada",
-        "43,30": "desmoronada",
-        "43,29": "desmoronada",
-        "43,28": "desmoronada",
-        "43,27": "desmoronada",
-        "43,26": "desmoronada",
-        "43,25": "desmoronada",
-        "43,24": "desmoronada",
-        "43,23": "desmoronada",
-        "43,22": "desmoronada",
-        "43,21": "desmoronada",
-        "43,20": "desmoronada",
-        "43,19": "desmoronada",
-        "43,18": "desmoronada",
-        "43,17": "desmoronada",
-        "43,16": "desmoronada",
-        "43,15": "desmoronada",
-        "43,14": "desmoronada",
-        "43,13": "desmoronada",
-        "43,12": "desmoronada",
-        "43,11": "desmoronada",
-        "43,10": "desmoronada",
-        "43,9": "desmoronada",
-        "43,8": "desmoronada",
-        "43,7": "desmoronada",
-        "43,6": "desmoronada",
-        "43,5": "desmoronada",
-        "43,4": "desmoronada",
-        "43,3": "desmoronada",
-        "43,2": "desmoronada",
-        "43,1": "desmoronada",
-        "43,0": "desmoronada",
-        "40,38": "desmoronada",
-        "42,38": "desmoronada",
-        "40,37": "desmoronada",
-        "42,37": "desmoronada",
-        "40,36": "desmoronada",
-        "42,36": "desmoronada",
-        "40,35": "desmoronada",
-        "42,35": "desmoronada",
-        "40,34": "desmoronada",
-        "42,34": "desmoronada",
-        "40,33": "desmoronada",
-        "42,33": "desmoronada",
-        "40,32": "desmoronada",
-        "42,32": "desmoronada",
-        "40,31": "desmoronada",
-        "42,31": "desmoronada",
-        "40,30": "desmoronada",
-        "42,30": "desmoronada",
-        "40,29": "desmoronada",
-        "42,29": "desmoronada",
-        "40,28": "desmoronada",
-        "42,28": "desmoronada",
-        "40,27": "desmoronada",
-        "42,27": "desmoronada",
-        "40,26": "desmoronada",
-        "42,26": "desmoronada",
-        "40,25": "desmoronada",
-        "42,25": "desmoronada",
-        "40,24": "desmoronada",
-        "42,24": "desmoronada",
-        "40,23": "desmoronada",
-        "42,23": "desmoronada",
-        "40,22": "desmoronada",
-        "42,22": "desmoronada",
-        "40,21": "desmoronada",
-        "42,21": "desmoronada",
-        "40,20": "desmoronada",
-        "42,20": "desmoronada",
-        "40,19": "desmoronada",
-        "42,19": "desmoronada",
-        "40,18": "desmoronada",
-        "42,18": "desmoronada",
-        "40,17": "desmoronada",
-        "42,17": "desmoronada",
-        "40,16": "desmoronada",
-        "42,16": "desmoronada",
-        "40,15": "desmoronada",
-        "42,15": "desmoronada",
-        "40,14": "desmoronada",
-        "42,14": "desmoronada",
-        "40,13": "desmoronada",
-        "42,13": "desmoronada",
-        "40,12": "desmoronada",
-        "42,12": "desmoronada",
-        "40,11": "desmoronada",
-        "42,11": "desmoronada",
-        "40,10": "desmoronada",
-        "42,10": "desmoronada",
-        "40,9": "desmoronada",
-        "42,9": "desmoronada",
-        "42,8": "desmoronada",
-        "42,7": "desmoronada",
-        "42,6": "desmoronada",
-        "42,5": "desmoronada",
-        "42,4": "desmoronada",
-        "42,3": "desmoronada",
-        "42,2": "desmoronada",
-        "42,1": "desmoronada",
-        "42,0": "desmoronada",
-        "40,1": "desmoronada",
-        "40,2": "desmoronada",
-        "40,3": "desmoronada",
-        "40,4": "desmoronada",
-        "40,5": "desmoronada",
-        "40,6": "desmoronada",
-        "40,7": "desmoronada",
-        "40,8": "desmoronada",
-        "37,9": "desmoronada",
-        "39,9": "desmoronada",
-        "37,10": "desmoronada",
-        "39,10": "desmoronada",
-        "37,11": "desmoronada",
-        "39,11": "desmoronada",
-        "37,12": "desmoronada",
-        "39,12": "desmoronada",
-        "37,13": "desmoronada",
-        "39,13": "desmoronada",
-        "37,14": "desmoronada",
-        "39,14": "desmoronada",
-        "37,15": "desmoronada",
-        "39,15": "desmoronada",
-        "37,16": "desmoronada",
-        "39,16": "desmoronada",
-        "37,17": "desmoronada",
-        "36,17": "desmoronada",
-        "36,18": "desmoronada",
-        "36,19": "desmoronada",
-        "36,20": "desmoronada",
-        "36,21": "desmoronada",
-        "36,22": "desmoronada",
-        "36,23": "desmoronada",
-        "36,24": "desmoronada",
-        "36,25": "desmoronada",
-        "36,26": "desmoronada",
-        "36,27": "desmoronada",
-        "36,28": "desmoronada",
-        "35,28": "desmoronada",
-        "34,28": "desmoronada",
-        "34,27": "desmoronada",
-        "34,26": "desmoronada",
-        "34,25": "desmoronada",
-        "34,24": "desmoronada",
-        "34,23": "desmoronada",
-        "34,22": "desmoronada",
-        "34,21": "desmoronada",
-        "34,20": "desmoronada",
-        "34,19": "desmoronada",
-        "34,18": "desmoronada",
-        "34,17": "desmoronada",
-        "33,17": "desmoronada",
-        "32,17": "desmoronada",
-        "32,18": "desmoronada",
-        "32,19": "desmoronada",
-        "32,20": "desmoronada",
-        "32,21": "desmoronada",
-        "32,22": "desmoronada",
-        "32,23": "desmoronada",
-        "32,24": "desmoronada",
-        "32,25": "desmoronada",
-        "32,26": "desmoronada",
-        "32,27": "desmoronada",
-        "32,28": "desmoronada",
-        "31,28": "desmoronada",
-        "31,27": "desmoronada",
-        "31,18": "desmoronada",
-        "30,18": "desmoronada",
-        "30,17": "desmoronada",
-        "29,17": "desmoronada",
-        "29,18": "desmoronada",
-        "31,17": "desmoronada",
-        "33,18": "desmoronada",
-        "33,19": "desmoronada",
-        "33,20": "desmoronada",
-        "33,21": "desmoronada",
-        "33,22": "desmoronada",
-        "33,23": "desmoronada",
-        "33,24": "desmoronada",
-        "33,25": "desmoronada",
-        "33,26": "desmoronada",
-        "33,27": "desmoronada",
-        "33,28": "desmoronada",
-        "35,27": "desmoronada",
-        "35,26": "desmoronada",
-        "35,25": "desmoronada",
-        "35,24": "desmoronada",
-        "35,23": "desmoronada",
-        "35,22": "desmoronada",
-        "35,21": "desmoronada",
-        "35,20": "desmoronada",
-        "35,19": "desmoronada",
-        "35,18": "desmoronada",
-        "35,17": "desmoronada",
-        "39,17": "desmoronada",
-        "37,18": "desmoronada",
-        "39,18": "desmoronada",
-        "37,19": "desmoronada",
-        "39,19": "desmoronada",
-        "37,20": "desmoronada",
-        "39,20": "desmoronada",
-        "37,21": "desmoronada",
-        "39,21": "desmoronada",
-        "37,22": "desmoronada",
-        "39,22": "desmoronada",
-        "37,23": "desmoronada",
-        "39,23": "desmoronada",
-        "37,24": "desmoronada",
-        "39,24": "desmoronada",
-        "37,25": "desmoronada",
-        "39,25": "desmoronada",
-        "37,26": "desmoronada",
-        "39,26": "desmoronada",
-        "37,27": "desmoronada",
-        "39,27": "desmoronada",
-        "37,28": "desmoronada",
-        "39,28": "desmoronada",
-        "39,29": "desmoronada",
-        "39,30": "desmoronada",
-        "39,31": "desmoronada",
-        "39,32": "desmoronada",
-        "39,33": "desmoronada",
-        "39,34": "desmoronada",
-        "39,35": "desmoronada",
-        "39,36": "desmoronada",
-        "39,37": "desmoronada",
-        "38,39": "desmoronada",
-        "39,38": "desmoronada",
-        "37,39": "desmoronada",
-        "35,38": "desmoronada",
-        "33,39": "desmoronada",
-        "31,38": "desmoronada",
-        "29,39": "desmoronada",
-        "27,38": "desmoronada",
-        "25,39": "desmoronada",
-        "21,38": "desmoronada",
-        "23,38": "desmoronada",
-        "21,37": "desmoronada",
-        "23,37": "desmoronada",
-        "21,36": "desmoronada",
-        "23,36": "desmoronada",
-        "21,35": "desmoronada",
-        "23,35": "desmoronada",
-        "21,34": "desmoronada",
-        "23,34": "desmoronada",
-        "21,33": "desmoronada",
-        "23,33": "desmoronada",
-        "21,32": "desmoronada",
-        "23,32": "desmoronada",
-        "23,31": "desmoronada",
-        "23,30": "desmoronada",
-        "23,29": "desmoronada",
-        "23,28": "desmoronada",
-        "23,27": "desmoronada",
-        "21,28": "desmoronada",
-        "21,29": "desmoronada",
-        "21,30": "desmoronada",
-        "21,31": "desmoronada",
-        "19,30": "desmoronada",
-        "19,29": "desmoronada",
-        "19,28": "desmoronada",
-        "19,27": "desmoronada",
-        "10,16": "pedra_caverna",
-        "10,15": "pedra_caverna",
-        "10,14": "pedra_caverna",
-        "10,13": "pedra_caverna",
-        "10,12": "pedra_caverna",
-        "11,12": "pedra_caverna",
-        "12,12": "pedra_caverna",
-        "12,13": "pedra_caverna",
-        "12,14": "pedra_caverna",
-        "12,15": "pedra_caverna",
-        "12,16": "pedra_caverna",
-        "12,17": "pedra_caverna",
-        "12,18": "pedra_caverna",
-        "12,19": "pedra_caverna",
-        "12,20": "pedra_caverna",
-        "12,21": "pedra_caverna",
-        "12,22": "pedra_caverna",
-        "11,22": "pedra_caverna",
-        "10,22": "pedra_caverna",
-        "10,21": "pedra_caverna",
-        "10,20": "pedra_caverna",
-        "10,19": "pedra_caverna",
-        "10,18": "pedra_caverna",
-        "9,18": "pedra_caverna",
-        "9,17": "pedra_caverna",
-        "8,17": "desmoronada",
-        "8,16": "desmoronada",
-        "8,15": "desmoronada",
-        "7,15": "desmoronada",
-        "7,16": "desmoronada",
-        "7,17": "desmoronada",
-        "7,18": "desmoronada",
-        "7,19": "desmoronada",
-        "7,20": "desmoronada",
-        "7,21": "desmoronada",
-        "8,21": "desmoronada",
-        "8,20": "desmoronada",
-        "8,19": "desmoronada",
-        "8,18": "desmoronada",
-        "9,19": "pedra_caverna",
-        "9,20": "pedra_caverna",
-        "9,21": "pedra_caverna",
-        "9,22": "pedra_caverna",
-        "11,21": "pedra_caverna",
-        "11,20": "pedra_caverna",
-        "11,19": "pedra_caverna",
-        "11,18": "pedra_caverna",
-        "11,17": "pedra_caverna",
-        "13,17": "pedra_caverna",
-        "14,17": "pedra_caverna",
-        "15,17": "pedra_caverna",
-        "13,16": "enegrecida",
-        "13,15": "enegrecida",
-        "13,14": "enegrecida",
-        "13,13": "enegrecida",
-        "13,12": "enegrecida",
-        "11,13": "pedra_caverna",
-        "11,14": "pedra_caverna",
-        "9,15": "pedra_caverna",
-        "11,15": "pedra_caverna",
-        "10,17": "pedra_caverna",
-        "9,16": "pedra_caverna",
-        "11,16": "pedra_caverna",
-        "12,6": "enegrecida",
-        "12,5": "enegrecida",
-        "11,5": "enegrecida",
-        "10,5": "enegrecida",
-        "10,6": "enegrecida",
-        "10,7": "enegrecida",
-        "10,8": "enegrecida",
-        "10,9": "enegrecida",
-        "11,9": "enegrecida",
-        "12,9": "enegrecida",
-        "12,8": "enegrecida",
-        "13,8": "enegrecida",
-        "13,7": "enegrecida",
-        "13,9": "enegrecida",
-        "11,8": "enegrecida",
-        "9,7": "enegrecida",
-        "8,7": "enegrecida",
-        "8,6": "enegrecida",
-        "8,5": "enegrecida",
-        "7,5": "enegrecida",
-        "7,6": "enegrecida",
-        "7,7": "enegrecida",
-        "11,7": "enegrecida",
-        "9,6": "enegrecida",
-        "9,5": "enegrecida",
-        "13,5": "enegrecida",
-        "14,5": "enegrecida",
-        "14,6": "enegrecida",
-        "15,6": "enegrecida",
-        "16,6": "enegrecida",
-        "16,5": "enegrecida",
-        "17,5": "enegrecida",
-        "18,5": "enegrecida",
-        "18,4": "enegrecida",
-        "19,4": "enegrecida",
-        "20,4": "enegrecida",
-        "20,5": "enegrecida",
-        "20,6": "enegrecida",
-        "19,6": "enegrecida",
-        "21,6": "enegrecida",
-        "22,6": "enegrecida",
-        "23,6": "enegrecida",
-        "24,6": "enegrecida",
-        "25,6": "enegrecida",
-        "25,7": "enegrecida",
-        "25,8": "enegrecida",
-        "25,9": "enegrecida",
-        "25,10": "enegrecida",
-        "26,8": "pedra_caverna",
-        "27,8": "pedra_caverna",
-        "27,7": "enegrecida",
-        "27,6": "enegrecida",
-        "28,6": "enegrecida",
-        "29,6": "enegrecida",
-        "29,7": "enegrecida",
-        "29,8": "pedra_caverna",
-        "30,8": "pedra_caverna",
-        "31,8": "pedra_caverna",
-        "30,7": "enegrecida",
-        "30,6": "enegrecida",
-        "30,5": "enegrecida",
-        "30,4": "enegrecida",
-        "28,7": "enegrecida",
-        "28,8": "pedra_caverna",
-        "26,7": "enegrecida",
-        "26,6": "enegrecida",
-        "18,6": "enegrecida",
-        "19,5": "enegrecida",
-        "17,6": "enegrecida",
-        "15,5": "enegrecida",
-        "12,7": "enegrecida",
-        "11,6": "enegrecida",
-        "13,6": "enegrecida",
-        "25,18": "enegrecida",
-        "25,17": "enegrecida",
-        "25,16": "enegrecida",
-        "25,15": "enegrecida",
+        "31,0": "enegrecida",
+        "32,0": "enegrecida",
+        "33,0": "enegrecida",
+        "34,0": "enegrecida",
+        "35,0": "enegrecida",
+        "36,0": "enegrecida",
+        "37,0": "enegrecida",
+        "38,0": "enegrecida",
+        "39,0": "enegrecida",
+        "40,0": "enegrecida",
+        "41,0": "enegrecida",
+        "42,0": "enegrecida",
+        "43,0": "enegrecida",
+        "2,1": "enegrecida",
+        "3,1": "enegrecida",
+        "0,1": "enegrecida",
+        "0,0": "enegrecida",
+        "0,2": "enegrecida",
+        "0,3": "enegrecida",
+        "0,4": "enegrecida",
+        "0,5": "enegrecida",
+        "0,6": "enegrecida",
+        "0,7": "enegrecida",
+        "0,8": "enegrecida",
+        "1,8": "enegrecida",
+        "2,8": "enegrecida",
+        "3,8": "enegrecida",
+        "3,7": "enegrecida",
+        "3,6": "enegrecida",
+        "3,5": "enegrecida",
+        "3,4": "enegrecida",
+        "3,3": "enegrecida",
+        "3,2": "enegrecida",
+        "2,2": "enegrecida",
+        "1,2": "enegrecida",
+        "1,3": "enegrecida",
+        "1,4": "enegrecida",
+        "1,5": "enegrecida",
+        "1,6": "enegrecida",
+        "1,7": "enegrecida",
+        "2,7": "enegrecida",
+        "2,6": "enegrecida",
+        "2,5": "enegrecida",
+        "2,4": "enegrecida",
+        "2,3": "enegrecida",
+        "1,26": "enegrecida",
+        "0,11": "enegrecida",
+        "18,18": "enegrecida",
+        "18,19": "enegrecida",
+        "26,30": "grama",
+        "27,30": "grama",
+        "28,30": "grama",
+        "29,30": "grama",
+        "30,30": "grama",
+        "31,30": "grama",
+        "32,30": "grama",
+        "32,31": "grama",
+        "33,31": "grama",
+        "34,31": "grama",
+        "35,31": "grama",
+        "36,31": "grama",
+        "37,31": "grama",
+        "37,30": "grama",
+        "36,30": "grama",
+        "35,30": "grama",
+        "34,30": "grama",
+        "33,30": "grama",
+        "30,31": "grama",
+        "29,31": "grama",
+        "28,31": "grama",
+        "27,31": "grama",
+        "26,31": "grama",
+        "31,31": "grama",
+        "26,32": "grama",
+        "26,33": "grama",
+        "26,34": "grama",
+        "26,35": "grama",
+        "26,36": "grama",
+        "26,37": "grama",
+        "26,38": "grama",
+        "27,38": "grama",
+        "28,38": "grama",
+        "29,38": "grama",
+        "30,38": "grama",
+        "31,38": "grama",
+        "32,38": "grama",
+        "33,38": "grama",
+        "34,38": "grama",
+        "35,38": "grama",
+        "36,38": "grama",
+        "37,38": "grama",
+        "37,37": "grama",
+        "37,36": "grama",
+        "36,36": "grama",
+        "36,35": "grama",
+        "36,34": "grama",
+        "36,33": "grama",
+        "36,32": "grama",
+        "37,32": "grama",
+        "37,33": "grama",
+        "37,34": "grama",
+        "37,35": "grama",
+        "35,34": "grama",
+        "35,33": "grama",
+        "35,32": "grama",
+        "34,32": "grama",
+        "33,32": "grama",
+        "32,32": "grama",
+        "31,32": "grama",
+        "30,32": "grama",
+        "29,32": "grama",
+        "28,32": "grama",
+        "27,32": "grama",
+        "27,33": "grama",
+        "28,33": "grama",
+        "29,33": "grama",
+        "30,33": "grama",
+        "31,33": "grama",
+        "32,33": "grama",
+        "33,33": "grama",
+        "34,33": "grama",
+        "34,34": "grama",
+        "33,34": "grama",
+        "32,34": "grama",
+        "31,34": "grama",
+        "30,34": "grama",
+        "29,34": "grama",
+        "28,34": "grama",
+        "27,34": "grama",
+        "27,35": "grama",
+        "28,35": "grama",
+        "29,35": "grama",
+        "30,35": "grama",
+        "31,35": "grama",
+        "32,35": "grama",
+        "33,35": "grama",
+        "34,35": "grama",
+        "35,35": "grama",
+        "35,36": "grama",
+        "34,36": "grama",
+        "33,36": "grama",
+        "32,36": "grama",
+        "31,36": "grama",
+        "30,36": "grama",
+        "29,36": "grama",
+        "28,36": "grama",
+        "27,36": "grama",
+        "27,37": "grama",
+        "28,37": "grama",
+        "29,37": "grama",
+        "30,37": "grama",
+        "31,37": "grama",
+        "32,37": "grama",
+        "33,37": "grama",
+        "34,37": "grama",
+        "35,37": "grama",
+        "36,37": "grama",
+        "25,12": "enegrecida",
+        "25,13": "enegrecida",
         "25,14": "enegrecida",
-        "24,17": "enegrecida",
-        "23,17": "enegrecida",
-        "23,18": "enegrecida",
-        "22,18": "enegrecida",
-        "21,18": "enegrecida",
-        "21,17": "enegrecida",
-        "20,17": "enegrecida",
-        "19,17": "enegrecida",
-        "19,18": "enegrecida",
-        "18,17": "pedra_caverna",
-        "20,18": "enegrecida",
-        "22,17": "enegrecida",
-        "26,17": "pedra_caverna",
-        "24,18": "enegrecida",
-        "26,18": "pedra_caverna",
-        "20,22": "desmoronada",
-        "21,22": "desmoronada",
-        "2,8": "pedra_negra",
-        "1,8": "pedra_negra",
-        "1,9": "pedra_negra",
-        "2,9": "pedra_negra",
-        "3,9": "pedra_negra",
-        "4,9": "pedra_negra",
-        "6,9": "pedra_negra",
-        "7,9": "pedra_negra",
-        "8,9": "pedra_negra",
-        "9,9": "pedra_negra",
-        "9,8": "pedra_negra",
-        "8,8": "pedra_negra",
-        "7,8": "pedra_negra",
-        "6,8": "pedra_negra",
-        "4,8": "pedra_negra",
-        "3,8": "pedra_negra",
-        "5,8": "pedra_negra",
-        "5,9": "pedra_negra",
-        "5,10": "pedra_negra",
-        "4,10": "pedra_negra",
-        "3,10": "pedra_negra",
-        "2,10": "pedra_negra",
-        "7,10": "pedra_negra",
-        "8,10": "pedra_negra",
-        "9,10": "pedra_negra"
+        "27,18": "enegrecida",
+        "27,19": "enegrecida",
+        "28,19": "enegrecida",
+        "28,18": "enegrecida"
       },
       "pontes": [],
       "elevacoes": {},
+      "alturas_parede": {},
       "transicao_altura": "rampa",
       "objectives": {
         "primary": {

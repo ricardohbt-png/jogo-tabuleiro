@@ -4,6 +4,14 @@
 
 `elemental_{fogo,gelo,pedra,eletrico,ar,agua}_maior` são seis fichas ND 6 adicionadas a partir dos elementais originais. Mantêm as passivas, resistências, fraquezas e imagens do elemento base. `vscale: [1.2, 1.2]` amplia as miniaturas em 20% no 2D e 3D sem mudar `size`, alcance, ocupação ou colisão. As fichas usam CD 15 fixa para salvamentos de magia (`monster_spell_dc`). Recargas do grimório seguem o círculo: Bola de Fogo, Raio Congelante e Relâmpago em 10 rodadas; Chamado do Inverno e Jato de Ar em 15; Senhor das Águas em 20. O Fogo Maior recebeu 64 PV, CA 18, ataque +9 e +2 no dano do golpe. Sua IA pode usar Bola de Fogo contra um único alvo, embora outras áreas continuem exigindo múltiplos alvos. O Sopro Flamejante causa 3d6 em cone de 4 casas, Reflexos CD 15 reduz à metade e recarrega em 8 rodadas, sem limite de usos por combate. Pedra combina Brutalidade (+2 dano até o fim do turno, recarga 3) com Golpe Devastador (dobra dados, 3 usos, recarga 2); a IA ativa ambas as ações bônus e o bônus fixo soma depois da multiplicação. O elemental de água conserva Vórtice das Marés e também ganha Senhor das Águas. Para esta magia, o elemental maior escolhe automaticamente Água Profunda e o centro é o alvo escolhido; a magia segue seu preflight e cria sua área conforme o grimório. Vórtice continua limitado a água existente. A versão maior do ar mantém deslocamento 9. Testes: `python -X utf8 tools/test_elementais_maiores.py`, `python -X utf8 tools/test_elementais.py` e `python -X utf8 tools/test_vortice_mareas.py`.
 
+### Devorador Orgânico Maior ND 4
+
+`devorador_organico_maior` é uma ficha nativa ND 4 com 54 PV, CA 15, ataque ácido +6/1d8+4 e os mesmos retrato e modelo `devoradorOrganico` do Devorador Orgânico. `vscale: [1.3, 1.3]` amplia visualmente a miniatura em 30% no 2D e 3D, sem alterar tamanho ocupado, alcance ou colisão. Ao acertar, testa Fortitude CD 14 para agarrar, com escape por Força CD 14. O dano ácido deixa metade do dano como residual na virada da rodada seguinte e se soma a outros efeitos de dano. Se uma presa ainda estiver agarrada e adjacente no turno do Devorador, a IA usa a ação para `Devorar Presa`, que causa automaticamente 1d8+4 ácido e também aplica residual, corrosão orgânica e Corrosão Viva. O Mestre pode acionar essa habilidade pela ficha. Corrosão Viva não tem limite de pilhas e afeta alvos sem armadura. Os acertos corroem uma peça orgânica conforme a prioridade e os níveis de corrosão existentes, curando 1d4 PV quando uma peça é destruída. `Absorver Matéria`, no Devorador Orgânico comum e no Maior, também consome como ação livre um item orgânico solto ao pisar nele se estiver ferido, cura `1d4` limitada aos PV máximos e consome no máximo um item por rodada; não consome item metálico, itens de baús ou qualquer item com PV cheio. O gancho ocorre após resolver perigos do passo e só se o monstro sobreviver; o Devorador comum também testa o passo de recuo após atacar. Testes: `python -X utf8 tools/test_devorador_organico_maior.py` e `python -X utf8 tools/test_devorador.py`.
+
+### Devorador de Metal Maior ND 5
+
+`devorador_metal_maior` é uma ficha nativa ND 5 com 82 PV, CA 17, movimento 6, mordida +8 e Força 20. Reaproveita modelo e retrato de `devorador_metal` com `vscale: [1.3, 1.3]` em 2D e 3D, mantendo a ocupação 1×1. A Mordida Corrosiva causa `1d8 + modificador de Força` físico mais `1d8` ácido. Metade somente do componente ácido fica marcada para a virada seguinte, usando `acid_residual_half` no dano extra. Ao acertar, Fortitude CD 16 ou fica preso; escapa com Força CD 16. Se continuar presa e adjacente no turno seguinte do Devorador, `Devorar Presa` gasta a ação e repete automaticamente os dois componentes da mordida, marca o residual ácido e corrói metal. A mordida comum corrói metal tanto na IA quanto no ataque manual do Mestre. Alimentação Metálica consome, como ação livre ao pisar, um item metálico solto no chão se estiver ferido, cura `1d6` limitada aos PV máximos e consome no máximo um item por rodada; não pega conteúdo de baús, itens não metálicos, nem consome estando com PV cheio. O gancho ocorre após a armadilha da casa e só se o monstro sobreviver. Mantém cura de `1d6` ao destruir equipamento, imunidades à cegueira/escuridão e fraqueza elétrica de +2. Testes: `python -X utf8 tools/test_devorador_metal_maior.py`, `python -X utf8 tools/test_devorador.py` e `python -X utf8 tools/test_export_catalog.py`.
+
 ### Defesa do Elemental de Gelo
 
 O Elemental de Gelo reduz somente 3 de dano físico. Não possui redução geral de 2 para os demais tipos. Frio continua anulado pela imunidade e fogo continua causando 1,5× de dano. Teste: `python -X utf8 tools/test_elementais.py`.
@@ -2049,7 +2057,7 @@ Especialização da Guilda `paladino_juizo_solar` (Paladino, 300 moedas, requer 
 
 ### Sangue Frio passivo (2026-12-24)
 
-`tecnica_sangue_frio` é automática (equipada no 4º slot, sem botão): o primeiro ataque com arma do herói que errar é rolado de novo, custa 2🍖/2💧 nesse momento e entra em recarga por 8 rodadas; sem recursos não dispara. O dado que errou aparece como descartado. Ganchos (`_sangue_frio`): ataque principal, mão secundária, Disparo Duplo, besta repetidora, arremesso de arma, Ataque Giratório e a lança da Descarga em Linha; reações fora do turno e consumíveis arremessados ficam de fora. **Ataque novo com arma: chame `_sangue_frio` logo após rolar.** Teste: `python -X utf8 tools/test_sangue_frio.py`.
+`tecnica_sangue_frio` exige `tecnica_mira_perfeita` e é automática (equipada no 4º slot, sem botão): o primeiro ataque com arma do herói que errar é rolado de novo, custa 2🍖/2💧 nesse momento e entra em recarga por 8 rodadas; sem recursos não dispara. O dado que errou aparece como descartado. Ganchos (`_sangue_frio`): ataque principal, mão secundária, Disparo Duplo, besta repetidora, arremesso de arma, Ataque Giratório e a lança da Descarga em Linha; reações fora do turno e consumíveis arremessados ficam de fora. **Ataque novo com arma: chame `_sangue_frio` logo após rolar.** Teste: `python -X utf8 tools/test_sangue_frio.py`.
 
 ### Balada dos Heróis (2026-12-25)
 
@@ -2105,7 +2113,9 @@ As três são passivas (`especializacao`, sem classe) na aba Gerais da Guilda. S
 
 ### Cadeias de técnicas e aba Técnicas em árvore (2026-12-28)
 
-Pressa → Investida; Defesa Impecável → Contra-Ataque; Ataque Coordenado → Oportunidade; Instinto → Último Esforço; Resistência → Espírito; Canalização Perfeita → Magia Geminada → Magia Acelerada (exclusivas, `EXCLUSIVAS`); Mira Perfeita + Brutalidade + Pressão Constante → Golpe Decisivo (`requer_tambem` aceita lista; leia por `requisitos_guilda`). A aba Técnicas da Guilda é desenhada em colunas por tema (`TECNICAS`/`montarTecnicas` em `src/arvoreHabilidades.js`): **técnica com requisito precisa de coluna** (`tools/test_arvore_habilidades.py` cobra).
+Pressa → Investida e Passo Fantasma; Defesa Impecável → Contra-Ataque; Ataque Coordenado + Tática Defensiva → Oportunidade; Sorte → Instinto de Sobrevivência → Último Esforço; Resistência → Espírito; Brutalidade → Ataque Giratório; Fúria Berserker II + Ataque Giratório → Redemoinho da Morte; Brutalidade + Mira Perfeita + Sangue Frio + Pressão Constante → Golpe Decisivo (`requer_tambem` aceita lista; leia por `requisitos_guilda`); Canalização Perfeita → Magia Geminada → Magia Acelerada (exclusivas, `EXCLUSIVAS`); Mira Perfeita → Sangue Frio. Na coluna sem título `golpe_mira`, Sangue Frio fica abaixo de Mira Perfeita. Golpe Decisivo fica na terceira camada da coluna `golpe_tecnica` e recebe fios dos quatro requisitos. Ataque Giratório fica numa coluna adjacente, na segunda camada, ligado a Brutalidade. Redemoinho da Morte é nó da árvore do Guerreiro, na terceira camada do ramo de Fúria. O marcador externo de Ataque Giratório mostra o estado comprado na Guilda. Pré-requisitos de categorias diferentes usam o conjunto de técnicas e especializações tanto no cliente quanto no servidor. A aba Técnicas da Guilda é desenhada em colunas por tema (`TECNICAS`/`montarTecnicas` em `src/arvoreHabilidades.js`): **técnica com requisito precisa de coluna** (`tools/test_arvore_habilidades.py` cobra). Tática Defensiva está numa coluna adjacente a Aliados para mostrar claramente o segundo requisito de Oportunidade. Passo Fantasma fica numa coluna adjacente à de Movimento, na mesma segunda camada de Investida Heroica; ambos são ramos irmãos ligados a Pressa.
+
+**Gritos da Guilda:** `Grito de Guerra` (+2 movimento, +1 iniciativa; 200 PO, custo 2/2, recarga 4), `Grito de Vanguarda` (+2 acerto; 300 PO, custo 3/3, recarga 5), `Grito de Fúria` (+2 dano; 300 PO, custo 3/3, recarga 5) e `Grito do Comandante` (+1 movimento, +2 iniciativa, +2 acerto e dano; 700 PO, custo 5/5, recarga 8). Comandante requer os três gritos anteriores via `requer` + `requer_tambem`. Na aba Técnicas, Guerra e Comandante estão na mesma coluna e Vanguarda/Fúria em colunas paralelas; os fios da árvore ligam os três requisitos ao Comandante. Cada técnica prepara bônus para o próximo ataque básico de cada herói vivo; Vanguarda/Fúria/Comandante cobrem corpo a corpo, à distância e desarmado, consomem na primeira rolagem válida mesmo se errar, e tentativas inválidas não consomem. Sorte/Sangue Frio preserva o bônus na mesma ação. Comandante tem campos próprios de movimento/iniciativa, então esses bônus somam aos do Grito de Guerra; os bônus de +2 acerto/dano compartilham os campos de Vanguarda/Fúria e não se acumulam entre gritos. Reativar um grito substitui ou renova o valor pendente. Todos os gritos pulam heróis mortos ou com Alma Quebrada. Testes em `tools/test_tecnicas_espec.py` e `tools/test_arvore_habilidades.py`.
 
 ### Metamagia só combina com Tecelagem, já ao armar (2026-12-28)
 
@@ -2134,6 +2144,8 @@ Três magias (`ERGUER_ESQUELETOS`): `erguer_esqueletos` (1º: 2 entre humano e a
 ### Árvore de habilidades na Guilda (2026-12-28)
 
 A janela da Guilda tem abas: **Minha árvore** (especializações exclusivas da classe, em colunas, com linhas de pré-requisito e painel de detalhe com o caminho e o custo até a habilidade), **Gerais**, **Técnicas** (por recarga) e **Lendas** (Bardo) / **Fórmulas** (Ladino). Só o cliente: compra, preços e saves não mudaram. Colunas e estados são puros em `src/arvoreHabilidades.js`; a linha vem da cadeia `requer`/`requer_tambem`. **Especialização nova: acrescente o id numa coluna de `CLASSES`/`GERAIS` e o rótulo `ui.arvore.col.<coluna>`** (sem coluna ela aparece solta abaixo da árvore, e o teste reprova). Testes: `python -X utf8 tools/test_arvore_habilidades.py` e `node tools/test_arvore_habilidades_cliente.js`.
+
+As grades `.guild-arvore` têm altura máxima de `min(50vh, 390px)` e rolagem interna nos eixos horizontal e vertical, com barras douradas. `guild-view`/`.mh-body` também mantêm a rolagem vertical da tela. Ao redesenhar Guilda ou Menu H, preserve `scrollLeft` e `scrollTop` da grade para a seleção de um nó não voltar o usuário ao início.
 
 **Menu H (mesma data):** abas **Usar** (ícones; cada habilidade leva penduradas as compras dela, pelo `HABILIDADE_DA_COLUNA` do módulo; texto no painel lateral, ⓘ no toque) e **Árvore** (a mesma da Guilda, sem comprar). Os botões continuam `.mh-card[data-skill-id]` (combos, atalhos e controle dependem disso). Coluna nova que melhore uma habilidade: acrescente em `HABILIDADE_DA_COLUNA`.
 
@@ -2668,12 +2680,17 @@ resistência enquanto o herói permanecia na mesma sala.
 > 5×5 (diagonais incluídas), Reflexos CD 15 para metade; atinge aliados e inimigos.
 > O barril some, e a área deixa piche em chamas por 4 rodadas completas a partir da
 > seguinte, com dano/condição normais de piche em chamas. Fogo decorativo adjacente
-> e zonas de fogo persistentes também detonam o barril. PNG/GLB próprios em
+> e zonas de fogo persistentes também detonam o barril. Explosões registradas
+> também o detonam quando a área cobre sua casa; a regra de 3d6 e a zona de
+> piche em chamas é mantida. PNG/GLB próprios em
 > `assets/objetos/barril_piche.*`. A explosão visual é um impacto radial de fogo
 > centrado no barril, cobrindo o raio 2; depois, o fogo persistente fica visível.
 > `barril_polvora` é uma decoração 1×1 baixa e sólida. Fogo direto, fogo em uma
 > das quatro casas laterais, fontes fixas de fogo ou zonas de chamas persistentes
-> a detonam: 6d6 de dano físico em uma área quadrada 9×9 (raio 4, diagonais
+> a detonam. Também detona quando a casa dele está dentro da área de uma explosão
+> registrada, como granada, mina, munição explosiva, explosão mágica ou explosão de
+> outra decoração. Explosões em cadeia atingem barris dentro da área, com limite de
+> profundidade 2. O dano continua 6d6 físico em área quadrada 9×9 (raio 4, diagonais
 > incluídas), Reflexos CD 15 para metade; atinge aliados e inimigos. O barril some,
 > não deixa fogo e anuncia fuligem temporária nas casas atingidas. A explosão reutiliza
 > a animação da Mina Terrestre, expandindo o clarão e a onda até cobrir o raio 4.
@@ -2683,8 +2700,10 @@ resistência enquanto o herói permanecia na mesma sala.
 > rum, hidromel e absinto; um item de bebida configurado escolhe o tipo. Retirar itens
 > reduz a explosão: com 6–10 frascos restantes, fogo causa 2d6 de fogo em 5×5;
 > com 1–5, causa 1d6; vazio, não detona. Reflexos CD 15 reduz à metade. Fogo direto,
-> fogo lateral, fontes fixas e zonas persistentes ativam; a explosão consome o barril
-> e o loot restante, e as chamas podem encadear reações de fogo. A explosão visual
+> fogo lateral, fontes fixas e zonas persistentes ativam; uma explosão registrada
+> também detona se cobrir a casa. As faixas de 2d6/1d6 seguem a quantidade restante;
+> vazio, permanece inerte. A explosão consome o barril e o loot restante, e as chamas
+> podem encadear reações de fogo. A explosão visual
 > também é radial, centrada no barril e dimensionada para o raio 2.
 > `barril_cerveja` é uma decoração 1×1 baixa e sólida, sem interação; usa a arte
 > `assets/objetos/barril_cerveja.png` e o GLB colorido `assets/objetos/barril_cerveja.glb`,
@@ -3510,10 +3529,14 @@ de salvamento. Gerenciar pontos/capítulos com o jogo fechado continua só do Me
 > `_mira_ranged` no `handle_attack`, consumida no ataque à distância mesmo em erro,
 > expira no fim do turno), **Espírito Indomável** (`remove_status`, ação livre —
 > limpa medo/atordoamento/lentidão + 1 rodada `imune_silencio_ate`, lido em
-> `_em_silencio`), **Grito de Guerra** (`buff_aliados_mov` — +2 movimento a todos os
-> aliados: bump imediato + `mov_bonus_ate`/`mov_bonus_val` somados dentro de
-> `_moves_base` via `_grito_mov_bonus`, o cálculo autoritativo usado no reset de
-> turno), **Pressa** (`mov_self_dobrar` — `moves_left += spd`; custo 4/4). Teste:
+> `_em_silencio`), **Grito de Guerra** (`buff_aliados_mov` — custo 2/2, recarga 4,
+> preço 200; todos os aliados vivos sem Alma Quebrada recebem +2 movimento imediato
+> e no reset até o fim da rodada seguinte, além de +1 iniciativa na próxima montagem
+> da fila. `_grito_iniciativa_bonus` entra em `initiative_value`, então o Grito não
+> reordena a fila atual; o bônus vale para a primeira montagem seguinte e expira
+> antes da subsequente. Alma Quebrada
+> suprime os dois bônus, inclusive o movimento imediato), **Pressa** (`mov_self_dobrar`
+> — `moves_left += spd`; custo 4/4). Teste: `tools/test_tecnicas_espec.py`.
 > `tools/test_tecnicas_espec.py`. Próximos lotes: 2b (5r), 2c reações
 > (Contra-Ataque/Ataque Coordenado/Oportunidade/Sangue Frio — exigem framework de
 > reação), 2d passivas (Último Esforço); Fase 3 exclusivas Mago/Clérigo.
@@ -5839,12 +5862,15 @@ a peça no seletor de decorações.
 > rejeita arcos/bestas e outros projéteis. Executor autoritativo em `server.py`, catálogo e
 > traduções gerados, com regressão em `tools/test_ataque_giratorio.py`.
 
-> **Redemoinho da Morte (2026-09-21):** evolução do Ataque Giratório, exclusiva do Guerreiro
-> Anão e dependente da técnica anterior. O menu permite escolher 1 giro (4🍖/4💧, recarga 6),
-> 2 giros (8🍖/8💧, recarga 8) ou 3 giros (14🍖/14💧, recarga 10); o terceiro exige a
-> especialização `guerreiro_furia_3` (Fúria Berserker III). A sequência consome uma única
+> **Redemoinho da Morte (2026-09-21):** técnica exclusiva do Guerreiro, exige a especialização
+> `guerreiro_furia_3` (Fúria Berserker II) e a técnica `tecnica_ataque_giratorio`. Na árvore,
+> segue o ramo da Fúria e mostra Ataque Giratório como requisito externo com estado comprado.
+> O menu permite escolher 1 giro (4🍖/4💧, recarga 6), 2 giros (8🍖/8💧, recarga 8) ou
+> 3 giros (14🍖/14💧, recarga 10). A sequência consome uma única
 > ação e reavalia os inimigos adjacentes a cada giro. Preço: 350🪙, igual ao tier de 10
-> rodadas. Cliente envia a quantidade escolhida em `usar_tecnica.ataques`.
+> rodadas. Novas compras validam os requisitos entre listas de especializações e técnicas.
+> Saves antigos que já têm Redemoinho não perdem a compra; a opção de 3 giros continua
+> validando Fúria Berserker II no servidor. Cliente envia a quantidade em `usar_tecnica.ataques`.
 
 > **Animação do giro (2026-09-21):** `attack_feedback` de Ataque Giratório/Redemoinho
 > carrega `spin_id`, `spin_index`, `spin_count` e `ability_id`; o cliente agrupa os alvos
@@ -6313,10 +6339,10 @@ a peça no seletor de decorações.
 
 > **Fogo em cercas e objetos de madeira/tecido (2026-12-09):** cercas (`cerca_reta`, `cerca_curva`, `cerca_quebrada`), porteiras abertas/fechadas, barril comum/de cerveja, carroça, carrinho de entregas, caixa de ferramentas, saco de grãos, cestos e barraca de mercador queimam por estágios durante 4 rodadas (cestos/saco/caixa), 6 rodadas (cercas/porteiras/barris/carros) ou 8 rodadas (barraca). Fogo direto, fonte decorativa adjacente ou chama persistente pode iniciar a queima; objetos adjacentes podem pegar fogo na rodada seguinte. Cada peça conserva sua regra de passagem enquanto arde; ao ser consumida, some e deixa fuligem. Qualquer loot é apagado na ignição. Barris de piche/pólvora/destilado e carroça com feno mantêm suas regras próprias.
 
-> **Fogo + mesa de química (2026-12-09):** fogo direto, fonte decorativa ortogonalmente adjacente ou zona persistente tocando `mesa_quimica` detona a decoração. A explosão usa o centro da mesa, raio quadrado 2, dano físico `2d8` e Reflexos CD 15 para metade; remove a mesa, mostra a explosão e deixa fuligem, seguindo o padrão do barril de pólvora.
-> **Barril de Piche (2026-12-02):** novo tipo independente do barril comum, com madeira enegrecida e brilhante. Fogo direto ou fogo na casa lateral detona imediatamente (3d6, área quadrada 5×5, Reflexos CD 15 para metade), consome o barril e cria uma zona `chamas_piche`. A zona começa a causar dano e aplicar a condição normal de piche em chamas na rodada seguinte, e dura quatro rodadas completas, igual à duração do piche deixado pelo Frasco de Piche. Barris adjacentes ao fogo de decorações e a zonas persistentes também detonam; explosões encadeiam outras reações de fogo. A área em chamas não duplica dano em casas já cobertas por outra zona ativa. Arte 2D e modelo 3D: `assets/objetos/barril_piche.{png,glb}`; arquivo editável e textura projetada: `assets/objetos/barril_piche.blend` e `assets/objetos/barril_piche_albedo.png`.
-> **Barril de Pólvora (2026-12-02):** variante cinza e sólida 1×1. Fogo direto ou nas quatro casas laterais o detona; fontes decorativas e zonas persistentes também o acendem ao encostar. Explode com 6d6 de dano físico em área quadrada 9×9 (raio 4), Reflexos CD 15 para metade, consome o barril e deixa fuligem visual temporária na área; não deixa fogo nem causa reações de fogo encadeadas. Arte 2D/3D e fonte editável: `assets/objetos/barril_polvora.{png,glb,blend}`; textura: `assets/objetos/barril_polvora_albedo.png`.
-> **Barril de Destilado (2026-12-02):** decoração sólida 1×1 com a arte/modelo normal de barril e loot interativo pelo painel de containers. Cada instância começa com 10 frascos do mesmo tipo (rum, hidromel ou absinto); item de bebida em loot autorado escolhe o tipo e sem escolha há sorteio. O fogo que atinge o barril ou encosta nas casas laterais (incluindo fontes fixas e zonas persistentes) o consome e detona: com 6–10 itens restantes, 2d6 de fogo em 5×5; com 1–5, 1d6; Reflexos CD 15 para metade. Barril vazio é inerte. A explosão destrói o loot restante e encadeia as reações de fogo na área. Usa `assets/objetos/barril.png` e `assets/objetos/barril.glb`.
+> **Mesa de química (2026-12-09; explosões externas em 2026-12-29):** fogo direto, fonte decorativa ortogonalmente adjacente ou zona persistente tocando `mesa_quimica` detona a decoração. Qualquer explosão registrada cuja área cubra a mesa também a detona. A explosão usa o centro da mesa, raio quadrado 2, dano físico `2d8` e Reflexos CD 15 para metade; remove a mesa, mostra a explosão e deixa fuligem, seguindo o padrão do barril de pólvora. Explosões encadeadas respeitam o limite de profundidade 2.
+> **Barril de Piche (2026-12-02):** novo tipo independente do barril comum, com madeira enegrecida e brilhante. Fogo direto ou fogo na casa lateral detona imediatamente (3d6, área quadrada 5×5, Reflexos CD 15 para metade), consome o barril e cria uma zona `chamas_piche`. A zona começa a causar dano e aplicar a condição normal de piche em chamas na rodada seguinte, e dura quatro rodadas completas, igual à duração do piche deixado pelo Frasco de Piche. Barris adjacentes ao fogo de decorações e a zonas persistentes também detonam. Desde 2026-12-29, qualquer explosão registrada que cubra sua casa e Relâmpago que atinja diretamente a casa do barril também o detonam; explosões encadeiam outras reações de fogo. A área em chamas não duplica dano em casas já cobertas por outra zona ativa. Arte 2D e modelo 3D: `assets/objetos/barril_piche.{png,glb}`; arquivo editável e textura projetada: `assets/objetos/barril_piche.blend` e `assets/objetos/barril_piche_albedo.png`.
+> **Barril de Pólvora (2026-12-02):** variante cinza e sólida 1×1. Fogo direto ou nas quatro casas laterais o detona; fontes decorativas e zonas persistentes também o acendem ao encostar. A partir de 2026-12-29, explosões explícitas cuja área cobre o barril e Relâmpago que o atinja diretamente também o detonam; barris dentro da onda podem explodir em cadeia (profundidade máxima 2). Explode com 6d6 de dano físico em área quadrada 9×9 (raio 4), Reflexos CD 15 para metade, consome o barril e deixa fuligem visual temporária na área; não deixa fogo nem causa reações de fogo encadeadas. Arte 2D/3D e fonte editável: `assets/objetos/barril_polvora.{png,glb,blend}`; textura: `assets/objetos/barril_polvora_albedo.png`.
+> **Barril de Destilado (2026-12-02):** decoração sólida 1×1 com a arte/modelo normal de barril e loot interativo pelo painel de containers. Cada instância começa com 10 frascos do mesmo tipo (rum, hidromel ou absinto); item de bebida em loot autorado escolhe o tipo e sem escolha há sorteio. O fogo que atinge o barril ou encosta nas casas laterais (incluindo fontes fixas e zonas persistentes) o consome e detona: com 6–10 itens restantes, 2d6 de fogo em 5×5; com 1–5, 1d6; Reflexos CD 15 para metade. Barril vazio é inerte. Desde 2026-12-29, qualquer explosão registrada e Relâmpago que atinja diretamente a casa do barril também o ativam, mantendo as mesmas faixas. A explosão destrói o loot restante e encadeia as reações de fogo na área. Usa `assets/objetos/barril.png` e `assets/objetos/barril.glb`.
 > **Espantalho em chamas (2026-12-02):** fogo direto, fontes decorativas de fogo ou zonas persistentes adjacentes acendem o espantalho. A rodada da ignição conta como a primeira de duas; no início da terceira ele é removido e deixa `fuligem_estrutura`. O efeito visual reutiliza a animação de chamas da árvore seca, sem causar dano a criaturas nem propagar fogo.
 
 > **Templo de Alva e Luz (2026-11-03):** decoração 6×6, sólida e girável, inspirada na referência do pátio de Alva e Luz. O servidor registra PNG e GLB em `DECOR_TYPES`/`DECOR_MODEL3D`, e o catálogo do editor é gerado por `tools/export_catalog.py`. Arquivos de origem e assets: `tools/create_templo_alva_e_luz.py` e `assets/objetos/templo_alva_e_luz.{blend,glb,png}`; a prévia transparente fica em `templo_alva_e_luz_preview.png`.
