@@ -72980,6 +72980,16 @@ async def handler(ws):
                     await ws.send(json.dumps(payload, default=lambda o, _l=lang_ed: _t_render(o, _l)))
                     continue
 
+                if t == "list_story_media":
+                    payload = {"type": "upload_result", "kind": "story_media",
+                               "upload_id": msg.get("upload_id"), "ok": True}
+                    try:
+                        payload["config"] = {"midia": _midia_de_historia()}
+                    except (OSError, ValueError) as exc:
+                        payload.update(ok=False, error=f"{type(exc).__name__}: {exc}")
+                    await ws.send(json.dumps(payload))
+                    continue
+
                 if t == "load_campaign_versions":
                     await ws.send(json.dumps({
                         "type": "upload_result", "kind": "campaign_versions",
@@ -76595,6 +76605,36 @@ def _restaurar_versao_campanha(versao_id, destinos, versao):
         return False, _MAPA_ILEGIVEL
     novos = campaign_edit.restaurar_destinos(atuais, antigos, [str(d) for d in destinos])
     return (True, "") if novos == atuais else _gravar_destinos(novos, "restaurar")
+
+
+def _midia_de_historia():
+    """A biblioteca do Livro, com o uso em todo o jogo (não só na campanha).
+    Um arquivo de dados que não dá para ler levanta: calar marcaria como "sem
+    uso" tudo o que ele usa."""
+    raiz = os.path.dirname(os.path.abspath(__file__))
+
+    def texto(caminho):
+        with open(caminho, "r", encoding="utf-8") as f:
+            bruto = f.read()
+        if not caminho.endswith(".json"):
+            return bruto
+        try:                                 # desfaz \uXXXX: nomes com acento precisam casar
+            return json.dumps(json.loads(bruto), ensure_ascii=False)
+        except ValueError:
+            return bruto
+
+    def jsons(pasta):
+        if not os.path.isdir(pasta):
+            return []
+        return [os.path.join(pasta, f) for f in os.listdir(pasta) if f.endswith(".json")]
+
+    arquivos = [os.path.abspath(__file__), os.path.join(raiz, "game.js"), WORLD_ADVENTURES_FILE]
+    for pasta in (raiz, DUNGEONS_DIR, os.path.join(raiz, "campaigns")):
+        arquivos += jsons(pasta)
+    arquivos = dict.fromkeys(os.path.abspath(a) for a in arquivos)
+    return campaign_edit.listar_midia(os.path.join(raiz, "assets", "story"),
+                                      "\n".join(map(texto, arquivos)),
+                                      "\n".join(map(texto, jsons(VERSOES_DIR))))
 
 
 def _livro_campanha_payload():

@@ -8,14 +8,15 @@
                 capitulo: null, versao: 0, seta: null, zoom: 1, form: null, pedido: 0,
                 // rascunho das histórias: base é o que foi lido, rascunho é o que o autor está mudando
                 base: null, rascunho: null, versaoBase: "", pilha: [], conflitos: [], salvando: false,
-                editor: null, versoes: null, arrasto: null };
+                editor: null, versoes: null, arrasto: null,
+                bib: { aberta: false, midia: null, busca: "", semUso: false, erro: "" } };
 
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g,
     c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
   const $ = sel => document.querySelector(sel);
   const logica = () => window.EDITOR_BOOK_LOGIC;
   const idioma = () => (window.I18N && window.I18N.lang) || "pt";
-  const src = (midia, largura) => "../" + encodeURI(midia) + (largura ? "?w=" + largura : "");
+  const src = (midia, largura) => "../" + encodeURI(midia).replace(/#/g, "%23") + (largura ? "?w=" + largura : "");
   const temTela = () => typeof document !== "undefined";
   const pendentes = () => est.rascunho ? Object.keys(logica().alteracoes(est.base, est.rascunho)) : [];
   const campanhaAtual = () => {
@@ -30,6 +31,7 @@
     }
     const pedido = ++est.pedido;
     est.carregando = true; est.erro = ""; pintar();
+    if (est.bib.aberta) carregarMidia();    // o uso pode ter mudado em outra aba
     return window.EDITOR_SAVE.loadCampaignBook(idioma())
       .then(d => { if (pedido === est.pedido) receber(d); })
       .catch(e => { if (pedido === est.pedido) est.erro = t("ui.editor.livro.erro", { erro: e.message }); })
@@ -87,6 +89,7 @@
     const alteracoes = logica().alteracoes(est.base, est.rascunho);
     return window.EDITOR_SAVE.saveCampaignContent(alteracoes, est.versaoBase, idioma()).then(d => {
       est.salvando = false; est.rascunho = null; receber(d); avisarMapa(); pintar();
+      if (est.bib.aberta) carregarMidia();
     }, e => {
       est.salvando = false;
       const msg = t("ui.editor.livro.erro", { erro: e.message });
@@ -528,9 +531,10 @@
 
   // O envio grava por cima de um arquivo de mesmo nome: perguntar antes.
   async function podeEnviar(nome) {
-    let existe = false;
+    let existe;
     try { existe = (await fetch("../assets/story/" + encodeURIComponent(nome), { cache: "no-store" })).ok; }
-    catch (_e) { /* sem servidor: o envio falhará por conta própria */ }
+    // Aberto por duplo clique, o navegador não deixa conferir, mas o envio funciona.
+    catch (_e) { return window.confirm(t("ui.editor.livro.slide.nao_conferi", { nome })); }
     return !existe || window.confirm(t("ui.editor.livro.slide.substituir", { nome }));
   }
 
@@ -565,7 +569,10 @@
     if (pendentes().length && !descartar()) return Promise.resolve();
     if (!window.confirm(t("ui.editor.livro.versoes.confirma"))) return Promise.resolve();
     return window.EDITOR_SAVE.restoreCampaignVersion(id, destinosDaCampanha(), est.dados.versao_mundo, idioma())
-      .then(d => { fecharJanela(); est.rascunho = null; receber(d); avisarMapa(); est.erro = ""; pintar(); },
+      .then(d => {
+        fecharJanela(); est.rascunho = null; receber(d); avisarMapa(); est.erro = ""; pintar();
+        if (est.bib.aberta) carregarMidia();
+      },
         e => {
           fecharJanela();
           const msg = t("ui.editor.livro.erro", { erro: e.message });
@@ -593,6 +600,97 @@
     }).catch(e => { est.erro = t("ui.editor.livro.erro", { erro: e.message }); pintar(); });
   }
 
+  // ── Biblioteca ────────────────────────────────────────────────────────────
+  // O uso dentro dos destinos vem do rascunho (o que o autor vê), não do disco.
+  function emUsoNoRascunho() {
+    const usados = new Set();
+    Object.values(est.rascunho || {}).forEach(h =>
+      [h.outro_rota].concat(...h.etapas.map(e => [e.intro, e.outro])).forEach(bloco =>
+        logica().slidesDe(bloco).forEach(s => { if (s.image) usados.add(s.image); if (s.video) usados.add(s.video); })));
+    return usados;
+  }
+
+  const nomeArquivo = m => m.caminho.slice(m.caminho.lastIndexOf("/") + 1);
+
+  function listaBiblioteca() {
+    const usados = emUsoNoRascunho(), busca = est.bib.busca.trim().toLowerCase();
+    return (est.bib.midia || []).filter(m =>
+      (!est.bib.semUso || (!m.usada && !usados.has(m.caminho)))
+      && (!busca || nomeArquivo(m).toLowerCase().includes(busca)));
+  }
+
+  function htmlGrade() {
+    if (!est.bib.midia) return est.bib.erro ? "" : `<p class="liv-dica">${esc(t("ui.editor.livro.carregando"))}</p>`;
+    const lista = listaBiblioteca();
+    if (!lista.length) return `<p class="liv-dica">${esc(t("ui.editor.livro.bib.nada"))}</p>`;
+    return lista.map(m => `<div class="liv-arquivo" draggable="true" data-caminho="${esc(m.caminho)}" title="${esc(nomeArquivo(m))}">`
+      + (m.tipo === "video" ? `<span class="liv-icone">🎬</span>`
+        : `<img src="${esc(src(m.caminho, 192))}" alt="" loading="lazy" draggable="false">`)
+      + `<small>${esc(nomeArquivo(m))}</small>`
+      + (m.antiga ? `<small class="liv-aviso-texto">${esc(t("ui.editor.livro.bib.antiga"))}</small>` : "")
+      + `</div>`).join("");
+  }
+
+  function htmlBiblioteca() {
+    return `<aside class="liv-bib"><h3>${esc(t("ui.editor.livro.bib.titulo"))}</h3>`
+      + `<input id="liv-bib-busca" type="search" value="${esc(est.bib.busca)}" placeholder="${esc(t("ui.editor.livro.bib.busca"))}">`
+      + `<label><input type="checkbox" id="liv-bib-semuso"${est.bib.semUso ? " checked" : ""}> ${esc(t("ui.editor.livro.bib.sem_uso"))}</label>`
+      + `<button type="button" id="liv-bib-enviar">${esc(t("ui.editor.livro.bib.enviar"))}</button>`
+      + (est.bib.erro ? `<p class="liv-erro-texto">${esc(est.bib.erro)}</p>` : "")
+      + `<p class="liv-dica">${esc(t("ui.editor.livro.bib.dica"))}</p>`
+      + `<div class="liv-grade">${htmlGrade()}</div></aside>`;
+  }
+
+  function carregarMidia() {
+    return window.EDITOR_SAVE.listStoryMedia().then(r => { est.bib.midia = r.midia; est.bib.erro = ""; },
+      e => { est.bib.erro = t("ui.editor.livro.erro", { erro: e.message }); }).then(pintar);
+  }
+
+  function alternarBiblioteca() {
+    est.bib.aberta = !est.bib.aberta; est.bib.erro = "";
+    pintar();
+    if (est.bib.aberta) carregarMidia();
+  }
+
+  async function enviar(f) {
+    if (!(await podeEnviar(f.name))) return;
+    est.bib.erro = "";
+    try { await window.STORY_UPLOAD.upload(f); }
+    catch (e) { est.bib.erro = t("ui.editor.livro.erro", { erro: e.message }); }
+    await carregarMidia();
+  }
+
+  function soltarMidia(bloco, i, substituir, midia) {
+    const p = Object.assign({}, bloco, { i });
+    const slide = logica().slidesDe(logica().lerBloco(est.rascunho, p))[i];
+    const cria = !(substituir && slide && !slide.cinematica);
+    if (cria && logica().cheio(est.rascunho, p)) {
+      est.erro = t("ui.editor.livro.bloco_cheio", { n: logica().MAX_SLIDES });
+      pintar();
+      return;
+    }
+    mudar(h => logica().aplicarMidia(h, p, substituir, midia));
+  }
+
+  function ligarBiblioteca(raiz) {
+    const painel = raiz.querySelector(".liv-bib");
+    if (!painel) return;
+    const ligarGrade = () => painel.querySelectorAll(".liv-arquivo").forEach(el => el.ondragstart = e => {
+      est.arrasto = { tipo: "midia", midia: est.bib.midia.find(m => m.caminho === el.dataset.caminho) };
+      e.dataTransfer.effectAllowed = "copy"; e.dataTransfer.setData("text/plain", "liv");
+    });
+    const refazerGrade = () => { painel.querySelector(".liv-grade").innerHTML = htmlGrade(); ligarGrade(); };
+    painel.querySelector("#liv-bib-busca").oninput = e => { est.bib.busca = e.target.value; refazerGrade(); };
+    painel.querySelector("#liv-bib-semuso").onchange = e => { est.bib.semUso = e.target.checked; refazerGrade(); };
+    painel.querySelector("#liv-bib-enviar").onclick = () => {
+      const inp = document.createElement("input");
+      inp.type = "file"; inp.accept = "image/*,video/mp4,video/webm";
+      inp.onchange = () => { if (inp.files[0]) enviar(inp.files[0]); };
+      inp.click();
+    };
+    ligarGrade();
+  }
+
   // ── Arrastar ──────────────────────────────────────────────────────────────
   const ondeEsta = el => Object.assign(JSON.parse(el.closest("[data-bloco]").dataset.bloco),
     { i: Number(el.closest(".liv-slide").dataset.i) });
@@ -603,13 +701,25 @@
     // Arrasto cancelado não pode ficar armado (soltar um arquivo depois moveria o slide).
     raiz.ondragend = () => { est.arrasto = null; };
     raiz.querySelectorAll(".liv-faixa").forEach(faixaEl => {
-      faixaEl.ondragover = e => { if (est.arrasto && est.arrasto.tipo === "slide") e.preventDefault(); };
+      const aceita = () => est.arrasto && (est.arrasto.tipo === "slide" || est.arrasto.tipo === "midia");
+      faixaEl.ondragover = e => { if (aceita()) e.preventDefault(); };
       faixaEl.ondrop = e => {
+        if (!aceita()) return;
         const a = est.arrasto; est.arrasto = null;
-        if (!a || a.tipo !== "slide") return;
         e.preventDefault();
         const sobre = e.target.closest(".liv-slide");
         let i = faixaEl.querySelectorAll(".liv-slide").length;
+        if (a.tipo === "midia") {
+          // nas bordas do slide entra ao lado; no miolo troca o arquivo dele
+          let trocar = false;
+          if (sobre) {
+            const r = sobre.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+            trocar = x > 0.25 && x < 0.75;
+            i = Number(sobre.dataset.i) + (!trocar && x >= 0.75 ? 1 : 0);
+          }
+          soltarMidia(JSON.parse(faixaEl.dataset.bloco), i, trocar, a.midia);
+          return;
+        }
         if (sobre) {
           const r = sobre.getBoundingClientRect();
           i = Number(sobre.dataset.i) + (e.clientX > r.left + r.width / 2 ? 1 : 0);
@@ -631,7 +741,7 @@
     let espera = null;
     raiz.querySelectorAll(".liv-lista [data-capitulo]").forEach(el => {
       el.ondragenter = () => {
-        if (!est.arrasto || est.arrasto.tipo !== "slide") return;
+        if (!est.arrasto || est.arrasto.tipo === "etapa") return;
         clearTimeout(espera);
         espera = setTimeout(() => { if (est.arrasto) { est.capitulo = el.dataset.capitulo; est.versao = 0; pintar(); } }, 600);
       };
@@ -654,6 +764,8 @@
       raiz.querySelector(".liv-destinos").scrollTop = rolagem;
       return;
     }
+    const grade = raiz.querySelector(".liv-grade");
+    const rolagemGrade = grade ? grade.scrollTop : 0;
     const campanha = campanhaAtual();
     const ilegivel = est.dados.grupos_ok ? "" : `<p class="liv-erro-texto">${esc(t("ui.editor.livro.arquivo_ilegivel"))}</p>`;
     if (!campanha) {
@@ -668,11 +780,15 @@
         + `<button type="button" id="liv-nova">${esc(t("ui.editor.livro.criar"))}</button>`
         + `<button type="button" id="liv-organizar">${esc(t("ui.editor.livro.organizar"))}</button>`
         + `<button type="button" id="liv-atualizar">${esc(t("ui.editor.livro.atualizar"))}</button>`
+        + `<button type="button" id="liv-biblioteca" class="${est.bib.aberta ? "active" : ""}">${esc(t("ui.editor.livro.bib.botao"))}</button>`
         + `<button type="button" id="liv-historico">${esc(t("ui.editor.livro.versoes.botao"))}</button>`
         + `<span class="liv-visoes">${visoes}</span></div>` + htmlBarra()
-        + (est.visao === "mapa" ? htmlMapa(campanha) : est.visao === "alertas" ? htmlAlertas(campanha) : htmlLivro(campanha));
+        + (est.visao === "mapa" ? htmlMapa(campanha) : est.visao === "alertas" ? htmlAlertas(campanha)
+          : est.bib.aberta ? `<div class="liv-com-bib">${htmlLivro(campanha)}${htmlBiblioteca()}</div>` : htmlLivro(campanha));
     }
     ligar(raiz);
+    const novaGrade = raiz.querySelector(".liv-grade");
+    if (novaGrade) novaGrade.scrollTop = rolagemGrade;
   }
 
   function ligar(raiz) {
@@ -703,6 +819,8 @@
     clique("#liv-descartar", descartar);
     clique("#liv-desfazer", desfazer);
     clique("#liv-historico", abrirVersoes);
+    clique("#liv-biblioteca", () => { est.visao = "livro"; alternarBiblioteca(); });
+    ligarBiblioteca(raiz);
     ligarArrasto(raiz);
   }
 
@@ -718,5 +836,5 @@
   });
 
   window.EDITOR_BOOK = { render, htmlCapitulo, abrir, receber, mudar, desfazer, salvarRascunho, restaurar,
-                         htmlBarra, posicaoFinal, estado: est };
+                         htmlBarra, posicaoFinal, listaBiblioteca, htmlBiblioteca, soltarMidia, enviar, estado: est };
 })();

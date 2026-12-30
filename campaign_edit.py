@@ -14,6 +14,7 @@ MAX_TEXTO = 2000
 MAX_VERSOES = 30
 _PASTA_MIDIA = "assets/story/"
 _VIDEO = (".mp4", ".webm")
+_IMAGEM = (".png", ".jpg", ".jpeg", ".webp", ".gif")
 _ID_RE = re.compile(r"(\d{8})-(\d{6})(?:-\d+)?__([a-z]+)")
 
 
@@ -97,6 +98,27 @@ def aplicar_alteracoes(destinos, alteracoes, limpar):
         if motivo:
             return False, motivo
     return True, novos
+
+
+def listar_midia(pasta_story, texto_do_jogo, texto_das_versoes):
+    """Imagens e vídeos de assets/story. `usada`: o jogo cita hoje; `antiga`: só
+    uma versão anterior cita (restaurar precisaria do arquivo). Sem diferenciar
+    maiúsculas: no Windows é o mesmo arquivo."""
+    try:
+        nomes = sorted(os.listdir(pasta_story), key=str.lower)
+    except OSError:
+        return []
+    jogo, versoes = texto_do_jogo.lower(), texto_das_versoes.lower()
+    saida = []
+    for nome in nomes:
+        ext = os.path.splitext(nome)[1].lower()
+        if ext not in _IMAGEM and ext not in _VIDEO:
+            continue
+        caminho = _PASTA_MIDIA + nome
+        usada = caminho.lower() in jogo
+        saida.append({"caminho": caminho, "tipo": "video" if ext in _VIDEO else "imagem",
+                      "usada": usada, "antiga": not usada and caminho.lower() in versoes})
+    return saida
 
 
 def restaurar_destinos(atuais, antigos, ids):
