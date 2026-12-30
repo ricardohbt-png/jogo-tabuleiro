@@ -147,8 +147,9 @@
          </div>`;
       card.querySelector(".hist-img-pick").onclick = () => pickFile("image/*", f => {
         if (s._url) URL.revokeObjectURL(s._url);
-        s._url = URL.createObjectURL(f); s._imgFile = f.name;
-        s.image = "assets/story/" + f.name;
+        if (/\.(mp4|webm)$/i.test(f.name)) {          // vídeo escolhido no botão de imagem
+          s._url = ""; s._videoUrl = URL.createObjectURL(f); s._videoFile = f.name; s.video = "assets/story/" + f.name;
+        } else { s._url = URL.createObjectURL(f); s._imgFile = f.name; s.image = "assets/story/" + f.name; }
         s._upStatus = "enviando…"; render();
         window.STORY_UPLOAD.upload(f)
           .then(() => { s._upStatus = "✓ enviado"; render(); })

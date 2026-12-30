@@ -2181,6 +2181,10 @@ A masmorra aceita `armadilhas_sorteadas {chao, protecao, modo: grupo|sempre, for
 
 Cada slide do Livro é uma linha de um roteiro numerado ao longo do capítulo: sem condição ganha número, as que se excluem dividem o número (2a, 2b) e o resto é extra (`+`). No lugar do antigo "?" há etiquetas; clicar num marcador abre "Por que aparece?" (a cadeia até ele; só os três últimos passos ficam à mostra). `campaign_book.origens_dos_fatos` manda `fatos` por campanha (origens de conversa e de masmorra, com o que exigem e recusam); numeração, etiquetas e cadeia são puras em `editor_book_logic.js` (`literais`, `roteiro`, `passos`). Os nomes dados pelo autor ficam em `campanhas_mapa.json` (`nomes`, chave `fato` ou `!fato`); quem remontar um grupo precisa levá-los. Limite: ramos que só se excluem por lógica do jogo aparecem como dois extras. **Tipo novo de condição: entrada em `CAMPOS` e frase em `textoLiteral`.** Testes: `node tools/test_editor_livro_cenas.js`, `node tools/test_editor_livro_cliente.js` e `python -X utf8 tools/test_livro_campanha.py`.
 
+### Livro da Campanha: condição e mídia do slide (2026-12-30)
+
+A janela do slide escolhe **Quando aparece?** (sempre, só se, só se NÃO) sobre um marcador da campanha (grava `fato` ou `sem_fato`) ou um item; condição com mais de uma parte é só mostrada e conservada. A lista vem de `campanha.fatos`, que inclui todo marcador com o prefixo da campanha, mesmo sem cena que o use. O arquivo escolhido decide o campo pela extensão (`.mp4`/`.webm` → `video`). Teste: `node tools/test_editor_livro_cliente.js`.
+
 ### Rumores (2026-12-18)
 
 Ao chegar a uma cidade (viagem, volta de missão ou 1ª vez do jogo), `_contar_rumor` manda `rumor {texto}`: um boato por chegada, de conversa com campo `rumor` (até 200, editor de cidades), disponível, não feita, em cena ligada a um ponto; outras cidades primeiro, cada um uma vez (`rumores_ouvidos`, salvo como `caderno_pistas`). O caderno lista os ouvidos ainda não seguidos. Testes: `python -X utf8 tools/test_rumores.py` e `node tools/test_rumores_cliente.js`.

@@ -353,6 +353,49 @@ for (const cod of new Set(codigos)) {
   B.mudar(h => L.editarSlide(h, no, { cinematica: "gilo_morte" }));
   B.abrirSlide(no);
   check("cinemática não oferece vídeo", !botoes["#liv-s-video"]);
+  console.log("\n[16] quando a cena aparece");
+  B.estado.rascunho = null;
+  const comMarcas = dados("v1");
+  Object.assign(comMarcas.campanhas[0], { nomes: { d_ajudou: "O bardo ajudou" }, fatos: { d_ajudou: [], d_traiu: [] } });
+  B.receber(comMarcas);
+  const escolhe = (modo, oque) => {
+    botoes["#liv-s-cond"].value = modo; botoes["#liv-s-oque"].value = oque;
+    botoes["#liv-s-cond"].onchange();
+  };
+  B.abrirSlide(no);
+  check("a lista mostra os marcadores pelo nome", janelaHtml.includes('value="f:d_ajudou"') && janelaHtml.includes(">O bardo ajudou</option>"));
+  escolhe("tem", "f:d_ajudou");
+  check("só se: grava o marcador", slide().requisito.fato === "d_ajudou" && !slide().negar);
+  check("a frase e o porquê acompanham", botoes["#liv-s-frase"].textContent.includes("ui.editor.livro.slide.aparece_so")
+    && botoes["#liv-s-porque"].hidden === false);
+  escolhe("nao", "f:d_ajudou");
+  check("só se NÃO: grava sem_fato", slide().requisito.sem_fato === "d_ajudou" && !slide().requisito.fato && !slide().negar);
+  escolhe("tem", "");
+  check("sem escolher o quê, não cria condição e avisa", !slide().requisito && botoes["#liv-s-falta"].hidden === false);
+  escolhe("", "f:d_ajudou");
+  check("sempre tira a condição", !slide().requisito);
+  botoes["#liv-s-item"].value = "anel";
+  escolhe("nao", "__item");
+  check("item continua funcionando", slide().requisito.item_id === "anel" && slide().negar === true);
+  B.abrirSlide(no);
+  check("reabrir mostra o que está gravado", /value="nao" selected/.test(janelaHtml) && /value="__item" selected/.test(janelaHtml));
+  B.mudar(h => L.editarSlide(h, no, { requisito: { fato: "d_sumido" }, negar: false }));
+  B.abrirSlide(no);
+  check("marcador fora da lista não se perde", /value="f:d_sumido" selected/.test(janelaHtml));
+  B.mudar(h => L.editarSlide(h, no, { requisito: { fato: "d_ajudou", heroi_no_grupo: "mage" } }));
+  B.abrirSlide(no);
+  check("condição composta é conservada", !botoes["#liv-s-cond"] && janelaHtml.includes("ui.editor.livro.slide.cond_outra"));
+
+  console.log("\n[17] vídeo no botão de imagem");
+  B.mudar(h => L.editarSlide(h, no, { requisito: null }));
+  const envia = async (botao, nome) => {
+    B.abrirSlide(no); botoes[botao].onclick();
+    const i = inputs[inputs.length - 1]; i.files = [{ name: nome }]; await i.onchange();
+  };
+  await envia("#liv-s-img", "cena.MP4");
+  check("mp4 escolhido como imagem vira vídeo", slide().video === "assets/story/cena.MP4" && slide().image !== "assets/story/cena.MP4");
+  await envia("#liv-s-video", "quadro.png");
+  check("imagem escolhida como vídeo vira imagem", slide().image === "assets/story/quadro.png");
   delete global.document; delete global.fetch;
 
   console.log(`\n  ${PASS} passaram, ${FAIL} falharam`);
