@@ -167,6 +167,19 @@
     return partes;
   }
 
+  function botaoTesouro(destino, etapa, et) {
+    const definido = logica().temTesouro(et.tesouro) || logica().temTesouro(et.premio);
+    return `<button type="button" class="liv-tesouro${definido ? " definido" : ""}" data-tesouro="${esc(JSON.stringify({ destino, etapa }))}">`
+      + `💰 ${esc(t("ui.editor.livro.tesouro.botao"))}${definido ? " ✓" : ""}</button>`;
+  }
+
+  function htmlTotalTesouro(campanha) {
+    if (!est.rascunho) return "";
+    const n = logica().totalTesouro(est.rascunho, campanha.capitulos.map(c => c.versoes[0].destino));
+    return n.achados || n.moedas || n.fixos
+      ? `<p class="liv-dica">💰 ${esc(t("ui.editor.livro.tesouro.total", n))}</p>` : "";
+  }
+
   function htmlCapitulo(cap, campanha, indiceVersao, historia) {
     const v = cap.versoes[indiceVersao] || cap.versoes[0];
     const h = historia || { etapas: [], outro_rota: "" };
@@ -193,6 +206,7 @@
         : `<div class="liv-cartao liv-masmorra">`)
         + (varias ? `<span class="liv-alca">⠿</span> ` : "")
         + `🗺️ ${esc(t("ui.editor.livro.masmorra", { n: i + 1, nome: et.nome }))} ${botaoAbrir({ aba: "masmorra", file: et.file })}`
+        + ` ${botaoTesouro(v.destino, i, et)}`
         + (varias ? ` <button type="button" data-etapa-mover="-1" data-etapa="${i}" data-destino="${esc(v.destino)}" title="${esc(t("ui.editor.livro.mover_antes"))}">▲</button>`
           + `<button type="button" data-etapa-mover="1" data-etapa="${i}" data-destino="${esc(v.destino)}" title="${esc(t("ui.editor.livro.mover_depois"))}">▼</button>` : "")
         + `</div>`;
@@ -216,7 +230,7 @@
       const titulo = c.secao !== secao ? (secao = c.secao, c.secao ? `<div class="liv-secao">${esc(c.secao)}</div>` : "") : "";
       return titulo + `<button type="button" data-capitulo="${esc(c.id)}" class="${c.id === cap.id ? "active" : ""}">${i + 1}. ${esc(c.nome)}${c.final ? " 🏁" : ""}</button>`;
     }).join("");
-    return `<div class="liv-colunas"><nav class="liv-lista">${lista}</nav><article class="liv-capitulo">${htmlCapitulo(cap, campanha, est.versao,
+    return htmlTotalTesouro(campanha) + `<div class="liv-colunas"><nav class="liv-lista">${lista}</nav><article class="liv-capitulo">${htmlCapitulo(cap, campanha, est.versao,
       est.rascunho && est.rascunho[(cap.versoes[est.versao] || cap.versoes[0]).destino])}</article></div>`;
   }
 
@@ -445,7 +459,7 @@
   const slideEm = p => logica().slidesDe(logica().lerBloco(est.rascunho, p))[p.i];
 
   function fecharJanela() {
-    est.editor = null; est.versoes = null;
+    est.editor = null; est.versoes = null; est.tes = null;
     if (temTela()) document.querySelectorAll(".liv-ampliado").forEach(e => e.remove());
   }
 
@@ -472,6 +486,54 @@
     if (!ed.guardado) { est.pilha.push(est.rascunho); ed.guardado = true; }
     est.rascunho = logica().editarSlide(est.rascunho, ed.p, campos);
     if (redesenhar) pintarSlide();
+  }
+
+  // ── Janela do tesouro ─────────────────────────────────────────────────────
+  const itensDoJogo = () => (window.EDITOR && window.EDITOR.itensTesouro && window.EDITOR.itensTesouro())
+    || (window.EDITOR_CATALOG || {}).items || [];
+
+  function abrirTesouro(p) {
+    if (est.salvando || !window.EDITOR_TESOURO) return;
+    est.tes = { destino: p.destino, etapa: p.etapa, guardado: false };
+    pintarTesouro();
+  }
+
+  function pintarTesouro() {
+    const p = est.tes;
+    const et = p && est.rascunho[p.destino] && est.rascunho[p.destino].etapas[p.etapa];
+    if (!et) return;
+    const comp = window.EDITOR_TESOURO, itens = itensDoJogo();
+    const anterior = document.querySelector(".liv-janela");
+    const rolagem = anterior ? anterior.scrollTop : 0;
+    const mapa = et.tesouro_do_mapa;
+    const doMapa = logica().temTesouro(et.tesouro) ? "" : `<p class="liv-dica">${esc(mapa
+      ? t("ui.editor.livro.tesouro.do_mapa", { achados: mapa.achados, moedas: mapa.moedas, fixos: mapa.fixos.length })
+      : t("ui.editor.livro.tesouro.mapa_sem"))}</p>`;
+    const partes = [["tesouro", "lt", "tabuleiro", "ui.editor.livro.tesouro.definir"],
+                    ["premio", "lp", "premio", "ui.editor.livro.tesouro.dar_premio"]];
+    const receitaDe = campo => et[campo] ? copia(et[campo]) : null;
+    const ov = janela(`<h3>💰 ${esc(t("ui.editor.livro.masmorra", { n: p.etapa + 1, nome: et.nome }))}</h3>`
+      + partes.map(([campo, pre, tipo, rotulo]) => `<section class="liv-bloco"><h4>${esc(t("ui.editor.livro.tesouro." + tipo))}</h4>`
+        + (campo === "tesouro" ? doMapa : "")
+        + `<div id="liv-tes-${campo}">${comp.html(pre, receitaDe(campo), itens, t(rotulo))}</div></section>`).join("")
+      + `<button type="button" id="liv-t-ok">${esc(t("ui.editor.livro.slide.fechar"))}</button>`);
+    const janelaNova = ov.querySelector(".liv-janela");
+    if (janelaNova) janelaNova.scrollTop = rolagem;
+    ov.querySelector("#liv-t-ok").onclick = () => { fecharJanela(); pintar(); };
+    partes.forEach(([campo, pre, tipo]) => {
+      const receita = receitaDe(campo);
+      const previa = window.EDITOR_SAVE && window.EDITOR_SAVE.previewTesouro;
+      comp.ligar(ov.querySelector("#liv-tes-" + campo), pre, receita, {
+        itens,
+        aoMudar: (nova, redesenhar) => {
+          if (est.salvando || est.tes !== p) return;
+          if (!p.guardado) { est.pilha.push(est.rascunho); p.guardado = true; }
+          est.rascunho = logica().definirTesouro(est.rascunho, p.destino, p.etapa, campo, nova);
+          if (redesenhar !== false) pintarTesouro();
+        },
+        ver: previa ? r => window.EDITOR_SAVE.previewTesouro({ file: et.file, receita: r, tipo }) : null,
+      });
+    });
   }
 
   const soItem = req => !req || Object.keys(req).every(k => k === "item_id" || !req[k]);
@@ -813,6 +875,7 @@
       mudar(h => logica().inserirSlide(h, p, { text: "" }));
       abrirSlide(p);
     });
+    clique("[data-tesouro]", el => abrirTesouro(JSON.parse(el.dataset.tesouro)));
     clique("[data-etapa-mover]", el => mudar(h => logica().moverEtapa(h, el.dataset.destino,
       Number(el.dataset.etapa), Number(el.dataset.etapa) + Number(el.dataset.etapaMover))));
     clique("#liv-gravar", salvarRascunho);

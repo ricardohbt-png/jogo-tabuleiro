@@ -76,5 +76,23 @@ check("mover dentro do bloco cheio vale", textos(L.moverSlide(lotado, em("d", "o
 n = L.rebasear(base(), meu, JSON.parse(JSON.stringify(meu)));
 check("o servidor já tem o meu: não é conflito", n.conflitos.length === 0 && igual(L.alteracoes(n.base, n.rascunho), {}));
 
+console.log("\n[6] tesouro e prêmio da etapa");
+const receita = { fixos: [{ id: "x", escondido: false }], achados: 2, moedas: 30 };
+r = L.definirTesouro(base(), "d", 0, "tesouro", receita);
+receita.moedas = 999;
+check("grava uma cópia na etapa", r.d.etapas[0].tesouro.moedas === 30);
+check("conta como alteração", L.alteracoes(base(), r).d.etapas[0].tesouro.achados === 2
+  && L.alteracoes(base(), r).d.etapas[0].premio === null);
+check("receita vazia é o mesmo que nenhuma",
+  igual(L.alteracoes(base(), L.definirTesouro(base(), "d", 0, "premio", { fixos: [], achados: 0, moedas: 0 })), {}));
+check("remover volta ao original", igual(L.alteracoes(base(), L.definirTesouro(r, "d", 0, "tesouro", null)), {}));
+let tot = base();
+tot.d.etapas[0].tesouro_do_mapa = { fixos: [{ id: "a" }], achados: 3, moedas: 10 };
+tot.d.etapas[1].tesouro_do_mapa = { fixos: [], achados: 9, moedas: 90 };
+tot = L.definirTesouro(tot, "d", 1, "tesouro", { fixos: [], achados: 1, moedas: 5 });
+tot = L.definirTesouro(tot, "d", 1, "premio", { fixos: [{ id: "b" }], achados: 2, moedas: 100 });
+check("total: etapa definida, senão o mapa, mais os prêmios",
+  igual(L.totalTesouro(tot, ["d", "z", "nao"]), { achados: 6, moedas: 115, fixos: 2 }));
+
 console.log(`\n  ${PASS} passaram, ${FAIL} falharam`);
 process.exit(FAIL ? 1 : 0);

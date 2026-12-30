@@ -263,6 +263,7 @@ a.tab { text-decoration:none; font:inherit; font-size:13px; }
 .liv-mov { display:flex; justify-content:space-between; }
 .liv-mov button { font-size:9px; padding:0 8px; }
 .liv-add { width:48px; height:72px; font-size:20px; border-style:dashed; }
+.liv-tesouro.definido { border-color: #d4af37; color: #d4af37; }
 .liv-masmorra[draggable] { cursor:grab; }
 .liv-alca { color:#a89773; }
 .liv-barra { position:sticky; top:0; z-index:5; display:flex; gap:8px; align-items:center; flex-wrap:wrap; background:#3a2c14; border:1px solid #b89a5e; border-radius:6px; padding:8px 10px; margin-bottom:10px; }

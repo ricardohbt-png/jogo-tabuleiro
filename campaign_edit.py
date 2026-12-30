@@ -1,13 +1,15 @@
 """Livro da Campanha: o que pode ser gravado nos destinos e as versões anteriores.
 
-Módulo puro. Só mexe nas histórias (abertura, encerramento, fim da rota) e na ordem das
-etapas de um destino; todo o resto do arquivo passa intocado.
+Módulo puro. Só mexe nas histórias (abertura, encerramento, fim da rota), na ordem das
+etapas de um destino e no tesouro e prêmio de cada etapa; o resto passa intocado.
 """
 import copy
 import datetime
 import json
 import os
 import re
+
+import tesouro
 
 MAX_SLIDES = 20
 MAX_TEXTO = 2000
@@ -67,7 +69,22 @@ def _trocar(alvo, chave, novo, limpar, onde):
     return None
 
 
-def aplicar_alteracoes(destinos, alteracoes, limpar):
+def _trocar_receita(etapa, chave, valor, catalogo):
+    """Motivo da recusa, ou None. Vazio remove; igual ao que há não regrava."""
+    nova = tesouro.normalizar_receita(valor)
+    if nova == tesouro.normalizar_receita(etapa.get(chave)):
+        return None          # já gravado: um item apagado depois não trava o resto
+    ok, motivo = tesouro.validar_receita(valor, catalogo)
+    if not ok:
+        return motivo
+    if nova is None:
+        etapa.pop(chave, None)
+    else:
+        etapa[chave] = nova
+    return None
+
+
+def aplicar_alteracoes(destinos, alteracoes, limpar, catalogo=None):
     """(True, destinos novos) ou (False, motivo). Não modifica a entrada."""
     if not isinstance(alteracoes, dict):
         return False, "Alterações inválidas."
@@ -92,6 +109,12 @@ def aplicar_alteracoes(destinos, alteracoes, limpar):
                                  f"{nome}, {rotulo} {n}")
                 if motivo:
                     return False, motivo
+            for chave, rotulo in (("tesouro", "tesouro"), ("premio", "prêmio")):
+                if chave not in etapa:          # ausente mantém
+                    continue
+                motivo = _trocar_receita(editada, chave, etapa[chave], catalogo or {})
+                if motivo:
+                    return False, f"{nome}, {rotulo} {n}: {motivo}"
             lista.append(original if editada == atual else editada)
         destino["dungeons"] = lista
         motivo = _trocar(destino, "outro_rota", mudanca.get("outro_rota", ""), limpar, f"{nome}, fim da rota")

@@ -316,6 +316,42 @@ def test_payload_do_livro_tem_historias_cruas():
     assert S._world_adventures_editor_payload()["versao"] == _versao(S)
 
 
+def test_tesouro_e_premio_da_etapa():
+    cat = {"x": {}}
+    alt = mudanca()
+    alt["etapas"][0].update(tesouro={"moedas": 5}, premio={"fixos": [{"id": "x"}]})
+    ok, novo = E.aplicar_alteracoes(destinos(), {"d": alt}, limpar, cat)
+    assert ok, novo
+    etapa = novo["d"]["dungeons"][0]
+    assert etapa["tesouro"]["moedas"] == 5 and etapa["premio"]["fixos"][0]["id"] == "x", etapa
+    assert novo["d"]["dungeons"][1] == destinos()["d"]["dungeons"][1]
+
+    ok, igual = E.aplicar_alteracoes(novo, {"d": mudanca()}, limpar, cat)   # chave ausente mantém
+    assert ok and igual == novo, igual
+    alt = mudanca()
+    alt["etapas"][0].update(tesouro=None, premio={"achados": 0})            # None ou vazio remove
+    ok, sem = E.aplicar_alteracoes(novo, {"d": alt}, limpar, cat)
+    assert ok and "tesouro" not in sem["d"]["dungeons"][0] and "premio" not in sem["d"]["dungeons"][0], sem
+
+
+def test_receita_ruim_recusa_o_save_inteiro():
+    alt = mudanca(rota="Novo fim.")
+    alt["etapas"][1]["premio"] = {"fixos": [{"id": "nao_existe"}]}
+    ok, motivo = E.aplicar_alteracoes(destinos(), {"d": alt}, limpar, {})
+    assert not ok and "D" in motivo, motivo
+
+
+def test_item_apagado_ja_gravado_nao_trava_a_edicao():
+    atual = destinos()
+    premio = {"fixos": [{"id": "sumiu", "escondido": False}], "achados": 0, "moedas": 0,
+              "categorias": ["magicos", "pocoes", "comida", "equipamento"], "generosidade": "normal"}
+    atual["d"]["dungeons"][0]["premio"] = premio
+    alt = mudanca(rota="Novo fim.")
+    alt["etapas"][0].update(tesouro=None, premio=premio)
+    ok, novo = E.aplicar_alteracoes(atual, {"d": alt}, limpar, {})
+    assert ok and novo["d"]["dungeons"][0]["premio"] == premio, novo
+
+
 def test_mensagens_de_gravacao_protegidas():
     import server as S
     assert {"save_campaign_content", "restore_campaign_version"} <= S.HANDLERS_ESCRITA

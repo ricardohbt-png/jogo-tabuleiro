@@ -233,6 +233,14 @@ for (const cod of new Set(codigos)) {
   check("para trás fica", B.posicaoFinal(p(0, 3), p(0, 1)) === 1);
   check("outro bloco fica", B.posicaoFinal(p(0, 0), p(1, 2)) === 2);
 
+  console.log("\n[11] tesouro por etapa");
+  const capT = { id: "c", nome: "C", chega: [], libera: [], versoes: [{ destino: "c", requisito: {}, fim_rota: [], etapas: [] }] };
+  const htmlT = B.htmlCapitulo(capT, { capitulos: [] }, 0, { outro_rota: "", etapas: [
+    { file: "a.json", nome: "A", intro: "", outro: "" },
+    { file: "b.json", nome: "B", intro: "", outro: "", premio: { fixos: [], achados: 1, moedas: 0 } }] });
+  check("um botão de tesouro por etapa", (htmlT.match(/data-tesouro=/g) || []).length === 2);
+  check("marca a etapa que já tem definição", (htmlT.match(/liv-tesouro definido/g) || []).length === 1);
+
   console.log(`\n  ${PASS} passaram, ${FAIL} falharam`);
   process.exit(FAIL ? 1 : 0);
 })();

@@ -34,8 +34,8 @@
     return nomeCat("item", id, (it && it.name) || id);
   };
 
-  function html(p, receita, itens) {
-    const ligar = `<label><input type="checkbox" id="${p}-on"${receita ? " checked" : ""}> ${t("ui.editor.tesouro.ligar")}</label>`;
+  function html(p, receita, itens, rotulo) {
+    const ligar = `<label><input type="checkbox" id="${p}-on"${receita ? " checked" : ""}> ${rotulo || t("ui.editor.tesouro.ligar")}</label>`;
     if (!receita) return ligar;
     const r = receita;
     const oferta = itens.filter(it => !PROIBIDOS.includes(it.id))
@@ -63,8 +63,8 @@
   }
 
   function resumoHTML(res, itens) {
-    const linhas = [t("ui.editor.tesouro.resumo", { achados: res.achados, escondidos: res.escondidos, moedas: res.moedas, valor: res.valor }),
-      t("ui.editor.tesouro.capacidade", { n: res.capacidade })];
+    const linhas = [t("ui.editor.tesouro.resumo", { achados: res.achados, escondidos: res.escondidos, moedas: res.moedas, valor: res.valor })
+      ].concat(res.capacidade == null ? [] : [t("ui.editor.tesouro.capacidade", { n: res.capacidade })]);
     if (res.sobra) linhas.push(t("ui.editor.tesouro.sobra", { n: res.sobra }));
     const nomes = (res.itens || []).map(id => nomeDe(itens, id)).join(", ");
     return linhas.map(l => `<div>${esc(l)}</div>`).join("") + (nomes ? `<div>${esc(nomes)}</div>` : "");
