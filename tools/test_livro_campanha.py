@@ -455,6 +455,13 @@ def test_origem_leva_o_requisito_inteiro_e_segue_o_destino_exigido():
     assert f["antes"] == ["ramo_a"] and "ramo_a" in m["fatos"], f
 
 
+def test_marcadores_da_campanha_entram_mesmo_sem_cena_que_os_use():
+    extra = [_conv("y1", {}, ["mini_ajudou"]), _conv("y2", {}, ["outra_coisa"])]
+    m = montar_mini(convs_extra=extra)
+    assert "mini_ajudou" in m["fatos"] and m["fatos"]["mini_ajudou"], sorted(m["fatos"])
+    assert "outra_coisa" not in m["fatos"], sorted(m["fatos"])
+
+
 if __name__ == "__main__":
     falhas = 0
     for nome, fn in sorted(globals().items()):

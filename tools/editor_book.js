@@ -641,24 +641,68 @@
     });
   }
 
-  const soItem = req => !req || Object.keys(req).every(k => k === "item_id" || !req[k]);
+  // O que a janela sabe editar: nenhuma condição, ou uma só (marcador ou item).
+  function condicaoSimples(s) {
+    const lits = logica().literais(s.requisito, s.negar);
+    if (!lits.length) return { modo: "", oque: "" };
+    const l = lits[0];
+    if (lits.length > 1 || (l.tipo !== "fato" && l.tipo !== "item")) return null;
+    return { modo: l.sim ? "tem" : "nao", oque: l.tipo === "item" ? "__item" : "f:" + l.valor };
+  }
+
+  function fraseCondicao(campanha, s) {
+    const lits = logica().literais(s.requisito, s.negar);
+    return lits.length ? t("ui.editor.livro.slide.aparece_so", { x: lits.map(l => textoLiteral(campanha, l)).join(" + ") })
+      : t("ui.editor.livro.slide.aparece_sempre");
+  }
+
+  function htmlCondicao(s) {
+    const campanha = campanhaAtual(), c = condicaoSimples(s);
+    const frase = `<p class="liv-dica" id="liv-s-frase">${esc(fraseCondicao(campanha, s))}</p>`;
+    if (!c) return frase + `<p class="liv-dica">${esc(t("ui.editor.livro.slide.cond_outra"))}</p>`;
+    const opcao = (v, texto, atual) => `<option value="${esc(v)}"${v === atual ? " selected" : ""}>${esc(texto)}</option>`;
+    const atual = c.oque.startsWith("f:") ? c.oque.slice(2) : "";
+    const marcadores = [...new Set(Object.keys(campanha.fatos || {}).concat(atual || []))]
+      .map(f => [f, nomeFato(campanha, f, true).nome]).sort((a, b) => a[1].localeCompare(b[1]));
+    return `<div class="liv-linha"><label>${esc(t("ui.editor.livro.slide.quando"))} <select id="liv-s-cond">`
+      + opcao("", t("ui.editor.livro.slide.sempre"), c.modo) + opcao("tem", t("ui.editor.livro.slide.se"), c.modo)
+      + opcao("nao", t("ui.editor.livro.slide.se_nao"), c.modo) + `</select></label>`
+      + `<select id="liv-s-oque"${c.modo ? "" : " hidden"}>` + opcao("", t("ui.editor.livro.slide.escolha"), c.oque)
+      + marcadores.map(([f, nome]) => opcao("f:" + f, nome, c.oque)).join("")
+      + opcao("__item", t("ui.editor.livro.slide.um_item"), c.oque) + `</select>`
+      + `<input id="liv-s-item" value="${esc((s.requisito && s.requisito.item_id) || "")}" placeholder="${esc(t("ui.editor.livro.slide.item"))}"${c.oque === "__item" ? "" : " hidden"}></div>`
+      + frase
+      + `<p id="liv-s-falta" class="liv-aviso-texto" hidden>${esc(t("ui.editor.livro.slide.falta"))}</p>`
+      + `<button type="button" id="liv-s-porque"${atual ? "" : " hidden"}>${esc(t("ui.editor.livro.porque.botao"))}</button>`;
+  }
+
+  function ligarCondicao(q) {
+    const cond = q("#liv-s-cond"), oque = q("#liv-s-oque"), item = q("#liv-s-item"), porque = q("#liv-s-porque");
+    if (!cond) return;
+    const aplicar = () => {
+      const modo = cond.value, escolha = oque.value, id = (item.value || "").trim(), nao = modo === "nao";
+      let campos = { requisito: null, negar: false };
+      if (modo && escolha === "__item" && id) campos = { requisito: { item_id: id }, negar: nao };
+      else if (modo && escolha.startsWith("f:")) campos = { requisito: { [nao ? "sem_fato" : "fato"]: escolha.slice(2) }, negar: false };
+      editarAberto(campos);
+      oque.hidden = !modo;
+      item.hidden = !modo || escolha !== "__item";
+      q("#liv-s-falta").hidden = !modo || !!campos.requisito;
+      porque.hidden = !(campos.requisito && escolha.startsWith("f:"));
+      q("#liv-s-frase").textContent = fraseCondicao(campanhaAtual(), slideEm(est.editor.p));
+    };
+    cond.onchange = aplicar; oque.onchange = aplicar; item.oninput = aplicar;
+    porque.onclick = () => abrirPorque(oque.value.slice(2), cond.value !== "nao");
+  }
 
   function pintarSlide() {
     const ed = est.editor, s = ed && slideEm(ed.p);
     if (!s) { fecharJanela(); pintar(); return; }
-    const req = s.requisito;
-    const modo = !req || !req.item_id ? "" : s.negar ? "nao" : "tem";
-    const opcao = (v, chave) => `<option value="${v}"${modo === v ? " selected" : ""}>${esc(t(chave))}</option>`;
     const destinos = blocosDaCampanha().map((b, i) =>
       `<option value="${i}"${mesmoBloco(b, ed.p) ? " selected" : ""}>${esc(b.rotulo)}</option>`).join("");
     const midia = s.video ? `<video src="${esc(src(s.video))}" controls></video>`
       : s.image ? `<img src="${esc(src(s.image, 768))}" alt="">`
       : s.cinematica ? `<p>🎭 ${esc(t("ui.editor.livro.slide.cinematica", { id: s.cinematica }))}</p>` : "";
-    const condicao = soItem(req)
-      ? `<div class="liv-linha"><select id="liv-s-cond">${opcao("", "ui.editor.livro.slide.sempre")}${opcao("tem", "ui.editor.livro.slide.tem")}${opcao("nao", "ui.editor.livro.slide.nao")}</select>`
-        + `<input id="liv-s-item" value="${esc((req && req.item_id) || "")}" placeholder="${esc(t("ui.editor.livro.slide.item"))}"></div>`
-        + `<p id="liv-s-semitem" class="liv-aviso-texto" hidden>${esc(t("ui.editor.livro.slide.sem_item"))}</p>`
-      : `<p class="liv-dica">${esc(t("ui.editor.livro.slide.cond_outra"))}</p>`;
     const ov = janela(
       `<h3>${esc(t("ui.editor.livro.slide.titulo", { n: ed.p.i + 1 }))}</h3>${midia}`
       + `<div class="liv-linha"><button type="button" id="liv-s-img">${esc(t("ui.editor.livro.slide.trocar"))}</button>`
@@ -669,7 +713,7 @@
       + (ed.status ? `<span class="liv-dica">${esc(ed.status)}</span>` : "") + `</div>`
       + (s.video ? `<p class="liv-dica">${esc(t("ui.editor.livro.slide.video_dica"))}</p>` : "")
       + `<textarea id="liv-s-texto" maxlength="2000" rows="6" placeholder="${esc(t("ui.editor.livro.slide.texto"))}">\n${esc(s.text || "")}</textarea>`
-      + condicao
+      + htmlCondicao(s)
       + `<div class="liv-linha"><label>${esc(t("ui.editor.livro.slide.mover_para"))} <select id="liv-s-mover">${destinos}</select></label></div>`
       + `<div class="liv-linha"><button type="button" id="liv-s-dup">${esc(t("ui.editor.livro.slide.duplicar"))}</button>`
       + `<button type="button" id="liv-s-del">${esc(t("ui.editor.livro.slide.apagar"))}</button>`
@@ -681,14 +725,7 @@
     if (q("#liv-s-semvideo")) q("#liv-s-semvideo").onclick = () => editarAberto({ video: "" }, true);
     if (q("#liv-s-semimg")) q("#liv-s-semimg").onclick = () => editarAberto({ image: "" }, true);
     if (q("#liv-s-fit")) q("#liv-s-fit").onchange = e => editarAberto({ fit: e.target.value });
-    const cond = q("#liv-s-cond"), item = q("#liv-s-item");
-    const aplicar = () => {
-      const id = item.value.trim();
-      editarAberto(!cond.value || !id ? { requisito: null, negar: false }
-        : { requisito: { item_id: id }, negar: cond.value === "nao" });
-      q("#liv-s-semitem").hidden = !cond.value || !!id;
-    };
-    if (cond) { cond.onchange = aplicar; item.oninput = aplicar; }
+    ligarCondicao(q);
     q("#liv-s-mover").onchange = e => {
       const alvo = blocosDaCampanha()[Number(e.target.value)];
       const de = ed.p;
@@ -721,7 +758,9 @@
       try {
         const nome = await window.STORY_UPLOAD.upload(f);
         sessao.status = "";
-        if (est.editor === sessao) editarAberto({ [campo]: "assets/story/" + nome }, true);
+        // Quem decide o campo é o arquivo: um .mp4 no campo de imagem não toca no jogo.
+        const destino = /\.(mp4|webm)$/i.test(nome) ? "video" : campo === "video" ? "image" : campo;
+        if (est.editor === sessao) editarAberto({ [destino]: "assets/story/" + nome }, true);
       } catch (e) {
         sessao.status = t("ui.editor.livro.erro", { erro: e.message });
         if (est.editor === sessao) pintarSlide();

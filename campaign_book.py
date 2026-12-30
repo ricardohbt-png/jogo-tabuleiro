@@ -415,7 +415,7 @@ def _fonte_publica(fonte, req, destinos):
             "proibe": [f for f in [_texto(req.get("sem_fato"))] if f]}
 
 
-def origens_dos_fatos(caps, destinos, cidades_cenas, masmorras, biblioteca, nomes_cidades=None):
+def origens_dos_fatos(caps, destinos, cidades_cenas, masmorras, biblioteca, nomes_cidades=None, prefixos=()):
     """{fato: [fonte]} de tudo que as cenas da campanha citam, direta ou indiretamente."""
     fontes = fontes_de_fatos(cidades_cenas, masmorras, biblioteca, nomes_cidades)
     usos = {}
@@ -428,6 +428,8 @@ def origens_dos_fatos(caps, destinos, cidades_cenas, masmorras, biblioteca, nome
     fila = []
     for req in requisitos:
         fila += _exigidos(req) + [f for f in [_texto(_d(req).get("sem_fato"))] if f]
+    # A janela do slide deixa escolher qualquer marcador da campanha, mesmo o que nenhuma cena usa ainda.
+    fila += [f for f in fontes if prefixos and f.startswith(prefixos)]
     saida = {}
     while fila:
         fato = fila.pop(0)
@@ -458,7 +460,7 @@ def montar_campanha(grupo, destinos, cidades_cenas, masmorras, biblioteca, nomes
         cap["libera"] = [s["para"] for s in setas if s["de"] == cap["id"]]
         del cap["_secao"]
     return {"id": grupo["id"], "nome": grupo["nome"], "capitulos": caps, "setas": setas,
-            "fatos": origens_dos_fatos(caps, destinos, cidades_cenas, masmorras, biblioteca, nomes_cidades),
+            "fatos": origens_dos_fatos(caps, destinos, cidades_cenas, masmorras, biblioteca, nomes_cidades, _prefixos(grupo)),
             "nomes": dict(grupo.get("nomes") or {})}
 
 
