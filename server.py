@@ -39,6 +39,7 @@ from terrain_reactions import TerrainReactions
 import campaign_book
 import campaign_edit
 import secrets
+import armadilhas_sorteio
 import tesouro
 from heroi_bot import HeroiBot
 from monster_intent import MonsterIntent, INTENT_CAMPOS_ALVO, INTENT_CAMPOS_MONSTRO
@@ -3421,7 +3422,7 @@ PONTO_AUTO_RODADAS = 5
 # mesma lista que a continuação copiava, mais o que o checkpoint grava.
 CAMPOS_DO_PONTO = (
     "campaign_file", "campaign_phase", "world_location", "world_adventure_progress",
-    "tesouro_planos",
+    "tesouro_planos", "armadilhas_planos", "armadilhas_xp",
     "world_adventure_route_progress", "dungeon_snapshots",
     "renome", "fatos", "scene_conversations_done", "caderno_pistas", "rumores_ouvidos", "scene_triggers_done",
     "story_beats_done", "active_scene", "scene_variables", "adventurer_journal", "members",
@@ -3643,6 +3644,8 @@ def try_novo_capitulo(conta, sid, nome, campaign_file):
     sg["campaign_phase"] = 0
     sg.pop("dungeon_snapshot", None)
     sg.pop("tesouro_planos", None)    # capítulo novo, tesouro novo
+    sg.pop("armadilhas_xp", None)     # e XP de armadilha de novo
+    sg.pop("armadilhas_planos", None)
     sg["status"] = "active"
     sg.setdefault("journal", []).append({"at": _now_iso(), "kind": "chapter_created",
                                          "text": f"Capítulo {n}"})
@@ -4298,6 +4301,8 @@ FOTO_SALA_CATEGORIAS = {
     "world_adventure_route_progress": "jogo_salvo",
     "renome": "jogo_salvo", "fatos": "jogo_salvo", "story_beats_done": "jogo_salvo",
     "tesouro_planos": "jogo_salvo", "tesouro_aplicado": "foto", "tesouro_sobra_paga": "foto",
+    "armadilhas_xp": "foto",
+    "armadilhas_planos": "jogo_salvo", "armadilhas_aplicadas": "foto",
     "relogios": "jogo_salvo", "relogio_def": "foto",
     "scene_conversations_done": "jogo_salvo", "caderno_pistas": "jogo_salvo", "rumores_ouvidos": "jogo_salvo",
     "scene_triggers_done": "jogo_salvo",
@@ -4534,6 +4539,8 @@ def try_open_savegame_room(account, sid, rooms):
     room.caderno_pistas = [str(x) for x in (sg.get("caderno_pistas") or []) if str(x)]
     room.rumores_ouvidos = [str(x) for x in (sg.get("rumores_ouvidos") or []) if str(x)]
     room.tesouro_planos = deepcopy(sg.get("tesouro_planos") or {})
+    room.armadilhas_xp = set(sg.get("armadilhas_xp") or [])
+    room.armadilhas_planos = deepcopy(sg.get("armadilhas_planos") or {})
     room.story_beats_done = {str(x) for x in (sg.get("story_beats_done") or []) if str(x)}
     room.relogios = _relogios_de_save(sg)
     if isinstance(sg.get("active_scene"), dict):
@@ -11315,6 +11322,49 @@ def _validar_faixas_resgate(prim, total, tem_saida):
     return True, ""
 
 
+def _validar_armadilha_de_container(trap, onde, in_grid, tile_at):
+    """Armadilha guardada num objeto ou num baú. Devolve (ok, motivo)."""
+    if not isinstance(trap, dict) or trap.get("tipo") not in ARMADILHAS:
+        return False, f"armadilha inválida {onde}: {trap!r}."
+    trap_tipo = trap["tipo"]
+    if "permanente" in trap and not isinstance(trap["permanente"], bool):
+        return False, f"{trap_tipo} {onde} recebeu permanente inválido (deve ser booleano)."
+    if trap.get("permanente") and trap_tipo == "chao_illusorio":
+        return False, "chao_illusorio não pode ser permanente porque a ponte colapsa no disparo."
+    if "dificuldade" in trap and (isinstance(trap["dificuldade"], bool)
+                                         or not isinstance(trap["dificuldade"], int)
+                                         or not 1 <= trap["dificuldade"] <= 40):
+        return False, f"{trap_tipo} {onde} recebeu dificuldade inválida."
+    if "dano" in trap and not _valid_trap_damage(trap["dano"]):
+        return False, f"{trap_tipo} {onde} recebeu dano inválido."
+    if "area" in trap and (isinstance(trap["area"], bool)
+                                  or not isinstance(trap["area"], int)
+                                  or not 0 <= trap["area"] <= 40):
+        return False, f"{trap_tipo} {onde} recebeu área inválida."
+    if "duracao_sono" in trap and (trap_tipo != "armadilha_sono"
+                                         or not _valid_trap_duration(trap["duracao_sono"])):
+        return False, f"{trap_tipo} {onde} recebeu duração de sono inválida."
+    if (ARMADILHAS[trap_tipo].get("precisa_veneno")
+            or ARMADILHAS[trap_tipo].get("custo_veneno")) \
+            and not _veneno_id_valido(trap.get("veneno_id")):
+        return False, f"{trap_tipo} {onde} exige veneno_id válido."
+    if trap.get("veneno_id") is not None and not _veneno_id_valido(trap.get("veneno_id")):
+        return False, f"{trap_tipo} {onde} recebeu veneno_id inválido."
+    if trap_tipo == "armadilha_teletransporte":
+        destino = trap.get("saida")
+        if not in_grid(destino) or tile_at(destino) != FLOOR:
+            return False, f"armadilha de teletransporte {onde} exige saída em chão."
+    if trap_tipo == "armadilha_maldicao":
+        mode = trap.get("curse_mode", "aleatoria")
+        if mode not in {"especifica", "aleatoria"}:
+            return False, f"armadilha_maldicao {onde}: curse_mode invalido."
+        if mode == "especifica" and trap.get("curse_id") not in MALDICOES:
+            return False, f"armadilha_maldicao {onde} exige curse_id valido."
+        if mode == "aleatoria" and _maldicao_categoria(trap.get("curse_category", "leve")) not in {"leve", "media", "grave"}:
+            return False, f"armadilha_maldicao {onde}: curse_category invalida."
+    return True, ""
+
+
 def validar_dungeon(defn):
     """Valida um dict de masmorra autorada. Retorna (ok: bool, msg: str)."""
     if not isinstance(defn, dict):
@@ -11338,6 +11388,10 @@ def validar_dungeon(defn):
         for x, v in enumerate(row):
             if v not in (0, 1, 2):
                 return False, f"tile inválido em ({x},{y}): {v!r} (use 0/1/2)."
+
+    ok_arm, motivo_arm = armadilhas_sorteio.validar(defn.get("armadilhas_sorteadas"))
+    if not ok_arm:
+        return False, motivo_arm
 
     ok_tesouro, motivo_tesouro = tesouro.validar_receita(defn.get("tesouro"), _DUNGEON_ITEM_CATALOG)
     if not ok_tesouro:
@@ -11573,6 +11627,10 @@ def validar_dungeon(defn):
         gold = ch.get("gold", 0)
         if isinstance(gold, bool) or not isinstance(gold, (int, float)) or gold < 0:
             return False, "baú com gold inválido ou negativo."
+        if ch.get("trap") is not None:
+            ok_trap, motivo_trap = _validar_armadilha_de_container(ch["trap"], "no baú", in_grid, tile_at)
+            if not ok_trap:
+                return False, motivo_trap
         for it in (ch.get("items") or []):
             if not isinstance(it, dict):
                 return False, f"item de baú inválido: {it!r}."
@@ -11843,44 +11901,9 @@ def validar_dungeon(defn):
         if "chest_trap_permanente" in de and not isinstance(de["chest_trap_permanente"], bool):
             return False, "chest_trap_permanente da decoração deve ser booleano."
         if decor_trap is not None:
-            if not isinstance(decor_trap, dict) or decor_trap.get("tipo") not in ARMADILHAS:
-                return False, f"armadilha de decoração inválida: {decor_trap!r}."
-            trap_tipo = decor_trap["tipo"]
-            if "permanente" in decor_trap and not isinstance(decor_trap["permanente"], bool):
-                return False, f"{trap_tipo} na decoração recebeu permanente inválido (deve ser booleano)."
-            if decor_trap.get("permanente") and trap_tipo == "chao_illusorio":
-                return False, "chao_illusorio não pode ser permanente porque a ponte colapsa no disparo."
-            if "dificuldade" in decor_trap and (isinstance(decor_trap["dificuldade"], bool)
-                                                 or not isinstance(decor_trap["dificuldade"], int)
-                                                 or not 1 <= decor_trap["dificuldade"] <= 40):
-                return False, f"{trap_tipo} na decoração recebeu dificuldade inválida."
-            if "dano" in decor_trap and not _valid_trap_damage(decor_trap["dano"]):
-                return False, f"{trap_tipo} na decoração recebeu dano inválido."
-            if "area" in decor_trap and (isinstance(decor_trap["area"], bool)
-                                          or not isinstance(decor_trap["area"], int)
-                                          or not 0 <= decor_trap["area"] <= 40):
-                return False, f"{trap_tipo} na decoração recebeu área inválida."
-            if "duracao_sono" in decor_trap and (trap_tipo != "armadilha_sono"
-                                                 or not _valid_trap_duration(decor_trap["duracao_sono"])):
-                return False, f"{trap_tipo} na decoração recebeu duração de sono inválida."
-            if (ARMADILHAS[trap_tipo].get("precisa_veneno")
-                    or ARMADILHAS[trap_tipo].get("custo_veneno")) \
-                    and not _veneno_id_valido(decor_trap.get("veneno_id")):
-                return False, f"{trap_tipo} na decoração exige veneno_id válido."
-            if decor_trap.get("veneno_id") is not None and not _veneno_id_valido(decor_trap.get("veneno_id")):
-                return False, f"{trap_tipo} na decoração recebeu veneno_id inválido."
-            if trap_tipo == "armadilha_teletransporte":
-                destino = decor_trap.get("saida")
-                if not in_grid(destino) or tile_at(destino) != FLOOR:
-                    return False, "armadilha de teletransporte na decoração exige saída em chão."
-            if trap_tipo == "armadilha_maldicao":
-                mode = decor_trap.get("curse_mode", "aleatoria")
-                if mode not in {"especifica", "aleatoria"}:
-                    return False, "armadilha_maldicao na decoracao: curse_mode invalido."
-                if mode == "especifica" and decor_trap.get("curse_id") not in MALDICOES:
-                    return False, "armadilha_maldicao na decoracao exige curse_id valido."
-                if mode == "aleatoria" and _maldicao_categoria(decor_trap.get("curse_category", "leve")) not in {"leve", "media", "grave"}:
-                    return False, "armadilha_maldicao na decoracao: curse_category invalida."
+            ok_trap, motivo_trap = _validar_armadilha_de_container(decor_trap, "na decoração", in_grid, tile_at)
+            if not ok_trap:
+                return False, motivo_trap
         img = de.get("image")
         if img is not None:
             if not isinstance(img, str) or os.path.basename(img) != img \
@@ -18102,6 +18125,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self.caderno_pistas = []          # conversas-pista feitas, em ordem
         self.rumores_ouvidos = []         # conversas cujo boato já foi contado
         self.tesouro_planos = {}          # chave da masmorra -> {"plano", "pago"} (jogo salvo)
+        self.armadilhas_xp = set()        # "masmorra:x,y" que já deram XP de armadilha
+        self.armadilhas_planos = {}       # chave da masmorra -> {"plano"} do modo "grupo" (jogo salvo)
+        self.armadilhas_aplicadas = ""    # chave do plano posto na masmorra em curso (foto)
         self.tesouro_aplicado = ""        # chave do plano posto na masmorra em curso (foto)
         self.tesouro_sobra_paga = False   # a sobra desta masmorra já foi para o baú (foto)
         self.scene_triggers_done = set()  # gatilhos narrativos da campanha já consumidos
@@ -24931,6 +24957,52 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 restam.append(lugar)
         plano["lugares"] = restam
 
+    def _armadilhas_preparar(self, defn):
+        """A definição com as armadilhas sorteadas. No modo "grupo" os lugares ficam no jogo
+        salvo; no "sempre" sorteiam de novo a cada entrada. Sem receita, a própria definição."""
+        self.armadilhas_aplicadas = ""
+        if not isinstance(defn, dict):
+            return defn
+        receita = armadilhas_sorteio.normalizar(defn.get("armadilhas_sorteadas"))
+        if receita is None:
+            return defn
+        chave = self._tesouro_chave(defn)
+        grupo = receita["modo"] == "grupo"
+        salvo = self.armadilhas_planos.get(chave) if grupo else None
+        plano = salvo.get("plano") if salvo else None
+        if plano is None:
+            plano = armadilhas_sorteio.distribuir(
+                defn, receita, decor_types=DECOR_TYPES,
+                cr_de=lambda t: trap_cr(ARMADILHAS[t]),
+                faixa=armadilhas_sorteio.faixa_da_receita(defn, receita),
+                monster_sizes={m["type"]: tuple(m.get("size") or (1, 1)) for m in MONSTER_DEFS},
+                rng=random.Random(f"{self._tesouro_semente()}:{chave}:armadilhas" if grupo else None))
+            if grupo:
+                self.armadilhas_planos[chave] = {"plano": plano}
+                self._checkpoint_savegame()
+        if grupo:
+            self.armadilhas_aplicadas = chave
+        return armadilhas_sorteio.aplicar(defn, plano)
+
+    def _armadilhas_sincronizar(self):
+        """Tira do plano o que foi desarmado ou gasto, para não voltar na masmorra refeita."""
+        salvo = self.armadilhas_planos.get(self.armadilhas_aplicadas)
+        if not salvo or not isinstance(self.dungeon_def, dict):
+            return
+        if self._tesouro_chave(self.dungeon_def) != self.armadilhas_aplicadas:
+            return                  # outro mapa carregado: não é deste plano
+        plano = salvo["plano"]
+        chao = {tuple(a["pos"]) for a in self.armadilhas
+                if not a.get("esgotada") and not a.get("desativada")}
+        plano["chao"] = [t for t in plano["chao"] if tuple(t["pos"]) in chao]
+        autorados = self.dungeon_def.get("chests") or []
+        baus = {tuple(c["pos"]) for c in self.chests.values() if self._bau_armadilha_pendente(c)}
+        plano["baus"] = [b for b in plano["baus"]
+                         if 0 <= b["ref"] < len(autorados) and tuple(autorados[b["ref"]]["pos"]) in baus]
+        objetos = {d.get("id") for d in self.decorations
+                   if d.get("trap") and self._decor_tem_armadilha_pendente(d)}
+        plano["decor"] = [o for o in plano["decor"] if o["ref"] in objetos]
+
     def _tesouro_etapa(self):
         """A etapa do destino que está sendo jogada; {} fora dela (mesa de teste, emboscada)."""
         etapas = (WORLD_ADVENTURES.get(self.world_adventure_id or "") or {}).get("dungeons") or []
@@ -25239,7 +25311,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self.chests = {}
         for ch in defn.get("chests", []):
             self._spawn_chest(ch["pos"], int(ch.get("gold", 0)),
-                              hidratar_itens_bau(ch.get("items", [])))
+                              hidratar_itens_bau(ch.get("items", [])), trap=ch.get("trap"))
 
         # Armadilhas de masmorra autoradas (hostis, ocultas).
         self.traps = []
@@ -26437,7 +26509,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if route_snapshot:
             # Reabre a incursão parcial exata desta etapa; snapshots de outros
             # destinos/etapas continuam guardados na coleção.
-            await self._restaurar_masmorra_aberta(route_snapshot)
+            await self._restaurar_rota_parcial(route_snapshot)
             self._respawn_returned_route_monsters()
         await self.gm_say(T("narracao.o_grupo_parte_para_etapa_fome_sede_por_h", adventure_nome=nome_criatura(adventure), stage_index_1=stage_index + 1, len_stages=len(stages), fome=fome, sede=sede))
         # A cena narrativa da etapa acontece ainda na cidade, antes de mudar
@@ -26653,7 +26725,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             self.key_chest_opened = False
             if autorada:
                 original = self.dungeon_def
-                self.load_authored_dungeon(self._tesouro_preparar(original))
+                self.load_authored_dungeon(self._armadilhas_preparar(self._tesouro_preparar(original)))
                 self.dungeon_def = original   # a definição autorada continua sem o sorteio
             else:
                 self.map_w, self.map_h = MAP_W, MAP_H
@@ -39281,6 +39353,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if self.phase == "city":
                 self._tesouro_sincronizar()
             self.savegame["tesouro_planos"] = deepcopy(self.tesouro_planos)
+        if self.armadilhas_planos:
+            if self.phase == "city":
+                self._armadilhas_sincronizar()
+            self.savegame["armadilhas_planos"] = deepcopy(self.armadilhas_planos)
+        # Só com o grupo na cidade, junto das fichas que receberam o XP; dentro, vai na foto.
+        if self.armadilhas_xp and self.phase == "city":
+            self.savegame["armadilhas_xp"] = sorted(self.armadilhas_xp)
         self.savegame["scene_triggers_done"] = sorted(self.scene_triggers_done)
         self.savegame["story_beats_done"] = sorted(self.story_beats_done)
         self.savegame["relogios"] = dict(self.relogios)
@@ -39623,6 +39702,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         atual = self._animados_atual(pid)
         return (next((pr for pr in meus if pr.get("id") == atual), None)
                 or next(iter(meus), None) or self._refem_por_id(None))
+
+    async def _restaurar_rota_parcial(self, foto):
+        """Reabre uma incursão antiga no meio do jogo: o XP de armadilha ganho desde então
+        continua ganho."""
+        ganho = set(self.armadilhas_xp)
+        await self._restaurar_masmorra_aberta(foto)
+        self.armadilhas_xp |= ganho
 
     def _foto_aplicar_sala(self, corpo, destino, defn):
         """Renomeia os ids da foto (pid antigo → pid desta sessão pela classe
@@ -41731,7 +41817,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
     # â”€â”€ chest helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
-    def _spawn_chest(self, pos, gold, items, source_id=None):
+    def _spawn_chest(self, pos, gold, items, source_id=None, trap=None):
         """Create a persistent chest object in the world. Returns chest id."""
         cid = new_id()
         materializados = []
@@ -41747,6 +41833,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             "items":     materializados,
             "source_id": source_id,
         }
+        if isinstance(trap, dict):
+            self.chests[cid].update(trap=deepcopy(trap), trap_triggered=False,
+                                    trap_disarmed=False, trap_revealed=False)
         return cid
 
     def _spawn_ground_gold(self, pos, amount):
@@ -41843,6 +41932,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         px, py = p["pos"]
         if max(abs(px - cx), abs(py - cy)) > 2:
             await self.send_to(pid, {"type": "error", "msg": T("erro.muito_longe_do_bau")}); return
+        if await self._disparar_armadilha_do_bau(p, chest):
+            return
 
         if chest.get("key_objective"):
             self.key_chest_opened = True
@@ -41945,6 +42036,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         px, py = p["pos"]
         if max(abs(px - cx), abs(py - cy)) > 2:
             await self.send_to(pid, {"type": "error", "msg": T("erro.muito_longe_do_bau")}); return
+        if await self._disparar_armadilha_do_bau(p, chest):
+            return
         if chest.get("key_objective"):
             self.key_chest_opened = True
 
@@ -53122,6 +53215,13 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     decor["chest_trap_disarmed"] = True
                 decor["trap_revealed"] = True
 
+        for bau in self.chests.values():
+            if dentro(bau["pos"]) and self._bau_armadilha_pendente(bau):
+                arm = self._armadilha_do_bau(bau)
+                bau["trap_disarmed"] = True
+                if arm:
+                    desarmadas.append(arm)
+
         for arm in desarmadas:
             await self._conceder_xp_armadilha(
                 arm, multiplicador=2 if arm.get("permanente") else 1)
@@ -53307,6 +53407,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         async with self.evento_elemental({"tipo": "armadilha", "id": arm.get("tipo"), "caster_id": None}):
             antes = {mid: self._sinais_de_armadilha(m) for mid, m in self.monsters.items()}
             resultado = await self._disparar_armadilha_impl(alvo, arm)
+            # A de baú ou objeto é montada na hora: se o dano continua, ela entra na lista
+            # (já gasta, sem aparecer) só para o resto das rodadas.
+            if arm.get("efeitos_ativos") and not any(a is arm for a in self.armadilhas):
+                arm["esgotada"] = True
+                self.armadilhas.append(arm)
             self._marcar_presas(arm, antes)
             return resultado
 
@@ -54630,11 +54735,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         else:
             tx, ty = p["pos"]
 
-        decor_trap = None
+        decor_trap = bau = None
         arm = self._armadilha_no_tile(tx, ty)
         if arm and arm.get("suspeita"):
             arm["visivel"] = True        # ao tentar desarmar, o Ladino identifica a armadilha suspeita
         if not arm:
+            bau = self._bau_com_armadilha_proximo([tx, ty], p["pos"])
+        if bau:
+            arm, chest_trap = self._armadilha_do_bau(bau), False
+        elif not arm:
             decor_trap = self._decor_com_armadilha_proxima([tx, ty], apenas_revelada=True)
             if decor_trap and not self._adjacente_a_decor(p["pos"], decor_trap):
                 decor_trap = None
@@ -54692,6 +54801,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     decor_trap["trap_triggered"] = True
                     await self._disparar_armadilha(p, arm)
             else:
+                if bau:
+                    bau["trap_triggered"] = bau["trap_revealed"] = True
                 await self._disparar_armadilha(p, arm)
         elif total >= dif:
             custo_ouro_arm = tipo.get("custo_ouro", 0)
@@ -54709,6 +54820,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                     decor_trap["chest_trap_disarmed"] = True
                 else:
                     decor_trap["trap_disarmed"] = True
+            elif bau:
+                bau["trap_disarmed"] = True
             else:
                 self.armadilhas = [a for a in self.armadilhas if a["id"] != arm["id"]]
             msg_recover = f" Recuperou 🪙{custo_ouro_arm}!" if recuperou else ""
@@ -54783,6 +54896,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 continue
             d["trap_revealed"] = True
             reveladas += 1
+        for bau in self.chests.values():
+            if self._bau_armadilha_pendente(bau) and not bau.get("trap_revealed") and detectavel(bau["pos"]):
+                bau["trap_revealed"] = True
+                reveladas += 1
         return reveladas
 
     def _vela_reveladora_cobre_pos(self, pos):
@@ -58988,8 +59105,16 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         vivos = [p for p in self.players.values() if p.get("alive")]
         if not vivos:
             return
+        # O XP é do lugar: a armadilha que volta na mesma casa não paga de novo.
+        casa = arm.get("lugar") or arm.get("pos")
+        lugar = (f"{self._tesouro_chave(self.dungeon_def or {})}:{casa[0]},{casa[1]}"
+                 if casa else None)
+        if lugar in self.armadilhas_xp:
+            return
         total = trap_xp(trap_cr(meta))
         arm["xp_concedido"] = True
+        if lugar:
+            self.armadilhas_xp.add(lugar)
         if total <= 0:
             return
         share = max(1, total // len(vivos)) * max(1, int(multiplicador))
@@ -59436,6 +59561,15 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                       or ARMADILHAS.get((tr or {}).get("tipo"), {}).get("dificuldade")
                       or self.ARMADILHA_CD_PADRAO)
                 alvos.append((d, "armadilha_objeto", dist, cd))
+        for bau in self.chests.values():
+            if not self._bau_armadilha_pendente(bau) or bau.get("trap_revealed"):
+                continue
+            dist = dist_a([bau["pos"]])
+            if dist <= raio and visivel_a([bau["pos"]], dist):
+                cd = (bau["trap"].get("dificuldade")
+                      or ARMADILHAS.get(bau["trap"].get("tipo"), {}).get("dificuldade")
+                      or self.ARMADILHA_CD_PADRAO)
+                alvos.append((bau, "armadilha_objeto", dist, cd))
         for a in self.armadilhas:
             if (a.get("esgotada") or a.get("visivel") or a.get("suspeita") or a.get("ativada")
                     or a.get("so_luccas") or a.get("criador") in self.players):
@@ -59464,7 +59598,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         if p.get("alive") and p.get("detectar_ativo"):
             await self._oculos_ladino_buscar_inimigos(p)
         if not p.get("alive") or not p.get("pos") or not (
-                getattr(self, "decorations", None) or getattr(self, "armadilhas", None)):
+                getattr(self, "decorations", None) or getattr(self, "armadilhas", None)
+                or any("trap" in b for b in self.chests.values())):
             return
         if p.get("detectar_ativo"):
             await self._detectar_esconderijos(p)
@@ -59479,6 +59614,10 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if tipo == "armadilha":
                 obj["suspeita"] = True
                 await self.gm_say(T("narracao.armadilha_suspeita", heroi=p["name"]))
+                continue
+            if tipo == "armadilha_objeto" and "type" not in obj:      # baú
+                obj["trap_revealed"] = True
+                await self.gm_say(T("narracao.armadilha_suspeita_bau", heroi=p["name"]))
                 continue
             meta = DECOR_TYPES.get(obj["type"], {})
             nome = nome_cat("decor", obj["type"], meta.get("nome", obj["type"]))
@@ -59519,13 +59658,21 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
 
     def _armadilha_da_decoracao(self, d):
         """Converte a armadilha configurada no objeto para o formato do motor."""
+        arm = self._armadilha_de_container(d, f"decor_trap_{d['id']}")
+        if arm:
+            arm["decor_id"] = d["id"]
+        return arm
+
+    def _armadilha_do_bau(self, chest):
+        return self._armadilha_de_container(chest, f"bau_trap_{chest['id']}")
+
+    def _armadilha_de_container(self, d, arm_id):
         trap = d.get("trap")
         if not isinstance(trap, dict) or trap.get("tipo") not in ARMADILHAS:
             return None
         meta = ARMADILHAS[trap["tipo"]]
         arm = {
-            "id": f"decor_trap_{d['id']}", "tipo": trap["tipo"], "pos": list(d["pos"]),
-            "decor_id": d["id"],
+            "id": arm_id, "tipo": trap["tipo"], "pos": list(d["pos"]),
             "icone": meta["icone"], "nome": meta["nome"], "visivel": d.get("trap_revealed", False),
             "ativada": False, "aliada": False, "so_luccas": False, "efeitos_ativos": [],
             "permanente": bool(trap.get("permanente", False)),
@@ -59535,6 +59682,53 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             if key in trap:
                 arm[key] = deepcopy(trap[key])
         return arm
+
+    @staticmethod
+    def _bau_armadilha_pendente(chest):
+        trap = chest.get("trap")
+        return bool(trap and not chest.get("trap_disarmed")
+                    and (not chest.get("trap_triggered") or trap.get("permanente")))
+
+    def _bau_armadilha_revelada(self, chest):
+        return bool(self._bau_armadilha_pendente(chest)
+                    and (chest.get("trap_revealed") or self._vela_reveladora_cobre_pos(chest["pos"])))
+
+    def _bau_com_armadilha_proximo(self, alvo, heroi):
+        """O baú da casa mirada; mirando a própria casa, qualquer um ao lado."""
+        perto = [c for c in self.chests.values() if self._bau_armadilha_revelada(c)
+                 and max(abs(c["pos"][0] - heroi[0]), abs(c["pos"][1] - heroi[1])) <= 1]
+        return next((c for c in perto if list(c["pos"]) == list(alvo)),
+                    perto[0] if perto and list(alvo) == list(heroi) else None)
+
+    async def _disparar_armadilha_do_bau(self, p, chest):
+        """Primeira tentativa de pegar: a armadilha dispara e nada é entregue.
+        Quem voa não a dispara (ela continua armada)."""
+        if not self._bau_armadilha_pendente(chest) or self._voo_imune_terreno(p):
+            return False
+        arm = self._armadilha_do_bau(chest)
+        if not arm:
+            return False
+        chest["trap_triggered"] = chest["trap_revealed"] = True
+        arm["lugar"] = list(chest["pos"])            # o XP conta pela casa do baú
+        if ARMADILHAS[arm["tipo"]].get("area") is not None:
+            arm["pos"] = list(p["pos"])              # o baú alcança a 2 casas: a área é em quem abre
+        await self._disparar_armadilha(p, arm)
+        await self.push_state()
+        return True
+
+    def _serializar_baus(self):
+        """Os baús como o cliente os vê: a armadilha escondida não viaja."""
+        saida = []
+        for chest in self.chests.values():
+            if "trap" not in chest:
+                saida.append(chest)
+                continue
+            dados = {k: v for k, v in chest.items()
+                     if k != "buscado_por" and not k.startswith("trap")}
+            if self._bau_armadilha_revelada(chest):
+                dados["trap_revealed"] = True
+            saida.append(dados)
+        return saida
 
     def _decor_com_armadilha_proxima(self, pos, apenas_revelada=True):
         for d in self.decorations:
@@ -70860,6 +71054,8 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.send_to(pid, {"type": "error", "msg": T("erro.saida_escolha.use_a_saida")})
             return
         self.mission_complete_pending = False
+        # Antes de a aventura e a masmorra serem trocadas: depois a chave do plano não bate mais.
+        self._armadilhas_sincronizar()
         if self._resgate_faixas():
             await self._pagar_faixa_resgate()
         # A aventura só conta depois da confirmação explícita de missão concluída.
@@ -72422,7 +72618,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             "resistance_events": list(resistance_events or []),
             "positive_effect_events": list(positive_effect_events or []),
             "phase": self.phase,
-            "chests": list(self.chests.values()),
+            "chests": self._serializar_baus(),
             "ground_items": list(self.ground_items.values()),
             "decorations": self._serializar_decoracoes(),
             "secret_passages": self._serializar_passagens_secretas(),
@@ -72816,7 +73012,7 @@ def _criar_sala_teste_masmorra(defn):
     room.test_mode = True
     room.turn_timer_enabled = False
     original = deepcopy(defn)
-    room.load_authored_dungeon(room._tesouro_preparar(original))
+    room.load_authored_dungeon(room._armadilhas_preparar(room._tesouro_preparar(original)))
     room.dungeon_def = original
     room.explored = {(x, y) for y in range(room.map_h) for x in range(room.map_w)}
     # Mesa livre: sem heróis artificiais e sem ordem de turnos. Os monstros
@@ -73238,6 +73434,14 @@ async def handler(ws):
                     ok, res = _previa_tesouro(msg)
                     payload = {"type": "upload_result", "upload_id": msg.get("upload_id"), "ok": ok}
                     payload["resumo" if ok else "error"] = res
+                    await ws.send(json.dumps(payload))
+                    continue
+
+                if t == "preview_armadilhas":
+                    # Editor: um sorteio das armadilhas (nada é gravado).
+                    ok, res = _previa_armadilhas(msg)
+                    payload = {"type": "upload_result", "upload_id": msg.get("upload_id"), "ok": ok}
+                    payload.update(res if ok else {"error": res})
                     await ws.send(json.dumps(payload))
                     continue
 
@@ -78176,6 +78380,33 @@ def _previa_tesouro(msg):
     valor = moedas + sum(tesouro.preco(_DUNGEON_ITEM_CATALOG[i]) for i in itens)
     return True, {"achados": achados, "escondidos": escondidos, "moedas": moedas, "valor": valor,
                   "capacidade": capacidade, "sobra": sobra, "itens": itens}
+
+
+def _previa_armadilhas(msg):
+    """"Ver um sorteio" e "fixar" do editor. msg: {"defn", "receita"} → (ok, {plano, resumo} ou erro)."""
+    defn = msg.get("defn")
+    if not isinstance(defn, dict) or not isinstance(defn.get("tiles"), list):
+        return False, "Masmorra não encontrada."
+    raw = msg.get("receita")
+    ok, motivo = armadilhas_sorteio.validar(raw)
+    if not ok:
+        return False, motivo
+    receita = armadilhas_sorteio.normalizar(raw)
+    if receita is None:
+        return False, "Armadilhas vazias: escolha quantas vão no chão ou protegendo tesouros."
+    try:
+        tamanhos = {m["type"]: tuple(m.get("size") or (1, 1)) for m in MONSTER_DEFS}
+        plano = armadilhas_sorteio.distribuir(
+            defn, receita, decor_types=DECOR_TYPES, cr_de=lambda t: trap_cr(ARMADILHAS[t]),
+            faixa=armadilhas_sorteio.faixa_da_receita(defn, receita), monster_sizes=tamanhos,
+            rng=random.Random())
+        categorias = armadilhas_sorteio.categorias_das_casas(defn, DECOR_TYPES, tamanhos)
+        por_categoria = Counter(categorias.get(tuple(a["pos"]), "solta") for a in plano["chao"])
+    except (KeyError, TypeError, ValueError, IndexError, AttributeError):
+        return False, "Masmorra incompleta: não dá para sortear ainda."
+    return True, {"plano": plano, "resumo": {
+        "chao": len(plano["chao"]), "baus": len(plano["baus"]), "objetos": len(plano["decor"]),
+        "sobra": plano["sobra"], "por_categoria": dict(por_categoria)}}
 
 
 def _preview_dungeon_state(defn):
