@@ -147,6 +147,11 @@
       .then((m) => m.avisos || []);
   }
 
+  // Um exemplo de sorteio do tesouro (nada é gravado). dados: { defn | file, receita, tipo }.
+  function previewTesouro(dados) {
+    return request("preview_tesouro", dados).then((m) => m.resumo);
+  }
+
   function previewDungeon(defn) {
     return request("preview_dungeon", { defn: defn })
       .then((m) => ({ state: m.state, avisos: m.avisos || [] }));
@@ -274,7 +279,7 @@
 
   window.STORY_UPLOAD = { upload: upload };
   window.PRISONER_UPLOAD = { upload: uploadPrisoner };
-  window.EDITOR_SAVE = { saveDungeon: saveDungeon, previewDungeon: previewDungeon, verificarIntegridade: verificarIntegridade, createTestDungeon: createTestDungeon, saveCampaign: saveCampaign, loadScenes: loadScenes, saveScenes: saveScenes, loadMonsterHostility: loadMonsterHostility, saveMonsterHostility: saveMonsterHostility, uploadSceneMedia: uploadSceneMedia, saveCustomMonster: saveCustomMonster, saveCustomItem: saveCustomItem, uploadMonsterArt: uploadMonsterArt, uploadItemArt: uploadItemArt, uploadTavernArt: uploadTavernArt, uploadCityArt: uploadCityArt, uploadRefugioArt: uploadRefugioArt, loadCityShops: loadCityShops, saveCityShops: saveCityShops, saveWorldCities: saveWorldCities, loadWorldAdventures: loadWorldAdventures, saveWorldAdventures: saveWorldAdventures, loadCampaignBook: loadCampaignBook, saveCampaignGroups: saveCampaignGroups, saveCampaignContent: saveCampaignContent, loadCampaignVersions: loadCampaignVersions, restoreCampaignVersion: restoreCampaignVersion, listStoryMedia: listStoryMedia };
+  window.EDITOR_SAVE = { previewTesouro: previewTesouro, saveDungeon: saveDungeon, previewDungeon: previewDungeon, verificarIntegridade: verificarIntegridade, createTestDungeon: createTestDungeon, saveCampaign: saveCampaign, loadScenes: loadScenes, saveScenes: saveScenes, loadMonsterHostility: loadMonsterHostility, saveMonsterHostility: saveMonsterHostility, uploadSceneMedia: uploadSceneMedia, saveCustomMonster: saveCustomMonster, saveCustomItem: saveCustomItem, uploadMonsterArt: uploadMonsterArt, uploadItemArt: uploadItemArt, uploadTavernArt: uploadTavernArt, uploadCityArt: uploadCityArt, uploadRefugioArt: uploadRefugioArt, loadCityShops: loadCityShops, saveCityShops: saveCityShops, saveWorldCities: saveWorldCities, loadWorldAdventures: loadWorldAdventures, saveWorldAdventures: saveWorldAdventures, loadCampaignBook: loadCampaignBook, saveCampaignGroups: saveCampaignGroups, saveCampaignContent: saveCampaignContent, loadCampaignVersions: loadCampaignVersions, restoreCampaignVersion: restoreCampaignVersion, listStoryMedia: listStoryMedia };
   window.EDITOR_CLIENTE = { url: clienteURL, emArquivoLocal: editorEmArquivoLocal, servidor: serverUrl };
 
   // Aviso fixo quando o editor foi aberto por duplo clique no arquivo. A prévia

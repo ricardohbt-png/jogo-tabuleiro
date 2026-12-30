@@ -475,6 +475,7 @@
     masterReinforcements: [],
     relogio: null,
     expectedParty: { heroes: 4, level: 1 },
+    tesouro: null,          // receita do tesouro sorteado (null = desligado)
     objectives: { primary: { type: "kill_all" }, secondary: [], steps: [] },
     tool: "wall", sel: null,
     trapType: ((CAT.traps.find(tr => !tr.apenas_objeto) || CAT.traps[0]) || {}).tipo || "fosso_estacas",
@@ -3542,7 +3543,16 @@
           <span>${t("ui.editor.masmorra.painel.nivel")}</span><input id="ep-level" type="number" min="1" value="${S.expectedParty.level}" style="width:48px">
         </div>
         ${_termometroHTML()}
-        ${_avisosDesignHTML()}`;
+        ${_avisosDesignHTML()}
+        <hr style="border-color:#3a3022;margin:10px 0">
+        <label>💰 ${t("ui.editor.tesouro.titulo")}</label>
+        <div id="map-tesouro">${EDITOR_TESOURO.html("mt", S.tesouro, CAT.items)}</div>`;
+      EDITOR_TESOURO.ligar(document.getElementById("map-tesouro"), "mt", S.tesouro, {
+        itens: CAT.items,
+        aoMudar: (r, redesenhar) => { S.tesouro = r; if (redesenhar !== false) renderPanel(); },
+        ver: (window.EDITOR_SAVE && window.EDITOR_SAVE.previewTesouro && location.protocol !== "file:")
+          ? r => window.EDITOR_SAVE.previewTesouro({ defn: buildJSON(), receita: r, tipo: "tabuleiro" }) : null,
+      });
       document.getElementById("start-mode").onchange = e => {
         S.startMode = e.target.value;
         if (S.startMode === "hero_spawns") { S.entrance = null; S.meta.saida_permitida = false; }
@@ -5287,6 +5297,7 @@
       ...(S.relogio && S.relogio.id ? { relogio: { id: S.relogio.id, limite: S.relogio.limite, ...(S.relogio.fato_ao_passar ? { fato_ao_passar: S.relogio.fato_ao_passar } : {}),
         avisos: S.relogio.avisos.filter(a => a.texto && a.texto.trim()).map(a => ({ em: a.em, texto: a.texto.trim() })) } } : {}),
       expected_party: { heroes: S.expectedParty.heroes, level: S.expectedParty.level },
+      ...EDITOR_TESOURO.campo(S.tesouro),
       ...(S.prisoners.length > 1 ? { prisoners: S.prisoners.map(refemSerializar) }
         : { prisoner: S.prisoners.length ? refemSerializar(S.prisoners[0]) : null }),
       materiais: { ...S.materiais },
@@ -5947,6 +5958,7 @@
     S.masterReinforcements = (obj.master_reinforcements || [])
       .filter(r => r && r.type)
       .map(r => ({ type: r.type, count: Math.max(1, parseInt(r.count, 10) || 1) }));
+    S.tesouro = EDITOR_TESOURO.normalizar(obj.tesouro);
     S.expectedParty = (function (ep) {
       ep = ep || {};
       return { heroes: Math.max(1, Math.min(6, parseInt(ep.heroes, 10) || 4)),

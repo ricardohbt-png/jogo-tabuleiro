@@ -13,6 +13,7 @@ import functools
 import base64
 import contextvars
 from contextlib import contextmanager
+from collections import Counter
 import datetime
 import gzip
 import hashlib
@@ -37,6 +38,8 @@ from tutorial_training import TutorialTraining, _licao_fora_da_trilha, LICAO_FOR
 from terrain_reactions import TerrainReactions
 import campaign_book
 import campaign_edit
+import secrets
+import tesouro
 from heroi_bot import HeroiBot
 from monster_intent import MonsterIntent, INTENT_CAMPOS_ALVO, INTENT_CAMPOS_MONSTRO
 import aiohttp
@@ -3407,6 +3410,7 @@ PONTO_AUTO_RODADAS = 5
 # mesma lista que a continuação copiava, mais o que o checkpoint grava.
 CAMPOS_DO_PONTO = (
     "campaign_file", "campaign_phase", "world_location", "world_adventure_progress",
+    "tesouro_planos",
     "world_adventure_route_progress", "dungeon_snapshots",
     "renome", "fatos", "scene_conversations_done", "caderno_pistas", "rumores_ouvidos", "scene_triggers_done",
     "story_beats_done", "active_scene", "scene_variables", "adventurer_journal", "members",
@@ -3627,6 +3631,7 @@ def try_novo_capitulo(conta, sid, nome, campaign_file):
     sg["campaign_file"] = arquivo
     sg["campaign_phase"] = 0
     sg.pop("dungeon_snapshot", None)
+    sg.pop("tesouro_planos", None)    # capítulo novo, tesouro novo
     sg["status"] = "active"
     sg.setdefault("journal", []).append({"at": _now_iso(), "kind": "chapter_created",
                                          "text": f"Capítulo {n}"})
@@ -4281,6 +4286,7 @@ FOTO_SALA_CATEGORIAS = {
     "world_adventure_progress": "jogo_salvo",
     "world_adventure_route_progress": "jogo_salvo",
     "renome": "jogo_salvo", "fatos": "jogo_salvo", "story_beats_done": "jogo_salvo",
+    "tesouro_planos": "jogo_salvo", "tesouro_aplicado": "foto", "tesouro_sobra_paga": "foto",
     "relogios": "jogo_salvo", "relogio_def": "foto",
     "scene_conversations_done": "jogo_salvo", "caderno_pistas": "jogo_salvo", "rumores_ouvidos": "jogo_salvo",
     "scene_triggers_done": "jogo_salvo",
@@ -4516,6 +4522,7 @@ def try_open_savegame_room(account, sid, rooms):
     room.scene_triggers_done = {str(x) for x in (sg.get("scene_triggers_done") or []) if str(x)}
     room.caderno_pistas = [str(x) for x in (sg.get("caderno_pistas") or []) if str(x)]
     room.rumores_ouvidos = [str(x) for x in (sg.get("rumores_ouvidos") or []) if str(x)]
+    room.tesouro_planos = deepcopy(sg.get("tesouro_planos") or {})
     room.story_beats_done = {str(x) for x in (sg.get("story_beats_done") or []) if str(x)}
     room.relogios = _relogios_de_save(sg)
     if isinstance(sg.get("active_scene"), dict):
@@ -11321,6 +11328,10 @@ def validar_dungeon(defn):
             if v not in (0, 1, 2):
                 return False, f"tile inválido em ({x},{y}): {v!r} (use 0/1/2)."
 
+    ok_tesouro, motivo_tesouro = tesouro.validar_receita(defn.get("tesouro"), _DUNGEON_ITEM_CATALOG)
+    if not ok_tesouro:
+        return False, motivo_tesouro
+
     def in_grid(p):
         return (isinstance(p, (list, tuple)) and len(p) == 2
                 and isinstance(p[0], int) and isinstance(p[1], int)
@@ -18071,6 +18082,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self.scene_conversations_done = set()
         self.caderno_pistas = []          # conversas-pista feitas, em ordem
         self.rumores_ouvidos = []         # conversas cujo boato já foi contado
+        self.tesouro_planos = {}          # chave da masmorra -> {"plano", "pago"} (jogo salvo)
+        self.tesouro_aplicado = ""        # chave do plano posto na masmorra em curso (foto)
+        self.tesouro_sobra_paga = False   # a sobra desta masmorra já foi para o baú (foto)
         self.scene_triggers_done = set()  # gatilhos narrativos da campanha já consumidos
         self.story_beats_done = set()     # slides narrativos já concluídos pelo anfitrião
         self.relogios = {}                # relógios de rodadas da campanha {id: rodadas} (jogo salvo)
@@ -24827,6 +24841,93 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             await self.broadcast({"type": "shop_result", "msg": log})
         await self.push_state_or_city()
 
+    # ── Tesouro do mapa ───────────────────────────────────────────────────
+    def _tesouro_chave(self, defn):
+        arquivo = self.selected_dungeon or defn.get("id") or ""
+        return f"{self.world_adventure_id or ''}:{arquivo}"
+
+    def _tesouro_classes(self):
+        return {p["class_id"] for p in self.players.values()
+                if p.get("class_id") and not p.get("is_master")}
+
+    def _tesouro_semente(self):
+        """Derivada do jogo salvo e do capítulo: um ponto anterior à entrada sorteia igual."""
+        if self.savegame is None:
+            return secrets.token_hex(8)
+        return f"{self.savegame.get('id')}:{self.savegame.get('capitulo_atual', 1)}"
+
+    def _tesouro_sincronizar(self):
+        """Tira do plano o que o grupo já levou, para uma masmorra refeita (sair pela escada e
+        escolher o destino de novo, outra emboscada) não devolver o mesmo tesouro."""
+        salvo = self.tesouro_planos.get(self.tesouro_aplicado)
+        plano = (salvo or {}).get("plano")
+        if not plano or not isinstance(self.dungeon_def, dict):
+            return
+        autorados = self.dungeon_def.get("chests") or []
+        baus = {tuple(c["pos"]): c for c in self.chests.values()}
+        decors = {d.get("id"): d for d in self.decorations}
+        restam = []
+        for lugar in plano.get("lugares", []):
+            if lugar["tipo"] == "chest":
+                if not 0 <= lugar["ref"] < len(autorados):
+                    continue
+                atual = baus.get(tuple(autorados[lugar["ref"]]["pos"])) or {}
+            else:
+                atual = (decors.get(lugar["ref"]) or {}).get("loot") or {}
+            tem = Counter(i.get("id") for i in atual.get("items", []))
+            itens = []
+            for item in lugar["itens"]:
+                if tem[item["id"]] > 0:
+                    tem[item["id"]] -= 1
+                    itens.append(item)
+            lugar["itens"] = itens
+            lugar["ouro"] = min(lugar["ouro"], int(atual.get("gold", 0)))
+            if itens or lugar["ouro"]:
+                restam.append(lugar)
+        plano["lugares"] = restam
+
+    def _tesouro_preparar(self, defn):
+        """A definição com os lugares vazios preenchidos pelo tesouro da masmorra.
+        Sem receita, em revisita ou já recolhido, devolve a própria definição."""
+        self.tesouro_aplicado, self.tesouro_sobra_paga = "", False
+        if not isinstance(defn, dict) or self.world_adventure_revisit:
+            return defn
+        raw = defn.get("tesouro")
+        receita = tesouro.normalizar_receita(raw)
+        if receita is None:
+            return defn
+        chave = self._tesouro_chave(defn)
+        salvo = self.tesouro_planos.get(chave)
+        if salvo and salvo.get("pago"):
+            return defn
+        plano = salvo.get("plano") if salvo else None
+        if plano is None:
+            ja = {i for s in self.tesouro_planos.values() for i in (s.get("plano") or {}).get("magicos", [])}
+            plano = tesouro.distribuir(
+                defn, receita, catalogo=_DUNGEON_ITEM_CATALOG, decor_types=DECOR_TYPES,
+                classes=self._tesouro_classes(), ja_sorteados=ja, proibidos=_tesouro_proibidos(),
+                rng=random.Random(f"{self._tesouro_semente()}:{chave}"))
+            self.tesouro_planos[chave] = {"plano": plano, "pago": False}
+            self._checkpoint_savegame()
+        self.tesouro_aplicado = chave
+        return tesouro.aplicar(defn, plano)
+
+    async def _tesouro_pagar_premio(self, loot_acc):
+        """Objetivo cumprido: o que não coube no mapa vai para o baú do fim e o tesouro
+        desta masmorra fica recolhido (não é sorteado de novo)."""
+        salvo = self.tesouro_planos.get(self.tesouro_aplicado)
+        # A trava é da foto: retomar uma foto de antes do objetivo paga a sobra de novo.
+        if not salvo or self.tesouro_sobra_paga:
+            return
+        self.tesouro_sobra_paga = salvo["pago"] = True
+        plano = salvo.get("plano") or {}
+        loot_acc.extend(hidratar_itens_bau([{"id": i} for i in plano.get("sobra", [])]))
+        vivos = [p for p in self.players.values() if p.get("alive") and not p.get("is_master")]
+        parte = int(plano.get("sobra_ouro", 0)) // max(1, len(vivos))
+        if parte:
+            for p in vivos:
+                await self._ganhar_ouro(p, parte, "da recompensa")
+
     def load_authored_dungeon(self, defn):
         """Carrega uma masmorra autorada (dict já validado) no estado da sala.
         Instancia só o que o motor entende; exit/prisoner/objectives ficam em
@@ -26461,7 +26562,9 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
             self._faixa_paga = False
             self.key_chest_opened = False
             if autorada:
-                self.load_authored_dungeon(self.dungeon_def)
+                original = self.dungeon_def
+                self.load_authored_dungeon(self._tesouro_preparar(original))
+                self.dungeon_def = original   # a definição autorada continua sem o sorteio
             else:
                 self.map_w, self.map_h = MAP_W, MAP_H
                 self.tiles, self.rooms = generate_dungeon()
@@ -39083,6 +39186,11 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         self.savegame["scene_conversations_done"] = sorted(self.scene_conversations_done)
         self.savegame["caderno_pistas"] = list(self.caderno_pistas)
         self.savegame["rumores_ouvidos"] = list(self.rumores_ouvidos)
+        if self.tesouro_planos:
+            # Com o grupo na cidade as fichas são gravadas junto: o que foi levado sai do plano.
+            if self.phase == "city":
+                self._tesouro_sincronizar()
+            self.savegame["tesouro_planos"] = deepcopy(self.tesouro_planos)
         self.savegame["scene_triggers_done"] = sorted(self.scene_triggers_done)
         self.savegame["story_beats_done"] = sorted(self.story_beats_done)
         self.savegame["relogios"] = dict(self.relogios)
@@ -70550,6 +70658,7 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
                 route_progress["objective_completed"] = True
             loot = []
             await self._conceder_objetivo_reward(efetivo, is_primary=True, loot_acc=loot)
+            await self._tesouro_pagar_premio(loot)
             for s in secs:
                 # Final alternativo: o secundário do mesmo tipo já foi "pago" pelo alternativo.
                 if efetivo is not prim and s.get("type") == efetivo.get("type"):
@@ -70592,6 +70701,12 @@ class GameRoom(TutorialTraining, MonsterIntent, TerrainReactions, HeroiBot):
         prim = (self.objectives or {}).get("primary")
         if not self._objetivo_concluido and etapas_ok and self._objetivo_cumprido(prim):
             self._objetivo_concluido = True
+            sobra = []
+            await self._tesouro_pagar_premio(sobra)
+            if sobra:
+                vivos = [p for p in self.players.values() if p.get("alive")]
+                base = list(vivos[0]["pos"]) if vivos else list(self.exit_pos or self.stairs_pos or [0, 0])
+                self._spawn_chest(self._free_tile_near(base), 0, sobra)
             route_progress = self._route_progress_state()
             if route_progress is not None:
                 route_progress["objective_completed"] = True
@@ -72618,7 +72733,9 @@ def _criar_sala_teste_masmorra(defn):
     room.phase = "playing"
     room.test_mode = True
     room.turn_timer_enabled = False
-    room.load_authored_dungeon(deepcopy(defn))
+    original = deepcopy(defn)
+    room.load_authored_dungeon(room._tesouro_preparar(original))
+    room.dungeon_def = original
     room.explored = {(x, y) for y in range(room.map_h) for x in range(room.map_w)}
     # Mesa livre: sem heróis artificiais e sem ordem de turnos. Os monstros
     # podem ser selecionados a qualquer momento e usados uns contra os outros.
@@ -73031,6 +73148,14 @@ async def handler(ws):
                         payload["entry"] = res["entry"]
                     else:
                         payload["error"] = res
+                    await ws.send(json.dumps(payload))
+                    continue
+
+                if t == "preview_tesouro":
+                    # Editor: um exemplo de sorteio do tesouro (nada é gravado).
+                    ok, res = _previa_tesouro(msg)
+                    payload = {"type": "upload_result", "upload_id": msg.get("upload_id"), "ok": ok}
+                    payload["resumo" if ok else "error"] = res
                     await ws.send(json.dumps(payload))
                     continue
 
@@ -77905,6 +78030,65 @@ def avisos_integridade_masmorra(defn):
     if saida and not chao(*saida):
         av("peca_na_parede", saida, peca=T("ui.editor.masmorra.integ.peca.saida"))
     return out
+
+
+def _tesouro_proibidos():
+    """Nunca saem no sorteio (o autor ainda pode pô-los como fixos): o que nenhuma loja vende
+    (troféus, prêmios de chefe, equipamento de monstro) e o que a história exige."""
+    a_venda = {i.get("id") for lista in (SHOP_AMMO, SHOP_ARMORS, SHOP_MERCHANT, SHOP_TAVERN,
+                                         SHOP_TEMPLE, SHOP_WEAPONS) for i in lista}
+    exigidos = set()
+
+    def anda(obj):
+        if isinstance(obj, dict):
+            for chave, valor in obj.items():
+                if chave in ("item_id", "consumir_item") and isinstance(valor, str):
+                    exigidos.add(valor)
+                anda(valor)
+        elif isinstance(obj, list):
+            for valor in obj:
+                anda(valor)
+
+    anda(WORLD_ADVENTURES)
+    anda(CITY_SCENES)
+    return (set(_DUNGEON_ITEM_CATALOG) - a_venda) | exigidos | ITENS_DE_MISSAO | {"carta", "grimorio_bau"}
+
+
+def _previa_tesouro(msg):
+    """"Ver um sorteio" do editor: um exemplo, sem gravar nada.
+    msg: {"defn" ou "file", "receita", "tipo": "tabuleiro"|"premio"} → (ok, resumo ou erro)."""
+    arquivo = msg.get("file")
+    defn = carregar_dungeon(arquivo) if isinstance(arquivo, str) else msg.get("defn")
+    if not isinstance(defn, dict) or not isinstance(defn.get("tiles"), list):
+        return False, "Masmorra não encontrada."
+    raw = msg.get("receita")
+    ok, motivo = tesouro.validar_receita(raw, _DUNGEON_ITEM_CATALOG)
+    if not ok:
+        return False, motivo
+    receita = tesouro.normalizar_receita(raw)
+    if receita is None:
+        return False, "Tesouro vazio: escolha itens, achados ou moedas."
+    comum = {"catalogo": _DUNGEON_ITEM_CATALOG, "classes": set(), "ja_sorteados": set(),
+             "rng": random.Random(), "proibidos": _tesouro_proibidos()}
+    try:
+        capacidade = len(tesouro.lugares_livres(defn, DECOR_TYPES))
+        if msg.get("tipo") == "premio":
+            premio = tesouro.sortear_premio(receita, nivel=tesouro.nivel_da_masmorra(defn), **comum)
+            itens, moedas, achados, escondidos, sobra = premio["itens"], premio["ouro"], len(premio["itens"]), 0, 0
+        else:
+            plano = tesouro.distribuir(defn, receita, decor_types=DECOR_TYPES, **comum)
+            lugares = plano["lugares"]
+            itens = [i["id"] for l in lugares for i in l["itens"]] + plano["sobra"]
+            moedas = sum(l["ouro"] for l in lugares) + plano["sobra_ouro"]
+            achados = len(lugares)
+            escondidos = sum(1 for l in lugares if l["escondido"])
+            fixos = len(receita["fixos"])
+            sobra = max(0, fixos + (receita["achados"] or (1 if receita["moedas"] else 0)) - achados)
+    except (KeyError, TypeError, ValueError, IndexError, AttributeError):
+        return False, "Masmorra incompleta: não dá para sortear ainda."
+    valor = moedas + sum(tesouro.preco(_DUNGEON_ITEM_CATALOG[i]) for i in itens)
+    return True, {"achados": achados, "escondidos": escondidos, "moedas": moedas, "valor": valor,
+                  "capacidade": capacidade, "sobra": sobra, "itens": itens}
 
 
 def _preview_dungeon_state(defn):

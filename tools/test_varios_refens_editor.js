@@ -45,7 +45,7 @@ const ctx = { document: doc, console, setTimeout, clearTimeout,
 Object.assign(ctx, win); ctx.window = ctx; ctx.self = ctx;
 vm.createContext(ctx);
 const win2 = ctx;
-for (const f of ['src/lang/strings.js', 'src/lang/editor.js', 'src/lang/catalogo.js', 'src/lang/interface.js', 'src/lang/erros.js', 'src/lang/narracao.js', 'src/lang/composto.js', 'src/lang/tutorial.js', 'src/lang/tutorial_guia.js', 'src/i18n.js', 'tools/editor_i18n.js', 'tools/editor_guia_logic.js']) {
+for (const f of ['src/lang/strings.js', 'src/lang/editor.js', 'src/lang/catalogo.js', 'src/lang/interface.js', 'src/lang/erros.js', 'src/lang/narracao.js', 'src/lang/composto.js', 'src/lang/tutorial.js', 'src/lang/tutorial_guia.js', 'src/i18n.js', 'tools/editor_i18n.js', 'tools/editor_guia_logic.js', 'tools/editor_tesouro.js']) {
   try { vm.runInContext(ler(f), ctx, { filename: f }); } catch (e) { /* idioma opcional neste teste */ }
 }
 let erroCarga = null;
