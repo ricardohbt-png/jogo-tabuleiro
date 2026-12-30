@@ -123,6 +123,28 @@
     return r;
   }
 
+  // ── Tesouro e prêmio da etapa ──
+  const temTesouro = r => !!r && (((r.fixos || []).length > 0) || r.achados > 0 || r.moedas > 0);
+
+  function definirTesouro(h, destino, etapa, campo, receita) {
+    const r = copia(h);
+    r[destino].etapas[etapa][campo] = receita ? copia(receita) : null;
+    return r;
+  }
+
+  // O que a campanha distribui: o da etapa (senão o do mapa) mais o prêmio.
+  function totalTesouro(h, destinos) {
+    const total = { achados: 0, moedas: 0, fixos: 0 };
+    destinos.forEach(id => ((h[id] && h[id].etapas) || []).forEach(e => {
+      [temTesouro(e.tesouro) ? e.tesouro : e.tesouro_do_mapa, e.premio].filter(temTesouro).forEach(r => {
+        total.achados += r.achados || 0;
+        total.moedas += r.moedas || 0;
+        total.fixos += (r.fixos || []).length;
+      });
+    }));
+    return total;
+  }
+
   // Forma comparável: só o que o jogo mostraria.
   function ordenado(v) {
     if (Array.isArray(v)) return v.map(ordenado);
@@ -136,14 +158,16 @@
     return { slides, audio: (bloco && typeof bloco === "object" && bloco.audio) || null };
   }
   const canon = d => d ? JSON.stringify({
-    etapas: d.etapas.map(e => [e.file, canonBloco(e.intro), canonBloco(e.outro)]), rota: canonBloco(d.outro_rota),
+    etapas: d.etapas.map(e => [e.file, canonBloco(e.intro), canonBloco(e.outro)]
+      .concat([e.tesouro, e.premio].map(r => temTesouro(r) ? ordenado(r) : null))), rota: canonBloco(d.outro_rota),
   }) : "";
 
   function alteracoes(originais, rascunho) {
     const out = {};
     Object.keys(rascunho).forEach(id => {
       if (canon(originais[id]) === canon(rascunho[id])) return;
-      out[id] = { etapas: rascunho[id].etapas.map(e => ({ file: e.file, intro: e.intro, outro: e.outro })),
+      out[id] = { etapas: rascunho[id].etapas.map(e => ({ file: e.file, intro: e.intro, outro: e.outro,
+                    tesouro: e.tesouro || null, premio: e.premio || null })),
                   outro_rota: rascunho[id].outro_rota };
     });
     return out;
@@ -164,7 +188,7 @@
 
   const api = { camadas, sugerirDestinos, idDaCampanha, montarGrupo,
     MAX_SLIDES, mesmoBloco, cheio, slidesDe, comSlides, lerBloco, moverSlide, inserirSlide, apagarSlide, duplicarSlide, editarSlide, aplicarMidia,
-    moverEtapa, alteracoes, rebasear };
+    moverEtapa, alteracoes, rebasear, temTesouro, definirTesouro, totalTesouro };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.EDITOR_BOOK_LOGIC = api;
 })(typeof window !== "undefined" ? window : this);

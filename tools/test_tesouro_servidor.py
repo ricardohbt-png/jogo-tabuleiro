@@ -211,6 +211,183 @@ class SobraTests(unittest.TestCase):
         self.assertEqual((loot, r.tesouro_planos), ([], {}))
 
 
+PREMIO = {"fixos": [{"id": ITEM_FIXO}], "achados": 2, "moedas": 90}
+
+
+class _BaseEtapa(unittest.TestCase):
+
+    def setUp(self):
+        self.antes = (S.WORLD_ADVENTURES, S.WORLD_ADVENTURES_FILE, S.VERSOES_DIR, S.WORLD_MAP_POINTS_FILE)
+        self.raiz = tempfile.mkdtemp()
+        S.WORLD_ADVENTURES = dict(S.WORLD_ADVENTURES)
+        S.WORLD_ADVENTURES_FILE = os.path.join(self.raiz, "world_adventures.json")
+        S.VERSOES_DIR = os.path.join(self.raiz, "versoes")
+        S.WORLD_MAP_POINTS_FILE = os.path.join(self.raiz, "world_map_points.json")
+
+    def tearDown(self):
+        S.WORLD_ADVENTURES, S.WORLD_ADVENTURES_FILE, S.VERSOES_DIR, S.WORLD_MAP_POINTS_FILE = self.antes
+        shutil.rmtree(self.raiz, ignore_errors=True)
+
+    def sala_na_etapa(self, **etapa):
+        S.WORLD_ADVENTURES["av_teste"] = {"id": "av_teste", "nome": "A", "dungeons": [
+            dict({"file": "teste_tesouro.json"}, **etapa)]}
+        r = sala()
+        r._tesouro_semente = lambda: "sg_teste:1"       # com jogo salvo ela é fixa
+        r.world_adventure_id, r.world_adventure_index = "av_teste", 0
+        self.ouro = []
+
+        async def ganhar(p, v, motivo):
+            self.ouro.append(v)
+        r._ganhar_ouro = ganhar
+        return r
+
+    def pagar(self, r):
+        import asyncio
+        loot = []
+        asyncio.run(r._tesouro_pagar_premio(loot))
+        return [i["id"] for i in loot]
+
+
+class EtapaTests(_BaseEtapa):
+    """Parte B: a etapa do destino substitui o tesouro do mapa e pode ter prêmio."""
+
+    def test_etapa_obj_so_leva_receita_preenchida(self):
+        et = S._etapa_obj({"file": "a.json", "tesouro": {"moedas": 5}, "premio": PREMIO})
+        self.assertEqual((et["tesouro"]["moedas"], et["premio"]["achados"]), (5, 2))
+        for cru in ("a.json", {"file": "a.json"}, {"file": "a.json", "tesouro": {}, "premio": "x"}):
+            et = S._etapa_obj(cru)
+            self.assertNotIn("tesouro", et)
+            self.assertNotIn("premio", et)
+
+    def test_salvar_pelo_mapa_do_mundo_mantem_e_recusa_receita_ruim(self):
+        arquivo = next(d["file"] for d in S.listar_dungeons() if d.get("file"))
+        linha = {"id": "av_teste", "nome": "A", "x": 1, "y": 1,
+                 "dungeons": [{"file": arquivo, "tesouro": {"moedas": 5}, "premio": PREMIO}]}
+        ok, res = S._save_world_adventures_upload([], [linha])
+        self.assertTrue(ok, res)
+        etapa = S.WORLD_ADVENTURES["av_teste"]["dungeons"][0]
+        self.assertEqual((etapa["tesouro"]["moedas"], etapa["premio"]["moedas"]), (5, 90))
+        for campo in ("tesouro", "premio"):
+            linha["dungeons"] = [{"file": arquivo, campo: {"fixos": [{"id": "nao_existe"}]}}]
+            ok, motivo = S._save_world_adventures_upload([], [linha])
+            self.assertFalse(ok)
+            self.assertIn(arquivo, motivo)
+
+    def test_etapa_substitui_o_tesouro_do_mapa(self):
+        r = self.sala_na_etapa(tesouro={"moedas": 500})
+        entrar(r, masmorra())
+        self.assertEqual(ouro_total(r), 503)
+        itens = [i for b in conteudo(r)[0] for i in b[2]] + [i for x in conteudo(r)[1] for i in x[2]]
+        self.assertEqual(itens, [])
+
+    def test_premio_pago_uma_vez_e_igual_ao_retomar_a_foto(self):
+        r = self.sala_na_etapa(premio=PREMIO)
+        d = masmorra(False)
+        entrar(r, d)
+        self.assertEqual(ouro_total(r), 3)                    # o mapa fica como estava
+        primeiro = self.pagar(r)
+        self.assertEqual((len(primeiro), primeiro[0], self.ouro), (3, ITEM_FIXO, [90]))
+        self.assertEqual(self.pagar(r), [])
+        r.tesouro_sobra_paga = False
+        self.assertEqual(self.pagar(r), primeiro)
+        magicos = [i for i in primeiro if S._DUNGEON_ITEM_CATALOG[i].get("magical")]
+        self.assertEqual(r.tesouro_planos[r.tesouro_aplicado]["premio_magicos"], magicos)
+
+    def test_premio_soma_com_a_sobra_do_mapa(self):
+        r = self.sala_na_etapa(premio={"moedas": 90}, tesouro={"achados": 7, "moedas": 70})
+        entrar(r, masmorra())                                  # 5 lugares vazios, 7 achados
+        sobra = r.tesouro_planos[r.tesouro_aplicado]["plano"]
+        loot = self.pagar(r)
+        self.assertEqual(len(loot), len(sobra["sobra"]))
+        self.assertEqual(self.ouro, [90 + sobra["sobra_ouro"]])
+
+    def test_revisita_nao_tem_premio(self):
+        r = self.sala_na_etapa(premio=PREMIO)
+        r.world_adventure_revisit = True
+        entrar(r, masmorra(False))
+        self.assertEqual((self.pagar(r), self.ouro), ([], []))
+
+    def test_outra_masmorra_nao_usa_a_etapa(self):
+        r = self.sala_na_etapa(premio=PREMIO, tesouro={"moedas": 500})
+        r.selected_dungeon = "emboscada.json"
+        entrar(r, masmorra(False))
+        self.assertEqual((ouro_total(r), self.pagar(r)), (3, []))
+
+    def test_livro_recebe_as_receitas_e_a_do_mapa(self):
+        destinos = {"d": {"dungeons": [{"file": "m.json", "premio": PREMIO}, "n.json"]}}
+        saida = S._historias_dos_destinos(destinos, {"m.json": masmorra()})["d"]["etapas"]
+        self.assertEqual((saida[0]["premio"]["moedas"], saida[0]["tesouro"]), (90, None))
+        self.assertEqual(saida[0]["tesouro_do_mapa"]["moedas"], 120)
+        self.assertEqual((saida[1]["premio"], saida[1]["tesouro_do_mapa"]), (None, None))
+
+
+class RevisaoBTests(_BaseEtapa):
+    """Achados da revisão final da parte B."""
+
+    def test_bau_do_fim_nasce_junto_de_quem_esta_na_masmorra(self):
+        r = sala()
+        entrar(r, masmorra(False))
+        r.players["p1"] = S.make_player("p1", "Outro", "mage", 1)
+        r.players["p0"].update(pos=[-1, -1], fora_masmorra={"rodadas_restantes": 0})
+        r.players["p1"]["pos"] = [3, 3]
+        r._spawn_bau_do_fim([{"id": ITEM_FIXO}], premio=True)
+        pos = next(c["pos"] for c in r.chests.values() if [i["id"] for i in c["items"]] == [ITEM_FIXO])
+        self.assertTrue(abs(pos[0] - 3) <= 1 and abs(pos[1] - 3) <= 1, pos)
+
+    def cumprir(self, r):
+        r.players["p0"]["pos"] = [3, 3]
+        entrar(r, masmorra(False))
+        ids = self.pagar(r)
+        r._spawn_bau_do_fim(S.hidratar_itens_bau([{"id": i} for i in ids]), premio=True)
+        return ids, next(c for c in r.chests.values() if c["gold"] == 0 and c["items"])
+
+    def refazer(self, r):
+        r2 = self.sala_na_etapa(premio=PREMIO)
+        r2.tesouro_planos = deepcopy(r.tesouro_planos)
+        entrar(r2, masmorra(False))
+        return r2
+
+    def test_premio_deixado_no_bau_volta_sem_pagar_o_ouro_de_novo(self):
+        r = self.sala_na_etapa(premio=PREMIO)
+        ids, bau = self.cumprir(r)
+        levado = bau["items"].pop()["id"]
+        r._tesouro_sincronizar()                       # o grupo voltou à cidade sem encerrar
+        r2 = self.refazer(r)
+        resta = list(ids)
+        resta.remove(levado)
+        self.assertEqual((self.pagar(r2), self.ouro), (resta, []))
+
+    def test_premio_todo_recolhido_nao_volta(self):
+        r = self.sala_na_etapa(premio=PREMIO)
+        _, bau = self.cumprir(r)
+        r.chests = {k: v for k, v in r.chests.items() if v is not bau}
+        r._tesouro_sincronizar()
+        r2 = self.refazer(r)
+        self.assertEqual((self.pagar(r2), self.ouro), ([], []))
+
+    def test_outro_mapa_carregado_nao_apaga_o_plano(self):
+        r = self.sala_na_etapa()
+        entrar(r, masmorra())
+        antes = deepcopy(r.tesouro_planos)
+        r.selected_dungeon, r.world_adventure_id = "estrada_floresta_emboscada.json", None
+        r.dungeon_def = masmorra(False)
+        r.chests, r.decorations = {}, []
+        r._tesouro_sincronizar()
+        self.assertEqual(r.tesouro_planos, antes)
+
+    def test_item_que_deixou_de_existir_nao_trava_o_mapa_do_mundo(self):
+        arquivo = next(d["file"] for d in S.listar_dungeons() if d.get("file"))
+        velho = {"fixos": [{"id": "item_apagado", "escondido": False}], "achados": 0, "moedas": 0,
+                 "categorias": ["magicos", "pocoes", "comida", "equipamento"], "generosidade": "normal"}
+        S.WORLD_ADVENTURES["av_teste"] = {"id": "av_teste", "nome": "A",
+                                          "dungeons": [{"file": arquivo, "premio": velho}]}
+        linha = {"id": "av_teste", "nome": "A", "x": 1, "y": 1,
+                 "dungeons": [{"file": arquivo, "premio": velho}]}
+        ok, res = S._save_world_adventures_upload([], [linha])
+        self.assertTrue(ok, res)
+        self.assertEqual(S.WORLD_ADVENTURES["av_teste"]["dungeons"][0]["premio"], velho)
+
+
 class PreviaTests(unittest.TestCase):
     RECEITA = {"achados": 9, "moedas": 50, "fixos": [{"id": ITEM_FIXO, "escondido": True}]}
 
@@ -230,6 +407,7 @@ class PreviaTests(unittest.TestCase):
         ok, r = S._previa_tesouro({"defn": masmorra(False), "receita": self.RECEITA, "tipo": "premio"})
         self.assertTrue(ok, r)
         self.assertEqual((r["escondidos"], r["sobra"], r["moedas"], len(r["itens"])), (0, 0, 50, 10))
+        self.assertIsNone(r["capacidade"])      # o prêmio não ocupa lugar no mapa
 
     def test_previa_recusa_receita_ruim_vazia_e_arquivo_inexistente(self):
         for msg in ({"defn": masmorra(False), "receita": {"achados": "3"}},

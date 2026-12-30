@@ -48,22 +48,26 @@
       // Envia a forma mínima da história (string quando é 1 slide só-texto).
       const aventuras=config.adventures.map(av=>Object.assign({},av,{
         outro_rota: av._outroRotaSt ? (ES.storyToSaved(av._outroRotaSt)||'') : (av.outro_rota||''),
-        dungeons:(av.dungeons||[]).map(s=>{
-        if(typeof s==='string') return s;
-        const o={file:s.file,encadear:!!s.encadear};
-        if(s.completion_mode==='route_exits') { o.completion_mode='route_exits'; o.required_exit_ids=(s.required_exit_ids||[]).slice(); }
-        const req=s.requisito||{};
-        if(Number(req.renome_min)>0||Number(req.nivel_grupo_min)>0||String(req.item_id||'').trim()||String(req.fato||'').trim()||String(req.sem_fato||'').trim()||String(req.aventura_id||'').trim()||String(req.heroi_no_grupo||'').trim()||String(req.tambem_fato||'').trim())
-          o.requisito={renome_min:Number(req.renome_min)||0,nivel_grupo_min:Number(req.nivel_grupo_min)||0,item_id:req.item_id||'',fato:req.fato||'',sem_fato:req.sem_fato||'',aventura_id:req.aventura_id||'',heroi_no_grupo:req.heroi_no_grupo||'',tambem_fato:req.tambem_fato||''};
-        const i=s._introSt?ES.storyToSaved(s._introSt):s.intro;
-        const u=s._outroSt?ES.storyToSaved(s._outroSt):s.outro;
-        if(i) o.intro=i; if(u) o.outro=u;
-        const trigger=s.scene_trigger;
-        if(trigger && String(trigger.scene_id||'').trim()) o.scene_trigger={scene_id:String(trigger.scene_id).trim(),once:trigger.once!==false,requires:trigger.requires||{}};
-        return o;
-      })}));
+        dungeons:(av.dungeons||[]).map(s=>etapaParaSalvar(s,ES))}));
       try{config=await window.EDITOR_SAVE.saveWorldAdventures(config.locations,aventuras,config.versao);sujo=false;velho=false;status.textContent='✓ Mapa salvo.';render();}catch(e){status.textContent='Erro ao salvar: '+e.message;}};
     form(root,a);
+  }
+  // Forma mínima de uma etapa: o que não estiver aqui se perde ao salvar o mapa.
+  function etapaParaSalvar(s,ES) {
+    if(typeof s==='string') return s;
+    const o={file:s.file,encadear:!!s.encadear};
+    if(s.completion_mode==='route_exits') { o.completion_mode='route_exits'; o.required_exit_ids=(s.required_exit_ids||[]).slice(); }
+    const req=s.requisito||{};
+    if(Number(req.renome_min)>0||Number(req.nivel_grupo_min)>0||String(req.item_id||'').trim()||String(req.fato||'').trim()||String(req.sem_fato||'').trim()||String(req.aventura_id||'').trim()||String(req.heroi_no_grupo||'').trim()||String(req.tambem_fato||'').trim())
+      o.requisito={renome_min:Number(req.renome_min)||0,nivel_grupo_min:Number(req.nivel_grupo_min)||0,item_id:req.item_id||'',fato:req.fato||'',sem_fato:req.sem_fato||'',aventura_id:req.aventura_id||'',heroi_no_grupo:req.heroi_no_grupo||'',tambem_fato:req.tambem_fato||''};
+    const i=s._introSt?ES.storyToSaved(s._introSt):s.intro;
+    const u=s._outroSt?ES.storyToSaved(s._outroSt):s.outro;
+    if(i) o.intro=i; if(u) o.outro=u;
+    const trigger=s.scene_trigger;
+    if(trigger && String(trigger.scene_id||'').trim()) o.scene_trigger={scene_id:String(trigger.scene_id).trim(),once:trigger.once!==false,requires:trigger.requires||{}};
+    if(s.tesouro) o.tesouro=s.tesouro;
+    if(s.premio) o.premio=s.premio;
+    return o;
   }
   function marker(map,item,kind) {
     const el=document.createElement('button'), x=Number(item.x)||0,y=Number(item.y)||0; el.type='button';el.className='worlded-marker '+kind+(selected===item.id?' selected':'');el.style.left=x+'%';el.style.top=y+'%';el.innerHTML='<span>✦</span><small>'+esc(item.nome)+'</small>';el.title=item.nome;
@@ -84,6 +88,7 @@
                                       completion_mode:d.completion_mode==='route_exits'?'route_exits':'primary',
                                       required_exit_ids:Array.isArray(d.required_exit_ids)?d.required_exit_ids.slice():[],
                                       requisito:Object.assign({renome_min:0,nivel_grupo_min:0,item_id:'',fato:'',sem_fato:'',aventura_id:''},d.requisito||{}),
+                                      tesouro:d.tesouro,premio:d.premio,
                                       _introSt:d._introSt,_outroSt:d._outroSt};
       if(!st._introSt) st._introSt=ES.storyFromSaved(st.intro);
       if(!st._outroSt) st._outroSt=ES.storyFromSaved(st.outro);
